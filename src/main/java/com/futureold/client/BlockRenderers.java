@@ -1,0 +1,644 @@
+package com.futureold.client;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockCauldron;
+import net.minecraft.block.BlockStairs;
+import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.Facing;
+import net.minecraft.util.IIcon;
+import net.minecraft.world.IBlockAccess;
+
+import org.lwjgl.opengl.GL11;
+
+import com.futureold.block.BakedModels;
+import com.futureold.block.BlockChain;
+import com.futureold.block.BlockGlowLichen;
+import com.futureold.block.BlockLavaCauldron;
+import com.futureold.block.BlockModPlant;
+import com.futureold.block.BlockModStairs;
+import com.futureold.block.BlockPowderSnow;
+import com.futureold.block.CaveBlocks;
+import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
+
+import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+
+/**
+ * The client's renderers of the blocks 1.7.10 cannot draw: buds that grow out of any face, flat veins on a face (from
+ * Reverworld 2), and chains.
+ */
+final class BlockRenderers {
+
+    private BlockRenderers() {}
+
+    static void register() {
+        CaveBlocks.budRenderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Bud(CaveBlocks.budRenderType));
+        BlockGlowLichen.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Face(BlockGlowLichen.renderType));
+        BlockChain.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Chain(BlockChain.renderType));
+        BlockLavaCauldron.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new LavaCauldron(BlockLavaCauldron.renderType));
+        BakedModels.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Model(BakedModels.renderType));
+        BlockModPlant.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Cross(BlockModPlant.renderType));
+        BlockPowderSnow.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Inside(BlockPowderSnow.renderType));
+        BlockModStairs.renderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Stairs(BlockModStairs.renderType));
+    }
+
+    /**
+     * A full block whose outer faces are drawn twice, the second time facing in (vanilla's renderFromInside): from
+     * inside
+     * powder snow one sees its sides, not the world through them. Faces between two of them are not drawn at all.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Inside implements ISimpleBlockRenderingHandler {
+
+        private final int id;
+
+        Inside(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            renderer.setRenderBoundsFromBlock(block);
+            boolean drawn = renderer.renderStandardBlock(block, x, y, z);
+            renderer.renderFromInside = true;
+            renderer.renderStandardBlock(block, x, y, z);
+            renderer.renderFromInside = false;
+            return drawn;
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /**
+     * Stairs: in the world vanilla's; the item as vanilla's (two boxes) but with the sprites placed by position on
+     * every box, as vanilla does for the step in the world (field_152631_f): else the east and north sides of the two
+     * boxes show mirrored halves.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Stairs implements ISimpleBlockRenderingHandler {
+
+        private final int id;
+
+        Stairs(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            return renderer.renderBlockStairs((BlockStairs) block, x, y, z);
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks r) {
+            Tessellator t = Tessellator.instance;
+            boolean was = r.field_152631_f;
+            r.field_152631_f = true;
+            GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+            for (int k = 0; k < 2; k++) {
+                if (k == 0) {
+                    r.setRenderBounds(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 0.5D);
+                } else {
+                    r.setRenderBounds(0.0D, 0.0D, 0.5D, 1.0D, 0.5D, 1.0D);
+                }
+                t.startDrawingQuads();
+                t.setNormal(0.0F, -1.0F, 0.0F);
+                r.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 0, meta));
+                t.setNormal(0.0F, 1.0F, 0.0F);
+                r.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 1, meta));
+                t.setNormal(0.0F, 0.0F, -1.0F);
+                r.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 2, meta));
+                t.setNormal(0.0F, 0.0F, 1.0F);
+                r.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 3, meta));
+                t.setNormal(-1.0F, 0.0F, 0.0F);
+                r.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 4, meta));
+                t.setNormal(1.0F, 0.0F, 0.0F);
+                r.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 5, meta));
+                t.draw();
+            }
+            GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+            r.field_152631_f = was;
+        }
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return true;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /**
+     * Plants as vanilla's crossed squares, tinted as the block says; the sprite a plant glows with drawn over at full
+     * light (the open eyeblossom's, as 26.3's cross_emissive). The item is flat.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Cross implements ISimpleBlockRenderingHandler {
+
+        private final int id;
+
+        Cross(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            int meta = world.getBlockMetadata(x, y, z);
+            int color = block.colorMultiplier(world, x, y, z);
+            t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+            t.setColorOpaque_F((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F);
+            renderer.drawCrossedSquares(renderer.getBlockIconFromSideAndMetadata(block, 0, meta), x, y, z, 1.0F);
+            IIcon glow = block instanceof BlockModPlant ? ((BlockModPlant) block).glow(meta) : null;
+            if (glow != null && !renderer.hasOverrideBlockTexture()) {
+                t.setBrightness(15 << 20 | 15 << 4);
+                t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+                renderer.drawCrossedSquares(glow, x, y, z, 1.0F);
+            }
+            return true;
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /**
+     * Crossed planes standing on the face the bud grows from; meta is the way it points (down, up, north, south, west,
+     * east).
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Bud implements ISimpleBlockRenderingHandler {
+
+        private final int id;
+
+        Bud(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+            t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            IIcon icon = block.getIcon(0, 0);
+            int facing = world.getBlockMetadata(x, y, z) % 6;
+            plane(t, icon, x, y, z, facing, 0.0D, 0.0D, 1.0D, 1.0D);
+            plane(t, icon, x, y, z, facing, 0.0D, 1.0D, 1.0D, 0.0D);
+            return true;
+        }
+
+        /** A plane from (p0, q0) to (p1, q1) across the face, standing along the growth direction. */
+        private static void plane(Tessellator t, IIcon icon, int x, int y, int z, int facing, double p0, double q0,
+            double p1, double q1) {
+            double minU = icon.getMinU();
+            double maxU = icon.getMaxU();
+            double minV = icon.getMinV();
+            double maxV = icon.getMaxV();
+            // base (u = 0) to tip (u = 1); the top of the texture is the tip
+            for (int side = 0; side < 2; side++) {
+                double[][] corners = { { 0, p0, q0, minU, maxV }, { 1, p0, q0, minU, minV }, { 1, p1, q1, maxU, minV },
+                    { 0, p1, q1, maxU, maxV } };
+                for (int i = 0; i < 4; i++) {
+                    double[] c = corners[side == 0 ? i : 3 - i];
+                    double u = c[0];
+                    double p = c[1];
+                    double q = c[2];
+                    double px;
+                    double py;
+                    double pz;
+                    switch (facing) {
+                        case 0:
+                            px = p;
+                            py = 1.0D - u;
+                            pz = q;
+                            break;
+                        case 1:
+                            px = p;
+                            py = u;
+                            pz = q;
+                            break;
+                        case 2:
+                            px = p;
+                            py = q;
+                            pz = 1.0D - u;
+                            break;
+                        case 3:
+                            px = p;
+                            py = q;
+                            pz = u;
+                            break;
+                        case 4:
+                            px = 1.0D - u;
+                            py = p;
+                            pz = q;
+                            break;
+                        default:
+                            px = u;
+                            py = p;
+                            pz = q;
+                            break;
+                    }
+                    t.addVertexWithUV(x + px, y + py, z + pz, c[3], c[4]);
+                }
+            }
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /** A flat quad against the face of the cell that holds the block (meta: down, up, north, south, west, east). */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Face implements ISimpleBlockRenderingHandler {
+
+        private static final double E = 0.003D;
+        private final int id;
+
+        Face(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+            t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            IIcon icon = block.getIcon(0, 0);
+            int mask = ((BlockGlowLichen) block).mask(world.getBlockMetadata(x, y, z));
+            for (int side = 0; side < 6; side++) {
+                if ((mask & 1 << side) != 0) {
+                    face(t, icon, x, y, z, side);
+                }
+            }
+            return true;
+        }
+
+        /** A quad against the given face of the cell, seen from both sides. */
+        private static void face(Tessellator t, IIcon icon, int x, int y, int z, int side) {
+            double[][] corners = { { 0, 0 }, { 0, 1 }, { 1, 1 }, { 1, 0 } };
+            for (int pass = 0; pass < 2; pass++) {
+                for (int i = 0; i < 4; i++) {
+                    double[] c = corners[pass == 0 ? i : 3 - i];
+                    double a = c[0];
+                    double b = c[1];
+                    double px;
+                    double py;
+                    double pz;
+                    double v;
+                    switch (side) {
+                        case 0:
+                            px = a;
+                            py = E;
+                            pz = b;
+                            v = b;
+                            break;
+                        case 1:
+                            px = a;
+                            py = 1.0D - E;
+                            pz = b;
+                            v = b;
+                            break;
+                        case 2:
+                            px = a;
+                            py = b;
+                            pz = E;
+                            v = 1.0D - b;
+                            break;
+                        case 3:
+                            px = a;
+                            py = b;
+                            pz = 1.0D - E;
+                            v = 1.0D - b;
+                            break;
+                        case 4:
+                            px = E;
+                            py = b;
+                            pz = a;
+                            v = 1.0D - b;
+                            break;
+                        default:
+                            px = 1.0D - E;
+                            py = b;
+                            pz = a;
+                            v = 1.0D - b;
+                            break;
+                    }
+                    t.addVertexWithUV(
+                        x + px,
+                        y + py,
+                        z + pz,
+                        icon.getInterpolatedU(a * 16.0D),
+                        icon.getInterpolatedV(v * 16.0D));
+                }
+            }
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /**
+     * A chain: two strips crossed at 45 degrees along the axis in the meta (Y 0, X 1, Z 2), 3 pixels wide; the first
+     * takes the sprite's pixels 0-3, the second 3-6, as 26.3's model does.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Chain implements ISimpleBlockRenderingHandler {
+
+        private static final double D = 1.5D / 16.0D * Math.sqrt(0.5D);
+        private final int id;
+
+        Chain(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+            t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            IIcon icon = block.getIcon(0, 0);
+            int axis = world.getBlockMetadata(x, y, z);
+            strip(t, icon, x, y, z, axis, 0.5D - D, 0.5D - D, 0.5D + D, 0.5D + D, 0.0D);
+            strip(t, icon, x, y, z, axis, 0.5D - D, 0.5D + D, 0.5D + D, 0.5D - D, 3.0D);
+            return true;
+        }
+
+        /** A strip across (p0, q0)-(p1, q1) of the cross-section, along the whole axis, seen from both sides. */
+        private static void strip(Tessellator t, IIcon icon, int x, int y, int z, int axis, double p0, double q0,
+            double p1, double q1, double u) {
+            double u0 = icon.getInterpolatedU(u);
+            double u1 = icon.getInterpolatedU(u + 3.0D);
+            double v0 = icon.getMinV();
+            double v1 = icon.getMaxV();
+            // (p, q, along the axis, u, v)
+            double[][] corners = { { p0, q0, 0, u0, v1 }, { p0, q0, 1, u0, v0 }, { p1, q1, 1, u1, v0 },
+                { p1, q1, 0, u1, v1 } };
+            for (int side = 0; side < 2; side++) {
+                for (int i = 0; i < 4; i++) {
+                    double[] c = corners[side == 0 ? i : 3 - i];
+                    double px;
+                    double py;
+                    double pz;
+                    switch (axis) {
+                        case 1:
+                            px = c[2];
+                            py = c[0];
+                            pz = c[1];
+                            break;
+                        case 2:
+                            px = c[0];
+                            py = c[1];
+                            pz = c[2];
+                            break;
+                        default:
+                            px = c[0];
+                            py = c[2];
+                            pz = c[1];
+                            break;
+                    }
+                    t.addVertexWithUV(x + px, y + py, z + pz, c[3], c[4]);
+                }
+            }
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /**
+     * A block drawn from its baked 26.3 model ({@link BakedModels}). Faces with a cull face are skipped when the
+     * neighbor hides them and take the neighbor's light; all faces are shaded by the side they look to, like vanilla.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Model implements ISimpleBlockRenderingHandler {
+
+        private static final float[] SHADE = { 0.5F, 1.0F, 0.8F, 0.8F, 0.6F, 0.6F };
+        private final int id;
+
+        Model(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            String name = ((BakedModels.Holder) block).modelName();
+            int own = block.getMixedBrightnessForBlock(world, x, y, z);
+            double dx = 0;
+            double dz = 0;
+            if (block instanceof BakedModels.Offset) {
+                dx = ((BakedModels.Offset) block).offsetX(x, y, z);
+                dz = ((BakedModels.Offset) block).offsetZ(x, y, z);
+            }
+            float[][] all;
+            if (block instanceof BakedModels.Keyed) {
+                java.util.List<float[]> list = new java.util.ArrayList<>();
+                for (String key : ((BakedModels.Keyed) block).modelKeys(world, x, y, z)) {
+                    java.util.Collections.addAll(list, BakedModels.quads(name, key));
+                }
+                all = list.toArray(new float[0][]);
+            } else {
+                all = BakedModels.quads(name, world.getBlockMetadata(x, y, z));
+            }
+            for (float[] q : all) {
+                int cull = (int) q[1];
+                int light = own;
+                if (cull >= 0) {
+                    int nx = x + Facing.offsetsXForSide[cull];
+                    int ny = y + Facing.offsetsYForSide[cull];
+                    int nz = z + Facing.offsetsZForSide[cull];
+                    if (!renderer.renderAllFaces && !block.shouldSideBeRendered(world, nx, ny, nz, cull)) {
+                        continue;
+                    }
+                    light = block.getMixedBrightnessForBlock(world, nx, ny, nz);
+                }
+                int shade = (int) q[2];
+                float c = shade < 0 ? 1.0F : SHADE[shade];
+                t.setBrightness(light);
+                t.setColorOpaque_F(c, c, c);
+                quad(t, q, x + dx, y, z + dz);
+            }
+            return true;
+        }
+
+        private static void quad(Tessellator t, float[] q, double x, double y, double z) {
+            IIcon icon = BakedModels.icon((int) q[0]);
+            for (int i = 0; i < 4; i++) {
+                int o = 3 + i * 5;
+                t.addVertexWithUV(
+                    x + q[o],
+                    y + q[o + 1],
+                    z + q[o + 2],
+                    icon.getInterpolatedU(q[o + 3]),
+                    icon.getInterpolatedV(q[o + 4]));
+            }
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            String name = ((BakedModels.Holder) block).modelName();
+            org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+            t.startDrawingQuads();
+            for (float[] q : BakedModels.quads(name, metadata)) {
+                // The item is lit by GL from the normals
+                int shade = q[2] < 0 ? 1 : (int) q[2];
+                t.setNormal(
+                    Facing.offsetsXForSide[shade],
+                    Facing.offsetsYForSide[shade],
+                    Facing.offsetsZForSide[shade]);
+                quad(t, q, 0, 0, 0);
+            }
+            t.draw();
+            org.lwjgl.opengl.GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+        }
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return true;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+    /** A cauldron of lava: vanilla's empty cauldron, and the lava 15 pixels up, at full light. */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class LavaCauldron implements ISimpleBlockRenderingHandler {
+
+        private final int id;
+
+        LavaCauldron(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            // Vanilla's cauldron but for its water (renderBlockCauldron draws water by the meta, here the lava's level)
+            BlockCauldron c = (BlockCauldron) Blocks.cauldron;
+            renderer.renderStandardBlock(c, x, y, z);
+            Tessellator w = Tessellator.instance;
+            w.setBrightness(c.getMixedBrightnessForBlock(world, x, y, z));
+            w.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            IIcon side = c.getBlockTextureFromSide(2);
+            float wall = 0.125F;
+            renderer.renderFaceXPos(c, x - 1.0F + wall, y, z, side);
+            renderer.renderFaceXNeg(c, x + 1.0F - wall, y, z, side);
+            renderer.renderFaceZPos(c, x, y, z - 1.0F + wall, side);
+            renderer.renderFaceZNeg(c, x, y, z + 1.0F - wall, side);
+            IIcon inner = BlockCauldron.getCauldronIcon("inner");
+            renderer.renderFaceYPos(c, x, y - 1.0F + 0.25F, z, inner);
+            renderer.renderFaceYNeg(c, x, y + 1.0F - 0.75F, z, inner);
+            Tessellator t = Tessellator.instance;
+            IIcon lava = Blocks.lava.getIcon(1, 0);
+            t.setBrightness(15 << 20 | 15 << 4);
+            t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            // As vanilla's water: 6 pixels up and 3 more a level
+            // Milk (its cauldron: full, in the light of the place) or lava (by its level, at full light)
+            boolean milk = block instanceof com.futureold.block.BlockMilkCauldron;
+            IIcon top = milk ? com.futureold.block.BlockMilk.instance.getIcon(1, 0) : Blocks.lava.getIcon(1, 0);
+            if (milk) {
+                t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+            } else {
+                t.setBrightness(15 << 20 | 15 << 4);
+            }
+            t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
+            int level = milk ? 3 : BlockLavaCauldron.level(world.getBlockMetadata(x, y, z));
+            double h = y + (6.0D + 3.0D * level) / 16;
+            double a = 2.0D / 16;
+            double b = 14.0D / 16;
+            t.addVertexWithUV(x + a, h, z + a, top.getInterpolatedU(2), top.getInterpolatedV(2));
+            t.addVertexWithUV(x + a, h, z + b, top.getInterpolatedU(2), top.getInterpolatedV(14));
+            t.addVertexWithUV(x + b, h, z + b, top.getInterpolatedU(14), top.getInterpolatedV(14));
+            t.addVertexWithUV(x + b, h, z + a, top.getInterpolatedU(14), top.getInterpolatedV(2));
+            return true;
+        }
+
+        @Override
+        public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks renderer) {}
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return false;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
+    }
+
+}

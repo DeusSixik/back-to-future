@@ -1,0 +1,339 @@
+{
+ "items": [
+  {
+   "name": "material",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "raw_iron",
+     "tex": "raw_iron"
+    },
+    {
+     "meta": 1,
+     "id": "raw_gold",
+     "tex": "raw_gold"
+    },
+    {
+     "meta": 2,
+     "id": "raw_copper",
+     "tex": "raw_copper"
+    },
+    {
+     "meta": 3,
+     "id": "copper_ingot",
+     "tex": "copper_ingot"
+    },
+    {
+     "meta": 4,
+     "id": "copper_nugget",
+     "tex": "copper_nugget"
+    },
+    {
+     "meta": 5,
+     "id": "amethyst_shard",
+     "tex": "amethyst_shard"
+    },
+    {
+     "meta": 6,
+     "id": "netherite_scrap",
+     "tex": "netherite_scrap"
+    },
+    {
+     "meta": 7,
+     "id": "netherite_ingot",
+     "tex": "netherite_ingot"
+    },
+    {
+     "meta": 8,
+     "id": "resin_brick",
+     "tex": "resin_brick"
+    },
+    {
+     "meta": 9,
+     "id": "honeycomb",
+     "tex": "honeycomb"
+    },
+    {
+     "meta": 10,
+     "id": "iron_nugget",
+     "tex": "iron_nugget"
+    },
+    {
+     "meta": 11,
+     "id": "prismarine_shard",
+     "tex": "prismarine_shard"
+    },
+    {
+     "meta": 12,
+     "id": "prismarine_crystals",
+     "tex": "prismarine_crystals"
+    },
+    {
+     "meta": 13,
+     "id": "glow_ink_sac",
+     "tex": "glow_ink_sac"
+    }
+   ]
+  },
+  {
+   "name": "glow_berries",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "glow_berries",
+     "tex": "glow_berries"
+    }
+   ]
+  },
+  {
+   "name": "powder_snow_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "powder_snow_bucket",
+     "tex": "powder_snow_bucket"
+    }
+   ]
+  },
+  {
+   "name": "dried_kelp",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dried_kelp",
+     "tex": "dried_kelp"
+    }
+   ]
+  },
+  {
+   "name": "bamboo",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bamboo",
+     "tex": "bamboo"
+    }
+   ]
+  },
+  {
+   "name": "armor_stand",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "armor_stand",
+     "tex": "armor_stand"
+    }
+   ]
+  },
+  {
+   "name": "spruce_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spruce_boat",
+     "tex": "spruce_boat"
+    }
+   ]
+  },
+  {
+   "name": "birch_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "birch_boat",
+     "tex": "birch_boat"
+    }
+   ]
+  },
+  {
+   "name": "jungle_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "jungle_boat",
+     "tex": "jungle_boat"
+    }
+   ]
+  },
+  {
+   "name": "acacia_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "acacia_boat",
+     "tex": "acacia_boat"
+    }
+   ]
+  },
+  {
+   "name": "dark_oak_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dark_oak_boat",
+     "tex": "dark_oak_boat"
+    }
+   ]
+  },
+  {
+   "name": "mangrove_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_boat",
+     "tex": "mangrove_boat"
+    }
+   ]
+  },
+  {
+   "name": "cherry_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_boat",
+     "tex": "cherry_boat"
+    }
+   ]
+  },
+  {
+   "name": "pale_oak_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_boat",
+     "tex": "pale_oak_boat"
+    }
+   ]
+  },
+  {
+   "name": "poplar_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "poplar_boat",
+     "tex": "poplar_boat"
+    }
+   ]
+  },
+  {
+   "name": "bamboo_raft",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bamboo_raft",
+     "tex": "bamboo_raft"
+    }
+   ]
+  },
+  {
+   "name": "oak_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "oak_chest_boat",
+     "tex": "oak_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "spruce_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spruce_chest_boat",
+     "tex": "spruce_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "birch_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "birch_chest_boat",
+     "tex": "birch_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "jungle_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "jungle_chest_boat",
+     "tex": "jungle_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "acacia_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "acacia_chest_boat",
+     "tex": "acacia_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "dark_oak_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dark_oak_chest_boat",
+     "tex": "dark_oak_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "mangrove_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_chest_boat",
+     "tex": "mangrove_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "cherry_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_chest_boat",
+     "tex": "cherry_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "pale_oak_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_chest_boat",
+     "tex": "pale_oak_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "poplar_chest_boat",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "poplar_chest_boat",
+     "tex": "poplar_chest_boat"
+    }
+   ]
+  },
+  {
+   "name": "bamboo_chest_raft",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bamboo_chest_raft",
+     "tex": "bamboo_chest_raft"
+    }
+   ]
+  }
+ ]
+}

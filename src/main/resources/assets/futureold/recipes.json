@@ -1,0 +1,8252 @@
+{
+ "ore": {
+  "plankWood": [
+   "futureold:cube_28:1",
+   "futureold:cube_21:0",
+   "futureold:cube_21:1",
+   "futureold:cube_28:0",
+   "futureold:cube_3:1",
+   "futureold:cube_7:0",
+   "futureold:cube_28:2",
+   "minecraft:planks:0",
+   "minecraft:planks:1",
+   "minecraft:planks:2",
+   "minecraft:planks:3",
+   "minecraft:planks:4",
+   "minecraft:planks:5"
+  ],
+  "logWood": [
+   "futureold:pillar_0:2",
+   "futureold:pillar_15:0",
+   "futureold:pillar_15:1",
+   "futureold:pillar_9:3",
+   "futureold:pillar_12:0",
+   "futureold:pillar_17:0",
+   "futureold:pillar_17:1",
+   "futureold:pillar_9:2",
+   "futureold:pillar_16:2",
+   "futureold:pillar_16:3",
+   "futureold:pillar_0:0",
+   "futureold:pillar_14:0",
+   "futureold:pillar_14:1",
+   "futureold:pillar_0:1",
+   "futureold:pillar_14:2",
+   "futureold:pillar_14:3",
+   "futureold:pillar_0:3",
+   "futureold:pillar_15:2",
+   "futureold:pillar_15:3",
+   "futureold:pillar_12:3",
+   "futureold:pillar_18:0",
+   "futureold:pillar_18:1",
+   "futureold:pillar_9:0",
+   "futureold:pillar_9:1",
+   "futureold:pillar_16:0",
+   "futureold:pillar_16:1",
+   "futureold:pillar_4:0",
+   "futureold:pillar_4:1",
+   "futureold:pillar_4:2",
+   "futureold:pillar_4:3",
+   "futureold:pillar_12:1",
+   "futureold:pillar_12:2",
+   "futureold:pillar_17:2",
+   "futureold:pillar_17:3",
+   "futureold:pillar_6:0",
+   "futureold:pillar_6:1",
+   "futureold:pillar_5:0",
+   "futureold:pillar_5:1",
+   "futureold:pillar_6:3",
+   "futureold:pillar_6:2",
+   "futureold:pillar_5:3",
+   "futureold:pillar_5:2"
+  ],
+  "slabWood": [
+   "futureold:slab_13:1",
+   "futureold:slab_6:0",
+   "futureold:slab_6:1",
+   "futureold:slab_13:0",
+   "futureold:slab_1:1",
+   "futureold:slab_3:0",
+   "futureold:slab_13:2",
+   "minecraft:wooden_slab:0",
+   "minecraft:wooden_slab:1",
+   "minecraft:wooden_slab:2",
+   "minecraft:wooden_slab:3",
+   "minecraft:wooden_slab:4",
+   "minecraft:wooden_slab:5"
+  ],
+  "stairWood": [
+   "futureold:pale_oak_stairs:0",
+   "futureold:crimson_stairs:0",
+   "futureold:warped_stairs:0",
+   "futureold:mangrove_stairs:0",
+   "futureold:bamboo_stairs:0",
+   "futureold:cherry_stairs:0",
+   "futureold:poplar_stairs:0"
+  ],
+  "cobblestone": [
+   "futureold:cube_2:2",
+   "futureold:cube_16:0"
+  ],
+  "ingotCopper": [
+   "futureold:material:3"
+  ],
+  "nuggetCopper": [
+   "futureold:material:4"
+  ],
+  "rawCopper": [
+   "futureold:material:2"
+  ],
+  "rawIron": [
+   "futureold:material:0"
+  ],
+  "rawGold": [
+   "futureold:material:1"
+  ],
+  "ingotNetherite": [
+   "futureold:material:7"
+  ],
+  "scrapNetherite": [
+   "futureold:material:6"
+  ],
+  "gemAmethyst": [
+   "futureold:material:5"
+  ],
+  "oreCopper": [
+   "futureold:cube_18:0",
+   "futureold:cube_23:0"
+  ],
+  "oreIron": [
+   "futureold:cube_23:1"
+  ],
+  "oreGold": [
+   "futureold:cube_16:4"
+  ],
+  "oreCoal": [
+   "futureold:cube_16:1"
+  ],
+  "oreRedstone": [
+   "futureold:cube_16:6"
+  ],
+  "oreLapis": [
+   "futureold:cube_16:5"
+  ],
+  "oreDiamond": [
+   "futureold:cube_16:2"
+  ],
+  "oreEmerald": [
+   "futureold:cube_16:3"
+  ],
+  "blockCopper": [
+   "futureold:cube_9:1"
+  ],
+  "blockRawCopper": [
+   "futureold:cube_18:1"
+  ],
+  "blockRawIron": [
+   "futureold:cube_18:2"
+  ],
+  "blockRawGold": [
+   "futureold:cube_37:7"
+  ],
+  "blockAmethyst": [
+   "futureold:cube_0:0"
+  ],
+  "blockNetherite": [
+   "futureold:cube_34:0"
+  ],
+  "blockGlass": [
+   "futureold:cube_47:0"
+  ],
+  "futureold:bamboo_blocks": [
+   "futureold:pillar_1:0",
+   "futureold:pillar_1:1"
+  ],
+  "futureold:cherry_logs": [
+   "futureold:pillar_4:0",
+   "futureold:pillar_4:1",
+   "futureold:pillar_4:2",
+   "futureold:pillar_4:3"
+  ],
+  "futureold:crimson_stems": [
+   "futureold:pillar_6:0",
+   "futureold:pillar_6:1",
+   "futureold:pillar_5:0",
+   "futureold:pillar_5:1"
+  ],
+  "futureold:any/558c236c": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0"
+  ],
+  "futureold:any/97c3e709": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5"
+  ],
+  "futureold:any/dcee5976": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0"
+  ],
+  "futureold:any/6cae1fdd": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/9d0619ee": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/9b43ec02": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/68e6174d": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/757a395e": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/88d225bd": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/d924a933": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/7c372834": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/459bb00d": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/f4a4e9ed": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/d994222c": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/d20de3f2": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/c9ad29ee": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/3d18f9a2": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/ad526ca5": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/3ef0ab5b": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/1fa38d0c": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/78300bae": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/e0f68afc": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/06045ec1": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/a8bad118": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/cbbf42be": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/2664b3c0": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/d9441336": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/585feac7": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/2aae0575": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/b08a5e57": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/9d51ea7a": [
+   "futureold:white_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/435e08f4": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/199460fa": [
+   "futureold:white_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/8a242548": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/99abc5dc": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/2b59e0fa": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/a9ce445a": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/817b6443": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/736cd11a": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/2817b1a6": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/8e2129c6": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/df2b97d4": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/0fa8e13d": [
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:yellow_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/04398ec2": [
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:7",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/065d87f7": [
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:yellow_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:any/5194a02e": [
+   "futureold:white_bed:0",
+   "futureold:orange_bed:0",
+   "futureold:magenta_bed:0",
+   "futureold:light_blue_bed:0",
+   "futureold:lime_bed:0",
+   "futureold:pink_bed:0",
+   "futureold:gray_bed:0",
+   "futureold:light_gray_bed:0",
+   "futureold:cyan_bed:0",
+   "futureold:purple_bed:0",
+   "futureold:blue_bed:0",
+   "futureold:brown_bed:0",
+   "futureold:green_bed:0",
+   "futureold:red_bed:0",
+   "futureold:black_bed:0"
+  ],
+  "futureold:any/c87857a0": [
+   "futureold:slab_12:6",
+   "futureold:slab_12:2",
+   "futureold:slab_12:1",
+   "futureold:slab_2:6",
+   "futureold:slab_12:0",
+   "futureold:slab_12:3",
+   "futureold:slab_2:4",
+   "futureold:slab_2:7",
+   "futureold:slab_2:3",
+   "futureold:slab_12:4",
+   "futureold:slab_2:1",
+   "futureold:slab_2:2",
+   "futureold:slab_2:5",
+   "futureold:slab_12:5",
+   "futureold:slab_2:0"
+  ],
+  "futureold:any/377d47e6": [
+   "futureold:white_wool_stairs:0",
+   "futureold:orange_wool_stairs:0",
+   "futureold:magenta_wool_stairs:0",
+   "futureold:light_blue_wool_stairs:0",
+   "futureold:lime_wool_stairs:0",
+   "futureold:pink_wool_stairs:0",
+   "futureold:gray_wool_stairs:0",
+   "futureold:light_gray_wool_stairs:0",
+   "futureold:cyan_wool_stairs:0",
+   "futureold:purple_wool_stairs:0",
+   "futureold:blue_wool_stairs:0",
+   "futureold:brown_wool_stairs:0",
+   "futureold:green_wool_stairs:0",
+   "futureold:red_wool_stairs:0",
+   "futureold:black_wool_stairs:0"
+  ],
+  "futureold:mangrove_logs": [
+   "futureold:pillar_9:0",
+   "futureold:pillar_9:1",
+   "futureold:pillar_16:0",
+   "futureold:pillar_16:1"
+  ],
+  "futureold:pale_oak_logs": [
+   "futureold:pillar_9:3",
+   "futureold:pillar_12:0",
+   "futureold:pillar_17:0",
+   "futureold:pillar_17:1"
+  ],
+  "futureold:poplar_logs": [
+   "futureold:pillar_12:1",
+   "futureold:pillar_12:2",
+   "futureold:pillar_17:2",
+   "futureold:pillar_17:3"
+  ],
+  "futureold:any/e35b3d19": [
+   "futureold:cube_37:5",
+   "futureold:pillar_13:0"
+  ],
+  "futureold:any/e76d8e61": [
+   "futureold:cube_37:9",
+   "futureold:cube_2:6"
+  ],
+  "futureold:any/4376a750": [
+   "futureold:cube_37:9",
+   "futureold:cube_2:6",
+   "futureold:cube_2:9"
+  ],
+  "futureold:warped_stems": [
+   "futureold:pillar_6:3",
+   "futureold:pillar_6:2",
+   "futureold:pillar_5:3",
+   "futureold:pillar_5:2"
+  ]
+ },
+ "shaped": [
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:4"
+   },
+   "result": "futureold:acacia_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:planks:4"
+   },
+   "result": "futureold:acacia_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:4"
+   },
+   "result": "futureold:acacia_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:4"
+   },
+   "result": "futureold:acacia_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:0",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:acacia_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:0"
+   },
+   "result": "futureold:item_shelf_0:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:4",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:acacia_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:4"
+   },
+   "result": "futureold:acacia_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log2:0"
+   },
+   "result": "futureold:pillar_0:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:5"
+   },
+   "result": "futureold:cube_0:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:0"
+   },
+   "result": "futureold:slab_0:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:0"
+   },
+   "result": "futureold:andesite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:0"
+   },
+   "result": "futureold:wall_0:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "///",
+    " / ",
+    "/_/"
+   ],
+   "key": {
+    "/": "minecraft:stick:0",
+    "_": "minecraft:stone_slab:0"
+   },
+   "result": "futureold:armor_stand:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_1:1",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:bamboo_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_1:1"
+   },
+   "result": "futureold:cube_3:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:0"
+   },
+   "result": "futureold:slab_1:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:0"
+   },
+   "result": "futureold:bamboo_mosaic_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_raft:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_1:1"
+   },
+   "result": "futureold:item_shelf_0:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_3:1",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:bamboo_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:1"
+   },
+   "result": "futureold:slab_1:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_3:1"
+   },
+   "result": "futureold:bamboo_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "PSP",
+    "P P",
+    "PSP"
+   ],
+   "key": {
+    "P": "ore:plankWood",
+    "S": "ore:slabWood"
+   },
+   "result": "futureold:barrel:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:2"
+   },
+   "result": "futureold:birch_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:planks:2"
+   },
+   "result": "futureold:birch_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:2"
+   },
+   "result": "futureold:birch_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:2"
+   },
+   "result": "futureold:birch_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:birch_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:2"
+   },
+   "result": "futureold:item_shelf_0:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:2",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:birch_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:2"
+   },
+   "result": "futureold:birch_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log:2"
+   },
+   "result": "futureold:pillar_0:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:15",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:black_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:15",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:black_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:1"
+   },
+   "result": "futureold:slab_0:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:1"
+   },
+   "result": "futureold:black_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:15"
+   },
+   "result": "futureold:slab_2:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:15"
+   },
+   "result": "futureold:black_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:2"
+   },
+   "result": "futureold:slab_0:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:2"
+   },
+   "result": "futureold:blackstone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:2"
+   },
+   "result": "futureold:wall_0:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:11",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:blue_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:11",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:blue_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:3"
+   },
+   "result": "futureold:slab_0:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:3"
+   },
+   "result": "futureold:blue_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:11"
+   },
+   "result": "futureold:slab_2:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:11"
+   },
+   "result": "futureold:blue_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:dye:15"
+   },
+   "result": "futureold:pillar_3:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:brick_block:0"
+   },
+   "result": "futureold:wall_0:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:12",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:brown_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:12",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:brown_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:4"
+   },
+   "result": "futureold:slab_0:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:4"
+   },
+   "result": "futureold:brown_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:12"
+   },
+   "result": "futureold:slab_2:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:12"
+   },
+   "result": "futureold:brown_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "S",
+    "H"
+   ],
+   "key": {
+    "H": "futureold:material:9",
+    "S": "minecraft:string:0"
+   },
+   "result": "futureold:candle_1:1",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_4:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:cherry_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_4:2"
+   },
+   "result": "futureold:item_shelf_0:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_7:0",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:cherry_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_7:0"
+   },
+   "result": "futureold:slab_3:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_7:0"
+   },
+   "result": "futureold:cherry_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_4:0"
+   },
+   "result": "futureold:pillar_4:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX",
+    "###"
+   ],
+   "key": {
+    "#": "ore:plankWood",
+    "X": "ore:slabWood"
+   },
+   "result": "futureold:chiseled_bookshelf:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_4:1"
+   },
+   "result": "futureold:cube_8:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_7:0"
+   },
+   "result": "futureold:cube_9:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_5:0"
+   },
+   "result": "futureold:cube_10:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "minecraft:stone_slab:6"
+   },
+   "result": "futureold:cube_11:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_15:0"
+   },
+   "result": "futureold:cube_2:5",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_20:0"
+   },
+   "result": "futureold:cube_2:6",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_21:0"
+   },
+   "result": "futureold:cube_12:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_17:2"
+   },
+   "result": "futureold:cube_13:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_23:0"
+   },
+   "result": "futureold:cube_14:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_22:0"
+   },
+   "result": "futureold:cube_15:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:2"
+   },
+   "result": "futureold:slab_4:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:2"
+   },
+   "result": "futureold:cinnabar_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:2"
+   },
+   "result": "futureold:wall_1:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_8:3"
+   },
+   "result": "futureold:cube_8:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:1"
+   },
+   "result": "futureold:slab_4:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:1"
+   },
+   "result": "futureold:cinnabar_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:1"
+   },
+   "result": "futureold:wall_1:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_16:0"
+   },
+   "result": "futureold:slab_5:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_16:0"
+   },
+   "result": "futureold:cobbled_deepslate_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_16:0"
+   },
+   "result": "futureold:wall_2:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:3"
+   },
+   "result": "futureold:copper_bars:0",
+   "count": 16
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:3"
+   },
+   "result": "futureold:cube_9:1",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_9:1",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_0:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "N",
+    "I",
+    "N"
+   ],
+   "key": {
+    "I": "futureold:material:3",
+    "N": "futureold:material:4"
+   },
+   "result": "futureold:copper_chain:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:3",
+    "X": "minecraft:chest:0"
+   },
+   "result": "futureold:copper_chest_0:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:3"
+   },
+   "result": "futureold:copper_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_9:1"
+   },
+   "result": "futureold:cube_17:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:4"
+   },
+   "result": "futureold:material:3",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:3"
+   },
+   "result": "futureold:copper_trapdoor:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_21:0"
+   },
+   "result": "futureold:crimson_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_21:0"
+   },
+   "result": "futureold:crimson_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_21:0"
+   },
+   "result": "futureold:crimson_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:1",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:crimson_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:0"
+   },
+   "result": "futureold:pillar_5:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:1"
+   },
+   "result": "futureold:item_shelf_1:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_21:0",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:crimson_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:0"
+   },
+   "result": "futureold:slab_6:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:0"
+   },
+   "result": "futureold:crimson_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:0"
+   },
+   "result": "futureold:crimson_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_9:1"
+   },
+   "result": "futureold:cube_9:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:2"
+   },
+   "result": "futureold:slab_7:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:2"
+   },
+   "result": "futureold:cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_37:9"
+   },
+   "result": "futureold:cube_2:9",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:9"
+   },
+   "result": "futureold:slab_0:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:sandstone:2"
+   },
+   "result": "futureold:slab_0:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:9",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:cyan_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:9",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:cyan_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:10"
+   },
+   "result": "futureold:slab_0:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:10"
+   },
+   "result": "futureold:cyan_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:9"
+   },
+   "result": "futureold:slab_2:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:9"
+   },
+   "result": "futureold:cyan_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:5"
+   },
+   "result": "futureold:dark_oak_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:planks:5"
+   },
+   "result": "futureold:dark_oak_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:5"
+   },
+   "result": "futureold:dark_oak_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:5"
+   },
+   "result": "futureold:dark_oak_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:0",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:dark_oak_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:0"
+   },
+   "result": "futureold:item_shelf_1:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:5",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:dark_oak_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:5"
+   },
+   "result": "futureold:dark_oak_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log2:1"
+   },
+   "result": "futureold:pillar_0:2",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "SSS",
+    "SIS",
+    "SSS"
+   ],
+   "key": {
+    "I": "minecraft:dye:0",
+    "S": "futureold:material:11"
+   },
+   "result": "futureold:cube_2:11",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:11"
+   },
+   "result": "futureold:slab_8:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_2:11"
+   },
+   "result": "futureold:dark_prismarine_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_10:2"
+   },
+   "result": "futureold:slab_9:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_10:2"
+   },
+   "result": "futureold:deepslate_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_10:2"
+   },
+   "result": "futureold:wall_3:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_36:0"
+   },
+   "result": "futureold:cube_10:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_19:1"
+   },
+   "result": "futureold:slab_10:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_19:1"
+   },
+   "result": "futureold:deepslate_tile_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_19:1"
+   },
+   "result": "futureold:wall_4:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_10:2"
+   },
+   "result": "futureold:cube_19:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "CQ",
+    "QC"
+   ],
+   "key": {
+    "C": "minecraft:cobblestone:0",
+    "Q": "minecraft:quartz:0"
+   },
+   "result": "futureold:cube_22:1",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:1"
+   },
+   "result": "futureold:slab_8:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:1"
+   },
+   "result": "futureold:diorite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:1"
+   },
+   "result": "futureold:wall_0:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:dried_kelp:0"
+   },
+   "result": "futureold:cube_24:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pointed_dripstone:0"
+   },
+   "result": "futureold:cube_25:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:2"
+   },
+   "result": "futureold:slab_8:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:2"
+   },
+   "result": "futureold:end_stone_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:2"
+   },
+   "result": "futureold:wall_0:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:end_stone:0"
+   },
+   "result": "futureold:cube_22:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_7:1"
+   },
+   "result": "futureold:cube_9:3",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_9:4",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_0:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_9:4"
+   },
+   "result": "futureold:cube_17:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_9:4"
+   },
+   "result": "futureold:cube_9:5",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:5"
+   },
+   "result": "futureold:slab_7:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:5"
+   },
+   "result": "futureold:exposed_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:3"
+   },
+   "result": "futureold:slab_8:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:3"
+   },
+   "result": "futureold:granite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:3"
+   },
+   "result": "futureold:wall_0:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:7",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:gray_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:7",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:gray_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:4"
+   },
+   "result": "futureold:slab_8:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:4"
+   },
+   "result": "futureold:gray_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:7"
+   },
+   "result": "futureold:slab_2:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:7"
+   },
+   "result": "futureold:gray_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:13",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:green_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:13",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:green_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:5"
+   },
+   "result": "futureold:slab_8:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:5"
+   },
+   "result": "futureold:green_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:13"
+   },
+   "result": "futureold:slab_2:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:13"
+   },
+   "result": "futureold:green_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:9"
+   },
+   "result": "futureold:cube_27:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "N",
+    "I",
+    "N"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot:0",
+    "N": "futureold:material:10"
+   },
+   "result": "futureold:iron_chain:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:iron_ingot:0"
+   },
+   "result": "futureold:iron_trapdoor:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:3"
+   },
+   "result": "futureold:jungle_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:planks:3"
+   },
+   "result": "futureold:jungle_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:3"
+   },
+   "result": "futureold:jungle_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:3"
+   },
+   "result": "futureold:jungle_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:jungle_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:2"
+   },
+   "result": "futureold:item_shelf_1:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:3",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:jungle_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:3"
+   },
+   "result": "futureold:jungle_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log:3"
+   },
+   "result": "futureold:pillar_0:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:torch:0",
+    "X": "futureold:material:10"
+   },
+   "result": "futureold:lantern_1:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:3",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:light_blue_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:3",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:light_blue_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:6"
+   },
+   "result": "futureold:slab_8:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:6"
+   },
+   "result": "futureold:light_blue_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:3"
+   },
+   "result": "futureold:slab_2:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:3"
+   },
+   "result": "futureold:light_blue_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:8",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:light_gray_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:8",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:light_gray_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:7"
+   },
+   "result": "futureold:slab_8:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:7"
+   },
+   "result": "futureold:light_gray_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:8"
+   },
+   "result": "futureold:slab_2:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:8"
+   },
+   "result": "futureold:light_gray_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:5",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:lime_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:5",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:lime_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:8"
+   },
+   "result": "futureold:slab_11:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:8"
+   },
+   "result": "futureold:lime_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:5"
+   },
+   "result": "futureold:slab_12:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:5"
+   },
+   "result": "futureold:lime_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:2",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:magenta_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:2",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:magenta_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:9"
+   },
+   "result": "futureold:slab_11:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:9"
+   },
+   "result": "futureold:magenta_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:2"
+   },
+   "result": "futureold:slab_12:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:2"
+   },
+   "result": "futureold:magenta_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:magma_cream:0"
+   },
+   "result": "futureold:cube_22:10",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:0",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:mangrove_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:0"
+   },
+   "result": "futureold:item_shelf_1:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_28:0",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:mangrove_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:0"
+   },
+   "result": "futureold:slab_13:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:0"
+   },
+   "result": "futureold:mangrove_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_9:0"
+   },
+   "result": "futureold:pillar_9:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_29:0"
+   },
+   "result": "futureold:moss_carpet:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:mossy_cobblestone:0"
+   },
+   "result": "futureold:slab_11:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:mossy_cobblestone:0"
+   },
+   "result": "futureold:mossy_cobblestone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stonebrick:1"
+   },
+   "result": "futureold:slab_11:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stonebrick:1"
+   },
+   "result": "futureold:mossy_stone_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stonebrick:1"
+   },
+   "result": "futureold:wall_0:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_31:0"
+   },
+   "result": "futureold:slab_14:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_31:0"
+   },
+   "result": "futureold:mud_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_31:0"
+   },
+   "result": "futureold:wall_5:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_35:0"
+   },
+   "result": "futureold:cube_31:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:nether_brick:0"
+   },
+   "result": "futureold:wall_6:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:7"
+   },
+   "result": "futureold:cube_34:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:oak_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:2"
+   },
+   "result": "futureold:item_shelf_2:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:0",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:oak_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log:0"
+   },
+   "result": "futureold:pillar_9:2",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:1",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:orange_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:1",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:orange_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:11"
+   },
+   "result": "futureold:slab_11:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:11"
+   },
+   "result": "futureold:orange_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:1"
+   },
+   "result": "futureold:slab_12:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:1"
+   },
+   "result": "futureold:orange_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_7:2"
+   },
+   "result": "futureold:cube_9:6",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_9:7",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_0:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_9:7"
+   },
+   "result": "futureold:cube_17:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_9:7"
+   },
+   "result": "futureold:cube_9:8",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:8"
+   },
+   "result": "futureold:slab_7:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:8"
+   },
+   "result": "futureold:oxidized_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_29:1"
+   },
+   "result": "futureold:pale_moss_carpet:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:0",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:pale_oak_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:0"
+   },
+   "result": "futureold:item_shelf_2:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_28:1",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:pale_oak_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:1"
+   },
+   "result": "futureold:slab_13:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:1"
+   },
+   "result": "futureold:pale_oak_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_9:3"
+   },
+   "result": "futureold:pillar_12:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:6",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:pink_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:6",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:pink_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:12"
+   },
+   "result": "futureold:slab_11:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:12"
+   },
+   "result": "futureold:pink_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:6"
+   },
+   "result": "futureold:slab_12:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:6"
+   },
+   "result": "futureold:pink_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_2:0"
+   },
+   "result": "futureold:cube_22:13",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:13"
+   },
+   "result": "futureold:slab_11:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:13"
+   },
+   "result": "futureold:polished_andesite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:pillar_2:0"
+   },
+   "result": "futureold:pillar_2:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_2:2"
+   },
+   "result": "futureold:cube_22:14",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:15"
+   },
+   "result": "futureold:slab_11:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:15"
+   },
+   "result": "futureold:polished_blackstone_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:15"
+   },
+   "result": "futureold:wall_0:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_22:14"
+   },
+   "result": "futureold:cube_22:15",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:14"
+   },
+   "result": "futureold:slab_15:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:14"
+   },
+   "result": "futureold:polished_blackstone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_22:14"
+   },
+   "result": "futureold:wall_0:8",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_8:1"
+   },
+   "result": "futureold:cube_8:3",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:3"
+   },
+   "result": "futureold:slab_4:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:3"
+   },
+   "result": "futureold:polished_cinnabar_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_8:3"
+   },
+   "result": "futureold:wall_1:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_16:0"
+   },
+   "result": "futureold:cube_36:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_36:0"
+   },
+   "result": "futureold:slab_16:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_36:0"
+   },
+   "result": "futureold:polished_deepslate_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_36:0"
+   },
+   "result": "futureold:wall_7:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_22:1"
+   },
+   "result": "futureold:cube_37:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:0"
+   },
+   "result": "futureold:slab_15:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:0"
+   },
+   "result": "futureold:polished_diorite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_22:3"
+   },
+   "result": "futureold:cube_37:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:1"
+   },
+   "result": "futureold:slab_15:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:1"
+   },
+   "result": "futureold:polished_granite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_13:2"
+   },
+   "result": "futureold:cube_13:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:1"
+   },
+   "result": "futureold:slab_17:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:1"
+   },
+   "result": "futureold:polished_sulfur_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:1"
+   },
+   "result": "futureold:wall_8:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_14:1"
+   },
+   "result": "futureold:cube_38:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_38:0"
+   },
+   "result": "futureold:slab_18:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_38:0"
+   },
+   "result": "futureold:polished_tuff_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_38:0"
+   },
+   "result": "futureold:wall_9:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:poplar_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:2"
+   },
+   "result": "futureold:item_shelf_2:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_28:2",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:poplar_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:2"
+   },
+   "result": "futureold:slab_13:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_28:2"
+   },
+   "result": "futureold:poplar_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_12:1"
+   },
+   "result": "futureold:pillar_12:2",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:11"
+   },
+   "result": "futureold:cube_37:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:3"
+   },
+   "result": "futureold:slab_15:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:3"
+   },
+   "result": "futureold:prismarine_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:2"
+   },
+   "result": "futureold:slab_15:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:2"
+   },
+   "result": "futureold:prismarine_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:2"
+   },
+   "result": "futureold:wall_0:9",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:10",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:purple_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:10",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:purple_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:4"
+   },
+   "result": "futureold:slab_15:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:4"
+   },
+   "result": "futureold:purple_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:10"
+   },
+   "result": "futureold:slab_12:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:10"
+   },
+   "result": "futureold:purple_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_15:6"
+   },
+   "result": "futureold:pillar_13:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "ore:futureold:any/e35b3d19"
+   },
+   "result": "futureold:slab_15:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "ore:futureold:any/e35b3d19"
+   },
+   "result": "futureold:purpur_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:quartz_block:0"
+   },
+   "result": "futureold:cube_37:6",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:2"
+   },
+   "result": "futureold:cube_18:1",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:1"
+   },
+   "result": "futureold:cube_37:7",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:0"
+   },
+   "result": "futureold:cube_18:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:14",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:red_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:14",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:red_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:8"
+   },
+   "result": "futureold:slab_15:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:8"
+   },
+   "result": "futureold:red_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_11:2"
+   },
+   "result": "futureold:slab_19:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_11:2"
+   },
+   "result": "futureold:red_nether_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_11:2"
+   },
+   "result": "futureold:wall_6:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "NW",
+    "WN"
+   ],
+   "key": {
+    "N": "minecraft:netherbrick:0",
+    "W": "minecraft:nether_wart:0"
+   },
+   "result": "futureold:cube_11:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:sand:1"
+   },
+   "result": "futureold:cube_37:9",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "ore:futureold:any/e76d8e61"
+   },
+   "result": "futureold:slab_20:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "ore:futureold:any/4376a750"
+   },
+   "result": "futureold:red_sandstone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:9"
+   },
+   "result": "futureold:wall_0:10",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:14"
+   },
+   "result": "futureold:slab_12:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:14"
+   },
+   "result": "futureold:red_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_12:1"
+   },
+   "result": "futureold:slab_21:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_12:1"
+   },
+   "result": "futureold:resin_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_12:1"
+   },
+   "result": "futureold:wall_10:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:8"
+   },
+   "result": "futureold:cube_12:1",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:sandstone:0"
+   },
+   "result": "futureold:wall_0:11",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SCS",
+    "CCC",
+    "SCS"
+   ],
+   "key": {
+    "C": "futureold:material:12",
+    "S": "futureold:material:11"
+   },
+   "result": "futureold:cube_43:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:10"
+   },
+   "result": "futureold:slab_20:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:10"
+   },
+   "result": "futureold:smooth_quartz_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:11"
+   },
+   "result": "futureold:slab_20:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:11"
+   },
+   "result": "futureold:smooth_red_sandstone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:12"
+   },
+   "result": "futureold:slab_20:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:12"
+   },
+   "result": "futureold:smooth_sandstone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:1"
+   },
+   "result": "futureold:spruce_boat:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:planks:1"
+   },
+   "result": "futureold:spruce_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:1"
+   },
+   "result": "futureold:spruce_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "minecraft:planks:1"
+   },
+   "result": "futureold:spruce_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_18:0",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:spruce_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_18:0"
+   },
+   "result": "futureold:item_shelf_2:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "minecraft:planks:1",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:spruce_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:planks:1"
+   },
+   "result": "futureold:spruce_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:log:1"
+   },
+   "result": "futureold:pillar_12:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stonebrick:0"
+   },
+   "result": "futureold:wall_0:12",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stone:0"
+   },
+   "result": "futureold:slab_20:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:stone:0"
+   },
+   "result": "futureold:stone_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:0"
+   },
+   "result": "futureold:pillar_14:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_14:2"
+   },
+   "result": "futureold:pillar_14:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_4:2"
+   },
+   "result": "futureold:pillar_4:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:1"
+   },
+   "result": "futureold:pillar_5:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:0"
+   },
+   "result": "futureold:pillar_15:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_15:2"
+   },
+   "result": "futureold:pillar_15:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:0"
+   },
+   "result": "futureold:pillar_16:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_16:2"
+   },
+   "result": "futureold:pillar_16:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:0"
+   },
+   "result": "futureold:pillar_17:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_17:2"
+   },
+   "result": "futureold:pillar_17:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_18:0"
+   },
+   "result": "futureold:pillar_18:1",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:2"
+   },
+   "result": "futureold:pillar_5:2",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:3"
+   },
+   "result": "futureold:slab_17:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:3"
+   },
+   "result": "futureold:sulfur_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:3"
+   },
+   "result": "futureold:wall_8:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_13:1"
+   },
+   "result": "futureold:cube_13:3",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:sulfur_spike:0"
+   },
+   "result": "futureold:cube_13:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:2"
+   },
+   "result": "futureold:slab_17:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:2"
+   },
+   "result": "futureold:sulfur_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_13:2"
+   },
+   "result": "futureold:wall_8:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    " S ",
+    "SGS",
+    " S "
+   ],
+   "key": {
+    "G": "minecraft:glass:0",
+    "S": "futureold:material:5"
+   },
+   "result": "futureold:cube_47:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_15:1"
+   },
+   "result": "futureold:slab_22:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_15:1"
+   },
+   "result": "futureold:tuff_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_15:1"
+   },
+   "result": "futureold:wall_11:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_38:0"
+   },
+   "result": "futureold:cube_15:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_14:1"
+   },
+   "result": "futureold:slab_23:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_14:1"
+   },
+   "result": "futureold:tuff_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_14:1"
+   },
+   "result": "futureold:wall_12:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_21:1"
+   },
+   "result": "futureold:warped_door:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_21:1"
+   },
+   "result": "futureold:warped_fence:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "#W#",
+    "#W#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "W": "futureold:cube_21:1"
+   },
+   "result": "futureold:warped_fence_gate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:2",
+    "X": "futureold:iron_chain:0"
+   },
+   "result": "futureold:warped_hanging_sign:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:3"
+   },
+   "result": "futureold:pillar_5:3",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "   ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:pillar_6:2"
+   },
+   "result": "futureold:item_shelf_3:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:cube_21:1",
+    "X": "minecraft:stick:0"
+   },
+   "result": "futureold:warped_sign:0",
+   "count": 3
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:1"
+   },
+   "result": "futureold:slab_6:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:1"
+   },
+   "result": "futureold:warped_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_21:1"
+   },
+   "result": "futureold:warped_trapdoor:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    " M ",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:slab_7:3"
+   },
+   "result": "futureold:cube_9:9",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_9:10",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_0:3",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_9:10"
+   },
+   "result": "futureold:cube_17:3",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_9:10"
+   },
+   "result": "futureold:cube_9:11",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:11"
+   },
+   "result": "futureold:slab_7:3",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:11"
+   },
+   "result": "futureold:waxed_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:slab_7:4"
+   },
+   "result": "futureold:cube_9:12",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_9:13",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_1:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_9:13"
+   },
+   "result": "futureold:cube_17:4",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_9:13"
+   },
+   "result": "futureold:cube_9:14",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:14"
+   },
+   "result": "futureold:slab_7:4",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_9:14"
+   },
+   "result": "futureold:waxed_exposed_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:slab_7:5"
+   },
+   "result": "futureold:cube_9:15",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_48:0",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_1:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_48:0"
+   },
+   "result": "futureold:cube_17:5",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_48:0"
+   },
+   "result": "futureold:cube_48:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:1"
+   },
+   "result": "futureold:slab_7:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:1"
+   },
+   "result": "futureold:waxed_oxidized_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:slab_7:6"
+   },
+   "result": "futureold:cube_48:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_48:3",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_1:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_48:3"
+   },
+   "result": "futureold:cube_17:6",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_48:3"
+   },
+   "result": "futureold:cube_48:4",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:4"
+   },
+   "result": "futureold:slab_7:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:4"
+   },
+   "result": "futureold:waxed_weathered_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_7:7"
+   },
+   "result": "futureold:cube_48:5",
+   "count": 1
+  },
+  {
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "key": {
+    "B": "minecraft:blaze_rod:0",
+    "C": "futureold:cube_48:6",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:bulb_1:3",
+   "count": 4
+  },
+  {
+   "pattern": [
+    " M ",
+    "M M",
+    " M "
+   ],
+   "key": {
+    "M": "futureold:cube_48:6"
+   },
+   "result": "futureold:cube_17:7",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_48:6"
+   },
+   "result": "futureold:cube_48:7",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:7"
+   },
+   "result": "futureold:slab_7:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_48:7"
+   },
+   "result": "futureold:weathered_cut_copper_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:0",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:white_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:0",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:white_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:14"
+   },
+   "result": "futureold:slab_20:5",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:14"
+   },
+   "result": "futureold:white_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:0"
+   },
+   "result": "futureold:slab_12:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:0"
+   },
+   "result": "futureold:white_wool_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###",
+    " | "
+   ],
+   "key": {
+    "#": "minecraft:wool:4",
+    "|": "minecraft:stick:0"
+   },
+   "result": "futureold:yellow_banner:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###",
+    "XXX"
+   ],
+   "key": {
+    "#": "minecraft:wool:4",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:yellow_bed:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:15"
+   },
+   "result": "futureold:slab_20:6",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_37:15"
+   },
+   "result": "futureold:yellow_concrete_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:4"
+   },
+   "result": "futureold:slab_12:7",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:wool:4"
+   },
+   "result": "futureold:yellow_wool_stairs:0",
+   "count": 4
+  }
+ ],
+ "shapeless": [
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:acacia_boat:0"
+   ],
+   "result": "futureold:acacia_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_22:1",
+    "minecraft:cobblestone:0"
+   ],
+   "result": "futureold:cube_2:0",
+   "count": 2
+  },
+  {
+   "ingredients": [
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0",
+    "futureold:bamboo:0"
+   ],
+   "result": "futureold:pillar_1:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:bamboo_raft:0"
+   ],
+   "result": "futureold:bamboo_chest_raft:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:bamboo_blocks"
+   ],
+   "result": "futureold:cube_3:1",
+   "count": 2
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:birch_boat:0"
+   ],
+   "result": "futureold:birch_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:0"
+   ],
+   "result": "futureold:candle_0:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:0",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:4"
+   ],
+   "result": "futureold:candle_0:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:4",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:1",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0",
+    "minecraft:packed_ice:0"
+   ],
+   "result": "futureold:cube_4:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:3"
+   ],
+   "result": "futureold:candle_1:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:3",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:2",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:cherry_boat:0"
+   ],
+   "result": "futureold:cherry_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:cherry_logs"
+   ],
+   "result": "futureold:cube_7:0",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:1"
+   ],
+   "result": "futureold:material:3",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:10"
+   ],
+   "result": "futureold:material:3",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "futureold:material:3"
+   ],
+   "result": "futureold:material:4",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "ore:futureold:crimson_stems"
+   ],
+   "result": "futureold:cube_21:0",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:6"
+   ],
+   "result": "futureold:candle_2:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:6",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:3",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:dark_oak_boat:0"
+   ],
+   "result": "futureold:dark_oak_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_24:0"
+   ],
+   "result": "futureold:dried_kelp:0",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:0",
+    "ore:futureold:any/558c236c"
+   ],
+   "result": "futureold:black_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:0",
+    "ore:futureold:any/97c3e709"
+   ],
+   "result": "futureold:slab_2:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:0",
+    "ore:futureold:any/dcee5976"
+   ],
+   "result": "futureold:black_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:4",
+    "ore:futureold:any/6cae1fdd"
+   ],
+   "result": "futureold:blue_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:4",
+    "ore:futureold:any/9d0619ee"
+   ],
+   "result": "futureold:slab_2:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:4",
+    "ore:futureold:any/9b43ec02"
+   ],
+   "result": "futureold:blue_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:3",
+    "ore:futureold:any/68e6174d"
+   ],
+   "result": "futureold:brown_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:3",
+    "ore:futureold:any/757a395e"
+   ],
+   "result": "futureold:slab_2:2",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:3",
+    "ore:futureold:any/88d225bd"
+   ],
+   "result": "futureold:brown_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:6",
+    "ore:futureold:any/d924a933"
+   ],
+   "result": "futureold:cyan_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:6",
+    "ore:futureold:any/7c372834"
+   ],
+   "result": "futureold:slab_2:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:6",
+    "ore:futureold:any/459bb00d"
+   ],
+   "result": "futureold:cyan_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:8",
+    "ore:futureold:any/f4a4e9ed"
+   ],
+   "result": "futureold:gray_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:8",
+    "ore:futureold:any/d994222c"
+   ],
+   "result": "futureold:slab_2:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:8",
+    "ore:futureold:any/d20de3f2"
+   ],
+   "result": "futureold:gray_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:2",
+    "ore:futureold:any/c9ad29ee"
+   ],
+   "result": "futureold:green_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:2",
+    "ore:futureold:any/3d18f9a2"
+   ],
+   "result": "futureold:slab_2:5",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:2",
+    "ore:futureold:any/ad526ca5"
+   ],
+   "result": "futureold:green_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:12",
+    "ore:futureold:any/3ef0ab5b"
+   ],
+   "result": "futureold:light_blue_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:12",
+    "ore:futureold:any/1fa38d0c"
+   ],
+   "result": "futureold:slab_2:6",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:12",
+    "ore:futureold:any/78300bae"
+   ],
+   "result": "futureold:light_blue_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:7",
+    "ore:futureold:any/e0f68afc"
+   ],
+   "result": "futureold:light_gray_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:7",
+    "ore:futureold:any/06045ec1"
+   ],
+   "result": "futureold:slab_2:7",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:7",
+    "ore:futureold:any/a8bad118"
+   ],
+   "result": "futureold:light_gray_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:10",
+    "ore:futureold:any/cbbf42be"
+   ],
+   "result": "futureold:lime_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:10",
+    "ore:futureold:any/2664b3c0"
+   ],
+   "result": "futureold:slab_12:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:10",
+    "ore:futureold:any/d9441336"
+   ],
+   "result": "futureold:lime_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:13",
+    "ore:futureold:any/585feac7"
+   ],
+   "result": "futureold:magenta_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:13",
+    "ore:futureold:any/2aae0575"
+   ],
+   "result": "futureold:slab_12:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:13",
+    "ore:futureold:any/b08a5e57"
+   ],
+   "result": "futureold:magenta_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:14",
+    "ore:futureold:any/9d51ea7a"
+   ],
+   "result": "futureold:orange_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:14",
+    "ore:futureold:any/435e08f4"
+   ],
+   "result": "futureold:slab_12:2",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:14",
+    "ore:futureold:any/199460fa"
+   ],
+   "result": "futureold:orange_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:9",
+    "ore:futureold:any/8a242548"
+   ],
+   "result": "futureold:pink_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:9",
+    "ore:futureold:any/99abc5dc"
+   ],
+   "result": "futureold:slab_12:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:9",
+    "ore:futureold:any/2b59e0fa"
+   ],
+   "result": "futureold:pink_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:5",
+    "ore:futureold:any/a9ce445a"
+   ],
+   "result": "futureold:purple_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:5",
+    "ore:futureold:any/817b6443"
+   ],
+   "result": "futureold:slab_12:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:5",
+    "ore:futureold:any/736cd11a"
+   ],
+   "result": "futureold:purple_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:1",
+    "ore:futureold:any/2817b1a6"
+   ],
+   "result": "futureold:red_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:1",
+    "ore:futureold:any/8e2129c6"
+   ],
+   "result": "futureold:slab_12:5",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:1",
+    "ore:futureold:any/df2b97d4"
+   ],
+   "result": "futureold:red_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:15",
+    "ore:futureold:any/0fa8e13d"
+   ],
+   "result": "futureold:white_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:15",
+    "ore:futureold:any/04398ec2"
+   ],
+   "result": "futureold:slab_12:6",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:15",
+    "ore:futureold:any/065d87f7"
+   ],
+   "result": "futureold:white_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:11",
+    "ore:futureold:any/5194a02e"
+   ],
+   "result": "futureold:yellow_bed:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:11",
+    "ore:futureold:any/c87857a0"
+   ],
+   "result": "futureold:slab_12:7",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:11",
+    "ore:futureold:any/377d47e6"
+   ],
+   "result": "futureold:yellow_wool_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_22:1",
+    "minecraft:quartz:0"
+   ],
+   "result": "futureold:cube_22:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:8"
+   ],
+   "result": "futureold:candle_2:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:8",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:4",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:2"
+   ],
+   "result": "futureold:candle_3:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:2",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:5",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:iron_ingot:0"
+   ],
+   "result": "futureold:material:10",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:jungle_boat:0"
+   ],
+   "result": "futureold:jungle_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:12"
+   ],
+   "result": "futureold:candle_3:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:12",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:6",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:7"
+   ],
+   "result": "futureold:candle_4:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:7",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:7",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:10"
+   ],
+   "result": "futureold:candle_4:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:10",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:8",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:13"
+   ],
+   "result": "futureold:candle_5:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:13",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:9",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:mangrove_boat:0"
+   ],
+   "result": "futureold:mangrove_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:mangrove_logs"
+   ],
+   "result": "futureold:cube_28:0",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:cube_30:0",
+    "futureold:mangrove_roots:0"
+   ],
+   "result": "futureold:pillar_10:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0",
+    "minecraft:nether_wart:0"
+   ],
+   "result": "futureold:cube_33:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:material:6",
+    "futureold:material:6",
+    "futureold:material:6",
+    "futureold:material:6",
+    "minecraft:gold_ingot:0",
+    "minecraft:gold_ingot:0",
+    "minecraft:gold_ingot:0",
+    "minecraft:gold_ingot:0"
+   ],
+   "result": "futureold:material:7",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_34:0"
+   ],
+   "result": "futureold:material:7",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "minecraft:boat:0"
+   ],
+   "result": "futureold:oak_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:14"
+   ],
+   "result": "futureold:candle_5:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:14",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:10",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:cube_30:0",
+    "minecraft:wheat:0"
+   ],
+   "result": "futureold:cube_35:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:pale_oak_boat:0"
+   ],
+   "result": "futureold:pale_oak_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:pale_oak_logs"
+   ],
+   "result": "futureold:cube_28:1",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:9"
+   ],
+   "result": "futureold:candle_6:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:9",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:11",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:poplar_boat:0"
+   ],
+   "result": "futureold:poplar_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:poplar_logs"
+   ],
+   "result": "futureold:cube_28:2",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2",
+    "futureold:cube_13:2"
+   ],
+   "result": "futureold:cube_39:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11",
+    "futureold:material:11"
+   ],
+   "result": "futureold:cube_37:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:5"
+   ],
+   "result": "futureold:candle_6:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:5",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:12",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:cube_18:1"
+   ],
+   "result": "futureold:material:2",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "futureold:cube_37:7"
+   ],
+   "result": "futureold:material:1",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "futureold:cube_18:2"
+   ],
+   "result": "futureold:material:0",
+   "count": 9
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:1"
+   ],
+   "result": "futureold:candle_7:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:1",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:13",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:chest:0",
+    "futureold:spruce_boat:0"
+   ],
+   "result": "futureold:spruce_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "ore:futureold:warped_stems"
+   ],
+   "result": "futureold:cube_21:1",
+   "count": 4
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:9",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_bars:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_copper_bars:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:10",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:bulb_0:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:bulb_0:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_chain:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_copper_chain:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_chest_0:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:copper_chest_0:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_door:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_copper_door:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_17:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_17:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:lantern_0:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:lantern_0:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_trapdoor:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_copper_trapdoor:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:11",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:slab_7:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:slab_7:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cut_copper_stairs:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_cut_copper_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:3",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:12",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_copper_bars:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_copper_bars:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:bulb_0:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:bulb_1:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_copper_chain:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_copper_chain:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_chest_0:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:copper_chest_1:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_copper_door:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_copper_door:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:4",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:13",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_17:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_17:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:lantern_0:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:lantern_0:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_copper_trapdoor:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_copper_trapdoor:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:5",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:14",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:slab_7:1",
+    "futureold:material:9"
+   ],
+   "result": "futureold:slab_7:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_cut_copper_stairs:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_cut_copper_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:6",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_9:15",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:oxidized_copper_bars:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_copper_bars:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:bulb_0:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:bulb_1:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:oxidized_copper_chain:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_copper_chain:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_chest_0:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:copper_chest_1:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:oxidized_copper_door:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_copper_door:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:7",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_48:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_17:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_17:5",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:lantern_0:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:lantern_0:5",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:oxidized_copper_trapdoor:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_copper_trapdoor:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_9:8",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_48:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:slab_7:2",
+    "futureold:material:9"
+   ],
+   "result": "futureold:slab_7:5",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:oxidized_cut_copper_stairs:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_cut_copper_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_48:5",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_48:2",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_copper_bars:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_copper_bars:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:bulb_1:3",
+    "futureold:material:9"
+   ],
+   "result": "futureold:bulb_1:2",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_copper_chain:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_copper_chain:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:copper_chest_1:3",
+    "futureold:material:9"
+   ],
+   "result": "futureold:copper_chest_1:2",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_copper_door:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_copper_door:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_48:6",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_48:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_17:7",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_17:6",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:lantern_0:7",
+    "futureold:material:9"
+   ],
+   "result": "futureold:lantern_0:6",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_copper_trapdoor:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_copper_trapdoor:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_48:7",
+    "futureold:material:9"
+   ],
+   "result": "futureold:cube_48:4",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:slab_7:7",
+    "futureold:material:9"
+   ],
+   "result": "futureold:slab_7:6",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_cut_copper_stairs:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_cut_copper_stairs:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:15"
+   ],
+   "result": "futureold:candle_7:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:15",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:14",
+   "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:candle_1:1",
+    "minecraft:dye:11"
+   ],
+   "result": "futureold:candle_8:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:dye:11",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:sand:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0",
+    "minecraft:gravel:0"
+   ],
+   "result": "futureold:falling_0:15",
+   "count": 8
+  }
+ ],
+ "smelting": [
+  {
+   "input": "minecraft:stained_hardened_clay:15",
+   "result": "futureold:glazed_0:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:11",
+   "result": "futureold:glazed_0:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:12",
+   "result": "futureold:glazed_0:2",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:pillar_0:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_15:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_15:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_9:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_12:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_17:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_17:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_9:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_16:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_16:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_0:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_14:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_14:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_0:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_14:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_14:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_0:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_15:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_15:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_12:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_18:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_18:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_9:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_9:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_16:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_16:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_4:0",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_4:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_4:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_4:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_12:1",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_12:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_17:2",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:pillar_17:3",
+   "result": "minecraft:coal:1",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "futureold:cube_16:1",
+   "result": "minecraft:coal:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_18:0",
+   "result": "futureold:material:3",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "futureold:cube_23:0",
+   "result": "futureold:material:3",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "futureold:material:2",
+   "result": "futureold:material:3",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "futureold:cube_10:2",
+   "result": "futureold:cube_10:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_19:1",
+   "result": "futureold:cube_19:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:nether_brick:0",
+   "result": "futureold:cube_11:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_22:15",
+   "result": "futureold:cube_2:7",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:9",
+   "result": "futureold:glazed_0:3",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_16:0",
+   "result": "futureold:pillar_7:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_16:2",
+   "result": "minecraft:diamond:0",
+   "count": 1,
+   "xp": 1.0
+  },
+  {
+   "input": "futureold:kelp:0",
+   "result": "futureold:dried_kelp:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_16:3",
+   "result": "minecraft:emerald:0",
+   "count": 1,
+   "xp": 1.0
+  },
+  {
+   "input": "futureold:cube_16:4",
+   "result": "minecraft:gold_ingot:0",
+   "count": 1,
+   "xp": 1.0
+  },
+  {
+   "input": "futureold:cube_32:0",
+   "result": "minecraft:gold_ingot:0",
+   "count": 1,
+   "xp": 1.0
+  },
+  {
+   "input": "futureold:material:1",
+   "result": "minecraft:gold_ingot:0",
+   "count": 1,
+   "xp": 1.0
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:7",
+   "result": "futureold:glazed_1:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:13",
+   "result": "futureold:glazed_1:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_23:1",
+   "result": "minecraft:iron_ingot:0",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "futureold:material:0",
+   "result": "minecraft:iron_ingot:0",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "minecraft:iron_pickaxe:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_shovel:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_axe:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_hoe:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_sword:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_helmet:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_chestplate:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_leggings:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_boots:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:iron_horse_armor:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:chainmail_helmet:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:chainmail_chestplate:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:chainmail_leggings:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:chainmail_boots:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_16:5",
+   "result": "minecraft:dye:4",
+   "count": 1,
+   "xp": 0.2
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:3",
+   "result": "futureold:glazed_1:2",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:8",
+   "result": "futureold:glazed_1:3",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:sea_pickle:0",
+   "result": "minecraft:dye:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:5",
+   "result": "futureold:glazed_2:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:2",
+   "result": "futureold:glazed_2:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_1:0",
+   "result": "futureold:material:6",
+   "count": 1,
+   "xp": 2.0
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:1",
+   "result": "futureold:glazed_2:2",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:6",
+   "result": "futureold:glazed_2:3",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:10",
+   "result": "futureold:glazed_3:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:14",
+   "result": "futureold:glazed_3:1",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_16:6",
+   "result": "minecraft:redstone:0",
+   "count": 1,
+   "xp": 0.7
+  },
+  {
+   "input": "futureold:pillar_2:0",
+   "result": "futureold:cube_45:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:quartz_block:0",
+   "result": "futureold:cube_37:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_37:9",
+   "result": "futureold:cube_37:11",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:sandstone:0",
+   "result": "futureold:cube_37:12",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stone:0",
+   "result": "futureold:cube_37:13",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:cube_49:0",
+   "result": "minecraft:sponge:0",
+   "count": 1,
+   "xp": 0.15
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:0",
+   "result": "futureold:glazed_3:2",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "minecraft:stained_hardened_clay:4",
+   "result": "futureold:glazed_3:3",
+   "count": 1,
+   "xp": 0.1
+  }
+ ]
+}

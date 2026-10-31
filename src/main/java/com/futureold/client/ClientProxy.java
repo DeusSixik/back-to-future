@@ -1,0 +1,143 @@
+package com.futureold.client;
+
+import java.util.Random;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement;
+import net.minecraft.world.World;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+import com.futureold.CommonProxy;
+import com.futureold.block.BlockDragonHead;
+import com.futureold.block.ModBlocks;
+import com.futureold.entity.EntityArmorStand;
+import com.futureold.entity.EntityFallingSpike;
+import com.futureold.entity.EntityModBoat;
+
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
+
+/**
+ * Client set-up: the renderers of the blocks 1.7.10 cannot draw, of falling stalactites, armor stands and the
+ * dragon's head, the frost and the bubble columns.
+ */
+public class ClientProxy extends CommonProxy {
+
+    @Override
+    public void sendClick(PlayerInteractEvent event) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (event.entityPlayer == mc.thePlayer && mc.getNetHandler() != null) {
+            mc.getNetHandler()
+                .addToSendQueue(
+                    new C08PacketPlayerBlockPlacement(
+                        event.x,
+                        event.y,
+                        event.z,
+                        event.face,
+                        mc.thePlayer.inventory.getCurrentItem(),
+                        0.5F,
+                        0.5F,
+                        0.5F));
+        }
+    }
+
+    @Override
+    public void sporeBlossom(World world, int x, int y, int z, Random random) {
+        SporeParticles.spawn(world, x, y, z, random);
+    }
+
+    @Override
+    public void drip(World world, double x, double y, double z, boolean lava) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new DripParticle(world, x, y, z, lava));
+    }
+
+    @Override
+    public void dripKind(World world, double x, double y, double z, int kind) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new DripParticle(world, x, y, z, kind));
+    }
+
+    @Override
+    public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(TrailParticle.eyeblossom(world, x, y, z, open));
+    }
+
+    /** Signs to open the editor of, with the ticks left to wait for their tile (it may come a little later). */
+    private static final java.util.Queue<int[]> SIGNS = new java.util.concurrent.ConcurrentLinkedQueue<>();
+
+    @Override
+    public void openSignEditor(int x, int y, int z, boolean front) {
+        SIGNS.add(new int[] { x, y, z, front ? 1 : 0, 20 });
+    }
+
+    @cpw.mods.fml.common.eventhandler.SubscribeEvent
+    public void onClientTick(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent event) {
+        if (event.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || SIGNS.isEmpty()) {
+            return;
+        }
+        Minecraft mc = Minecraft.getMinecraft();
+        int[] s = SIGNS.poll();
+        if (mc.theWorld == null) {
+            return;
+        }
+        net.minecraft.tileentity.TileEntity te = mc.theWorld.getTileEntity(s[0], s[1], s[2]);
+        net.minecraft.block.Block b = mc.theWorld.getBlock(s[0], s[1], s[2]);
+        if (te instanceof com.futureold.block.TileModSign && b instanceof com.futureold.block.BlockModSign) {
+            mc.displayGuiScreen(
+                new GuiSignEdit((com.futureold.block.TileModSign) te, (com.futureold.block.BlockModSign) b, s[3] == 1));
+        } else if (--s[4] > 0) {
+            SIGNS.add(s);
+        }
+    }
+
+    @Override
+    public Object shulkerGui(net.minecraft.entity.player.EntityPlayer player,
+        com.futureold.block.BlockShulkerBox.Tile box) {
+        return new ContainerRenders.ShulkerGui(player.inventory, box);
+    }
+
+    @Override
+    public boolean isParticle(net.minecraft.entity.Entity e) {
+        return e instanceof net.minecraft.client.particle.EntityFX;
+    }
+
+    @Override
+    public void smallFlame(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new SmallFlame(world, x, y, z));
+    }
+
+    @Override
+    public void init() {
+        BlockRenderers.register();
+        RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
+        RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
+        RenderingRegistry.registerEntityRenderingHandler(EntityModBoat.class, new RenderModBoat());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, new RenderFlatFrame());
+        DragonHeadRender dragon = new DragonHeadRender();
+        ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);
+        MinecraftForge.EVENT_BUS.register(dragon);
+        MinecraftForge.EVENT_BUS.register(new FrostRender());
+        MinecraftForge.EVENT_BUS.register(new BoatView());
+        WaterView water = new WaterView();
+        MinecraftForge.EVENT_BUS.register(water);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(water);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.TileModSign.class, new SignRender());
+        ContainerRenders.register();
+        MinecraftForgeClient.registerItemRenderer(Items.skull, new SkullItemRender());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new BubbleEffects());
+    }
+
+}

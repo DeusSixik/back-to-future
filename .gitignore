@@ -1,0 +1,25 @@
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+eclipse
+
+# gradle
+build
+.gradle
+
+# runs
+run
+logs
+hs_err_pid*.log
+replay_pid*.log

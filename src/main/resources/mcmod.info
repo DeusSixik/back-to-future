@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Blocks, items, recipes and simple mechanics of Minecraft 26.3 for Minecraft 1.7.10.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "",
+		"updateUrl": "",
+		"authorList": ["Grihail"],
+		"credits": "Textures, sounds and names: Minecraft 26.3 by Mojang",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["unimixins"],
+		"dependencies": ["unimixins"],
+		"dependants": [],
+		"useDependencyInformation": true
+	}]
+}

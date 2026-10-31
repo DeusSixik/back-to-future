@@ -1,0 +1,48 @@
+package com.futureold;
+
+import java.util.Random;
+
+import net.minecraft.world.World;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+/** Set-up of the side, and what only the client does (nothing on the server). */
+public class CommonProxy {
+
+    public void init() {}
+
+    /**
+     * A use of an item on a block that the mod handles on the server: the client cancels its own event, which in
+     * 1.7.10 also keeps the click from the server, so it sends the click itself (the server's event does the work).
+     */
+    public void sendClick(PlayerInteractEvent event) {}
+
+    /** The spore blossom's particles (client). */
+    public void sporeBlossom(World world, int x, int y, int z, Random random) {}
+
+    /** A drop (client): 0 water, 1 lava, 2 crying obsidian's tear. */
+    public void dripKind(World world, double x, double y, double z, int kind) {}
+
+    /** A drop of water or lava hanging from pointed dripstone (client). */
+    public void drip(World world, double x, double y, double z, boolean lava) {}
+
+    /** The trail an eyeblossom sends off when it opens or closes (client). */
+    public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {}
+
+    /** Whether the entity is a particle (client's EntityFX). */
+    public boolean isParticle(net.minecraft.entity.Entity e) {
+        return false;
+    }
+
+    /** Opens the editor of a sign's side (client; the server asked for it). */
+    public void openSignEditor(int x, int y, int z, boolean front) {}
+
+    /** The shulker box's screen (client). */
+    public Object shulkerGui(net.minecraft.entity.player.EntityPlayer player,
+        com.futureold.block.BlockShulkerBox.Tile box) {
+        return null;
+    }
+
+    /** A candle's small flame (client). */
+    public void smallFlame(World world, double x, double y, double z) {}
+
+}

@@ -1,0 +1,190 @@
+package com.futureold.item;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+
+import com.futureold.content.Refs;
+import com.google.gson.Gson;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * The creative tabs of 26.3 (building, colored, natural, functional, redstone blocks, tools, combat, food, ingredients,
+ * spawn eggs) in place of vanilla's ten, with their items in 26.3's order (creative.json, made by
+ * tools/blocks/generate.py from 26.3's CreativeModeTabs). What those lists do not name, of vanilla, this mod or other
+ * mods that use vanilla's tabs, comes after them, in the tab that stands for its old one.
+ */
+public final class CreativeOrder {
+
+    /** Vanilla's tab places taken: all but search (5) and the inventory (11). */
+    private static final int[] PLACES = { 0, 1, 2, 3, 4, 6, 7, 8, 9, 10 };
+
+    private static final class File {
+
+        List<TabFile> tabs;
+    }
+
+    private static final class TabFile {
+
+        String name;
+        String icon;
+        List<String> items;
+    }
+
+    public static Tab[] tabs;
+    private static File file;
+    /** Vanilla's old tabs -> the new tab that takes their items. */
+    private static final Map<CreativeTabs, Integer> OLD = new IdentityHashMap<>();
+    private static List<List<ItemStack>> contents;
+
+    private CreativeOrder() {}
+
+    /** Puts the tabs in place; call in pre-init before items are made. */
+    public static void init() {
+        try (InputStream in = CreativeOrder.class.getResourceAsStream("/assets/futureold/creative.json");
+            Reader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            file = new Gson().fromJson(r, File.class);
+        } catch (java.io.IOException | NullPointerException e) {
+            throw new IllegalStateException("Cannot read creative.json", e);
+        }
+        OLD.put(CreativeTabs.tabBlock, 0);
+        OLD.put(CreativeTabs.tabDecorations, 3);
+        OLD.put(CreativeTabs.tabRedstone, 4);
+        OLD.put(CreativeTabs.tabTransport, 5);
+        OLD.put(CreativeTabs.tabMisc, 5);
+        OLD.put(CreativeTabs.tabTools, 5);
+        OLD.put(CreativeTabs.tabCombat, 6);
+        OLD.put(CreativeTabs.tabFood, 7);
+        OLD.put(CreativeTabs.tabBrewing, 8);
+        OLD.put(CreativeTabs.tabMaterials, 8);
+        tabs = new Tab[PLACES.length];
+        for (int i = 0; i < PLACES.length; i++) {
+            TabFile t = file.tabs.get(i);
+            tabs[i] = new Tab(PLACES[i], i, t.name, t.icon);
+        }
+    }
+
+    /** The tab of the mod's things for the search (their order is the tabs' lists). */
+    public static CreativeTabs modTab() {
+        return tabs[0];
+    }
+
+    private static String key(ItemStack s) {
+        return Item.getIdFromItem(s.getItem()) + ":" + s.getItemDamage();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static synchronized List<List<ItemStack>> contents() {
+        if (contents != null) {
+            return contents;
+        }
+        List<List<ItemStack>> out = new ArrayList<>();
+        Set<String> listed = new HashSet<>();
+        for (TabFile t : file.tabs) {
+            List<ItemStack> list = new ArrayList<>();
+            for (String ref : t.items) {
+                List<ItemStack> add = new ArrayList<>();
+                switch (ref) {
+                    case "@potions":
+                        Items.potionitem.getSubItems(Items.potionitem, CreativeTabs.tabBrewing, add);
+                        break;
+                    case "@enchanted_books":
+                        for (Enchantment e : Enchantment.enchantmentsList) {
+                            if (e != null && e.type != null) {
+                                add.add(
+                                    Items.enchanted_book
+                                        .getEnchantedItemStack(new EnchantmentData(e, e.getMaxLevel())));
+                            }
+                        }
+                        break;
+                    case "@spawn_eggs":
+                        Items.spawn_egg.getSubItems(Items.spawn_egg, CreativeTabs.tabMisc, add);
+                        break;
+                    default:
+                        ItemStack s = Refs.stack(ref, 1);
+                        if (s != null) {
+                            add.add(s);
+                        }
+                        break;
+                }
+                for (ItemStack s : add) {
+                    list.add(s);
+                    if (!s.hasTagCompound()) {
+                        listed.add(key(s));
+                    }
+                }
+            }
+            out.add(list);
+        }
+        // The rest: what the old tabs held (vanilla's, the mod's, other mods' items in vanilla's tabs)
+        for (Object o : Item.itemRegistry) {
+            Item item = (Item) o;
+            CreativeTabs old = item.getCreativeTab();
+            Integer to = old == modTab() ? Integer.valueOf(0) : OLD.get(old);
+            if (to == null || item == Items.enchanted_book || item == Items.potionitem || item == Items.spawn_egg) {
+                continue;
+            }
+            List<ItemStack> subs = new ArrayList<>();
+            item.getSubItems(item, old, subs);
+            for (ItemStack s : subs) {
+                if (s.hasTagCompound() || listed.add(key(s))) {
+                    out.get(to)
+                        .add(s);
+                }
+            }
+        }
+        contents = out;
+        return out;
+    }
+
+    /** One of 26.3's tabs, at the place of a vanilla one. */
+    public static final class Tab extends CreativeTabs {
+
+        private final int number;
+        private final String icon;
+
+        Tab(int place, int number, String label, String icon) {
+            super(place, label);
+            this.number = number;
+            this.icon = icon;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public Item getTabIconItem() {
+            ItemStack s = Refs.stack(this.icon, 1);
+            return s == null ? Items.stick : s.getItem();
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public int func_151243_f() {
+            ItemStack s = Refs.stack(this.icon, 1);
+            return s == null ? 0 : s.getItemDamage();
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        @SuppressWarnings({ "rawtypes", "unchecked" })
+        public void displayAllReleventItems(List list) {
+            list.addAll(contents().get(this.number));
+        }
+    }
+
+}

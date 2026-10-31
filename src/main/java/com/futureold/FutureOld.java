@@ -1,0 +1,105 @@
+package com.futureold;
+
+import net.minecraft.item.Item;
+import net.minecraftforge.common.MinecraftForge;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.futureold.block.BlockDragonHead;
+import com.futureold.block.BlockEvents;
+import com.futureold.block.BlockMilk;
+import com.futureold.block.Copper;
+import com.futureold.block.Drips;
+import com.futureold.block.ModBlocks;
+import com.futureold.block.TileAge;
+import com.futureold.block.WaterEvents;
+import com.futureold.compat.Waterlog;
+import com.futureold.entity.EntityArmorStand;
+import com.futureold.entity.EntityFallingSpike;
+import com.futureold.entity.EntityModBoat;
+import com.futureold.item.CreativeOrder;
+import com.futureold.item.ItemModBoat;
+import com.futureold.item.ModItems;
+import com.futureold.recipe.ModRecipes;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.SidedProxy;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.registry.EntityRegistry;
+import cpw.mods.fml.common.registry.GameRegistry;
+
+/** Blocks, items, recipes and simple mechanics of Minecraft 26.3 in Minecraft 1.7.10. */
+@Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.7.10]")
+public class FutureOld {
+
+    public static final String MOD_ID = Tags.MOD_ID;
+    public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_NAME);
+
+    @Mod.Instance(MOD_ID)
+    public static FutureOld instance;
+
+    @SidedProxy(clientSide = "com.futureold.client.ClientProxy", serverSide = "com.futureold.CommonProxy")
+    public static CommonProxy proxy;
+
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        CreativeOrder.init();
+        ModBlocks.TAB = CreativeOrder.modTab();
+        ModBlocks.register();
+        ModItems.register();
+        BlockMilk.register();
+        com.futureold.block.WaterLook.load();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
+        GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
+        GameRegistry.registerTileEntity(BlockDragonHead.Tile.class, MOD_ID + ":dragon_head");
+        GameRegistry.registerTileEntity(com.futureold.block.TileModSign.class, MOD_ID + ":sign");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockBarrel.Tile.class, MOD_ID + ":barrel");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockCopperChest.Tile.class, MOD_ID + ":copper_chest");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockShulkerBox.Tile.class, MOD_ID + ":shulker_box");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockBanner.Tile.class, MOD_ID + ":banner");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockItemShelf.Tile.class, MOD_ID + ":shelf");
+        GameRegistry
+            .registerTileEntity(com.futureold.block.BlockChiseledBookshelf.Tile.class, MOD_ID + ":chiseled_bookshelf");
+        com.futureold.network.SignNet.register();
+        EntityFallingSpike.register(this);
+        EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
+        EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
+        com.futureold.entity.EntityFlatFrame.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFlatFrame.Placer());
+        ItemModBoat.Replacer boats = new ItemModBoat.Replacer();
+        MinecraftForge.EVENT_BUS.register(boats);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(boats);
+        WaterEvents water = new WaterEvents();
+        MinecraftForge.EVENT_BUS.register(water);
+        Drips drips = new Drips();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(drips);
+        MinecraftForge.EVENT_BUS.register(ModBlocks.get("lava_cauldron"));
+        MinecraftForge.EVENT_BUS.register(new BlockEvents());
+        Copper copper = new Copper();
+        MinecraftForge.EVENT_BUS.register(copper);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(copper);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(water);
+        MinecraftForge.EVENT_BUS.register(ModBlocks.get("powder_snow"));
+        MinecraftForge.EVENT_BUS.register(Item.itemRegistry.getObject(MOD_ID + ":powder_snow_bucket"));
+        proxy.init();
+    }
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        ModRecipes.register();
+        cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
+        Waterlog.register();
+    }
+
+}

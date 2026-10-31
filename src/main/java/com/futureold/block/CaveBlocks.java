@@ -1,0 +1,1056 @@
+package com.futureold.block;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.IGrowable;
+import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.IShearable;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import com.futureold.FutureOld;
+import com.futureold.compat.Waterlog;
+import com.futureold.content.Refs;
+import com.futureold.content.Spec;
+import com.futureold.entity.EntityFallingSpike;
+import com.futureold.item.ModItems;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * The cave blocks of 26.3 that 1.7.10 cannot draw as they are, simplified as in Reverworld 2 (which places them):
+ * spikes, vines and roots are crossed planes, buds and lichen are drawn by the renderers of the client, a block of
+ * lichen lies on one face only. Their metas are their state, as Reverworld 2's BlockTable expects.
+ */
+public final class CaveBlocks {
+
+    /** Render type of the client's renderer of buds (set by the client). */
+    public static int budRenderType;
+
+    private CaveBlocks() {}
+
+    static Block create(Spec.BlockSpec spec) {
+        switch (spec.kind) {
+            case "azalea":
+                return new Azalea(spec);
+            case "leaves":
+                return new Leaves(spec);
+            case "carpet":
+                return new Carpet(spec);
+            case "hanging":
+                return new Plant(spec, true);
+            case "cross":
+                return new Plant(spec, false);
+            case "vines":
+                return new Vines(spec);
+            case "spike":
+                return new Spike(spec);
+            case "bud":
+                return new Bud(spec);
+            case "face":
+                return new BlockGlowLichen(spec, 0);
+            default:
+                throw new IllegalArgumentException("Unknown kind of block: " + spec.kind);
+        }
+    }
+
+    static boolean solidSide(IBlockAccess world, int x, int y, int z, ForgeDirection side) {
+        return world.getBlock(x, y, z)
+            .isSideSolid(world, x, y, z, side);
+    }
+
+    /** A block that holds one of its neighbors: loses itself when {@link #canStay} stops being true. */
+    private interface Supported {
+
+        boolean canStay(World world, int x, int y, int z);
+    }
+
+    static void checkSupport(Block block, Supported s, World world, int x, int y, int z) {
+        if (!s.canStay(world, x, y, z)) {
+            block.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
+            world.setBlockToAir(x, y, z);
+        }
+    }
+
+    /** An azalea bush: leaves on a stem, drawn from its 26.3 model; things stand on the leaves and the stem. */
+    private static final class Azalea extends Block implements BakedModels.Holder {
+
+        private final String name;
+
+        private final List<String> support;
+
+        Azalea(Spec.BlockSpec spec) {
+            super(Material.leaves);
+            this.name = spec.name;
+            this.support = spec.variants.get(0).support;
+            setLightOpacity(1);
+        }
+
+        @Override
+        public String modelName() {
+            return this.name;
+        }
+
+        @Override
+        public int getRenderType() {
+            return BakedModels.renderType;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            BakedModels.registerIcons(register);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return BakedModels.particle(this.name);
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB mask,
+            List<AxisAlignedBB> list, Entity entity) {
+            // 26.3: the leaves (upper half) and the stem
+            add(list, mask, AxisAlignedBB.getBoundingBox(x, y + 0.5D, z, x + 1, y + 1, z + 1));
+            add(list, mask, AxisAlignedBB.getBoundingBox(x + 0.375D, y, z + 0.375D, x + 0.625D, y + 0.5D, z + 0.625D));
+        }
+
+        /** 26.3's supports_azalea: the blocks of supports_vegetation, and clay. */
+        @Override
+        public boolean canBlockStay(World world, int x, int y, int z) {
+            Block below = world.getBlock(x, y - 1, z);
+            int meta = world.getBlockMetadata(x, y - 1, z);
+            for (String ref : this.support) {
+                if (Refs.matches(ref, below, meta)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            return super.canPlaceBlockAt(world, x, y, z) && canBlockStay(world, x, y, z);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            if (!canBlockStay(world, x, y, z)) {
+                dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
+                world.setBlockToAir(x, y, z);
+            }
+        }
+
+        private static void add(List<AxisAlignedBB> list, AxisAlignedBB mask, AxisAlignedBB box) {
+            if (mask.intersectsWith(box)) {
+                list.add(box);
+            }
+        }
+    }
+
+    /** Leaves that never decay; shears take them whole. */
+    private static final class Leaves extends Block implements IShearable {
+
+        @SideOnly(Side.CLIENT)
+        private IIcon icon;
+        private final String texture;
+
+        Leaves(Spec.BlockSpec spec) {
+            super(Material.leaves);
+            this.texture = Variants.sprites(spec.variants.get(0))[0];
+            setLightOpacity(1);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            this.icon = register.registerIcon(FutureOld.MOD_ID + ":" + this.texture);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icon;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
+            return world.getBlock(x, y, z) != this;
+        }
+
+        @Override
+        public Item getItemDropped(int meta, Random random, int fortune) {
+            return null;
+        }
+
+        @Override
+        public boolean isShearable(ItemStack item, IBlockAccess world, int x, int y, int z) {
+            return true;
+        }
+
+        @Override
+        public ArrayList<ItemStack> onSheared(ItemStack item, IBlockAccess world, int x, int y, int z, int fortune) {
+            ArrayList<ItemStack> drops = new ArrayList<>();
+            drops.add(new ItemStack(this));
+            return drops;
+        }
+    }
+
+    /** A layer of moss on the ground: a flat full-width box. */
+    private static final class Carpet extends Block implements Supported {
+
+        @SideOnly(Side.CLIENT)
+        private IIcon icon;
+        private final String texture;
+
+        Carpet(Spec.BlockSpec spec) {
+            super(Material.plants);
+            this.texture = Variants.sprites(spec.variants.get(0))[0];
+            setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.0625F, 1.0F);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            this.icon = register.registerIcon(FutureOld.MOD_ID + ":" + this.texture);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icon;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+            return null;
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            return super.canPlaceBlockAt(world, x, y, z) && canStay(world, x, y, z);
+        }
+
+        @Override
+        public boolean canStay(World world, int x, int y, int z) {
+            return solidSide(world, x, y - 1, z, ForgeDirection.UP);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            checkSupport(this, this, world, x, y, z);
+        }
+    }
+
+    /**
+     * A plant hanging from the ceiling (roots, spore blossom) or standing on the floor: crossed planes, or its 26.3
+     * model (the spore blossom).
+     */
+    private static final class Plant extends Block implements Supported, BakedModels.Holder {
+
+        @SideOnly(Side.CLIENT)
+        private IIcon icon;
+        private final String texture;
+        private final boolean hanging;
+        private final String name;
+        private final boolean model;
+
+        Plant(Spec.BlockSpec spec, boolean hanging) {
+            super(Material.plants);
+            this.texture = Variants.sprites(spec.variants.get(0))[0];
+            this.hanging = hanging;
+            this.name = spec.name;
+            this.model = spec.model;
+            if (this.model) {
+                // The spore blossom's shape in 26.3
+                setBlockBounds(2.0F / 16, 13.0F / 16, 2.0F / 16, 14.0F / 16, 1.0F, 14.0F / 16);
+            } else {
+                setBlockBounds(0.1F, 0.0F, 0.1F, 0.9F, 1.0F, 0.9F);
+            }
+        }
+
+        @Override
+        public String modelName() {
+            return this.name;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+            if (this.model) {
+                FutureOld.proxy.sporeBlossom(world, x, y, z, random);
+            }
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            if (this.model) {
+                BakedModels.registerIcons(register);
+            }
+            this.icon = register.registerIcon(FutureOld.MOD_ID + ":" + this.texture);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icon;
+        }
+
+        @Override
+        public int getRenderType() {
+            return this.model ? BakedModels.renderType : 1;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+            return null;
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            return super.canPlaceBlockAt(world, x, y, z) && canStay(world, x, y, z);
+        }
+
+        @Override
+        public boolean canStay(World world, int x, int y, int z) {
+            return this.hanging ? solidSide(world, x, y + 1, z, ForgeDirection.DOWN)
+                : solidSide(world, x, y - 1, z, ForgeDirection.UP);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            checkSupport(this, this, world, x, y, z);
+        }
+    }
+
+    /**
+     * Cave vines, as 26.3's CaveVinesBlock (the head, the lowest block) and CaveVinesPlantBlock (the body above it):
+     * meta 1 = with glow berries, which shine. A head under which another vine hangs turns into body, a body with no
+     * vine under it into a head. The head grows down on random ticks (chance 0.1, into air, until its age, kept by a
+     * {@link TileAge}, reaches 25), the new head bearing berries at 0.11; bone meal brings berries; using
+     * berries picks them; shears stop the growth. They are climbed like ladders and drop only their berries.
+     */
+    private static final class Vines extends Block implements Supported, IGrowable {
+
+        static final int MAX_AGE = 25;
+
+        @SideOnly(Side.CLIENT)
+        private IIcon[] icons;
+        private final String[] textures;
+        private final boolean head;
+
+        Vines(Spec.BlockSpec spec) {
+            super(Material.plants);
+            this.textures = Variants.sprites(spec.variants.get(0));
+            this.head = spec.name.equals("cave_vines");
+            setTickRandomly(this.head);
+            setBlockBounds(1.0F / 16, 0.0F, 1.0F / 16, 15.0F / 16, 1.0F, 15.0F / 16);
+        }
+
+        private static Block headBlock() {
+            return ModBlocks.get("cave_vines");
+        }
+
+        private static Block bodyBlock() {
+            return ModBlocks.get("cave_vines_plant");
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            this.icons = new IIcon[] { register.registerIcon(FutureOld.MOD_ID + ":" + this.textures[0]),
+                register.registerIcon(FutureOld.MOD_ID + ":" + this.textures[1]) };
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icons[meta & 1];
+        }
+
+        @Override
+        public int getLightValue(IBlockAccess world, int x, int y, int z) {
+            return (world.getBlockMetadata(x, y, z) & 1) != 0 ? 14 : 0;
+        }
+
+        @Override
+        public int getRenderType() {
+            return 1;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+            return null;
+        }
+
+        @Override
+        public boolean isLadder(IBlockAccess world, int x, int y, int z, EntityLivingBase entity) {
+            return true;
+        }
+
+        @Override
+        public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
+            ArrayList<ItemStack> out = new ArrayList<>();
+            if ((meta & 1) != 0) {
+                out.add(ModItems.stack("glow_berries", 1));
+            }
+            return out;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public Item getItem(World world, int x, int y, int z) {
+            return ModItems.stack("glow_berries", 1)
+                .getItem();
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            return super.canPlaceBlockAt(world, x, y, z) && canStay(world, x, y, z);
+        }
+
+        @Override
+        public boolean canStay(World world, int x, int y, int z) {
+            Block above = world.getBlock(x, y + 1, z);
+            return above instanceof Vines || solidSide(world, x, y + 1, z, ForgeDirection.DOWN);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            if (!canStay(world, x, y, z)) {
+                checkSupport(this, this, world, x, y, z);
+                return;
+            }
+            boolean vineBelow = world.getBlock(x, y - 1, z) instanceof Vines;
+            int berries = world.getBlockMetadata(x, y, z) & 1;
+            if (this.head && vineBelow) {
+                world.setBlock(x, y, z, bodyBlock(), berries, 3);
+            } else if (!this.head && !vineBelow) {
+                // A body left at the end becomes a head of age 0, as 26.3's updateHeadAfterConvertedFromBody
+                world.setBlock(x, y, z, headBlock(), berries, 3);
+                TileAge te = TileAge.at(world, x, y, z);
+                if (te != null) {
+                    te.age = 0;
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ growth
+
+        @Override
+        public boolean hasTileEntity(int meta) {
+            return this.head;
+        }
+
+        @Override
+        public TileEntity createTileEntity(World world, int meta) {
+            return this.head ? new TileAge(world.rand.nextInt(MAX_AGE)) : null;
+        }
+
+        @Override
+        public void updateTick(World world, int x, int y, int z, Random random) {
+            if (!this.head || world.isRemote) {
+                return;
+            }
+            TileAge te = TileAge.at(world, x, y, z);
+            int age = te == null ? 0 : te.age;
+            if (age < MAX_AGE && random.nextDouble() < 0.1D && world.isAirBlock(x, y - 1, z)) {
+                world.setBlock(x, y - 1, z, this, random.nextFloat() < 0.11F ? 1 : 0, 3);
+                TileAge below = TileAge.at(world, x, y - 1, z);
+                if (below != null) {
+                    below.age = age + 1;
+                }
+            }
+        }
+
+        @Override
+        public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx,
+            float hy, float hz) {
+            ItemStack held = player.getCurrentEquippedItem();
+            int meta = world.getBlockMetadata(x, y, z);
+            TileAge te = this.head ? TileAge.at(world, x, y, z) : null;
+            if (held != null && held.getItem() == Items.shears && te != null && te.age < MAX_AGE) {
+                // Shears stop the growth
+                if (!world.isRemote) {
+                    te.age = MAX_AGE;
+                    world.playSoundEffect(
+                        x + 0.5D,
+                        y + 0.5D,
+                        z + 0.5D,
+                        FutureOld.MOD_ID + ":block.growing_plant.crop",
+                        1.0F,
+                        1.0F);
+                    held.damageItem(1, player);
+                }
+                return true;
+            }
+            if ((meta & 1) == 0) {
+                return false;
+            }
+            if (!world.isRemote) {
+                dropBlockAsItem(world, x, y, z, ModItems.stack("glow_berries", 1));
+                world.playSoundEffect(
+                    x + 0.5D,
+                    y + 0.5D,
+                    z + 0.5D,
+                    FutureOld.MOD_ID + ":block.cave_vines.pick_berries",
+                    1.0F,
+                    0.8F + world.rand.nextFloat() * 0.4F);
+                world.setBlockMetadataWithNotify(x, y, z, meta & ~1, 3);
+            }
+            return true;
+        }
+
+        /** Bone meal: berries where there are none. */
+        @Override
+        public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
+            return (world.getBlockMetadata(x, y, z) & 1) == 0;
+        }
+
+        @Override
+        public boolean func_149852_a(World world, Random random, int x, int y, int z) {
+            return true;
+        }
+
+        @Override
+        public void func_149853_b(World world, Random random, int x, int y, int z) {
+            world.setBlockMetadataWithNotify(x, y, z, world.getBlockMetadata(x, y, z) | 1, 3);
+        }
+    }
+
+    /**
+     * Pointed dripstone and sulfur spikes: crossed planes whose texture is the profile of the spike. Meta: 8 for a
+     * stalactite (hanging), plus the thickness 0 (tip), 1 (tip merged with the spike from the other side), 2 (frustum),
+     * 3 (middle), 4 (base), which follows the spikes around it as in 26.3. Spikes stack on spikes; their shape, which
+     * entities stand on, narrows towards the tip.
+     */
+    private static final class Spike extends Block implements Supported {
+
+        static final int TIP = 0;
+        static final int TIP_MERGE = 1;
+        static final int FRUSTUM = 2;
+        static final int MIDDLE = 3;
+        static final int DOWN = 8;
+
+        @SideOnly(Side.CLIENT)
+        private IIcon[] icons;
+        private final String[] textures;
+
+        /** Pointed dripstone moves fluids into cauldrons ({@link Drips}); sulfur spikes do not. */
+        private final boolean drips;
+
+        Spike(Spec.BlockSpec spec) {
+            super(Material.rock);
+            this.textures = Variants.sprites(spec.variants.get(0));
+            this.drips = spec.name.equals("pointed_dripstone");
+            setTickRandomly(this.drips);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+            if (this.drips) {
+                Drips.particles(world, x, y, z, this, random);
+            }
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            this.icons = new IIcon[this.textures.length];
+            for (int i = 0; i < this.icons.length; i++) {
+                this.icons[i] = register.registerIcon(FutureOld.MOD_ID + ":" + this.textures[i]);
+            }
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            int index = Math.min(4, meta & 7) + ((meta & DOWN) != 0 ? 5 : 0);
+            return this.icons[Math.min(index, this.icons.length - 1)];
+        }
+
+        @Override
+        public int getRenderType() {
+            return 1;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public int damageDropped(int meta) {
+            return 0;
+        }
+
+        /** 26.3's shapes: a tip is 6 pixels wide (11 high), then 8, 10, and 12 at the base. */
+        @Override
+        public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
+            int meta = world.getBlockMetadata(x, y, z);
+            float r;
+            float lo = 0.0F;
+            float hi = 1.0F;
+            switch (meta & 7) {
+                case TIP:
+                    r = 3.0F;
+                    if ((meta & DOWN) != 0) {
+                        lo = 5.0F / 16;
+                    } else {
+                        hi = 11.0F / 16;
+                    }
+                    break;
+                case TIP_MERGE:
+                    r = 3.0F;
+                    break;
+                case FRUSTUM:
+                    r = 4.0F;
+                    break;
+                case MIDDLE:
+                    r = 5.0F;
+                    break;
+                default:
+                    r = 6.0F;
+                    break;
+            }
+            setBlockBounds((8.0F - r) / 16, lo, (8.0F - r) / 16, (8.0F + r) / 16, hi, (8.0F + r) / 16);
+        }
+
+        @Override
+        public void setBlockBoundsForItemRender() {
+            setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        }
+
+        @Override
+        public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+            setBlockBoundsBasedOnState(world, x, y, z);
+            return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+        }
+
+        @Override
+        public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+            setBlockBoundsBasedOnState(world, x, y, z);
+            return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+        }
+
+        private boolean isSpike(IBlockAccess world, int x, int y, int z, boolean down) {
+            return world.getBlock(x, y, z) == this && ((world.getBlockMetadata(x, y, z) & DOWN) != 0) == down;
+        }
+
+        /** Held from its base: by a solid face, or by a spike pointing the same way. */
+        private boolean supported(IBlockAccess world, int x, int y, int z, boolean down) {
+            int by = down ? y + 1 : y - 1;
+            return isSpike(world, x, by, z, down)
+                || solidSide(world, x, by, z, down ? ForgeDirection.DOWN : ForgeDirection.UP);
+        }
+
+        @Override
+        public void updateTick(World world, int x, int y, int z, Random random) {
+            if (world.isRemote) {
+                return;
+            }
+            if ((world.getBlockMetadata(x, y, z) & DOWN) != 0 && !canStay(world, x, y, z)) {
+                fall(world, x, y, z);
+            } else if (this.drips) {
+                Drips.randomTick(world, x, y, z, this, random);
+            }
+        }
+
+        /**
+         * 26.3's spawnFallingStalactite: the stalactite from here down falls, block by block; its tip hurts what it
+         * lands on, by the length of the stalactite (at least 6) per block fallen.
+         */
+        private void fall(World world, int x, int y, int z) {
+            for (int fy = y; isSpike(world, x, fy, z, true); fy--) {
+                int meta = world.getBlockMetadata(x, fy, z);
+                EntityFallingSpike e = new EntityFallingSpike(world, x, fy, z, this, meta);
+                world.setBlockToAir(x, fy, z);
+                boolean tip = (meta & 7) == TIP || (meta & 7) == TIP_MERGE;
+                if (tip) {
+                    int size = Math.max(1 + y - fy, 6);
+                    e.hurtEntities(size, size);
+                }
+                world.spawnEntityInWorld(e);
+                if (tip) {
+                    break;
+                }
+            }
+        }
+
+        /** Falling on the tip of a stalagmite: as 26.3, the fall counts 2.5 blocks more and twice. */
+        @Override
+        public void onFallenUpon(World world, int x, int y, int z, Entity e, float distance) {
+            if (world.getBlockMetadata(x, y, z) == TIP && e instanceof EntityLivingBase) {
+                int damage = MathHelper.ceiling_float_int((distance + 2.5F - 3.0F) * 2.0F);
+                e.fallDistance = 0.0F;
+                if (damage > 0) {
+                    e.attackEntityFrom(BlockEvents.STALAGMITE, damage);
+                }
+            }
+        }
+
+        /** 26.3's PointedDripstoneBlock.calculateDripstoneThickness. */
+        private int thickness(IBlockAccess world, int x, int y, int z, boolean down, boolean merge) {
+            int ty = down ? y - 1 : y + 1;
+            if (isSpike(world, x, ty, z, !down)) {
+                return merge || (world.getBlockMetadata(x, ty, z) & 7) == TIP_MERGE ? TIP_MERGE : TIP;
+            }
+            if (!isSpike(world, x, ty, z, down)) {
+                return TIP;
+            }
+            int front = world.getBlockMetadata(x, ty, z) & 7;
+            if (front == TIP || front == TIP_MERGE) {
+                return FRUSTUM;
+            }
+            return isSpike(world, x, down ? y + 1 : y - 1, z, down) ? MIDDLE : 4;
+        }
+
+        @Override
+        public boolean canStay(World world, int x, int y, int z) {
+            return supported(world, x, y, z, (world.getBlockMetadata(x, y, z) & DOWN) != 0);
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            return super.canPlaceBlockAt(world, x, y, z)
+                && (supported(world, x, y, z, false) || supported(world, x, y, z, true));
+        }
+
+        @Override
+        public int onBlockPlaced(World world, int x, int y, int z, int side, float hx, float hy, float hz, int meta) {
+            // Hangs when set against a ceiling; set against a wall, stands if it can
+            boolean down = side == 0 || side != 1 && !supported(world, x, y, z, false);
+            if (down && !supported(world, x, y, z, true)) {
+                down = false;
+            }
+            return (down ? DOWN : 0) | thickness(world, x, y, z, down, true);
+        }
+
+        @Override
+        public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
+            // A sneaking player keeps the tips apart, as in 26.3
+            int meta = world.getBlockMetadata(x, y, z);
+            if (placer.isSneaking() && (meta & 7) == TIP_MERGE) {
+                world.setBlockMetadataWithNotify(x, y, z, meta & DOWN | TIP, 2);
+            }
+            reshape(world, x, y, z);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            if (world.isRemote) {
+                return;
+            }
+            int meta = world.getBlockMetadata(x, y, z);
+            if (!canStay(world, x, y, z)) {
+                if ((meta & DOWN) != 0) {
+                    // A stalactite falls on its next tick, as 26.3 schedules it
+                    world.scheduleBlockUpdate(x, y, z, this, 2);
+                } else {
+                    checkSupport(this, this, world, x, y, z);
+                }
+                return;
+            }
+            reshape(world, x, y, z);
+        }
+
+        /**
+         * The thickness of every spike of the column through (x, y, z) at once, from the server only and with no
+         * neighbor updates (a thickness concerns no other block), so the column changes in one go, not block after
+         * block as 1.7.10's chained updates would show it.
+         */
+        private void reshape(World world, int x, int y, int z) {
+            if (world.isRemote) {
+                return;
+            }
+            int lo = y;
+            int hi = y;
+            while (hi - y < 64 && world.getBlock(x, hi + 1, z) == this) {
+                hi++;
+            }
+            while (y - lo < 64 && world.getBlock(x, lo - 1, z) == this) {
+                lo--;
+            }
+            // A thickness follows the next spike towards the tip: a few passes settle the column
+            for (int pass = 0; pass < 4; pass++) {
+                boolean changed = false;
+                for (int yy = lo; yy <= hi; yy++) {
+                    int meta = world.getBlockMetadata(x, yy, z);
+                    int t = thickness(world, x, yy, z, (meta & DOWN) != 0, (meta & 7) == TIP_MERGE);
+                    if (t != (meta & 7)) {
+                        world.setBlockMetadataWithNotify(x, yy, z, meta & DOWN | t, 2);
+                        changed = true;
+                    }
+                }
+                if (!changed) {
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * 26.3's BuddingAmethystBlock.randomTick: one time in 5, a bud starts on a random face (in air, or in a water
+     * source when the Waterlogging mod can hold it), or the bud there pointing away grows a size.
+     */
+    static void growBud(World world, int x, int y, int z, Random random) {
+        if (random.nextInt(5) != 0) {
+            return;
+        }
+        int face = random.nextInt(6);
+        ForgeDirection d = ForgeDirection.getOrientation(face);
+        int bx = x + d.offsetX;
+        int by = y + d.offsetY;
+        int bz = z + d.offsetZ;
+        Block b = world.getBlock(bx, by, bz);
+        int meta = world.getBlockMetadata(bx, by, bz);
+        String[] sizes = { "small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster" };
+        Block next = null;
+        boolean water = false;
+        if (b.isAir(world, bx, by, bz)) {
+            next = ModBlocks.get(sizes[0]);
+        } else if (b == Blocks.water && meta == 0) {
+            if (!Waterlog.LOADED) {
+                return;
+            }
+            next = ModBlocks.get(sizes[0]);
+            water = true;
+        } else if (meta == face) {
+            for (int i = 0; i < 3; i++) {
+                if (b == ModBlocks.get(sizes[i])) {
+                    next = ModBlocks.get(sizes[i + 1]);
+                    water = Waterlog.LOADED && Waterlog.isWaterlogged(world, bx, by, bz);
+                }
+            }
+        }
+        if (next != null) {
+            world.setBlock(bx, by, bz, next, face, 3);
+            if (water) {
+                Waterlog.setWaterlogged(world, bx, by, bz);
+            }
+        }
+    }
+
+    /** An amethyst bud or cluster growing out of a block: meta is the side it points to; drawn by the client. */
+    private static final class Bud extends Block implements Supported {
+
+        @SideOnly(Side.CLIENT)
+        private IIcon icon;
+        private final String texture;
+        /** 26.3's height and inset of the shape, in pixels. */
+        private final float height;
+        private final float inset;
+
+        private final Variants variants;
+        private final boolean cluster;
+
+        Bud(Spec.BlockSpec spec) {
+            super(Material.glass);
+            this.variants = new Variants(spec);
+            this.cluster = "cluster".equals(spec.variants.get(0).special);
+            this.texture = Variants.sprites(spec.variants.get(0))[0];
+            String id = spec.variants.get(0).id;
+            this.height = id.startsWith("small") ? 3 : id.startsWith("medium") ? 4 : id.startsWith("large") ? 5 : 7;
+            this.inset = id.startsWith("small") ? 4 : 3;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            this.icon = register.registerIcon(FutureOld.MOD_ID + ":" + this.texture);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icon;
+        }
+
+        @Override
+        public int getRenderType() {
+            return budRenderType;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        @Override
+        public boolean renderAsNormalBlock() {
+            return false;
+        }
+
+        @Override
+        public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+            setBlockBoundsBasedOnState(world, x, y, z);
+            return super.getCollisionBoundingBoxFromPool(world, x, y, z);
+        }
+
+        @Override
+        public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+            setBlockBoundsBasedOnState(world, x, y, z);
+            return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+        }
+
+        @Override
+        public void setBlockBoundsForItemRender() {
+            setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        }
+
+        @Override
+        public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
+            float lo = this.inset / 16;
+            float hi = 1.0F - lo;
+            float h = this.height / 16;
+            switch (world.getBlockMetadata(x, y, z) % 6) {
+                case 0:
+                    setBlockBounds(lo, 1.0F - h, lo, hi, 1.0F, hi);
+                    break;
+                case 1:
+                    setBlockBounds(lo, 0.0F, lo, hi, h, hi);
+                    break;
+                case 2:
+                    setBlockBounds(lo, lo, 1.0F - h, hi, hi, 1.0F);
+                    break;
+                case 3:
+                    setBlockBounds(lo, lo, 0.0F, hi, hi, h);
+                    break;
+                case 4:
+                    setBlockBounds(1.0F - h, lo, lo, 1.0F, hi, hi);
+                    break;
+                default:
+                    setBlockBounds(0.0F, lo, lo, h, hi, hi);
+                    break;
+            }
+        }
+
+        /** 26.3: only silk touch takes a bud; a cluster gives 4 shards to a pickaxe (with fortune), else 2. */
+        @Override
+        public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
+            if (!this.cluster) {
+                return new ArrayList<>();
+            }
+            EntityPlayer player = this.harvesters.get();
+            ItemStack tool = player == null ? null : player.getCurrentEquippedItem();
+            if (tool != null && tool.getItem()
+                .getHarvestLevel(tool, "pickaxe") >= 0) {
+                return this.variants.drops(this, meta, fortune, world.rand);
+            }
+            ArrayList<ItemStack> out = new ArrayList<>();
+            out.add(ModItems.stack("amethyst_shard", 2));
+            return out;
+        }
+
+        @Override
+        public boolean canSilkHarvest(World world, EntityPlayer player, int x, int y, int z, int meta) {
+            return this.variants.get(meta).silk;
+        }
+
+        @Override
+        public int damageDropped(int meta) {
+            return 0;
+        }
+
+        @Override
+        public int onBlockPlaced(World world, int x, int y, int z, int side, float hx, float hy, float hz, int meta) {
+            return side;
+        }
+
+        @Override
+        public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+            if (!super.canPlaceBlockAt(world, x, y, z)) {
+                return false;
+            }
+            for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
+                if (solidSide(world, x - d.offsetX, y - d.offsetY, z - d.offsetZ, d)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canStay(World world, int x, int y, int z) {
+            ForgeDirection d = ForgeDirection.getOrientation(world.getBlockMetadata(x, y, z) % 6);
+            return solidSide(world, x - d.offsetX, y - d.offsetY, z - d.offsetZ, d);
+        }
+
+        @Override
+        public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+            checkSupport(this, this, world, x, y, z);
+        }
+    }
+
+}

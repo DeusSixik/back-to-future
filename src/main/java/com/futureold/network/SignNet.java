@@ -1,0 +1,201 @@
+package com.futureold.network;
+
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ChatAllowedCharacters;
+import net.minecraft.util.EnumChatFormatting;
+
+import com.futureold.FutureOld;
+import com.futureold.block.TileModSign;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import cpw.mods.fml.common.network.ByteBufUtils;
+import cpw.mods.fml.common.network.NetworkRegistry;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+import cpw.mods.fml.relauncher.Side;
+import io.netty.buffer.ByteBuf;
+
+/**
+ * The signs' text over the network: the server opens a side's editor on a client, the client sends the text back.
+ * Vanilla's own sign packet would cut lines to 15 characters; 26.3 limits them by width (90 or 60 pixels), which the
+ * editor checks. The messages arrive on the network thread: their work is done on the next tick.
+ */
+public final class SignNet {
+
+    /** A line's length at most: what fits 90 pixels of the narrowest letters. */
+    private static final int MAX_LINE = 90;
+
+    private static SimpleNetworkWrapper net;
+    private static final Queue<Runnable> SERVER = new ConcurrentLinkedQueue<>();
+
+    private SignNet() {}
+
+    public static void register() {
+        net = NetworkRegistry.INSTANCE.newSimpleChannel(FutureOld.MOD_ID);
+        net.registerMessage(OpenHandler.class, Open.class, 0, Side.CLIENT);
+        net.registerMessage(EditHandler.class, Edit.class, 1, Side.SERVER);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new SignNet.Ticks());
+    }
+
+    /** Opens the editor of a sign's side on the player's client (server). */
+    public static void openEditor(EntityPlayer player, int x, int y, int z, boolean front) {
+        if (player instanceof EntityPlayerMP) {
+            net.sendTo(new Open(x, y, z, front), (EntityPlayerMP) player);
+        }
+    }
+
+    /** Sends the text of the side being edited (client). */
+    public static void sendText(int x, int y, int z, boolean front, String[] lines) {
+        net.sendToServer(new Edit(x, y, z, front, lines));
+    }
+
+    public static final class Ticks {
+
+        @SubscribeEvent
+        public void onServerTick(TickEvent.ServerTickEvent event) {
+            if (event.phase == TickEvent.Phase.END) {
+                for (Runnable r; (r = SERVER.poll()) != null;) {
+                    r.run();
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ server -> client: open the editor
+
+    public static final class Open implements IMessage {
+
+        int x;
+        int y;
+        int z;
+        boolean front;
+
+        public Open() {}
+
+        Open(int x, int y, int z, boolean front) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.front = front;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.x = buf.readInt();
+            this.y = buf.readInt();
+            this.z = buf.readInt();
+            this.front = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.x);
+            buf.writeInt(this.y);
+            buf.writeInt(this.z);
+            buf.writeBoolean(this.front);
+        }
+    }
+
+    public static final class OpenHandler implements IMessageHandler<Open, IMessage> {
+
+        @Override
+        public IMessage onMessage(Open m, MessageContext ctx) {
+            FutureOld.proxy.openSignEditor(m.x, m.y, m.z, m.front);
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------------ client -> server: the text
+
+    public static final class Edit implements IMessage {
+
+        int x;
+        int y;
+        int z;
+        boolean front;
+        String[] lines = new String[4];
+
+        public Edit() {}
+
+        Edit(int x, int y, int z, boolean front, String[] lines) {
+            this(x, y, z, front);
+            this.lines = lines;
+        }
+
+        private Edit(int x, int y, int z, boolean front) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.front = front;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.x = buf.readInt();
+            this.y = buf.readInt();
+            this.z = buf.readInt();
+            this.front = buf.readBoolean();
+            for (int i = 0; i < 4; i++) {
+                this.lines[i] = ByteBufUtils.readUTF8String(buf);
+            }
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.x);
+            buf.writeInt(this.y);
+            buf.writeInt(this.z);
+            buf.writeBoolean(this.front);
+            for (int i = 0; i < 4; i++) {
+                ByteBufUtils.writeUTF8String(buf, this.lines[i] == null ? "" : this.lines[i]);
+            }
+        }
+    }
+
+    public static final class EditHandler implements IMessageHandler<Edit, IMessage> {
+
+        @Override
+        public IMessage onMessage(Edit m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> apply(player, m));
+            return null;
+        }
+    }
+
+    /** Only the player the sign was opened for, near it, on an unwaxed sign; plain text only. */
+    private static void apply(EntityPlayerMP player, Edit m) {
+        TileEntity te = player.worldObj.getTileEntity(m.x, m.y, m.z);
+        if (!(te instanceof TileModSign)) {
+            return;
+        }
+        TileModSign sign = (TileModSign) te;
+        if (sign.editor != player || sign.waxed || player.getDistanceSq(m.x + 0.5D, m.y + 0.5D, m.z + 0.5D) > 64.0D) {
+            return;
+        }
+        TileModSign.Side side = sign.side(m.front);
+        for (int i = 0; i < 4; i++) {
+            String plain = EnumChatFormatting.getTextWithoutFormattingCodes(m.lines[i]);
+            StringBuilder b = new StringBuilder();
+            for (char c : plain.toCharArray()) {
+                if (ChatAllowedCharacters.isAllowedCharacter(c) && b.length() < MAX_LINE) {
+                    b.append(c);
+                }
+            }
+            side.lines[i] = b.toString();
+        }
+        sign.editor = null;
+        sign.changed();
+    }
+
+}

@@ -1,0 +1,55 @@
+package com.futureold.block;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+
+import com.futureold.content.Refs;
+
+/** A coral fan: on a top face the fan itself, against a side its fan on a wall (26.3's StandingAndWallBlockItem). */
+public class ItemCoralFan extends ItemBlockVariants {
+
+    /** Clicked side (north, south, west, east) -> the wall fan's facing (south 0, west 1, north 2, east 3). */
+    private static final int[] FACING_OF_SIDE = { -1, -1, 2, 0, 1, 3 };
+
+    public ItemCoralFan(Block block) {
+        super(block);
+    }
+
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx,
+        float hy, float hz) {
+        if (side == 0) {
+            return false;
+        }
+        if (side == 1 || world.getBlock(x, y, z)
+            .isReplaceable(world, x, y, z)) {
+            return super.onItemUse(stack, player, world, x, y, z, side, hx, hy, hz);
+        }
+        String wallRef = ((ModBlocks.HasVariants) this.field_150939_a).variants()
+            .get(stack.getItemDamage()).wall;
+        BlockCoral wall = (BlockCoral) Refs.block(wallRef);
+        int meta = wall.variants()
+            .withVariant(Refs.meta(wallRef), FACING_OF_SIDE[side]);
+        x += side == 4 ? -1 : side == 5 ? 1 : 0;
+        z += side == 2 ? -1 : side == 3 ? 1 : 0;
+        if (!player.canPlayerEdit(x, y, z, side, stack) || !world.getBlock(x, y, z)
+            .isReplaceable(world, x, y, z) || !wall.supported(world, x, y, z, meta)) {
+            return false;
+        }
+        if (!world.isRemote) {
+            world.setBlock(x, y, z, wall, meta, 3);
+        }
+        world.playSoundEffect(
+            x + 0.5D,
+            y + 0.5D,
+            z + 0.5D,
+            wall.stepSound.func_150496_b(),
+            (wall.stepSound.getVolume() + 1.0F) / 2.0F,
+            wall.stepSound.getPitch() * 0.8F);
+        stack.stackSize--;
+        return true;
+    }
+
+}

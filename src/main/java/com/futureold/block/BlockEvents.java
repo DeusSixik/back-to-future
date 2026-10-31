@@ -1,0 +1,166 @@
+package com.futureold.block;
+
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockGrass;
+import net.minecraft.block.IGrowable;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.boss.EntityWither;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.Facing;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+import com.futureold.FutureOld;
+import com.futureold.compat.Waterlog;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/** Behaviors of the mod's blocks that need a hook of their own. */
+public final class BlockEvents {
+
+    /** 26.3's hot floor: a fire damage, so fire resistance keeps it off. */
+    public static final DamageSource HOT_FLOOR = new DamageSource("hotFloor").setFireDamage();
+    /** 26.3's stalagmite: falling on the tip of one. */
+    public static final DamageSource STALAGMITE = new DamageSource("stalagmite");
+
+    /**
+     * Magma blocks burn what stands on them, every tick as in 26.3 (Block.onEntityWalking comes only with step
+     * sounds), unless it sneaks or does not burn.
+     */
+    @SubscribeEvent
+    public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
+        EntityLivingBase e = event.entityLiving;
+        if (e.worldObj.isRemote || !e.onGround || e.isSneaking() || e.isImmuneToFire()) {
+            return;
+        }
+        int x = MathHelper.floor_double(e.posX);
+        int y = MathHelper.floor_double(e.boundingBox.minY - 0.05D);
+        int z = MathHelper.floor_double(e.posZ);
+        Block b = e.worldObj.getBlock(x, y, z);
+        if (b instanceof BlockCube && ((BlockCube) b).isMagma(e.worldObj.getBlockMetadata(x, y, z))) {
+            e.attackEntityFrom(HOT_FLOOR, 1.0F);
+        }
+    }
+
+    /**
+     * 26.3's createWitherRose: what the wither kills (players too) leaves a wither rose where it died, or drops one
+     * when it cannot be put there or mob griefing is off.
+     */
+    @SubscribeEvent
+    public void onDeath(LivingDeathEvent event) {
+        EntityLivingBase e = event.entityLiving;
+        World world = e.worldObj;
+        Entity killer = event.source.getEntity();
+        if (world.isRemote || !(killer instanceof EntityWither || e.func_94060_bK() instanceof EntityWither)) {
+            return;
+        }
+        Block rose = ModBlocks.get("wither_rose");
+        int meta = ModBlocks.metaOf("wither_rose");
+        int x = MathHelper.floor_double(e.posX);
+        int y = MathHelper.floor_double(e.posY);
+        int z = MathHelper.floor_double(e.posZ);
+        if (world.getGameRules()
+            .getGameRuleBooleanValue("mobGriefing") && world.isAirBlock(x, y, z)
+            && ((BlockModPlant) rose).canReplace(world, x, y, z, 1, new ItemStack(rose, 1, meta))) {
+            world.setBlock(x, y, z, rose, meta, 3);
+            return;
+        }
+        EntityItem item = new EntityItem(
+            world,
+            e.posX,
+            e.posY,
+            e.posZ,
+            new ItemStack(Item.getItemFromBlock(rose), 1, meta));
+        item.delayBeforeCanPickup = 10;
+        world.spawnEntityInWorld(item);
+    }
+
+    /**
+     * 26.3's BoneMealItem.growWaterPlant: bone meal on a solid face that looks into a water source grows seagrass
+     * around it, 128 tries each a random walk of up to 8 steps that stops at a full block; a try lands where seagrass
+     * can live (a source on a solid top that is not magma), or 1 time in 10 makes tall seagrass of seagrass already
+     * there. A plant that takes bone meal itself is left to it (grass under water does not: 26.3 wants air above it).
+     * 1.7.10 has no warm ocean, so no corals. Seagrass needs the Waterlogging mod.
+     */
+    @SubscribeEvent
+    public void onBoneMeal(PlayerInteractEvent event) {
+        EntityPlayer player = event.entityPlayer;
+        ItemStack held = player.getCurrentEquippedItem();
+        World world = event.world;
+        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || !Waterlog.LOADED
+            || held == null
+            || held.getItem() != Items.dye
+            || held.getItemDamage() != 15) {
+            return;
+        }
+        int x = event.x;
+        int y = event.y;
+        int z = event.z;
+        Block clicked = world.getBlock(x, y, z);
+        if (clicked instanceof IGrowable && !(clicked instanceof BlockGrass && !world.isAirBlock(x, y + 1, z))
+            && ((IGrowable) clicked).func_149851_a(world, x, y, z, world.isRemote)) {
+            return;
+        }
+        int face = event.face;
+        int wx = x + Facing.offsetsXForSide[face];
+        int wy = y + Facing.offsetsYForSide[face];
+        int wz = z + Facing.offsetsZForSide[face];
+        if (!clicked.isSideSolid(world, x, y, z, ForgeDirection.getOrientation(face))
+            || !Water.isSource(world, wx, wy, wz)) {
+            return;
+        }
+        event.setCanceled(true);
+        if (world.isRemote) {
+            FutureOld.proxy.sendClick(event);
+            return;
+        }
+        Block seagrass = ModBlocks.get("seagrass");
+        Random r = world.rand;
+        for (int i = 0; i < 128; i++) {
+            int px = wx;
+            int py = wy;
+            int pz = wz;
+            boolean blocked = false;
+            for (int j = 0; j < i / 16; j++) {
+                px += r.nextInt(3) - 1;
+                py += (r.nextInt(3) - 1) * r.nextInt(3) / 2;
+                pz += r.nextInt(3) - 1;
+                if (world.getBlock(px, py, pz)
+                    .isNormalCube(world, px, py, pz)) {
+                    blocked = true;
+                    break;
+                }
+            }
+            if (blocked || !seagrass.canPlaceBlockAt(world, px, py, pz)) {
+                // Seagrass already there: tall seagrass, now and then
+                if (!blocked && world.getBlock(px, py, pz) == seagrass
+                    && ((IGrowable) seagrass).func_149851_a(world, px, py, pz, false)
+                    && r.nextInt(10) == 0) {
+                    ((IGrowable) seagrass).func_149853_b(world, r, px, py, pz);
+                }
+                continue;
+            }
+            world.setBlock(px, py, pz, seagrass, 0, 3);
+            if (!Waterlog.isWaterlogged(world, px, py, pz)) {
+                Waterlog.setWaterlogged(world, px, py, pz);
+            }
+        }
+        world.playAuxSFX(2005, wx, wy, wz, 0);
+        if (!player.capabilities.isCreativeMode) {
+            held.stackSize--;
+        }
+    }
+
+}

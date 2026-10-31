@@ -1,0 +1,11 @@
+// Зависимости Future to Old Versions.
+
+dependencies {
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // Waterlogging (soft dependency): its API only, all calls in compat/Waterlog
+    compileOnly(files("libs/waterlogging-1.0.0-api.jar"))
+
+    // Angelica's API: ThreadSafeISBRH (an annotation, ignored when Angelica is absent)
+    compileOnly('com.github.GTNewHorizons:Angelica:2.2.35:api') { transitive = false }
+}

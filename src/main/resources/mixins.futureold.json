@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "com.futureold.mixins",
+  "refmap": "mixins.futureold.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "early.MixinBlockFence",
+    "early.MixinBlockFenceGate",
+    "early.MixinBlockPane",
+    "early.MixinBlockWall",
+    "early.MixinEntity",
+    "early.MixinEntityLivingBase",
+    "early.MixinItemSign",
+    "early.MixinItemBed",
+    "early.MixinItemDoor",
+    "early.MixinEntityItemFrame",
+    "early.MixinBlockSponge"
+  ],
+  "client": [
+    "early.client.MixinRenderBlocks"
+  ],
+  "server": []
+}
