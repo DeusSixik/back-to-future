@@ -1,6 +1,33 @@
 {
  "blocks": [
   {
+   "name": "acacia_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "acacia_button",
+     "tex": [
+      "acacia_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "acacia_door",
    "kind": "door",
    "material": "wood",
@@ -315,6 +342,33 @@
       "futureold:bamboo_sapling:0",
       "minecraft:gravel:0"
      ]
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
+   "name": "bamboo_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "futureold:bamboo_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bamboo_button",
+     "tex": [
+      "bamboo_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "bamboo_wood_button"
     }
    ],
    "fire": [
@@ -663,6 +717,33 @@
     }
    ],
    "water": true,
+   "model": true
+  },
+  {
+   "name": "birch_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "birch_button",
+     "tex": [
+      "birch_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
    "model": true
   },
   {
@@ -1663,6 +1744,33 @@
    ]
   },
   {
+   "name": "cherry_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "futureold:cherry_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_button",
+     "tex": [
+      "cherry_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "cherry_wood_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "cherry_door",
    "kind": "door",
    "material": "wood",
@@ -2510,6 +2618,29 @@
     }
    ],
    "water": true,
+   "model": true
+  },
+  {
+   "name": "crimson_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "futureold:nether_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "crimson_button",
+     "tex": [
+      "crimson_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "nether_wood_button"
+    }
+   ],
    "model": true
   },
   {
@@ -6144,6 +6275,33 @@
    "water": true
   },
   {
+   "name": "dark_oak_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dark_oak_button",
+     "tex": [
+      "dark_oak_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "dark_oak_door",
    "kind": "door",
    "material": "wood",
@@ -8507,6 +8665,33 @@
    "model": true
   },
   {
+   "name": "jungle_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "jungle_button",
+     "tex": [
+      "jungle_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "jungle_door",
    "kind": "door",
    "material": "wood",
@@ -9327,6 +9512,33 @@
    "water": true
   },
   {
+   "name": "mangrove_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_button",
+     "tex": [
+      "mangrove_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "mangrove_door",
    "kind": "door",
    "material": "wood",
@@ -9664,6 +9876,34 @@
    "water": true
   },
   {
+   "name": "oak_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "oak_button",
+     "tex": [
+      "oak_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button",
+     "drop": "none"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "oak_hanging_sign",
    "kind": "hanging_sign",
    "material": "wood",
@@ -9986,6 +10226,33 @@
      "light": 0
     }
    ]
+  },
+  {
+   "name": "pale_oak_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_button",
+     "tex": [
+      "pale_oak_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
   },
   {
    "name": "pale_oak_door",
@@ -11638,6 +11905,29 @@
    "water": true
   },
   {
+   "name": "polished_blackstone_button",
+   "kind": "button",
+   "material": "rock_soft",
+   "sound": "stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "polished_blackstone_button",
+     "tex": [
+      "polished_blackstone"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "stone_button"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "polished_blackstone_stairs",
    "kind": "stairs",
    "material": "rock",
@@ -11804,6 +12094,33 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "poplar_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "poplar_button",
+     "tex": [
+      "poplar_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
   },
   {
    "name": "poplar_door",
@@ -14353,6 +14670,33 @@
    "model": true
   },
   {
+   "name": "spruce_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spruce_button",
+     "tex": [
+      "spruce_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "wooden_button"
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "spruce_door",
    "kind": "door",
    "material": "wood",
@@ -14513,6 +14857,30 @@
    "fire": [
     5,
     20
+   ],
+   "model": true
+  },
+  {
+   "name": "stone_button",
+   "kind": "button",
+   "material": "rock_soft",
+   "sound": "stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "stone_button",
+     "tex": [
+      "stone"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "stone_button",
+     "drop": "none"
+    }
    ],
    "model": true
   },
@@ -16216,6 +16584,29 @@
    "fire": [
     5,
     20
+   ],
+   "model": true
+  },
+  {
+   "name": "warped_button",
+   "kind": "button",
+   "material": "wood",
+   "sound": "futureold:nether_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "warped_button",
+     "tex": [
+      "warped_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "special": "nether_wood_button"
+    }
    ],
    "model": true
   },

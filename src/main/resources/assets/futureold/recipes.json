@@ -6213,6 +6213,13 @@
  "shapeless": [
   {
    "ingredients": [
+    "minecraft:planks:4"
+   ],
+   "result": "futureold:acacia_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:acacia_boat:0"
    ],
@@ -6244,6 +6251,13 @@
   },
   {
    "ingredients": [
+    "futureold:cube_3:1"
+   ],
+   "result": "futureold:bamboo_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:bamboo_raft:0"
    ],
@@ -6256,6 +6270,13 @@
    ],
    "result": "futureold:cube_3:1",
    "count": 2
+  },
+  {
+   "ingredients": [
+    "minecraft:planks:2"
+   ],
+   "result": "futureold:birch_button:0",
+   "count": 1
   },
   {
    "ingredients": [
@@ -6351,6 +6372,13 @@
   },
   {
    "ingredients": [
+    "futureold:cube_7:0"
+   ],
+   "result": "futureold:cherry_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:cherry_boat:0"
    ],
@@ -6387,6 +6415,13 @@
   },
   {
    "ingredients": [
+    "futureold:cube_21:0"
+   ],
+   "result": "futureold:crimson_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "ore:futureold:crimson_stems"
    ],
    "result": "futureold:cube_21:0",
@@ -6414,6 +6449,13 @@
    ],
    "result": "futureold:falling_0:3",
    "count": 8
+  },
+  {
+   "ingredients": [
+    "minecraft:planks:5"
+   ],
+   "result": "futureold:dark_oak_button:0",
+   "count": 1
   },
   {
    "ingredients": [
@@ -6877,6 +6919,13 @@
   },
   {
    "ingredients": [
+    "minecraft:planks:3"
+   ],
+   "result": "futureold:jungle_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:jungle_boat:0"
    ],
@@ -6974,6 +7023,13 @@
    ],
    "result": "futureold:falling_0:9",
    "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:cube_28:0"
+   ],
+   "result": "futureold:mangrove_button:0",
+   "count": 1
   },
   {
    "ingredients": [
@@ -7075,6 +7131,13 @@
   },
   {
    "ingredients": [
+    "futureold:cube_28:1"
+   ],
+   "result": "futureold:pale_oak_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:pale_oak_boat:0"
    ],
@@ -7110,6 +7173,20 @@
    ],
    "result": "futureold:falling_0:11",
    "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:cube_22:14"
+   ],
+   "result": "futureold:polished_blackstone_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_28:2"
+   ],
+   "result": "futureold:poplar_button:0",
+   "count": 1
   },
   {
    "ingredients": [
@@ -7225,10 +7302,24 @@
   },
   {
    "ingredients": [
+    "minecraft:planks:1"
+   ],
+   "result": "futureold:spruce_button:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:chest:0",
     "futureold:spruce_boat:0"
    ],
    "result": "futureold:spruce_chest_boat:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:cube_21:1"
+   ],
+   "result": "futureold:warped_button:0",
    "count": 1
   },
   {

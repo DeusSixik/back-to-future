@@ -69,6 +69,7 @@ public class FutureOld {
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFlatFrame.Placer());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockModButton.Placer());
         ItemModBoat.Replacer boats = new ItemModBoat.Replacer();
         MinecraftForge.EVENT_BUS.register(boats);
         FMLCommonHandler.instance()

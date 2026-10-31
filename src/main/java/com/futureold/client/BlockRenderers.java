@@ -550,7 +550,9 @@ final class BlockRenderers {
             String name = ((BakedModels.Holder) block).modelName();
             org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
             t.startDrawingQuads();
-            for (float[] q : BakedModels.quads(name, metadata)) {
+            // An item model of its own (a button's), or the block's at the item's meta
+            float[][] item = BakedModels.quads(name, "item");
+            for (float[] q : item.length > 0 ? item : BakedModels.quads(name, metadata)) {
                 // The item is lit by GL from the normals
                 int shade = q[2] < 0 ? 1 : (int) q[2];
                 t.setNormal(

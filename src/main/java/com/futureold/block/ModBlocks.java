@@ -333,6 +333,8 @@ public final class ModBlocks {
                 return new BlockSmallDripleaf(spec, m);
             case "big_dripleaf":
                 return new BlockBigDripleaf(spec, m);
+            case "button":
+                return new BlockModButton(spec, m);
             default:
                 return CaveBlocks.create(spec);
         }
@@ -384,7 +386,10 @@ public final class ModBlocks {
                 return true;
             default:
                 return spec.name.equals("kelp_plant") || spec.name.equals("dragon_wall_head")
-                    || spec.name.equals("big_dripleaf_stem");
+                    || spec.name.equals("big_dripleaf_stem")
+                    // Vanilla's items are theirs
+                    || spec.name.equals("oak_button")
+                    || spec.name.equals("stone_button");
         }
     }
 

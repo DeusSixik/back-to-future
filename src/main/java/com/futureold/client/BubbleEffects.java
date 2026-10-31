@@ -24,6 +24,10 @@ public final class BubbleEffects {
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private final Random random = new Random();
+    /** 26.3's BubbleColumnAmbientSoundHandler: in a column the tick before, and the first tick of a world. */
+    private boolean wasInColumn;
+    private boolean firstTick = true;
+    private World lastWorld;
 
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
@@ -35,6 +39,7 @@ public final class BubbleEffects {
         if (p.isInWater()) {
             WaterEvents.push(p);
         }
+        enterSound(world, p);
         int px = MathHelper.floor_double(p.posX);
         int py = MathHelper.floor_double(p.posY);
         int pz = MathHelper.floor_double(p.posZ);
@@ -46,6 +51,43 @@ public final class BubbleEffects {
                 animate(world, x, y, z);
             }
         }
+    }
+
+    /** Going into a column: a sound of its kind, once (none for the spectator, at a world's first tick). */
+    private void enterSound(World world, EntityPlayer p) {
+        if (world != this.lastWorld) {
+            this.lastWorld = world;
+            this.firstTick = true;
+        }
+        // 26.3's box: the player's, 0.4 shorter at the top and the bottom
+        int c = 0;
+        int y0 = MathHelper.floor_double(p.boundingBox.minY + 0.4D + 1.0E-6D);
+        int y1 = MathHelper.floor_double(p.boundingBox.maxY - 0.4D - 1.0E-6D);
+        int x0 = MathHelper.floor_double(p.boundingBox.minX + 1.0E-6D);
+        int x1 = MathHelper.floor_double(p.boundingBox.maxX - 1.0E-6D);
+        int z0 = MathHelper.floor_double(p.boundingBox.minZ + 1.0E-6D);
+        int z1 = MathHelper.floor_double(p.boundingBox.maxZ - 1.0E-6D);
+        for (int x = x0; x <= x1 && c == 0; x++) {
+            for (int y = y0; y <= y1 && c == 0; y++) {
+                for (int z = z0; z <= z1 && c == 0; z++) {
+                    if (Water.isSource(world, x, y, z)) {
+                        c = WaterEvents.column(world, x, y, z);
+                    }
+                }
+            }
+        }
+        if (c != 0 && !this.wasInColumn && !this.firstTick) {
+            world.playSound(
+                p.posX,
+                p.posY,
+                p.posZ,
+                FutureOld.MOD_ID + ":block.bubble_column." + (c < 0 ? "whirlpool_inside" : "upwards_inside"),
+                1.0F,
+                1.0F,
+                false);
+        }
+        this.wasInColumn = c != 0;
+        this.firstTick = false;
     }
 
     private void animate(World world, int x, int y, int z) {
