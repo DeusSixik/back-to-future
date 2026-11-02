@@ -72,6 +72,32 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
         return (meta & LIT) != 0;
     }
 
+    /** 26.3's CampfireBlock.isLitCampfire, at a place. */
+    public static boolean isLit(IBlockAccess world, int x, int y, int z) {
+        return world.getBlock(x, y, z) instanceof BlockCampfire && lit(world.getBlockMetadata(x, y, z));
+    }
+
+    /**
+     * 26.3's isSmokeyPos: a lit campfire up to 5 below, its smoke rising through what does not fill the middle of the
+     * block (a post 4 pixels wide), or right under the first block that does.
+     */
+    public static boolean isSmokeyPos(World world, int x, int y, int z) {
+        for (int i = 1; i <= 5; i++) {
+            if (isLit(world, x, y - i, z)) {
+                return true;
+            }
+            java.util.List<AxisAlignedBB> boxes = new java.util.ArrayList<>();
+            AxisAlignedBB post = AxisAlignedBB
+                .getBoundingBox(x + 0.375D, y - i, z + 0.375D, x + 0.625D, y - i + 1, z + 0.625D);
+            world.getBlock(x, y - i, z)
+                .addCollisionBoxesToList(world, x, y - i, z, post, boxes, null);
+            if (!boxes.isEmpty()) {
+                return isLit(world, x, y - i - 1, z);
+            }
+        }
+        return false;
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister register) {

@@ -27,6 +27,10 @@ public class ItemModSpawnEgg extends Item {
     public ItemModSpawnEgg(String id26) {
         String m = id26.substring(0, id26.length() - "_spawn_egg".length());
         switch (m) {
+            case "bee":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".bee";
+                this.type = 0;
+                break;
             case "iron_golem":
                 this.entity = "VillagerGolem";
                 this.type = 0;

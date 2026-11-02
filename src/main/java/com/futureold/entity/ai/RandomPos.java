@@ -1,0 +1,256 @@
+package com.futureold.entity.ai;
+
+import java.util.Random;
+import java.util.function.Supplier;
+
+import net.minecraft.block.material.Material;
+import net.minecraft.entity.EntityCreature;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+
+import com.futureold.compat.Waterlog;
+
+/**
+ * 26.3's RandomPos and its users (HoverRandomPos, AirAndWaterRandomPos, AirRandomPos, LandRandomPos' direction) with
+ * GoalUtils: 10 tries at a random cell in a direction, the one the mob values most (at the bottom middle of its cell).
+ */
+public final class RandomPos {
+
+    private static final float SQRT_OF_TWO = (float) Math.sqrt(2.0D);
+
+    private RandomPos() {}
+
+    /** HoverRandomPos.getPos: a cell on the ground that way, then a few above it. */
+    public static Vec3 hover(AiMob owner, int horizontalDist, int verticalDist, double xDir, double zDir,
+        float maxXzRadiansDifference, int hoverMaxHeight, int hoverMinHeight) {
+        EntityCreature mob = owner.ai().mob;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] direction = generateRandomDirectionWithinRadians(
+                mob.getRNG(),
+                0.0D,
+                horizontalDist,
+                verticalDist,
+                0,
+                xDir,
+                zDir,
+                maxXzRadiansDifference);
+            if (direction == null) {
+                return null;
+            }
+            int[] pos = landTowardDirection(owner, horizontalDist, restrict, direction);
+            if (pos == null) {
+                return null;
+            }
+            pos = moveUpToAboveSolid(
+                mob.worldObj,
+                pos,
+                mob.getRNG()
+                    .nextInt(hoverMaxHeight - hoverMinHeight + 1) + hoverMinHeight,
+                255);
+            return !isWater(mob.worldObj, pos) && !hasMalus(owner, pos) ? pos : null;
+        });
+    }
+
+    /** AirAndWaterRandomPos.getPos. */
+    public static Vec3 airAndWater(AiMob owner, int horizontalDist, int verticalDist, int flyingHeight, double xDir,
+        double zDir, double maxXzRadiansDifference) {
+        boolean restrict = mobRestricted(owner.ai().mob, horizontalDist);
+        return generateRandomPos(
+            owner,
+            () -> airAndWaterPos(
+                owner,
+                horizontalDist,
+                verticalDist,
+                flyingHeight,
+                xDir,
+                zDir,
+                maxXzRadiansDifference,
+                restrict));
+    }
+
+    /** AirRandomPos.getPosTowards: a cell out of water toward a place. */
+    public static Vec3 airTowards(AiMob owner, int horizontalDist, int verticalDist, int flyingHeight, Vec3 towardsPos,
+        double maxXzRadiansFromDir) {
+        EntityCreature mob = owner.ai().mob;
+        double dx = towardsPos.xCoord - mob.posX;
+        double dz = towardsPos.zCoord - mob.posZ;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] pos = airAndWaterPos(
+                owner,
+                horizontalDist,
+                verticalDist,
+                flyingHeight,
+                dx,
+                dz,
+                maxXzRadiansFromDir,
+                restrict);
+            return pos != null && !isWater(mob.worldObj, pos) ? pos : null;
+        });
+    }
+
+    private static int[] airAndWaterPos(AiMob owner, int horizontalDist, int verticalDist, int flyingHeight,
+        double xDir, double zDir, double maxXzRadiansDifference, boolean restrict) {
+        EntityCreature mob = owner.ai().mob;
+        int[] direction = generateRandomDirectionWithinRadians(
+            mob.getRNG(),
+            0.0D,
+            horizontalDist,
+            verticalDist,
+            flyingHeight,
+            xDir,
+            zDir,
+            maxXzRadiansDifference);
+        if (direction == null) {
+            return null;
+        }
+        int[] pos = towardDirection(mob, horizontalDist, mob.getRNG(), direction);
+        if (isOutsideLimits(pos) || isRestricted(restrict, mob, pos)) {
+            return null;
+        }
+        pos = moveUpOutOfSolid(mob.worldObj, pos, 255);
+        return hasMalus(owner, pos) ? null : pos;
+    }
+
+    public static int[] generateRandomDirectionWithinRadians(Random random, double minHorizontalDist,
+        double maxHorizontalDist, int verticalDist, int flyingHeight, double xDir, double zDir,
+        double maxXzRadiansFromDir) {
+        double yRadiansCenter = Math.atan2(zDir, xDir) - (float) (Math.PI / 2);
+        double yRadians = yRadiansCenter + (2.0F * random.nextFloat() - 1.0F) * maxXzRadiansFromDir;
+        double t = Math.sqrt(random.nextDouble());
+        double dist = (minHorizontalDist + t * (maxHorizontalDist - minHorizontalDist)) * SQRT_OF_TWO;
+        double xt = -dist * Math.sin(yRadians);
+        double zt = dist * Math.cos(yRadians);
+        if (Math.abs(xt) > maxHorizontalDist || Math.abs(zt) > maxHorizontalDist) {
+            return null;
+        }
+        int yt = random.nextInt(2 * verticalDist + 1) - verticalDist + flyingHeight;
+        return new int[] { MathHelper.floor_double(xt), yt, MathHelper.floor_double(zt) };
+    }
+
+    /** RandomPos.generateRandomPosTowardDirection: the offset from the mob, pulled toward its home if it has one. */
+    public static int[] towardDirection(EntityCreature mob, double xzDist, Random random, int[] direction) {
+        double xt = direction[0];
+        double zt = direction[2];
+        if (mob.hasHome() && xzDist > 1.0D) {
+            ChunkCoordinates center = mob.getHomePosition();
+            if (mob.posX > center.posX) {
+                xt -= random.nextDouble() * xzDist / 2.0D;
+            } else {
+                xt += random.nextDouble() * xzDist / 2.0D;
+            }
+            if (mob.posZ > center.posZ) {
+                zt -= random.nextDouble() * xzDist / 2.0D;
+            } else {
+                zt += random.nextDouble() * xzDist / 2.0D;
+            }
+        }
+        return new int[] { MathHelper.floor_double(xt + mob.posX), MathHelper.floor_double(direction[1] + mob.posY),
+            MathHelper.floor_double(zt + mob.posZ) };
+    }
+
+    /** LandRandomPos.generateRandomPosTowardDirection: such a cell, where the mob could stand. */
+    private static int[] landTowardDirection(AiMob owner, double horizontalDist, boolean restrict, int[] direction) {
+        EntityCreature mob = owner.ai().mob;
+        int[] pos = towardDirection(mob, horizontalDist, mob.getRNG(), direction);
+        return !isOutsideLimits(pos) && !isRestricted(restrict, mob, pos)
+            && owner.ai().navigation.isStableDestination(pos[0], pos[1], pos[2]) ? pos : null;
+    }
+
+    public static int[] moveUpOutOfSolid(World world, int[] pos, int maxY) {
+        if (!isSolid(world, pos[0], pos[1], pos[2])) {
+            return pos;
+        }
+        int y = pos[1] + 1;
+        while (y <= maxY && isSolid(world, pos[0], y, pos[2])) {
+            y++;
+        }
+        return new int[] { pos[0], y, pos[2] };
+    }
+
+    public static int[] moveUpToAboveSolid(World world, int[] pos, int aboveSolidAmount, int maxY) {
+        if (!isSolid(world, pos[0], pos[1], pos[2])) {
+            return pos;
+        }
+        int y = pos[1] + 1;
+        while (y <= maxY && isSolid(world, pos[0], y, pos[2])) {
+            y++;
+        }
+        int firstNonSolidY = y;
+        while (y <= maxY && y - firstNonSolidY < aboveSolidAmount) {
+            y++;
+            if (isSolid(world, pos[0], y, pos[2])) {
+                y--;
+                break;
+            }
+        }
+        return new int[] { pos[0], y, pos[2] };
+    }
+
+    /** The best of 10 tries by the mob's walk target value, at the bottom middle of its cell. */
+    public static Vec3 generateRandomPos(AiMob owner, Supplier<int[]> posSupplier) {
+        double bestWeight = Double.NEGATIVE_INFINITY;
+        int[] bestPos = null;
+        for (int i = 0; i < 10; i++) {
+            int[] pos = posSupplier.get();
+            if (pos != null) {
+                double value = owner.getWalkTargetValue(pos[0], pos[1], pos[2]);
+                if (value > bestWeight) {
+                    bestWeight = value;
+                    bestPos = pos;
+                }
+            }
+        }
+        return bestPos == null ? null : Vec3.createVectorHelper(bestPos[0] + 0.5D, bestPos[1], bestPos[2] + 0.5D);
+    }
+
+    // ------------------------------------------------------------------ GoalUtils
+
+    public static boolean mobRestricted(EntityCreature mob, double horizontalDist) {
+        if (!mob.hasHome()) {
+            return false;
+        }
+        ChunkCoordinates home = mob.getHomePosition();
+        double r = mob.func_110174_bM() + horizontalDist + 1.0D;
+        double dx = home.posX + 0.5D - mob.posX;
+        double dy = home.posY + 0.5D - mob.posY;
+        double dz = home.posZ + 0.5D - mob.posZ;
+        return dx * dx + dy * dy + dz * dz < r * r;
+    }
+
+    private static boolean isOutsideLimits(int[] pos) {
+        return pos[1] < 0 || pos[1] >= 256;
+    }
+
+    private static boolean isRestricted(boolean restrict, EntityCreature mob, int[] pos) {
+        return restrict && !mob.isWithinHomeDistance(pos[0], pos[1], pos[2]);
+    }
+
+    public static boolean isWater(World world, int[] pos) {
+        return world.getBlock(pos[0], pos[1], pos[2])
+            .getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, pos[0], pos[1], pos[2]);
+    }
+
+    private static boolean hasMalus(AiMob owner, int[] pos) {
+        return owner.ai()
+            .getPathfindingMalus(
+                FlyNodeEvaluator.getPathTypeStatic(owner.ai().mob.worldObj, pos[0], pos[1], pos[2])) != 0.0F;
+    }
+
+    /** BlockState.isSolid: a collision box big enough on average (0.73), or a block high. */
+    public static boolean isSolid(World world, int x, int y, int z) {
+        AxisAlignedBB box = world.getBlock(x, y, z)
+            .getCollisionBoundingBoxFromPool(world, x, y, z);
+        if (box == null) {
+            return false;
+        }
+        double sx = box.maxX - box.minX;
+        double sy = box.maxY - box.minY;
+        double sz = box.maxZ - box.minZ;
+        return (sx + sy + sz) / 3.0D >= 0.7291666666666666D || sy >= 1.0D;
+    }
+}

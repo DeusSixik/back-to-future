@@ -30,7 +30,8 @@
     "early.MixinEntityThrowable",
     "early.MixinEntityFireball",
     "early.MixinWorld",
-    "early.MixinBlockPistonMoving"
+    "early.MixinBlockPistonMoving",
+    "early.MixinBlockSapling"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

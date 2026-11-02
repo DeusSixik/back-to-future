@@ -127,6 +127,16 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void honeyDrip(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(HoneyParticle.hang(world, x, y, z));
+    }
+
+    @Override
+    public void nectar(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(HoneyParticle.nectar(world, x, y, z));
+    }
+
+    @Override
     public boolean isParticle(net.minecraft.entity.Entity e) {
         return e instanceof net.minecraft.client.particle.EntityFX;
     }
@@ -195,6 +205,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
         RenderingRegistry.registerEntityRenderingHandler(EntityModBoat.class, new RenderModBoat());
+        RenderBee bee = new RenderBee();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityBee.class, bee);
+        MinecraftForge.EVENT_BUS.register(bee);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new BeeSound.Queue());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
         RenderFlatFrame flatFrame = new RenderFlatFrame();

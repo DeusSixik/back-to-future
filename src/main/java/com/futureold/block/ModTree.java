@@ -125,6 +125,19 @@ abstract class ModTree {
         return true;
     }
 
+    /** TreeFeature's decorators: a BeehiveDecorator of the probability. */
+    void beehive(float probability) {
+        java.util.List<int[]> l = new java.util.ArrayList<>();
+        for (Pos p : this.logs) {
+            l.add(new int[] { p.x, p.y, p.z });
+        }
+        java.util.List<int[]> f = new java.util.ArrayList<>();
+        for (Pos p : this.leaves) {
+            f.add(new int[] { p.x, p.y, p.z });
+        }
+        BeeNests.decorate(this.world, this.random, l, f, probability);
+    }
+
     /** A place. */
     static final class Pos {
 

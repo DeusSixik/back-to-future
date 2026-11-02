@@ -215,6 +215,8 @@ public final class Vibrations {
         @Override
         public void markBlockForUpdate(int x, int y, int z) {
             BlockObserver.changed(this.world, x, y, z);
+            com.futureold.entity.ai.PathTypes.invalidate(this.world, x, y, z);
+            com.futureold.entity.ai.FlyingPathNavigation.blockChanged(this.world, x, y, z);
         }
 
         @Override

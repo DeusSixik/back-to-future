@@ -1,0 +1,134 @@
+package com.futureold.entity.ai;
+
+import java.util.EnumMap;
+
+import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MathHelper;
+
+/**
+ * What 26.3's Mob holds for its AI, for a 1.7.10 creature: the goal and target selectors, the move and look controls,
+ * the navigation, the malus of each path type, and the inputs the controls give its travel (the forward one is
+ * 1.7.10's moveForward). The creature calls {@link #serverAiStep} from its updateAITasks, in 26.3's order.
+ */
+public final class MobAi {
+
+    public final EntityCreature mob;
+    public final AiMob owner;
+    public final GoalSelector goalSelector = new GoalSelector();
+    public final GoalSelector targetSelector = new GoalSelector();
+    public MoveControl moveControl;
+    public LookControl lookControl;
+    public FlyingPathNavigation navigation;
+    private final EnumMap<PathType, Float> malus = new EnumMap<>(PathType.class);
+    /** The vertical input (26.3's yya). */
+    public float yya;
+    /** Attributes 1.7.10 has none of. */
+    public double flyingSpeed;
+    /** 26.3's noGravity (FlyingMoveControl sets it). */
+    public boolean noGravity;
+    private boolean jump;
+    public boolean jumping;
+
+    public MobAi(AiMob owner) {
+        this.owner = owner;
+        this.mob = (EntityCreature) owner;
+    }
+
+    public void setPathfindingMalus(PathType type, float value) {
+        this.malus.put(type, value);
+    }
+
+    public float getPathfindingMalus(PathType type) {
+        Float m = this.malus.get(type);
+        return m == null ? type.malus : m;
+    }
+
+    public double movementSpeed() {
+        return this.mob.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+            .getAttributeValue();
+    }
+
+    public double followRange() {
+        return this.mob.getEntityAttribute(SharedMonsterAttributes.followRange)
+            .getAttributeValue();
+    }
+
+    /** Mob.setSpeed: the speed, and the forward input. */
+    public void setSpeed(float speed) {
+        this.mob.setAIMoveSpeed(speed);
+    }
+
+    public float getSpeed() {
+        return this.mob.getAIMoveSpeed();
+    }
+
+    /** JumpControl.jump: the mob jumps on its next AI step. */
+    public void jump() {
+        this.jump = true;
+    }
+
+    /** Mob.getTarget: none that is a creative player. */
+    public EntityLivingBase getTarget() {
+        EntityLivingBase t = this.mob.getAttackTarget();
+        if (t instanceof EntityPlayer && ((EntityPlayer) t).capabilities.disableDamage) {
+            return null;
+        }
+        return t;
+    }
+
+    public void setTarget(EntityLivingBase target) {
+        this.mob.setAttackTarget(
+            target instanceof EntityPlayer && ((EntityPlayer) target).capabilities.disableDamage ? null : target);
+    }
+
+    /** Mob.serverAiStep, with the mob's customServerAiStep where 26.3 calls it. */
+    public void serverAiStep(Runnable customServerAiStep) {
+        boolean noController = !(this.mob.riddenByEntity instanceof EntityLiving);
+        this.goalSelector.setControlFlag(Goal.MOVE, noController);
+        this.goalSelector.setControlFlag(Goal.JUMP, noController);
+        this.goalSelector.setControlFlag(Goal.LOOK, noController);
+        this.mob.getEntitySenses()
+            .clearSensingCache();
+        int idBasedTickCount = this.mob.ticksExisted + this.mob.getEntityId();
+        if (idBasedTickCount % 2 != 0 && this.mob.ticksExisted > 1) {
+            this.targetSelector.tickRunningGoals(false);
+            this.goalSelector.tickRunningGoals(false);
+        } else {
+            this.targetSelector.tick();
+            this.goalSelector.tick();
+        }
+        this.navigation.tick();
+        customServerAiStep.run();
+        this.moveControl.tick();
+        this.lookControl.tick();
+        this.jumping = this.jump;
+        this.jump = false;
+    }
+
+    /** Entity.setXRot: kept within -90 and 90 (a turn past 0 comes as 360 less, so it ends at 90). */
+    public void setXRot(float xRot) {
+        this.mob.rotationPitch = MathHelper.clamp_float(xRot % 360.0F, -90.0F, 90.0F);
+    }
+
+    // ------------------------------------------------------------------ 26.3's Mth
+
+    public static float wrapDegrees(float a) {
+        return MathHelper.wrapAngleTo180_float(a);
+    }
+
+    /** Control.rotateTowards. */
+    public static float rotateTowards(float from, float to, float maxDelta) {
+        float delta = wrapDegrees(to - from);
+        return from + MathHelper.clamp_float(delta, -maxDelta, maxDelta);
+    }
+
+    /** Mth.rotateIfNecessary. */
+    public static float rotateIfNecessary(float base, float target, float max) {
+        float delta = wrapDegrees(target - base);
+        return target - MathHelper.clamp_float(delta, -max, max);
+    }
+}

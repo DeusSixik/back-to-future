@@ -9495,5 +9495,250 @@
     "pitch": 1.04
    }
   ]
+ },
+ "entity.bee.loop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/bee/loop1",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/bee/loop2",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/bee/loop3",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/bee/loop4",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/bee/loop5",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/bee/loop5",
+    "volume": 0.75
+   }
+  ]
+ },
+ "entity.bee.loop_aggressive": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/bee/aggressive1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/bee/aggressive2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/bee/aggressive3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.bee.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/bee/hurt1",
+   {
+    "name": "mob/bee/hurt1",
+    "pitch": 1.2
+   },
+   "mob/bee/hurt2",
+   {
+    "name": "mob/bee/hurt2",
+    "pitch": 1.2
+   },
+   "mob/bee/hurt3",
+   {
+    "name": "mob/bee/hurt3",
+    "pitch": 1.2
+   }
+  ]
+ },
+ "entity.bee.death": {
+  "category": "player",
+  "sounds": [
+   "mob/bee/death1",
+   "mob/bee/death2"
+  ]
+ },
+ "entity.bee.sting": {
+  "category": "player",
+  "sounds": [
+   "mob/bee/sting",
+   {
+    "name": "mob/bee/sting",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.bee.pollinate": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/bee/pollinate1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/bee/pollinate2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/bee/pollinate3",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/bee/pollinate4",
+    "volume": 0.8
+   }
+  ]
+ },
+ "block.beehive.drip": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/beehive/drip1",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip1",
+    "volume": 0.3,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/drip2",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip2",
+    "volume": 0.3,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/drip3",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip3",
+    "volume": 0.3,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/drip4",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip4",
+    "volume": 0.3,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/drip5",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip5",
+    "volume": 0.3,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/drip6",
+    "volume": 0.3,
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/drip6",
+    "volume": 0.3,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "block.beehive.enter": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/beehive/enter",
+    "pitch": 0.7
+   },
+   {
+    "name": "block/beehive/enter",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "block.beehive.exit": {
+  "category": "block",
+  "sounds": [
+   "block/beehive/exit",
+   {
+    "name": "block/beehive/exit",
+    "pitch": 0.9
+   },
+   {
+    "name": "block/beehive/exit",
+    "pitch": 1.1
+   }
+  ]
+ },
+ "block.beehive.shear": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/beehive/shear",
+    "volume": 0.8
+   },
+   {
+    "name": "block/beehive/shear",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "block/beehive/shear",
+    "volume": 0.8,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "block.beehive.work": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/beehive/work1",
+    "volume": 0.6
+   },
+   {
+    "name": "block/beehive/work2",
+    "volume": 0.6
+   },
+   {
+    "name": "block/beehive/work3",
+    "volume": 0.6
+   },
+   {
+    "name": "block/beehive/work4",
+    "volume": 0.6
+   }
+  ]
+ },
+ "item.bottle.fill": {
+  "category": "player",
+  "sounds": [
+   "item/bottle/fill1",
+   "item/bottle/fill2",
+   "item/bottle/fill3",
+   "item/bottle/fill4"
+  ]
  }
 }

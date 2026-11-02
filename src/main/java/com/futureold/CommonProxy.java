@@ -23,6 +23,12 @@ public class CommonProxy {
     /** A drop (client): 0 water, 1 lava, 2 crying obsidian's tear. */
     public void dripKind(World world, double x, double y, double z, int kind) {}
 
+    /** A drop of honey hanging under a full hive (client). */
+    public void honeyDrip(World world, double x, double y, double z) {}
+
+    /** Nectar falling from a bee (client). */
+    public void nectar(World world, double x, double y, double z) {}
+
     /** A drop of water or lava hanging from pointed dripstone (client). */
     public void drip(World world, double x, double y, double z, boolean lava) {}
 

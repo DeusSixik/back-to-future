@@ -73,6 +73,13 @@ public class FutureOld {
             .registerTileEntity(com.futureold.block.BlockChiseledBookshelf.Tile.class, MOD_ID + ":chiseled_bookshelf");
         com.futureold.network.SignNet.register();
         EntityFallingSpike.register(this);
+        com.futureold.entity.EntityBee.register(this);
+        com.futureold.entity.Stingers stingers = new com.futureold.entity.Stingers();
+        MinecraftForge.EVENT_BUS.register(stingers);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(stingers);
+        GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

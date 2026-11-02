@@ -36,9 +36,14 @@ final class CherryTree extends ModTree {
     /** The sapling makes way, and comes back if the tree fails (26.3's TreeGrower.growTree). */
     static void grow(World world, int x, int y, int z, Random random, Block sapling, int meta,
         Map<String, List<String>> tags) {
+        // TreeGrower: flowers near the sapling choose cherry_bees_005
+        boolean flowers = BeeNests.hasFlowers(world, x, y, z);
         world.setBlock(x, y, z, Blocks.air, 0, 4);
-        if (!new CherryTree(world, random, tags).place(new Pos(x, y, z))) {
+        CherryTree tree = new CherryTree(world, random, tags);
+        if (!tree.place(new Pos(x, y, z))) {
             world.setBlock(x, y, z, sapling, meta, 4);
+        } else if (flowers) {
+            tree.beehive(0.05F);
         }
     }
 

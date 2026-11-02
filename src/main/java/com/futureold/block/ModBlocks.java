@@ -57,11 +57,31 @@ public final class ModBlocks {
         return spec == null ? null : spec.variants.get(0).id;
     }
 
+    /** The 26.3 name of the mod's block an item stack places (its variant's), or null for other items. */
+    public static String idOf(net.minecraft.item.ItemStack stack) {
+        if (stack == null) {
+            return null;
+        }
+        Block b = Block.getBlockFromItem(stack.getItem());
+        if (b instanceof HasVariants) {
+            return ((HasVariants) b).variants()
+                .get(stack.getItemDamage()).id;
+        }
+        Spec.BlockSpec spec = SPECS.get(b);
+        return spec == null ? null : spec.variants.get(0).id;
+    }
+
+    /** The kind of the mod's block at a position (its spec's), or null for other blocks. */
+    public static String kindAt(IBlockAccess world, int x, int y, int z) {
+        Spec.BlockSpec spec = SPECS.get(world.getBlock(x, y, z));
+        return spec == null ? null : spec.kind;
+    }
+
     /**
      * Whether the block at a position is one of the references (a tag's blocks, as the generator writes them); for the
      * mod's blocks with variants the reference's meta is the variant.
      */
-    static boolean isAny(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
+    public static boolean isAny(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
         if (b instanceof HasVariants) {
@@ -77,7 +97,7 @@ public final class ModBlocks {
     }
 
     /** As {@link #isAny}, any meta of a block that has no variants (leaves, natural or placed). */
-    static boolean isAnyBlock(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
+    public static boolean isAnyBlock(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
         boolean variants = b instanceof HasVariants;
         int meta = variants ? ((HasVariants) b).variants()
@@ -148,6 +168,9 @@ public final class ModBlocks {
                     break;
                 case "segments":
                     GameRegistry.registerBlock(block, BlockSegments.ItemSegments.class, spec.name);
+                    break;
+                case "beehive":
+                    GameRegistry.registerBlock(block, BlockBeehive.ItemBeehive.class, spec.name);
                     break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
@@ -335,6 +358,8 @@ public final class ModBlocks {
                 return new BlockTarget(spec, m);
             case "observer":
                 return new BlockObserver(spec, m);
+            case "beehive":
+                return new BlockBeehive(spec, m);
             case "crafter":
                 return new BlockCrafter(spec, m);
             case "candle":

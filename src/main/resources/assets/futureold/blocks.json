@@ -718,6 +718,60 @@
    "model": true
   },
   {
+   "name": "bee_nest",
+   "kind": "beehive",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bee_nest",
+     "tex": [
+      "bee_nest_side"
+     ],
+     "hardness": 0.3,
+     "resistance": 0.3,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
+   "name": "beehive",
+   "kind": "beehive",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "beehive",
+     "tex": [
+      "beehive_side"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "big_dripleaf",
    "kind": "big_dripleaf",
    "material": "plants",

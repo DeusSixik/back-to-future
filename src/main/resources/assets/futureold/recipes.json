@@ -1680,6 +1680,19 @@
   },
   {
    "pattern": [
+    "PPP",
+    "HHH",
+    "PPP"
+   ],
+   "key": {
+    "H": "futureold:material:9",
+    "P": "ore:plankWood"
+   },
+   "result": "futureold:beehive:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "# #",
     "###"
    ],

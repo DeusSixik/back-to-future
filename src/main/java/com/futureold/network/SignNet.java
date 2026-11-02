@@ -44,6 +44,7 @@ public final class SignNet {
         net.registerMessage(OpenHandler.class, Open.class, 0, Side.CLIENT);
         net.registerMessage(EditHandler.class, Edit.class, 1, Side.SERVER);
         net.registerMessage(VibrationHandler.class, Vibration.class, 2, Side.CLIENT);
+        net.registerMessage(StingersHandler.class, StingerCount.class, 3, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -67,6 +68,56 @@ public final class SignNet {
         net.sendToAllAround(
             new Vibration(fx, fy, fz, tx, ty, tz, ticks),
             new NetworkRegistry.TargetPoint(world.provider.dimensionId, tx, ty, tz, 64.0D));
+    }
+
+    /** How many bee stingers a player has in it, for the clients that see it (server). */
+    public static void sendStingers(EntityPlayer player, int count, EntityPlayerMP only) {
+        StingerCount m = new StingerCount(player.getEntityId(), count);
+        if (only != null) {
+            net.sendTo(m, only);
+            return;
+        }
+        if (player instanceof EntityPlayerMP) {
+            net.sendTo(m, (EntityPlayerMP) player);
+        }
+        for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
+            .getTrackingPlayers(player)) {
+            net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    public static final class StingerCount implements IMessage {
+
+        int entity;
+        int count;
+
+        public StingerCount() {}
+
+        StingerCount(int entity, int count) {
+            this.entity = entity;
+            this.count = count;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+            this.count = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+            buf.writeByte(this.count);
+        }
+    }
+
+    public static final class StingersHandler implements IMessageHandler<StingerCount, IMessage> {
+
+        @Override
+        public IMessage onMessage(StingerCount m, MessageContext ctx) {
+            com.futureold.entity.Stingers.CLIENT.put(m.entity, m.count);
+            return null;
+        }
     }
 
     public static final class Vibration implements IMessage {
