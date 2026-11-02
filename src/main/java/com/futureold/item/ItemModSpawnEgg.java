@@ -1,5 +1,6 @@
 package com.futureold.item;
 
+import net.minecraft.block.BlockLiquid;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityList;
@@ -11,10 +12,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.util.Facing;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
@@ -32,8 +32,11 @@ public class ItemModSpawnEgg extends Item {
     /** 1.7.10's entity name, and the kind of horse (1 donkey, 2 mule, 3 zombie, 4 skeleton) or skeleton (1 wither). */
     private final String entity;
     private final int type;
+    /** All of the mod's eggs, for picking a mob (forEntity). */
+    private static final java.util.List<ItemModSpawnEgg> ALL = new java.util.ArrayList<>();
 
     public ItemModSpawnEgg(String id26) {
+        ALL.add(this);
         String m = id26.substring(0, id26.length() - "_spawn_egg".length());
         switch (m) {
             case "bee":
@@ -167,6 +170,23 @@ public class ItemModSpawnEgg extends Item {
             return ((EntityHorse) e).getHorseType() == this.type;
         }
         return !(e instanceof EntitySkeleton) || ((EntitySkeleton) e).getSkeletonType() == this.type;
+    }
+
+    /**
+     * Mob.getPickResult (MixinEntity): the mod's egg of a mob's very kind (a part of the dragon: the dragon's), or null
+     * for vanilla's to give its own.
+     */
+    public static ItemStack forEntity(Entity e) {
+        if (e instanceof net.minecraft.entity.boss.EntityDragonPart
+            && ((net.minecraft.entity.boss.EntityDragonPart) e).entityDragonObj instanceof Entity) {
+            e = (Entity) ((net.minecraft.entity.boss.EntityDragonPart) e).entityDragonObj;
+        }
+        for (ItemModSpawnEgg egg : ALL) {
+            if (egg.spawnsEntity(e)) {
+                return new ItemStack(egg);
+            }
+        }
+        return null;
     }
 
     /** Whether a spawn egg (vanilla's, by the entity id, or the mod's) makes the mob's very kind. */

@@ -20,7 +20,7 @@ import com.futureold.block.Stuck;
  * Swimming in milk; a bounce off a block (its motion set once the move that hit it is done), and 26.3's
  * stuckSpeedMultiplier: the next
  * move of an entity held by a block (powder snow) is scaled, and its motion
- * dropped, like 1.7.10 does for cobwebs with fixed numbers.
+ * dropped, like 1.7.10 does for cobwebs with fixed numbers. Picking a mob gives the mod's egg of its kind.
  */
 @Mixin(Entity.class)
 public abstract class MixinEntity implements Stuck {
@@ -139,6 +139,16 @@ public abstract class MixinEntity implements Stuck {
         if (this.futureold$bouncing) {
             this.futureold$bouncing = false;
             this.motionY = this.futureold$bounceY;
+        }
+    }
+
+    /** Picking a mob in creative gives the mod's egg of its kind (Mob.getPickResult), where vanilla has none. */
+    @Inject(method = "getPickedResult", at = @At("HEAD"), cancellable = true, remap = false)
+    private void futureold$pickEgg(net.minecraft.util.MovingObjectPosition target,
+        CallbackInfoReturnable<net.minecraft.item.ItemStack> cir) {
+        net.minecraft.item.ItemStack egg = com.futureold.item.ItemModSpawnEgg.forEntity((Entity) (Object) this);
+        if (egg != null) {
+            cir.setReturnValue(egg);
         }
     }
 }
