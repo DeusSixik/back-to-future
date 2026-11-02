@@ -14,8 +14,9 @@ import net.minecraft.world.World;
 import com.futureold.compat.Waterlog;
 
 /**
- * 26.3's RandomPos and its users (HoverRandomPos, AirAndWaterRandomPos, AirRandomPos, LandRandomPos' direction) with
- * GoalUtils: 10 tries at a random cell in a direction, the one the mob values most (at the bottom middle of its cell).
+ * 26.3's RandomPos and its users (HoverRandomPos, AirAndWaterRandomPos, AirRandomPos, DefaultRandomPos,
+ * LandRandomPos) with GoalUtils: 10 tries at a random cell in a direction, the one the mob values most (at the bottom
+ * middle of its cell).
  */
 public final class RandomPos {
 
@@ -114,6 +115,69 @@ public final class RandomPos {
         }
         pos = moveUpOutOfSolid(mob.worldObj, pos, 255);
         return hasMalus(owner, pos) ? null : pos;
+    }
+
+    /** DefaultRandomPos.getPos: a cell about the mob where it could stand, of no malus. */
+    public static Vec3 defaultPos(AiMob owner, int horizontalDist, int verticalDist) {
+        EntityCreature mob = owner.ai().mob;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(
+            owner,
+            () -> defaultTowardDirection(
+                owner,
+                horizontalDist,
+                restrict,
+                generateRandomDirection(mob.getRNG(), horizontalDist, verticalDist)));
+    }
+
+    /** DefaultRandomPos.getPosAway: such a cell away from a place (within 90 degrees of straight away). */
+    public static Vec3 defaultPosAway(AiMob owner, int horizontalDist, int verticalDist, double avoidX, double avoidZ) {
+        EntityCreature mob = owner.ai().mob;
+        double dx = mob.posX - avoidX;
+        double dz = mob.posZ - avoidZ;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] direction = generateRandomDirectionWithinRadians(
+                mob.getRNG(),
+                0.0D,
+                horizontalDist,
+                verticalDist,
+                0,
+                dx,
+                dz,
+                (float) (Math.PI / 2));
+            return direction == null ? null : defaultTowardDirection(owner, horizontalDist, restrict, direction);
+        });
+    }
+
+    private static int[] defaultTowardDirection(AiMob owner, int horizontalDist, boolean restrict, int[] direction) {
+        int[] pos = landTowardDirection(owner, horizontalDist, restrict, direction);
+        return pos != null && !hasMalus(owner, pos) ? pos : null;
+    }
+
+    /** LandRandomPos.getPos: a cell where the mob could stand, out of what is solid there, not water nor of malus. */
+    public static Vec3 landPos(AiMob owner, int horizontalDist, int verticalDist) {
+        EntityCreature mob = owner.ai().mob;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] pos = landTowardDirection(
+                owner,
+                horizontalDist,
+                restrict,
+                generateRandomDirection(mob.getRNG(), horizontalDist, verticalDist));
+            if (pos == null) {
+                return null;
+            }
+            pos = moveUpOutOfSolid(mob.worldObj, pos, 255);
+            return !isWater(mob.worldObj, pos) && !hasMalus(owner, pos) ? pos : null;
+        });
+    }
+
+    public static int[] generateRandomDirection(Random random, int horizontalDist, int verticalDist) {
+        int xt = random.nextInt(2 * horizontalDist + 1) - horizontalDist;
+        int yt = random.nextInt(2 * verticalDist + 1) - verticalDist;
+        int zt = random.nextInt(2 * horizontalDist + 1) - horizontalDist;
+        return new int[] { xt, yt, zt };
     }
 
     public static int[] generateRandomDirectionWithinRadians(Random random, double minHorizontalDist,
@@ -231,14 +295,19 @@ public final class RandomPos {
     }
 
     public static boolean isWater(World world, int[] pos) {
-        return world.getBlock(pos[0], pos[1], pos[2])
-            .getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, pos[0], pos[1], pos[2]);
+        return isWater(world, pos[0], pos[1], pos[2]);
+    }
+
+    /** Water there (a waterlogged block too). */
+    public static boolean isWater(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z)
+            .getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y, z);
     }
 
     private static boolean hasMalus(AiMob owner, int[] pos) {
         return owner.ai()
             .getPathfindingMalus(
-                FlyNodeEvaluator.getPathTypeStatic(owner.ai().mob.worldObj, pos[0], pos[1], pos[2])) != 0.0F;
+                WalkNodeEvaluator.getPathTypeStatic(owner.ai().mob.worldObj, pos[0], pos[1], pos[2])) != 0.0F;
     }
 
     /** BlockState.isSolid: a collision box big enough on average (0.73), or a block high. */

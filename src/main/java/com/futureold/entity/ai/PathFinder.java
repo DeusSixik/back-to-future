@@ -14,10 +14,10 @@ public class PathFinder {
 
     private final Node[] neighbors = new Node[32];
     private int maxVisitedNodes;
-    private final FlyNodeEvaluator nodeEvaluator;
+    private final NodeEvaluator nodeEvaluator;
     private final Node.Heap openSet = new Node.Heap();
 
-    public PathFinder(FlyNodeEvaluator nodeEvaluator, int maxVisitedNodes) {
+    public PathFinder(NodeEvaluator nodeEvaluator, int maxVisitedNodes) {
         this.nodeEvaluator = nodeEvaluator;
         this.maxVisitedNodes = maxVisitedNodes;
     }

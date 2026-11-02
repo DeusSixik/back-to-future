@@ -1,9 +1,11 @@
 package com.futureold.item;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.monster.EntitySkeleton;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -12,11 +14,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.Facing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.event.entity.player.EntityInteractEvent;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * A spawn egg of vanilla 1.7.10's creatures that had none, with 26.3's sprite: the iron and snow golems, the ender
  * dragon, the wither, and the kinds of 1.7.10's horses and skeletons that are their own creatures in 26.3 (donkey,
- * mule, skeleton and zombie horses; the wither skeleton). Used on a block it puts the creature on it, as vanilla's.
+ * mule, skeleton and zombie horses; the wither skeleton), and of the mod's mobs. Used on a block it puts the creature
+ * on it, as vanilla's; on a mob of its kind, a baby of it ({@link OnMob}, for vanilla's eggs too).
  */
 public class ItemModSpawnEgg extends Item {
 
@@ -29,6 +35,10 @@ public class ItemModSpawnEgg extends Item {
         switch (m) {
             case "bee":
                 this.entity = com.futureold.FutureOld.MOD_ID + ".bee";
+                this.type = 0;
+                break;
+            case "cat":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".cat";
                 this.type = 0;
                 break;
             case "iron_golem":
@@ -113,4 +123,79 @@ public class ItemModSpawnEgg extends Item {
         return true;
     }
 
+    /** SpawnEggItem.spawnsEntity: the egg makes this very kind (of horse and skeleton too). */
+    public boolean spawnsEntity(Entity e) {
+        if (!this.entity.equals(EntityList.getEntityString(e))) {
+            return false;
+        }
+        if (e instanceof EntityHorse) {
+            return ((EntityHorse) e).getHorseType() == this.type;
+        }
+        return !(e instanceof EntitySkeleton) || ((EntitySkeleton) e).getSkeletonType() == this.type;
+    }
+
+    /** Whether a spawn egg (vanilla's, by the entity id, or the mod's) makes the mob's very kind. */
+    static boolean spawnsEntity(ItemStack egg, Entity e) {
+        if (egg.getItem() instanceof ItemModSpawnEgg) {
+            return ((ItemModSpawnEgg) egg.getItem()).spawnsEntity(e);
+        }
+        if (EntityList.getEntityID(e) != egg.getItemDamage()) {
+            return false;
+        }
+        // 26.3's horse and skeleton (other kinds have eggs of their own)
+        if (e instanceof EntityHorse) {
+            return ((EntityHorse) e).getHorseType() == 0;
+        }
+        return !(e instanceof EntitySkeleton) || ((EntitySkeleton) e).getSkeletonType() == 0;
+    }
+
+    /**
+     * Mob.checkAndHandleImportantInteractions: a spawn egg used on a mob of its kind makes a baby of it there
+     * (SpawnEggItem.spawnOffspringFromSpawnEgg: an ageable mob's offspring of itself, else a new one made a baby;
+     * none if it can't be one), named as the egg; before the mob's own interaction. On the client any spawn egg on a
+     * mob is left to the server.
+     */
+    public static final class OnMob {
+
+        @SubscribeEvent
+        public void onInteract(EntityInteractEvent event) {
+            ItemStack stack = event.entityPlayer.getCurrentEquippedItem();
+            if (stack == null || !(event.target instanceof EntityLiving)
+                || !(stack.getItem() instanceof ItemModSpawnEgg || stack.getItem() == Items.spawn_egg)) {
+                return;
+            }
+            EntityLiving parent = (EntityLiving) event.target;
+            World world = parent.worldObj;
+            if (world.isRemote) {
+                event.setCanceled(true);
+                return;
+            }
+            if (!spawnsEntity(stack, parent)) {
+                return;
+            }
+            Entity e = parent instanceof EntityAgeable ? ((EntityAgeable) parent).createChild((EntityAgeable) parent)
+                : EntityList.createEntityByName(EntityList.getEntityString(parent), world);
+            if (!(e instanceof EntityLiving)) {
+                return;
+            }
+            EntityLiving offspring = (EntityLiving) e;
+            if (offspring instanceof EntityAgeable) {
+                ((EntityAgeable) offspring).setGrowingAge(-24000);
+            } else if (offspring instanceof EntityZombie) {
+                ((EntityZombie) offspring).setChild(true);
+            }
+            if (!offspring.isChild()) {
+                return;
+            }
+            offspring.setLocationAndAngles(parent.posX, parent.posY, parent.posZ, 0.0F, 0.0F);
+            if (stack.hasDisplayName()) {
+                offspring.setCustomNameTag(stack.getDisplayName());
+            }
+            world.spawnEntityInWorld(offspring);
+            if (!event.entityPlayer.capabilities.isCreativeMode && --stack.stackSize <= 0) {
+                event.entityPlayer.destroyCurrentEquippedItem();
+            }
+            event.setCanceled(true);
+        }
+    }
 }

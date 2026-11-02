@@ -19,6 +19,16 @@ public class GoalSelector {
         this.availableGoals.add(new WrappedGoal(priority, goal));
     }
 
+    /** Stops the goal if it runs, and takes it out. */
+    public void removeGoal(Goal toRemove) {
+        for (WrappedGoal goal : this.availableGoals) {
+            if (goal.goal == toRemove && goal.running) {
+                goal.stop();
+            }
+        }
+        this.availableGoals.removeIf(goal -> goal.goal == toRemove);
+    }
+
     private boolean goalContainsAnyFlags(WrappedGoal goal) {
         return (goal.goal.getFlags() & this.disabledFlags) != 0;
     }

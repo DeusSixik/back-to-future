@@ -80,6 +80,13 @@ public class FutureOld {
             .bus()
             .register(stingers);
         GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
+        com.futureold.entity.EntityCat.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityCat.CreeperFear());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityTags());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.CatSpawner());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

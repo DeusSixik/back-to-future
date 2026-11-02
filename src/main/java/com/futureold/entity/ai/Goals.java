@@ -13,7 +13,13 @@ import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.World;
+
+import com.futureold.entity.EntityModTamable;
 
 /** 26.3's common goals, and TargetingConditions, for mobs run by {@link MobAi}. */
 public final class Goals {
@@ -227,20 +233,35 @@ public final class Goals {
         }
     }
 
-    /** 26.3's TemptGoal: follows a player holding its food, from the tempt range (10), stopping 2.5 away. */
+    /**
+     * 26.3's TemptGoal: follows a player holding its food, from the tempt range (10), stopping 2.5 away; a mob that
+     * can be scared stops when such a player within 6 moves or turns.
+     */
     public static class Tempt extends Goal {
 
-        private final MobAi ai;
+        protected final MobAi ai;
         private final double speedModifier;
         private final Predicate<ItemStack> items;
+        private final boolean canScare;
         private final double stopDistance = 2.5D;
-        private EntityPlayer player;
+        private double px;
+        private double py;
+        private double pz;
+        private double pRotX;
+        private double pRotY;
+        protected EntityPlayer player;
         private int calmDown;
+        private boolean isRunning;
 
         public Tempt(MobAi ai, double speedModifier, Predicate<ItemStack> items) {
+            this(ai, speedModifier, items, false);
+        }
+
+        public Tempt(MobAi ai, double speedModifier, Predicate<ItemStack> items, boolean canScare) {
             this.ai = ai;
             this.speedModifier = speedModifier;
             this.items = items;
+            this.canScare = canScare;
             setFlags(MOVE | LOOK);
         }
 
@@ -258,13 +279,45 @@ public final class Goals {
         }
 
         @Override
-        public void start() {}
+        public boolean canContinueToUse() {
+            if (canScare()) {
+                if (this.ai.mob.getDistanceSqToEntity(this.player) < 36.0D) {
+                    if (this.player.getDistanceSq(this.px, this.py, this.pz) > 0.010000000000000002D) {
+                        return false;
+                    }
+                    if (Math.abs(this.player.rotationPitch - this.pRotX) > 5.0D
+                        || Math.abs(this.player.rotationYaw - this.pRotY) > 5.0D) {
+                        return false;
+                    }
+                } else {
+                    this.px = this.player.posX;
+                    this.py = this.player.posY;
+                    this.pz = this.player.posZ;
+                }
+                this.pRotX = this.player.rotationPitch;
+                this.pRotY = this.player.rotationYaw;
+            }
+            return canUse();
+        }
+
+        protected boolean canScare() {
+            return this.canScare;
+        }
+
+        @Override
+        public void start() {
+            this.px = this.player.posX;
+            this.py = this.player.posY;
+            this.pz = this.player.posZ;
+            this.isRunning = true;
+        }
 
         @Override
         public void stop() {
             this.player = null;
             this.ai.navigation.stop();
             this.calmDown = reducedTickDelay(100);
+            this.isRunning = false;
         }
 
         @Override
@@ -276,6 +329,10 @@ public final class Goals {
             } else {
                 this.ai.navigation.moveTo(this.player, this.speedModifier);
             }
+        }
+
+        public boolean isRunning() {
+            return this.isRunning;
         }
     }
 
@@ -625,6 +682,746 @@ public final class Goals {
         public void start() {
             this.ai.setTarget(this.target);
             super.start();
+        }
+    }
+
+    /** The damage types of 26.3's panic_causes that 1.7.10 (and the mod) has. */
+    private static final java.util.Set<String> PANIC_CAUSES = new java.util.HashSet<>(
+        java.util.Arrays.asList(
+            "cactus", "freeze", "hotFloor", "inFire", "lava", "onFire", "arrow", "explosion", "explosion.player",
+            "fireball", "indirectMagic", "magic", "mob", "player", "sting", "thrown", "wither"));
+
+    public static boolean isPanicCause(DamageSource source) {
+        return PANIC_CAUSES.contains(source.getDamageType());
+    }
+
+    /**
+     * 26.3's PanicGoal: hurt by something that panics it (panic_causes) within 2 s, it runs to a random place within
+     * 5 (4 up and down), or to water within 5 if it burns.
+     */
+    public static class Panic extends Goal {
+
+        protected final MobAi ai;
+        protected final double speedModifier;
+        protected double posX;
+        protected double posY;
+        protected double posZ;
+        protected boolean isRunning;
+
+        public Panic(MobAi ai, double speedModifier) {
+            this.ai = ai;
+            this.speedModifier = speedModifier;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!shouldPanic()) {
+                return false;
+            }
+            if (this.ai.mob.isBurning()) {
+                int[] water = lookForWater(5);
+                if (water != null) {
+                    this.posX = water[0];
+                    this.posY = water[1];
+                    this.posZ = water[2];
+                    return true;
+                }
+            }
+            return findRandomPosition();
+        }
+
+        protected boolean shouldPanic() {
+            DamageSource source = this.ai.getLastDamageSource();
+            return source != null && isPanicCause(source);
+        }
+
+        protected boolean findRandomPosition() {
+            Vec3 pos = RandomPos.defaultPos(this.ai.owner, 5, 4);
+            if (pos == null) {
+                return false;
+            }
+            this.posX = pos.xCoord;
+            this.posY = pos.yCoord;
+            this.posZ = pos.zCoord;
+            return true;
+        }
+
+        public boolean isRunning() {
+            return this.isRunning;
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.moveTo(this.posX, this.posY, this.posZ, this.speedModifier);
+            this.isRunning = true;
+        }
+
+        @Override
+        public void stop() {
+            this.isRunning = false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.ai.navigation.isDone();
+        }
+
+        /** Water nearest by Manhattan distance (1 up and down), if the mob's cell has no collision. */
+        private int[] lookForWater(int xzDist) {
+            EntityCreature mob = this.ai.mob;
+            World world = mob.worldObj;
+            int x = MathHelper.floor_double(mob.posX);
+            int y = MathHelper.floor_double(mob.posY);
+            int z = MathHelper.floor_double(mob.posZ);
+            if (!Double.isNaN(WalkNodeEvaluator.collisionTop(world, x, y, z))) {
+                return null;
+            }
+            for (int d = 0; d <= xzDist * 2 + 1; d++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    for (int dx = -xzDist; dx <= xzDist; dx++) {
+                        for (int dz = -xzDist; dz <= xzDist; dz++) {
+                            if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) == d
+                                && RandomPos.isWater(world, x + dx, y + dy, z + dz)) {
+                                return new int[] { x + dx, y + dy, z + dz };
+                            }
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+    }
+
+    /** Mob.hasControllingPassenger: a mob rides it. */
+    static boolean hasControllingPassenger(EntityCreature mob) {
+        return mob.riddenByEntity instanceof net.minecraft.entity.EntityLiving;
+    }
+
+    /**
+     * 26.3's RandomStrollGoal: one time in (interval / 2), unless idle for 5 s (far from players), it walks to a
+     * random place within 10 (7 up and down).
+     */
+    public static class RandomStroll extends Goal {
+
+        protected final MobAi ai;
+        protected double wantedX;
+        protected double wantedY;
+        protected double wantedZ;
+        protected final double speedModifier;
+        protected int interval;
+        protected boolean forceTrigger;
+        private final boolean checkNoActionTime;
+
+        public RandomStroll(MobAi ai, double speedModifier) {
+            this(ai, speedModifier, 120, true);
+        }
+
+        public RandomStroll(MobAi ai, double speedModifier, int interval, boolean checkNoActionTime) {
+            this.ai = ai;
+            this.speedModifier = speedModifier;
+            this.interval = interval;
+            this.checkNoActionTime = checkNoActionTime;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (hasControllingPassenger(this.ai.mob)) {
+                return false;
+            }
+            if (!this.forceTrigger) {
+                if (this.checkNoActionTime && this.ai.mob.getAge() >= 100) {
+                    return false;
+                }
+                if (this.ai.mob.getRNG()
+                    .nextInt(reducedTickDelay(this.interval)) != 0) {
+                    return false;
+                }
+            }
+            Vec3 pos = getPosition();
+            if (pos == null) {
+                return false;
+            }
+            this.wantedX = pos.xCoord;
+            this.wantedY = pos.yCoord;
+            this.wantedZ = pos.zCoord;
+            this.forceTrigger = false;
+            return true;
+        }
+
+        protected Vec3 getPosition() {
+            return RandomPos.defaultPos(this.ai.owner, 10, 7);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.ai.navigation.isDone() && !hasControllingPassenger(this.ai.mob);
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.moveTo(this.wantedX, this.wantedY, this.wantedZ, this.speedModifier);
+        }
+
+        @Override
+        public void stop() {
+            this.ai.navigation.stop();
+        }
+
+        public void trigger() {
+            this.forceTrigger = true;
+        }
+    }
+
+    /** 26.3's WaterAvoidingRandomStrollGoal: on land mostly (out of water, always) to a place out of water. */
+    public static class WaterAvoidingRandomStroll extends RandomStroll {
+
+        protected final float probability;
+
+        public WaterAvoidingRandomStroll(MobAi ai, double speedModifier, float probability) {
+            super(ai, speedModifier);
+            this.probability = probability;
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            if (this.ai.mob.isInWater()) {
+                Vec3 pos = RandomPos.landPos(this.ai.owner, 15, 7);
+                return pos == null ? super.getPosition() : pos;
+            }
+            return this.ai.mob.getRNG()
+                .nextFloat() >= this.probability ? RandomPos.landPos(this.ai.owner, 10, 7) : super.getPosition();
+        }
+    }
+
+    /** EntitySelector.notRiding: an entity that is not riding (on anything that rides) the mob. */
+    private static boolean notRiding(Entity mob, Entity target) {
+        while (target.ridingEntity != null) {
+            target = target.ridingEntity;
+            if (target == mob) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** 26.3's LookAtPlayerGoal: now and then (2% a check) it looks 2 to 4 s at the nearest player in the distance. */
+    public static class LookAtPlayer extends Goal {
+
+        private final MobAi ai;
+        private Entity lookAt;
+        private final float lookDistance;
+        private int lookTime;
+        private final float probability;
+
+        public LookAtPlayer(MobAi ai, float lookDistance) {
+            this(ai, lookDistance, 0.02F);
+        }
+
+        public LookAtPlayer(MobAi ai, float lookDistance, float probability) {
+            this.ai = ai;
+            this.lookDistance = lookDistance;
+            this.probability = probability;
+            setFlags(LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.ai.mob.getRNG()
+                .nextFloat() >= this.probability) {
+                return false;
+            }
+            if (this.ai.getTarget() != null) {
+                this.lookAt = this.ai.getTarget();
+            }
+            this.lookAt = nearestPlayer(
+                this.ai,
+                false,
+                this.lookDistance,
+                true,
+                true,
+                p -> notRiding(this.ai.mob, p));
+            return this.lookAt != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (!this.lookAt.isEntityAlive()) {
+                return false;
+            }
+            return !(this.ai.mob.getDistanceSqToEntity(this.lookAt) > this.lookDistance * this.lookDistance)
+                && this.lookTime > 0;
+        }
+
+        @Override
+        public void start() {
+            this.lookTime = adjustedTickDelay(
+                40 + this.ai.mob.getRNG()
+                    .nextInt(40));
+        }
+
+        @Override
+        public void stop() {
+            this.lookAt = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.lookAt.isEntityAlive()) {
+                this.ai.lookControl.setLookAt(this.lookAt.posX, LookControl.eyeY(this.lookAt), this.lookAt.posZ);
+                this.lookTime--;
+            }
+        }
+    }
+
+    /**
+     * 26.3's AvoidEntityGoal: the nearest of a kind within the distance (3 up and down) that it could attack makes it
+     * walk off to a place within 16 away from it, running when nearer than 7.
+     */
+    public static class AvoidEntity extends Goal {
+
+        protected final MobAi ai;
+        private final double walkSpeedModifier;
+        private final double sprintSpeedModifier;
+        protected EntityLivingBase toAvoid;
+        protected final float maxDist;
+        protected Path path;
+        protected final Class<? extends EntityLivingBase> avoidClass;
+        private final Predicate<EntityLivingBase> selector;
+
+        /** With EntitySelector.NO_CREATIVE_OR_SPECTATOR. */
+        public AvoidEntity(MobAi ai, Class<? extends EntityLivingBase> avoidClass, float maxDist,
+            double walkSpeedModifier, double sprintSpeedModifier) {
+            this.ai = ai;
+            this.avoidClass = avoidClass;
+            this.maxDist = maxDist;
+            this.walkSpeedModifier = walkSpeedModifier;
+            this.sprintSpeedModifier = sprintSpeedModifier;
+            this.selector = e -> !(e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isCreativeMode);
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            this.toAvoid = null;
+            double best = -1.0D;
+            for (Object o : mob.worldObj
+                .getEntitiesWithinAABB(this.avoidClass, mob.boundingBox.expand(this.maxDist, 3.0D, this.maxDist))) {
+                EntityLivingBase e = (EntityLivingBase) o;
+                if (test(this.ai, e, true, this.maxDist, true, true, this.selector)) {
+                    double d = e.getDistanceSq(mob.posX, mob.posY, mob.posZ);
+                    if (best == -1.0D || d < best) {
+                        best = d;
+                        this.toAvoid = e;
+                    }
+                }
+            }
+            if (this.toAvoid == null) {
+                return false;
+            }
+            Vec3 pos = RandomPos.defaultPosAway(this.ai.owner, 16, 7, this.toAvoid.posX, this.toAvoid.posZ);
+            if (pos == null) {
+                return false;
+            }
+            if (this.toAvoid.getDistanceSq(pos.xCoord, pos.yCoord, pos.zCoord) < this.toAvoid
+                .getDistanceSqToEntity(mob)) {
+                return false;
+            }
+            this.path = this.ai.navigation.createPath(pos.xCoord, pos.yCoord, pos.zCoord, 0);
+            return this.path != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.ai.navigation.isDone();
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.moveTo(this.path, this.walkSpeedModifier);
+        }
+
+        @Override
+        public void stop() {
+            this.toAvoid = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.ai.mob.getDistanceSqToEntity(this.toAvoid) < 49.0D) {
+                this.ai.navigation.setSpeedModifier(this.sprintSpeedModifier);
+            } else {
+                this.ai.navigation.setSpeedModifier(this.walkSpeedModifier);
+            }
+        }
+    }
+
+    /**
+     * 26.3's MoveToBlockGoal: every 10 to 20 s it looks for the nearest fitting block (outward from its feet' level,
+     * within the range about and the vertical range up and down) and goes on it, staying a while; it gives up after a
+     * minute of trying.
+     */
+    public abstract static class MoveToBlock extends Goal {
+
+        protected final MobAi ai;
+        protected final EntityCreature mob;
+        public final double speedModifier;
+        protected int nextStartTick;
+        protected int tryTicks;
+        private int maxStayTicks;
+        protected int[] blockPos = new int[3];
+        private boolean reachedTarget;
+        private final int searchRange;
+        private final int verticalSearchRange;
+        protected int verticalSearchStart;
+
+        protected MoveToBlock(MobAi ai, double speedModifier, int searchRange) {
+            this(ai, speedModifier, searchRange, 1);
+        }
+
+        protected MoveToBlock(MobAi ai, double speedModifier, int searchRange, int verticalSearchRange) {
+            this.ai = ai;
+            this.mob = ai.mob;
+            this.speedModifier = speedModifier;
+            this.searchRange = searchRange;
+            this.verticalSearchRange = verticalSearchRange;
+            setFlags(MOVE | JUMP);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.nextStartTick > 0) {
+                this.nextStartTick--;
+                return false;
+            }
+            this.nextStartTick = nextStartTick();
+            return findNearestBlock();
+        }
+
+        protected int nextStartTick() {
+            return reducedTickDelay(
+                200 + this.mob.getRNG()
+                    .nextInt(200));
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.tryTicks >= -this.maxStayTicks && this.tryTicks <= 1200
+                && isValidTarget(this.mob.worldObj, this.blockPos[0], this.blockPos[1], this.blockPos[2]);
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation
+                .moveTo(this.blockPos[0] + 0.5D, this.blockPos[1] + 1, this.blockPos[2] + 0.5D, this.speedModifier);
+            this.tryTicks = 0;
+            java.util.Random r = this.mob.getRNG();
+            this.maxStayTicks = r.nextInt(r.nextInt(1200) + 1200) + 1200;
+        }
+
+        public double acceptedDistance() {
+            return 1.0D;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            int x = this.blockPos[0];
+            int y = this.blockPos[1] + 1;
+            int z = this.blockPos[2];
+            double dx = x + 0.5D - this.mob.posX;
+            double dy = y + 0.5D - this.mob.posY;
+            double dz = z + 0.5D - this.mob.posZ;
+            if (!(dx * dx + dy * dy + dz * dz < acceptedDistance() * acceptedDistance())) {
+                this.reachedTarget = false;
+                this.tryTicks++;
+                if (shouldRecalculatePath()) {
+                    this.ai.navigation.moveTo(x + 0.5D, y, z + 0.5D, this.speedModifier);
+                }
+            } else {
+                this.reachedTarget = true;
+                this.tryTicks--;
+            }
+        }
+
+        public boolean shouldRecalculatePath() {
+            return this.tryTicks % 40 == 0;
+        }
+
+        protected boolean isReachedTarget() {
+            return this.reachedTarget;
+        }
+
+        protected boolean findNearestBlock() {
+            int mx = MathHelper.floor_double(this.mob.posX);
+            int my = MathHelper.floor_double(this.mob.posY);
+            int mz = MathHelper.floor_double(this.mob.posZ);
+            for (int y = this.verticalSearchStart; y <= this.verticalSearchRange; y = y > 0 ? -y : 1 - y) {
+                for (int r = 0; r < this.searchRange; r++) {
+                    for (int x = 0; x <= r; x = x > 0 ? -x : 1 - x) {
+                        for (int z = x < r && x > -r ? r : 0; z <= r; z = z > 0 ? -z : 1 - z) {
+                            int px = mx + x;
+                            int py = my + y - 1;
+                            int pz = mz + z;
+                            if (this.mob.isWithinHomeDistance(px, py, pz)
+                                && isValidTarget(this.mob.worldObj, px, py, pz)) {
+                                this.blockPos = new int[] { px, py, pz };
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        protected abstract boolean isValidTarget(World world, int x, int y, int z);
+    }
+
+    /** 26.3's LeapAtTargetGoal: on the ground, 2 to 4 from its target, now and then it leaps at it. */
+    public static class LeapAtTarget extends Goal {
+
+        private final MobAi ai;
+        private EntityLivingBase target;
+        private final float yd;
+
+        public LeapAtTarget(MobAi ai, float yd) {
+            this.ai = ai;
+            this.yd = yd;
+            setFlags(JUMP | MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            if (hasControllingPassenger(mob)) {
+                return false;
+            }
+            this.target = this.ai.getTarget();
+            if (this.target == null) {
+                return false;
+            }
+            double d = mob.getDistanceSqToEntity(this.target);
+            if (d < 4.0D || d > 16.0D) {
+                return false;
+            }
+            return mob.onGround && mob.getRNG()
+                .nextInt(reducedTickDelay(5)) == 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.ai.mob.onGround;
+        }
+
+        @Override
+        public void start() {
+            EntityCreature mob = this.ai.mob;
+            double dx = this.target.posX - mob.posX;
+            double dz = this.target.posZ - mob.posZ;
+            double lengthSqr = dx * dx + dz * dz;
+            if (lengthSqr > 1.0E-7D) {
+                double length = Math.sqrt(lengthSqr);
+                dx = dx / length * 0.4D + mob.motionX * 0.2D;
+                dz = dz / length * 0.4D + mob.motionZ * 0.2D;
+            }
+            mob.motionX = dx;
+            mob.motionY = this.yd;
+            mob.motionZ = dz;
+        }
+    }
+
+    /**
+     * 26.3's OcelotAttackGoal: goes after its target, sneaking, then running when within 4, and hits it once a second
+     * when within twice its width.
+     */
+    public static class OcelotAttack extends Goal {
+
+        private final MobAi ai;
+        private EntityLivingBase target;
+        private int attackTime;
+
+        public OcelotAttack(MobAi ai) {
+            this.ai = ai;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityLivingBase bestTarget = this.ai.getTarget();
+            if (bestTarget == null) {
+                return false;
+            }
+            this.target = bestTarget;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (!this.target.isEntityAlive()) {
+                return false;
+            }
+            return !(this.ai.mob.getDistanceSqToEntity(this.target) > 225.0D)
+                && (!this.ai.navigation.isDone() || canUse());
+        }
+
+        @Override
+        public void stop() {
+            this.target = null;
+            this.ai.navigation.stop();
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            EntityCreature mob = this.ai.mob;
+            this.ai.lookControl.setLookAt(this.target, 30.0F, 30.0F);
+            double meleeRadiusSqr = mob.width * 2.0F * mob.width * 2.0F;
+            double distSqr = mob.getDistanceSq(this.target.posX, this.target.posY, this.target.posZ);
+            double speedModifier = 0.8D;
+            if (distSqr > meleeRadiusSqr && distSqr < 16.0D) {
+                speedModifier = 1.33D;
+            } else if (distSqr < 225.0D) {
+                speedModifier = 0.6D;
+            }
+            this.ai.navigation.moveTo(this.target, speedModifier);
+            this.attackTime = Math.max(this.attackTime - 1, 0);
+            if (!(distSqr > meleeRadiusSqr) && this.attackTime <= 0) {
+                this.attackTime = 20;
+                mob.attackEntityAsMob(this.target);
+            }
+        }
+    }
+
+    /**
+     * 26.3's FollowOwnerGoal: farther than the start distance from its owner, it walks to them (water no worse than
+     * land meanwhile) until within the stop distance; 12 or more away it teleports near them.
+     */
+    public static class FollowOwner extends Goal {
+
+        private final EntityModTamable tamable;
+        private EntityLivingBase owner;
+        private final double speedModifier;
+        private int timeToRecalcPath;
+        private final float stopDistance;
+        private final float startDistance;
+        private float oldWaterCost;
+
+        public FollowOwner(EntityModTamable tamable, double speedModifier, float startDistance, float stopDistance) {
+            this.tamable = tamable;
+            this.speedModifier = speedModifier;
+            this.startDistance = startDistance;
+            this.stopDistance = stopDistance;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityLivingBase owner = this.tamable.getOwner();
+            if (owner == null || this.tamable.unableToMoveToOwner()
+                || this.tamable.getDistanceSqToEntity(owner) < this.startDistance * this.startDistance) {
+                return false;
+            }
+            this.owner = owner;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.tamable.ai().navigation.isDone() || this.tamable.unableToMoveToOwner()) {
+                return false;
+            }
+            return !(this.tamable.getDistanceSqToEntity(this.owner) <= this.stopDistance * this.stopDistance);
+        }
+
+        @Override
+        public void start() {
+            this.timeToRecalcPath = 0;
+            this.oldWaterCost = this.tamable.ai()
+                .getPathfindingMalus(PathType.WATER);
+            this.tamable.ai()
+                .setPathfindingMalus(PathType.WATER, 0.0F);
+        }
+
+        @Override
+        public void stop() {
+            this.owner = null;
+            this.tamable.ai().navigation.stop();
+            this.tamable.ai()
+                .setPathfindingMalus(PathType.WATER, this.oldWaterCost);
+        }
+
+        @Override
+        public void tick() {
+            MobAi ai = this.tamable.ai();
+            boolean isOwnerFarAway = this.tamable.shouldTryTeleportToOwner();
+            if (!isOwnerFarAway) {
+                ai.lookControl.setLookAt(this.owner, 10.0F, this.tamable.getMaxHeadXRot());
+            }
+            if (--this.timeToRecalcPath <= 0) {
+                this.timeToRecalcPath = adjustedTickDelay(10);
+                if (isOwnerFarAway) {
+                    this.tamable.tryToTeleportToOwner();
+                } else {
+                    ai.navigation.moveTo(this.owner, this.speedModifier);
+                }
+            }
+        }
+    }
+
+    /**
+     * 26.3's SitWhenOrderedToGoal: sits while ordered to, on the ground and out of water; not while its owner (near)
+     * is being fought.
+     */
+    public static class SitWhenOrderedTo extends Goal {
+
+        private final EntityModTamable mob;
+
+        public SitWhenOrderedTo(EntityModTamable mob) {
+            this.mob = mob;
+            setFlags(JUMP | MOVE);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.mob.isOrderedToSit();
+        }
+
+        @Override
+        public boolean canUse() {
+            boolean orderedToSit = this.mob.isOrderedToSit();
+            if (!orderedToSit && !this.mob.isTamed()) {
+                return false;
+            }
+            if (this.mob.isInWater() || !this.mob.onGround) {
+                return false;
+            }
+            EntityLivingBase owner = this.mob.getOwner();
+            if (owner == null || owner.worldObj != this.mob.worldObj) {
+                return true;
+            }
+            return (!(this.mob.getDistanceSqToEntity(owner) < 144.0D) || owner.getAITarget() == null) && orderedToSit;
+        }
+
+        @Override
+        public void start() {
+            this.mob.ai().navigation.stop();
+            this.mob.setInSittingPose(true);
+        }
+
+        @Override
+        public void stop() {
+            this.mob.setInSittingPose(false);
         }
     }
 

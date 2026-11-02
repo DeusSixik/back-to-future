@@ -173,6 +173,18 @@ public final class PathTypes {
             || BlockCampfire.isLit(world, x, y, z) || "lava_cauldron".equals(id);
     }
 
+    /** BlockState.isPathfindable(LAND) of the block at a place. */
+    public static boolean pathfindableOnLand(World world, int x, int y, int z) {
+        return pathfindable(
+            world,
+            x,
+            y,
+            z,
+            world.getBlock(x, y, z),
+            world.getBlockMetadata(x, y, z),
+            ModBlocks.idAt(world, x, y, z));
+    }
+
     /** isPathfindable(LAND): the kinds 26.3 keeps out whatever their shape, else any but a full block. */
     private static boolean pathfindable(World world, int x, int y, int z, Block b, int meta, String id) {
         if (b instanceof BlockSnow) {

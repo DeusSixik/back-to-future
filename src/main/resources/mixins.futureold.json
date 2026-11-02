@@ -31,12 +31,16 @@
     "early.MixinEntityFireball",
     "early.MixinWorld",
     "early.MixinBlockPistonMoving",
-    "early.MixinBlockSapling"
+    "early.MixinBlockSapling",
+    "early.MixinBlockChest",
+    "early.MixinEntityLiving",
+    "early.MixinEntityHorse"
   ],
   "client": [
     "early.client.MixinRenderBlocks",
     "early.client.MixinItemMonsterPlacer",
-    "early.client.MixinBlockCommandBlockIcons"
+    "early.client.MixinBlockCommandBlockIcons",
+    "early.client.MixinRenderLiving"
   ],
   "server": []
 }

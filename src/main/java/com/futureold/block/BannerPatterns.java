@@ -93,6 +93,11 @@ public final class BannerPatterns {
         return null;
     }
 
+    /** The ore name of a color's dyes (26.3's order). */
+    public static String dyeName(int color) {
+        return DYES[color];
+    }
+
     /** A dye's color (26.3's order), -1 if it is none. */
     public static int dyeColor(ItemStack s) {
         if (s == null) {

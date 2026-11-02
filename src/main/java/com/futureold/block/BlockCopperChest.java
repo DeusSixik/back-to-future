@@ -221,9 +221,10 @@ public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVar
         return new InventoryLargeChest("container.chestDouble", left, right);
     }
 
+    /** ChestBlock.isChestBlockedAt: a block over it, or a cat sitting on it. */
     private static boolean blocked(World world, int x, int y, int z) {
         return world.getBlock(x, y + 1, z)
-            .isNormalCube();
+            .isNormalCube() || com.futureold.entity.EntityCat.sittingOn(world, x, y, z);
     }
 
     @Override

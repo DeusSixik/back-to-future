@@ -1,0 +1,170 @@
+package com.futureold.client;
+
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLeashKnot;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.monster.EntityIronGolem;
+import net.minecraft.entity.monster.EntitySnowman;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.entity.passive.EntitySquid;
+import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.entity.player.EntityPlayer;
+
+import org.lwjgl.opengl.GL11;
+
+import com.futureold.entity.EntityBee;
+
+/**
+ * 26.3's leash (EntityRenderer's LeashState, LeashFeatureRenderer): from the mob's leash offset (Leashable
+ * getLeashOffset: its eyes' height and 0.4 of its width ahead, turned with its body; some mobs lower) to the holder's
+ * rope hold position (a player's hand, a knot's top, else 0.7 of the eyes' height), 24 steps sagging with slack, a
+ * band 0.05 wide lit by the light at its two ends. 1.7.10's own mobs take 26.3's sizes.
+ */
+public final class LeashRender {
+
+    private LeashRender() {}
+
+    private static double lerp(float p, double a, double b) {
+        return a + (b - a) * p;
+    }
+
+    /** {eyeHeight, width} of 26.3's EntityTypes for 1.7.10's leashable mobs (halved for babies), else the mob's. */
+    private static float[] size(EntityLiving e) {
+        float[] s;
+        if (e instanceof EntityChicken) {
+            s = new float[] { 0.644F, 0.4F };
+        } else if (e instanceof EntityCow) {
+            s = new float[] { 1.3F, 0.9F };
+        } else if (e instanceof EntityPig) {
+            s = new float[] { 0.765F, 0.9F };
+        } else if (e instanceof EntitySheep) {
+            s = new float[] { 1.235F, 0.9F };
+        } else if (e instanceof EntityWolf) {
+            s = new float[] { 0.68F, 0.6F };
+        } else if (e instanceof EntityOcelot) {
+            s = new float[] { 0.595F, 0.6F };
+        } else if (e instanceof EntityHorse) {
+            s = new float[] { ((EntityHorse) e).getHorseType() == 1 ? 1.425F : 1.52F, 1.3964844F };
+        } else if (e instanceof EntityIronGolem) {
+            s = new float[] { 2.295F, 1.4F };
+        } else if (e instanceof EntitySnowman) {
+            s = new float[] { 1.7F, 0.7F };
+        } else if (e instanceof EntitySquid) {
+            s = new float[] { 0.4F, 0.8F };
+        } else {
+            return new float[] { e.getEyeHeight(), e.width };
+        }
+        if (e.isChild()) {
+            s[0] *= 0.5F;
+            s[1] *= 0.5F;
+        }
+        return s;
+    }
+
+    /** getLeashOffset: {y, z} before the body's turn. */
+    static double[] leashOffset(EntityLiving e) {
+        float[] s = size(e);
+        float y = 1.0F;
+        float z = 0.4F;
+        if (e instanceof EntityPig || e instanceof EntityWolf) {
+            y = 0.6F;
+        } else if (e instanceof EntityOcelot) {
+            y = 0.5F;
+        } else if (e instanceof EntityIronGolem) {
+            y = 0.875F;
+        } else if (e instanceof EntitySnowman) {
+            y = 0.75F;
+        } else if (e instanceof EntityBee) {
+            y = 0.5F;
+            z = 0.2F;
+        }
+        return new double[] { y * s[0], z * s[1] };
+    }
+
+    /** getRopeHoldPosition, in the world. */
+    private static double[] ropeHoldPosition(Entity holder, float partial) {
+        double x = lerp(partial, holder.prevPosX, holder.posX);
+        double y = lerp(partial, holder.prevPosY, holder.posY) - holder.yOffset;
+        double z = lerp(partial, holder.prevPosZ, holder.posZ);
+        if (holder instanceof EntityPlayer) {
+            EntityPlayer p = (EntityPlayer) holder;
+            // The right arm; standing (the box less 1) or crouching (1.5 high)
+            double xOff = -0.22D;
+            double yOff = p.isSneaking() ? 0.5D : 0.8D;
+            double zOff = p.isSneaking() ? -0.2D : 0.07D;
+            double a = lerp(partial, p.prevRenderYawOffset, p.renderYawOffset) * Math.PI / 180.0D;
+            return new double[] { x + xOff * Math.cos(a) - zOff * Math.sin(a), y + yOff,
+                z + zOff * Math.cos(a) + xOff * Math.sin(a) };
+        }
+        if (holder instanceof EntityLeashKnot) {
+            EntityLeashKnot k = (EntityLeashKnot) holder;
+            return new double[] { k.field_146063_b + 0.5D, k.field_146064_c + 0.375D + 0.2D, k.field_146062_d + 0.5D };
+        }
+        return new double[] { x, y + holder.getEyeHeight() * 0.7D, z };
+    }
+
+    /** The leash of a mob drawn at (x, y, z), its feet relative to the view. */
+    public static void render(EntityLiving e, double x, double y, double z, float partial) {
+        Entity holder = e.getLeashedToEntity();
+        if (holder == null) {
+            return;
+        }
+        double[] off = leashOffset(e);
+        double a = lerp(partial, e.prevRenderYawOffset, e.renderYawOffset) * Math.PI / 180.0D;
+        double ox = -off[1] * Math.sin(a);
+        double oy = off[0];
+        double oz = off[1] * Math.cos(a);
+        double sx = lerp(partial, e.prevPosX, e.posX) + ox;
+        double sy = lerp(partial, e.prevPosY, e.posY) - e.yOffset + oy;
+        double sz = lerp(partial, e.prevPosZ, e.posZ) + oz;
+        double[] end = ropeHoldPosition(holder, partial);
+        float dx = (float) (end[0] - sx);
+        float dy = (float) (end[1] - sy);
+        float dz = (float) (end[2] - sz);
+        float h = dx * dx + dz * dz;
+        float offsetFactor = h > 0.0F ? (float) (1.0D / Math.sqrt(h)) * 0.05F / 2.0F : 0.0F;
+        float dxOff = dz * offsetFactor;
+        float dzOff = dx * offsetFactor;
+        int startLight = e.getBrightnessForRender(partial);
+        int endLight = holder.getBrightnessForRender(partial);
+        GL11.glPushMatrix();
+        GL11.glTranslated(x + ox, y + oy, z + oz);
+        GL11.glDisable(GL11.GL_TEXTURE_2D);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        Tessellator t = Tessellator.instance;
+        t.startDrawing(GL11.GL_TRIANGLE_STRIP);
+        for (int k = 0; k <= 24; k++) {
+            addVertexPair(t, dx, dy, dz, 0.05F, dxOff, dzOff, k, false, startLight, endLight);
+        }
+        for (int k = 24; k >= 0; k--) {
+            addVertexPair(t, dx, dy, dz, 0.0F, dxOff, dzOff, k, true, startLight, endLight);
+        }
+        t.draw();
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        GL11.glEnable(GL11.GL_CULL_FACE);
+        GL11.glPopMatrix();
+    }
+
+    private static void addVertexPair(Tessellator t, float dx, float dy, float dz, float fudge, float dxOff,
+        float dzOff, int k, boolean backwards, int startLight, int endLight) {
+        float progress = k / 24.0F;
+        int block = (int) lerp(progress, startLight >> 4 & 15, endLight >> 4 & 15);
+        int sky = (int) lerp(progress, startLight >> 20 & 15, endLight >> 20 & 15);
+        t.setBrightness(sky << 20 | block << 4);
+        float colorModifier = k % 2 == (backwards ? 1 : 0) ? 0.7F : 1.0F;
+        t.setColorRGBA_F(0.5F * colorModifier, 0.4F * colorModifier, 0.3F * colorModifier, 1.0F);
+        float x = dx * progress;
+        float y = dy > 0.0F ? dy * progress * progress : dy - dy * (1.0F - progress) * (1.0F - progress);
+        float z = dz * progress;
+        t.addVertex(x - dxOff, y + fudge, z + dzOff);
+        t.addVertex(x + dxOff, y + 0.05F - fudge, z - dzOff);
+    }
+}

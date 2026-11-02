@@ -1,0 +1,76 @@
+{
+ "food": [
+  "minecraft:fish:0",
+  "minecraft:fish:1"
+ ],
+ "lie_on": [
+  "futureold:black_bed:0",
+  "futureold:blue_bed:0",
+  "futureold:brown_bed:0",
+  "futureold:cyan_bed:0",
+  "futureold:gray_bed:0",
+  "futureold:green_bed:0",
+  "futureold:light_blue_bed:0",
+  "futureold:light_gray_bed:0",
+  "futureold:lime_bed:0",
+  "futureold:magenta_bed:0",
+  "futureold:orange_bed:0",
+  "futureold:pink_bed:0",
+  "futureold:purple_bed:0",
+  "futureold:red_bed:0",
+  "futureold:white_bed:0",
+  "futureold:yellow_bed:0",
+  "minecraft:bed:0"
+ ],
+ "sit_on": [
+  "futureold:black_bed:0",
+  "futureold:blue_bed:0",
+  "futureold:brown_bed:0",
+  "futureold:cyan_bed:0",
+  "futureold:gray_bed:0",
+  "futureold:green_bed:0",
+  "futureold:light_blue_bed:0",
+  "futureold:light_gray_bed:0",
+  "futureold:lime_bed:0",
+  "futureold:magenta_bed:0",
+  "futureold:orange_bed:0",
+  "futureold:pink_bed:0",
+  "futureold:purple_bed:0",
+  "futureold:red_bed:0",
+  "futureold:white_bed:0",
+  "futureold:yellow_bed:0",
+  "minecraft:bed:0",
+  "minecraft:chest:0",
+  "minecraft:furnace:0"
+ ],
+ "no_teleport": [
+  "futureold:campfire:0",
+  "futureold:cube_22:10",
+  "futureold:lava_cauldron:0",
+  "futureold:plant_0:5",
+  "futureold:pointed_dripstone:0",
+  "futureold:powder_snow:0",
+  "futureold:soul_campfire:0",
+  "futureold:sweet_berry_bush:0",
+  "minecraft:cactus:0",
+  "minecraft:fire:0"
+ ],
+ "gift": [
+  {
+   "item": "minecraft:chicken:0",
+   "weight": 10
+  },
+  {
+   "item": "minecraft:feather:0",
+   "weight": 10
+  },
+  {
+   "item": "minecraft:rotten_flesh:0",
+   "weight": 10
+  },
+  {
+   "item": "minecraft:string:0",
+   "weight": 10
+  }
+ ]
+}

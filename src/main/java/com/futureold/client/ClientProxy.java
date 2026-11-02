@@ -211,6 +211,7 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new BeeSound.Queue());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCat.class, new RenderCat());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
         RenderFlatFrame flatFrame = new RenderFlatFrame();

@@ -40,6 +40,12 @@ public final class Path {
         return this.nodes.get(i);
     }
 
+    public void truncateNodes(int index) {
+        for (int i = this.nodes.size() - 1; i >= index; i--) {
+            this.nodes.remove(i);
+        }
+    }
+
     public void replaceNode(int index, Node node) {
         this.nodes.set(index, node);
     }

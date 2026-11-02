@@ -1,214 +1,36 @@
 package com.futureold.entity.ai;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
-
-import net.minecraft.block.BlockCauldron;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityCreature;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 /**
- * 26.3's PathNavigation with FlyingPathNavigation's ways: finds paths with the fly node evaluator, follows them node
- * by node (cutting corners where it can see the next one), gives up a path when the mob is stuck or late, and finds
- * its path again when a block changes along it.
+ * 26.3's FlyingPathNavigation: paths of the fly node evaluator, followed by the mob's own position (cutting corners
+ * where it can see the next one), the wanted place at the node's own height.
  */
-public class FlyingPathNavigation {
-
-    /** The navigations of each world that follow a path (26.3's ServerLevel.navigatingMobs). */
-    private static final Map<World, Set<FlyingPathNavigation>> NAVIGATING = new WeakHashMap<>();
-
-    protected final MobAi ai;
-    protected final EntityCreature mob;
-    protected final World level;
-    protected Path path;
-    protected double speedModifier;
-    protected int tick;
-    protected int lastStuckCheck;
-    protected Vec3 lastStuckCheckPos = Vec3.createVectorHelper(0, 0, 0);
-    protected ChunkCoordinates timeoutCachedNode = new ChunkCoordinates();
-    protected long timeoutTimer;
-    protected long lastTimeoutCheck;
-    protected double timeoutLimit;
-    protected float maxDistanceToWaypoint = 0.5F;
-    protected boolean hasDelayedRecomputation;
-    protected long timeLastRecompute;
-    protected final FlyNodeEvaluator nodeEvaluator = new FlyNodeEvaluator();
-    private ChunkCoordinates targetPos;
-    private int reachRange;
-    private float maxVisitedNodesMultiplier = 1.0F;
-    private final PathFinder pathFinder;
-    private boolean isStuck;
-    private float requiredPathLength = 16.0F;
+public class FlyingPathNavigation extends PathNavigation {
 
     public FlyingPathNavigation(MobAi ai) {
-        this.ai = ai;
-        this.mob = ai.mob;
-        this.level = this.mob.worldObj;
-        this.pathFinder = new PathFinder(
-            this.nodeEvaluator,
-            MathHelper.floor_double(
-                this.mob.getEntityAttribute(SharedMonsterAttributes.followRange)
-                    .getBaseValue() * 16.0D));
-        if (!this.level.isRemote) {
-            Set<FlyingPathNavigation> set = NAVIGATING.get(this.level);
-            if (set == null) {
-                set = Collections.newSetFromMap(new WeakHashMap<FlyingPathNavigation, Boolean>());
-                NAVIGATING.put(this.level, set);
-            }
-            set.add(this);
-        }
+        super(ai, new FlyNodeEvaluator());
     }
 
-    /**
-     * A block changed (Vibrations' world listener): the navigations whose path's rest passes near it find it again
-     * (26.3's ServerLevel.sendBlockUpdated).
-     */
-    public static void blockChanged(World world, int x, int y, int z) {
-        Set<FlyingPathNavigation> set = NAVIGATING.get(world);
-        if (set == null) {
-            return;
-        }
-        for (FlyingPathNavigation nav : set.toArray(new FlyingPathNavigation[0])) {
-            if (!nav.mob.isDead && nav.shouldRecomputePath(x, y, z)) {
-                nav.recomputePath();
-            }
-        }
+    @Override
+    protected boolean canMoveDirectly(Vec3 start, Vec3 stop) {
+        return isClearForMovementBetween(start, stop, true);
     }
 
-    public void setRequiredPathLength(float length) {
-        this.requiredPathLength = length;
-        this.pathFinder.setMaxVisitedNodes(MathHelper.floor_float(getMaxPathLength() * 16.0F));
+    /** Not while riding, unless it floats in a liquid. */
+    @Override
+    protected boolean canUpdatePath() {
+        return canFloat() && (this.mob.isInWater() || this.mob.handleLavaMovement()) || this.mob.ridingEntity == null;
     }
 
-    private float getMaxPathLength() {
-        return Math.max((float) this.ai.followRange(), this.requiredPathLength);
-    }
-
-    public void resetMaxVisitedNodesMultiplier() {
-        this.maxVisitedNodesMultiplier = 1.0F;
-    }
-
-    public void setMaxVisitedNodesMultiplier(float m) {
-        this.maxVisitedNodesMultiplier = m;
-    }
-
-    public void setCanOpenDoors(boolean canOpenDoors) {
-        this.nodeEvaluator.canOpenDoors = canOpenDoors;
-    }
-
-    public void setCanFloat(boolean canFloat) {
-        this.nodeEvaluator.canFloat = canFloat;
-    }
-
-    public boolean canFloat() {
-        return this.nodeEvaluator.canFloat;
-    }
-
-    public void recomputePath() {
-        if (this.level.getTotalWorldTime() - this.timeLastRecompute <= 20L || !canUpdatePath()) {
-            this.hasDelayedRecomputation = true;
-        } else if (this.targetPos != null) {
-            this.path = null;
-            this.path = createPath(Collections.singleton(this.targetPos), 8, false, this.reachRange);
-            this.timeLastRecompute = this.level.getTotalWorldTime();
-            this.hasDelayedRecomputation = false;
-        }
-    }
-
-    public Path createPath(int x, int y, int z, int reachRange) {
-        return createPath(Collections.singleton(new ChunkCoordinates(x, y, z)), 8, false, reachRange);
-    }
-
-    /** FlyingPathNavigation.createPath(Entity): to the cell it is in. */
-    public Path createPath(Entity target, int reachRange) {
-        return createPath(
-            MathHelper.floor_double(target.posX),
-            MathHelper.floor_double(target.posY),
-            MathHelper.floor_double(target.posZ),
-            reachRange);
-    }
-
-    protected Path createPath(Set<ChunkCoordinates> targets, int radiusOffset, boolean above, int reachRange) {
-        if (targets.isEmpty()) {
-            return null;
-        }
-        if (this.mob.posY < 0.0D) {
-            return null;
-        }
-        if (!canUpdatePath()) {
-            return null;
-        }
-        if (this.path != null && !this.path.isDone() && targets.contains(this.targetPos)) {
-            return this.path;
-        }
-        Path found = this.pathFinder
-            .findPath(this.ai.owner, targets, getMaxPathLength(), reachRange, this.maxVisitedNodesMultiplier);
-        if (found != null && found.getTarget() != null) {
-            this.targetPos = found.getTarget();
-            this.reachRange = reachRange;
-            resetStuckTimeout();
-        }
-        return found;
-    }
-
-    public boolean moveTo(double x, double y, double z, double speedModifier) {
-        return moveTo(
-            createPath(MathHelper.floor_double(x), MathHelper.floor_double(y), MathHelper.floor_double(z), 1),
-            speedModifier);
-    }
-
-    public boolean moveTo(double x, double y, double z, int reachRange, double speedModifier) {
-        return moveTo(
-            createPath(MathHelper.floor_double(x), MathHelper.floor_double(y), MathHelper.floor_double(z), reachRange),
-            speedModifier);
-    }
-
-    public boolean moveTo(Entity target, double speedModifier) {
-        return moveTo(target, 1, speedModifier);
-    }
-
-    public boolean moveTo(Entity target, int reachRange, double speedModifier) {
-        Path newPath = createPath(target, reachRange);
-        return newPath != null && moveTo(newPath, speedModifier);
-    }
-
-    public boolean moveTo(Path newPath, double speedModifier) {
-        if (newPath == null) {
-            this.path = null;
-            return false;
-        }
-        if (!newPath.sameAs(this.path)) {
-            this.path = newPath;
-        }
-        if (isDone()) {
-            return false;
-        }
-        trimPath();
-        if (this.path.getNodeCount() <= 0) {
-            return false;
-        }
-        this.speedModifier = speedModifier;
-        this.lastStuckCheck = this.tick;
-        this.lastStuckCheckPos = mobPos();
-        return true;
-    }
-
-    public Path getPath() {
-        return this.path;
-    }
-
-    private Vec3 mobPos() {
+    @Override
+    protected Vec3 getTempMobPos() {
         return Vec3.createVectorHelper(this.mob.posX, this.mob.posY, this.mob.posZ);
     }
 
-    /** FlyingPathNavigation.tick. */
+    @Override
     public void tick() {
         this.tick++;
         if (this.hasDelayedRecomputation) {
@@ -232,161 +54,9 @@ public class FlyingPathNavigation {
         }
     }
 
-    protected void followThePath() {
-        Vec3 mobPos = mobPos();
-        this.maxDistanceToWaypoint = this.mob.width > 0.75F ? this.mob.width / 2.0F : 0.75F - this.mob.width / 2.0F;
-        Node current = this.path.getNextNode();
-        double xDistance = Math.abs(this.mob.posX - (current.x + 0.5D));
-        double yDistance = Math.abs(this.mob.posY - current.y);
-        double zDistance = Math.abs(this.mob.posZ - (current.z + 0.5D));
-        boolean isCloseEnoughToCurrentNode = xDistance < this.maxDistanceToWaypoint
-            && zDistance < this.maxDistanceToWaypoint
-            && yDistance < 1.0D;
-        if (isCloseEnoughToCurrentNode || canCutCorner(current.type) && shouldTargetNextNodeInDirection(mobPos)) {
-            this.path.advance();
-        }
-        doStuckDetection(mobPos);
-    }
-
-    private static Vec3 bottomCenter(Node n) {
-        return Vec3.createVectorHelper(n.x + 0.5D, n.y, n.z + 0.5D);
-    }
-
-    private boolean shouldTargetNextNodeInDirection(Vec3 mobPosition) {
-        if (this.path.getNextNodeIndex() + 1 >= this.path.getNodeCount()) {
-            return false;
-        }
-        Vec3 currentNode = bottomCenter(this.path.getNextNode());
-        if (!(mobPosition.squareDistanceTo(currentNode) < 4.0D)) {
-            return false;
-        }
-        if (canMoveDirectly(mobPosition, this.path.getNextEntityPos(this.mob))) {
-            return true;
-        }
-        Vec3 nextNode = bottomCenter(this.path.getNode(this.path.getNextNodeIndex() + 1));
-        Vec3 mobToCurrent = mobPosition.subtract(currentNode);
-        Vec3 mobToNext = mobPosition.subtract(nextNode);
-        double mobToCurrentSqr = mobToCurrent.lengthVector() * mobToCurrent.lengthVector();
-        double mobToNextSqr = mobToNext.lengthVector() * mobToNext.lengthVector();
-        boolean closerToNextThanCurrent = mobToNextSqr < mobToCurrentSqr;
-        boolean withinCurrentBlock = mobToCurrentSqr < 0.5D;
-        if (!closerToNextThanCurrent && !withinCurrentBlock) {
-            return false;
-        }
-        return mobToNext.normalize()
-            .dotProduct(mobToCurrent.normalize()) < 0.0D;
-    }
-
-    protected void doStuckDetection(Vec3 mobPos) {
-        float speed = this.ai.getSpeed();
-        if (this.tick - this.lastStuckCheck > 100) {
-            float effectiveSpeed = speed >= 1.0F ? speed : speed * speed;
-            float thresholdDistance = effectiveSpeed * 100.0F * 0.25F;
-            if (mobPos.squareDistanceTo(this.lastStuckCheckPos) < thresholdDistance * thresholdDistance) {
-                this.isStuck = true;
-                stop();
-            } else {
-                this.isStuck = false;
-            }
-            this.lastStuckCheck = this.tick;
-            this.lastStuckCheckPos = mobPos;
-        }
-        if (this.path != null && !this.path.isDone()) {
-            Node n = this.path.getNextNode();
-            ChunkCoordinates pos = new ChunkCoordinates(n.x, n.y, n.z);
-            long time = this.level.getTotalWorldTime();
-            if (pos.equals(this.timeoutCachedNode)) {
-                this.timeoutTimer = this.timeoutTimer + (time - this.lastTimeoutCheck);
-            } else {
-                this.timeoutCachedNode = pos;
-                double distToNode = mobPos.distanceTo(bottomCenter(n));
-                this.timeoutLimit = speed > 0.0F ? distToNode / speed * 20.0D : 0.0D;
-            }
-            if (this.timeoutLimit > 0.0D && this.timeoutTimer > this.timeoutLimit * 3.0D) {
-                resetStuckTimeout();
-                stop();
-            }
-            this.lastTimeoutCheck = time;
-        }
-    }
-
-    private void resetStuckTimeout() {
-        this.timeoutCachedNode = new ChunkCoordinates();
-        this.timeoutTimer = 0L;
-        this.timeoutLimit = 0.0D;
-        this.isStuck = false;
-    }
-
-    public boolean isDone() {
-        return this.path == null || this.path.isDone();
-    }
-
-    public boolean isInProgress() {
-        return !isDone();
-    }
-
-    public boolean isStuck() {
-        return this.isStuck;
-    }
-
-    public void stop() {
-        this.path = null;
-    }
-
-    /** FlyingPathNavigation.canUpdatePath: not while riding, unless it floats in a liquid. */
-    protected boolean canUpdatePath() {
-        return canFloat() && (this.mob.isInWater() || this.mob.handleLavaMovement()) || this.mob.ridingEntity == null;
-    }
-
-    /** Over a cauldron, a path goes a block higher. */
-    protected void trimPath() {
-        if (this.path == null) {
-            return;
-        }
-        for (int i = 0; i < this.path.getNodeCount(); i++) {
-            Node node = this.path.getNode(i);
-            Node next = i + 1 < this.path.getNodeCount() ? this.path.getNode(i + 1) : null;
-            if (this.level.getBlock(node.x, node.y, node.z) instanceof BlockCauldron) {
-                this.path.replaceNode(i, node.cloneAndMove(node.x, node.y + 1, node.z));
-                if (next != null && node.y >= next.y) {
-                    this.path.replaceNode(i + 1, node.cloneAndMove(next.x, node.y + 1, next.z));
-                }
-            }
-        }
-    }
-
-    /** isClearForMovementBetween: nothing solid (nor any liquid) between the mob and half its height over there. */
-    protected boolean canMoveDirectly(Vec3 start, Vec3 stop) {
-        Vec3 from = Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord);
-        Vec3 to = Vec3.createVectorHelper(stop.xCoord, stop.yCoord + this.mob.height * 0.5D, stop.zCoord);
-        return this.level.func_147447_a(from, to, true, true, false) == null;
-    }
-
-    public boolean canCutCorner(PathType type) {
-        return type != PathType.FIRE_IN_NEIGHBOR && type != PathType.DAMAGING_IN_NEIGHBOR
-            && type != PathType.WALKABLE_DOOR;
-    }
-
-    /** FlyingPathNavigation.isStableDestination: a block the mob can stand on (mobs say otherwise). */
+    /** A block the mob can stand on (mobs say otherwise). */
+    @Override
     public boolean isStableDestination(int x, int y, int z) {
         return World.doesBlockHaveSolidTopSurface(this.level, x, y, z);
-    }
-
-    public boolean shouldRecomputePath(int x, int y, int z) {
-        if (this.hasDelayedRecomputation) {
-            return false;
-        }
-        if (this.path != null && !this.path.isDone() && this.path.getNodeCount() != 0) {
-            Node target = this.path.getEndNode();
-            double mx = (target.x + this.mob.posX) / 2.0D;
-            double my = (target.y + this.mob.posY) / 2.0D;
-            double mz = (target.z + this.mob.posZ) / 2.0D;
-            double dx = x + 0.5D - mx;
-            double dy = y + 0.5D - my;
-            double dz = z + 0.5D - mz;
-            double r = this.path.getNodeCount() - this.path.getNextNodeIndex();
-            return dx * dx + dy * dy + dz * dz < r * r;
-        }
-        return false;
     }
 }

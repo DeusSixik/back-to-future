@@ -7,6 +7,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 
 /**
@@ -22,7 +23,7 @@ public final class MobAi {
     public final GoalSelector targetSelector = new GoalSelector();
     public MoveControl moveControl;
     public LookControl lookControl;
-    public FlyingPathNavigation navigation;
+    public PathNavigation navigation;
     private final EnumMap<PathType, Float> malus = new EnumMap<>(PathType.class);
     /** The vertical input (26.3's yya). */
     public float yya;
@@ -32,6 +33,8 @@ public final class MobAi {
     public boolean noGravity;
     private boolean jump;
     public boolean jumping;
+    private DamageSource lastDamageSource;
+    private long lastDamageStamp;
 
     public MobAi(AiMob owner) {
         this.owner = owner;
@@ -69,6 +72,30 @@ public final class MobAi {
     /** JumpControl.jump: the mob jumps on its next AI step. */
     public void jump() {
         this.jump = true;
+    }
+
+    /** The mob was hurt by this (26.3's lastDamageSource, which 1.7.10 does not keep): the mob calls it. */
+    public void hurtBy(DamageSource source) {
+        this.lastDamageSource = source;
+        this.lastDamageStamp = this.mob.worldObj.getTotalWorldTime();
+    }
+
+    /** LivingEntity.getLastDamageSource: what hurt it within 2 s. */
+    public DamageSource getLastDamageSource() {
+        return this.mob.worldObj.getTotalWorldTime() - this.lastDamageStamp > 40L ? null : this.lastDamageSource;
+    }
+
+    /** Mob.getMaxFallDistance: 3, and with a target as much more as it has health over a third (less on easy). */
+    public int getMaxFallDistance() {
+        if (getTarget() == null) {
+            return 3;
+        }
+        int sacrifice = (int) (this.mob.getHealth() - this.mob.getMaxHealth() * 0.33F);
+        sacrifice -= (3 - this.mob.worldObj.difficultySetting.getDifficultyId()) * 4;
+        if (sacrifice < 0) {
+            sacrifice = 0;
+        }
+        return MathHelper.floor_float(sacrifice + 3.0F);
     }
 
     /** Mob.getTarget: none that is a creative player. */

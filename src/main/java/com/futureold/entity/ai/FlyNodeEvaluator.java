@@ -1,75 +1,32 @@
 package com.futureold.entity.ai;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.block.material.Material;
-import net.minecraft.entity.EntityCreature;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 /**
- * 26.3's FlyNodeEvaluator (with what it takes from WalkNodeEvaluator and NodeEvaluator): the 26 neighbors of a cell,
- * the diagonal ones only past open sides, each cell's type for the mob's size and its malus.
+ * 26.3's FlyNodeEvaluator: the 26 neighbors of a cell, the diagonal ones only past open sides, each cell's type
+ * for the mob's size (WalkNodeEvaluator's) and its malus.
  */
-public class FlyNodeEvaluator {
+public class FlyNodeEvaluator extends WalkNodeEvaluator {
 
-    private final Map<Long, PathType> pathTypeByPosCache = new HashMap<>();
-    private final Map<Integer, Node> nodes = new HashMap<>();
-    private World world;
-    private AiMob owner;
-    private EntityCreature mob;
-    private int entityWidth;
-    private int entityHeight;
-    private int entityDepth;
     private int mobX;
     private int mobY;
     private int mobZ;
-    boolean canPassDoors = true;
-    boolean canOpenDoors;
-    boolean canFloat;
 
+    @Override
     public void prepare(AiMob owner) {
-        this.owner = owner;
-        this.mob = owner.ai().mob;
-        this.world = this.mob.worldObj;
-        this.nodes.clear();
-        this.pathTypeByPosCache.clear();
-        this.entityWidth = MathHelper.floor_float(this.mob.width + 1.0F);
-        this.entityHeight = MathHelper.floor_float(this.mob.height + 1.0F);
-        this.entityDepth = MathHelper.floor_float(this.mob.width + 1.0F);
+        super.prepare(owner);
         this.mobX = MathHelper.floor_double(this.mob.posX);
         this.mobY = MathHelper.floor_double(this.mob.posY);
         this.mobZ = MathHelper.floor_double(this.mob.posZ);
     }
 
-    public void done() {
-        this.pathTypeByPosCache.clear();
-        this.owner = null;
-        this.mob = null;
-        this.world = null;
-    }
-
-    private float malus(PathType type) {
-        return this.owner.ai()
-            .getPathfindingMalus(type);
-    }
-
-    private Node getNode(int x, int y, int z) {
-        int key = Node.createHash(x, y, z);
-        Node node = this.nodes.get(key);
-        if (node == null) {
-            node = new Node(x, y, z);
-            this.nodes.put(key, node);
-        }
-        return node;
-    }
-
+    @Override
     public Node getStart() {
         int sx = MathHelper.floor_double(this.mob.posX);
         int sz = MathHelper.floor_double(this.mob.posZ);
@@ -93,14 +50,8 @@ public class FlyNodeEvaluator {
         return getStartNode(sx, startY, sz);
     }
 
-    private Node getStartNode(int x, int y, int z) {
-        Node node = getNode(x, y, z);
-        node.type = getCachedPathType(x, y, z);
-        node.costMalus = malus(node.type);
-        return node;
-    }
-
-    private boolean canStartAt(int x, int y, int z) {
+    @Override
+    protected boolean canStartAt(int x, int y, int z) {
         return malus(getCachedPathType(x, y, z)) >= 0.0F;
     }
 
@@ -135,10 +86,7 @@ public class FlyNodeEvaluator {
         return out;
     }
 
-    public Node.Target getTarget(int x, int y, int z) {
-        return new Node.Target(getNode(x, y, z));
-    }
-
+    @Override
     public int getNeighbors(Node[] neighbors, Node pos) {
         int count = 0;
         Node south = findAcceptedNode(pos.x, pos.y, pos.z + 1);
@@ -279,79 +227,12 @@ public class FlyNodeEvaluator {
         return best;
     }
 
-    private PathType getCachedPathType(int x, int y, int z) {
-        long key = (long) x & 0x3FFFFFFL | ((long) z & 0x3FFFFFFL) << 26 | ((long) y & 0xFFFL) << 52;
-        PathType t = this.pathTypeByPosCache.get(key);
-        if (t == null) {
-            t = getPathTypeOfMob(x, y, z);
-            this.pathTypeByPosCache.put(key, t);
-        }
-        return t;
-    }
-
-    /** WalkNodeEvaluator.getPathTypeOfMob: the cells the mob's box takes from here, the worst of them. */
-    private PathType getPathTypeOfMob(int x, int y, int z) {
-        Set<PathType> blockTypes = getPathTypeWithinMobBB(x, y, z);
-        if (blockTypes.size() == 1) {
-            return blockTypes.iterator()
-                .next();
-        }
-        if (blockTypes.contains(PathType.FENCE)) {
-            return PathType.FENCE;
-        }
-        if (blockTypes.contains(PathType.UNPASSABLE_RAIL)) {
-            return PathType.UNPASSABLE_RAIL;
-        }
-        PathType highest = PathType.BLOCKED;
-        float highestMalus = malus(highest);
-        for (PathType pathType : blockTypes) {
-            float m = malus(pathType);
-            if (m < 0.0F) {
-                return pathType;
-            }
-            if (m >= highestMalus) {
-                highestMalus = m;
-                highest = pathType;
-            }
-        }
-        PathType current = getPathType(x, y, z);
-        if (this.entityWidth > 1) {
-            boolean cheaper = malus(current) < highestMalus;
-            return cheaper && malus(PathType.BIG_MOBS_CLOSE_TO_DANGER) < highestMalus
-                ? PathType.BIG_MOBS_CLOSE_TO_DANGER
-                : highest;
-        }
-        return current == PathType.OPEN && highest != PathType.OPEN && highestMalus == 0.0F ? PathType.OPEN : highest;
-    }
-
-    private Set<PathType> getPathTypeWithinMobBB(int x, int y, int z) {
-        EnumSet<PathType> blockTypes = EnumSet.noneOf(PathType.class);
-        for (int dx = 0; dx < this.entityWidth; dx++) {
-            for (int dy = 0; dy < this.entityHeight; dy++) {
-                for (int dz = 0; dz < this.entityDepth; dz++) {
-                    PathType blockType = getPathType(dx + x, dy + y, dz + z);
-                    if (blockType == PathType.DOOR_WOOD_CLOSED && this.canOpenDoors && this.canPassDoors) {
-                        blockType = PathType.WALKABLE_DOOR;
-                    }
-                    if (blockType == PathType.DOOR_OPEN && !this.canPassDoors) {
-                        blockType = PathType.BLOCKED;
-                    }
-                    if (blockType == PathType.RAIL && getPathType(this.mobX, this.mobY, this.mobZ) != PathType.RAIL
-                        && getPathType(this.mobX, this.mobY - 1, this.mobZ) != PathType.RAIL) {
-                        blockType = PathType.UNPASSABLE_RAIL;
-                    }
-                    blockTypes.add(blockType);
-                }
-            }
-        }
-        return blockTypes;
-    }
-
     /** The flying getPathType: open air takes the kind of what is under it, and of what is about it. */
-    private PathType getPathType(int x, int y, int z) {
-        PathType blockPathType = PathTypes.of(this.world, x, y, z);
+    @Override
+    public PathType getPathType(World world, int x, int y, int z) {
+        PathType blockPathType = PathTypes.of(world, x, y, z);
         if (blockPathType == PathType.OPEN && y >= 1) {
-            PathType below = PathTypes.of(this.world, x, y - 1, z);
+            PathType below = PathTypes.of(world, x, y - 1, z);
             if (below == PathType.FIRE || below == PathType.LAVA) {
                 blockPathType = PathType.FIRE;
             } else if (below == PathType.DAMAGING) {
@@ -369,62 +250,7 @@ public class FlyNodeEvaluator {
             }
         }
         if (blockPathType == PathType.WALKABLE || blockPathType == PathType.OPEN) {
-            blockPathType = checkNeighbourBlocks(this.world, x, y, z, blockPathType);
-        }
-        return blockPathType;
-    }
-
-    /** WalkNodeEvaluator.checkNeighbourBlocks: danger or water about a cell (not above or below it). */
-    static PathType checkNeighbourBlocks(World world, int x, int y, int z, PathType blockPathType) {
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    if (dx != 0 || dz != 0) {
-                        PathType pathType = PathTypes.of(world, x + dx, y + dy, z + dz);
-                        if (pathType == PathType.DAMAGING) {
-                            return PathType.DAMAGING_IN_NEIGHBOR;
-                        }
-                        if (pathType == PathType.FIRE || pathType == PathType.LAVA) {
-                            return PathType.FIRE_IN_NEIGHBOR;
-                        }
-                        if (pathType == PathType.WATER) {
-                            return PathType.WATER_BORDER;
-                        }
-                        if (pathType == PathType.DAMAGE_CAUTIOUS) {
-                            return PathType.DAMAGE_CAUTIOUS;
-                        }
-                    }
-                }
-            }
-        }
-        return blockPathType;
-    }
-
-    /** WalkNodeEvaluator.getPathTypeStatic: a walker's view of a cell (random positions check it). */
-    public static PathType getPathTypeStatic(World world, int x, int y, int z) {
-        PathType blockPathType = PathTypes.of(world, x, y, z);
-        if (blockPathType == PathType.OPEN && y >= 1) {
-            switch (PathTypes.of(world, x, y - 1, z)) {
-                case OPEN:
-                case WATER:
-                case LAVA:
-                case WALKABLE:
-                    return PathType.OPEN;
-                case FIRE:
-                    return PathType.FIRE;
-                case DAMAGING:
-                    return PathType.DAMAGING;
-                case STICKY_HONEY:
-                    return PathType.STICKY_HONEY;
-                case POWDER_SNOW:
-                    return PathType.ON_TOP_OF_POWDER_SNOW;
-                case DAMAGE_CAUTIOUS:
-                    return PathType.DAMAGE_CAUTIOUS;
-                case TRAPDOOR:
-                    return PathType.ON_TOP_OF_TRAPDOOR;
-                default:
-                    return checkNeighbourBlocks(world, x, y, z, PathType.WALKABLE);
-            }
+            blockPathType = checkNeighbourBlocks(world, x, y, z, blockPathType);
         }
         return blockPathType;
     }

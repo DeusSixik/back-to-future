@@ -1,0 +1,15 @@
+{
+ "fall_damage_immune": [
+  "Bat",
+  "Blaze",
+  "Chicken",
+  "Ghast",
+  "LavaSlime",
+  "Ozelot",
+  "SnowMan",
+  "VillagerGolem",
+  "WitherBoss",
+  "futureold.bee",
+  "futureold.cat"
+ ]
+}
