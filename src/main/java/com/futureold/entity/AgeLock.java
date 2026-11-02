@@ -1,0 +1,105 @@
+package com.futureold.entity;
+
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.entity.player.EntityInteractEvent;
+
+import com.futureold.FutureOld;
+import com.futureold.block.ModBlocks;
+import com.futureold.network.SignNet;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/**
+ * The golden dandelion on a baby (26.3's AgeableMob.mobInteract and Tadpole's, before anything else of the mob's, as
+ * horses let it): it stops its growing up, or starts it again, from a newborn's age (a tadpole's: from its start),
+ * once in 40 ticks (the particles' time), with its sound and particles (rising or falling glints); a locked one stays
+ * in the world. Not on what cannot_be_age_locked holds (undead horses, villagers). The lock is kept as 26.3's
+ * "AgeLocked" (vanilla's ageable mobs: MixinEntityAgeable, which stops their age; the tadpole's own).
+ */
+public final class AgeLock {
+
+    /** EntityAgeable, as MixinEntityAgeable makes it. */
+    public interface Lockable {
+
+        boolean futureold$isAgeLocked();
+
+        void futureold$setAgeLocked(boolean locked);
+    }
+
+    /** AgeableMob.BABY_START_AGE. */
+    private static final int BABY_START_AGE = -24000;
+    private static final int COOLDOWN = 40;
+
+    /** When each was last given one (server), for the cooldown. */
+    private final Map<Entity, Long> last = new WeakHashMap<>();
+
+    public static boolean isLocked(Entity e) {
+        return e instanceof EntityTadpole ? ((EntityTadpole) e).isAgeLocked()
+            : e instanceof Lockable && ((Lockable) e).futureold$isAgeLocked();
+    }
+
+    /** canAgeUp's: a baby whose age is not locked. */
+    public static boolean canAgeUp(EntityAgeable e) {
+        return e.isChild() && !isLocked(e);
+    }
+
+    private static boolean golden(ItemStack s) {
+        return s != null && Block.getBlockFromItem(s.getItem()) == ModBlocks.get("golden_dandelion")
+            && s.getItemDamage() == ModBlocks.metaOf("golden_dandelion");
+    }
+
+    /** cannot_be_age_locked: zombie and skeleton horses, villagers. */
+    private static boolean cannotBeLocked(Entity e) {
+        return e instanceof EntityVillager || e instanceof EntityHorse && ((EntityHorse) e).func_110256_cu();
+    }
+
+    @SubscribeEvent
+    public void onInteract(EntityInteractEvent event) {
+        EntityPlayer player = event.entityPlayer;
+        ItemStack held = player.getCurrentEquippedItem();
+        Entity mob = event.target;
+        boolean baby = mob instanceof EntityTadpole || mob instanceof EntityAgeable && ((EntityAgeable) mob).isChild();
+        if (!golden(held) || !baby || cannotBeLocked(mob)) {
+            return;
+        }
+        // Nothing else of the mob's then (26.3's mobs pass it on to AgeableMob's)
+        event.setCanceled(true);
+        long now = mob.worldObj.getTotalWorldTime();
+        Long at = this.last.get(mob);
+        if (mob.worldObj.isRemote || at != null && now - at < COOLDOWN) {
+            return;
+        }
+        this.last.put(mob, now);
+        boolean locked = !isLocked(mob);
+        if (mob instanceof EntityTadpole) {
+            ((EntityTadpole) mob).lockAge(locked);
+        } else {
+            ((Lockable) mob).futureold$setAgeLocked(locked);
+            ((EntityAgeable) mob).setGrowingAge(BABY_START_AGE);
+        }
+        if (!player.capabilities.isCreativeMode && --held.stackSize <= 0) {
+            player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+        }
+        if (locked && mob instanceof EntityLiving) {
+            ((EntityLiving) mob).func_110163_bv();
+        }
+        mob.worldObj.playSoundEffect(
+            Math.floor(mob.posX) + 0.5D,
+            Math.floor(mob.posY) + 0.5D,
+            Math.floor(mob.posZ) + 0.5D,
+            FutureOld.MOD_ID + ":item.golden_dandelion." + (locked ? "use" : "unuse"),
+            1.0F,
+            1.0F);
+        SignNet.sendAgeLock(mob, locked);
+    }
+}

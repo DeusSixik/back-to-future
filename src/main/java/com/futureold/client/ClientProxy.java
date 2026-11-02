@@ -121,7 +121,9 @@ public class ClientProxy extends CommonProxy {
         }
         if (id == com.futureold.block.BlockCrafter.GUI
             && world.getTileEntity(x, y, z) instanceof com.futureold.block.BlockCrafter.Tile) {
-            return new CrafterGui(player.inventory, (com.futureold.block.BlockCrafter.Tile) world.getTileEntity(x, y, z));
+            return new CrafterGui(
+                player.inventory,
+                (com.futureold.block.BlockCrafter.Tile) world.getTileEntity(x, y, z));
         }
         return null;
     }
@@ -162,6 +164,16 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {
         CampfireRender.smoke(world, x, y, z, signal, douse);
+    }
+
+    @Override
+    public void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {
+        EffectParticles.dragonBreath(world, x, y, z, vx, vy, vz, power);
+    }
+
+    @Override
+    public void ageLockParticles(int entity, boolean locked) {
+        EffectParticles.ageLock(entity, locked);
     }
 
     @Override
@@ -215,8 +227,19 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRabbit.class, new RenderRabbit());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFrog.class, new RenderFrog());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityTadpole.class, new RenderTadpole());
-        RenderingRegistry
-            .registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityLingeringPotion.class,
+            new RenderPotions.Lingering());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityAreaEffectCloud.class,
+            new RenderPotions.Cloud());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityDragonFireball.class,
+            new RenderPotions.Fireball());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new EffectParticles.Ticks());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
         RenderFlatFrame flatFrame = new RenderFlatFrame();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, flatFrame);
         MinecraftForge.EVENT_BUS.register(flatFrame);

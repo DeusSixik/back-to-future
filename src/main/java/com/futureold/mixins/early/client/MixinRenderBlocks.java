@@ -34,6 +34,14 @@ public abstract class MixinRenderBlocks {
     @Shadow
     public net.minecraft.world.IBlockAccess blockAccess;
 
+    /** The mod's flowers in a pot (MixinBlockFlowerPot) are drawn as vanilla's crossed ones. */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockFlowerpot",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;getRenderType()I"))
+    private int futureold$pottedPlant(Block block) {
+        return block instanceof com.futureold.block.BlockModPlant ? 1 : block.getRenderType();
+    }
+
     /** Water in a cauldron in the biome's water color, as 26.3's (its texture is grey now: WaterLook). */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "renderBlockCauldron",

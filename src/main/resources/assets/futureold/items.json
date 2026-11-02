@@ -152,6 +152,11 @@
      "meta": 29,
      "id": "rabbit_foot",
      "tex": "rabbit_foot"
+    },
+    {
+     "meta": 30,
+     "id": "popped_chorus_fruit",
+     "tex": "popped_chorus_fruit"
     }
    ]
   },
@@ -772,6 +777,86 @@
      "meta": 0,
      "id": "tadpole_bucket",
      "tex": "tadpole_bucket"
+    }
+   ]
+  },
+  {
+   "name": "mutton",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mutton",
+     "tex": "mutton"
+    }
+   ]
+  },
+  {
+   "name": "cooked_mutton",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cooked_mutton",
+     "tex": "cooked_mutton"
+    }
+   ]
+  },
+  {
+   "name": "beetroot",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "beetroot",
+     "tex": "beetroot"
+    }
+   ]
+  },
+  {
+   "name": "beetroot_seeds",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "beetroot_seeds",
+     "tex": "beetroot_seeds"
+    }
+   ]
+  },
+  {
+   "name": "beetroot_soup",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "beetroot_soup",
+     "tex": "beetroot_soup"
+    }
+   ]
+  },
+  {
+   "name": "chorus_fruit",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "chorus_fruit",
+     "tex": "chorus_fruit"
+    }
+   ]
+  },
+  {
+   "name": "dragon_breath",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dragon_breath",
+     "tex": "dragon_breath"
+    }
+   ]
+  },
+  {
+   "name": "lingering_potion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lingering_potion",
+     "tex": "lingering_potion"
     }
    ]
   }

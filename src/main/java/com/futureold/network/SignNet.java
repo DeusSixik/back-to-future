@@ -45,6 +45,7 @@ public final class SignNet {
         net.registerMessage(EditHandler.class, Edit.class, 1, Side.SERVER);
         net.registerMessage(VibrationHandler.class, Vibration.class, 2, Side.CLIENT);
         net.registerMessage(StingersHandler.class, StingerCount.class, 3, Side.CLIENT);
+        net.registerMessage(AgeLockHandler.class, AgeLock.class, 4, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -83,6 +84,49 @@ public final class SignNet {
         for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
             .getTrackingPlayers(player)) {
             net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    /** A baby's growing up stopped (locked) or started again, for the clients that see it to show (server). */
+    public static void sendAgeLock(net.minecraft.entity.Entity mob, boolean locked) {
+        AgeLock m = new AgeLock(mob.getEntityId(), locked);
+        for (Object o : ((net.minecraft.world.WorldServer) mob.worldObj).getEntityTracker()
+            .getTrackingPlayers(mob)) {
+            net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    public static final class AgeLock implements IMessage {
+
+        int entity;
+        boolean locked;
+
+        public AgeLock() {}
+
+        AgeLock(int entity, boolean locked) {
+            this.entity = entity;
+            this.locked = locked;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+            this.locked = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+            buf.writeBoolean(this.locked);
+        }
+    }
+
+    public static final class AgeLockHandler implements IMessageHandler<AgeLock, IMessage> {
+
+        @Override
+        public IMessage onMessage(AgeLock m, MessageContext ctx) {
+            FutureOld.proxy.ageLockParticles(m.entity, m.locked);
+            return null;
         }
     }
 

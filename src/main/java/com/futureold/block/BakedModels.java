@@ -157,7 +157,8 @@ public final class BakedModels {
     public static float[][] quads(String name, int meta) {
         file();
         float[][][] metas = BY_BLOCK.get(name);
-        return metas == null ? new float[0][] : metas[meta & 15];
+        float[][] q = metas == null ? null : metas[meta & 15];
+        return q == null ? new float[0][] : q;
     }
 
     /**
@@ -179,10 +180,13 @@ public final class BakedModels {
         return icons[sprite];
     }
 
-    /** The first sprite of a block's model (its particles). */
+    /** The first sprite of a block's model (its particles); of its item's, if it has no model by meta (keyed). */
     @SideOnly(Side.CLIENT)
     public static IIcon particle(String name) {
         float[][] q = quads(name, 0);
+        if (q.length == 0) {
+            q = quads(name, "item");
+        }
         return q.length > 0 ? icons[(int) q[0][0]] : null;
     }
 

@@ -180,6 +180,15 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
         }
     }
 
+    /** CampfireBlock.douse of a lit one at a place (a thrown water potion's): whether it was lit. */
+    public static boolean douseAt(World world, int x, int y, int z, Entity by) {
+        if (!isLit(world, x, y, z)) {
+            return false;
+        }
+        ((BlockCampfire) world.getBlock(x, y, z)).douse(world, x, y, z, by);
+        return true;
+    }
+
     /** Put out: its sound and a puff of smoke. */
     void douse(World world, int x, int y, int z, Entity by) {
         int meta = world.getBlockMetadata(x, y, z);

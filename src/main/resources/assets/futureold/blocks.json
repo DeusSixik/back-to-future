@@ -772,6 +772,36 @@
    "model": true
   },
   {
+   "name": "beetroots",
+   "kind": "crop",
+   "material": "plants",
+   "sound": "futureold:crop",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "beetroots",
+     "tex": [
+      "beetroots_stage0",
+      "beetroots_stage1",
+      "beetroots_stage2",
+      "beetroots_stage3"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:beetroot:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    }
+   ]
+  },
+  {
    "name": "big_dripleaf",
    "kind": "big_dripleaf",
    "material": "plants",
@@ -2202,6 +2232,7 @@
        "minecraft:red_flower:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
+       "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
        "minecraft:tallgrass:1",
        "minecraft:tallgrass:2",
@@ -2369,6 +2400,62 @@
    "fire": [
     5,
     20
+   ],
+   "model": true
+  },
+  {
+   "name": "chorus_flower",
+   "kind": "chorus_flower",
+   "material": "plants",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "chorus_flower",
+     "tex": [
+      "chorus_flower"
+     ],
+     "hardness": 0.4,
+     "resistance": 0.4,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "support": [
+      "minecraft:end_stone:0"
+     ]
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "chorus_plant",
+   "kind": "chorus_plant",
+   "material": "plants",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "chorus_plant",
+     "tex": [
+      "chorus_plant"
+     ],
+     "hardness": 0.4,
+     "resistance": 0.4,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:chorus_fruit:0",
+      "min": 0,
+      "max": 1,
+      "fortune": null
+     },
+     "support": [
+      "minecraft:end_stone:0"
+     ]
+    }
    ],
    "model": true
   },
@@ -10545,6 +10632,7 @@
        "minecraft:red_flower:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
+       "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
        "minecraft:tallgrass:1",
        "minecraft:tallgrass:2",
@@ -11522,6 +11610,7 @@
        "minecraft:red_flower:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
+       "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
        "minecraft:tallgrass:1",
        "minecraft:tallgrass:2",
@@ -12962,6 +13051,35 @@
       "minecraft:soul_sand:0",
       "futureold:cube_46:0"
      ]
+    },
+    {
+     "meta": 6,
+     "id": "golden_dandelion",
+     "tex": [
+      "golden_dandelion"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      6,
+      10
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
     }
    ]
   },
@@ -13707,6 +13825,7 @@
        "minecraft:red_flower:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
+       "futureold:plant_0:6",
        "futureold:pale_moss_carpet:0",
        "minecraft:tallgrass:1",
        "minecraft:tallgrass:2",

@@ -1093,6 +1093,35 @@
    "block/basalt/step6"
   ]
  },
+ "block.crop.break": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/bamboo/sapling_place1",
+    "volume": 0.9
+   },
+   {
+    "name": "block/bamboo/sapling_place2",
+    "volume": 0.9
+   },
+   {
+    "name": "block/bamboo/sapling_place3",
+    "volume": 0.9
+   },
+   {
+    "name": "block/bamboo/sapling_place4",
+    "volume": 0.9
+   },
+   {
+    "name": "block/bamboo/sapling_place5",
+    "volume": 0.9
+   },
+   {
+    "name": "block/bamboo/sapling_place6",
+    "volume": 0.9
+   }
+  ]
+ },
  "block.big_dripleaf.break": {
   "category": "block",
   "sounds": [
@@ -10746,6 +10775,84 @@
     "volume": 0.6,
     "pitch": 1.2
    }
+  ]
+ },
+ "item.chorus_fruit.teleport": {
+  "category": "player",
+  "sounds": [
+   "mob/endermen/portal",
+   "mob/endermen/portal2"
+  ]
+ },
+ "block.chorus_flower.grow": {
+  "category": "block",
+  "sounds": [
+   "block/chorus_flower/grow1",
+   "block/chorus_flower/grow2",
+   "block/chorus_flower/grow3",
+   "block/chorus_flower/grow4"
+  ]
+ },
+ "block.chorus_flower.death": {
+  "category": "block",
+  "sounds": [
+   "block/chorus_flower/death1",
+   "block/chorus_flower/death2",
+   "block/chorus_flower/death3"
+  ]
+ },
+ "item.golden_dandelion.use": {
+  "category": "player",
+  "sounds": [
+   "item/golden_dandelion/use"
+  ]
+ },
+ "item.golden_dandelion.unuse": {
+  "category": "player",
+  "sounds": [
+   "item/golden_dandelion/unuse"
+  ]
+ },
+ "entity.splash_potion.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.splash_potion.break": {
+  "category": "player",
+  "sounds": [
+   "random/glass1",
+   "random/glass2",
+   "random/glass3"
+  ]
+ },
+ "entity.lingering_potion.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "item.bottle.fill_dragonbreath": {
+  "category": "player",
+  "sounds": [
+   "item/bottle/fill_dragonbreath1",
+   "item/bottle/fill_dragonbreath2"
+  ]
+ },
+ "entity.dragon_fireball.explode": {
+  "category": "player",
+  "sounds": [
+   "random/explode1",
+   "random/explode2",
+   "random/explode3",
+   "random/explode4"
+  ]
+ },
+ "entity.ender_dragon.shoot": {
+  "category": "player",
+  "sounds": [
+   "mob/ghast/fireball4"
   ]
  }
 }

@@ -35,13 +35,22 @@
     "early.MixinBlockChest",
     "early.MixinEntityLiving",
     "early.MixinEntityHorse",
-    "early.MixinEntityTrackerEntry"
+    "early.MixinEntityTrackerEntry",
+    "early.MixinBlockFlowerPot",
+    "early.MixinItemGlassBottle",
+    "early.MixinEntityPotion",
+    "early.MixinItemPotion",
+    "early.MixinTileEntityBrewingStand",
+    "early.MixinEntityDragon",
+    "early.MixinEntityAgeable"
   ],
   "client": [
     "early.client.MixinRenderBlocks",
     "early.client.MixinItemMonsterPlacer",
     "early.client.MixinBlockCommandBlockIcons",
-    "early.client.MixinRenderLiving"
+    "early.client.MixinRenderLiving",
+    "early.client.MixinRenderGlobal",
+    "early.client.MixinItemPotionIcons"
   ],
   "server": []
 }

@@ -93,7 +93,7 @@ public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
                 playEatingSound();
                 return true;
             }
-            if (isChild()) {
+            if (AgeLock.canAgeUp(this)) {
                 usePlayerItem(player, stack);
                 if (!this.worldObj.isRemote) {
                     ageUp((int) ((-age / 20) * 0.1F));

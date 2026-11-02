@@ -74,7 +74,10 @@ public class BlockTarget extends Block {
         }
     }
 
-    /** A projectile's hit (MixinEntityThrowable, MixinEntityFireball): on a target, it tells it. */
+    /**
+     * A projectile's hit (MixinEntityThrowable, MixinEntityFireball): on a target, it tells it; it breaks a chorus
+     * flower.
+     */
     public static void projectileHit(Entity projectile, MovingObjectPosition hit) {
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
             return;
@@ -82,6 +85,9 @@ public class BlockTarget extends Block {
         Block b = projectile.worldObj.getBlock(hit.blockX, hit.blockY, hit.blockZ);
         if (b instanceof BlockTarget) {
             ((BlockTarget) b).hit(projectile.worldObj, hit.blockX, hit.blockY, hit.blockZ, hit, projectile);
+        }
+        if (b instanceof BlockChorusFlower) {
+            BlockChorusFlower.projectileHit(projectile.worldObj, hit.blockX, hit.blockY, hit.blockZ, projectile);
         }
     }
 
@@ -150,7 +156,8 @@ public class BlockTarget extends Block {
 
     /** A full solid block (torches go on it). */
     @Override
-    public boolean isSideSolid(IBlockAccess world, int x, int y, int z, net.minecraftforge.common.util.ForgeDirection side) {
+    public boolean isSideSolid(IBlockAccess world, int x, int y, int z,
+        net.minecraftforge.common.util.ForgeDirection side) {
         return true;
     }
 

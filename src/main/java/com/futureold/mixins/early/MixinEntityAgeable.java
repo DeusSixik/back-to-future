@@ -1,0 +1,53 @@
+package com.futureold.mixins.early;
+
+import net.minecraft.entity.EntityAgeable;
+import net.minecraft.nbt.NBTTagCompound;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.futureold.entity.AgeLock;
+
+/**
+ * AgeableMob's age lock (the golden dandelion's, entity/AgeLock): a locked baby doesn't grow up (canAgeUp), kept as
+ * "AgeLocked".
+ */
+@Mixin(EntityAgeable.class)
+public abstract class MixinEntityAgeable implements AgeLock.Lockable {
+
+    @Unique
+    private boolean futureold$ageLocked;
+
+    @Override
+    public boolean futureold$isAgeLocked() {
+        return this.futureold$ageLocked;
+    }
+
+    @Override
+    public void futureold$setAgeLocked(boolean locked) {
+        this.futureold$ageLocked = locked;
+    }
+
+    /** A locked baby's age read one less, so that it stays (onLivingUpdate adds one to a baby's). */
+    @Redirect(
+        method = "onLivingUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityAgeable;getGrowingAge()I"))
+    private int futureold$lockedAge(EntityAgeable self) {
+        int age = self.getGrowingAge();
+        return age < 0 && this.futureold$ageLocked ? age - 1 : age;
+    }
+
+    @Inject(method = "writeEntityToNBT", at = @At("TAIL"))
+    private void futureold$write(NBTTagCompound tag, CallbackInfo ci) {
+        tag.setBoolean("AgeLocked", this.futureold$ageLocked);
+    }
+
+    @Inject(method = "readEntityFromNBT", at = @At("TAIL"))
+    private void futureold$read(NBTTagCompound tag, CallbackInfo ci) {
+        this.futureold$ageLocked = tag.getBoolean("AgeLocked");
+    }
+}

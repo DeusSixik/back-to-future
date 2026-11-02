@@ -61,6 +61,15 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
         return this.variants;
     }
 
+    /**
+     * The plants 26.3 puts in a flower pot (its potted_<plant>) that the mod lets in vanilla's (MixinBlockFlowerPot).
+     */
+    private static final java.util.Set<String> POTTED = java.util.Collections.singleton("golden_dandelion");
+
+    public static boolean pottable(Block block, int meta) {
+        return block instanceof BlockModPlant && POTTED.contains(((BlockModPlant) block).variants.get(meta).id);
+    }
+
     private String special(int meta) {
         String s = this.variants.get(meta).special;
         return s == null ? "" : s;

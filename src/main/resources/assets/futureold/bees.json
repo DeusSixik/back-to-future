@@ -1,6 +1,7 @@
 {
  "attractive": [
   "futureold:cherry_leaves:0",
+  "futureold:chorus_flower:0",
   "futureold:flowering_azalea:0",
   "futureold:flowering_azalea_leaves:0",
   "futureold:mangrove_propagule:0",
@@ -26,6 +27,7 @@
  ],
  "food": [
   "futureold:cherry_leaves:0",
+  "futureold:chorus_flower:0",
   "futureold:flowering_azalea:0",
   "futureold:flowering_azalea_leaves:0",
   "futureold:mangrove_propagule:0",
@@ -50,6 +52,7 @@
   "minecraft:yellow_flower:0"
  ],
  "growables": [
+  "futureold:beetroots:0",
   "futureold:cave_vines:0",
   "futureold:cave_vines_plant:0",
   "futureold:sweet_berry_bush:0",
@@ -57,6 +60,7 @@
  ],
  "flowers": [
   "futureold:cherry_leaves:0",
+  "futureold:chorus_flower:0",
   "futureold:flowering_azalea:0",
   "futureold:flowering_azalea_leaves:0",
   "futureold:mangrove_propagule:0",
@@ -64,6 +68,7 @@
   "futureold:plant_0:1",
   "futureold:plant_0:2",
   "futureold:plant_0:5",
+  "futureold:plant_0:6",
   "futureold:spore_blossom:0",
   "futureold:wildflowers:0",
   "minecraft:double_plant:0",

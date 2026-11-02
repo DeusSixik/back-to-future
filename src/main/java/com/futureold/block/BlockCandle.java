@@ -166,6 +166,17 @@ public class BlockCandle extends Block implements ModBlocks.HasVariants, BakedMo
         world.setBlockMetadataWithNotify(x, y, z, meta | LIT, 3);
     }
 
+    /** AbstractCandleBlock.isLit and extinguish at a place (a thrown water potion's): whether it was lit. */
+    public static boolean extinguishAt(World world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        int meta = world.getBlockMetadata(x, y, z);
+        if (!(b instanceof BlockCandle) || (meta & LIT) == 0) {
+            return false;
+        }
+        ((BlockCandle) b).extinguish(world, x, y, z, meta);
+        return true;
+    }
+
     /** 26.3's extinguish: dark again, a puff of smoke from each wick (the clients' block event). */
     private void extinguish(World world, int x, int y, int z, int meta) {
         world.setBlockMetadataWithNotify(x, y, z, meta & ~LIT, 3);

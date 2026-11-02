@@ -3410,6 +3410,19 @@
   },
   {
    "pattern": [
+    "###",
+    "#I#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:gold_nugget:0",
+    "I": "minecraft:yellow_flower:0"
+   },
+   "result": "futureold:plant_0:6",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###"
    ],
    "key": {
@@ -5531,6 +5544,17 @@
   },
   {
    "pattern": [
+    "FF",
+    "FF"
+   ],
+   "key": {
+    "F": "futureold:material:30"
+   },
+   "result": "futureold:cube_37:5",
+   "count": 4
+  },
+  {
+   "pattern": [
     "#",
     "#"
    ],
@@ -7175,6 +7199,19 @@
   },
   {
    "ingredients": [
+    "minecraft:bowl:0",
+    "futureold:beetroot:0",
+    "futureold:beetroot:0",
+    "futureold:beetroot:0",
+    "futureold:beetroot:0",
+    "futureold:beetroot:0",
+    "futureold:beetroot:0"
+   ],
+   "result": "futureold:beetroot_soup:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:planks:2"
    ],
    "result": "futureold:birch_button:0",
@@ -8444,6 +8481,13 @@
   },
   {
    "ingredients": [
+    "futureold:beetroot:0"
+   ],
+   "result": "minecraft:dye:1",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:paper:0",
     "minecraft:skull:1"
    ],
@@ -8993,6 +9037,13 @@
    ],
    "result": "futureold:falling_0:15",
    "count": 8
+  },
+  {
+   "ingredients": [
+    "futureold:plant_0:6"
+   ],
+   "result": "minecraft:dye:11",
+   "count": 1
   }
  ],
  "smelting": [
@@ -9223,6 +9274,12 @@
    "result": "minecraft:coal:0",
    "count": 1,
    "xp": 0.1
+  },
+  {
+   "input": "futureold:mutton:0",
+   "result": "futureold:cooked_mutton:0",
+   "count": 1,
+   "xp": 0.35
   },
   {
    "input": "futureold:rabbit:0",
@@ -9563,6 +9620,12 @@
   {
    "input": "minecraft:stained_hardened_clay:6",
    "result": "futureold:glazed_2:3",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:chorus_fruit:0",
+   "result": "futureold:material:30",
    "count": 1,
    "xp": 0.1
   },
@@ -11690,6 +11753,12 @@
   {
    "input": "minecraft:fish:0",
    "result": "minecraft:cooked_fished:0",
+   "count": 1,
+   "xp": 0.35
+  },
+  {
+   "input": "futureold:mutton:0",
+   "result": "futureold:cooked_mutton:0",
    "count": 1,
    "xp": 0.35
   },

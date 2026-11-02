@@ -115,14 +115,59 @@ public final class ModItems {
                 case "rabbit_stew":
                     item = new net.minecraft.item.ItemSoup(10);
                     break;
+                case "mutton":
+                    // 26.3's Foods: mutton 2 (0.3), cooked 6 (0.8), both meat; beetroot 1 (0.6); its soup 6
+                    item = new ItemFood(2, 0.3F, true);
+                    break;
+                case "cooked_mutton":
+                    item = new ItemFood(6, 0.8F, true);
+                    break;
+                case "beetroot":
+                    item = new ItemFood(1, 0.6F, false);
+                    break;
+                case "beetroot_soup":
+                    item = new net.minecraft.item.ItemSoup(6);
+                    break;
+                case "beetroot_seeds":
+                    item = new net.minecraft.item.ItemSeeds(
+                        ModBlocks.get("beetroots"),
+                        net.minecraft.init.Blocks.farmland);
+                    break;
+                case "chorus_fruit":
+                    item = new ItemChorusFruit();
+                    break;
+                case "lingering_potion":
+                    item = new ItemLingeringPotion();
+                    break;
+                case "dragon_breath":
+                    item = new Item() {
+
+                        /** Uncommon; brewed (MixinTileEntityBrewingStand), its bottle left behind. */
+                        @Override
+                        public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
+                            return net.minecraft.item.EnumRarity.uncommon;
+                        }
+
+                        @Override
+                        public String getPotionEffect(ItemStack stack) {
+                            return "";
+                        }
+
+                        @Override
+                        public boolean isPotionIngredient(ItemStack stack) {
+                            return true;
+                        }
+                    };
+                    break;
                 default:
                     if (spec.name.endsWith("_spawn_egg")) {
                         item = new ItemModSpawnEgg(spec.name);
                         break;
                     }
                     if (spec.name.endsWith("_cushion")) {
-                        item = new ItemCushion(java.util.Arrays.asList(EntityCushion.COLORS)
-                            .indexOf(spec.name.substring(0, spec.name.length() - "_cushion".length())));
+                        item = new ItemCushion(
+                            java.util.Arrays.asList(EntityCushion.COLORS)
+                                .indexOf(spec.name.substring(0, spec.name.length() - "_cushion".length())));
                         break;
                     }
                     item = spec.name.endsWith("_boat") || spec.name.endsWith("_raft") ? boat(spec.name)

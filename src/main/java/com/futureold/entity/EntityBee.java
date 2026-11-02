@@ -302,7 +302,8 @@ public class EntityBee extends EntityAnimal implements AiMob {
             return null;
         }
         EntityLivingBase e = this.angerTargetEntity;
-        if (e != null && !e.isDead && e.worldObj == this.worldObj
+        if (e != null && !e.isDead
+            && e.worldObj == this.worldObj
             && this.persistentAngerTarget.equals(e.getUniqueID())) {
             return e;
         }
@@ -336,7 +337,8 @@ public class EntityBee extends EntityAnimal implements AiMob {
     /** NeutralMob.updatePersistentAnger (a bee does not stay angry just for having a target). */
     private void updatePersistentAnger() {
         EntityLivingBase previousTarget = getAttackTarget();
-        if (previousTarget != null && previousTarget.getHealth() <= 0.0F && this.persistentAngerTarget != null
+        if (previousTarget != null && previousTarget.getHealth() <= 0.0F
+            && this.persistentAngerTarget != null
             && this.persistentAngerTarget.equals(previousTarget.getUniqueID())
             && previousTarget instanceof EntityLiving) {
             stopBeingAngry();
@@ -402,7 +404,8 @@ public class EntityBee extends EntityAnimal implements AiMob {
     @Override
     public void onUpdate() {
         super.onUpdate();
-        if (this.worldObj.isRemote && hasNectar() && this.numCropsGrownSincePollination < 10
+        if (this.worldObj.isRemote && hasNectar()
+            && this.numCropsGrownSincePollination < 10
             && this.rand.nextFloat() < 0.05F) {
             for (int i = 0; i < this.rand.nextInt(2) + 1; i++) {
                 FutureOld.proxy.nectar(
@@ -544,7 +547,8 @@ public class EntityBee extends EntityAnimal implements AiMob {
             }
             float speed;
             if (this.onGround) {
-                speed = blockFriction > 0.6D ? getAIMoveSpeed() * (0.21600002F / (blockFriction * blockFriction * blockFriction))
+                speed = blockFriction > 0.6D
+                    ? getAIMoveSpeed() * (0.21600002F / (blockFriction * blockFriction * blockFriction))
                     : getAIMoveSpeed();
             } else {
                 speed = 0.02F;
@@ -680,7 +684,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
             }
             return true;
         }
-        if (isFood(held) && isChild()) {
+        if (isFood(held) && AgeLock.canAgeUp(this)) {
             usePlayerItem(player, held);
             if (!this.worldObj.isRemote) {
                 ageUp((int) ((-getGrowingAge() / 20) * 0.1F));
@@ -806,7 +810,8 @@ public class EntityBee extends EntityAnimal implements AiMob {
     }
 
     private boolean wantsToEnterHive() {
-        if (this.stayOutOfHiveCountdown <= 0 && !this.beePollinateGoal.isPollinating() && !hasStung()
+        if (this.stayOutOfHiveCountdown <= 0 && !this.beePollinateGoal.isPollinating()
+            && !hasStung()
             && this.ai.getTarget() == null) {
             boolean wants = hasNectar() || this.ticksWithoutNectarSinceExitingHive > 3600
                 || beesStayInHive(this.worldObj);
@@ -1182,7 +1187,10 @@ public class EntityBee extends EntityAnimal implements AiMob {
         @Override
         boolean canBeeUse() {
             ChunkCoordinates h = EntityBee.this.hivePos;
-            return h != null && !isTooFarAway(h) && !hasHome() && wantsToEnterHive() && !hasReachedTarget(h)
+            return h != null && !isTooFarAway(h)
+                && !hasHome()
+                && wantsToEnterHive()
+                && !hasReachedTarget(h)
                 && EntityBee.this.worldObj.getBlock(h.posX, h.posY, h.posZ) instanceof BlockBeehive;
         }
 
@@ -1227,14 +1235,14 @@ public class EntityBee extends EntityAnimal implements AiMob {
                         dropAndBlacklistHive();
                     } else if (this.lastPath != null && EntityBee.this.ai.navigation.getPath()
                         .sameAs(this.lastPath)) {
-                        this.ticksStuck++;
-                        if (this.ticksStuck > 60) {
-                            dropHive();
-                            this.ticksStuck = 0;
+                            this.ticksStuck++;
+                            if (this.ticksStuck > 60) {
+                                dropHive();
+                                this.ticksStuck = 0;
+                            }
+                        } else {
+                            this.lastPath = EntityBee.this.ai.navigation.getPath();
                         }
-                    } else {
-                        this.lastPath = EntityBee.this.ai.navigation.getPath();
-                    }
                 }
             }
         }
@@ -1363,7 +1371,9 @@ public class EntityBee extends EntityAnimal implements AiMob {
                 Block b = world.getBlock(x, y, z);
                 int meta = world.getBlockMetadata(x, y, z);
                 int grown = -1;
-                if (b instanceof BlockCrops) {
+                if (b instanceof com.futureold.block.BlockBeetroots) {
+                    grown = com.futureold.block.BlockBeetroots.nextAge(meta);
+                } else if (b instanceof BlockCrops) {
                     if (meta < 7) {
                         grown = meta + 1;
                     }

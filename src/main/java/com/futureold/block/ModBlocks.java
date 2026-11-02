@@ -398,6 +398,12 @@ public final class ModBlocks {
                 return new BlockSegments(spec, m);
             case "frogspawn":
                 return new BlockFrogspawn(spec, m);
+            case "crop":
+                return new BlockBeetroots(spec, m);
+            case "chorus_plant":
+                return new BlockChorusPlant(spec, m);
+            case "chorus_flower":
+                return new BlockChorusFlower(spec, m);
             case "rod":
                 return new BlockLightningRod(spec, m);
             case "nether_vines":
@@ -472,6 +478,9 @@ public final class ModBlocks {
             case "banner":
             case "wall_banner":
                 // Placed by their items (registerSignItems)
+                return true;
+            case "crop":
+                // Planted by its seeds
                 return true;
             default:
                 return spec.name.equals("kelp_plant") || spec.name.equals("dragon_wall_head")

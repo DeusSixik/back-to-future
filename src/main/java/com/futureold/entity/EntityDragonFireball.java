@@ -1,0 +1,105 @@
+package com.futureold.entity;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.boss.EntityDragonPart;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.world.World;
+
+import cpw.mods.fml.common.registry.EntityRegistry;
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import io.netty.buffer.ByteBuf;
+
+/**
+ * 26.3's DragonFireball (MixinEntityDragon shoots it): a fireball that doesn't burn, trailing dragon's breath
+ * (MixinEntityFireball), which where it hits (not its dragon) leaves the dragon's breath: a cloud of instant damage II
+ * of radius 3 growing to 7 in 30 s, on the first one hit within 4 blocks, with its burst of breath and sound.
+ */
+public class EntityDragonFireball extends EntityFireball implements IEntityAdditionalSpawnData {
+
+    public EntityDragonFireball(World world) {
+        super(world);
+        setSize(1.0F, 1.0F);
+    }
+
+    /** AbstractHurtingProjectile(type, owner, direction, level), from a place: no spread, a power of 0.1. */
+    public EntityDragonFireball(World world, EntityLivingBase owner, double x, double y, double z, double dx, double dy,
+        double dz) {
+        super(world, x, y, z, dx, dy, dz);
+        this.shootingEntity = owner;
+    }
+
+    public static void register(Object mod) {
+        EntityRegistry.registerModEntity(EntityDragonFireball.class, "dragon_fireball", 12, mod, 64, 10, true);
+    }
+
+    /** ownedBy: its dragon, or a part of it. */
+    private boolean ownedBy(Entity e) {
+        return e != null && this.shootingEntity != null
+            && (e == this.shootingEntity
+                || e instanceof EntityDragonPart && ((EntityDragonPart) e).entityDragonObj == this.shootingEntity);
+    }
+
+    @Override
+    protected void onImpact(MovingObjectPosition hit) {
+        if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && ownedBy(hit.entityHit)
+            || this.worldObj.isRemote) {
+            return;
+        }
+        EntityAreaEffectCloud cloud = new EntityAreaEffectCloud(this.worldObj, this.posX, this.posY, this.posZ);
+        if (this.shootingEntity != null) {
+            cloud.setOwner(this.shootingEntity);
+        }
+        cloud.setDragonBreath();
+        cloud.setRadius(3.0F);
+        cloud.setDuration(600);
+        cloud.setRadiusPerTick((7.0F - 3.0F) / 600);
+        cloud.setPotionDurationScale(0.25F);
+        cloud.addEffect(new PotionEffect(Potion.harm.id, 1, 1));
+        for (Object o : this.worldObj
+            .getEntitiesWithinAABB(EntityLivingBase.class, this.boundingBox.expand(4.0D, 2.0D, 4.0D))) {
+            EntityLivingBase e = (EntityLivingBase) o;
+            if (getDistanceSqToEntity(e) < 16.0D) {
+                cloud.setPosition(e.posX, e.posY, e.posZ);
+                break;
+            }
+        }
+        this.worldObj.playAuxSFX(
+            Potions.DRAGON_BREATH,
+            MathHelper.floor_double(this.posX),
+            MathHelper.floor_double(this.posY),
+            MathHelper.floor_double(this.posZ),
+            1);
+        this.worldObj.spawnEntityInWorld(cloud);
+        setDead();
+    }
+
+    /** shouldBurn: no fire on it. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean canRenderOnFire() {
+        return false;
+    }
+
+    /** Its acceleration (1.7.10 sends a mod's entity's place and motion only). */
+    @Override
+    public void writeSpawnData(ByteBuf buf) {
+        buf.writeDouble(this.accelerationX);
+        buf.writeDouble(this.accelerationY);
+        buf.writeDouble(this.accelerationZ);
+    }
+
+    @Override
+    public void readSpawnData(ByteBuf buf) {
+        this.accelerationX = buf.readDouble();
+        this.accelerationY = buf.readDouble();
+        this.accelerationZ = buf.readDouble();
+    }
+
+}

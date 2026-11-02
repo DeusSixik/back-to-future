@@ -94,6 +94,18 @@ public class FutureOld {
         com.futureold.entity.EntityFrog.register(this);
         com.futureold.entity.EntityTadpole.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFrog.Food());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.SheepMutton());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.AgeLock());
+        com.futureold.entity.EntityLingeringPotion.register(this);
+        EntityRegistry.registerModEntity(
+            com.futureold.entity.EntityAreaEffectCloud.class,
+            "area_effect_cloud",
+            11,
+            this,
+            160,
+            Integer.MAX_VALUE,
+            false);
+        com.futureold.entity.EntityDragonFireball.register(this);
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

@@ -41,8 +41,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * damage once its air is gone). After 20 min it grows into a frog, sooner fed slime balls (a tenth of what it has left
  * each). A water bucket takes it up (its age and health kept in the bucket). It never despawns, gives no experience.
  * <p>
- * 1.7.10's ways: the mod has no golden dandelion, so its age can't be locked by one (the lock is kept from its data,
- * without the lock's particles); its sensor of the nearest players is left out, as nothing of its brain reads it.
+ * A golden dandelion stops or starts again its growing up (entity/AgeLock). 1.7.10's ways: its sensor of the nearest
+ * players is left out, as nothing of its brain reads it.
  */
 public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
 
@@ -64,7 +64,8 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
         this.ai.setPathfindingMalus(PathType.WATER, 0.0F);
         // AbstractFish.registerGoals
         this.ai.goalSelector.addGoal(0, new Goals.Panic(this.ai, 1.25D));
-        this.ai.goalSelector.addGoal(2, new Goals.AvoidEntity(this.ai, EntityPlayer.class, 8.0F, 1.6D, 1.4D, e -> true));
+        this.ai.goalSelector
+            .addGoal(2, new Goals.AvoidEntity(this.ai, EntityPlayer.class, 8.0F, 1.6D, 1.4D, e -> true));
         this.ai.goalSelector.addGoal(4, new FishSwimGoal());
         this.brain = new Brain<>(
             world,
@@ -271,7 +272,10 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
             float f = MathHelper.sqrt_double(
                 this.motionX * this.motionX * 0.2D + this.motionY * this.motionY + this.motionZ * this.motionZ * 0.2D)
                 * 0.2F;
-            playSound(getSplashSound(), Math.min(f, 1.0F), 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+            playSound(
+                getSplashSound(),
+                Math.min(f, 1.0F),
+                1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
             float y = MathHelper.floor_double(this.boundingBox.minY) + 1.0F;
             for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
                 float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
@@ -288,8 +292,14 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
             for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
                 float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
                 float dz = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
-                this.worldObj
-                    .spawnParticle("splash", this.posX + dx, y, this.posZ + dz, this.motionX, this.motionY, this.motionZ);
+                this.worldObj.spawnParticle(
+                    "splash",
+                    this.posX + dx,
+                    y,
+                    this.posZ + dz,
+                    this.motionX,
+                    this.motionY,
+                    this.motionZ);
             }
         }
         this.fallDistance = 0.0F;
@@ -366,6 +376,12 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
 
     public int getAge() {
         return this.age;
+    }
+
+    /** setAgeLockedData of a golden dandelion: locked or not, it starts growing up from the start. */
+    public void lockAge(boolean locked) {
+        setAgeLocked(locked);
+        setAge(0);
     }
 
     private void setAge(int newAge) {

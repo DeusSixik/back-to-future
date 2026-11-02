@@ -237,12 +237,15 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         }
         Block below = world.getBlock(x, y - 1, z);
         AxisAlignedBB box = below.getCollisionBoundingBoxFromPool(world, x, y - 1, z);
-        boolean full = box != null && box.minX <= x && box.minZ <= z && box.maxX >= x + 1 && box.maxZ >= z + 1
-            && box.minY <= y - 1 && box.maxY >= y;
+        boolean full = box != null && box.minX <= x
+            && box.minZ <= z
+            && box.maxX >= x + 1
+            && box.maxZ >= z + 1
+            && box.minY <= y - 1
+            && box.maxY >= y;
         if ((box == null || box.maxY < y || !full) && !below.getMaterial()
             .isLiquid()) {
-            FutureOld.proxy
-                .honeyDrip(world, x + world.rand.nextDouble(), y - 0.05D, z + world.rand.nextDouble());
+            FutureOld.proxy.honeyDrip(world, x + world.rand.nextDouble(), y - 0.05D, z + world.rand.nextDouble());
         }
     }
 
@@ -333,7 +336,8 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
             Entity source = explosion.exploder;
             Tile t = tile(world, x, y, z);
             if (t != null && (source instanceof EntityTNTPrimed || source instanceof EntityCreeper
-                || source instanceof EntityWitherSkull || source instanceof EntityWither
+                || source instanceof EntityWitherSkull
+                || source instanceof EntityWither
                 || source instanceof EntityMinecartTNT)) {
                 t.emptyAllLivingFromHive(null, true);
             }
@@ -349,9 +353,9 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
 
         /** Of a bee's data, what the hive does not keep (26.3's IGNORED_BEE_TAGS, by 1.7.10's names). */
         private static final String[] IGNORED_BEE_TAGS = { "Air", "DropChances", "Equipment", "CanPickUpLoot",
-            "DeathTime", "FallDistance", "Fire", "HurtTime", "Motion", "NoGravity", "OnGround", "PortalCooldown",
-            "Pos", "Rotation", "CannotEnterHiveTicks", "TicksSincePollination", "CropsGrownSincePollination",
-            "hive_pos", "Riding", "Leashed", "Leash", "UUIDMost", "UUIDLeast", "Dimension", "AttackTime" };
+            "DeathTime", "FallDistance", "Fire", "HurtTime", "Motion", "NoGravity", "OnGround", "PortalCooldown", "Pos",
+            "Rotation", "CannotEnterHiveTicks", "TicksSincePollination", "CropsGrownSincePollination", "hive_pos",
+            "Riding", "Leashed", "Leash", "UUIDMost", "UUIDLeast", "Dimension", "AttackTime" };
         public static final int MAX_OCCUPANTS = 3;
 
         private final List<Occupant> stored = new ArrayList<>();
@@ -530,8 +534,8 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
             for (String k : IGNORED_BEE_TAGS) {
                 tag.removeTag(k);
             }
-            // setBeeReleaseData: the time inside counts toward its growing up and against its love
-            int age = tag.getInteger("Age");
+            // setBeeReleaseData: the time inside counts toward its growing up (not locked) and against its love
+            int age = tag.getBoolean("AgeLocked") ? 0 : tag.getInteger("Age");
             if (age < 0) {
                 tag.setInteger("Age", Math.min(0, age + o.ticksInHive));
             } else if (age > 0) {

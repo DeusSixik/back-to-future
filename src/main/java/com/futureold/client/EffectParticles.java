@@ -1,0 +1,324 @@
+package com.futureold.client;
+
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.EntityBreakingFX;
+import net.minecraft.client.particle.EntityFX;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.entity.Entity;
+import net.minecraft.init.Items;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+
+import org.lwjgl.opengl.GL11;
+
+import com.futureold.FutureOld;
+import com.futureold.entity.Potions;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
+/**
+ * 26.3's particles of potions and of the things around them, with its sprites: a thrown potion's splash (level events
+ * 2002 and 2007, with its sound), the dragon's breath (DragonBreathParticle; 2006, the fireball's burst), the chorus
+ * fruit's teleport (2017 and the eater's 46), and the golden dandelion's glints (SimpleVerticalParticle, AgeableMob's
+ * makeAgeLockedParticle: one each 2 ticks for 2 s over the baby). The server sends them as the mod's level events
+ * (Potions, drawn through MixinRenderGlobal) and, for the glints, a message.
+ */
+public final class EffectParticles {
+
+    private static final ResourceLocation GLINT = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glint.png");
+    private static final ResourceLocation[] BREATH = new ResourceLocation[3];
+
+    static {
+        for (int i = 0; i < BREATH.length; i++) {
+            BREATH[i] = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/generic_" + (5 + i) + ".png");
+        }
+    }
+
+    /** The babies showing their lock: entity id -> ticks left (negative: locked, its glints falling). */
+    private static final Map<Integer, Integer> LOCKS = new ConcurrentHashMap<>();
+
+    static void ageLock(int entity, boolean locked) {
+        LOCKS.put(entity, locked ? -40 : 40);
+    }
+
+    static void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new DragonBreath(world, x, y, z, vx, vy, vz, power));
+    }
+
+    /** The mod's level events (MixinRenderGlobal): whether it was one. */
+    public static boolean levelEvent(World world, int type, int x, int y, int z, int data) {
+        Random random = world.rand;
+        switch (type) {
+            case Potions.SPLASH:
+            case Potions.INSTANT_SPLASH:
+                splash(world, type == Potions.INSTANT_SPLASH ? "instantSpell" : "spell", x, y, z, data, random);
+                world.playSound(
+                    x + 0.5D,
+                    y + 0.5D,
+                    z + 0.5D,
+                    FutureOld.MOD_ID + ":entity.splash_potion.break",
+                    1.0F,
+                    random.nextFloat() * 0.1F + 0.9F,
+                    false);
+                return true;
+            case Potions.DRAGON_BREATH:
+                for (int i = 0; i < 200; i++) {
+                    float dist = random.nextFloat() * 4.0F;
+                    float angle = random.nextFloat() * (float) (Math.PI * 2);
+                    double vx = MathHelper.cos(angle) * dist;
+                    double vy = 0.01D + random.nextDouble() * 0.5D;
+                    double vz = MathHelper.sin(angle) * dist;
+                    dragonBreath(world, x + vx * 0.1D, y + 0.3D, z + vz * 0.1D, vx, vy, vz, dist);
+                }
+                if (data == 1) {
+                    world.playSound(
+                        x + 0.5D,
+                        y + 0.5D,
+                        z + 0.5D,
+                        FutureOld.MOD_ID + ":entity.dragon_fireball.explode",
+                        1.0F,
+                        random.nextFloat() * 0.1F + 0.9F,
+                        false);
+                }
+                return true;
+            case Potions.TELEPORT:
+                teleport(world, x, y, z, data, random);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /** potionSplashParticles: 8 bits of a splash bottle, 100 of the potion's color going out. */
+    private static void splash(World world, String particle, int x, int y, int z, int color, Random random) {
+        double px = x + 0.5D;
+        double pz = z + 0.5D;
+        for (int i = 0; i < 8; i++) {
+            Minecraft.getMinecraft().effectRenderer.addEffect(
+                new EntityBreakingFX(
+                    world,
+                    px,
+                    y,
+                    pz,
+                    random.nextGaussian() * 0.15D,
+                    random.nextDouble() * 0.2D,
+                    random.nextGaussian() * 0.15D,
+                    Items.potionitem,
+                    16384));
+        }
+        float r = (color >> 16 & 255) / 255.0F;
+        float g = (color >> 8 & 255) / 255.0F;
+        float b = (color & 255) / 255.0F;
+        for (int i = 0; i < 100; i++) {
+            double dist = random.nextDouble() * 4.0D;
+            double angle = random.nextDouble() * Math.PI * 2.0D;
+            double vx = Math.cos(angle) * dist;
+            double vy = 0.01D + random.nextDouble() * 0.5D;
+            double vz = Math.sin(angle) * dist;
+            EntityFX fx = Minecraft.getMinecraft().renderGlobal
+                .doSpawnParticle(particle, px + vx * 0.1D, y + 0.3D, pz + vz * 0.1D, vx, vy, vz);
+            if (fx != null) {
+                float bright = 0.75F + random.nextFloat() * 0.25F;
+                fx.setRBGColorF(r * bright, g * bright, b * bright);
+                fx.multiplyVelocity((float) dist);
+            }
+        }
+    }
+
+    /** singleBlockTeleportationParticles from the old place to the new, and the eater's own (entity event 46). */
+    private static void teleport(World world, int x, int y, int z, int data, Random random) {
+        int tx = x + (data >> 16 & 255) - 127;
+        int ty = y + (data >> 8 & 255) - 127;
+        int tz = z + (data & 255) - 127;
+        for (int i = 0; i < 128; i++) {
+            double d = random.nextDouble();
+            world.spawnParticle(
+                "portal",
+                tx + (x - tx) * d + (random.nextDouble() - 0.5D) + 0.5D,
+                ty + (y - ty) * d + random.nextDouble() - 0.5D,
+                tz + (z - tz) * d + (random.nextDouble() - 0.5D) + 0.5D,
+                (random.nextFloat() - 0.5F) * 0.2F,
+                (random.nextFloat() - 0.5F) * 0.2F,
+                (random.nextFloat() - 0.5F) * 0.2F);
+        }
+        // A player's size, from where it was to where it is (it is the eater's)
+        for (int i = 0; i < 128; i++) {
+            double d = i / 127.0D;
+            world.spawnParticle(
+                "portal",
+                x + 0.5D + (tx - x) * d + (random.nextDouble() - 0.5D) * 0.6D * 2.0D,
+                y + (ty - y) * d + random.nextDouble() * 1.8D,
+                z + 0.5D + (tz - z) * d + (random.nextDouble() - 0.5D) * 0.6D * 2.0D,
+                (random.nextFloat() - 0.5F) * 0.2F,
+                (random.nextFloat() - 0.5F) * 0.2F,
+                (random.nextFloat() - 0.5F) * 0.2F);
+        }
+    }
+
+    /** The glints over the babies whose lock just changed. */
+    public static final class Ticks {
+
+        @SubscribeEvent
+        public void onTick(TickEvent.ClientTickEvent event) {
+            World world = Minecraft.getMinecraft().theWorld;
+            if (event.phase != TickEvent.Phase.END || world == null
+                || LOCKS.isEmpty()
+                || Minecraft.getMinecraft()
+                    .isGamePaused()) {
+                return;
+            }
+            for (Iterator<Map.Entry<Integer, Integer>> it = LOCKS.entrySet()
+                .iterator(); it.hasNext();) {
+                Map.Entry<Integer, Integer> e = it.next();
+                int left = e.getValue();
+                boolean locked = left < 0;
+                left = Math.abs(left);
+                Entity mob = world.getEntityByID(e.getKey());
+                if (mob == null || left <= 0) {
+                    it.remove();
+                    continue;
+                }
+                if (left % 2 == 0) {
+                    double px = mob.posX + mob.width * (2.0D * world.rand.nextDouble() - 1.0D);
+                    double py = mob.boundingBox.minY + mob.height * (2.0D * world.rand.nextDouble() - 1.0D) * 0.2D
+                        + mob.height
+                        + (locked ? 0.2D : 0.0D);
+                    double pz = mob.posZ + mob.width * (2.0D * world.rand.nextDouble() - 1.0D);
+                    Minecraft.getMinecraft().effectRenderer.addEffect(new Glint(world, px, py, pz, !locked));
+                }
+                left--;
+                e.setValue(locked ? -left : left);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the particles
+
+    /** A particle with its own texture, facing the camera, colored. */
+    private abstract static class Own extends EntityFX {
+
+        Own(World world, double x, double y, double z) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.motionX = this.motionY = this.motionZ = 0.0D;
+        }
+
+        @Override
+        public int getFXLayer() {
+            return 3;
+        }
+
+        abstract ResourceLocation texture();
+
+        float size(float partial) {
+            return 0.1F * this.particleScale;
+        }
+
+        @Override
+        public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {
+            Minecraft.getMinecraft()
+                .getTextureManager()
+                .bindTexture(texture());
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+            float s = size(partial);
+            float x = (float) (this.prevPosX + (this.posX - this.prevPosX) * partial - interpPosX);
+            float y = (float) (this.prevPosY + (this.posY - this.prevPosY) * partial - interpPosY);
+            float z = (float) (this.prevPosZ + (this.posZ - this.prevPosZ) * partial - interpPosZ);
+            t.startDrawingQuads();
+            t.setBrightness(getBrightnessForRender(partial));
+            t.setColorRGBA_F(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha);
+            t.addVertexWithUV(x - rx * s - ryz * s, y - rxz * s, z - rz * s - rxy * s, 1, 1);
+            t.addVertexWithUV(x - rx * s + ryz * s, y + rxz * s, z - rz * s + rxy * s, 1, 0);
+            t.addVertexWithUV(x + rx * s + ryz * s, y + rxz * s, z + rz * s + rxy * s, 0, 0);
+            t.addVertexWithUV(x + rx * s - ryz * s, y - rxz * s, z + rz * s - rxy * s, 0, 1);
+            t.draw();
+        }
+    }
+
+    /** SimpleVerticalParticle: no gravity, rising (reset) or falling (pause) 0.03 a tick for 8 ticks. */
+    private static final class Glint extends Own {
+
+        Glint(World world, double x, double y, double z, boolean upwards) {
+            super(world, x, y, z);
+            this.particleGravity = 0.0F;
+            this.motionY = upwards ? 0.03D : -0.03D;
+            this.particleScale *= this.rand.nextFloat() * 0.6F + 0.5F;
+            this.particleMaxAge = 8;
+            this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return GLINT;
+        }
+    }
+
+    /**
+     * DragonBreathParticle: purple, three quarters the size, growing in at first, slowing by 0.96 a tick; on the ground
+     * it rises slowly; its sprite by age (generic_5 to 7). Its power sets its speed out (Particle.setPower).
+     */
+    private static final class DragonBreath extends Own {
+
+        private boolean hitGround;
+
+        DragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {
+            super(world, x, y, z);
+            this.motionX = vx * power;
+            this.motionY = (vy - 0.1D) * power + 0.1D;
+            this.motionZ = vz * power;
+            this.particleRed = 0.7176471F + this.rand.nextFloat() * (0.8745098F - 0.7176471F);
+            this.particleGreen = 0.0F;
+            this.particleBlue = 0.8235294F + this.rand.nextFloat() * (0.9764706F - 0.8235294F);
+            this.particleScale *= 0.75F;
+            this.particleMaxAge = (int) (20.0D / (this.rand.nextFloat() * 0.8D + 0.2D));
+            this.noClip = true;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return BREATH[Math.min(BREATH.length - 1, this.particleAge * (BREATH.length - 1) / this.particleMaxAge)];
+        }
+
+        @Override
+        float size(float partial) {
+            return super.size(partial)
+                * MathHelper.clamp_float((this.particleAge + partial) / this.particleMaxAge * 32.0F, 0.0F, 1.0F);
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            if (this.onGround) {
+                this.motionY = 0.0D;
+                this.hitGround = true;
+            }
+            if (this.hitGround) {
+                this.motionY += 0.002D;
+            }
+            double y0 = this.posY;
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            if (this.posY == y0) {
+                this.motionX *= 1.1D;
+                this.motionZ *= 1.1D;
+            }
+            this.motionX *= 0.96D;
+            this.motionZ *= 0.96D;
+            if (this.hitGround) {
+                this.motionY *= 0.96D;
+            }
+        }
+    }
+
+}

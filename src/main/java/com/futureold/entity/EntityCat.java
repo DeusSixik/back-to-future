@@ -606,7 +606,7 @@ public class EntityCat extends EntityModTamable {
                 playEatingSound();
                 return true;
             }
-            if (isChild()) {
+            if (AgeLock.canAgeUp(this)) {
                 usePlayerItem(player, stack);
                 if (!this.worldObj.isRemote) {
                     ageUp((int) ((-age / 20) * 0.1F));
@@ -654,9 +654,8 @@ public class EntityCat extends EntityModTamable {
 
     /** ChestBlock.isCatSittingOnChest: a cat in its sitting pose on the chest. */
     public static boolean sittingOn(World world, int x, int y, int z) {
-        for (Object o : world.getEntitiesWithinAABB(
-            EntityCat.class,
-            AxisAlignedBB.getBoundingBox(x, y + 1, z, x + 1, y + 2, z + 1))) {
+        for (Object o : world
+            .getEntitiesWithinAABB(EntityCat.class, AxisAlignedBB.getBoundingBox(x, y + 1, z, x + 1, y + 2, z + 1))) {
             if (((EntityCat) o).isInSittingPose()) {
                 return true;
             }
@@ -763,7 +762,8 @@ public class EntityCat extends EntityModTamable {
             }
             Block b = EntityCat.this.worldObj.getBlock(x, y, z);
             if (b instanceof BlockBed) {
-                int[] d = BlockBed.field_149981_a[BlockBed.getDirection(EntityCat.this.worldObj.getBlockMetadata(x, y, z))];
+                int[] d = BlockBed.field_149981_a[BlockBed
+                    .getDirection(EntityCat.this.worldObj.getBlockMetadata(x, y, z))];
                 this.goalPos = new int[] { x - d[0], y, z - d[1] };
             } else {
                 this.goalPos = new int[] { x, y, z };
@@ -938,7 +938,8 @@ public class EntityCat extends EntityModTamable {
                 }
                 for (int bx = MathHelper.floor_double(box.minX); bx <= MathHelper.floor_double(box.maxX); bx++) {
                     for (int yy = MathHelper.floor_double(box.minY); yy <= MathHelper.floor_double(box.maxY); yy++) {
-                        for (int bz = MathHelper.floor_double(box.minZ); bz <= MathHelper.floor_double(box.maxZ); bz++) {
+                        for (int bz = MathHelper.floor_double(box.minZ); bz
+                            <= MathHelper.floor_double(box.maxZ); bz++) {
                             if (ModBlocks.isAnyBlock(data().no_teleport, world, bx, yy, bz)) {
                                 return false;
                             }
@@ -1040,7 +1041,8 @@ public class EntityCat extends EntityModTamable {
             }
             Block b = world.getBlock(x, y, z);
             if (b == Blocks.lit_furnace) {
-                return ModBlocks.isAnyBlock(data().sit_on, world, x, y, z) || data().sit_on.contains("minecraft:furnace:0");
+                return ModBlocks.isAnyBlock(data().sit_on, world, x, y, z)
+                    || data().sit_on.contains("minecraft:furnace:0");
             }
             if (!ModBlocks.isAnyBlock(data().sit_on, world, x, y, z)) {
                 return false;

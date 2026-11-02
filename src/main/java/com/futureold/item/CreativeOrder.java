@@ -102,7 +102,25 @@ public final class CreativeOrder {
                 List<ItemStack> add = new ArrayList<>();
                 switch (ref) {
                     case "@potions":
-                        Items.potionitem.getSubItems(Items.potionitem, CreativeTabs.tabBrewing, add);
+                        // 26.3's: the potions, then the splash ones (water's too), then the lingering ones
+                        List<ItemStack> potions = new ArrayList<>();
+                        Items.potionitem.getSubItems(Items.potionitem, CreativeTabs.tabBrewing, potions);
+                        for (ItemStack p : potions) {
+                            if (!net.minecraft.item.ItemPotion.isSplash(p.getItemDamage())) {
+                                add.add(p);
+                            }
+                        }
+                        add.add(new ItemStack(Items.potionitem, 1, 16384));
+                        for (ItemStack p : potions) {
+                            if (net.minecraft.item.ItemPotion.isSplash(p.getItemDamage())) {
+                                add.add(p);
+                            }
+                        }
+                        ItemStack lingering = ModItems.stack("lingering_potion", 1);
+                        if (lingering != null) {
+                            lingering.getItem()
+                                .getSubItems(lingering.getItem(), CreativeTabs.tabBrewing, add);
+                        }
                         break;
                     case "@enchanted_books":
                         for (Enchantment e : Enchantment.enchantmentsList) {
