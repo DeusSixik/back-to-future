@@ -258,6 +258,46 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
         this.motionZ += z * cos + x * sin;
     }
 
+    /**
+     * Entity.updateInWaterStateAndDoFluidPushing: in water by 26.3's test ({@link Goals#touchesWater}), not 1.7.10's
+     * (too short for it), with the splash of getting in; else vanilla's (milk).
+     */
+    @Override
+    public boolean handleWaterMovement() {
+        if (!Goals.touchesWater(this)) {
+            return super.handleWaterMovement();
+        }
+        if (!this.inWater && this.ticksExisted > 0) {
+            float f = MathHelper.sqrt_double(
+                this.motionX * this.motionX * 0.2D + this.motionY * this.motionY + this.motionZ * this.motionZ * 0.2D)
+                * 0.2F;
+            playSound(getSplashSound(), Math.min(f, 1.0F), 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+            float y = MathHelper.floor_double(this.boundingBox.minY) + 1.0F;
+            for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
+                float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
+                float dz = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
+                this.worldObj.spawnParticle(
+                    "bubble",
+                    this.posX + dx,
+                    y,
+                    this.posZ + dz,
+                    this.motionX,
+                    this.motionY - this.rand.nextFloat() * 0.2F,
+                    this.motionZ);
+            }
+            for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
+                float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
+                float dz = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
+                this.worldObj
+                    .spawnParticle("splash", this.posX + dx, y, this.posZ + dz, this.motionX, this.motionY, this.motionZ);
+            }
+        }
+        this.fallDistance = 0.0F;
+        this.inWater = true;
+        extinguish();
+        return true;
+    }
+
     @Override
     public boolean isPushedByWater() {
         return false;

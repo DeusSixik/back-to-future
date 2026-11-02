@@ -1535,6 +1535,41 @@ public final class Goals {
         return height;
     }
 
+    /**
+     * Entity.updateFluidHeightAndDoFluidPushing's touching of water: water (a waterlogged block too) in its box (less
+     * 0.001 each way) whose surface is at its feet or over. 1.7.10's handleWaterMovement takes 0.4 off the box's height,
+     * which leaves nothing of a mob as small as a tadpole or a frog.
+     */
+    public static boolean touchesWater(Entity mob) {
+        AxisAlignedBB bb = mob.boundingBox.contract(0.001D, 0.001D, 0.001D);
+        int x0 = net.minecraft.util.MathHelper.floor_double(bb.minX);
+        int x1 = net.minecraft.util.MathHelper.ceiling_double_int(bb.maxX);
+        int y0 = net.minecraft.util.MathHelper.floor_double(bb.minY);
+        int y1 = net.minecraft.util.MathHelper.ceiling_double_int(bb.maxY);
+        int z0 = net.minecraft.util.MathHelper.floor_double(bb.minZ);
+        int z1 = net.minecraft.util.MathHelper.ceiling_double_int(bb.maxZ);
+        for (int x = x0; x < x1; x++) {
+            for (int y = y0; y < y1; y++) {
+                for (int z = z0; z < z1; z++) {
+                    net.minecraft.block.Block b = mob.worldObj.getBlock(x, y, z);
+                    double surface;
+                    if (b.getMaterial() == net.minecraft.block.material.Material.water) {
+                        surface = y + 1 - net.minecraft.block.BlockLiquid
+                            .getLiquidHeightPercent(mob.worldObj.getBlockMetadata(x, y, z));
+                    } else if (RandomPos.isWater(mob.worldObj, x, y, z)) {
+                        surface = y + 1;
+                    } else {
+                        continue;
+                    }
+                    if (surface >= bb.minY) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     /** An entity is one of the given ones. */
     public static boolean isOneOf(Entity e, Class<?>... classes) {
         for (Class<?> c : classes) {
