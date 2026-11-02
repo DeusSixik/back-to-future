@@ -11,16 +11,18 @@ import net.minecraft.util.Facing;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.futureold.block.BlockObserver;
 import com.futureold.block.BlockSticky;
 
 /**
  * 26.3's PistonMovingBlockEntity for moving slime and honey: a slime block on its way sets the motion of what it
  * touches along its way to a block a tick (moveCollidedEntities' bounce), honey moving sideways carries what stands
- * on it (moveStuckEntities).
+ * on it (moveStuckEntities). An observer set down at the end of its way starts its signal (BlockObserver.landed).
  */
 @Mixin(TileEntityPiston.class)
 public abstract class MixinTileEntityPiston extends TileEntity {
@@ -28,11 +30,28 @@ public abstract class MixinTileEntityPiston extends TileEntity {
     @Shadow
     private Block storedBlock;
     @Shadow
+    private int storedMetadata;
+    @Shadow
     private int storedOrientation;
     @Shadow
     private boolean extending;
     @Shadow
     private float progress;
+
+    @Unique
+    private boolean futureold$landed;
+
+    /** Once the moved block is set down (the tile is gone): the observer's signal. */
+    @Inject(method = { "updateEntity", "clearPistonTileEntity" }, at = @At("RETURN"))
+    private void futureold$land(CallbackInfo ci) {
+        if (this.futureold$landed || !isInvalid() || this.worldObj == null || this.worldObj.isRemote) {
+            return;
+        }
+        this.futureold$landed = true;
+        if (this.worldObj.getBlock(this.xCoord, this.yCoord, this.zCoord) == this.storedBlock) {
+            BlockObserver.landed(this.worldObj, this.xCoord, this.yCoord, this.zCoord, this.storedMetadata);
+        }
+    }
 
     @Inject(method = "updateEntity", at = @At("HEAD"))
     private void futureold$sticky(CallbackInfo ci) {

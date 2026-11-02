@@ -37,6 +37,11 @@ public final class Guis implements IGuiHandler {
         if (id == BlockLoom.GUI) {
             return new BlockLoom.ContainerLoom(player.inventory, world, x, y, z);
         }
+        if (id == com.futureold.block.BlockCrafter.GUI && te instanceof com.futureold.block.BlockCrafter.Tile) {
+            return new com.futureold.block.BlockCrafter.ContainerCrafter(
+                player.inventory,
+                (com.futureold.block.BlockCrafter.Tile) te);
+        }
         return null;
     }
 

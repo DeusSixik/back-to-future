@@ -171,7 +171,7 @@ public class BlockLightningRod extends Block implements BakedModels.Holder, ITil
     public static EntityLightningBolt redirect(World world, double x, double y, double z) {
         Tile best = null;
         double dist = RANGE * RANGE;
-        for (Object o : world.loadedTileEntityList) {
+        for (Object o : new java.util.ArrayList<Object>(world.loadedTileEntityList)) {
             if (!(o instanceof Tile)) {
                 continue;
             }

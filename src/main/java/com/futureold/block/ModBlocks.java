@@ -331,6 +331,12 @@ public final class ModBlocks {
                 return new BlockModSapling(spec, m);
             case "sticky":
                 return new BlockSticky(spec, m);
+            case "target":
+                return new BlockTarget(spec, m);
+            case "observer":
+                return new BlockObserver(spec, m);
+            case "crafter":
+                return new BlockCrafter(spec, m);
             case "candle":
                 return new BlockCandle(spec, m);
             case "sign":

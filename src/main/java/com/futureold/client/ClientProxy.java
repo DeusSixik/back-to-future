@@ -119,6 +119,10 @@ public class ClientProxy extends CommonProxy {
         if (id == com.futureold.block.BlockGrindstone.GUI) {
             return new WorkstationGuis.Grind(player.inventory, world, x, y, z);
         }
+        if (id == com.futureold.block.BlockCrafter.GUI
+            && world.getTileEntity(x, y, z) instanceof com.futureold.block.BlockCrafter.Tile) {
+            return new CrafterGui(player.inventory, (com.futureold.block.BlockCrafter.Tile) world.getTileEntity(x, y, z));
+        }
         return null;
     }
 
@@ -153,6 +157,31 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void smallFlame(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new SmallFlame(world, x, y, z));
+    }
+
+    /** LevelEventHandler.shootParticles with 26.3's white smoke (vanilla's smoke, its colour). */
+    @Override
+    public void whiteSmoke(World world, int x, int y, int z, int side) {
+        int nx = net.minecraft.util.Facing.offsetsXForSide[side];
+        int ny = net.minecraft.util.Facing.offsetsYForSide[side];
+        int nz = net.minecraft.util.Facing.offsetsZForSide[side];
+        java.util.Random r = world.rand;
+        for (int i = 0; i < 10; i++) {
+            double pow = r.nextDouble() * 0.2D + 0.01D;
+            double px = x + nx * 0.6D + 0.5D + nx * 0.01D + (r.nextDouble() - 0.5D) * nz * 0.5D;
+            double py = y + ny * 0.6D + 0.5D + ny * 0.01D + (r.nextDouble() - 0.5D) * ny * 0.5D;
+            double pz = z + nz * 0.6D + 0.5D + nz * 0.01D + (r.nextDouble() - 0.5D) * nx * 0.5D;
+            net.minecraft.client.particle.EntitySmokeFX fx = new net.minecraft.client.particle.EntitySmokeFX(
+                world,
+                px,
+                py,
+                pz,
+                nx * pow + r.nextGaussian() * 0.01D,
+                ny * pow + r.nextGaussian() * 0.01D,
+                nz * pow + r.nextGaussian() * 0.01D);
+            fx.setRBGColorF(0.7294118F, 0.69411767F, 0.7607843F);
+            Minecraft.getMinecraft().effectRenderer.addEffect(fx);
+        }
     }
 
     @Override

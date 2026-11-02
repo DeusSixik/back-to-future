@@ -59,7 +59,7 @@ public final class Vibrations {
         if (source != null && frequency <= 2 && (source.isSneaking() || onDampener(source))) {
             return;
         }
-        for (Object o : world.loadedTileEntityList) {
+        for (Object o : new java.util.ArrayList<Object>(world.loadedTileEntityList)) {
             if (o instanceof BlockSculkSensor.Tile) {
                 ((BlockSculkSensor.Tile) o).offer(x, y, z, frequency, source);
             }
@@ -211,8 +211,11 @@ public final class Vibrations {
             }
         }
 
+        /** A block changed that the clients are told of: the observers facing it see it. */
         @Override
-        public void markBlockForUpdate(int x, int y, int z) {}
+        public void markBlockForUpdate(int x, int y, int z) {
+            BlockObserver.changed(this.world, x, y, z);
+        }
 
         @Override
         public void markBlockForRenderUpdate(int x, int y, int z) {}

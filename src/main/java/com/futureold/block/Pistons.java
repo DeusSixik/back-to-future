@@ -287,7 +287,7 @@ public final class Pistons {
             ((TileEntityPiston) armTile).clearPistonTileEntity();
         }
         world.setBlock(x, y, z, Blocks.piston_extension, dir, 3);
-        world.setTileEntity(x, y, z, BlockPistonMoving.getTileEntity(piston, dir, dir, false, true));
+        moving(world, x, y, z, BlockPistonMoving.getTileEntity(piston, dir, dir, false, true));
         if (!sticky) {
             world.setBlockToAir(arm.x, arm.y, arm.z);
             return;
@@ -309,6 +309,14 @@ public final class Pistons {
         } else {
             world.setBlockToAir(arm.x, arm.y, arm.z);
         }
+    }
+
+    /**
+     * A moving block's tile. Made during the block events it ticks that same tick (1.7.10 adds it to the loaded tiles
+     * then, as 26.3 its ticker), so what a piston moves is down 2 ticks later, as flying machines count on.
+     */
+    private static void moving(World world, int x, int y, int z, TileEntity tile) {
+        world.setTileEntity(x, y, z, tile);
     }
 
     /** PistonBaseBlock.moveBlocks. */
@@ -349,21 +357,20 @@ public final class Pistons {
                 .relative(pushDir, 1);
             leftBehind.remove(to);
             world.setBlock(to.x, to.y, to.z, Blocks.piston_extension, metas[i], 4);
-            world.setTileEntity(
-                to.x,
-                to.y,
-                to.z,
-                BlockPistonMoving.getTileEntity(blocks[i], metas[i], dir, extending, false));
+            moving(world, to.x, to.y, to.z, BlockPistonMoving.getTileEntity(blocks[i], metas[i], dir, extending, false));
+            // 26.3 places moving blocks with shape updates: observers see them at once (1.7.10's flag 4 tells none)
+            if (!world.isRemote) {
+                BlockObserver.changed(world, to.x, to.y, to.z);
+            }
         }
         if (extending) {
             int headMeta = dir | (sticky ? 8 : 0);
             leftBehind.remove(arm);
             world.setBlock(arm.x, arm.y, arm.z, Blocks.piston_extension, headMeta, 4);
-            world.setTileEntity(
-                arm.x,
-                arm.y,
-                arm.z,
-                BlockPistonMoving.getTileEntity(Blocks.piston_head, headMeta, dir, true, false));
+            moving(world, arm.x, arm.y, arm.z, BlockPistonMoving.getTileEntity(Blocks.piston_head, headMeta, dir, true, false));
+            if (!world.isRemote) {
+                BlockObserver.changed(world, arm.x, arm.y, arm.z);
+            }
         }
         for (Pos p : leftBehind.keySet()) {
             world.setBlock(p.x, p.y, p.z, Blocks.air, 0, 2);

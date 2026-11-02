@@ -2676,6 +2676,21 @@
   },
   {
    "pattern": [
+    "###",
+    "#C#",
+    "RDR"
+   ],
+   "key": {
+    "#": "minecraft:iron_ingot:0",
+    "C": "minecraft:crafting_table:0",
+    "D": "minecraft:dropper:0",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:crafter:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "##",
     "##",
     "##"
@@ -4430,6 +4445,20 @@
    },
    "result": "futureold:pillar_9:2",
    "count": 3
+  },
+  {
+   "pattern": [
+    "###",
+    "RRQ",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:cobblestone:0",
+    "Q": "minecraft:quartz:0",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:observer:0",
+   "count": 1
   },
   {
    "pattern": [
@@ -6318,6 +6347,19 @@
    },
    "result": "futureold:wall_8:2",
    "count": 6
+  },
+  {
+   "pattern": [
+    " R ",
+    "RHR",
+    " R "
+   ],
+   "key": {
+    "H": "minecraft:hay_block:0",
+    "R": "minecraft:redstone:0"
+   },
+   "result": "futureold:target:0",
+   "count": 1
   },
   {
    "pattern": [

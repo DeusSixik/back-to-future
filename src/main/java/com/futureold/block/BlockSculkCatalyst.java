@@ -147,7 +147,7 @@ public class BlockSculkCatalyst extends Block implements BakedModels.Holder, ITi
         }
         Tile best = null;
         double dist = 64.0D;
-        for (Object o : world.loadedTileEntityList) {
+        for (Object o : new ArrayList<Object>(world.loadedTileEntityList)) {
             if (o instanceof Tile) {
                 Tile t = (Tile) o;
                 double d = e.getDistanceSq(t.xCoord + 0.5D, t.yCoord + 0.5D, t.zCoord + 0.5D);

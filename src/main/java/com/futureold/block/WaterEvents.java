@@ -101,7 +101,7 @@ public final class WaterEvents {
         }
         World world = event.world;
         List<Entity> falling = new ArrayList<>();
-        for (Object o : world.loadedEntityList) {
+        for (Object o : new ArrayList<Object>(world.loadedEntityList)) {
             Entity e = (Entity) o;
             if (e instanceof EntityFallingBlock
                 && ((EntityFallingBlock) e).func_145805_f() instanceof BlockFallingCube) {

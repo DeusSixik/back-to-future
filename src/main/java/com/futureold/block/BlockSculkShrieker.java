@@ -79,7 +79,7 @@ public class BlockSculkShrieker extends Block implements BakedModels.Holder, ITi
         if (!(source instanceof EntityPlayer)) {
             return;
         }
-        for (Object o : world.loadedTileEntityList) {
+        for (Object o : new java.util.ArrayList<Object>(world.loadedTileEntityList)) {
             if (o instanceof Tile) {
                 Tile t = (Tile) o;
                 double dx = t.xCoord - x;

@@ -26,7 +26,11 @@
     "early.MixinBlockSponge",
     "early.MixinBlockPistonBase",
     "early.MixinTileEntityPiston",
-    "early.MixinEntityPlayer"
+    "early.MixinEntityPlayer",
+    "early.MixinEntityThrowable",
+    "early.MixinEntityFireball",
+    "early.MixinWorld",
+    "early.MixinBlockPistonMoving"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

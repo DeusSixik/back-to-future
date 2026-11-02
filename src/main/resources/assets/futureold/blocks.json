@@ -3007,6 +3007,28 @@
    "model": true
   },
   {
+   "name": "crafter",
+   "kind": "crafter",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "crafter",
+     "tex": [
+      "crafter_north"
+     ],
+     "hardness": 1.5,
+     "resistance": 3.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "crimson_button",
    "kind": "button",
    "material": "wood",
@@ -10826,6 +10848,28 @@
    "model": true
   },
   {
+   "name": "observer",
+   "kind": "observer",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "observer",
+     "tex": [
+      "observer_front"
+     ],
+     "hardness": 3.0,
+     "resistance": 3.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "orange_banner",
    "kind": "banner",
    "material": "wood",
@@ -16761,6 +16805,28 @@
    ],
    "water": true,
    "model": true
+  },
+  {
+   "name": "target",
+   "kind": "target",
+   "material": "grass",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "target",
+     "tex": [
+      "target_top",
+      "target_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0
+    }
+   ]
   },
   {
    "name": "tuff_brick_stairs",

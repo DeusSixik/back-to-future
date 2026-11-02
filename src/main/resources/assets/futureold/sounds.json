@@ -9467,5 +9467,33 @@
     "volume": 0.75
    }
   ]
+ },
+ "block.crafter.craft": {
+  "category": "block",
+  "sounds": [
+   "block/crafter/craft",
+   {
+    "name": "block/crafter/craft",
+    "pitch": 0.96
+   },
+   {
+    "name": "block/crafter/craft",
+    "pitch": 1.04
+   }
+  ]
+ },
+ "block.crafter.fail": {
+  "category": "block",
+  "sounds": [
+   "block/crafter/fail",
+   {
+    "name": "block/crafter/fail",
+    "pitch": 0.96
+   },
+   {
+    "name": "block/crafter/fail",
+    "pitch": 1.04
+   }
+  ]
  }
 }

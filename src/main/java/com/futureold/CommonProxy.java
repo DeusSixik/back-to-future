@@ -52,6 +52,9 @@ public class CommonProxy {
     /** A candle's small flame (client). */
     public void smallFlame(World world, double x, double y, double z) {}
 
+    /** The crafter's white smoke out of a face (client; 26.3's level event 2010). */
+    public void whiteSmoke(World world, int x, int y, int z, int side) {}
+
     /** A soul or copper torch's flame, of its sprite (client). */
     public void torchFlame(World world, double x, double y, double z, IIcon icon) {}
 

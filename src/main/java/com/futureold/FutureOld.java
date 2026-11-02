@@ -57,6 +57,7 @@ public class FutureOld {
         GameRegistry.registerTileEntity(BlockDragonHead.Tile.class, MOD_ID + ":dragon_head");
         GameRegistry.registerTileEntity(com.futureold.block.TileModSign.class, MOD_ID + ":sign");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBarrel.Tile.class, MOD_ID + ":barrel");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockCrafter.Tile.class, MOD_ID + ":crafter");
         GameRegistry.registerTileEntity(com.futureold.block.BlockCopperChest.Tile.class, MOD_ID + ":copper_chest");
         GameRegistry.registerTileEntity(com.futureold.block.BlockShulkerBox.Tile.class, MOD_ID + ":shulker_box");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBanner.Tile.class, MOD_ID + ":banner");
