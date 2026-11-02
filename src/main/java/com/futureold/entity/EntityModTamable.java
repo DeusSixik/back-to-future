@@ -83,8 +83,9 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
     /** TamableAnimal.tame: tame, its owner the player. */
     public void tame(EntityPlayer player) {
         setTamed(true);
-        func_152115_b(player.getUniqueID()
-            .toString());
+        func_152115_b(
+            player.getUniqueID()
+                .toString());
     }
 
     public void setOwnerUUID(String uuid) {
@@ -158,8 +159,7 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
     public void onDeath(DamageSource source) {
         if (!this.worldObj.isRemote && this.worldObj.getGameRules()
             .getGameRuleBooleanValue("showDeathMessages") && getOwner() instanceof EntityPlayerMP) {
-            ((EntityPlayerMP) getOwner()).addChatMessage(
-                func_110142_aN().func_151521_b());
+            ((EntityPlayerMP) getOwner()).addChatMessage(func_110142_aN().func_151521_b());
         }
         super.onDeath(source);
     }
@@ -217,12 +217,13 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
         if (!canFlyToOwner() && below.isLeaves(this.worldObj, x, y - 1, z)) {
             return false;
         }
-        return this.worldObj.getCollidingBoundingBoxes(
-            this,
-            this.boundingBox.getOffsetBoundingBox(
-                x - MathHelper.floor_double(this.posX),
-                y - MathHelper.floor_double(this.posY),
-                z - MathHelper.floor_double(this.posZ)))
+        return this.worldObj
+            .getCollidingBoundingBoxes(
+                this,
+                this.boundingBox.getOffsetBoundingBox(
+                    x - MathHelper.floor_double(this.posX),
+                    y - MathHelper.floor_double(this.posY),
+                    z - MathHelper.floor_double(this.posZ)))
             .isEmpty();
     }
 
@@ -238,7 +239,9 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
     protected void updateLeashedState() {
         super.updateLeashedState();
         Entity holder = getLeashedToEntity();
-        if (this.worldObj.isRemote || !getLeashed() || holder == null || holder.worldObj != this.worldObj
+        if (this.worldObj.isRemote || !getLeashed()
+            || holder == null
+            || holder.worldObj != this.worldObj
             || isSitting()) {
             return;
         }
@@ -279,7 +282,8 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
 
         @Override
         public boolean canContinueToUse() {
-            return this.target != null && Goals.test(this.ai, this.target, true, this.ai.followRange(), true, true, null);
+            return this.target != null
+                && Goals.test(this.ai, this.target, true, this.ai.followRange(), true, true, null);
         }
     }
 

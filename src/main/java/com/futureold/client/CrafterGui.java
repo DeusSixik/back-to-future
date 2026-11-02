@@ -77,7 +77,13 @@ final class CrafterGui extends GuiContainer {
         for (int i = 0; i < 9; i++) {
             if (this.menu.isDisabled(i)) {
                 Slot s = (Slot) this.inventorySlots.inventorySlots.get(i);
-                WorkstationGuis.sprite(this.mc, DISABLED, this.guiLeft + s.xDisplayPosition - 1, this.guiTop + s.yDisplayPosition - 1, 18, 18);
+                WorkstationGuis.sprite(
+                    this.mc,
+                    DISABLED,
+                    this.guiLeft + s.xDisplayPosition - 1,
+                    this.guiTop + s.yDisplayPosition - 1,
+                    18,
+                    18);
             }
         }
         WorkstationGuis.sprite(
@@ -114,7 +120,8 @@ final class CrafterGui extends GuiContainer {
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         String title = I18n.format("container.crafter");
-        this.fontRendererObj.drawString(title, (this.xSize - this.fontRendererObj.getStringWidth(title)) / 2, 6, 0x404040);
+        this.fontRendererObj
+            .drawString(title, (this.xSize - this.fontRendererObj.getStringWidth(title)) / 2, 6, 0x404040);
         this.fontRendererObj.drawString(I18n.format("container.inventory"), 8, this.ySize - 96 + 2, 0x404040);
     }
 }

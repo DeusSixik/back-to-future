@@ -109,8 +109,7 @@ public class ModelRabbit extends ModelBase {
             part().box(24, 0, -1.0F, -3.5F, -0.5F, 2, 4, 1)
                 .pose(1.5F, -3.5F, -0.5F));
         ModelPart frontLegs = body.child("frontlegs", part().pose(0.0F, -2.5F, -2.6F));
-        ModelPart leftFrontLeg = frontLegs
-            .child("left_front_leg", part().pose(1.0F, 1.0F, -0.5F, 0.3927F, 0.0F, 0.0F));
+        ModelPart leftFrontLeg = frontLegs.child("left_front_leg", part().pose(1.0F, 1.0F, -0.5F, 0.3927F, 0.0F, 0.0F));
         leftFrontLeg.child(
             "left_front_leg_r1",
             part().box(18, 8, -0.5F, -1.5F, -0.5F, 1, 3, 1)
@@ -122,14 +121,12 @@ public class ModelRabbit extends ModelBase {
             part().box(14, 8, -0.5F, -1.5F, -0.5F, 1, 3, 1)
                 .pose(0.0F, 1.0F, 0.0F, -0.3927F, 0.0F, 0.0F));
         ModelPart backLegs = this.root.child("backlegs", part().pose(0.0F, 23.0F, 2.0F));
-        ModelPart leftBackLeg = backLegs
-            .child("left_hind_leg", part().pose(1.5F, 0.5F, 0.5F, 0.0F, 3.1416F, 0.0F));
+        ModelPart leftBackLeg = backLegs.child("left_hind_leg", part().pose(1.5F, 0.5F, 0.5F, 0.0F, 3.1416F, 0.0F));
         leftBackLeg.child(
             "left_haunch",
             part().box(10, 17, -2.0F, -0.5F, 0.0F, 2, 1, 3)
                 .pose(1.0F, 0.0F, 0.5F, 0.0F, -0.7854F, 0.0F));
-        ModelPart rightBackLeg = backLegs
-            .child("right_hind_leg", part().pose(-1.5F, 0.5F, 0.5F, 0.0F, 3.1416F, 0.0F));
+        ModelPart rightBackLeg = backLegs.child("right_hind_leg", part().pose(-1.5F, 0.5F, 0.5F, 0.0F, 3.1416F, 0.0F));
         rightBackLeg.child(
             "right_haunch",
             part().box(0, 17, -2.0F, -0.5F, 0.0F, 2, 1, 3)

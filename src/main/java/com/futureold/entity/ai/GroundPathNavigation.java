@@ -19,7 +19,9 @@ public class GroundPathNavigation extends PathNavigation {
 
     @Override
     protected boolean canUpdatePath() {
-        return this.mob.onGround || this.mob.isInWater() || this.mob.handleLavaMovement() || this.mob.ridingEntity != null;
+        return this.mob.onGround || this.mob.isInWater()
+            || this.mob.handleLavaMovement()
+            || this.mob.ridingEntity != null;
     }
 
     @Override

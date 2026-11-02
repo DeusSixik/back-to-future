@@ -39,7 +39,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 /**
  * 26.3's vibrations (game events and VibrationSystem), from what 1.7.10 lets the mod see: each event has its
  * frequency (1 a step or a swim, 2 a fall, 3 an item used, 6 an entity touched, 7 a hurt, 8 eating and drinking, 9 a
- * container, door, trapdoor or gate closed, 10 one opened or a lever or button used, a note played, 11 a block changed, 12 a block
+ * container, door, trapdoor or gate closed, 10 one opened or a lever or button used, a note played, 11 a block changed,
+ * 12 a block
  * broken or a fluid taken, 13 a block put, 14 an entity put or a lightning, 15 a death or an explosion). Sculk sensors
  * within their range hear the nearest of a tick unless wool lies between; what steps or falls while sneaking, or on
  * wool or carpet, makes none.
@@ -160,8 +161,7 @@ public final class Vibrations {
             return;
         }
         Block b = event.world.getBlock(event.x, event.y, event.z);
-        if (b instanceof BlockLever
-            || b instanceof BlockButton
+        if (b instanceof BlockLever || b instanceof BlockButton
             || b instanceof BlockModButton
             || b instanceof BlockChest) {
             atBlock(event.world, event.x, event.y, event.z, 10, event.entityPlayer);
@@ -229,8 +229,8 @@ public final class Vibrations {
         public void playSound(String sound, double x, double y, double z, float volume, float pitch) {}
 
         @Override
-        public void playSoundToNearExcept(EntityPlayer player, String sound, double x, double y, double z,
-            float volume, float pitch) {}
+        public void playSoundToNearExcept(EntityPlayer player, String sound, double x, double y, double z, float volume,
+            float pitch) {}
 
         @Override
         public void spawnParticle(String particle, double x, double y, double z, double vx, double vy, double vz) {}

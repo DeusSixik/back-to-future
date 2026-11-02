@@ -186,7 +186,8 @@ public class WalkNodeEvaluator extends NodeEvaluator {
     }
 
     protected double getFloorLevel(int x, int y, int z) {
-        return (this.canFloat || isAmphibious()) && RandomPos.isWater(this.world, x, y, z) ? y + 0.5D : getFloorLevel(this.world, x, y, z);
+        return (this.canFloat || isAmphibious()) && RandomPos.isWater(this.world, x, y, z) ? y + 0.5D
+            : getFloorLevel(this.world, x, y, z);
     }
 
     /** The top of what is under a cell (the cell's bottom if nothing is). */
@@ -228,7 +229,8 @@ public class WalkNodeEvaluator extends NodeEvaluator {
         if (pathCost >= 0.0F) {
             best = getNodeAndUpdateCostToMax(x, y, z, pathType, pathCost);
         }
-        if (doesBlockHavePartialCollision(blockPathTypeCurrent) && best != null && best.costMalus >= 0.0F
+        if (doesBlockHavePartialCollision(blockPathTypeCurrent) && best != null
+            && best.costMalus >= 0.0F
             && !canReachWithoutCollision(best)) {
             best = null;
         }

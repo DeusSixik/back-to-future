@@ -100,7 +100,8 @@ public class EntityCushion extends Entity {
     }
 
     /**
-     * Some block's shape (its selection box, 26.3's outline) reaches up to within 1/64 under the bottom, looking down to
+     * Some block's shape (its selection box, 26.3's outline) reaches up to within 1/64 under the bottom, looking down
+     * to
      * 1/8 more. Liquids have no shape.
      */
     private static boolean hasAnchorBelow(World world, AxisAlignedBB box) {
@@ -232,7 +233,14 @@ public class EntityCushion extends Entity {
         Vec3 to = click.addVector(look.xCoord * 2.0D, look.yCoord * 2.0D, look.zCoord * 2.0D);
         List<AxisAlignedBB> boxes = new ArrayList<>();
         world.getBlock(x, y, z)
-            .addCollisionBoxesToList(world, x, y, z, AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1), boxes, null);
+            .addCollisionBoxesToList(
+                world,
+                x,
+                y,
+                z,
+                AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1),
+                boxes,
+                null);
         MovingObjectPosition best = null;
         double bestDist = Double.MAX_VALUE;
         for (AxisAlignedBB b : boxes) {
@@ -456,8 +464,11 @@ public class EntityCushion extends Entity {
     @Override
     protected void readEntityFromNBT(NBTTagCompound tag) {
         // White by default, as 26.3's
-        setColor(Math.max(0, java.util.Arrays.asList(COLORS)
-            .indexOf(tag.getString("color"))));
+        setColor(
+            Math.max(
+                0,
+                java.util.Arrays.asList(COLORS)
+                    .indexOf(tag.getString("color"))));
         setName(tag.getString("CustomName"));
     }
 

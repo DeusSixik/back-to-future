@@ -29,7 +29,8 @@ public final class CatSpawner {
 
     @SubscribeEvent
     public void onWorldTick(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.world.isRemote || event.world.provider.dimensionId != 0
+        if (event.phase != TickEvent.Phase.END || event.world.isRemote
+            || event.world.provider.dimensionId != 0
             || !event.world.getGameRules()
                 .getGameRuleBooleanValue("doMobSpawning")) {
             return;

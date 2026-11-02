@@ -415,7 +415,8 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         }
         PathType pathType = WalkNodeEvaluator.getPathTypeStatic(level, p[0], p[1], p[2]);
         PathType pathTypeBelow = WalkNodeEvaluator.getPathTypeStatic(level, p[0], p[1] - 1, p[2]);
-        if (pathType != PathType.TRAPDOOR && (!level.isAirBlock(p[0], p[1], p[2]) || pathTypeBelow != PathType.TRAPDOOR)) {
+        if (pathType != PathType.TRAPDOOR
+            && (!level.isAirBlock(p[0], p[1], p[2]) || pathTypeBelow != PathType.TRAPDOOR)) {
             return Behaviors.LongJumpToPreferredBlock.defaultAcceptableLandingSpot(body, p);
         }
         return true;
@@ -472,7 +473,8 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
     @Override
     public void onUpdate() {
         if (this.worldObj.isRemote) {
-            this.swimIdleAnimationState.animateWhen(isInWater() && !(this.limbSwingAmount > 1.0E-5F), this.ticksExisted);
+            this.swimIdleAnimationState
+                .animateWhen(isInWater() && !(this.limbSwingAmount > 1.0E-5F), this.ticksExisted);
             int pose = getPose();
             if (pose != this.lastPose) {
                 this.lastPose = pose;
@@ -625,7 +627,10 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
             float f = MathHelper.sqrt_double(
                 this.motionX * this.motionX * 0.2D + this.motionY * this.motionY + this.motionZ * this.motionZ * 0.2D)
                 * 0.2F;
-            playSound(getSplashSound(), Math.min(f, 1.0F), 1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+            playSound(
+                getSplashSound(),
+                Math.min(f, 1.0F),
+                1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
             float y = MathHelper.floor_double(this.boundingBox.minY) + 1.0F;
             for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
                 float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
@@ -642,8 +647,14 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
             for (int i = 0; i < 1.0F + this.width * 20.0F; i++) {
                 float dx = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
                 float dz = (this.rand.nextFloat() * 2.0F - 1.0F) * this.width;
-                this.worldObj
-                    .spawnParticle("splash", this.posX + dx, y, this.posZ + dz, this.motionX, this.motionY, this.motionZ);
+                this.worldObj.spawnParticle(
+                    "splash",
+                    this.posX + dx,
+                    y,
+                    this.posZ + dz,
+                    this.motionX,
+                    this.motionY,
+                    this.motionZ);
             }
         }
         this.fallDistance = 0.0F;
@@ -682,7 +693,8 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
     }
 
     /**
-     * The frog_variant spawn conditions: warm in spawns_warm_variant_frogs, cold in spawns_cold_variant_frogs (vanilla's
+     * The frog_variant spawn conditions: warm in spawns_warm_variant_frogs, cold in spawns_cold_variant_frogs
+     * (vanilla's
      * biomes by id; other mods' by their type: snowy or the End cold; jungles, savannas, the Nether, mesas, deserts
      * warm), else temperate.
      */
@@ -775,8 +787,8 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         this.worldObj.setEntityState(this, (byte) 18);
         if (this.worldObj.getGameRules()
             .getGameRuleBooleanValue("doMobLoot")) {
-            this.worldObj
-                .spawnEntityInWorld(new EntityXPOrb(this.worldObj, this.posX, this.posY, this.posZ, this.rand.nextInt(7) + 1));
+            this.worldObj.spawnEntityInWorld(
+                new EntityXPOrb(this.worldObj, this.posX, this.posY, this.posZ, this.rand.nextInt(7) + 1));
         }
         this.brain.setMemory(Memory.IS_PREGNANT, Boolean.TRUE);
     }

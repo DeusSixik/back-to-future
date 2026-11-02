@@ -23,7 +23,8 @@ public class AmphibiousPathNavigation extends PathNavigation {
 
     @Override
     protected Vec3 getTempMobPos() {
-        return Vec3.createVectorHelper(this.mob.posX, this.mob.boundingBox.minY + this.mob.height * 0.5D, this.mob.posZ);
+        return Vec3
+            .createVectorHelper(this.mob.posX, this.mob.boundingBox.minY + this.mob.height * 0.5D, this.mob.posZ);
     }
 
     @Override

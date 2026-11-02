@@ -135,7 +135,11 @@ public abstract class PathNavigation {
     }
 
     public final Path createPath(double x, double y, double z, int reachRange) {
-        return createPath(MathHelper.floor_double(x), MathHelper.floor_double(y), MathHelper.floor_double(z), reachRange);
+        return createPath(
+            MathHelper.floor_double(x),
+            MathHelper.floor_double(y),
+            MathHelper.floor_double(z),
+            reachRange);
     }
 
     /** To the cell the target is in. */
@@ -242,7 +246,8 @@ public abstract class PathNavigation {
             }
             if (!isDone()) {
                 Vec3 target = this.path.getNextEntityPos(this.mob);
-                this.ai.moveControl.setWantedPosition(target.xCoord, getGroundY(target), target.zCoord, this.speedModifier);
+                this.ai.moveControl
+                    .setWantedPosition(target.xCoord, getGroundY(target), target.zCoord, this.speedModifier);
             }
         }
     }
@@ -252,7 +257,8 @@ public abstract class PathNavigation {
         int x = MathHelper.floor_double(target.xCoord);
         int y = MathHelper.floor_double(target.yCoord);
         int z = MathHelper.floor_double(target.zCoord);
-        return this.level.isAirBlock(x, y - 1, z) ? target.yCoord : WalkNodeEvaluator.getFloorLevel(this.level, x, y, z);
+        return this.level.isAirBlock(x, y - 1, z) ? target.yCoord
+            : WalkNodeEvaluator.getFloorLevel(this.level, x, y, z);
     }
 
     protected void followThePath() {

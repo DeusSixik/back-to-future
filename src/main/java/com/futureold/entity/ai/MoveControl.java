@@ -117,7 +117,8 @@ public class MoveControl {
             Block block = this.mob.worldObj.getBlock(x, y, z);
             double top = WalkNodeEvaluator.collisionTop(this.mob.worldObj, x, y, z);
             if (yd > this.mob.stepHeight && xd * xd + zd * zd < Math.max(1.0F, this.mob.width)
-                || !Double.isNaN(top) && this.mob.posY < top && !(block instanceof BlockDoor)
+                || !Double.isNaN(top) && this.mob.posY < top
+                    && !(block instanceof BlockDoor)
                     && !(block instanceof BlockFence)) {
                 this.ai.jump();
                 this.operation = Operation.JUMPING;
@@ -141,7 +142,8 @@ public class MoveControl {
                     this.mob.worldObj,
                     MathHelper.floor_double(this.mob.posX + dx),
                     MathHelper.floor_double(this.mob.posY),
-                    MathHelper.floor_double(this.mob.posZ + dz)) == PathType.WALKABLE;
+                    MathHelper.floor_double(this.mob.posZ + dz))
+                == PathType.WALKABLE;
         }
         return true;
     }

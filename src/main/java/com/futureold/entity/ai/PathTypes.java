@@ -169,8 +169,10 @@ public final class PathTypes {
 
     /** NodeEvaluator.isBurningBlock: fire, lava, magma, a lit campfire, a lava cauldron. */
     public static boolean isBurning(World world, int x, int y, int z, Block b, String id) {
-        return b instanceof BlockFire || b.getMaterial() == Material.lava || "magma_block".equals(id)
-            || BlockCampfire.isLit(world, x, y, z) || "lava_cauldron".equals(id);
+        return b instanceof BlockFire || b.getMaterial() == Material.lava
+            || "magma_block".equals(id)
+            || BlockCampfire.isLit(world, x, y, z)
+            || "lava_cauldron".equals(id);
     }
 
     /** BlockState.isPathfindable(LAND) of the block at a place. */
@@ -190,27 +192,63 @@ public final class PathTypes {
         if (b instanceof BlockSnow) {
             return (meta & 7) + 1 < 5;
         }
-        if (b instanceof BlockBed || b instanceof BlockCauldron || b instanceof BlockSkull || b instanceof BlockAnvil
-            || b instanceof BlockBrewingStand || b instanceof BlockCake || b instanceof BlockChest
-            || b instanceof BlockEnderChest || b instanceof BlockDragonEgg || b instanceof BlockEnchantmentTable
-            || b instanceof BlockEndPortalFrame || b instanceof BlockFarmland || b instanceof BlockFlowerPot
-            || b instanceof BlockHopper || b instanceof BlockPistonBase || b instanceof BlockPistonExtension
-            || b instanceof BlockPistonMoving || b instanceof BlockSlab || b instanceof BlockSoulSand
-            || b instanceof BlockStairs || b instanceof BlockPane) {
+        if (b instanceof BlockBed || b instanceof BlockCauldron
+            || b instanceof BlockSkull
+            || b instanceof BlockAnvil
+            || b instanceof BlockBrewingStand
+            || b instanceof BlockCake
+            || b instanceof BlockChest
+            || b instanceof BlockEnderChest
+            || b instanceof BlockDragonEgg
+            || b instanceof BlockEnchantmentTable
+            || b instanceof BlockEndPortalFrame
+            || b instanceof BlockFarmland
+            || b instanceof BlockFlowerPot
+            || b instanceof BlockHopper
+            || b instanceof BlockPistonBase
+            || b instanceof BlockPistonExtension
+            || b instanceof BlockPistonMoving
+            || b instanceof BlockSlab
+            || b instanceof BlockSoulSand
+            || b instanceof BlockStairs
+            || b instanceof BlockPane) {
             return false;
         }
         if (id != null && NOT_PATHFINDABLE.contains(ModBlocks.kindAt(world, x, y, z))) {
             return false;
         }
         AxisAlignedBB box = b.getCollisionBoundingBoxFromPool(world, x, y, z);
-        return box == null || box.minX > x || box.minY > y || box.minZ > z || box.maxX < x + 1 || box.maxY < y + 1
+        return box == null || box.minX > x
+            || box.minY > y
+            || box.minZ > z
+            || box.maxX < x + 1
+            || box.maxY < y + 1
             || box.maxZ < z + 1;
     }
 
     /** The mod's kinds of 26.3's blocks that are never pathfindable on land. */
     private static final java.util.Set<String> NOT_PATHFINDABLE = new java.util.HashSet<>(
         java.util.Arrays.asList(
-            "bed", "lava_cauldron", "dragon_head", "azalea", "bamboo", "campfire", "chain",
-            "copper_chest", "composter", "grindstone", "lantern", "path", "rod", "sensor", "sea_pickle", "item_shelf",
-            "shelf", "slab", "stairs", "stonecutter", "wall_hanging_sign", "pane"));
+            "bed",
+            "lava_cauldron",
+            "dragon_head",
+            "azalea",
+            "bamboo",
+            "campfire",
+            "chain",
+            "copper_chest",
+            "composter",
+            "grindstone",
+            "lantern",
+            "path",
+            "rod",
+            "sensor",
+            "sea_pickle",
+            "item_shelf",
+            "shelf",
+            "slab",
+            "stairs",
+            "stonecutter",
+            "wall_hanging_sign",
+            "pane"));
 }

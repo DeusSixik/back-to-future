@@ -162,43 +162,59 @@ public class FlyNodeEvaluator extends WalkNodeEvaluator {
             neighbors[count++] = southWest;
         }
         Node northEastUp = findAcceptedNode(pos.x + 1, pos.y + 1, pos.z - 1);
-        if (isOpen(northEastUp) && hasMalus(northEast) && hasMalus(north) && hasMalus(east) && hasMalus(up)
-            && hasMalus(northUp) && hasMalus(eastUp)) {
+        if (isOpen(northEastUp) && hasMalus(
+            northEast) && hasMalus(north) && hasMalus(east) && hasMalus(up) && hasMalus(northUp) && hasMalus(eastUp)) {
             neighbors[count++] = northEastUp;
         }
         Node southEastUp = findAcceptedNode(pos.x + 1, pos.y + 1, pos.z + 1);
-        if (isOpen(southEastUp) && hasMalus(southEast) && hasMalus(south) && hasMalus(east) && hasMalus(up)
-            && hasMalus(southUp) && hasMalus(eastUp)) {
+        if (isOpen(southEastUp) && hasMalus(
+            southEast) && hasMalus(south) && hasMalus(east) && hasMalus(up) && hasMalus(southUp) && hasMalus(eastUp)) {
             neighbors[count++] = southEastUp;
         }
         Node northWestUp = findAcceptedNode(pos.x - 1, pos.y + 1, pos.z - 1);
-        if (isOpen(northWestUp) && hasMalus(northWest) && hasMalus(north) && hasMalus(west) && hasMalus(up)
-            && hasMalus(northUp) && hasMalus(westUp)) {
+        if (isOpen(northWestUp) && hasMalus(
+            northWest) && hasMalus(north) && hasMalus(west) && hasMalus(up) && hasMalus(northUp) && hasMalus(westUp)) {
             neighbors[count++] = northWestUp;
         }
         Node southWestUp = findAcceptedNode(pos.x - 1, pos.y + 1, pos.z + 1);
-        if (isOpen(southWestUp) && hasMalus(southWest) && hasMalus(south) && hasMalus(west) && hasMalus(up)
-            && hasMalus(southUp) && hasMalus(westUp)) {
+        if (isOpen(southWestUp) && hasMalus(
+            southWest) && hasMalus(south) && hasMalus(west) && hasMalus(up) && hasMalus(southUp) && hasMalus(westUp)) {
             neighbors[count++] = southWestUp;
         }
         Node northEastDown = findAcceptedNode(pos.x + 1, pos.y - 1, pos.z - 1);
-        if (isOpen(northEastDown) && hasMalus(northEast) && hasMalus(north) && hasMalus(east) && hasMalus(down)
-            && hasMalus(northDown) && hasMalus(eastDown)) {
+        if (isOpen(northEastDown) && hasMalus(northEast)
+            && hasMalus(north)
+            && hasMalus(east)
+            && hasMalus(down)
+            && hasMalus(northDown)
+            && hasMalus(eastDown)) {
             neighbors[count++] = northEastDown;
         }
         Node southEastDown = findAcceptedNode(pos.x + 1, pos.y - 1, pos.z + 1);
-        if (isOpen(southEastDown) && hasMalus(southEast) && hasMalus(south) && hasMalus(east) && hasMalus(down)
-            && hasMalus(southDown) && hasMalus(eastDown)) {
+        if (isOpen(southEastDown) && hasMalus(southEast)
+            && hasMalus(south)
+            && hasMalus(east)
+            && hasMalus(down)
+            && hasMalus(southDown)
+            && hasMalus(eastDown)) {
             neighbors[count++] = southEastDown;
         }
         Node northWestDown = findAcceptedNode(pos.x - 1, pos.y - 1, pos.z - 1);
-        if (isOpen(northWestDown) && hasMalus(northWest) && hasMalus(north) && hasMalus(west) && hasMalus(down)
-            && hasMalus(northDown) && hasMalus(westDown)) {
+        if (isOpen(northWestDown) && hasMalus(northWest)
+            && hasMalus(north)
+            && hasMalus(west)
+            && hasMalus(down)
+            && hasMalus(northDown)
+            && hasMalus(westDown)) {
             neighbors[count++] = northWestDown;
         }
         Node southWestDown = findAcceptedNode(pos.x - 1, pos.y - 1, pos.z + 1);
-        if (isOpen(southWestDown) && hasMalus(southWest) && hasMalus(south) && hasMalus(west) && hasMalus(down)
-            && hasMalus(southDown) && hasMalus(westDown)) {
+        if (isOpen(southWestDown) && hasMalus(southWest)
+            && hasMalus(south)
+            && hasMalus(west)
+            && hasMalus(down)
+            && hasMalus(southDown)
+            && hasMalus(westDown)) {
             neighbors[count++] = southWestDown;
         }
         return count;

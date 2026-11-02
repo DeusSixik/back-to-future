@@ -79,7 +79,9 @@ public abstract class MixinTileEntityPiston extends TileEntity {
                     .getBoundingBox(x, y + 15.0D / 16, z, x + 1, y + 1.5000010000000001D, z + 1);
                 for (Object o : (List<?>) this.worldObj.getEntitiesWithinAABBExcludingEntity(null, top)) {
                     Entity e = (Entity) o;
-                    if (e.onGround && e.posX >= top.minX && e.posX <= top.maxX && e.posZ >= top.minZ
+                    if (e.onGround && e.posX >= top.minX
+                        && e.posX <= top.maxX
+                        && e.posZ >= top.minZ
                         && e.posZ <= top.maxZ) {
                         e.moveEntity(delta * mx, 0.0D, delta * mz);
                     }

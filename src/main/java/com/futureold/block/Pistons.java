@@ -242,10 +242,8 @@ public final class Pistons {
 
         private void reorderAtCollision(int added, int collision) {
             List<Pos> head = new ArrayList<>(this.toPush.subList(0, collision));
-            List<Pos> lastLine = new ArrayList<>(
-                this.toPush.subList(this.toPush.size() - added, this.toPush.size()));
-            List<Pos> collisionToLine = new ArrayList<>(
-                this.toPush.subList(collision, this.toPush.size() - added));
+            List<Pos> lastLine = new ArrayList<>(this.toPush.subList(this.toPush.size() - added, this.toPush.size()));
+            List<Pos> collisionToLine = new ArrayList<>(this.toPush.subList(collision, this.toPush.size() - added));
             this.toPush.clear();
             this.toPush.addAll(head);
             this.toPush.addAll(lastLine);
@@ -357,7 +355,12 @@ public final class Pistons {
                 .relative(pushDir, 1);
             leftBehind.remove(to);
             world.setBlock(to.x, to.y, to.z, Blocks.piston_extension, metas[i], 4);
-            moving(world, to.x, to.y, to.z, BlockPistonMoving.getTileEntity(blocks[i], metas[i], dir, extending, false));
+            moving(
+                world,
+                to.x,
+                to.y,
+                to.z,
+                BlockPistonMoving.getTileEntity(blocks[i], metas[i], dir, extending, false));
             // 26.3 places moving blocks with shape updates: observers see them at once (1.7.10's flag 4 tells none)
             if (!world.isRemote) {
                 BlockObserver.changed(world, to.x, to.y, to.z);
@@ -367,7 +370,12 @@ public final class Pistons {
             int headMeta = dir | (sticky ? 8 : 0);
             leftBehind.remove(arm);
             world.setBlock(arm.x, arm.y, arm.z, Blocks.piston_extension, headMeta, 4);
-            moving(world, arm.x, arm.y, arm.z, BlockPistonMoving.getTileEntity(Blocks.piston_head, headMeta, dir, true, false));
+            moving(
+                world,
+                arm.x,
+                arm.y,
+                arm.z,
+                BlockPistonMoving.getTileEntity(Blocks.piston_head, headMeta, dir, true, false));
             if (!world.isRemote) {
                 BlockObserver.changed(world, arm.x, arm.y, arm.z);
             }

@@ -176,11 +176,13 @@ public final class RandomPos {
         World world = owner.ai().mob.worldObj;
         Vec3 targetPos = defaultPos(owner, horizontalDist, verticalDist);
         int count = 0;
-        while (targetPos != null && !isWater(
-            world,
-            MathHelper.floor_double(targetPos.xCoord),
-            MathHelper.floor_double(targetPos.yCoord),
-            MathHelper.floor_double(targetPos.zCoord)) && count++ < 10) {
+        while (targetPos != null
+            && !isWater(
+                world,
+                MathHelper.floor_double(targetPos.xCoord),
+                MathHelper.floor_double(targetPos.yCoord),
+                MathHelper.floor_double(targetPos.zCoord))
+            && count++ < 10) {
             targetPos = defaultPos(owner, horizontalDist, verticalDist);
         }
         return targetPos;
@@ -342,8 +344,8 @@ public final class RandomPos {
 
     private static boolean hasMalus(AiMob owner, int[] pos) {
         return owner.ai()
-            .getPathfindingMalus(
-                WalkNodeEvaluator.getPathTypeStatic(owner.ai().mob.worldObj, pos[0], pos[1], pos[2])) != 0.0F;
+            .getPathfindingMalus(WalkNodeEvaluator.getPathTypeStatic(owner.ai().mob.worldObj, pos[0], pos[1], pos[2]))
+            != 0.0F;
     }
 
     /** BlockState.isSolid: a collision box big enough on average (0.73), or a block high. */

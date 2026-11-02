@@ -73,8 +73,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         TileEntity te = world.getTileEntity(x, y, z);
         boolean triggered = te instanceof Tile && ((Tile) te).triggered;
         boolean crafting = te instanceof Tile && ((Tile) te).crafting;
-        return new String[] {
-            (world.getBlockMetadata(x, y, z) % 12) + "/" + (triggered ? 1 : 0) + (crafting ? 1 : 0) };
+        return new String[] { (world.getBlockMetadata(x, y, z) % 12) + "/" + (triggered ? 1 : 0) + (crafting ? 1 : 0) };
     }
 
     @Override
@@ -290,7 +289,8 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
             double cx = x + 0.5D + 0.7D * Facing.offsetsXForSide[front];
             double cy = y + 0.5D + 0.7D * Facing.offsetsYForSide[front];
             double cz = z + 0.5D + 0.7D * Facing.offsetsZForSide[front];
-            BehaviorDefaultDispenseItem.doDispense(world, left, 6, EnumFacing.getFront(front), new PositionImpl(cx, cy, cz));
+            BehaviorDefaultDispenseItem
+                .doDispense(world, left, 6, EnumFacing.getFront(front), new PositionImpl(cx, cy, cz));
             world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.crafter.craft", 1.0F, 1.0F);
             world.addBlockEvent(x, y, z, this, 2, front);
         }
@@ -534,8 +534,8 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
             for (int i = slot + 1; i < 9; i++) {
                 if (!isDisabled(i)) {
                     ItemStack s = this.items[i];
-                    if (s == null || s.stackSize < in.stackSize && s.isItemEqual(in)
-                        && ItemStack.areItemStackTagsEqual(s, in)) {
+                    if (s == null
+                        || s.stackSize < in.stackSize && s.isItemEqual(in) && ItemStack.areItemStackTagsEqual(s, in)) {
                         return false;
                     }
                 }
@@ -592,8 +592,10 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
 
         @Override
         public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
-            receiveClientEvent(1, packet.func_148857_g()
-                .getInteger("flags"));
+            receiveClientEvent(
+                1,
+                packet.func_148857_g()
+                    .getInteger("flags"));
         }
     }
 
@@ -746,8 +748,9 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
             for (int i = 0; i < 9 && stack.stackSize > 0; i++) {
                 Slot s = (Slot) this.inventorySlots.get(i);
                 ItemStack in = s.getStack();
-                if (in != null && in.getItem() == stack.getItem() && (!stack.getHasSubtypes()
-                    || stack.getItemDamage() == in.getItemDamage()) && ItemStack.areItemStackTagsEqual(stack, in)) {
+                if (in != null && in.getItem() == stack.getItem()
+                    && (!stack.getHasSubtypes() || stack.getItemDamage() == in.getItemDamage())
+                    && ItemStack.areItemStackTagsEqual(stack, in)) {
                     int room = Math.min(in.getMaxStackSize(), s.getSlotStackLimit()) - in.stackSize;
                     int n = Math.min(room, stack.stackSize);
                     if (n > 0) {

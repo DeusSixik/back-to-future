@@ -6,12 +6,12 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 
 /**
  * The bee stingers left in players (26.3's LivingEntity stinger count, drawn on players only): one falls out every

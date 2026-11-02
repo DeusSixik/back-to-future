@@ -30,7 +30,6 @@ import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.Path;
 import com.futureold.entity.ai.PathNavigation;
-import com.futureold.entity.ai.PathType;
 import com.futureold.entity.ai.RandomPos;
 import com.futureold.entity.ai.WalkNodeEvaluator;
 
@@ -102,16 +101,8 @@ public final class Behaviors {
         int closeEnoughDistance) {
         lookAtEntity(a, b);
         lookAtEntity(b, a);
-        setWalkAndLookTargetMemories(
-            a,
-            new PositionTracker.EntityTracker(b, true),
-            speedModifier,
-            closeEnoughDistance);
-        setWalkAndLookTargetMemories(
-            b,
-            new PositionTracker.EntityTracker(a, true),
-            speedModifier,
-            closeEnoughDistance);
+        setWalkAndLookTargetMemories(a, new PositionTracker.EntityTracker(b, true), speedModifier, closeEnoughDistance);
+        setWalkAndLookTargetMemories(b, new PositionTracker.EntityTracker(a, true), speedModifier, closeEnoughDistance);
     }
 
     public static boolean entityIsVisible(Brain<?> brain, EntityLivingBase target) {
@@ -188,7 +179,9 @@ public final class Behaviors {
             return RandomPos.landPos((AiMob) body, 5, 4);
         }
 
-        /** The nearest water by manhattan distance in the box of 5 (1 up and down), if its own place has no collision. */
+        /**
+         * The nearest water by manhattan distance in the box of 5 (1 up and down), if its own place has no collision.
+         */
         private static int[] lookForWater(World level, EntityCreature mob) {
             int[] p = blockPos(mob);
             if (!noCollision(level, p[0], p[1], p[2])) {
@@ -254,13 +247,7 @@ public final class Behaviors {
 
         public MoveToTargetSink(int minTimeout, int maxTimeout) {
             super(
-                mem(
-                    Memory.CANT_REACH_WALK_TARGET_SINCE,
-                    REGISTERED,
-                    Memory.PATH,
-                    ABSENT,
-                    Memory.WALK_TARGET,
-                    PRESENT),
+                mem(Memory.CANT_REACH_WALK_TARGET_SINCE, REGISTERED, Memory.PATH, ABSENT, Memory.WALK_TARGET, PRESENT),
                 minTimeout,
                 maxTimeout);
         }
@@ -683,7 +670,9 @@ public final class Behaviors {
                 Optional<Long> cantReachSince = brain.getMemory(Memory.CANT_REACH_WALK_TARGET_SINCE);
                 boolean tired = cantReachSince.isPresent()
                     && body.worldObj.getTotalWorldTime() - cantReachSince.get() > 200L;
-                if (!(Goals.canAttack(target) && !tired && target.isEntityAlive() && target.worldObj == body.worldObj)) {
+                if (!(Goals.canAttack(target) && !tired
+                    && target.isEntityAlive()
+                    && target.worldObj == body.worldObj)) {
                     brain.eraseMemory(Memory.ATTACK_TARGET);
                 }
                 return true;
@@ -1014,7 +1003,9 @@ public final class Behaviors {
                 && ModBlocks.get("honey_block") != level.getBlock(p[0], p[1], p[2]);
             if (!canStart) {
                 Brain.of(body)
-                    .setMemory(Memory.LONG_JUMP_COOLDOWN_TICKS, sample(level.rand, this.minCooldown, this.maxCooldown) / 2);
+                    .setMemory(
+                        Memory.LONG_JUMP_COOLDOWN_TICKS,
+                        sample(level.rand, this.minCooldown, this.maxCooldown) / 2);
             }
             return canStart;
         }
@@ -1029,7 +1020,9 @@ public final class Behaviors {
                 && (this.chosenJump != null || !this.jumpCandidates.isEmpty());
             Brain<?> brain = Brain.of(body);
             if (!isValid && !brain.hasMemoryValue(Memory.LONG_JUMP_MID_JUMP)) {
-                brain.setMemory(Memory.LONG_JUMP_COOLDOWN_TICKS, sample(level.rand, this.minCooldown, this.maxCooldown) / 2);
+                brain.setMemory(
+                    Memory.LONG_JUMP_COOLDOWN_TICKS,
+                    sample(level.rand, this.minCooldown, this.maxCooldown) / 2);
                 brain.eraseMemory(Memory.LOOK_TARGET);
             }
             return isValid;
@@ -1050,8 +1043,8 @@ public final class Behaviors {
                             double dx = x - p[0];
                             double dy = y - p[1];
                             double dz = z - p[2];
-                            candidates.add(
-                                new int[] { x, y, z, MathHelper.ceiling_double_int(dx * dx + dy * dy + dz * dz) });
+                            candidates
+                                .add(new int[] { x, y, z, MathHelper.ceiling_double_int(dx * dx + dy * dy + dz * dz) });
                         }
                     }
                 }
@@ -1098,12 +1091,8 @@ public final class Behaviors {
                             .setMemory(
                                 Memory.LOOK_TARGET,
                                 new PositionTracker.BlockPosTracker(position[0], position[1], position[2]));
-                        Path path = ai(body).navigation.createPath(
-                            position[0],
-                            position[1],
-                            position[2],
-                            0,
-                            MIN_PATHFIND_DISTANCE_TO_VALID_JUMP);
+                        Path path = ai(body).navigation
+                            .createPath(position[0], position[1], position[2], 0, MIN_PATHFIND_DISTANCE_TO_VALID_JUMP);
                         if (path == null || !path.canReach()) {
                             this.chosenJump = jumpVector;
                             this.prepareJumpStart = timestamp;
@@ -1223,7 +1212,8 @@ public final class Behaviors {
             double[] previous = null;
             for (int i = 0; i < samples - 1; i++) {
                 ri += r / samples;
-                double yi = sinangrad / cosangrad * ri - Math.pow(ri, 2.0D) * g / (2.0D * v0sqr * Math.pow(cosangrad, 2.0D));
+                double yi = sinangrad / cosangrad * ri
+                    - Math.pow(ri, 2.0D) * g / (2.0D * v0sqr * Math.pow(cosangrad, 2.0D));
                 double[] sample = { mx + ri * cosxzAng, my + yi, mz + ri * sinxzAng };
                 if (previous != null && !isClearTransition(body, previous, sample)) {
                     return null;

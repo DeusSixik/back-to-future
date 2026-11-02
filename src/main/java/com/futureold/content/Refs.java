@@ -53,8 +53,7 @@ public final class Refs {
         for (String ref : refs) {
             ItemStack s = stack(ref, 1);
             if (s != null && s.getItem() == stack.getItem()
-                && (s.getItemDamage() == OreDictionary.WILDCARD_VALUE
-                    || s.getItemDamage() == stack.getItemDamage())) {
+                && (s.getItemDamage() == OreDictionary.WILDCARD_VALUE || s.getItemDamage() == stack.getItemDamage())) {
                 return true;
             }
         }

@@ -43,8 +43,8 @@ public class PathFinder {
         return path;
     }
 
-    private Path findPath(Node from, Map<Node.Target, ChunkCoordinates> targetMap, float maxPathLength,
-        int reachRange, float maxVisitedNodesMultiplier) {
+    private Path findPath(Node from, Map<Node.Target, ChunkCoordinates> targetMap, float maxPathLength, int reachRange,
+        float maxVisitedNodesMultiplier) {
         Set<Node.Target> targets = targetMap.keySet();
         from.g = 0.0F;
         from.h = getBestH(from, targets);

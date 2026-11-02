@@ -47,8 +47,8 @@ public final class Goals {
     }
 
     /** TargetingConditions.test (range 0: any distance). */
-    public static boolean test(MobAi ai, EntityLivingBase target, boolean combat, double range, boolean checkLineOfSight,
-        boolean testInvisible, Predicate<EntityLivingBase> selector) {
+    public static boolean test(MobAi ai, EntityLivingBase target, boolean combat, double range,
+        boolean checkLineOfSight, boolean testInvisible, Predicate<EntityLivingBase> selector) {
         EntityCreature mob = ai.mob;
         if (mob == target || !target.isEntityAlive()) {
             return false;
@@ -201,7 +201,8 @@ public final class Goals {
             this.ai.lookControl.setLookAt(target, 30.0F, 30.0F);
             this.ticksUntilNextPathRecalculation = Math.max(this.ticksUntilNextPathRecalculation - 1, 0);
             if ((this.followingTargetEvenIfNotSeen || this.mob.getEntitySenses()
-                .canSee(target)) && this.ticksUntilNextPathRecalculation <= 0
+                .canSee(target))
+                && this.ticksUntilNextPathRecalculation <= 0
                 && (this.pathedTargetX == 0.0D && this.pathedTargetY == 0.0D && this.pathedTargetZ == 0.0D
                     || target.getDistanceSq(this.pathedTargetX, this.pathedTargetY, this.pathedTargetZ) >= 1.0D
                     || this.mob.getRNG()
@@ -389,7 +390,8 @@ public final class Goals {
             EntityAnimal best = null;
             for (Object o : animals) {
                 EntityAnimal other = (EntityAnimal) o;
-                if (other != this.animal && other.isEntityAlive() && this.animal.canMateWith(other)
+                if (other != this.animal && other.isEntityAlive()
+                    && this.animal.canMateWith(other)
                     && this.animal.getDistanceSqToEntity(other) < dist) {
                     best = other;
                     dist = this.animal.getDistanceSqToEntity(other);
@@ -604,11 +606,10 @@ public final class Goals {
             int ts = this.ai.mob.func_142015_aE();
             EntityLivingBase lastHurtByMob = this.ai.mob.getAITarget();
             if (ts != this.timestamp && lastHurtByMob != null) {
-                return test(this.ai, lastHurtByMob, true, 0.0D, false, false, null)
-                    && this.ai.mob.isWithinHomeDistance(
-                        net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posX),
-                        net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posY),
-                        net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posZ));
+                return test(this.ai, lastHurtByMob, true, 0.0D, false, false, null) && this.ai.mob.isWithinHomeDistance(
+                    net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posX),
+                    net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posY),
+                    net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posZ));
             }
             return false;
         }
@@ -691,7 +692,8 @@ public final class Goals {
             double eyeY = LookControl.eyeY(mob);
             this.target = null;
             double best = -1.0D;
-            for (Object o : mob.worldObj.getEntitiesWithinAABB(this.targetType, mob.boundingBox.expand(range, range, range))) {
+            for (Object o : mob.worldObj
+                .getEntitiesWithinAABB(this.targetType, mob.boundingBox.expand(range, range, range))) {
                 EntityLivingBase e = (EntityLivingBase) o;
                 if (test(this.ai, e, true, range, true, true, this.selector)) {
                     double d = e.getDistanceSq(mob.posX, eyeY, mob.posZ);
@@ -735,7 +737,8 @@ public final class Goals {
         @Override
         public boolean canUse() {
             EntityCreature mob = this.ai.mob;
-            if (!com.futureold.block.BlockPowderSnow.wasIn(mob) || !com.futureold.block.BlockPowderSnow.canWalkOn(mob)) {
+            if (!com.futureold.block.BlockPowderSnow.wasIn(mob)
+                || !com.futureold.block.BlockPowderSnow.canWalkOn(mob)) {
                 return false;
             }
             int x = MathHelper.floor_double(mob.posX);
@@ -759,8 +762,23 @@ public final class Goals {
     /** The damage types of 26.3's panic_causes that 1.7.10 (and the mod) has. */
     private static final java.util.Set<String> PANIC_CAUSES = new java.util.HashSet<>(
         java.util.Arrays.asList(
-            "cactus", "freeze", "hotFloor", "inFire", "lava", "onFire", "arrow", "explosion", "explosion.player",
-            "fireball", "indirectMagic", "magic", "mob", "player", "sting", "thrown", "wither"));
+            "cactus",
+            "freeze",
+            "hotFloor",
+            "inFire",
+            "lava",
+            "onFire",
+            "arrow",
+            "explosion",
+            "explosion.player",
+            "fireball",
+            "indirectMagic",
+            "magic",
+            "mob",
+            "player",
+            "sting",
+            "thrown",
+            "wither"));
 
     public static boolean isPanicCause(DamageSource source) {
         return PANIC_CAUSES.contains(source.getDamageType());
@@ -1006,13 +1024,7 @@ public final class Goals {
             if (this.ai.getTarget() != null) {
                 this.lookAt = this.ai.getTarget();
             }
-            this.lookAt = nearestPlayer(
-                this.ai,
-                false,
-                this.lookDistance,
-                true,
-                true,
-                p -> notRiding(this.ai.mob, p));
+            this.lookAt = nearestPlayer(this.ai, false, this.lookDistance, true, true, p -> notRiding(this.ai.mob, p));
             return this.lookAt != null;
         }
 
@@ -1108,8 +1120,8 @@ public final class Goals {
             if (pos == null) {
                 return false;
             }
-            if (this.toAvoid.getDistanceSq(pos.xCoord, pos.yCoord, pos.zCoord) < this.toAvoid
-                .getDistanceSqToEntity(mob)) {
+            if (this.toAvoid.getDistanceSq(pos.xCoord, pos.yCoord, pos.zCoord)
+                < this.toAvoid.getDistanceSqToEntity(mob)) {
                 return false;
             }
             this.path = this.ai.navigation.createPath(pos.xCoord, pos.yCoord, pos.zCoord, 0);
@@ -1523,8 +1535,9 @@ public final class Goals {
                 for (int z = z0; z < z1; z++) {
                     net.minecraft.block.Block b = mob.worldObj.getBlock(x, y, z);
                     if (b.getMaterial() == net.minecraft.block.material.Material.water) {
-                        double surface = y + 1 - net.minecraft.block.BlockLiquid
-                            .getLiquidHeightPercent(mob.worldObj.getBlockMetadata(x, y, z));
+                        double surface = y + 1
+                            - net.minecraft.block.BlockLiquid
+                                .getLiquidHeightPercent(mob.worldObj.getBlockMetadata(x, y, z));
                         if (surface >= bb.minY) {
                             height = Math.max(surface - bb.minY, height);
                         }
@@ -1537,7 +1550,8 @@ public final class Goals {
 
     /**
      * Entity.updateFluidHeightAndDoFluidPushing's touching of water: water (a waterlogged block too) in its box (less
-     * 0.001 each way) whose surface is at its feet or over. 1.7.10's handleWaterMovement takes 0.4 off the box's height,
+     * 0.001 each way) whose surface is at its feet or over. 1.7.10's handleWaterMovement takes 0.4 off the box's
+     * height,
      * which leaves nothing of a mob as small as a tadpole or a frog.
      */
     public static boolean touchesWater(Entity mob) {
@@ -1554,8 +1568,9 @@ public final class Goals {
                     net.minecraft.block.Block b = mob.worldObj.getBlock(x, y, z);
                     double surface;
                     if (b.getMaterial() == net.minecraft.block.material.Material.water) {
-                        surface = y + 1 - net.minecraft.block.BlockLiquid
-                            .getLiquidHeightPercent(mob.worldObj.getBlockMetadata(x, y, z));
+                        surface = y + 1
+                            - net.minecraft.block.BlockLiquid
+                                .getLiquidHeightPercent(mob.worldObj.getBlockMetadata(x, y, z));
                     } else if (RandomPos.isWater(mob.worldObj, x, y, z)) {
                         surface = y + 1;
                     } else {

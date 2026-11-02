@@ -39,11 +39,11 @@ import com.futureold.FutureOld;
 import com.futureold.block.BlockSticky;
 import com.futureold.block.Vibrations;
 import com.futureold.content.Refs;
+import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.GroundPathNavigation;
 import com.futureold.entity.ai.JumpControl;
 import com.futureold.entity.ai.LookControl;
 import com.futureold.entity.ai.MoveControl;
-import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.Path;
 import com.futureold.item.ModItems;
 import com.google.gson.Gson;
@@ -382,11 +382,8 @@ public class EntityRabbit extends EntityModAnimal {
                 EntityLivingBase target = this.ai.getTarget();
                 if (target != null && getDistanceSqToEntity(target) < 16.0D) {
                     facePoint(target.posX, target.posZ);
-                    this.moveControl.setWantedPosition(
-                        target.posX,
-                        target.posY,
-                        target.posZ,
-                        this.moveControl.getSpeedModifier());
+                    this.moveControl
+                        .setWantedPosition(target.posX, target.posY, target.posZ, this.moveControl.getSpeedModifier());
                     startJumping();
                     this.wasOnGround = true;
                 }

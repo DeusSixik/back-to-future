@@ -363,7 +363,8 @@ public final class CaveBlocks {
             ItemStack held = player == null ? null : player.getCurrentEquippedItem();
             boolean sheared = held != null && held.getItem() instanceof ItemShears;
             int level = Math.max(fortune, 0);
-            if (this.sapling != null && !sheared && world.rand.nextFloat() < SAPLING[Math.min(level, SAPLING.length - 1)]) {
+            if (this.sapling != null && !sheared
+                && world.rand.nextFloat() < SAPLING[Math.min(level, SAPLING.length - 1)]) {
                 ItemStack s = Refs.stack(this.sapling, 1);
                 if (s != null) {
                     drops.add(s);

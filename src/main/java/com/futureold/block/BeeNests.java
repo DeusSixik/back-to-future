@@ -122,7 +122,9 @@ public final class BeeNests {
                         int nx = p[0] + dx;
                         int ny = p[1] + dy;
                         int nz = p[2] + dz;
-                        if (Math.abs(nx - x) > 16 || Math.abs(nz - z) > 16 || ny < y || ny > y + 32
+                        if (Math.abs(nx - x) > 16 || Math.abs(nz - z) > 16
+                            || ny < y
+                            || ny > y + 32
                             || !seen.add(key(nx, ny, nz))) {
                             continue;
                         }
@@ -132,8 +134,8 @@ public final class BeeNests {
                             queue.add(new int[] { nx, ny, nz, 0 });
                         } else if (n.getMaterial() == Material.leaves && d < 6
                             && (world.getBlockMetadata(nx, ny, nz) & 4) == 0) {
-                            queue.add(new int[] { nx, ny, nz, d + 1 });
-                        }
+                                queue.add(new int[] { nx, ny, nz, d + 1 });
+                            }
                     }
                 }
             }

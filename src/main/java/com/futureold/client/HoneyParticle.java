@@ -1,7 +1,7 @@
 package com.futureold.client;
 
-import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.EntityFX;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;

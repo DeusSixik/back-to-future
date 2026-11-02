@@ -19,7 +19,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The slime block and the honey block, as 26.3's SlimeBlock and HoneyBlock (drawn translucent from their models; pistons
+ * The slime block and the honey block, as 26.3's SlimeBlock and HoneyBlock (drawn translucent from their models;
+ * pistons
  * pull what sticks to them, {@link Pistons}). Slime: what falls on it takes no damage and bounces back up (26.3's
  * bounceRestitution 1, things not alive 0.8) unless sneaking; walking on it is slow (Sticky.afterMove). Honey: a box
  * 14 wide, 15 high; falls on it hurt a fifth, with honey's sound and particles; what falls along its sides slides

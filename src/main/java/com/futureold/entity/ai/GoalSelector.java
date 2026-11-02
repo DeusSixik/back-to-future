@@ -58,7 +58,9 @@ public class GoalSelector {
             }
         }
         for (WrappedGoal goal : this.availableGoals) {
-            if (!goal.running && !goalContainsAnyFlags(goal) && goalCanBeReplacedForAllFlags(goal) && goal.goal.canUse()) {
+            if (!goal.running && !goalContainsAnyFlags(goal)
+                && goalCanBeReplacedForAllFlags(goal)
+                && goal.goal.canUse()) {
                 int flags = goal.goal.getFlags();
                 for (int i = 0; i < FLAG_COUNT; i++) {
                     if ((flags & 1 << i) != 0) {
