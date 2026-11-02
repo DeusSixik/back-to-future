@@ -261,6 +261,28 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
         return false;
     }
 
+    /**
+     * 26.3's NonTameRandomTargetGoal: while untamed, the nearest of a kind now and then (NearestAttackableTargetGoal's
+     * interval 10); kept while the target still meets the conditions.
+     */
+    public class NonTameRandomTargetGoal extends Goals.NearestAttackableTarget {
+
+        public NonTameRandomTargetGoal(Class<? extends EntityLivingBase> targetType, boolean mustSee,
+            java.util.function.Predicate<EntityLivingBase> selector) {
+            super(EntityModTamable.this.ai, targetType, 10, mustSee, selector);
+        }
+
+        @Override
+        public boolean canUse() {
+            return !isTamed() && super.canUse();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.target != null && Goals.test(this.ai, this.target, true, this.ai.followRange(), true, true, null);
+        }
+    }
+
     /** TamableAnimal's panic goal: it teleports to its owner when far, if it may go to them. */
     public class TamablePanicGoal extends Goals.Panic {
 

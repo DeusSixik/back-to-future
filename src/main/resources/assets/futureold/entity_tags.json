@@ -11,5 +11,9 @@
   "WitherBoss",
   "futureold.bee",
   "futureold.cat"
+ ],
+ "powder_snow_walkable_mobs": [
+  "Silverfish",
+  "futureold.rabbit"
  ]
 }

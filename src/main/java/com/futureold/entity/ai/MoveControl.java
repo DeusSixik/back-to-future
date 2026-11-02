@@ -44,6 +44,18 @@ public class MoveControl {
         return this.speedModifier;
     }
 
+    public double getWantedX() {
+        return this.wantedX;
+    }
+
+    public double getWantedY() {
+        return this.wantedY;
+    }
+
+    public double getWantedZ() {
+        return this.wantedZ;
+    }
+
     public void setWantedPosition(double x, double y, double z, double speedModifier) {
         this.wantedX = x;
         this.wantedY = y;

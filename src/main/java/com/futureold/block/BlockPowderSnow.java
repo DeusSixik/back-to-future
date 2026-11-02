@@ -20,7 +20,6 @@ import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityMagmaCube;
-import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -37,6 +36,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 
 import com.futureold.FutureOld;
 import com.futureold.content.Spec;
+import com.futureold.entity.EntityTags;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
@@ -67,6 +67,8 @@ public class BlockPowderSnow extends Block {
 
     /** Entities in powder snow during the last tick (one set per side, the entities are the side's own). */
     private static final Set<Entity> IN = Collections.newSetFromMap(new WeakHashMap<>());
+    /** Those of them that were in it the tick before (26.3's wasInPowderSnow, for the AI). */
+    private static final Set<Entity> WAS = Collections.newSetFromMap(new WeakHashMap<>());
 
     private final String texture;
 
@@ -117,9 +119,9 @@ public class BlockPowderSnow extends Block {
         return (Item) Item.itemRegistry.getObject(FutureOld.MOD_ID + ":powder_snow_bucket");
     }
 
-    /** Leather boots, or a mob of powder_snow_walkable_mobs (of which 1.7.10 has the silverfish). */
+    /** Leather boots, or a mob of powder_snow_walkable_mobs (EntityTags: the silverfish, the rabbit). */
     public static boolean canWalkOn(Entity e) {
-        if (e instanceof EntitySilverfish) {
+        if (EntityTags.is(e, "powder_snow_walkable_mobs")) {
             return true;
         }
         if (e instanceof EntityLivingBase) {
@@ -127,6 +129,11 @@ public class BlockPowderSnow extends Block {
             return feet != null && feet.getItem() == Items.leather_boots;
         }
         return false;
+    }
+
+    /** In powder snow the tick before (26.3's wasInPowderSnow). */
+    public static boolean wasIn(Entity e) {
+        return WAS.contains(e);
     }
 
     /** 26.3's getCollisionShape: a lower box for falling things; full for walkers above it; else nothing. */
@@ -267,6 +274,11 @@ public class BlockPowderSnow extends Block {
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;
         boolean in = IN.remove(e);
+        if (in) {
+            WAS.add(e);
+        } else {
+            WAS.remove(e);
+        }
         // 26.3's climb in powder snow: in leather boots, jumping or against a wall, up at 0.2 (Shift: down, its top
         // holding nothing then)
         if (in && canWalkOn(e) && (e.isCollidedHorizontally || jumping(e))) {

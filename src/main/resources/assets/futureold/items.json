@@ -142,6 +142,16 @@
      "meta": 24,
      "id": "bordure_indented_banner_pattern",
      "tex": "bordure_indented_banner_pattern"
+    },
+    {
+     "meta": 28,
+     "id": "rabbit_hide",
+     "tex": "rabbit_hide"
+    },
+    {
+     "meta": 29,
+     "id": "rabbit_foot",
+     "tex": "rabbit_foot"
     }
    ]
   },
@@ -312,6 +322,16 @@
      "meta": 0,
      "id": "cat_spawn_egg",
      "tex": "cat_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "rabbit_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "rabbit_spawn_egg",
+     "tex": "rabbit_spawn_egg"
     }
    ]
   },
@@ -692,6 +712,36 @@
      "meta": 0,
      "id": "honey_bottle",
      "tex": "honey_bottle"
+    }
+   ]
+  },
+  {
+   "name": "rabbit",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "rabbit",
+     "tex": "rabbit"
+    }
+   ]
+  },
+  {
+   "name": "cooked_rabbit",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cooked_rabbit",
+     "tex": "cooked_rabbit"
+    }
+   ]
+  },
+  {
+   "name": "rabbit_stew",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "rabbit_stew",
+     "tex": "rabbit_stew"
     }
    ]
   }

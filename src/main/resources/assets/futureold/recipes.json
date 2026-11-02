@@ -3790,6 +3790,17 @@
   },
   {
    "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:material:28"
+   },
+   "result": "minecraft:leather:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###",
     " | "
@@ -8356,6 +8367,39 @@
   },
   {
    "ingredients": [
+    "minecraft:baked_potato:0",
+    "futureold:cooked_rabbit:0",
+    "minecraft:bowl:0",
+    "minecraft:carrot:0",
+    "minecraft:brown_mushroom:0"
+   ],
+   "result": "futureold:rabbit_stew:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:baked_potato:0",
+    "futureold:cooked_rabbit:0",
+    "minecraft:bowl:0",
+    "minecraft:carrot:0",
+    "minecraft:red_mushroom:0"
+   ],
+   "result": "futureold:rabbit_stew:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:baked_potato:0",
+    "futureold:cooked_rabbit:0",
+    "minecraft:bowl:0",
+    "minecraft:carrot:0",
+    "futureold:shelf_mushroom:0"
+   ],
+   "result": "futureold:rabbit_stew:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "futureold:cube_18:1"
    ],
    "result": "futureold:material:2",
@@ -9179,6 +9223,12 @@
    "result": "minecraft:coal:0",
    "count": 1,
    "xp": 0.1
+  },
+  {
+   "input": "futureold:rabbit:0",
+   "result": "futureold:cooked_rabbit:0",
+   "count": 1,
+   "xp": 0.35
   },
   {
    "input": "futureold:cube_18:0",
@@ -11646,6 +11696,12 @@
   {
    "input": "minecraft:porkchop:0",
    "result": "minecraft:cooked_porkchop:0",
+   "count": 1,
+   "xp": 0.35
+  },
+  {
+   "input": "futureold:rabbit:0",
+   "result": "futureold:cooked_rabbit:0",
    "count": 1,
    "xp": 0.35
   },

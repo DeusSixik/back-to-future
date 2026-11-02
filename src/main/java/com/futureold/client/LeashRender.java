@@ -19,6 +19,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EntityBee;
+import com.futureold.entity.EntityRabbit;
 
 /**
  * 26.3's leash (EntityRenderer's LeashState, LeashFeatureRenderer): from the mob's leash offset (Leashable
@@ -83,6 +84,8 @@ public final class LeashRender {
         } else if (e instanceof EntityBee) {
             y = 0.5F;
             z = 0.2F;
+        } else if (e instanceof EntityRabbit) {
+            y = 0.6F;
         }
         return new double[] { y * s[0], z * s[1] };
     }

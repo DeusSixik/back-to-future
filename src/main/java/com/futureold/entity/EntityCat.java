@@ -109,7 +109,8 @@ public class EntityCat extends EntityModTamable {
         this.ai.goalSelector.addGoal(10, new Goals.Breed(this.ai, 0.8D));
         this.ai.goalSelector.addGoal(11, new Goals.WaterAvoidingRandomStroll(this.ai, 0.8D, 1.0000001E-5F));
         this.ai.goalSelector.addGoal(12, new Goals.LookAtPlayer(this.ai, 10.0F));
-        // The targets, NonTameRandomTargetGoal of rabbits and of turtles' babies on land: 1.7.10 has neither
+        // The targets: rabbits (turtles' babies on land too in 26.3, which the mod has not)
+        this.ai.targetSelector.addGoal(1, new NonTameRandomTargetGoal(EntityRabbit.class, false, null));
         reassessTameGoals();
     }
 
@@ -480,6 +481,12 @@ public class EntityCat extends EntityModTamable {
         if (n > 0) {
             entityDropItem(new ItemStack(Items.string, n), 0.0F);
         }
+    }
+
+    /** Mob.doHurtTarget: its attack damage (3). */
+    @Override
+    public boolean attackEntityAsMob(net.minecraft.entity.Entity target) {
+        return this.ai.doHurtTarget(target);
     }
 
     /** A kitten of either parent's coat; of tame parents, tame too, its collar their colors mixed. */

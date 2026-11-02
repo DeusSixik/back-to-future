@@ -646,17 +646,25 @@ public final class Goals {
         }
     }
 
-    /** 26.3's NearestAttackableTargetGoal for players: one time in (interval / 2), the nearest it may attack. */
-    public static class NearestAttackablePlayer extends TargetGoal {
+    /**
+     * 26.3's NearestAttackableTargetGoal: one time in (interval / 2), the nearest of its kind it may attack within
+     * follow range (in sight, as TargetingConditions.forCombat always asks; mustSee keeps it in sight after).
+     */
+    public static class NearestAttackableTarget extends TargetGoal {
 
+        protected final Class<? extends EntityLivingBase> targetType;
         protected final int randomInterval;
         protected EntityLivingBase target;
-        private final boolean testInvisible = true;
         private final Predicate<EntityLivingBase> selector;
 
-        public NearestAttackablePlayer(MobAi ai, int randomInterval, boolean mustSee,
-            Predicate<EntityLivingBase> selector) {
+        public NearestAttackableTarget(MobAi ai, Class<? extends EntityLivingBase> targetType, boolean mustSee) {
+            this(ai, targetType, 10, mustSee, null);
+        }
+
+        public NearestAttackableTarget(MobAi ai, Class<? extends EntityLivingBase> targetType, int randomInterval,
+            boolean mustSee, Predicate<EntityLivingBase> selector) {
             super(ai, mustSee);
+            this.targetType = targetType;
             this.randomInterval = reducedTickDelay(randomInterval);
             this.selector = selector;
             setFlags(TARGET);
@@ -668,20 +676,83 @@ public final class Goals {
                 .nextInt(this.randomInterval) != 0) {
                 return false;
             }
-            this.target = nearestPlayer(
-                this.ai,
-                true,
-                this.ai.followRange(),
-                this.mustSee,
-                this.testInvisible,
-                this.selector);
+            findTarget();
             return this.target != null;
+        }
+
+        /** The players, or the entities of its kind in its box grown by the follow range, nearest its eyes. */
+        protected void findTarget() {
+            double range = this.ai.followRange();
+            if (EntityPlayer.class.isAssignableFrom(this.targetType)) {
+                this.target = nearestPlayer(this.ai, true, range, true, true, this.selector);
+                return;
+            }
+            EntityCreature mob = this.ai.mob;
+            double eyeY = LookControl.eyeY(mob);
+            this.target = null;
+            double best = -1.0D;
+            for (Object o : mob.worldObj.getEntitiesWithinAABB(this.targetType, mob.boundingBox.expand(range, range, range))) {
+                EntityLivingBase e = (EntityLivingBase) o;
+                if (test(this.ai, e, true, range, true, true, this.selector)) {
+                    double d = e.getDistanceSq(mob.posX, eyeY, mob.posZ);
+                    if (best == -1.0D || d < best) {
+                        best = d;
+                        this.target = e;
+                    }
+                }
+            }
         }
 
         @Override
         public void start() {
             this.ai.setTarget(this.target);
             super.start();
+        }
+    }
+
+    /** NearestAttackableTargetGoal of players. */
+    public static class NearestAttackablePlayer extends NearestAttackableTarget {
+
+        public NearestAttackablePlayer(MobAi ai, int randomInterval, boolean mustSee,
+            Predicate<EntityLivingBase> selector) {
+            super(ai, EntityPlayer.class, randomInterval, mustSee, selector);
+        }
+    }
+
+    /**
+     * 26.3's ClimbOnTopOfPowderSnowGoal: a mob that walks on powder snow, in it the last tick, jumps while the cell
+     * above its feet is powder snow or has no collision.
+     */
+    public static class ClimbOnTopOfPowderSnow extends Goal {
+
+        private final MobAi ai;
+
+        public ClimbOnTopOfPowderSnow(MobAi ai) {
+            this.ai = ai;
+            setFlags(JUMP);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            if (!com.futureold.block.BlockPowderSnow.wasIn(mob) || !com.futureold.block.BlockPowderSnow.canWalkOn(mob)) {
+                return false;
+            }
+            int x = MathHelper.floor_double(mob.posX);
+            int y = MathHelper.floor_double(mob.posY) + 1;
+            int z = MathHelper.floor_double(mob.posZ);
+            return mob.worldObj.getBlock(x, y, z) instanceof com.futureold.block.BlockPowderSnow
+                || Double.isNaN(WalkNodeEvaluator.collisionTop(mob.worldObj, x, y, z));
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            this.ai.jump();
         }
     }
 

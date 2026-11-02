@@ -1,0 +1,160 @@
+package com.futureold.client.anim;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelBox;
+import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.renderer.Tessellator;
+
+import org.lwjgl.opengl.GL11;
+
+/**
+ * 26.3's ModelPart: a pose (offset, rotation, scale) its keyframes add to and resetPose takes back to the layer's,
+ * its cubes and its named children. The cubes are 1.7.10's (a ModelRenderer holds them and the texture's size); the
+ * pose is applied as 26.3's translateAndRotate (rotations Z, Y, X, then the scale).
+ */
+public class ModelPart {
+
+    public float x;
+    public float y;
+    public float z;
+    public float xRot;
+    public float yRot;
+    public float zRot;
+    public float xScale = 1.0F;
+    public float yScale = 1.0F;
+    public float zScale = 1.0F;
+    public boolean visible = true;
+    private final float[] initial = new float[6];
+    private final ModelRenderer cubes;
+    private final Map<String, ModelPart> children = new LinkedHashMap<>();
+
+    public ModelPart(ModelBase model) {
+        this.cubes = new ModelRenderer(model);
+        model.boxList.remove(this.cubes);
+        this.cubes.setTextureSize(model.textureWidth, model.textureHeight);
+    }
+
+    /** CubeListBuilder.texOffs(u, v).addBox: a cube. */
+    public ModelPart box(int u, int v, float x, float y, float z, int w, int h, int d) {
+        this.cubes.setTextureOffset(u, v)
+            .addBox(x, y, z, w, h, d);
+        return this;
+    }
+
+    /** PartPose.offsetAndRotation: the layer's pose, which resetPose comes back to. */
+    public ModelPart pose(float x, float y, float z, float xRot, float yRot, float zRot) {
+        this.initial[0] = x;
+        this.initial[1] = y;
+        this.initial[2] = z;
+        this.initial[3] = xRot;
+        this.initial[4] = yRot;
+        this.initial[5] = zRot;
+        resetPose();
+        return this;
+    }
+
+    public ModelPart pose(float x, float y, float z) {
+        return pose(x, y, z, 0.0F, 0.0F, 0.0F);
+    }
+
+    /** PartDefinition.addOrReplaceChild. */
+    public ModelPart child(String name, ModelPart part) {
+        this.children.put(name, part);
+        return part;
+    }
+
+    public ModelPart getChild(String name) {
+        ModelPart p = this.children.get(name);
+        if (p == null) {
+            throw new java.util.NoSuchElementException("Can't find part " + name);
+        }
+        return p;
+    }
+
+    /** createPartLookup: this one as "root" and all below it by name (the first of a name). */
+    public Map<String, ModelPart> partLookup() {
+        Map<String, ModelPart> parts = new java.util.HashMap<>();
+        parts.put("root", this);
+        addAllChildren(parts);
+        return parts;
+    }
+
+    private void addAllChildren(Map<String, ModelPart> out) {
+        for (Map.Entry<String, ModelPart> e : this.children.entrySet()) {
+            out.putIfAbsent(e.getKey(), e.getValue());
+        }
+        for (ModelPart child : this.children.values()) {
+            child.addAllChildren(out);
+        }
+    }
+
+    /** resetPose on it and all below it (EntityModel.setupAnim's start). */
+    public void resetPoseAll() {
+        resetPose();
+        for (ModelPart child : this.children.values()) {
+            child.resetPoseAll();
+        }
+    }
+
+    public void resetPose() {
+        this.x = this.initial[0];
+        this.y = this.initial[1];
+        this.z = this.initial[2];
+        this.xRot = this.initial[3];
+        this.yRot = this.initial[4];
+        this.zRot = this.initial[5];
+        this.xScale = 1.0F;
+        this.yScale = 1.0F;
+        this.zScale = 1.0F;
+    }
+
+    public void offsetPos(org.lwjgl.util.vector.Vector3f v) {
+        this.x += v.x;
+        this.y += v.y;
+        this.z += v.z;
+    }
+
+    public void offsetRotation(org.lwjgl.util.vector.Vector3f v) {
+        this.xRot += v.x;
+        this.yRot += v.y;
+        this.zRot += v.z;
+    }
+
+    public void offsetScale(org.lwjgl.util.vector.Vector3f v) {
+        this.xScale += v.x;
+        this.yScale += v.y;
+        this.zScale += v.z;
+    }
+
+    /** ModelPart.render: its pose, its cubes, its children. */
+    public void render(float scale) {
+        if (!this.visible) {
+            return;
+        }
+        GL11.glPushMatrix();
+        GL11.glTranslatef(this.x * scale, this.y * scale, this.z * scale);
+        if (this.zRot != 0.0F) {
+            GL11.glRotatef(this.zRot * (180.0F / (float) Math.PI), 0.0F, 0.0F, 1.0F);
+        }
+        if (this.yRot != 0.0F) {
+            GL11.glRotatef(this.yRot * (180.0F / (float) Math.PI), 0.0F, 1.0F, 0.0F);
+        }
+        if (this.xRot != 0.0F) {
+            GL11.glRotatef(this.xRot * (180.0F / (float) Math.PI), 1.0F, 0.0F, 0.0F);
+        }
+        if (this.xScale != 1.0F || this.yScale != 1.0F || this.zScale != 1.0F) {
+            GL11.glScalef(this.xScale, this.yScale, this.zScale);
+        }
+        Tessellator t = Tessellator.instance;
+        for (Object o : this.cubes.cubeList) {
+            ((ModelBox) o).render(t, scale);
+        }
+        for (ModelPart child : this.children.values()) {
+            child.render(scale);
+        }
+        GL11.glPopMatrix();
+    }
+}

@@ -24,6 +24,7 @@ public final class MobAi {
     public MoveControl moveControl;
     public LookControl lookControl;
     public PathNavigation navigation;
+    public JumpControl jumpControl = new JumpControl(this);
     private final EnumMap<PathType, Float> malus = new EnumMap<>(PathType.class);
     /** The vertical input (26.3's yya). */
     public float yya;
@@ -31,7 +32,7 @@ public final class MobAi {
     public double flyingSpeed;
     /** 26.3's noGravity (FlyingMoveControl sets it). */
     public boolean noGravity;
-    private boolean jump;
+    /** 26.3's LivingEntity.jumping (the mob copies it to 1.7.10's isJumping). */
     public boolean jumping;
     private DamageSource lastDamageSource;
     private long lastDamageStamp;
@@ -71,7 +72,7 @@ public final class MobAi {
 
     /** JumpControl.jump: the mob jumps on its next AI step. */
     public void jump() {
-        this.jump = true;
+        this.jumpControl.jump();
     }
 
     /** The mob was hurt by this (26.3's lastDamageSource, which 1.7.10 does not keep): the mob calls it. */
@@ -132,8 +133,21 @@ public final class MobAi {
         customServerAiStep.run();
         this.moveControl.tick();
         this.lookControl.tick();
-        this.jumping = this.jump;
-        this.jump = false;
+        this.jumpControl.tick();
+    }
+
+    /**
+     * Mob.doHurtTarget without a weapon: its attack damage dealt as a mob (knockback 0, the attribute's default), the
+     * target its last hurt mob; true if it was hurt.
+     */
+    public boolean doHurtTarget(net.minecraft.entity.Entity target) {
+        float dmg = (float) this.mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+            .getAttributeValue();
+        boolean wasHurt = target.attackEntityFrom(DamageSource.causeMobDamage(this.mob), dmg);
+        if (wasHurt) {
+            this.mob.setLastAttacker(target);
+        }
+        return wasHurt;
     }
 
     /** Entity.setXRot: kept within -90 and 90 (a turn past 0 comes as 360 less, so it ends at 90). */

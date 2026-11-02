@@ -45,6 +45,22 @@ public final class Refs {
         return m.equals("*") || Integer.parseInt(m) == meta;
     }
 
+    /** The stack is the item of one of the references (any damage for "*"). */
+    public static boolean matchesAny(java.util.List<String> refs, ItemStack stack) {
+        if (stack == null) {
+            return false;
+        }
+        for (String ref : refs) {
+            ItemStack s = stack(ref, 1);
+            if (s != null && s.getItem() == stack.getItem()
+                && (s.getItemDamage() == OreDictionary.WILDCARD_VALUE
+                    || s.getItemDamage() == stack.getItemDamage())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The item of a reference with the given count, or null when the game has no such item. */
     public static ItemStack stack(String ref, int count) {
         int at = ref.lastIndexOf(':');

@@ -27,6 +27,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -87,6 +88,9 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.CatSpawner());
+        com.futureold.entity.EntityRabbit.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityRabbit.WolfPrey());
+        com.futureold.item.RabbitFoot.register();
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
@@ -141,6 +145,11 @@ public class FutureOld {
         ModRecipes.register();
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
+    }
+
+    @Mod.EventHandler
+    public void postInit(FMLPostInitializationEvent event) {
+        com.futureold.entity.EntityRabbit.addSpawns();
     }
 
 }

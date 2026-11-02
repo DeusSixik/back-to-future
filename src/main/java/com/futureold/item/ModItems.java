@@ -101,6 +101,17 @@ public final class ModItems {
                 case "honey_bottle":
                     item = new ItemHoneyBottle();
                     break;
+                case "rabbit":
+                    // 26.3's Foods: rabbit 3 (0.3), cooked 5 (0.6), both meat (which wolves eat); the stew 10, its
+                    // bowl given back, 1 to a stack
+                    item = new ItemFood(3, 0.3F, true);
+                    break;
+                case "cooked_rabbit":
+                    item = new ItemFood(5, 0.6F, true);
+                    break;
+                case "rabbit_stew":
+                    item = new net.minecraft.item.ItemSoup(10);
+                    break;
                 default:
                     if (spec.name.endsWith("_spawn_egg")) {
                         item = new ItemModSpawnEgg(spec.name);
@@ -148,6 +159,17 @@ public final class ModItems {
             setMaxDamage(0);
             setUnlocalizedName(FutureOld.MOD_ID + "." + spec.name);
             setCreativeTab(ModBlocks.TAB);
+        }
+
+        /** The rabbit's foot brews (RabbitFoot). */
+        @Override
+        public String getPotionEffect(ItemStack stack) {
+            return "rabbit_foot".equals(get(stack.getItemDamage()).id) ? RabbitFoot.EFFECT : null;
+        }
+
+        @Override
+        public boolean isPotionIngredient(ItemStack stack) {
+            return getPotionEffect(stack) != null;
         }
 
         private Spec.ItemVariantSpec get(int damage) {

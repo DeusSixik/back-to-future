@@ -57,6 +57,14 @@
  ],
  "gift": [
   {
+   "item": "futureold:material:28",
+   "weight": 10
+  },
+  {
+   "item": "futureold:material:29",
+   "weight": 10
+  },
+  {
    "item": "minecraft:chicken:0",
    "weight": 10
   },
