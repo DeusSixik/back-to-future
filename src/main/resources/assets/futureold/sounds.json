@@ -3554,6 +3554,155 @@
    "block/azalea/step6"
   ]
  },
+ "block.frogspawn.break": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/break1",
+    "volume": 0.1,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/break2",
+    "volume": 0.1,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/break3",
+    "volume": 0.1,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/break4",
+    "volume": 0.1,
+    "pitch": 1.2
+   }
+  ]
+ },
+ "block.frogspawn.step": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/step1",
+    "volume": 0.3
+   },
+   {
+    "name": "block/frogspawn/step2",
+    "volume": 0.3
+   },
+   {
+    "name": "block/frogspawn/step3",
+    "volume": 0.3
+   },
+   {
+    "name": "block/frogspawn/step4",
+    "volume": 0.3
+   },
+   {
+    "name": "block/frogspawn/step5",
+    "volume": 0.3
+   },
+   {
+    "name": "block/frogspawn/step6",
+    "volume": 0.3
+   }
+  ]
+ },
+ "block.frogspawn.place": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/break1",
+    "volume": 0.2,
+    "pitch": 1.5
+   },
+   {
+    "name": "block/frogspawn/break2",
+    "volume": 0.2,
+    "pitch": 1.5
+   },
+   {
+    "name": "block/frogspawn/break3",
+    "volume": 0.2,
+    "pitch": 1.5
+   },
+   {
+    "name": "block/frogspawn/break4",
+    "volume": 0.2,
+    "pitch": 1.5
+   }
+  ]
+ },
+ "block.frogspawn.hit": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/step1",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step2",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step3",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step4",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step5",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step6",
+    "volume": 0.3,
+    "pitch": 1.3
+   }
+  ]
+ },
+ "block.frogspawn.fall": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/step1",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step2",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step3",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step4",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step5",
+    "volume": 0.3,
+    "pitch": 1.3
+   },
+   {
+    "name": "block/frogspawn/step6",
+    "volume": 0.3,
+    "pitch": 1.3
+   }
+  ]
+ },
  "block.gilded_blackstone.break": {
   "category": "block",
   "sounds": [
@@ -10112,6 +10261,327 @@
    }
   ]
  },
+ "entity.frog.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/idle1",
+    "volume": 0.8,
+    "pitch": 0.95
+   },
+   {
+    "name": "mob/frog/idle2",
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/idle3",
+    "volume": 0.9,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/idle4",
+    "volume": 0.8,
+    "pitch": 0.95
+   },
+   {
+    "name": "mob/frog/idle5",
+    "volume": 0.85,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/idle6",
+    "volume": 0.9,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/idle7",
+    "volume": 0.7,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/idle8",
+    "volume": 0.3,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.frog.death": {
+  "category": "player",
+  "sounds": [
+   "mob/frog/death1",
+   "mob/frog/death2",
+   "mob/frog/death3"
+  ]
+ },
+ "entity.frog.eat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/eat1",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/frog/eat1",
+    "volume": 0.6,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/eat2",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/frog/eat2",
+    "volume": 0.6,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/eat3",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/frog/eat3",
+    "volume": 0.6,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/frog/eat4",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/frog/eat4",
+    "volume": 0.6,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.frog.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/frog/hurt1",
+   "mob/frog/hurt2",
+   "mob/frog/hurt3",
+   "mob/frog/hurt4",
+   "mob/frog/hurt5"
+  ]
+ },
+ "entity.frog.lay_spawn": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/lay_spawn1",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/frog/lay_spawn2",
+    "volume": 0.25
+   }
+  ]
+ },
+ "entity.frog.long_jump": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/long_jump1",
+    "volume": 0.12
+   },
+   {
+    "name": "mob/frog/long_jump1",
+    "volume": 0.12,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/frog/long_jump2",
+    "volume": 0.12
+   },
+   {
+    "name": "mob/frog/long_jump2",
+    "volume": 0.12,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/frog/long_jump3",
+    "volume": 0.12
+   },
+   {
+    "name": "mob/frog/long_jump3",
+    "volume": 0.12,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/frog/long_jump4",
+    "volume": 0.12
+   },
+   {
+    "name": "mob/frog/long_jump4",
+    "volume": 0.12,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.frog.step": {
+  "category": "player",
+  "sounds": [
+   "mob/frog/step1",
+   "mob/frog/step2",
+   "mob/frog/step3",
+   "mob/frog/step4"
+  ]
+ },
+ "entity.frog.tongue": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/tongue1",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/frog/tongue2",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/frog/tongue3",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/frog/tongue4",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.tadpole.death": {
+  "category": "player",
+  "sounds": [
+   "mob/tadpole/death1",
+   "mob/tadpole/death2"
+  ]
+ },
+ "entity.tadpole.flop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/flop1",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop2",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop3",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop4",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.tadpole.grow_up": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/frog/idle1",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle2",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle3",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle4",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle5",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle6",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle7",
+    "volume": 0.75,
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/frog/idle8",
+    "volume": 0.75,
+    "pitch": 1.2
+   }
+  ]
+ },
+ "entity.tadpole.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/tadpole/hurt1",
+   "mob/tadpole/hurt2",
+   "mob/tadpole/hurt3",
+   "mob/tadpole/hurt4"
+  ]
+ },
+ "item.bucket.fill_tadpole": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/bucket/fill_fish1",
+    "volume": 0.5,
+    "pitch": 1.5
+   },
+   {
+    "name": "item/bucket/fill_fish2",
+    "volume": 0.5,
+    "pitch": 1.5
+   },
+   {
+    "name": "item/bucket/fill_fish3",
+    "volume": 0.5,
+    "pitch": 1.5
+   }
+  ]
+ },
+ "item.bucket.empty_tadpole": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/bucket/empty_fish1",
+    "volume": 0.5,
+    "pitch": 1.5
+   },
+   {
+    "name": "item/bucket/empty_fish2",
+    "volume": 0.5,
+    "pitch": 1.5
+   },
+   {
+    "name": "item/bucket/empty_fish3",
+    "volume": 0.5,
+    "pitch": 1.5
+   }
+  ]
+ },
+ "entity.fish.swim": {
+  "category": "player",
+  "sounds": [
+   "entity/fish/swim1",
+   "entity/fish/swim2",
+   "entity/fish/swim3",
+   "entity/fish/swim4",
+   "entity/fish/swim5",
+   "entity/fish/swim6",
+   "entity/fish/swim7"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [
@@ -10251,6 +10721,31 @@
    "item/bottle/fill2",
    "item/bottle/fill3",
    "item/bottle/fill4"
+  ]
+ },
+ "block.frogspawn.hatch": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/frogspawn/hatch1",
+    "volume": 0.6,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/hatch2",
+    "volume": 0.6,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/hatch3",
+    "volume": 0.6,
+    "pitch": 1.2
+   },
+   {
+    "name": "block/frogspawn/hatch4",
+    "volume": 0.6,
+    "pitch": 1.2
+   }
   ]
  }
 }

@@ -75,4 +75,51 @@ public class LookControl {
     protected boolean resetXRotOnTick() {
         return true;
     }
+
+    /**
+     * 26.3's SmoothSwimmingLookControl: the head turns toward what it looks at (20 degrees past it, the pitch 10
+     * under), else back to level (with no path) and to the body; the body follows the head 4 degrees a tick past the
+     * most it may turn from it.
+     */
+    public static class SmoothSwimming extends LookControl {
+
+        private final int maxYRotFromCenter;
+
+        public SmoothSwimming(MobAi ai, int maxYRotFromCenter) {
+            super(ai);
+            this.maxYRotFromCenter = maxYRotFromCenter;
+        }
+
+        @Override
+        public void tick() {
+            if (this.lookAtCooldown > 0) {
+                this.lookAtCooldown--;
+                double xd = this.wantedX - this.mob.posX;
+                double zd = this.wantedZ - this.mob.posZ;
+                if (Math.abs(zd) > 1.0E-5F || Math.abs(xd) > 1.0E-5F) {
+                    float yRotD = (float) (Math.atan2(zd, xd) * 180.0F / (float) Math.PI) - 90.0F;
+                    this.mob.rotationYawHead = MobAi
+                        .rotateTowards(this.mob.rotationYawHead, yRotD + 20.0F, this.yMaxRotSpeed);
+                }
+                double yd = this.wantedY - eyeY(this.mob);
+                double sd = Math.sqrt(xd * xd + zd * zd);
+                if (Math.abs(yd) > 1.0E-5F || Math.abs(sd) > 1.0E-5F) {
+                    float xRotD = (float) (-(Math.atan2(yd, sd) * 180.0F / (float) Math.PI));
+                    this.ai.setXRot(MobAi.rotateTowards(this.mob.rotationPitch, xRotD + 10.0F, this.xMaxRotAngle));
+                }
+            } else {
+                if (this.ai.navigation.isDone()) {
+                    this.ai.setXRot(MobAi.rotateTowards(this.mob.rotationPitch, 0.0F, 5.0F));
+                }
+                this.mob.rotationYawHead = MobAi
+                    .rotateTowards(this.mob.rotationYawHead, this.mob.renderYawOffset, this.yMaxRotSpeed);
+            }
+            float headDiffBody = MobAi.wrapDegrees(this.mob.rotationYawHead - this.mob.renderYawOffset);
+            if (headDiffBody < -this.maxYRotFromCenter) {
+                this.mob.renderYawOffset -= 4.0F;
+            } else if (headDiffBody > this.maxYRotFromCenter) {
+                this.mob.renderYawOffset += 4.0F;
+            }
+        }
+    }
 }

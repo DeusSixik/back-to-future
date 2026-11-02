@@ -11,7 +11,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.block.BlockLiquid;
 import net.minecraft.util.Facing;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
@@ -22,7 +24,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * A spawn egg of vanilla 1.7.10's creatures that had none, with 26.3's sprite: the iron and snow golems, the ender
  * dragon, the wither, and the kinds of 1.7.10's horses and skeletons that are their own creatures in 26.3 (donkey,
  * mule, skeleton and zombie horses; the wither skeleton), and of the mod's mobs. Used on a block it puts the creature
- * on it, as vanilla's; on a mob of its kind, a baby of it ({@link OnMob}, for vanilla's eggs too).
+ * on it, as vanilla's; aimed at a fluid, in it; on a mob of its kind, a baby of it ({@link OnMob}, for vanilla's eggs
+ * too).
  */
 public class ItemModSpawnEgg extends Item {
 
@@ -43,6 +46,14 @@ public class ItemModSpawnEgg extends Item {
                 break;
             case "rabbit":
                 this.entity = com.futureold.FutureOld.MOD_ID + ".rabbit";
+                this.type = 0;
+                break;
+            case "frog":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".frog";
+                this.type = 0;
+                break;
+            case "tadpole":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".tadpole";
                 this.type = 0;
                 break;
             case "iron_golem":
@@ -95,17 +106,38 @@ public class ItemModSpawnEgg extends Item {
         z += Facing.offsetsZForSide[side];
         double dy = side == 1 && world.getBlock(x, y - 1, z)
             .getRenderType() == 11 ? 0.5D : 0.0D;
+        spawn(stack, player, world, x + 0.5D, y + dy, z + 0.5D);
+        return true;
+    }
+
+    /** SpawnEggItem.use: aimed at a fluid's block (its source), the creature in it. */
+    @Override
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (world.isRemote) {
+            return stack;
+        }
+        MovingObjectPosition hit = getMovingObjectPositionFromPlayer(world, player, true);
+        if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
+            return stack;
+        }
+        int x = hit.blockX;
+        int y = hit.blockY;
+        int z = hit.blockZ;
+        if (!(world.getBlock(x, y, z) instanceof BlockLiquid) || !world.canMineBlock(player, x, y, z)
+            || !player.canPlayerEdit(x, y, z, hit.sideHit, stack)) {
+            return stack;
+        }
+        spawn(stack, player, world, x + 0.5D, y, z + 0.5D);
+        return stack;
+    }
+
+    private void spawn(ItemStack stack, EntityPlayer player, World world, double x, double y, double z) {
         Entity e = EntityList.createEntityByName(this.entity, world);
         if (!(e instanceof EntityLiving)) {
-            return true;
+            return;
         }
         EntityLiving living = (EntityLiving) e;
-        e.setLocationAndAngles(
-            x + 0.5D,
-            y + dy,
-            z + 0.5D,
-            MathHelper.wrapAngleTo180_float(world.rand.nextFloat() * 360.0F),
-            0.0F);
+        e.setLocationAndAngles(x, y, z, MathHelper.wrapAngleTo180_float(world.rand.nextFloat() * 360.0F), 0.0F);
         living.rotationYawHead = living.rotationYaw;
         living.renderYawOffset = living.rotationYaw;
         living.onSpawnWithEgg(null);
@@ -124,7 +156,6 @@ public class ItemModSpawnEgg extends Item {
         if (!player.capabilities.isCreativeMode) {
             stack.stackSize--;
         }
-        return true;
     }
 
     /** SpawnEggItem.spawnsEntity: the egg makes this very kind (of horse and skeleton too). */

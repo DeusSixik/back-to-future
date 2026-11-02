@@ -91,6 +91,9 @@ public class FutureOld {
         com.futureold.entity.EntityRabbit.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityRabbit.WolfPrey());
         com.futureold.item.RabbitFoot.register();
+        com.futureold.entity.EntityFrog.register(this);
+        com.futureold.entity.EntityTadpole.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFrog.Food());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
@@ -150,6 +153,7 @@ public class FutureOld {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         com.futureold.entity.EntityRabbit.addSpawns();
+        com.futureold.entity.EntityFrog.addSpawns();
     }
 
 }

@@ -34,7 +34,8 @@
     "early.MixinBlockSapling",
     "early.MixinBlockChest",
     "early.MixinEntityLiving",
-    "early.MixinEntityHorse"
+    "early.MixinEntityHorse",
+    "early.MixinEntityTrackerEntry"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

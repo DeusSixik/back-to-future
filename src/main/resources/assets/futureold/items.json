@@ -336,6 +336,26 @@
    ]
   },
   {
+   "name": "frog_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "frog_spawn_egg",
+     "tex": "frog_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "tadpole_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "tadpole_spawn_egg",
+     "tex": "tadpole_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -742,6 +762,16 @@
      "meta": 0,
      "id": "rabbit_stew",
      "tex": "rabbit_stew"
+    }
+   ]
+  },
+  {
+   "name": "tadpole_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "tadpole_bucket",
+     "tex": "tadpole_bucket"
     }
    ]
   }

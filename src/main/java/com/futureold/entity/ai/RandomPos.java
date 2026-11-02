@@ -150,6 +150,42 @@ public final class RandomPos {
         });
     }
 
+    /** DefaultRandomPos.getPosTowards: such a cell toward a place (within the angle of straight toward it). */
+    public static Vec3 defaultPosTowards(AiMob owner, int horizontalDist, int verticalDist, Vec3 towardsPos,
+        double maxXzRadiansFromDir) {
+        EntityCreature mob = owner.ai().mob;
+        double dx = towardsPos.xCoord - mob.posX;
+        double dz = towardsPos.zCoord - mob.posZ;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] direction = generateRandomDirectionWithinRadians(
+                mob.getRNG(),
+                0.0D,
+                horizontalDist,
+                verticalDist,
+                0,
+                dx,
+                dz,
+                maxXzRadiansFromDir);
+            return direction == null ? null : defaultTowardDirection(owner, horizontalDist, restrict, direction);
+        });
+    }
+
+    /** BehaviorUtils.getRandomSwimmablePos: DefaultRandomPos.getPos, tried again (10 times at most) out of water. */
+    public static Vec3 swimmablePos(AiMob owner, int horizontalDist, int verticalDist) {
+        World world = owner.ai().mob.worldObj;
+        Vec3 targetPos = defaultPos(owner, horizontalDist, verticalDist);
+        int count = 0;
+        while (targetPos != null && !isWater(
+            world,
+            MathHelper.floor_double(targetPos.xCoord),
+            MathHelper.floor_double(targetPos.yCoord),
+            MathHelper.floor_double(targetPos.zCoord)) && count++ < 10) {
+            targetPos = defaultPos(owner, horizontalDist, verticalDist);
+        }
+        return targetPos;
+    }
+
     private static int[] defaultTowardDirection(AiMob owner, int horizontalDist, boolean restrict, int[] direction) {
         int[] pos = landTowardDirection(owner, horizontalDist, restrict, direction);
         return pos != null && !hasMalus(owner, pos) ? pos : null;
@@ -290,7 +326,7 @@ public final class RandomPos {
         return pos[1] < 0 || pos[1] >= 256;
     }
 
-    private static boolean isRestricted(boolean restrict, EntityCreature mob, int[] pos) {
+    public static boolean isRestricted(boolean restrict, EntityCreature mob, int[] pos) {
         return restrict && !mob.isWithinHomeDistance(pos[0], pos[1], pos[2]);
     }
 

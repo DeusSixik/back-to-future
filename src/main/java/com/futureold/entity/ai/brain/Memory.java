@@ -1,0 +1,73 @@
+package com.futureold.entity.ai.brain;
+
+import java.util.List;
+import java.util.UUID;
+
+import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.DamageSource;
+
+import com.futureold.entity.ai.Path;
+
+/**
+ * 26.3's MemoryModuleType: a kind of memory of a brain, by 26.3's name; those 26.3 saves (with a codec) are saved as
+ * an int, a boolean or a unit (26.3's Unit is {@link Boolean#TRUE} here). With MemoryStatus.
+ */
+public final class Memory<T> {
+
+    /** MemoryStatus. */
+    public enum Status {
+        VALUE_PRESENT,
+        VALUE_ABSENT,
+        REGISTERED
+    }
+
+    enum Codec {
+        NONE,
+        INT,
+        BOOL,
+        UNIT
+    }
+
+    public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
+    public static final Memory<NearestVisibleLivingEntities> NEAREST_VISIBLE_LIVING_ENTITIES = new Memory<>(
+        "visible_mobs",
+        Codec.NONE);
+    public static final Memory<WalkTarget> WALK_TARGET = new Memory<>("walk_target", Codec.NONE);
+    public static final Memory<PositionTracker> LOOK_TARGET = new Memory<>("look_target", Codec.NONE);
+    public static final Memory<EntityLivingBase> ATTACK_TARGET = new Memory<>("attack_target", Codec.NONE);
+    public static final Memory<EntityAgeable> BREED_TARGET = new Memory<>("breed_target", Codec.NONE);
+    public static final Memory<Path> PATH = new Memory<>("path", Codec.NONE);
+    public static final Memory<DamageSource> HURT_BY = new Memory<>("hurt_by", Codec.NONE);
+    public static final Memory<EntityLivingBase> HURT_BY_ENTITY = new Memory<>("hurt_by_entity", Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_ATTACKABLE = new Memory<>("nearest_attackable", Codec.NONE);
+    public static final Memory<Long> CANT_REACH_WALK_TARGET_SINCE = new Memory<>(
+        "cant_reach_walk_target_since",
+        Codec.NONE);
+    public static final Memory<EntityPlayer> TEMPTING_PLAYER = new Memory<>("tempting_player", Codec.NONE);
+    public static final Memory<Integer> TEMPTATION_COOLDOWN_TICKS = new Memory<>(
+        "temptation_cooldown_ticks",
+        Codec.INT);
+    public static final Memory<Integer> LONG_JUMP_COOLDOWN_TICKS = new Memory<>("long_jump_cooling_down", Codec.INT);
+    public static final Memory<Boolean> LONG_JUMP_MID_JUMP = new Memory<>("long_jump_mid_jump", Codec.NONE);
+    public static final Memory<Boolean> IS_IN_WATER = new Memory<>("is_in_water", Codec.UNIT);
+    public static final Memory<Boolean> IS_PREGNANT = new Memory<>("is_pregnant", Codec.UNIT);
+    public static final Memory<Boolean> IS_PANICKING = new Memory<>("is_panicking", Codec.BOOL);
+    public static final Memory<List<UUID>> UNREACHABLE_TONGUE_TARGETS = new Memory<>(
+        "unreachable_tongue_targets",
+        Codec.NONE);
+
+    public final String name;
+    final Codec codec;
+
+    private Memory(String name, Codec codec) {
+        this.name = name;
+        this.codec = codec;
+    }
+
+    @Override
+    public String toString() {
+        return "minecraft:" + this.name;
+    }
+}

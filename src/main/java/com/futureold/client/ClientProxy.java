@@ -213,6 +213,8 @@ public class ClientProxy extends CommonProxy {
             .register(new BeeSound.Queue());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCat.class, new RenderCat());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRabbit.class, new RenderRabbit());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFrog.class, new RenderFrog());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityTadpole.class, new RenderTadpole());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
         RenderFlatFrame flatFrame = new RenderFlatFrame();

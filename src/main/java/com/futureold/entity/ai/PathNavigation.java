@@ -149,7 +149,16 @@ public abstract class PathNavigation {
             reachRange);
     }
 
+    /** To a cell, the path no longer than given. */
+    public Path createPath(int x, int y, int z, int reachRange, float maxPathLength) {
+        return createPath(Collections.singleton(new ChunkCoordinates(x, y, z)), reachRange, maxPathLength);
+    }
+
     protected Path createPath(Set<ChunkCoordinates> targets, int reachRange) {
+        return createPath(targets, reachRange, getMaxPathLength());
+    }
+
+    protected Path createPath(Set<ChunkCoordinates> targets, int reachRange, float maxPathLength) {
         if (targets.isEmpty()) {
             return null;
         }
@@ -163,7 +172,7 @@ public abstract class PathNavigation {
             return this.path;
         }
         Path found = this.pathFinder
-            .findPath(this.ai.owner, targets, getMaxPathLength(), reachRange, this.maxVisitedNodesMultiplier);
+            .findPath(this.ai.owner, targets, maxPathLength, reachRange, this.maxVisitedNodesMultiplier);
         if (found != null && found.getTarget() != null) {
             this.targetPos = found.getTarget();
             this.reachRange = reachRange;

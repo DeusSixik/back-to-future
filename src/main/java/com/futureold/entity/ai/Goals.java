@@ -1064,12 +1064,24 @@ public final class Goals {
         /** With EntitySelector.NO_CREATIVE_OR_SPECTATOR. */
         public AvoidEntity(MobAi ai, Class<? extends EntityLivingBase> avoidClass, float maxDist,
             double walkSpeedModifier, double sprintSpeedModifier) {
+            this(
+                ai,
+                avoidClass,
+                maxDist,
+                walkSpeedModifier,
+                sprintSpeedModifier,
+                e -> !(e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isCreativeMode));
+        }
+
+        /** With its own selector (EntitySelector.NO_SPECTATORS: any, 1.7.10 having no spectators). */
+        public AvoidEntity(MobAi ai, Class<? extends EntityLivingBase> avoidClass, float maxDist,
+            double walkSpeedModifier, double sprintSpeedModifier, Predicate<EntityLivingBase> selector) {
             this.ai = ai;
             this.avoidClass = avoidClass;
             this.maxDist = maxDist;
             this.walkSpeedModifier = walkSpeedModifier;
             this.sprintSpeedModifier = sprintSpeedModifier;
-            this.selector = e -> !(e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isCreativeMode);
+            this.selector = selector;
             setFlags(MOVE);
         }
 

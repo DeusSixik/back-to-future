@@ -216,4 +216,74 @@ public class MoveControl {
             }
         }
     }
+
+    /**
+     * 26.3's SmoothSwimmingMoveControl: in water it swims toward the wanted place, its body and head turned with it
+     * (the turn's most a tick) and its pitch toward it (5 degrees a tick, within the most), at the in-water part of its
+     * speed; out of water at the other part, slower as it has more to turn; buoyed a little in water if it has
+     * gravity. Without a path it stops.
+     */
+    public static class SmoothSwimming extends MoveControl {
+
+        private final int maxTurnX;
+        private final int maxTurnY;
+        private final float inWaterSpeedModifier;
+        private final float outsideWaterSpeedModifier;
+        private final boolean applyGravity;
+
+        public SmoothSwimming(MobAi ai, int maxTurnX, int maxTurnY, float inWaterSpeedModifier,
+            float outsideWaterSpeedModifier, boolean applyGravity) {
+            super(ai);
+            this.maxTurnX = maxTurnX;
+            this.maxTurnY = maxTurnY;
+            this.inWaterSpeedModifier = inWaterSpeedModifier;
+            this.outsideWaterSpeedModifier = outsideWaterSpeedModifier;
+            this.applyGravity = applyGravity;
+        }
+
+        @Override
+        public void tick() {
+            if (this.applyGravity && this.mob.isInWater()) {
+                this.mob.motionY += 0.005D;
+            }
+            if (this.operation == Operation.MOVE_TO && !this.ai.navigation.isDone()) {
+                double xd = this.wantedX - this.mob.posX;
+                double yd = this.wantedY - this.mob.posY;
+                double zd = this.wantedZ - this.mob.posZ;
+                double dd = xd * xd + yd * yd + zd * zd;
+                if (dd < 2.5000003E-7F) {
+                    this.mob.moveForward = 0.0F;
+                } else {
+                    float yRotD = (float) (Math.atan2(zd, xd) * 180.0F / (float) Math.PI) - 90.0F;
+                    this.mob.rotationYaw = rotlerp(this.mob.rotationYaw, yRotD, this.maxTurnY);
+                    this.mob.renderYawOffset = this.mob.rotationYaw;
+                    this.mob.rotationYawHead = this.mob.rotationYaw;
+                    float speed = (float) (this.speedModifier * this.ai.movementSpeed());
+                    if (this.mob.isInWater()) {
+                        this.ai.setSpeed(speed * this.inWaterSpeedModifier);
+                        double sqrt = Math.sqrt(xd * xd + zd * zd);
+                        if (Math.abs(yd) > 1.0E-5F || Math.abs(sqrt) > 1.0E-5F) {
+                            float xRotD = -((float) (Math.atan2(yd, sqrt) * 180.0F / (float) Math.PI));
+                            xRotD = MathHelper.clamp_float(MobAi.wrapDegrees(xRotD), -this.maxTurnX, this.maxTurnX);
+                            this.ai.setXRot(MobAi.rotateTowards(this.mob.rotationPitch, xRotD, 5.0F));
+                        }
+                        float cos = MathHelper.cos(this.mob.rotationPitch * (float) (Math.PI / 180.0D));
+                        float sin = MathHelper.sin(this.mob.rotationPitch * (float) (Math.PI / 180.0D));
+                        this.mob.moveForward = cos * speed;
+                        this.ai.yya = -sin * speed;
+                    } else {
+                        float leftToTurn = Math.abs(MobAi.wrapDegrees(this.mob.rotationYaw - yRotD));
+                        float turningSpeedFactor = 1.0F
+                            - MathHelper.clamp_float((leftToTurn - 10.0F) / 50.0F, 0.0F, 1.0F);
+                        this.ai.setSpeed(speed * this.outsideWaterSpeedModifier * turningSpeedFactor);
+                    }
+                }
+            } else {
+                this.ai.setSpeed(0.0F);
+                this.mob.moveStrafing = 0.0F;
+                this.ai.yya = 0.0F;
+                this.mob.moveForward = 0.0F;
+            }
+        }
+    }
 }

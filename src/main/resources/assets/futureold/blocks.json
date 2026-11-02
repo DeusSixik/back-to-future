@@ -7746,6 +7746,30 @@
    ]
   },
   {
+   "name": "frogspawn",
+   "kind": "frogspawn",
+   "material": "plants",
+   "sound": "futureold:frogspawn",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "frogspawn",
+     "tex": [
+      "frogspawn"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "frogspawn",
+     "drop": "none"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "glazed_0",
    "kind": "glazed",
    "material": "rock",

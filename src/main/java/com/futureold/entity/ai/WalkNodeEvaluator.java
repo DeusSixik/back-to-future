@@ -180,8 +180,13 @@ public class WalkNodeEvaluator extends NodeEvaluator {
         return true;
     }
 
+    /** An amphibious mob's paths go through water as over land. */
+    protected boolean isAmphibious() {
+        return false;
+    }
+
     protected double getFloorLevel(int x, int y, int z) {
-        return this.canFloat && RandomPos.isWater(this.world, x, y, z) ? y + 0.5D : getFloorLevel(this.world, x, y, z);
+        return (this.canFloat || isAmphibious()) && RandomPos.isWater(this.world, x, y, z) ? y + 0.5D : getFloorLevel(this.world, x, y, z);
     }
 
     /** The top of what is under a cell (the cell's bottom if nothing is). */
@@ -227,7 +232,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
             && !canReachWithoutCollision(best)) {
             best = null;
         }
-        if (pathType == PathType.WALKABLE) {
+        if (pathType == PathType.WALKABLE || isAmphibious() && pathType == PathType.WATER) {
             return best;
         }
         if ((best == null || best.costMalus < 0.0F) && jumpSize > 0
@@ -236,7 +241,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
             && pathType != PathType.TRAPDOOR
             && pathType != PathType.POWDER_SNOW) {
             best = tryJumpOn(x, y, z, jumpSize, nodeHeight, travelDirection, blockPathTypeCurrent);
-        } else if (pathType == PathType.WATER && !this.canFloat) {
+        } else if (!isAmphibious() && pathType == PathType.WATER && !this.canFloat) {
             best = tryFindFirstNonWaterBelow(x, y, z, best);
         } else if (pathType == PathType.OPEN) {
             best = tryFindFirstGroundNodeBelow(x, y, z);

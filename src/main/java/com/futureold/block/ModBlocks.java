@@ -169,6 +169,9 @@ public final class ModBlocks {
                 case "segments":
                     GameRegistry.registerBlock(block, BlockSegments.ItemSegments.class, spec.name);
                     break;
+                case "frogspawn":
+                    GameRegistry.registerBlock(block, BlockFrogspawn.ItemFrogspawn.class, spec.name);
+                    break;
                 case "beehive":
                     GameRegistry.registerBlock(block, BlockBeehive.ItemBeehive.class, spec.name);
                     break;
@@ -393,6 +396,8 @@ public final class ModBlocks {
                 return new BlockModButton(spec, m);
             case "segments":
                 return new BlockSegments(spec, m);
+            case "frogspawn":
+                return new BlockFrogspawn(spec, m);
             case "rod":
                 return new BlockLightningRod(spec, m);
             case "nether_vines":

@@ -44,6 +44,13 @@ public class ModelPart {
         return this;
     }
 
+    /** A cube grown by the deformation on each side (CubeDeformation). */
+    public ModelPart box(int u, int v, float x, float y, float z, int w, int h, int d, float inflate) {
+        this.cubes.setTextureOffset(u, v)
+            .addBox(x, y, z, w, h, d, inflate);
+        return this;
+    }
+
     /** PartPose.offsetAndRotation: the layer's pose, which resetPose comes back to. */
     public ModelPart pose(float x, float y, float z, float xRot, float yRot, float zRot) {
         this.initial[0] = x;
