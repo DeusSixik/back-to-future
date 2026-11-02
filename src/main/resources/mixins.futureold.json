@@ -23,7 +23,10 @@
     "early.MixinWorldServer",
     "early.MixinBlockCommandBlock",
     "early.MixinBlockBasePressurePlate",
-    "early.MixinBlockSponge"
+    "early.MixinBlockSponge",
+    "early.MixinBlockPistonBase",
+    "early.MixinTileEntityPiston",
+    "early.MixinEntityPlayer"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

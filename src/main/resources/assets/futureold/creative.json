@@ -989,6 +989,8 @@
     "minecraft:lit_pumpkin:0",
     "minecraft:hay_block:0",
     "futureold:cube_27:0",
+    "futureold:slime_block:0",
+    "futureold:honey_block:0",
     "futureold:cube_41:0",
     "futureold:pillar_11:0",
     "futureold:pillar_11:2",
@@ -1204,6 +1206,8 @@
     "futureold:lightning_rod:0",
     "minecraft:piston:0",
     "minecraft:sticky_piston:0",
+    "futureold:slime_block:0",
+    "futureold:honey_block:0",
     "minecraft:dispenser:0",
     "minecraft:dropper:0",
     "minecraft:hopper:0",
@@ -1410,6 +1414,7 @@
     "minecraft:spider_eye:0",
     "minecraft:mushroom_stew:0",
     "minecraft:milk_bucket:0",
+    "futureold:honey_bottle:0",
     "@potions"
    ]
   },

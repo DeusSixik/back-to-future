@@ -8969,6 +8969,31 @@
    "water": true
   },
   {
+   "name": "honey_block",
+   "kind": "sticky",
+   "material": "clay",
+   "sound": "futureold:honey_block",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "honey_block",
+     "tex": [
+      "honey_block_top"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "special": "honey"
+    }
+   ],
+   "pass": 1,
+   "opacity": 1,
+   "model": true
+  },
+  {
    "name": "iron_chain",
    "kind": "chain",
    "material": "iron",
@@ -16054,6 +16079,32 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "slime_block",
+   "kind": "sticky",
+   "material": "clay",
+   "sound": "futureold:slime_block",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "slime_block",
+     "tex": [
+      "slime_block"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "special": "slime"
+    }
+   ],
+   "slip": 0.8,
+   "pass": 1,
+   "opacity": 1,
+   "model": true
   },
   {
    "name": "small_amethyst_bud",

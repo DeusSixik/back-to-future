@@ -664,6 +664,16 @@
      "tex": "black_cushion"
     }
    ]
+  },
+  {
+   "name": "honey_bottle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "honey_bottle",
+     "tex": "honey_bottle"
+    }
+   ]
   }
  ]
 }

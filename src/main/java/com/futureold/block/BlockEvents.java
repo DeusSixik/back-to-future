@@ -39,6 +39,15 @@ public final class BlockEvents {
      * Magma blocks burn what stands on them, every tick as in 26.3 (Block.onEntityWalking comes only with step
      * sounds), unless it sneaks or does not burn.
      */
+    /** 26.3's jumpFactor: off honey half as high. */
+    @SubscribeEvent
+    public void onJump(LivingEvent.LivingJumpEvent event) {
+        float f = BlockSticky.factor(event.entityLiving, true);
+        if (f != 1.0F) {
+            event.entityLiving.motionY *= f;
+        }
+    }
+
     @SubscribeEvent
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;

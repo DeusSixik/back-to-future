@@ -3726,6 +3726,56 @@
    "block/hanging_roots/step6"
   ]
  },
+ "block.honey_block.break": {
+  "category": "block",
+  "sounds": [
+   "block/honeyblock/break1",
+   "block/honeyblock/break2",
+   "block/honeyblock/break3",
+   "block/honeyblock/break4",
+   "block/honeyblock/break5"
+  ]
+ },
+ "block.honey_block.step": {
+  "category": "block",
+  "sounds": [
+   "block/honeyblock/step1",
+   "block/honeyblock/step2",
+   "block/honeyblock/step3",
+   "block/honeyblock/step4",
+   "block/honeyblock/step5"
+  ]
+ },
+ "block.honey_block.place": {
+  "category": "block",
+  "sounds": [
+   "block/honeyblock/break1",
+   "block/honeyblock/break2",
+   "block/honeyblock/break3",
+   "block/honeyblock/break4",
+   "block/honeyblock/break5"
+  ]
+ },
+ "block.honey_block.hit": {
+  "category": "block",
+  "sounds": [
+   "block/honeyblock/step1",
+   "block/honeyblock/step2",
+   "block/honeyblock/step3",
+   "block/honeyblock/step4",
+   "block/honeyblock/step5"
+  ]
+ },
+ "block.honey_block.fall": {
+  "category": "block",
+  "sounds": [
+   "block/honeyblock/step1",
+   "block/honeyblock/step2",
+   "block/honeyblock/step3",
+   "block/honeyblock/step4",
+   "block/honeyblock/step5"
+  ]
+ },
  "block.metal.break": {
   "category": "block",
   "sounds": [
@@ -9359,6 +9409,62 @@
    {
     "name": "block/poplar_leaves/wind3",
     "volume": 2.0
+   }
+  ]
+ },
+ "block.honey_block.slide": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/honeyblock/slide1",
+    "volume": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide1",
+    "volume": 0.8,
+    "pitch": 0.9
+   },
+   {
+    "name": "block/honeyblock/slide2",
+    "volume": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide2",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide3",
+    "volume": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide3",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide4",
+    "volume": 0.8
+   },
+   {
+    "name": "block/honeyblock/slide4",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "item.honey_bottle.drink": {
+  "category": "player",
+  "sounds": [
+   "item/bottle/drink_honey1",
+   "item/bottle/drink_honey2",
+   {
+    "name": "item/bottle/drink_honey3",
+    "volume": 0.35
+   },
+   {
+    "name": "item/bottle/drink_honey3",
+    "volume": 0.75
    }
   ]
  }

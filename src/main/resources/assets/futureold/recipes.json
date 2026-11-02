@@ -3590,6 +3590,17 @@
     "##"
    ],
    "key": {
+    "#": "futureold:honey_bottle:0"
+   },
+   "result": "futureold:honey_block:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
     "#": "futureold:material:9"
    },
    "result": "futureold:cube_27:0",
@@ -5783,6 +5794,18 @@
   },
   {
    "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:slime_ball:0"
+   },
+   "result": "futureold:slime_block:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "@@",
     "##",
     "##"
@@ -7913,6 +7936,17 @@
   },
   {
    "ingredients": [
+    "futureold:honey_block:0",
+    "minecraft:glass_bottle:0",
+    "minecraft:glass_bottle:0",
+    "minecraft:glass_bottle:0",
+    "minecraft:glass_bottle:0"
+   ],
+   "result": "futureold:honey_bottle:0",
+   "count": 4
+  },
+  {
+   "ingredients": [
     "minecraft:iron_ingot:0"
    ],
    "result": "futureold:material:10",
@@ -8319,6 +8353,13 @@
   },
   {
    "ingredients": [
+    "futureold:slime_block:0"
+   ],
+   "result": "minecraft:slime_ball:0",
+   "count": 9
+  },
+  {
+   "ingredients": [
     "minecraft:planks:1"
    ],
    "result": "futureold:spruce_button:0",
@@ -8331,6 +8372,13 @@
    ],
    "result": "futureold:spruce_chest_boat:0",
    "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:honey_bottle:0"
+   ],
+   "result": "minecraft:sugar:0",
+   "count": 3
   },
   {
    "ingredients": [

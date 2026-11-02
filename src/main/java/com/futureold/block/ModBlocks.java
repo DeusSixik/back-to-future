@@ -329,6 +329,8 @@ public final class ModBlocks {
                 return new BlockPropagule(spec, m);
             case "sapling":
                 return new BlockModSapling(spec, m);
+            case "sticky":
+                return new BlockSticky(spec, m);
             case "candle":
                 return new BlockCandle(spec, m);
             case "sign":
@@ -485,6 +487,8 @@ public final class ModBlocks {
                 return Material.vine;
             case "circuits":
                 return Material.circuits;
+            case "clay":
+                return Material.clay;
             default:
                 return ROCK_SOFT;
         }

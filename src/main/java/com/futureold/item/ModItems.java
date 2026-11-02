@@ -98,6 +98,9 @@ public final class ModItems {
                 case "armor_stand":
                     item = new ItemArmorStand();
                     break;
+                case "honey_bottle":
+                    item = new ItemHoneyBottle();
+                    break;
                 default:
                     if (spec.name.endsWith("_spawn_egg")) {
                         item = new ItemModSpawnEgg(spec.name);

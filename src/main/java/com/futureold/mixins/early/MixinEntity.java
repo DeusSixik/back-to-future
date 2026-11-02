@@ -125,6 +125,12 @@ public abstract class MixinEntity implements Stuck {
         }
     }
 
+    /** Slime's and honey's effects on what moves over them (BlockSticky.afterMove). */
+    @Inject(method = "moveEntity", at = @At("RETURN"))
+    private void futureold$sticky(double x, double y, double z, CallbackInfo ci) {
+        com.futureold.block.BlockSticky.afterMove((Entity) (Object) this);
+    }
+
     @Inject(method = "moveEntity", at = @At("RETURN"))
     private void futureold$next(double x, double y, double z, CallbackInfo ci) {
         this.futureold$active = this.futureold$pending;
