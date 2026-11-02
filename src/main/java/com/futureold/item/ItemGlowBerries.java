@@ -9,17 +9,23 @@ import net.minecraft.world.World;
 
 import com.futureold.block.ModBlocks;
 
-/** Glow berries: food (2, 0.1) that also sets cave vines where they can hang, as 26.3's item of the cave vines. */
+/**
+ * Glow berries and sweet berries: food (2, 0.1) that also sets its plant where it can be (cave vines, the sweet berry
+ * bush), as 26.3's items of those blocks.
+ */
 public class ItemGlowBerries extends ItemFood {
 
-    public ItemGlowBerries() {
+    private final String plant;
+
+    public ItemGlowBerries(String plant) {
         super(2, 0.1F, false);
+        this.plant = plant;
     }
 
     @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx,
         float hy, float hz) {
-        Block vines = ModBlocks.get("cave_vines");
+        Block vines = ModBlocks.get(this.plant);
         if (!world.getBlock(x, y, z)
             .isReplaceable(world, x, y, z)) {
             x += Facing.offsetsXForSide[side];

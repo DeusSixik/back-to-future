@@ -179,7 +179,7 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
         if (b instanceof BlockModSign && ((BlockModSign) b).kind.equals("wall_hanging_sign")) {
             return (world.getBlockMetadata(x, y, z) & 1) == (meta & 1);
         }
-        return b.isSideSolid(world, x, y, z, face);
+        return Support.full(world, x, y, z, face);
     }
 
     boolean canStay(World world, int x, int y, int z, int meta) {
@@ -271,16 +271,20 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
             if (ModItems.is(held, "glow_ink_sac") && !text.glowing) {
                 text.glowing = true;
                 sound = "item.glow_ink_sac.use";
-            } else if (held.getItem() == Items.dye) {
-                int color = 15 - (held.getItemDamage() & 15);
-                if (color == TileModSign.BLACK && text.glowing) {
-                    text.glowing = false;
-                    sound = "item.ink_sac.use";
-                } else if (text.color != color) {
-                    text.color = color;
-                    sound = "item.dye.use";
+            } else if (held.getItem() == Items.dye && (held.getItemDamage() & 15) != 15
+                || held.getItem() != Items.dye && BannerPatterns.dyeColor(held) >= 0) {
+                    // Bone meal is no dye in 26.3: white is the white dye's; the mod's dyes (white, blue, black,
+                    // brown) by their dye names
+                    int color = held.getItem() == Items.dye ? 15 - (held.getItemDamage() & 15)
+                        : BannerPatterns.dyeColor(held);
+                    if (color == TileModSign.BLACK && text.glowing) {
+                        text.glowing = false;
+                        sound = "item.ink_sac.use";
+                    } else if (text.color != color) {
+                        text.color = color;
+                        sound = "item.dye.use";
+                    }
                 }
-            }
         }
         if (sound == null) {
             edit(player, sign, front);

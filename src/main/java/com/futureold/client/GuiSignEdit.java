@@ -21,7 +21,10 @@ import com.futureold.network.SignNet;
 /**
  * The editor of a sign's side, as 26.3's SignEditScreen and HangingSignEditScreen: the sign big in the middle (its 26.3
  * model; a hanging one its GUI picture), four lines in its text color, each as wide as the sign allows (90 or 60
- * pixels); up, down and enter move between lines. Done (or leaving) sends the text.
+ * pixels). The text is edited as 26.3's TextFieldHelper edits it, over all four lines: a caret put by the mouse or the
+ * arrows (left and right letter by letter, on to the line beside; up and down to the letter at the same place of the
+ * line above or below), a selection made by dragging or with shift, over several lines if need be, Home and End,
+ * ctrl+A, C, X and V, backspace and delete taking the selection. Done (or leaving) sends the text.
  */
 final class GuiSignEdit extends GuiScreen {
 
@@ -34,7 +37,11 @@ final class GuiSignEdit extends GuiScreen {
     private final BlockModSign block;
     private final boolean front;
     private final String[] lines = new String[4];
+    /** The caret (line, letter) and the selection's other end (the same place: none). */
     private int line;
+    private int pos;
+    private int selLine;
+    private int selPos;
     private int frame;
 
     GuiSignEdit(TileModSign sign, BlockModSign block, boolean front) {
@@ -42,6 +49,7 @@ final class GuiSignEdit extends GuiScreen {
         this.block = block;
         this.front = front;
         System.arraycopy(sign.side(front).lines, 0, this.lines, 0, 4);
+        moveTo(0, this.lines[0].length(), false);
     }
 
     private boolean hanging() {
@@ -82,26 +90,231 @@ final class GuiSignEdit extends GuiScreen {
         }
     }
 
-    @Override
-    protected void keyTyped(char c, int key) {
-        if (key == Keyboard.KEY_UP) {
-            this.line = (this.line + 3) & 3;
-        } else if (key == Keyboard.KEY_DOWN || key == Keyboard.KEY_RETURN || key == Keyboard.KEY_NUMPADENTER) {
-            this.line = (this.line + 1) & 3;
-        } else if (key == Keyboard.KEY_BACK) {
-            String s = this.lines[this.line];
-            if (!s.isEmpty()) {
-                this.lines[this.line] = s.substring(0, s.length() - 1);
+    // ------------------------------------------------------------------ the caret and the selection
+
+    private boolean selecting() {
+        return this.line != this.selLine || this.pos != this.selPos;
+    }
+
+    /** The selection's start and end, as {line, letter, line, letter}. */
+    private int[] selection() {
+        boolean caretFirst = this.line < this.selLine || this.line == this.selLine && this.pos < this.selPos;
+        return caretFirst ? new int[] { this.line, this.pos, this.selLine, this.selPos }
+            : new int[] { this.selLine, this.selPos, this.line, this.pos };
+    }
+
+    /** Moves the caret; with shift held the selection grows, else it goes. */
+    private void moveTo(int line, int pos, boolean shift) {
+        this.line = Math.max(0, Math.min(3, line));
+        this.pos = Math.max(0, Math.min(this.lines[this.line].length(), pos));
+        if (!shift) {
+            this.selLine = this.line;
+            this.selPos = this.pos;
+        }
+        this.frame = 0;
+    }
+
+    /** The letter of a line nearest to a place (in the text's pixels, from the line's middle). */
+    private int letterAt(int line, float x) {
+        String s = this.lines[line];
+        float left = -this.fontRendererObj.getStringWidth(s) / 2.0F;
+        int best = 0;
+        float dist = Float.MAX_VALUE;
+        for (int i = 0; i <= s.length(); i++) {
+            float d = Math.abs(left + this.fontRendererObj.getStringWidth(s.substring(0, i)) - x);
+            if (d < dist) {
+                dist = d;
+                best = i;
             }
-        } else if (key == Keyboard.KEY_ESCAPE) {
-            this.mc.displayGuiScreen(null);
-        } else if (ChatAllowedCharacters.isAllowedCharacter(c)) {
-            String s = this.lines[this.line] + c;
-            if (this.fontRendererObj.getStringWidth(s) <= maxWidth()) {
-                this.lines[this.line] = s;
+        }
+        return best;
+    }
+
+    /** Where a letter of a line is, from the line's middle. */
+    private float xOf(int line, int pos) {
+        String s = this.lines[line];
+        return -this.fontRendererObj.getStringWidth(s) / 2.0F
+            + this.fontRendererObj.getStringWidth(s.substring(0, pos));
+    }
+
+    /** Takes the selected text out; the caret at its start. */
+    private void deleteSelection() {
+        int[] sel = selection();
+        if (sel[0] == sel[2]) {
+            String s = this.lines[sel[0]];
+            this.lines[sel[0]] = s.substring(0, sel[1]) + s.substring(sel[3]);
+        } else {
+            this.lines[sel[0]] = this.lines[sel[0]].substring(0, sel[1]);
+            for (int l = sel[0] + 1; l < sel[2]; l++) {
+                this.lines[l] = "";
+            }
+            this.lines[sel[2]] = this.lines[sel[2]].substring(sel[3]);
+        }
+        moveTo(sel[0], sel[1], false);
+    }
+
+    private String selectedText() {
+        int[] sel = selection();
+        if (sel[0] == sel[2]) {
+            return this.lines[sel[0]].substring(sel[1], sel[3]);
+        }
+        StringBuilder b = new StringBuilder(this.lines[sel[0]].substring(sel[1]));
+        for (int l = sel[0] + 1; l < sel[2]; l++) {
+            b.append('\n')
+                .append(this.lines[l]);
+        }
+        return b.append('\n')
+            .append(this.lines[sel[2]], 0, sel[3])
+            .toString();
+    }
+
+    /** Text put in at the caret (over the selection): a new line goes on to the next line; what does not fit, not. */
+    private void insert(String text) {
+        if (selecting()) {
+            deleteSelection();
+        }
+        for (char c : text.toCharArray()) {
+            if (c == '\n') {
+                if (this.line < 3) {
+                    moveTo(this.line + 1, this.lines[this.line + 1].length(), false);
+                }
+                continue;
+            }
+            if (!ChatAllowedCharacters.isAllowedCharacter(c)) {
+                continue;
+            }
+            String s = this.lines[this.line];
+            String t = s.substring(0, this.pos) + c + s.substring(this.pos);
+            if (this.fontRendererObj.getStringWidth(t) <= maxWidth()) {
+                this.lines[this.line] = t;
+                moveTo(this.line, this.pos + 1, false);
             }
         }
     }
+
+    @Override
+    protected void keyTyped(char c, int key) {
+        boolean shift = isShiftKeyDown();
+        if (isCtrlKeyDown()) {
+            if (key == Keyboard.KEY_A) {
+                this.selLine = 0;
+                this.selPos = 0;
+                moveTo(3, this.lines[3].length(), true);
+                return;
+            }
+            if (key == Keyboard.KEY_C || key == Keyboard.KEY_X) {
+                if (selecting()) {
+                    setClipboardString(selectedText());
+                    if (key == Keyboard.KEY_X) {
+                        deleteSelection();
+                    }
+                }
+                return;
+            }
+            if (key == Keyboard.KEY_V) {
+                insert(getClipboardString());
+                return;
+            }
+        }
+        switch (key) {
+            case Keyboard.KEY_ESCAPE:
+                this.mc.displayGuiScreen(null);
+                return;
+            case Keyboard.KEY_LEFT:
+                if (selecting() && !shift) {
+                    int[] sel = selection();
+                    moveTo(sel[0], sel[1], false);
+                } else if (this.pos > 0) {
+                    moveTo(this.line, this.pos - 1, shift);
+                } else if (this.line > 0) {
+                    moveTo(this.line - 1, this.lines[this.line - 1].length(), shift);
+                }
+                return;
+            case Keyboard.KEY_RIGHT:
+                if (selecting() && !shift) {
+                    int[] sel = selection();
+                    moveTo(sel[2], sel[3], false);
+                } else if (this.pos < this.lines[this.line].length()) {
+                    moveTo(this.line, this.pos + 1, shift);
+                } else if (this.line < 3) {
+                    moveTo(this.line + 1, 0, shift);
+                }
+                return;
+            case Keyboard.KEY_UP:
+                if (this.line > 0) {
+                    moveTo(this.line - 1, letterAt(this.line - 1, xOf(this.line, this.pos)), shift);
+                }
+                return;
+            case Keyboard.KEY_DOWN:
+                if (this.line < 3) {
+                    moveTo(this.line + 1, letterAt(this.line + 1, xOf(this.line, this.pos)), shift);
+                }
+                return;
+            case Keyboard.KEY_RETURN:
+            case Keyboard.KEY_NUMPADENTER:
+                moveTo((this.line + 1) & 3, this.lines[(this.line + 1) & 3].length(), false);
+                return;
+            case Keyboard.KEY_HOME:
+                moveTo(this.line, 0, shift);
+                return;
+            case Keyboard.KEY_END:
+                moveTo(this.line, this.lines[this.line].length(), shift);
+                return;
+            case Keyboard.KEY_BACK:
+                if (selecting()) {
+                    deleteSelection();
+                } else if (this.pos > 0) {
+                    String s = this.lines[this.line];
+                    this.lines[this.line] = s.substring(0, this.pos - 1) + s.substring(this.pos);
+                    moveTo(this.line, this.pos - 1, false);
+                }
+                return;
+            case Keyboard.KEY_DELETE:
+                if (selecting()) {
+                    deleteSelection();
+                } else if (this.pos < this.lines[this.line].length()) {
+                    String s = this.lines[this.line];
+                    this.lines[this.line] = s.substring(0, this.pos) + s.substring(this.pos + 1);
+                }
+                return;
+            default:
+                if (ChatAllowedCharacters.isAllowedCharacter(c)) {
+                    insert(String.valueOf(c));
+                }
+        }
+    }
+
+    /** The mouse over the text: the line and the letter under it, or null away from it. */
+    private int[] textAt(int mouseX, int mouseY) {
+        float scale = hanging() ? 1.0F : SIGN_TEXT_SCALE;
+        float tx = (mouseX - this.width / 2.0F) / scale;
+        float ty = (mouseY - TEXT_Y) / scale;
+        int h = lineHeight();
+        int l = (int) Math.floor((ty + h * 2) / h);
+        if (l < 0 || l > 3 || Math.abs(tx) > maxWidth() / 2.0F + 8) {
+            return null;
+        }
+        return new int[] { l, letterAt(l, tx) };
+    }
+
+    @Override
+    protected void mouseClicked(int mouseX, int mouseY, int button) {
+        super.mouseClicked(mouseX, mouseY, button);
+        int[] at = button == 0 ? textAt(mouseX, mouseY) : null;
+        if (at != null) {
+            moveTo(at[0], at[1], isShiftKeyDown());
+        }
+    }
+
+    @Override
+    protected void mouseClickMove(int mouseX, int mouseY, int button, long time) {
+        int[] at = button == 0 ? textAt(mouseX, mouseY) : null;
+        if (at != null) {
+            moveTo(at[0], at[1], true);
+        }
+    }
+
+    // ------------------------------------------------------------------ drawing
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partial) {
@@ -172,7 +385,10 @@ final class GuiSignEdit extends GuiScreen {
         t.draw();
     }
 
-    /** The lines in the side's color (26.3's editor shows the bright one), a blinking cursor on the line edited. */
+    /**
+     * The lines in the side's color (26.3's editor shows the bright one); the caret blinking (26.3's: "_" at a line's
+     * end, a bar within it), the selection inverted over the text as a text field's.
+     */
     private void drawText() {
         int color = TileModSign.TEXT_COLORS[this.sign.side(this.front).color];
         int h = lineHeight();
@@ -182,13 +398,47 @@ final class GuiSignEdit extends GuiScreen {
         GL11.glScalef(scale, scale, 1.0F);
         for (int i = 0; i < 4; i++) {
             String s = this.lines[i];
-            if (i == this.line && this.frame / 6 % 2 == 0) {
-                s = s + "_";
-            }
-            int w = this.fontRendererObj.getStringWidth(this.lines[i]);
+            int w = this.fontRendererObj.getStringWidth(s);
             this.fontRendererObj.drawString(s, -w / 2, i * h - h * 2, color);
         }
+        if (this.frame / 6 % 2 == 0) {
+            int cx = (int) xOf(this.line, this.pos);
+            int cy = this.line * h - h * 2;
+            if (this.pos == this.lines[this.line].length()) {
+                this.fontRendererObj.drawString("_", cx, cy, color);
+            } else {
+                drawRect(cx, cy - 1, cx + 1, cy + 9, 0xFF000000 | color);
+            }
+        }
+        if (selecting()) {
+            int[] sel = selection();
+            for (int l = sel[0]; l <= sel[2]; l++) {
+                int from = l == sel[0] ? sel[1] : 0;
+                int to = l == sel[2] ? sel[3] : this.lines[l].length();
+                if (from != to) {
+                    invert((int) xOf(l, from), l * h - h * 2 - 1, (int) xOf(l, to), l * h - h * 2 + 9);
+                }
+            }
+        }
         GL11.glPopMatrix();
+    }
+
+    /** Vanilla's text field selection: a blue box inverting what is under it. */
+    private static void invert(int x0, int y0, int x1, int y1) {
+        Tessellator t = Tessellator.instance;
+        GL11.glColor4f(0.0F, 0.0F, 255.0F, 255.0F);
+        GL11.glDisable(GL11.GL_TEXTURE_2D);
+        GL11.glEnable(GL11.GL_COLOR_LOGIC_OP);
+        GL11.glLogicOp(GL11.GL_OR_REVERSE);
+        t.startDrawingQuads();
+        t.addVertex(x0, y1, 0.0D);
+        t.addVertex(x1, y1, 0.0D);
+        t.addVertex(x1, y0, 0.0D);
+        t.addVertex(x0, y0, 0.0D);
+        t.draw();
+        GL11.glDisable(GL11.GL_COLOR_LOGIC_OP);
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
 }

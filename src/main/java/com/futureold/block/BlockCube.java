@@ -168,8 +168,12 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
 
     @Override
     public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
-        // 26.3 wants air on top; here a block on the moss does not stop it (asked for)
-        return isMoss(world.getBlockMetadata(x, y, z));
+        // 26.3 wants air on top; here a block on the moss does not stop it (asked for). Nylium: air on top (26.3's)
+        int meta = world.getBlockMetadata(x, y, z);
+        if (nylium(meta) != null) {
+            return world.isAirBlock(x, y + 1, z);
+        }
+        return isMoss(meta);
     }
 
     @Override
@@ -177,8 +181,19 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         return true;
     }
 
+    /** "crimson_nylium", "warped_nylium", or null. */
+    private String nylium(int meta) {
+        String s = this.variants.get(meta).special;
+        return s != null && s.endsWith("_nylium") ? s : null;
+    }
+
     @Override
     public void func_149853_b(World world, Random random, int x, int y, int z) {
+        String n = nylium(world.getBlockMetadata(x, y, z));
+        if (n != null) {
+            NyliumGrowth.grow(world, random, x, y, z, n.startsWith("warped"));
+            return;
+        }
         MossPatch.grow(
             world,
             random,

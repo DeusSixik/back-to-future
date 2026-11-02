@@ -14,6 +14,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
@@ -44,6 +45,9 @@ public final class CaveBlocks {
     /** Render type of the client's renderer of buds (set by the client). */
     public static int budRenderType;
 
+    /** The meta of leaves a tree grew (they decay away from logs); placed ones are 0. */
+    static final int NATURAL_LEAVES = 1;
+
     private CaveBlocks() {}
 
     static Block create(Spec.BlockSpec spec) {
@@ -71,7 +75,11 @@ public final class CaveBlocks {
         }
     }
 
+    /** 26.3's isFaceSturdy: the whole face holds (see {@link Support}). */
     static boolean solidSide(IBlockAccess world, int x, int y, int z, ForgeDirection side) {
+        if (world instanceof World) {
+            return Support.full((World) world, x, y, z, side);
+        }
         return world.getBlock(x, y, z)
             .isSideSolid(world, x, y, z, side);
     }
@@ -176,17 +184,108 @@ public final class CaveBlocks {
         }
     }
 
-    /** Leaves that never decay; shears take them whole. */
-    private static final class Leaves extends Block implements IShearable {
+    /**
+     * Leaves; shears (and silk touch) take them whole. Placed ones never decay; those a tree grew (meta 1) do as 26.3's
+     * LeavesBlock, on a random tick, with no log within 6 steps through leaves. Azalea's drop nothing else (as in
+     * Reverworld 2), the new woods' drop 26.3's sticks and their sapling (when the mod has it). The mangrove's are
+     * tinted with the foliage of the biome and, with bone meal, hang a propagule under them; the poplar's rustle beside
+     * a log (26.3's AmbientLeavesBlockSoundPlayer).
+     */
+    private static final class Leaves extends Block implements IShearable, IGrowable {
+
+        /** 26.3's LeavesBlock.DECAY_DISTANCE: kept up to 6 steps from a log. */
+        private static final int DECAY_DISTANCE = 7;
+
+        /** 26.3's chance of the sapling by fortune level. */
+        private static final float[] SAPLING = { 0.05F, 0.0625F, 0.083333336F, 0.1F };
+        /** 26.3's chance of sticks by fortune level (1 or 2 of them). */
+        private static final float[] STICKS = { 0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F };
+        /** 26.3's FoliageColor.FOLIAGE_MANGROVE: the item's tint. */
+        private static final int MANGROVE = 0x92C648;
 
         @SideOnly(Side.CLIENT)
         private IIcon icon;
         private final String texture;
+        private final boolean sticks;
+        private final boolean tint;
+        private final String ambient;
+        private final List<String> near;
+        private final String propagule;
+        private final String sapling;
 
         Leaves(Spec.BlockSpec spec) {
             super(Material.leaves);
-            this.texture = Variants.sprites(spec.variants.get(0))[0];
+            Spec.VariantSpec v = spec.variants.get(0);
+            this.texture = Variants.sprites(v)[0];
+            this.sticks = "sticks".equals(v.special);
+            this.tint = v.tint;
+            this.ambient = v.ambient;
+            this.near = v.near;
+            this.propagule = v.propagule;
+            this.sapling = v.sapling;
             setLightOpacity(1);
+            setTickRandomly(true);
+        }
+
+        /** 26.3's randomTick of decaying leaves: dropped and gone. */
+        @Override
+        public void updateTick(World world, int x, int y, int z, Random random) {
+            int meta = world.getBlockMetadata(x, y, z);
+            if (!world.isRemote && meta == NATURAL_LEAVES && !nearLog(world, x, y, z)) {
+                dropBlockAsItem(world, x, y, z, meta, 0);
+                world.setBlockToAir(x, y, z);
+            }
+        }
+
+        /** 26.3's distance: a log (#logs) within DECAY_DISTANCE - 1 steps, the steps between through leaves. */
+        private static boolean nearLog(World world, int x, int y, int z) {
+            java.util.Set<Long> seen = new java.util.HashSet<>();
+            List<int[]> ring = new ArrayList<>();
+            ring.add(new int[] { x, y, z });
+            seen.add(key(x, y, z));
+            int[][] dirs = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
+            for (int step = 1; step < DECAY_DISTANCE && !ring.isEmpty(); step++) {
+                List<int[]> next = new ArrayList<>();
+                for (int[] p : ring) {
+                    for (int[] d : dirs) {
+                        int nx = p[0] + d[0];
+                        int ny = p[1] + d[1];
+                        int nz = p[2] + d[2];
+                        if (!seen.add(key(nx, ny, nz))) {
+                            continue;
+                        }
+                        Block b = world.getBlock(nx, ny, nz);
+                        if (b.isWood(world, nx, ny, nz)) {
+                            return true;
+                        }
+                        if (b.getMaterial() == Material.leaves) {
+                            next.add(new int[] { nx, ny, nz });
+                        }
+                    }
+                }
+                ring = next;
+            }
+            return false;
+        }
+
+        private static long key(int x, int y, int z) {
+            return ((long) x & 0x3FFFFFF) << 38 | ((long) y & 0xFFF) << 26 | (long) z & 0x3FFFFFF;
+        }
+
+        /** 26.3's MangroveLeavesBlock: bone meal hangs a propagule under them, where there is air. */
+        @Override
+        public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
+            return this.propagule != null && world.isAirBlock(x, y - 1, z);
+        }
+
+        @Override
+        public boolean func_149852_a(World world, Random random, int x, int y, int z) {
+            return true;
+        }
+
+        @Override
+        public void func_149853_b(World world, Random random, int x, int y, int z) {
+            world.setBlock(x, y - 1, z, Refs.block(this.propagule), 0, 2);
         }
 
         @Override
@@ -202,19 +301,78 @@ public final class CaveBlocks {
         }
 
         @Override
-        public boolean isOpaqueCube() {
-            return false;
+        @SideOnly(Side.CLIENT)
+        public int getBlockColor() {
+            return this.tint ? MANGROVE : 0xFFFFFF;
         }
 
         @Override
         @SideOnly(Side.CLIENT)
+        public int getRenderColor(int meta) {
+            return getBlockColor();
+        }
+
+        /** As vanilla's leaves: the foliage of the 3x3 biomes around, averaged. */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public int colorMultiplier(IBlockAccess world, int x, int y, int z) {
+            if (!this.tint) {
+                return 0xFFFFFF;
+            }
+            int r = 0;
+            int g = 0;
+            int b = 0;
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    int c = world.getBiomeGenForCoords(x + dx, z + dz)
+                        .getBiomeFoliageColor(x + dx, y, z + dz);
+                    r += c >> 16 & 255;
+                    g += c >> 8 & 255;
+                    b += c & 255;
+                }
+            }
+            return (r / 9 & 255) << 16 | (g / 9 & 255) << 8 | b / 9 & 255;
+        }
+
+        @Override
+        public boolean isOpaqueCube() {
+            return false;
+        }
+
+        /**
+         * As vanilla's BlockLeavesBase: faces against the same leaves only with fancy graphics, none against an opaque
+         * block (drawn there, it took the opaque block's light: black).
+         */
+        @Override
+        @SideOnly(Side.CLIENT)
         public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
-            return world.getBlock(x, y, z) != this;
+            boolean fancy = net.minecraft.client.Minecraft.getMinecraft().gameSettings.fancyGraphics;
+            return (fancy || world.getBlock(x, y, z) != this) && super.shouldSideBeRendered(world, x, y, z, side);
         }
 
         @Override
         public Item getItemDropped(int meta, Random random, int fortune) {
             return null;
+        }
+
+        @Override
+        public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
+            ArrayList<ItemStack> drops = new ArrayList<>();
+            // Not when sheared (Forge drops what onSheared gives, then the block's drops too)
+            EntityPlayer player = this.harvesters.get();
+            ItemStack held = player == null ? null : player.getCurrentEquippedItem();
+            boolean sheared = held != null && held.getItem() instanceof ItemShears;
+            int level = Math.max(fortune, 0);
+            if (this.sapling != null && !sheared && world.rand.nextFloat() < SAPLING[Math.min(level, SAPLING.length - 1)]) {
+                ItemStack s = Refs.stack(this.sapling, 1);
+                if (s != null) {
+                    drops.add(s);
+                }
+            }
+            if (this.sticks && !sheared && world.rand.nextFloat() < STICKS[Math.min(level, STICKS.length - 1)]) {
+                drops.add(new ItemStack(Items.stick, 1 + world.rand.nextInt(2)));
+            }
+            return drops;
         }
 
         @Override
@@ -227,6 +385,48 @@ public final class CaveBlocks {
             ArrayList<ItemStack> drops = new ArrayList<>();
             drops.add(new ItemStack(this));
             return drops;
+        }
+
+        /**
+         * 26.3's playAmbientLeavesSounds: one time in 300, with exactly one log and three of these leaves beside it
+         * (counted along north, east, south, west and checked at each step, as 26.3 does).
+         */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+            if (this.ambient == null || random.nextInt(300) != 0) {
+                return;
+            }
+            int logs = 0;
+            int same = 0;
+            int[][] sides = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } };
+            for (int[] d : sides) {
+                if (isLog(world, x + d[0], y, z + d[1])) {
+                    logs++;
+                }
+                if (world.getBlock(x + d[0], y, z + d[1]) == this) {
+                    same++;
+                }
+                if (logs == 1 && same == 3) {
+                    world.playSound(x, y, z, FutureOld.MOD_ID + ":" + this.ambient, 1.0F, 1.0F, false);
+                    return;
+                }
+            }
+        }
+
+        private boolean isLog(World world, int x, int y, int z) {
+            Block b = world.getBlock(x, y, z);
+            if (b == Blocks.log || b == Blocks.log2) {
+                // Vanilla's logs keep their axis above their wood
+                int meta = world.getBlockMetadata(x, y, z) & 3;
+                for (String ref : this.near) {
+                    if (Refs.matches(ref, b, meta)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return ModBlocks.isAny(this.near, world, x, y, z);
         }
     }
 
@@ -368,6 +568,11 @@ public final class CaveBlocks {
 
         @Override
         public boolean canStay(World world, int x, int y, int z) {
+            // The spore blossom hangs from a middle (26.3's canSupportCenter), hanging roots from a whole face
+            if (this.hanging && this.getUnlocalizedName()
+                .endsWith("spore_blossom")) {
+                return Support.center(world, x, y + 1, z, ForgeDirection.DOWN);
+            }
             return this.hanging ? solidSide(world, x, y + 1, z, ForgeDirection.DOWN)
                 : solidSide(world, x, y - 1, z, ForgeDirection.UP);
         }
@@ -591,6 +796,8 @@ public final class CaveBlocks {
      */
     private static final class Spike extends Block implements Supported {
 
+        private final String item;
+
         static final int TIP = 0;
         static final int TIP_MERGE = 1;
         static final int FRUSTUM = 2;
@@ -606,6 +813,7 @@ public final class CaveBlocks {
 
         Spike(Spec.BlockSpec spec) {
             super(Material.rock);
+            this.item = spec.variants.get(0).item;
             this.textures = Variants.sprites(spec.variants.get(0));
             this.drips = spec.name.equals("pointed_dripstone");
             setTickRandomly(this.drips);
@@ -626,6 +834,13 @@ public final class CaveBlocks {
             for (int i = 0; i < this.icons.length; i++) {
                 this.icons[i] = register.registerIcon(FutureOld.MOD_ID + ":" + this.textures[i]);
             }
+        }
+
+        /** 26.3's item sprite: a spike hanging from above. */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public String getItemIconName() {
+            return this.item == null ? null : FutureOld.MOD_ID + ":" + this.item;
         }
 
         @Override
@@ -1039,6 +1254,14 @@ public final class CaveBlocks {
                 }
             }
             return false;
+        }
+
+        /** Put against a face: that face must hold it (it is set facing out of it). */
+        @Override
+        public boolean canPlaceBlockOnSide(World world, int x, int y, int z, int side) {
+            ForgeDirection d = ForgeDirection.getOrientation(side);
+            return super.canPlaceBlockAt(world, x, y, z)
+                && solidSide(world, x - d.offsetX, y - d.offsetY, z - d.offsetZ, d);
         }
 
         @Override

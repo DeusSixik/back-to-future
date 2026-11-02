@@ -111,6 +111,7 @@ public class BlockModTrapDoor extends BlockTrapDoor implements BakedModels.Holde
             FutureOld.MOD_ID + ":block.copper_trapdoor." + ((meta & 4) != 0 ? "open" : "close"),
             1.0F,
             world.rand.nextFloat() * 0.1F + 0.9F);
+        Vibrations.toggled(world, x, y, z, player);
         return true;
     }
 

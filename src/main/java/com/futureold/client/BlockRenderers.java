@@ -10,8 +10,6 @@ import net.minecraft.util.Facing;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-import org.lwjgl.opengl.GL11;
-
 import com.futureold.block.BakedModels;
 import com.futureold.block.BlockChain;
 import com.futureold.block.BlockGlowLichen;
@@ -113,33 +111,7 @@ final class BlockRenderers {
 
         @Override
         public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks r) {
-            Tessellator t = Tessellator.instance;
-            boolean was = r.field_152631_f;
-            r.field_152631_f = true;
-            GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-            for (int k = 0; k < 2; k++) {
-                if (k == 0) {
-                    r.setRenderBounds(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 0.5D);
-                } else {
-                    r.setRenderBounds(0.0D, 0.0D, 0.5D, 1.0D, 0.5D, 1.0D);
-                }
-                t.startDrawingQuads();
-                t.setNormal(0.0F, -1.0F, 0.0F);
-                r.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 0, meta));
-                t.setNormal(0.0F, 1.0F, 0.0F);
-                r.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 1, meta));
-                t.setNormal(0.0F, 0.0F, -1.0F);
-                r.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 2, meta));
-                t.setNormal(0.0F, 0.0F, 1.0F);
-                r.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 3, meta));
-                t.setNormal(-1.0F, 0.0F, 0.0F);
-                r.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 4, meta));
-                t.setNormal(1.0F, 0.0F, 0.0F);
-                r.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, r.getBlockIconFromSideAndMetadata(block, 5, meta));
-                t.draw();
-            }
-            GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-            r.field_152631_f = was;
+            ItemShapes.stairs(block, meta, r);
         }
 
         @Override
@@ -510,6 +482,15 @@ final class BlockRenderers {
             } else {
                 all = BakedModels.quads(name, world.getBlockMetadata(x, y, z));
             }
+            boolean angelica = AngelicaLight.active();
+            // The tinted faces' color (the faces with a tint index: grass, dry foliage)
+            int tint = block.colorMultiplier(world, x, y, z);
+            float tr = (tint >> 16 & 255) / 255.0F;
+            float tg = (tint >> 8 & 255) / 255.0F;
+            float tb = (tint & 255) / 255.0F;
+            // Vanilla's smooth lighting, as it lights blocks (the option on, for blocks giving no light)
+            boolean smooth = !angelica && net.minecraft.client.Minecraft.isAmbientOcclusionEnabled()
+                && block.getLightValue() == 0;
             for (float[] q : all) {
                 int cull = (int) q[1];
                 int light = own;
@@ -523,12 +504,89 @@ final class BlockRenderers {
                     light = block.getMixedBrightnessForBlock(world, nx, ny, nz);
                 }
                 int shade = (int) q[2];
-                float c = shade < 0 ? 1.0F : SHADE[shade];
+                // Angelica lights a quad shaded by its own side as vanilla's blocks; one shaded otherwise (a plant's
+                // up, or not at all) keeps that shade
+                boolean byAngelica = angelica && shade >= 0 && shade == facing(q);
+                float c = shade < 0 || byAngelica ? 1.0F : SHADE[shade];
+                if (angelica) {
+                    AngelicaLight.mark(t, byAngelica);
+                }
+                float r = q.length > 23 ? c * tr : c;
+                float g = q.length > 23 ? c * tg : c;
+                float b = q.length > 23 ? c * tb : c;
+                int f = facing(q);
+                if (smooth && shade >= 0 && shade == f) {
+                    SmoothLight sl = this.smoothLight.get();
+                    sl.face(world, block, x, y, z, f, onSide(q, f));
+                    smoothQuad(t, q, x + dx, y, z + dz, sl, r, g, b);
+                    continue;
+                }
                 t.setBrightness(light);
-                t.setColorOpaque_F(c, c, c);
+                t.setColorOpaque_F(r, g, b);
                 quad(t, q, x + dx, y, z + dz);
             }
+            if (angelica) {
+                AngelicaLight.mark(t, false);
+            }
             return true;
+        }
+
+        private final ThreadLocal<SmoothLight> smoothLight = ThreadLocal.withInitial(SmoothLight::new);
+
+        /** The quad lies on that side of its block (all its corners in the side's plane). */
+        private static boolean onSide(float[] q, int f) {
+            int axis = f <= 1 ? 1 : f <= 3 ? 2 : 0;
+            float edge = f % 2 == 0 ? 0.0F : 1.0F;
+            for (int i = 0; i < 4; i++) {
+                if (Math.abs(q[3 + i * 5 + axis] - edge) > 1.0E-4F) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /** A quad lit vertex by vertex. */
+        private static void smoothQuad(Tessellator t, float[] q, double x, double y, double z, SmoothLight sl, float r,
+            float g, float b) {
+            IIcon icon = BakedModels.icon((int) q[0]);
+            for (int i = 0; i < 4; i++) {
+                int o = 3 + i * 5;
+                float px = q[o];
+                float py = q[o + 1];
+                float pz = q[o + 2];
+                float a = sl.aoAt(px, py, pz);
+                t.setBrightness(sl.lightAt(px, py, pz));
+                t.setColorOpaque_F(r * a, g * a, b * a);
+                t.addVertexWithUV(
+                    x + px,
+                    y + py,
+                    z + pz,
+                    icon.getInterpolatedU(q[o + 3]),
+                    icon.getInterpolatedV(q[o + 4]));
+            }
+        }
+
+        /** The side a quad looks to, from its corners (down, up, north, south, west, east). */
+        private static int facing(float[] q) {
+            float ax = q[8] - q[3];
+            float ay = q[9] - q[4];
+            float az = q[10] - q[5];
+            float bx = q[13] - q[3];
+            float by = q[14] - q[4];
+            float bz = q[15] - q[5];
+            float nx = ay * bz - az * by;
+            float ny = az * bx - ax * bz;
+            float nz = ax * by - ay * bx;
+            float mx = Math.abs(nx);
+            float my = Math.abs(ny);
+            float mz = Math.abs(nz);
+            if (my >= mx && my >= mz) {
+                return ny < 0 ? 0 : 1;
+            }
+            if (mz >= mx) {
+                return nz < 0 ? 2 : 3;
+            }
+            return nx < 0 ? 4 : 5;
         }
 
         private static void quad(Tessellator t, float[] q, double x, double y, double z) {

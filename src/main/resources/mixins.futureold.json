@@ -19,10 +19,16 @@
     "early.MixinItemBed",
     "early.MixinItemDoor",
     "early.MixinEntityItemFrame",
+    "early.MixinBlockTrapDoor",
+    "early.MixinWorldServer",
+    "early.MixinBlockCommandBlock",
+    "early.MixinBlockBasePressurePlate",
     "early.MixinBlockSponge"
   ],
   "client": [
-    "early.client.MixinRenderBlocks"
+    "early.client.MixinRenderBlocks",
+    "early.client.MixinItemMonsterPlacer",
+    "early.client.MixinBlockCommandBlockIcons"
   ],
   "server": []
 }

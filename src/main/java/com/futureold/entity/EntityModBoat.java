@@ -53,6 +53,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     private static final int DAMAGE = 19;
     private static final int PADDLE_LEFT = 20;
     private static final int PADDLE_RIGHT = 21;
+    private static final int BUBBLE_TIME = 22;
 
     public int type;
     public boolean chest;
@@ -65,6 +66,14 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     private float deltaRotation;
     private int outOfControlTicks;
     public final float[] paddlePositions = new float[2];
+
+    /** 26.3's bubble column under it: over one this tick, and which way it goes (server). */
+    private boolean aboveColumn;
+    private boolean columnDown;
+    /** How much it rocks, and the rocking angle (client). */
+    private float bubbleMultiplier;
+    private float bubbleAngle;
+    private float bubbleAngleO;
 
     private int lerpSteps;
     private double lerpX;
@@ -101,6 +110,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         this.dataWatcher.addObject(DAMAGE, 0.0F);
         this.dataWatcher.addObject(PADDLE_LEFT, (byte) 0);
         this.dataWatcher.addObject(PADDLE_RIGHT, (byte) 0);
+        this.dataWatcher.addObject(BUBBLE_TIME, 0);
     }
 
     public int hurtTime() {
@@ -122,6 +132,17 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     private void setPaddles(boolean left, boolean right) {
         this.dataWatcher.updateObject(PADDLE_LEFT, (byte) (left ? 1 : 0));
         this.dataWatcher.updateObject(PADDLE_RIGHT, (byte) (right ? 1 : 0));
+    }
+
+    /** 26.3's getBubbleAngle: the rocking over a bubble column, in degrees. */
+    public float bubbleAngle(float partial) {
+        return this.bubbleAngleO + (this.bubbleAngle - this.bubbleAngleO) * partial;
+    }
+
+    /** The middle click: its item (creative), or the one in the inventory (Forge's pick). */
+    @Override
+    public ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {
+        return itemOf(this.type, this.chest);
     }
 
     /** 26.3's getRowingTime: where the paddle is in its stroke. */
@@ -253,13 +274,19 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             this.posZ + Math.cos(yaw) * forward);
         rider.rotationYaw += this.deltaRotation;
         if (rider instanceof EntityLivingBase) {
-            EntityLivingBase living = (EntityLivingBase) rider;
-            living.renderYawOffset = this.rotationYaw;
-            float f = MathHelper.wrapAngleTo180_float(rider.rotationYaw - this.rotationYaw);
-            float clamped = MathHelper.clamp_float(f, -105.0F, 105.0F);
-            rider.prevRotationYaw += clamped - f;
-            rider.rotationYaw += clamped - f;
-            living.rotationYawHead = rider.rotationYaw;
+            ((EntityLivingBase) rider).renderYawOffset = this.rotationYaw;
+        }
+        clampRider(rider);
+    }
+
+    /** 26.3's clampRotation: the rider looks at most 105 degrees aside from the boat. */
+    public void clampRider(Entity rider) {
+        float f = MathHelper.wrapAngleTo180_float(rider.rotationYaw - this.rotationYaw);
+        float clamped = MathHelper.clamp_float(f, -105.0F, 105.0F);
+        rider.prevRotationYaw += clamped - f;
+        rider.rotationYaw += clamped - f;
+        if (rider instanceof EntityLivingBase) {
+            ((EntityLivingBase) rider).rotationYawHead = rider.rotationYaw;
         }
     }
 
@@ -321,6 +348,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
                 this.paddlePositions[i] = 0.0F;
             }
         }
+        findColumn();
+        tickBubbleColumn();
         if (!this.worldObj.isRemote) {
             @SuppressWarnings("unchecked")
             List<Entity> near = new ArrayList<>(
@@ -331,6 +360,80 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
                 }
             }
         }
+    }
+
+    /**
+     * 26.3's onAboveBubbleColumn: over the top of a column (a source in it with no water above) it starts to rock,
+     * for 60 ticks, splashing now and then.
+     */
+    private void findColumn() {
+        if (this.worldObj.isRemote) {
+            return;
+        }
+        AxisAlignedBB bb = this.boundingBox;
+        for (int x = MathHelper.floor_double(bb.minX); x <= MathHelper.floor_double(bb.maxX - 1.0E-6D); x++) {
+            for (int y = MathHelper.floor_double(bb.minY); y <= MathHelper.floor_double(bb.maxY - 1.0E-6D); y++) {
+                for (int z = MathHelper.floor_double(bb.minZ); z <= MathHelper.floor_double(bb.maxZ - 1.0E-6D); z++) {
+                    if (!com.futureold.block.Water.isSource(this.worldObj, x, y, z)
+                        || isWater(this.worldObj.getBlock(x, y + 1, z))) {
+                        continue;
+                    }
+                    int c = com.futureold.block.WaterEvents.column(this.worldObj, x, y, z);
+                    if (c == 0) {
+                        continue;
+                    }
+                    this.aboveColumn = true;
+                    this.columnDown = c < 0;
+                    if (this.dataWatcher.getWatchableObjectInt(BUBBLE_TIME) == 0) {
+                        this.dataWatcher.updateObject(BUBBLE_TIME, 60);
+                    }
+                    if (this.status != Status.UNDER_WATER && this.rand.nextInt(100) == 0) {
+                        this.worldObj.playSoundAtEntity(
+                            this,
+                            FutureOld.MOD_ID + ":entity.generic.splash",
+                            1.0F,
+                            1.0F + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.4F);
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    /**
+     * 26.3's tickBubbleColumn: after 60 ticks over magma it is dragged down (its riders thrown off), over soul sand
+     * thrown up.
+     */
+    private void tickBubbleColumn() {
+        int time = this.dataWatcher.getWatchableObjectInt(BUBBLE_TIME);
+        if (this.worldObj.isRemote) {
+            this.bubbleMultiplier = MathHelper
+                .clamp_float(this.bubbleMultiplier + (time > 0 ? 0.05F : -0.1F), 0.0F, 1.0F);
+            this.bubbleAngleO = this.bubbleAngle;
+            this.bubbleAngle = 10.0F * (float) Math.sin(0.5D * this.worldObj.getTotalWorldTime())
+                * this.bubbleMultiplier;
+            return;
+        }
+        if (!this.aboveColumn) {
+            this.dataWatcher.updateObject(BUBBLE_TIME, 0);
+            return;
+        }
+        if (time > 0) {
+            time--;
+            this.dataWatcher.updateObject(BUBBLE_TIME, time);
+            if (60 - time - 1 > 0 && time == 0) {
+                if (this.columnDown) {
+                    this.motionY -= 0.7D;
+                    if (this.riddenByEntity != null) {
+                        this.riddenByEntity.mountEntity(null);
+                    }
+                } else {
+                    this.motionY = this.riddenByEntity instanceof EntityPlayer ? 2.7D : 0.6D;
+                }
+                this.velocityChanged = true;
+            }
+        }
+        this.aboveColumn = false;
     }
 
     private void paddleSound(int side) {
@@ -594,6 +697,9 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             this.motionX = x;
             this.motionY = y;
             this.motionZ = z;
+        } else if (Math.abs(y - this.motionY) >= 0.5D) {
+            // The rider's client moves it, but a bubble column's throw up or drag down comes from the server
+            this.motionY = y;
         }
     }
 

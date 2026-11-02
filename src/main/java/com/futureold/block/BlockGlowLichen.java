@@ -36,6 +36,8 @@ public class BlockGlowLichen extends Block {
     final BlockGlowLichen[] parts;
     private final int part;
     private final String texture;
+    /** Sculk vein: taken by silk touch only, 1 experience otherwise. */
+    final boolean sculk;
     @SideOnly(Side.CLIENT)
     private IIcon icon;
 
@@ -48,6 +50,7 @@ public class BlockGlowLichen extends Block {
         this.parts = parts;
         this.part = part;
         this.texture = Variants.sprites(spec.variants.get(0))[0];
+        this.sculk = spec.name.equals("sculk_vein");
         parts[part] = this;
     }
 
@@ -157,6 +160,75 @@ public class BlockGlowLichen extends Block {
         setBlockBounds(0, 0, 0, 1, 1, 1);
     }
 
+    /** One face's thin box (a pixel deep), in the block. */
+    private void faceBounds(int face) {
+        float t = 1.0F / 16;
+        float[] a = { 0, 0, 0 };
+        float[] b = { 1, 1, 1 };
+        int axis = face < 2 ? 1 : face < 4 ? 2 : 0;
+        if ((face & 1) == 0) {
+            b[axis] = t;
+        } else {
+            a[axis] = 1 - t;
+        }
+        setBlockBounds(a[0], a[1], a[2], b[0], b[1], b[2]);
+    }
+
+    /** The face last aimed at (its place and face), whose box the selection shows. */
+    private int aimX;
+    private int aimY = -1;
+    private int aimZ;
+    private int aimFace;
+
+    /** Aimed at by its faces only, as 26.3's shape (the box round them all was most of the block). */
+    @Override
+    public net.minecraft.util.MovingObjectPosition collisionRayTrace(World world, int x, int y, int z,
+        net.minecraft.util.Vec3 from, net.minecraft.util.Vec3 to) {
+        int mask = mask(world, x, y, z);
+        net.minecraft.util.MovingObjectPosition best = null;
+        double dist = Double.MAX_VALUE;
+        int bestFace = -1;
+        for (int face = 0; face < 6; face++) {
+            if ((mask & 1 << face) == 0) {
+                continue;
+            }
+            faceBounds(face);
+            net.minecraft.util.MovingObjectPosition hit = super.collisionRayTrace(world, x, y, z, from, to);
+            if (hit != null && hit.hitVec.squareDistanceTo(from) < dist) {
+                dist = hit.hitVec.squareDistanceTo(from);
+                best = hit;
+                bestFace = face;
+            }
+        }
+        if (bestFace >= 0) {
+            this.aimX = x;
+            this.aimY = y;
+            this.aimZ = z;
+            this.aimFace = bestFace;
+        }
+        setBlockBoundsBasedOnState(world, x, y, z);
+        return best;
+    }
+
+    /** The selection: the face aimed at. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+        if (x == this.aimX && y == this.aimY && z == this.aimZ && (mask(world, x, y, z) & 1 << this.aimFace) != 0) {
+            faceBounds(this.aimFace);
+            AxisAlignedBB box = AxisAlignedBB.getBoundingBox(
+                x + this.minX,
+                y + this.minY,
+                z + this.minZ,
+                x + this.maxX,
+                y + this.maxY,
+                z + this.maxZ);
+            setBlockBoundsBasedOnState(world, x, y, z);
+            return box;
+        }
+        return super.getSelectedBoundingBoxFromPool(world, x, y, z);
+    }
+
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         if (world.isRemote) {
@@ -179,8 +251,27 @@ public class BlockGlowLichen extends Block {
     @Override
     public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
         ArrayList<ItemStack> out = new ArrayList<>();
+        if (this.sculk) {
+            // Silk touch only (createStackedBlock)
+            return out;
+        }
         out.add(new ItemStack(Item.getItemFromBlock(this.parts[0]), Integer.bitCount(mask(meta))));
         return out;
+    }
+
+    @Override
+    public boolean canSilkHarvest(World world, EntityPlayer player, int x, int y, int z, int meta) {
+        return this.sculk || super.canSilkHarvest(world, player, x, y, z, meta);
+    }
+
+    @Override
+    protected ItemStack createStackedBlock(int meta) {
+        return new ItemStack(Item.getItemFromBlock(this.parts[0]), Integer.bitCount(mask(meta)));
+    }
+
+    @Override
+    public int getExpDrop(IBlockAccess world, int meta, int fortune) {
+        return this.sculk ? 1 : 0;
     }
 
     @Override

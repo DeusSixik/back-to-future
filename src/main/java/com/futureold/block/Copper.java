@@ -291,6 +291,27 @@ public final class Copper {
     }
 
     private static void strike(World world, int x, int y, int z) {
+        long start = System.nanoTime();
+        try {
+            strikeAt(world, x, y, z);
+        } finally {
+            long ms = (System.nanoTime() - start) / 1000000L;
+            if (ms > 50) {
+                FutureOld.LOGGER.warn("Lightning at {} {} {} took {} ms", x, y, z, ms);
+            }
+        }
+    }
+
+    private static void strikeAt(World world, int x, int y, int z) {
+        clean(world, x, y, z);
+        // A rod is powered once its copper is cleaned (which makes it another block, whose tick it must be)
+        Block struck = world.getBlock(x, y, z);
+        if (struck instanceof BlockLightningRod) {
+            ((BlockLightningRod) struck).struck(world, x, y, z);
+        }
+    }
+
+    private static void clean(World world, int x, int y, int z) {
         int[] e = of(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z));
         if (e == null || e[1] >= 4) {
             return;

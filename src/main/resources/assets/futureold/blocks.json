@@ -4,7 +4,7 @@
    "name": "acacia_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -31,7 +31,7 @@
    "name": "acacia_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -57,7 +57,7 @@
    "name": "acacia_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -83,7 +83,7 @@
    "name": "acacia_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -135,10 +135,35 @@
    "model": true
   },
   {
+   "name": "acacia_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "acacia_pressure_plate",
+     "tex": [
+      "acacia_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
    "name": "acacia_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -168,7 +193,7 @@
    "name": "acacia_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -225,7 +250,7 @@
    "name": "andesite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -381,7 +406,7 @@
    "name": "bamboo_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:bamboo_wood",
    "opaque": true,
    "variants": [
     {
@@ -433,7 +458,7 @@
    "name": "bamboo_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:bamboo_wood",
    "opaque": true,
    "variants": [
     {
@@ -507,6 +532,31 @@
     }
    ],
    "water": true,
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "bamboo_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:bamboo_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bamboo_pressure_plate",
+     "tex": [
+      "bamboo_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
    "fire": [
     5,
     20
@@ -618,7 +668,7 @@
    "name": "bamboo_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:bamboo_wood",
    "opaque": true,
    "variants": [
     {
@@ -645,7 +695,7 @@
    "name": "barrel",
    "kind": "barrel",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -723,7 +773,7 @@
    "name": "birch_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -750,7 +800,7 @@
    "name": "birch_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -776,7 +826,7 @@
    "name": "birch_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -802,7 +852,7 @@
    "name": "birch_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -854,10 +904,35 @@
    "model": true
   },
   {
+   "name": "birch_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "birch_pressure_plate",
+     "tex": [
+      "birch_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
    "name": "birch_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -887,7 +962,7 @@
    "name": "birch_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -914,7 +989,7 @@
    "name": "black_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -940,7 +1015,7 @@
    "name": "black_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -967,7 +1042,7 @@
    "name": "black_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -991,7 +1066,7 @@
    "name": "black_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -1015,7 +1090,7 @@
    "name": "blackstone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -1036,10 +1111,32 @@
    "water": true
   },
   {
+   "name": "blast_furnace",
+   "kind": "furnace",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "blast_furnace",
+     "tex": [
+      "blast_furnace_front"
+     ],
+     "hardness": 3.5,
+     "resistance": 3.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 13
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "blue_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -1065,7 +1162,7 @@
    "name": "blue_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -1092,7 +1189,7 @@
    "name": "blue_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -1116,7 +1213,7 @@
    "name": "blue_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -1140,7 +1237,7 @@
    "name": "brown_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -1166,7 +1263,7 @@
    "name": "brown_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -1193,7 +1290,7 @@
    "name": "brown_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -1217,7 +1314,7 @@
    "name": "brown_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -1374,6 +1471,66 @@
      "light": 8
     }
    ]
+  },
+  {
+   "name": "calibrated_sculk_sensor",
+   "kind": "sensor",
+   "material": "grass",
+   "sound": "futureold:sculk_sensor",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "calibrated_sculk_sensor",
+     "tex": [
+      "sculk_sensor_bottom"
+     ],
+     "hardness": 1.5,
+     "resistance": 1.5,
+     "tool": "hoe",
+     "level": 0,
+     "light": 1,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
+   "name": "campfire",
+   "kind": "campfire",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "campfire",
+     "tex": [
+      "campfire_log"
+     ],
+     "hardness": 2.0,
+     "resistance": 2.0,
+     "tool": "axe",
+     "level": 0,
+     "light": 1,
+     "item": "campfire",
+     "drop": {
+      "item": "minecraft:coal:1",
+      "min": 2,
+      "max": 2,
+      "fortune": null
+     },
+     "silk": true
+    }
+   ],
+   "water": true,
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
   },
   {
    "name": "candle_0",
@@ -1774,7 +1931,7 @@
    "name": "cherry_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:cherry_wood",
    "opaque": true,
    "variants": [
     {
@@ -1826,7 +1983,7 @@
    "name": "cherry_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:cherry_wood",
    "opaque": true,
    "variants": [
     {
@@ -1876,6 +2033,177 @@
     20
    ],
    "model": true
+  },
+  {
+   "name": "cherry_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:cherry_leaves",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_leaves",
+     "tex": [
+      "cherry_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "sapling": "futureold:cherry_sapling:0"
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
+   "name": "cherry_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:cherry_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_pressure_plate",
+     "tex": [
+      "cherry_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "cherry_sapling",
+   "kind": "sapling",
+   "material": "plants",
+   "sound": "futureold:cherry_sapling",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cherry_sapling",
+     "tex": [
+      "cherry_sapling"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "special": "cherry",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ],
+     "tree": {
+      "replaceable": [
+       "minecraft:leaves:3",
+       "minecraft:leaves:0",
+       "minecraft:leaves:1",
+       "futureold:pale_oak_leaves:0",
+       "minecraft:leaves2:1",
+       "minecraft:leaves2:0",
+       "minecraft:leaves:2",
+       "futureold:azalea_leaves:0",
+       "futureold:flowering_azalea_leaves:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:cherry_leaves:0",
+       "futureold:red_poplar_leaves:0",
+       "futureold:orange_poplar_leaves:0",
+       "futureold:yellow_poplar_leaves:0",
+       "minecraft:yellow_flower:0",
+       "futureold:plant_0:2",
+       "minecraft:red_flower:0",
+       "minecraft:red_flower:1",
+       "minecraft:red_flower:2",
+       "minecraft:red_flower:3",
+       "minecraft:red_flower:4",
+       "minecraft:red_flower:5",
+       "minecraft:red_flower:6",
+       "minecraft:red_flower:7",
+       "minecraft:red_flower:8",
+       "futureold:plant_0:5",
+       "futureold:plant_0:1",
+       "futureold:pale_moss_carpet:0",
+       "minecraft:tallgrass:1",
+       "minecraft:tallgrass:2",
+       "minecraft:deadbush:0",
+       "minecraft:vine:0",
+       "futureold:glow_lichen:0",
+       "minecraft:double_plant:0",
+       "minecraft:double_plant:1",
+       "minecraft:double_plant:4",
+       "minecraft:double_plant:5",
+       "minecraft:double_plant:2",
+       "minecraft:double_plant:3",
+       "futureold:hanging_roots:0",
+       "futureold:seagrass:0",
+       "futureold:tall_seagrass:0",
+       "futureold:plant_0:0",
+       "futureold:plant_3:1",
+       "futureold:plant_4:0",
+       "futureold:plant_3:0",
+       "futureold:leaf_litter:0",
+       "futureold:plant_0:3",
+       "futureold:plant_0:4",
+       "futureold:shelf_mushroom:0"
+      ],
+      "logs_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:pillar_9:0",
+       "futureold:mangrove_propagule:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0"
+      ],
+      "roots_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0",
+       "futureold:mangrove_propagule:0",
+       "minecraft:snow_layer:0"
+      ],
+      "keep_below": [
+       "minecraft:dirt:0",
+       "minecraft:dirt:1",
+       "futureold:cube_42:0",
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:cube_29:0",
+       "futureold:cube_29:1",
+       "minecraft:dirt:2"
+      ]
+     }
+    }
+   ]
   },
   {
    "name": "cherry_sign",
@@ -1939,7 +2267,7 @@
    "name": "cherry_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:cherry_wood",
    "opaque": true,
    "variants": [
     {
@@ -2061,6 +2389,32 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "composter",
+   "kind": "composter",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "composter",
+     "tex": [
+      "composter_side"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
   },
   {
    "name": "copper_bars",
@@ -2255,6 +2609,28 @@
    ]
   },
   {
+   "name": "copper_torch",
+   "kind": "torch",
+   "material": "circuits",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_torch",
+     "tex": [
+      "copper_torch"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 14,
+     "special": "copper_fire_flame"
+    }
+   ]
+  },
+  {
    "name": "copper_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
@@ -2367,7 +2743,7 @@
    "name": "coral_1",
    "kind": "coral",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -2464,7 +2840,8 @@
      "drop": "none",
      "silk": true,
      "dead": "futureold:coral_fan_1:0",
-     "wall": "futureold:wall_fan_0:0"
+     "wall": "futureold:wall_fan_0:0",
+     "flat": "brain_coral_fan"
     },
     {
      "meta": 1,
@@ -2480,7 +2857,8 @@
      "drop": "none",
      "silk": true,
      "dead": "futureold:coral_fan_1:1",
-     "wall": "futureold:wall_fan_0:1"
+     "wall": "futureold:wall_fan_0:1",
+     "flat": "bubble_coral_fan"
     },
     {
      "meta": 2,
@@ -2496,7 +2874,8 @@
      "drop": "none",
      "silk": true,
      "dead": "futureold:coral_fan_1:2",
-     "wall": "futureold:wall_fan_0:2"
+     "wall": "futureold:wall_fan_0:2",
+     "flat": "fire_coral_fan"
     },
     {
      "meta": 3,
@@ -2512,7 +2891,8 @@
      "drop": "none",
      "silk": true,
      "dead": "futureold:coral_fan_1:3",
-     "wall": "futureold:wall_fan_0:3"
+     "wall": "futureold:wall_fan_0:3",
+     "flat": "horn_coral_fan"
     },
     {
      "meta": 4,
@@ -2528,7 +2908,8 @@
      "drop": "none",
      "silk": true,
      "dead": "futureold:coral_fan_1:4",
-     "wall": "futureold:wall_fan_3:0"
+     "wall": "futureold:wall_fan_3:0",
+     "flat": "tube_coral_fan"
     }
    ],
    "water": true,
@@ -2538,7 +2919,7 @@
    "name": "coral_fan_1",
    "kind": "coral_fan",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -2554,7 +2935,8 @@
      "light": 0,
      "drop": "none",
      "silk": true,
-     "wall": "futureold:wall_fan_1:0"
+     "wall": "futureold:wall_fan_1:0",
+     "flat": "dead_brain_coral_fan"
     },
     {
      "meta": 1,
@@ -2569,7 +2951,8 @@
      "light": 0,
      "drop": "none",
      "silk": true,
-     "wall": "futureold:wall_fan_1:1"
+     "wall": "futureold:wall_fan_1:1",
+     "flat": "dead_bubble_coral_fan"
     },
     {
      "meta": 2,
@@ -2584,7 +2967,8 @@
      "light": 0,
      "drop": "none",
      "silk": true,
-     "wall": "futureold:wall_fan_1:2"
+     "wall": "futureold:wall_fan_1:2",
+     "flat": "dead_fire_coral_fan"
     },
     {
      "meta": 3,
@@ -2599,7 +2983,8 @@
      "light": 0,
      "drop": "none",
      "silk": true,
-     "wall": "futureold:wall_fan_1:3"
+     "wall": "futureold:wall_fan_1:3",
+     "flat": "dead_horn_coral_fan"
     },
     {
      "meta": 4,
@@ -2614,7 +2999,8 @@
      "light": 0,
      "drop": "none",
      "silk": true,
-     "wall": "futureold:wall_fan_2:0"
+     "wall": "futureold:wall_fan_2:0",
+     "flat": "dead_tube_coral_fan"
     }
    ],
    "water": true,
@@ -2647,7 +3033,7 @@
    "name": "crimson_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -2691,7 +3077,7 @@
    "name": "crimson_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -2733,6 +3119,27 @@
    ],
    "water": true,
    "model": true
+  },
+  {
+   "name": "crimson_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:nether_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "crimson_pressure_plate",
+     "tex": [
+      "crimson_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ]
   },
   {
    "name": "crimson_sign",
@@ -2788,7 +3195,7 @@
    "name": "crimson_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -3546,7 +3953,7 @@
    "name": "cube_18",
    "kind": "cube",
    "material": "iron",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -3656,7 +4063,7 @@
    "name": "cube_2",
    "kind": "cube",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -3963,6 +4370,7 @@
       "max": 1,
       "fortune": null
      },
+     "special": "crimson_nylium",
      "silk": true
     },
     {
@@ -3987,6 +4395,7 @@
       "max": 1,
       "fortune": null
      },
+     "special": "warped_nylium",
      "silk": true
     }
    ]
@@ -4038,7 +4447,7 @@
    "name": "cube_22",
    "kind": "cube",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -4377,7 +4786,7 @@
    "name": "cube_24",
    "kind": "cube",
    "material": "grass",
-   "sound": "grass",
+   "sound": "futureold:grass",
    "opaque": true,
    "variants": [
     {
@@ -4488,7 +4897,7 @@
    "name": "cube_28",
    "kind": "cube",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -4538,6 +4947,57 @@
      ],
      "hardness": 2.0,
      "resistance": 3.0,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 3,
+     "id": "cartography_table",
+     "tex": [
+      "dark_oak_planks",
+      "cartography_table_top",
+      "cartography_table_side3",
+      "cartography_table_side1",
+      "cartography_table_side2",
+      "cartography_table_side3"
+     ],
+     "hardness": 2.5,
+     "resistance": 2.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 4,
+     "id": "fletching_table",
+     "tex": [
+      "birch_planks",
+      "fletching_table_top",
+      "fletching_table_front",
+      "fletching_table_front",
+      "fletching_table_side",
+      "fletching_table_side"
+     ],
+     "hardness": 2.5,
+     "resistance": 2.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 5,
+     "id": "smithing_table",
+     "tex": [
+      "smithing_table_bottom",
+      "smithing_table_top",
+      "smithing_table_front",
+      "smithing_table_front",
+      "smithing_table_side",
+      "smithing_table_side"
+     ],
+     "hardness": 2.5,
+     "resistance": 2.5,
      "tool": "axe",
      "level": 0,
      "light": 0
@@ -4853,7 +5313,7 @@
    "name": "cube_37",
    "kind": "cube",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -5186,7 +5646,7 @@
    "name": "cube_4",
    "kind": "cube",
    "material": "packed_ice",
-   "sound": "glass",
+   "sound": "futureold:glass",
    "opaque": true,
    "variants": [
     {
@@ -5294,7 +5754,7 @@
    "name": "cube_43",
    "kind": "cube",
    "material": "glass",
-   "sound": "glass",
+   "sound": "futureold:glass",
    "opaque": true,
    "variants": [
     {
@@ -5405,7 +5865,7 @@
    "name": "cube_47",
    "kind": "cube",
    "material": "glass",
-   "sound": "glass",
+   "sound": "futureold:glass",
    "opaque": false,
    "variants": [
     {
@@ -5732,6 +6192,39 @@
      },
      "silk": true,
      "dead": "futureold:cube_22:0"
+    }
+   ]
+  },
+  {
+   "name": "cube_50",
+   "kind": "cube",
+   "material": "grass",
+   "sound": "futureold:sculk",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sculk",
+     "tex": [
+      "sculk",
+      "sculk",
+      "sculk",
+      "sculk",
+      "sculk",
+      "sculk"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "drop": "none",
+     "special": "sculk",
+     "xp": [
+      1,
+      1
+     ],
+     "silk": true
     }
    ]
   },
@@ -6177,7 +6670,7 @@
    "name": "cyan_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6203,7 +6696,7 @@
    "name": "cyan_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6230,7 +6723,7 @@
    "name": "cyan_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6254,7 +6747,7 @@
    "name": "cyan_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -6278,7 +6771,7 @@
    "name": "dark_oak_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6305,7 +6798,7 @@
    "name": "dark_oak_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6331,7 +6824,7 @@
    "name": "dark_oak_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6357,7 +6850,7 @@
    "name": "dark_oak_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6409,10 +6902,35 @@
    "model": true
   },
   {
+   "name": "dark_oak_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dark_oak_pressure_plate",
+     "tex": [
+      "dark_oak_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
    "name": "dark_oak_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6442,7 +6960,7 @@
    "name": "dark_oak_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -6469,7 +6987,7 @@
    "name": "dark_prismarine_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6541,7 +7059,7 @@
    "name": "diorite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6565,7 +7083,7 @@
    "name": "dirt_path",
    "kind": "path",
    "material": "ground",
-   "sound": "grass",
+   "sound": "futureold:grass",
    "opaque": true,
    "variants": [
     {
@@ -6594,7 +7112,7 @@
    "name": "dragon_head",
    "kind": "dragon_head",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6613,7 +7131,7 @@
    "name": "dragon_wall_head",
    "kind": "dragon_head",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6633,7 +7151,7 @@
    "name": "end_stone_brick_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -6771,10 +7289,32 @@
    "water": true
   },
   {
+   "name": "exposed_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "exposed_lightning_rod",
+     "tex": [
+      "exposed_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "falling_0",
    "kind": "falling",
    "material": "ground",
-   "sound": "sand",
+   "sound": "futureold:sand",
    "opaque": true,
    "variants": [
     {
@@ -7133,7 +7673,7 @@
    "name": "glazed_0",
    "kind": "glazed",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7314,7 +7854,7 @@
    "name": "glazed_1",
    "kind": "glazed",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7495,7 +8035,7 @@
    "name": "glazed_2",
    "kind": "glazed",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7676,7 +8216,7 @@
    "name": "glazed_3",
    "kind": "glazed",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7879,7 +8419,7 @@
    "name": "granite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7903,7 +8443,7 @@
    "name": "gray_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -7929,7 +8469,7 @@
    "name": "gray_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -7956,7 +8496,7 @@
    "name": "gray_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -7980,7 +8520,7 @@
    "name": "gray_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -8004,7 +8544,7 @@
    "name": "green_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8030,7 +8570,7 @@
    "name": "green_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8057,7 +8597,7 @@
    "name": "green_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -8081,7 +8621,7 @@
    "name": "green_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -8100,6 +8640,28 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "grindstone",
+   "kind": "grindstone",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "grindstone",
+     "tex": [
+      "grindstone_side"
+     ],
+     "hardness": 2.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "model": true
   },
   {
    "name": "hanging_loose_0",
@@ -8433,7 +8995,7 @@
    "name": "iron_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
-   "sound": "stone",
+   "sound": "futureold:metal",
    "opaque": true,
    "variants": [
     {
@@ -8668,7 +9230,7 @@
    "name": "jungle_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8695,7 +9257,7 @@
    "name": "jungle_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8721,7 +9283,7 @@
    "name": "jungle_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8747,7 +9309,7 @@
    "name": "jungle_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8799,10 +9361,35 @@
    "model": true
   },
   {
+   "name": "jungle_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "jungle_pressure_plate",
+     "tex": [
+      "jungle_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
    "name": "jungle_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -8832,7 +9419,7 @@
    "name": "jungle_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9086,7 +9673,7 @@
    "name": "lava_cauldron",
    "kind": "lava_cauldron",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9108,10 +9695,33 @@
    ]
   },
   {
+   "name": "leaf_litter",
+   "kind": "segments",
+   "material": "plants",
+   "sound": "futureold:leaf_litter",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "leaf_litter",
+     "tex": [
+      "leaf_litter"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "leaf_litter"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "light_blue_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9137,7 +9747,7 @@
    "name": "light_blue_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9164,7 +9774,7 @@
    "name": "light_blue_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9188,7 +9798,7 @@
    "name": "light_blue_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -9212,7 +9822,7 @@
    "name": "light_gray_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9238,7 +9848,7 @@
    "name": "light_gray_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9265,7 +9875,7 @@
    "name": "light_gray_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9289,7 +9899,7 @@
    "name": "light_gray_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -9310,10 +9920,33 @@
    "water": true
   },
   {
+   "name": "lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lightning_rod",
+     "tex": [
+      "lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
    "name": "lime_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9339,7 +9972,7 @@
    "name": "lime_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9366,7 +9999,7 @@
    "name": "lime_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9390,7 +10023,7 @@
    "name": "lime_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -9411,10 +10044,36 @@
    "water": true
   },
   {
+   "name": "loom",
+   "kind": "loom",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "loom",
+     "tex": [
+      "loom_front"
+     ],
+     "hardness": 2.5,
+     "resistance": 2.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "magenta_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9440,7 +10099,7 @@
    "name": "magenta_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9467,7 +10126,7 @@
    "name": "magenta_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9491,7 +10150,7 @@
    "name": "magenta_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -9515,7 +10174,7 @@
    "name": "mangrove_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9542,7 +10201,7 @@
    "name": "mangrove_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9568,7 +10227,7 @@
    "name": "mangrove_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9594,7 +10253,7 @@
    "name": "mangrove_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9646,6 +10305,184 @@
    "model": true
   },
   {
+   "name": "mangrove_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_leaves",
+     "tex": [
+      "mangrove_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "tint": true,
+     "propagule": "futureold:mangrove_propagule:0"
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
+   "name": "mangrove_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_pressure_plate",
+     "tex": [
+      "mangrove_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "mangrove_propagule",
+   "kind": "propagule",
+   "material": "plants",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mangrove_propagule",
+     "tex": [
+      "mangrove_propagule"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "mangrove_propagule",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*",
+      "minecraft:clay:0"
+     ],
+     "tree": {
+      "replaceable": [
+       "minecraft:leaves:3",
+       "minecraft:leaves:0",
+       "minecraft:leaves:1",
+       "futureold:pale_oak_leaves:0",
+       "minecraft:leaves2:1",
+       "minecraft:leaves2:0",
+       "minecraft:leaves:2",
+       "futureold:azalea_leaves:0",
+       "futureold:flowering_azalea_leaves:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:cherry_leaves:0",
+       "futureold:red_poplar_leaves:0",
+       "futureold:orange_poplar_leaves:0",
+       "futureold:yellow_poplar_leaves:0",
+       "minecraft:yellow_flower:0",
+       "futureold:plant_0:2",
+       "minecraft:red_flower:0",
+       "minecraft:red_flower:1",
+       "minecraft:red_flower:2",
+       "minecraft:red_flower:3",
+       "minecraft:red_flower:4",
+       "minecraft:red_flower:5",
+       "minecraft:red_flower:6",
+       "minecraft:red_flower:7",
+       "minecraft:red_flower:8",
+       "futureold:plant_0:5",
+       "futureold:plant_0:1",
+       "futureold:pale_moss_carpet:0",
+       "minecraft:tallgrass:1",
+       "minecraft:tallgrass:2",
+       "minecraft:deadbush:0",
+       "minecraft:vine:0",
+       "futureold:glow_lichen:0",
+       "minecraft:double_plant:0",
+       "minecraft:double_plant:1",
+       "minecraft:double_plant:4",
+       "minecraft:double_plant:5",
+       "minecraft:double_plant:2",
+       "minecraft:double_plant:3",
+       "futureold:hanging_roots:0",
+       "futureold:seagrass:0",
+       "futureold:tall_seagrass:0",
+       "futureold:plant_0:0",
+       "futureold:plant_3:1",
+       "futureold:plant_4:0",
+       "futureold:plant_3:0",
+       "futureold:leaf_litter:0",
+       "futureold:plant_0:3",
+       "futureold:plant_0:4",
+       "futureold:shelf_mushroom:0"
+      ],
+      "logs_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:pillar_9:0",
+       "futureold:mangrove_propagule:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0"
+      ],
+      "roots_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0",
+       "futureold:mangrove_propagule:0",
+       "minecraft:snow_layer:0"
+      ],
+      "keep_below": [
+       "minecraft:dirt:0",
+       "minecraft:dirt:1",
+       "futureold:cube_42:0",
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:cube_29:0",
+       "futureold:cube_29:1",
+       "minecraft:dirt:2"
+      ]
+     },
+     "hangs": [
+      "futureold:mangrove_leaves:0"
+     ]
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
    "name": "mangrove_roots",
    "kind": "roots",
    "material": "wood",
@@ -9677,7 +10514,7 @@
    "name": "mangrove_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9707,7 +10544,7 @@
    "name": "mangrove_stairs",
    "kind": "stairs",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9735,7 +10572,7 @@
    "name": "mangrove_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9807,7 +10644,7 @@
    "name": "mossy_cobblestone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9831,7 +10668,7 @@
    "name": "mossy_stone_brick_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -9879,7 +10716,7 @@
    "name": "oak_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9937,7 +10774,7 @@
    "name": "oak_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9967,7 +10804,7 @@
    "name": "orange_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -9993,7 +10830,7 @@
    "name": "orange_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10020,7 +10857,7 @@
    "name": "orange_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -10041,10 +10878,51 @@
    "water": true
   },
   {
+   "name": "orange_poplar_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:poplar_leaves",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "orange_poplar_leaves",
+     "tex": [
+      "orange_poplar_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "ambient": "block.poplar_leaves.ambient",
+     "sapling": "futureold:poplar_sapling:0",
+     "near": [
+      "minecraft:log2:0",
+      "minecraft:log:2",
+      "minecraft:log:0",
+      "minecraft:log:3",
+      "minecraft:log:1",
+      "minecraft:log2:1",
+      "futureold:pillar_9:3",
+      "futureold:pillar_9:0",
+      "futureold:pillar_4:0",
+      "futureold:pillar_12:1"
+     ]
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
    "name": "orange_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -10182,6 +11060,28 @@
    "water": true
   },
   {
+   "name": "oxidized_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "oxidized_lightning_rod",
+     "tex": [
+      "oxidized_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "pale_hanging_moss",
    "kind": "hanging_moss",
    "material": "plants",
@@ -10231,7 +11131,7 @@
    "name": "pale_oak_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10258,7 +11158,7 @@
    "name": "pale_oak_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10284,7 +11184,7 @@
    "name": "pale_oak_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10310,7 +11210,7 @@
    "name": "pale_oak_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10362,10 +11262,181 @@
    "model": true
   },
   {
+   "name": "pale_oak_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_leaves",
+     "tex": [
+      "pale_oak_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "sapling": "futureold:pale_oak_sapling:0"
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
+   "name": "pale_oak_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_pressure_plate",
+     "tex": [
+      "pale_oak_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "pale_oak_sapling",
+   "kind": "sapling",
+   "material": "plants",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pale_oak_sapling",
+     "tex": [
+      "pale_oak_sapling"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "special": "pale_oak",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ],
+     "tree": {
+      "replaceable": [
+       "minecraft:leaves:3",
+       "minecraft:leaves:0",
+       "minecraft:leaves:1",
+       "futureold:pale_oak_leaves:0",
+       "minecraft:leaves2:1",
+       "minecraft:leaves2:0",
+       "minecraft:leaves:2",
+       "futureold:azalea_leaves:0",
+       "futureold:flowering_azalea_leaves:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:cherry_leaves:0",
+       "futureold:red_poplar_leaves:0",
+       "futureold:orange_poplar_leaves:0",
+       "futureold:yellow_poplar_leaves:0",
+       "minecraft:yellow_flower:0",
+       "futureold:plant_0:2",
+       "minecraft:red_flower:0",
+       "minecraft:red_flower:1",
+       "minecraft:red_flower:2",
+       "minecraft:red_flower:3",
+       "minecraft:red_flower:4",
+       "minecraft:red_flower:5",
+       "minecraft:red_flower:6",
+       "minecraft:red_flower:7",
+       "minecraft:red_flower:8",
+       "futureold:plant_0:5",
+       "futureold:plant_0:1",
+       "futureold:pale_moss_carpet:0",
+       "minecraft:tallgrass:1",
+       "minecraft:tallgrass:2",
+       "minecraft:deadbush:0",
+       "minecraft:vine:0",
+       "futureold:glow_lichen:0",
+       "minecraft:double_plant:0",
+       "minecraft:double_plant:1",
+       "minecraft:double_plant:4",
+       "minecraft:double_plant:5",
+       "minecraft:double_plant:2",
+       "minecraft:double_plant:3",
+       "futureold:hanging_roots:0",
+       "futureold:seagrass:0",
+       "futureold:tall_seagrass:0",
+       "futureold:plant_0:0",
+       "futureold:plant_3:1",
+       "futureold:plant_4:0",
+       "futureold:plant_3:0",
+       "futureold:leaf_litter:0",
+       "futureold:plant_0:3",
+       "futureold:plant_0:4",
+       "futureold:shelf_mushroom:0"
+      ],
+      "logs_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:pillar_9:0",
+       "futureold:mangrove_propagule:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0"
+      ],
+      "roots_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0",
+       "futureold:mangrove_propagule:0",
+       "minecraft:snow_layer:0"
+      ],
+      "keep_below": [
+       "minecraft:dirt:0",
+       "minecraft:dirt:1",
+       "futureold:cube_42:0",
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:cube_29:0",
+       "futureold:cube_29:1",
+       "minecraft:dirt:2"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "name": "pale_oak_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10395,7 +11466,7 @@
    "name": "pale_oak_stairs",
    "kind": "stairs",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10423,7 +11494,7 @@
    "name": "pale_oak_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10450,7 +11521,7 @@
    "name": "pillar_0",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10624,7 +11695,7 @@
    "name": "pillar_12",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10689,7 +11760,7 @@
    "name": "pillar_13",
    "kind": "pillar",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -10711,7 +11782,7 @@
    "name": "pillar_14",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10776,7 +11847,7 @@
    "name": "pillar_15",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10841,7 +11912,7 @@
    "name": "pillar_16",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10906,7 +11977,7 @@
    "name": "pillar_17",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -10971,7 +12042,7 @@
    "name": "pillar_18",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -11193,7 +12264,7 @@
    "name": "pillar_6",
    "kind": "pillar",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:stem",
    "opaque": true,
    "variants": [
     {
@@ -11308,7 +12379,7 @@
    "name": "pillar_9",
    "kind": "pillar",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -11373,7 +12444,7 @@
    "name": "pink_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -11399,7 +12470,7 @@
    "name": "pink_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -11426,7 +12497,7 @@
    "name": "pink_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -11447,10 +12518,46 @@
    "water": true
   },
   {
+   "name": "pink_petals",
+   "kind": "segments",
+   "material": "plants",
+   "sound": "futureold:pink_petals",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pink_petals",
+     "tex": [
+      "pink_petals"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "pink_petals",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "pink_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -11474,7 +12581,7 @@
    "name": "plant_0",
    "kind": "plant",
    "material": "plants",
-   "sound": "grass",
+   "sound": "futureold:grass",
    "opaque": true,
    "variants": [
     {
@@ -11826,6 +12933,122 @@
    ]
   },
   {
+   "name": "plant_3",
+   "kind": "plant",
+   "material": "plants",
+   "sound": "futureold:roots",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "crimson_roots",
+     "tex": [
+      "crimson_roots"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      12,
+      13
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*",
+      "futureold:cube_20:0",
+      "futureold:cube_20:1",
+      "futureold:cube_46:0"
+     ]
+    },
+    {
+     "meta": 1,
+     "id": "warped_roots",
+     "tex": [
+      "warped_roots"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      12,
+      13
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*",
+      "futureold:cube_20:0",
+      "futureold:cube_20:1",
+      "futureold:cube_46:0"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plant_4",
+   "kind": "plant",
+   "material": "plants",
+   "sound": "futureold:nether_sprouts",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "nether_sprouts",
+     "tex": [
+      "nether_sprouts"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      12,
+      3
+     ],
+     "drop": "none",
+     "shears": true,
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*",
+      "futureold:cube_20:0",
+      "futureold:cube_20:1",
+      "futureold:cube_46:0"
+     ]
+    }
+   ]
+  },
+  {
    "name": "pointed_dripstone",
    "kind": "spike",
    "material": "rock_soft",
@@ -11851,7 +13074,8 @@
      "resistance": 3.0,
      "tool": "pickaxe",
      "level": 0,
-     "light": 0
+     "light": 0,
+     "item": "pointed_dripstone"
     }
    ],
    "water": true
@@ -11860,7 +13084,7 @@
    "name": "polished_andesite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -11884,7 +13108,7 @@
    "name": "polished_blackstone_brick_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -11908,7 +13132,7 @@
    "name": "polished_blackstone_button",
    "kind": "button",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -11928,10 +13152,31 @@
    "model": true
   },
   {
+   "name": "polished_blackstone_pressure_plate",
+   "kind": "plate",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "polished_blackstone_pressure_plate",
+     "tex": [
+      "polished_blackstone"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
    "name": "polished_blackstone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12003,7 +13248,7 @@
    "name": "polished_diorite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12027,7 +13272,7 @@
    "name": "polished_granite_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12099,7 +13344,7 @@
    "name": "poplar_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12126,7 +13371,7 @@
    "name": "poplar_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12152,7 +13397,7 @@
    "name": "poplar_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12178,7 +13423,7 @@
    "name": "poplar_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12230,10 +13475,153 @@
    "model": true
   },
   {
+   "name": "poplar_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "poplar_pressure_plate",
+     "tex": [
+      "poplar_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
+   "name": "poplar_sapling",
+   "kind": "sapling",
+   "material": "plants",
+   "sound": "futureold:grass",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "poplar_sapling",
+     "tex": [
+      "poplar_sapling"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "special": "poplar",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ],
+     "tree": {
+      "replaceable": [
+       "minecraft:leaves:3",
+       "minecraft:leaves:0",
+       "minecraft:leaves:1",
+       "futureold:pale_oak_leaves:0",
+       "minecraft:leaves2:1",
+       "minecraft:leaves2:0",
+       "minecraft:leaves:2",
+       "futureold:azalea_leaves:0",
+       "futureold:flowering_azalea_leaves:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:cherry_leaves:0",
+       "futureold:red_poplar_leaves:0",
+       "futureold:orange_poplar_leaves:0",
+       "futureold:yellow_poplar_leaves:0",
+       "minecraft:yellow_flower:0",
+       "futureold:plant_0:2",
+       "minecraft:red_flower:0",
+       "minecraft:red_flower:1",
+       "minecraft:red_flower:2",
+       "minecraft:red_flower:3",
+       "minecraft:red_flower:4",
+       "minecraft:red_flower:5",
+       "minecraft:red_flower:6",
+       "minecraft:red_flower:7",
+       "minecraft:red_flower:8",
+       "futureold:plant_0:5",
+       "futureold:plant_0:1",
+       "futureold:pale_moss_carpet:0",
+       "minecraft:tallgrass:1",
+       "minecraft:tallgrass:2",
+       "minecraft:deadbush:0",
+       "minecraft:vine:0",
+       "futureold:glow_lichen:0",
+       "minecraft:double_plant:0",
+       "minecraft:double_plant:1",
+       "minecraft:double_plant:4",
+       "minecraft:double_plant:5",
+       "minecraft:double_plant:2",
+       "minecraft:double_plant:3",
+       "futureold:hanging_roots:0",
+       "futureold:seagrass:0",
+       "futureold:tall_seagrass:0",
+       "futureold:plant_0:0",
+       "futureold:plant_3:1",
+       "futureold:plant_4:0",
+       "futureold:plant_3:0",
+       "futureold:leaf_litter:0",
+       "futureold:plant_0:3",
+       "futureold:plant_0:4",
+       "futureold:shelf_mushroom:0"
+      ],
+      "logs_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:mangrove_leaves:0",
+       "futureold:pillar_9:0",
+       "futureold:mangrove_propagule:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0"
+      ],
+      "roots_through": [
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:mangrove_roots:0",
+       "futureold:moss_carpet:0",
+       "minecraft:vine:0",
+       "futureold:mangrove_propagule:0",
+       "minecraft:snow_layer:0"
+      ],
+      "keep_below": [
+       "minecraft:dirt:0",
+       "minecraft:dirt:1",
+       "futureold:cube_42:0",
+       "futureold:cube_30:0",
+       "futureold:pillar_10:0",
+       "futureold:cube_29:0",
+       "futureold:cube_29:1",
+       "minecraft:dirt:2"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "name": "poplar_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12263,7 +13651,7 @@
    "name": "poplar_stairs",
    "kind": "stairs",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12291,7 +13679,7 @@
    "name": "poplar_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12340,7 +13728,7 @@
    "name": "prismarine_brick_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12364,7 +13752,7 @@
    "name": "prismarine_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12388,7 +13776,7 @@
    "name": "purple_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12414,7 +13802,7 @@
    "name": "purple_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12441,7 +13829,7 @@
    "name": "purple_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12465,7 +13853,7 @@
    "name": "purple_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -12489,7 +13877,7 @@
    "name": "purpur_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12513,7 +13901,7 @@
    "name": "red_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12539,7 +13927,7 @@
    "name": "red_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -12566,7 +13954,7 @@
    "name": "red_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12611,10 +13999,51 @@
    "water": true
   },
   {
+   "name": "red_poplar_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:poplar_leaves",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "red_poplar_leaves",
+     "tex": [
+      "red_poplar_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "ambient": "block.poplar_leaves.ambient",
+     "sapling": "futureold:poplar_sapling:0",
+     "near": [
+      "minecraft:log2:0",
+      "minecraft:log:2",
+      "minecraft:log:0",
+      "minecraft:log:3",
+      "minecraft:log:1",
+      "minecraft:log2:1",
+      "futureold:pillar_9:3",
+      "futureold:pillar_9:0",
+      "futureold:pillar_4:0",
+      "futureold:pillar_12:1"
+     ]
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
    "name": "red_sandstone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -12638,7 +14067,7 @@
    "name": "red_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -12678,6 +14107,106 @@
      "tool": "pickaxe",
      "level": 0,
      "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "sculk_catalyst",
+   "kind": "catalyst",
+   "material": "grass",
+   "sound": "futureold:sculk_catalyst",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sculk_catalyst",
+     "tex": [
+      "sculk_catalyst_side"
+     ],
+     "hardness": 3.0,
+     "resistance": 3.0,
+     "tool": "hoe",
+     "level": 0,
+     "light": 6,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "sculk_sensor",
+   "kind": "sensor",
+   "material": "grass",
+   "sound": "futureold:sculk_sensor",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sculk_sensor",
+     "tex": [
+      "sculk_sensor_bottom"
+     ],
+     "hardness": 1.5,
+     "resistance": 1.5,
+     "tool": "hoe",
+     "level": 0,
+     "light": 1,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
+   "name": "sculk_shrieker",
+   "kind": "shrieker",
+   "material": "grass",
+   "sound": "futureold:sculk_shrieker",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sculk_shrieker",
+     "tex": [
+      "sculk_shrieker_bottom"
+     ],
+     "hardness": 3.0,
+     "resistance": 3.0,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
+   "name": "sculk_vein",
+   "kind": "face",
+   "material": "vine",
+   "sound": "futureold:sculk_vein",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sculk_vein",
+     "tex": [
+      "sculk_vein"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "xp": [
+      1,
+      1
+     ]
     }
    ],
    "water": true
@@ -13060,7 +14589,7 @@
    "name": "slab_0",
    "kind": "slab",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -13248,7 +14777,7 @@
    "name": "slab_11",
    "kind": "slab",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -13370,7 +14899,7 @@
    "name": "slab_12",
    "kind": "slab",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -13492,7 +15021,7 @@
    "name": "slab_13",
    "kind": "slab",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -13572,7 +15101,7 @@
    "name": "slab_15",
    "kind": "slab",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -13818,7 +15347,7 @@
    "name": "slab_2",
    "kind": "slab",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -13940,7 +15469,7 @@
    "name": "slab_20",
    "kind": "slab",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14384,7 +15913,7 @@
    "name": "slab_8",
    "kind": "slab",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14576,10 +16105,32 @@
    "model": true
   },
   {
+   "name": "smoker",
+   "kind": "furnace",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "smoker",
+     "tex": [
+      "smoker_front"
+     ],
+     "hardness": 3.5,
+     "resistance": 3.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 13
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "smooth_quartz_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14603,7 +16154,7 @@
    "name": "smooth_red_sandstone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14627,7 +16178,7 @@
    "name": "smooth_sandstone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14646,6 +16197,63 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "soul_campfire",
+   "kind": "campfire",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "soul_campfire",
+     "tex": [
+      "campfire_log"
+     ],
+     "hardness": 2.0,
+     "resistance": 2.0,
+     "tool": "axe",
+     "level": 0,
+     "light": 10,
+     "item": "soul_campfire",
+     "drop": {
+      "item": "futureold:cube_46:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "silk": true
+    }
+   ],
+   "water": true,
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
+   "name": "soul_torch",
+   "kind": "torch",
+   "material": "circuits",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "soul_torch",
+     "tex": [
+      "soul_torch"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 10,
+     "special": "soul_fire_flame"
+    }
+   ]
   },
   {
    "name": "spore_blossom",
@@ -14673,7 +16281,7 @@
    "name": "spruce_button",
    "kind": "button",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14700,7 +16308,7 @@
    "name": "spruce_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14726,7 +16334,7 @@
    "name": "spruce_fence",
    "kind": "fence",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14752,7 +16360,7 @@
    "name": "spruce_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14804,10 +16412,35 @@
    "model": true
   },
   {
+   "name": "spruce_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spruce_pressure_plate",
+     "tex": [
+      "spruce_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ]
+  },
+  {
    "name": "spruce_sign",
    "kind": "sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14837,7 +16470,7 @@
    "name": "spruce_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -14864,7 +16497,7 @@
    "name": "stone_button",
    "kind": "button",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14888,7 +16521,7 @@
    "name": "stone_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -14907,6 +16540,28 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "stonecutter",
+   "kind": "stonecutter",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "stonecutter",
+     "tex": [
+      "stonecutter_bottom"
+     ],
+     "hardness": 3.5,
+     "resistance": 3.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "model": true
   },
   {
    "name": "sulfur_brick_stairs",
@@ -14958,7 +16613,8 @@
      "resistance": 3.0,
      "tool": "pickaxe",
      "level": 0,
-     "light": 0
+     "light": 0,
+     "item": "sulfur_spike"
     }
    ],
    "water": true
@@ -14986,6 +16642,49 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "sweet_berry_bush",
+   "kind": "berry_bush",
+   "material": "plants",
+   "sound": "futureold:sweet_berry_bush",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sweet_berry_bush",
+     "tex": [
+      "sweet_berry_bush_stage0",
+      "sweet_berry_bush_stage1",
+      "sweet_berry_bush_stage2",
+      "sweet_berry_bush_stage3"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:sweet_berries:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    }
+   ]
   },
   {
    "name": "tall_seagrass",
@@ -15061,10 +16760,59 @@
    "water": true
   },
   {
+   "name": "twisting_vines",
+   "kind": "nether_vines",
+   "material": "plants",
+   "sound": "futureold:weeping_vines",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "twisting_vines",
+     "tex": [
+      "twisting_vines"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
+   "name": "twisting_vines_plant",
+   "kind": "nether_vines",
+   "material": "plants",
+   "sound": "futureold:weeping_vines",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "twisting_vines_plant",
+     "tex": [
+      "twisting_vines_plant"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:twisting_vines:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "silk": true
+    }
+   ]
+  },
+  {
    "name": "wall_0",
    "kind": "wall",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15554,7 +17302,7 @@
    "name": "wall_banner_0",
    "kind": "wall_banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -15623,7 +17371,7 @@
    "name": "wall_banner_1",
    "kind": "wall_banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -15692,7 +17440,7 @@
    "name": "wall_banner_2",
    "kind": "wall_banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -15761,7 +17509,7 @@
    "name": "wall_banner_3",
    "kind": "wall_banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -15905,7 +17653,7 @@
    "name": "wall_fan_1",
    "kind": "wall_fan",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15976,7 +17724,7 @@
    "name": "wall_fan_2",
    "kind": "wall_fan",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -16310,7 +18058,7 @@
    "name": "wall_sign_0",
    "kind": "wall_sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -16486,7 +18234,7 @@
    "name": "wall_sign_4",
    "kind": "wall_sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -16561,7 +18309,7 @@
    "name": "wall_sign_5",
    "kind": "wall_sign",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -16614,7 +18362,7 @@
    "name": "warped_door",
    "kind": "door",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -16658,7 +18406,7 @@
    "name": "warped_fence_gate",
    "kind": "gate",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -16700,6 +18448,27 @@
    ],
    "water": true,
    "model": true
+  },
+  {
+   "name": "warped_pressure_plate",
+   "kind": "plate",
+   "material": "wood",
+   "sound": "futureold:nether_wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "warped_pressure_plate",
+     "tex": [
+      "warped_planks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ]
   },
   {
    "name": "warped_sign",
@@ -16755,7 +18524,7 @@
    "name": "warped_trapdoor",
    "kind": "trapdoor",
    "material": "wood",
-   "sound": "stone",
+   "sound": "futureold:nether_wood",
    "opaque": true,
    "variants": [
     {
@@ -17009,6 +18778,50 @@
    "water": true
   },
   {
+   "name": "waxed_exposed_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_exposed_lightning_rod",
+     "tex": [
+      "exposed_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "waxed_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_lightning_rod",
+     "tex": [
+      "lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "waxed_oxidized_copper_bars",
    "kind": "pane",
    "material": "iron",
@@ -17124,6 +18937,28 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "waxed_oxidized_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_oxidized_lightning_rod",
+     "tex": [
+      "oxidized_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
   },
   {
    "name": "waxed_weathered_copper_bars",
@@ -17243,6 +19078,28 @@
    "water": true
   },
   {
+   "name": "waxed_weathered_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_weathered_lightning_rod",
+     "tex": [
+      "weathered_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "weathered_copper_bars",
    "kind": "pane",
    "material": "iron",
@@ -17360,10 +19217,81 @@
    "water": true
   },
   {
+   "name": "weathered_lightning_rod",
+   "kind": "rod",
+   "material": "iron",
+   "sound": "futureold:copper",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "weathered_lightning_rod",
+     "tex": [
+      "weathered_lightning_rod"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 1,
+     "light": 0
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "weeping_vines",
+   "kind": "nether_vines",
+   "material": "plants",
+   "sound": "futureold:weeping_vines",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "weeping_vines",
+     "tex": [
+      "weeping_vines"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
+   "name": "weeping_vines_plant",
+   "kind": "nether_vines",
+   "material": "plants",
+   "sound": "futureold:weeping_vines",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "weeping_vines_plant",
+     "tex": [
+      "weeping_vines_plant"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:weeping_vines:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     },
+     "silk": true
+    }
+   ]
+  },
+  {
    "name": "white_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -17389,7 +19317,7 @@
    "name": "white_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -17416,7 +19344,7 @@
    "name": "white_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -17440,7 +19368,7 @@
    "name": "white_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {
@@ -17461,10 +19389,46 @@
    "water": true
   },
   {
+   "name": "wildflowers",
+   "kind": "segments",
+   "material": "plants",
+   "sound": "futureold:pink_petals",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wildflowers",
+     "tex": [
+      "wildflowers"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "wildflowers",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "yellow_banner",
    "kind": "banner",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -17490,7 +19454,7 @@
    "name": "yellow_bed",
    "kind": "bed",
    "material": "wood",
-   "sound": "wood",
+   "sound": "futureold:wood",
    "opaque": true,
    "variants": [
     {
@@ -17517,7 +19481,7 @@
    "name": "yellow_concrete_stairs",
    "kind": "stairs",
    "material": "rock",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -17538,10 +19502,51 @@
    "water": true
   },
   {
+   "name": "yellow_poplar_leaves",
+   "kind": "leaves",
+   "material": "leaves",
+   "sound": "futureold:poplar_leaves",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "yellow_poplar_leaves",
+     "tex": [
+      "yellow_poplar_leaves"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "sticks",
+     "ambient": "block.poplar_leaves.ambient",
+     "sapling": "futureold:poplar_sapling:0",
+     "near": [
+      "minecraft:log2:0",
+      "minecraft:log:2",
+      "minecraft:log:0",
+      "minecraft:log:3",
+      "minecraft:log:1",
+      "minecraft:log2:1",
+      "futureold:pillar_9:3",
+      "futureold:pillar_9:0",
+      "futureold:pillar_4:0",
+      "futureold:pillar_12:1"
+     ]
+    }
+   ],
+   "water": true,
+   "fire": [
+    30,
+    60
+   ]
+  },
+  {
    "name": "yellow_wool_stairs",
    "kind": "stairs",
    "material": "rock_soft",
-   "sound": "cloth",
+   "sound": "futureold:wool",
    "opaque": true,
    "variants": [
     {

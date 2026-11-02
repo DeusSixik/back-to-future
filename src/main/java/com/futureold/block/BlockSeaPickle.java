@@ -134,7 +134,7 @@ public class BlockSeaPickle extends Block implements IGrowable, BakedModels.Hold
 
     private static boolean supported(World world, int x, int y, int z) {
         return world.getBlock(x, y - 1, z)
-            .isSideSolid(world, x, y - 1, z, ForgeDirection.UP);
+            .isSideSolid(world, x, y - 1, z, ForgeDirection.UP) || Support.any(world, x, y - 1, z, ForgeDirection.UP);
     }
 
     @Override

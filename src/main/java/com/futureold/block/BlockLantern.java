@@ -120,7 +120,7 @@ public class BlockLantern extends Block implements ModBlocks.HasVariants, BakedM
      */
     static boolean holdsCenter(World world, int x, int y, int z, ForgeDirection face) {
         Block b = world.getBlock(x, y, z);
-        if (b.isSideSolid(world, x, y, z, face)) {
+        if (Support.center(world, x, y, z, face)) {
             return true;
         }
         if (b instanceof BlockChain) {

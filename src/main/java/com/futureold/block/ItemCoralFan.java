@@ -1,13 +1,22 @@
 package com.futureold.block;
 
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.futureold.FutureOld;
 import com.futureold.content.Refs;
 
-/** A coral fan: on a top face the fan itself, against a side its fan on a wall (26.3's StandingAndWallBlockItem). */
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * A coral fan: on a top face the fan itself, against a side its fan on a wall (26.3's StandingAndWallBlockItem). The
+ * item is flat, as 26.3's: its sprite is in the items' atlas, so the game draws it as an item, not as the block.
+ */
 public class ItemCoralFan extends ItemBlockVariants {
 
     /** Clicked side (north, south, west, east) -> the wall fan's facing (south 0, west 1, north 2, east 3). */
@@ -15,6 +24,33 @@ public class ItemCoralFan extends ItemBlockVariants {
 
     public ItemCoralFan(Block block) {
         super(block);
+    }
+
+    @SideOnly(Side.CLIENT)
+    private IIcon[] icons;
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getSpriteNumber() {
+        return 1;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerIcons(IIconRegister register) {
+        Variants variants = ((ModBlocks.HasVariants) this.field_150939_a).variants();
+        this.icons = new IIcon[16];
+        for (int damage = 0; damage < 16; damage++) {
+            String item = variants.get(damage).flat;
+            this.icons[damage] = item == null ? null : register.registerIcon(FutureOld.MOD_ID + ":" + item);
+        }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int damage) {
+        IIcon icon = this.icons == null ? null : this.icons[damage & 15];
+        return icon != null ? icon : super.getIconFromDamage(damage);
     }
 
     @Override

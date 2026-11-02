@@ -43,6 +43,7 @@ public final class SignNet {
         net = NetworkRegistry.INSTANCE.newSimpleChannel(FutureOld.MOD_ID);
         net.registerMessage(OpenHandler.class, Open.class, 0, Side.CLIENT);
         net.registerMessage(EditHandler.class, Edit.class, 1, Side.SERVER);
+        net.registerMessage(VibrationHandler.class, Vibration.class, 2, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -58,6 +59,52 @@ public final class SignNet {
     /** Sends the text of the side being edited (client). */
     public static void sendText(int x, int y, int z, boolean front, String[] lines) {
         net.sendToServer(new Edit(x, y, z, front, lines));
+    }
+
+    /** A vibration's way to a sculk sensor, for the clients near it to draw (server). */
+    public static void sendVibration(net.minecraft.world.World world, double fx, double fy, double fz, double tx,
+        double ty, double tz, int ticks) {
+        net.sendToAllAround(
+            new Vibration(fx, fy, fz, tx, ty, tz, ticks),
+            new NetworkRegistry.TargetPoint(world.provider.dimensionId, tx, ty, tz, 64.0D));
+    }
+
+    public static final class Vibration implements IMessage {
+
+        double[] p = new double[6];
+        int ticks;
+
+        public Vibration() {}
+
+        Vibration(double fx, double fy, double fz, double tx, double ty, double tz, int ticks) {
+            this.p = new double[] { fx, fy, fz, tx, ty, tz };
+            this.ticks = ticks;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            for (int i = 0; i < 6; i++) {
+                this.p[i] = buf.readFloat();
+            }
+            this.ticks = buf.readShort();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            for (int i = 0; i < 6; i++) {
+                buf.writeFloat((float) this.p[i]);
+            }
+            buf.writeShort(this.ticks);
+        }
+    }
+
+    public static final class VibrationHandler implements IMessageHandler<Vibration, IMessage> {
+
+        @Override
+        public IMessage onMessage(Vibration m, MessageContext ctx) {
+            FutureOld.proxy.vibrationParticle(m.p[0], m.p[1], m.p[2], m.p[3], m.p[4], m.p[5], m.ticks);
+            return null;
+        }
     }
 
     public static final class Ticks {

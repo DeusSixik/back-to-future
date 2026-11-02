@@ -114,7 +114,14 @@ public final class CreativeOrder {
                         }
                         break;
                     case "@spawn_eggs":
-                        Items.spawn_egg.getSubItems(Items.spawn_egg, CreativeTabs.tabMisc, add);
+                        // The eggs not listed by name (other mods' creatures)
+                        List<ItemStack> eggs = new ArrayList<>();
+                        Items.spawn_egg.getSubItems(Items.spawn_egg, CreativeTabs.tabMisc, eggs);
+                        for (ItemStack e : eggs) {
+                            if (!listed.contains(key(e))) {
+                                add.add(e);
+                            }
+                        }
                         break;
                     default:
                         ItemStack s = Refs.stack(ref, 1);

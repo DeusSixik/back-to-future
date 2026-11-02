@@ -131,8 +131,7 @@ public class BlockShelfMushroom extends Block implements BakedModels.Holder, IGr
     private static boolean canStay(World world, int x, int y, int z, int facing) {
         int bx = x - DIRS[facing][0];
         int bz = z - DIRS[facing][1];
-        return world.getBlock(bx, y, bz)
-            .isSideSolid(world, bx, y, bz, SIDES[facing]);
+        return Support.full(world, bx, y, bz, SIDES[facing]);
     }
 
     @Override

@@ -69,9 +69,79 @@
      "tex": "prismarine_crystals"
     },
     {
+     "meta": 14,
+     "id": "white_dye",
+     "tex": "white_dye"
+    },
+    {
+     "meta": 25,
+     "id": "blue_dye",
+     "tex": "blue_dye"
+    },
+    {
+     "meta": 26,
+     "id": "black_dye",
+     "tex": "black_dye"
+    },
+    {
+     "meta": 27,
+     "id": "brown_dye",
+     "tex": "brown_dye"
+    },
+    {
      "meta": 13,
      "id": "glow_ink_sac",
      "tex": "glow_ink_sac"
+    },
+    {
+     "meta": 15,
+     "id": "flower_banner_pattern",
+     "tex": "flower_banner_pattern"
+    },
+    {
+     "meta": 16,
+     "id": "creeper_banner_pattern",
+     "tex": "creeper_banner_pattern"
+    },
+    {
+     "meta": 17,
+     "id": "skull_banner_pattern",
+     "tex": "skull_banner_pattern"
+    },
+    {
+     "meta": 18,
+     "id": "mojang_banner_pattern",
+     "tex": "mojang_banner_pattern"
+    },
+    {
+     "meta": 19,
+     "id": "globe_banner_pattern",
+     "tex": "globe_banner_pattern"
+    },
+    {
+     "meta": 20,
+     "id": "piglin_banner_pattern",
+     "tex": "piglin_banner_pattern"
+    },
+    {
+     "meta": 21,
+     "id": "flow_banner_pattern",
+     "tex": "flow_banner_pattern"
+    },
+    {
+     "meta": 22,
+     "id": "guster_banner_pattern",
+     "tex": "guster_banner_pattern"
+    },
+    {
+     "meta": 23,
+     "id": "field_masoned_banner_pattern",
+     "tex": "field_masoned_banner_pattern"
+    },
+    {
+     "meta": 24,
+     "id": "bordure_indented_banner_pattern",
+     "tex": "bordure_indented_banner_pattern"
     }
    ]
   },
@@ -82,6 +152,16 @@
      "meta": 0,
      "id": "glow_berries",
      "tex": "glow_berries"
+    }
+   ]
+  },
+  {
+   "name": "sweet_berries",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sweet_berries",
+     "tex": "sweet_berries"
     }
    ]
   },
@@ -122,6 +202,96 @@
      "meta": 0,
      "id": "armor_stand",
      "tex": "armor_stand"
+    }
+   ]
+  },
+  {
+   "name": "iron_golem_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "iron_golem_spawn_egg",
+     "tex": "iron_golem_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "snow_golem_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snow_golem_spawn_egg",
+     "tex": "snow_golem_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "ender_dragon_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ender_dragon_spawn_egg",
+     "tex": "ender_dragon_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "wither_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wither_spawn_egg",
+     "tex": "wither_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "donkey_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "donkey_spawn_egg",
+     "tex": "donkey_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "mule_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mule_spawn_egg",
+     "tex": "mule_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "skeleton_horse_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "skeleton_horse_spawn_egg",
+     "tex": "skeleton_horse_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "zombie_horse_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "zombie_horse_spawn_egg",
+     "tex": "zombie_horse_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "wither_skeleton_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wither_skeleton_spawn_egg",
+     "tex": "wither_skeleton_spawn_egg"
     }
    ]
   },
@@ -332,6 +502,166 @@
      "meta": 0,
      "id": "bamboo_chest_raft",
      "tex": "bamboo_chest_raft"
+    }
+   ]
+  },
+  {
+   "name": "white_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "white_cushion",
+     "tex": "white_cushion"
+    }
+   ]
+  },
+  {
+   "name": "orange_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "orange_cushion",
+     "tex": "orange_cushion"
+    }
+   ]
+  },
+  {
+   "name": "magenta_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "magenta_cushion",
+     "tex": "magenta_cushion"
+    }
+   ]
+  },
+  {
+   "name": "light_blue_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_blue_cushion",
+     "tex": "light_blue_cushion"
+    }
+   ]
+  },
+  {
+   "name": "yellow_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "yellow_cushion",
+     "tex": "yellow_cushion"
+    }
+   ]
+  },
+  {
+   "name": "lime_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lime_cushion",
+     "tex": "lime_cushion"
+    }
+   ]
+  },
+  {
+   "name": "pink_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pink_cushion",
+     "tex": "pink_cushion"
+    }
+   ]
+  },
+  {
+   "name": "gray_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "gray_cushion",
+     "tex": "gray_cushion"
+    }
+   ]
+  },
+  {
+   "name": "light_gray_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_gray_cushion",
+     "tex": "light_gray_cushion"
+    }
+   ]
+  },
+  {
+   "name": "cyan_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cyan_cushion",
+     "tex": "cyan_cushion"
+    }
+   ]
+  },
+  {
+   "name": "purple_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "purple_cushion",
+     "tex": "purple_cushion"
+    }
+   ]
+  },
+  {
+   "name": "blue_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "blue_cushion",
+     "tex": "blue_cushion"
+    }
+   ]
+  },
+  {
+   "name": "brown_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brown_cushion",
+     "tex": "brown_cushion"
+    }
+   ]
+  },
+  {
+   "name": "green_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "green_cushion",
+     "tex": "green_cushion"
+    }
+   ]
+  },
+  {
+   "name": "red_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "red_cushion",
+     "tex": "red_cushion"
+    }
+   ]
+  },
+  {
+   "name": "black_cushion",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "black_cushion",
+     "tex": "black_cushion"
     }
    ]
   }

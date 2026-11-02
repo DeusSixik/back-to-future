@@ -128,6 +128,11 @@ final class RenderModBoat extends Render {
         if (hurt > 0.0F) {
             GL11.glRotatef(MathHelper.sin(hurt) * hurt * damage / 10.0F * boat.hurtDir(), 1.0F, 0.0F, 0.0F);
         }
+        // Rocking over a bubble column (26.3's BoatRenderer: about the axis (1, 0, 1))
+        float bubble = boat.bubbleAngle(partial);
+        if (bubble != 0.0F) {
+            GL11.glRotatef(bubble, 1.0F, 0.0F, 1.0F);
+        }
         GL11.glScalef(-1.0F, -1.0F, 1.0F);
         GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
         bindEntityTexture(entity);

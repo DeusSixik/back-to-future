@@ -1,14 +1,22 @@
 package com.futureold;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.ContainerFurnace;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import com.futureold.block.BlockGrindstone;
+import com.futureold.block.BlockLoom;
+import com.futureold.block.BlockModFurnace;
 import com.futureold.block.BlockShulkerBox;
+import com.futureold.block.BlockStonecutter;
 
 import cpw.mods.fml.common.network.IGuiHandler;
 
-/** The mod's containers with a GUI of their own: the shulker box (its screen is the client proxy's). */
+/**
+ * The mod's containers with a GUI of their own: the shulker box, the smoker and blast furnace (vanilla's furnace
+ * screen), the stonecutter, the grindstone and the loom (their screens are the client proxy's).
+ */
 public final class Guis implements IGuiHandler {
 
     @Override
@@ -16,6 +24,18 @@ public final class Guis implements IGuiHandler {
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return new BlockShulkerBox.ContainerBox(player.inventory, (BlockShulkerBox.Tile) te);
+        }
+        if (id == BlockModFurnace.GUI && te instanceof BlockModFurnace.Tile) {
+            return new ContainerFurnace(player.inventory, (BlockModFurnace.Tile) te);
+        }
+        if (id == BlockStonecutter.GUI) {
+            return new BlockStonecutter.ContainerCutter(player.inventory, world, x, y, z);
+        }
+        if (id == BlockGrindstone.GUI) {
+            return new BlockGrindstone.ContainerGrind(player.inventory, world, x, y, z);
+        }
+        if (id == BlockLoom.GUI) {
+            return new BlockLoom.ContainerLoom(player.inventory, world, x, y, z);
         }
         return null;
     }
@@ -26,7 +46,7 @@ public final class Guis implements IGuiHandler {
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return FutureOld.proxy.shulkerGui(player, (BlockShulkerBox.Tile) te);
         }
-        return null;
+        return FutureOld.proxy.stationGui(id, player, world, x, y, z);
     }
 
 }

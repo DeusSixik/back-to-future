@@ -1,6 +1,8 @@
 package com.futureold.block;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -11,11 +13,17 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.Facing;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -28,7 +36,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Banners of every color, as 26.3's: standing ({@code banner}, one id per color, meta the turn of 16) or on a wall
  * ({@code wall_banner}, 4 colors per id: variant << 2 | facing south, west, north, east). Drawn by the client
- * (BannerRender) from an empty tile; no patterns (they come with the loom).
+ * (ContainerRenders) from its tile, which holds its layers of patterns (BannerPatterns, made in the loom); the item
+ * keeps them.
  */
 public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants {
 
@@ -165,9 +174,40 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
         }
     }
 
+    /** The banner's item with its layers. */
+    ItemStack item(World world, int x, int y, int z) {
+        ItemStack s = new ItemStack(ITEMS.get(color(world.getBlockMetadata(x, y, z))));
+        TileEntity te = world.getTileEntity(x, y, z);
+        return te instanceof Tile ? BannerPatterns.with(s, ((Tile) te).layers) : s;
+    }
+
+    /** Dropped by breakBlock (its tile is still there), unless a creative player broke it. */
     @Override
     public Item getItemDropped(int meta, Random random, int fortune) {
-        return ITEMS.get(color(meta));
+        return null;
+    }
+
+    @Override
+    public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player) {
+        TileEntity te = world.getTileEntity(x, y, z);
+        if (player.capabilities.isCreativeMode && te instanceof Tile) {
+            ((Tile) te).noDrop = true;
+        }
+    }
+
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+        TileEntity te = world.getTileEntity(x, y, z);
+        if (!world.isRemote && te instanceof Tile && !((Tile) te).noDrop) {
+            ItemStack s = BannerPatterns.with(new ItemStack(ITEMS.get(color(meta))), ((Tile) te).layers);
+            dropBlockAsItem(world, x, y, z, s);
+        }
+        super.breakBlock(world, x, y, z, block, meta);
+    }
+
+    @Override
+    public ItemStack getPickBlock(net.minecraft.util.MovingObjectPosition target, World world, int x, int y, int z) {
+        return item(world, x, y, z);
     }
 
     @Override
@@ -181,12 +221,39 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
         return ITEMS.get(color(world.getBlockMetadata(x, y, z)));
     }
 
-    /** For the renderer (patterns, when there is a loom). */
+    /** The banner's layers, for the renderer and the drop. */
     public static class Tile extends TileEntity {
+
+        public List<BannerPatterns.Layer> layers = new ArrayList<>();
+        boolean noDrop;
 
         @Override
         public boolean canUpdate() {
             return false;
+        }
+
+        @Override
+        public void writeToNBT(NBTTagCompound tag) {
+            super.writeToNBT(tag);
+            BannerPatterns.write(tag, this.layers);
+        }
+
+        @Override
+        public void readFromNBT(NBTTagCompound tag) {
+            super.readFromNBT(tag);
+            this.layers = BannerPatterns.read(tag);
+        }
+
+        @Override
+        public Packet getDescriptionPacket() {
+            NBTTagCompound tag = new NBTTagCompound();
+            writeToNBT(tag);
+            return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 0, tag);
+        }
+
+        @Override
+        public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
+            readFromNBT(packet.func_148857_g());
         }
     }
 
@@ -218,6 +285,18 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
                 .getUnlocalizedName();
         }
 
+        /** 26.3's tooltip: the layers, each a line (its pattern in its color). */
+        @Override
+        @SideOnly(Side.CLIENT)
+        @SuppressWarnings({ "rawtypes", "unchecked" })
+        public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+            for (BannerPatterns.Layer l : BannerPatterns.of(stack)) {
+                lines.add(
+                    EnumChatFormatting.GRAY + StatCollector.translateToLocal(
+                        FutureOld.MOD_ID + ".banner." + l.pattern + "." + BannerPatterns.COLOR_NAMES[l.color]));
+            }
+        }
+
         public int tint() {
             return ((BlockBanner) ModBlocks.get(this.color + "_banner")).tint(0);
         }
@@ -247,10 +326,17 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
                 int f = side == 2 ? 2 : side == 3 ? 0 : side == 4 ? 1 : 3;
                 meta = ModBlocks.metaOf(this.color + "_wall_banner") | f;
             }
+            // Placed on both sides, as an ItemBlock: the client's banner has its layers from its first frame (the
+            // server's block then changes nothing there, and its tile's packet carries the same layers)
+            world.setBlock(x, y, z, block, meta, 3);
+            TileEntity te = world.getTileEntity(x, y, z);
+            if (te instanceof Tile) {
+                ((Tile) te).layers = new ArrayList<>(BannerPatterns.of(stack));
+            }
+            stack.stackSize--;
             if (world.isRemote) {
                 return true;
             }
-            world.setBlock(x, y, z, block, meta, 3);
             world.playSoundEffect(
                 x + 0.5D,
                 y + 0.5D,
@@ -258,7 +344,6 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
                 block.stepSound.func_150496_b(),
                 (block.stepSound.getVolume() + 1.0F) / 2.0F,
                 block.stepSound.getPitch() * 0.8F);
-            stack.stackSize--;
             return true;
         }
     }

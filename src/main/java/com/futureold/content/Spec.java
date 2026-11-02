@@ -73,12 +73,26 @@ public final class Spec {
         public String dead;
         /** Coral fan: the fan on a wall it is set as against a side. */
         public String wall;
+        /** Coral fan: the sprite of its item, drawn flat from the items' atlas. */
+        public String flat;
         /** Concrete powder: the concrete it sets into in water. */
         public String concrete;
         /** Plants: width and height in pixels. */
         public int[] shape;
-        /** Plants: tinted with the grass of the biome. */
+        /** Plants: tinted with the grass of the biome; leaves: with its foliage. */
         public boolean tint;
+        /** Leaves: the sound they rustle with (26.3's AmbientLeavesBlockSoundPlayer). */
+        public String ambient;
+        /** Leaves: the blocks one of which they rustle beside. */
+        public List<String> near;
+        /** Mangrove leaves: the propagule bone meal hangs under them. */
+        public String propagule;
+        /** Leaves: the sapling they drop (26.3's chances by fortune). */
+        public String sapling;
+        /** The propagule: the blocks it hangs under. */
+        public List<String> hangs;
+        /** Saplings and the propagule: the tags their tree's growth reads (replaceable, keep_below...). */
+        public Map<String, List<String>> tree;
     }
 
     public static final class DropSpec {
@@ -110,6 +124,10 @@ public final class Spec {
         public List<Shaped> shaped = new ArrayList<>();
         public List<Shapeless> shapeless = new ArrayList<>();
         public List<Smelting> smelting = new ArrayList<>();
+        /** The workstations' recipes (26.3's stonecutting, blasting and smoking). */
+        public List<Smelting> stonecutting = new ArrayList<>();
+        public List<Smelting> blasting = new ArrayList<>();
+        public List<Smelting> smoking = new ArrayList<>();
     }
 
     public static final class Shaped {

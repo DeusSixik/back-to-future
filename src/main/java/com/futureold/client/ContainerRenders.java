@@ -1,6 +1,7 @@
 package com.futureold.client;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
@@ -26,6 +27,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
 import com.futureold.block.BakedModels;
+import com.futureold.block.BannerPatterns;
 import com.futureold.block.BlockBanner;
 import com.futureold.block.BlockCopperChest;
 import com.futureold.block.BlockModBed;
@@ -75,6 +77,8 @@ final class ContainerRenders {
             .values()) {
             MinecraftForgeClient.registerItemRenderer(item, new Items(3));
         }
+        // Vanilla's bed item, drawn as the red bed it puts
+        MinecraftForgeClient.registerItemRenderer(net.minecraft.init.Items.bed, new Items(3));
     }
 
     // ------------------------------------------------------------------ the chest (26.3's ChestModel, y up)
@@ -275,8 +279,11 @@ final class ContainerRenders {
     private static final BannerModel STANDING = new BannerModel(true);
     private static final BannerModel ON_WALL = new BannerModel(false);
 
-    /** A banner at the origin of its block, turned (degrees), its cloth waving by wave (0 to 1). */
-    static void drawBanner(boolean wall, float yRot, int tint, float wave) {
+    /**
+     * A banner at the origin of its block, turned (degrees), its cloth waving by wave (0 to 1), with its layers of
+     * patterns over the base color.
+     */
+    static void drawBanner(boolean wall, float yRot, int tint, float wave, List<BannerPatterns.Layer> layers) {
         BannerModel m = wall ? ON_WALL : STANDING;
         GL11.glPushMatrix();
         GL11.glTranslatef(0.5F, 0.0F, 0.5F);
@@ -300,6 +307,13 @@ final class ContainerRenders {
         GL11.glDepthFunc(GL11.GL_LEQUAL);
         GL11.glColor4f((tint >> 16 & 255) / 255.0F, (tint >> 8 & 255) / 255.0F, (tint & 255) / 255.0F, 1.0F);
         m.flag.render(0.0625F);
+        for (BannerPatterns.Layer l : layers) {
+            mc.getTextureManager()
+                .bindTexture(texture("entity/banner/" + l.pattern));
+            int c = BlockBanner.COLORS[l.color];
+            GL11.glColor4f((c >> 16 & 255) / 255.0F, (c >> 8 & 255) / 255.0F, (c & 255) / 255.0F, 1.0F);
+            m.flag.render(0.0625F);
+        }
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glPopMatrix();
@@ -321,7 +335,7 @@ final class ContainerRenders {
                 / 100.0F;
             GL11.glPushMatrix();
             GL11.glTranslated(x, y, z);
-            drawBanner(b.isWall(), b.yRot(meta), b.tint(meta), wave);
+            drawBanner(b.isWall(), b.yRot(meta), b.tint(meta), wave, ((BlockBanner.Tile) te).layers);
             GL11.glPopMatrix();
         }
     }
@@ -418,8 +432,8 @@ final class ContainerRenders {
 
         @Override
         public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
-            if (this.what == 3 && helper == ItemRendererHelper.INVENTORY_BLOCK) {
-                // The bed in a slot as 26.3 shows it (bedInSlot)
+            if ((this.what == 3 || this.what == 2) && helper == ItemRendererHelper.INVENTORY_BLOCK) {
+                // The bed and the banner in a slot as 26.3 shows them (bedInSlot, bannerInSlot)
                 return false;
             }
             return helper == ItemRendererHelper.INVENTORY_BLOCK || helper == ItemRendererHelper.ENTITY_BOBBING
@@ -432,7 +446,14 @@ final class ContainerRenders {
                 bedInSlot(stack);
                 return;
             }
+            if (this.what == 2 && type == ItemRenderType.INVENTORY) {
+                bannerInSlot(stack);
+                return;
+            }
             GL11.glPushMatrix();
+            // The cut-outs of the sprites (the shulker's lid) stay clear, as in the world
+            GL11.glEnable(GL11.GL_ALPHA_TEST);
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
             boolean centered = type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY;
             if (centered) {
                 GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
@@ -458,7 +479,12 @@ final class ContainerRenders {
                     GL11.glTranslatef(0.5F, centered ? 0.1F : 0.0F, 0.5F);
                     GL11.glScalef(0.55F, 0.55F, 0.55F);
                     GL11.glTranslatef(-0.5F, 0.0F, -0.5F);
-                    drawBanner(false, 0.0F, ((BlockBanner.ItemBanner) stack.getItem()).tint(), 0.0F);
+                    drawBanner(
+                        false,
+                        0.0F,
+                        ((BlockBanner.ItemBanner) stack.getItem()).tint(),
+                        0.0F,
+                        BannerPatterns.of(stack));
                     break;
                 default:
                     drawBed(stack);
@@ -487,6 +513,31 @@ final class ContainerRenders {
             GL11.glDisable(GL11.GL_CULL_FACE);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             drawBedModel(stack, true);
+            GL11.glPopMatrix();
+            GL11.glPopAttrib();
+        }
+
+        /**
+         * 26.3's banner item in a slot, with the gui transform of its template_banner: 3.25 pixels down, turned 30 and
+         * 20 degrees, at 0.5325; the standing banner whole, its cloth to the viewer.
+         */
+        private static void bannerInSlot(ItemStack stack) {
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glPushMatrix();
+            GL11.glTranslatef(8.0F, 8.0F, 100.0F);
+            GL11.glScalef(16.0F, -16.0F, 16.0F);
+            GL11.glTranslatef(0.0F, -3.25F / 16, 0.0F);
+            GL11.glRotatef(30.0F, 1.0F, 0.0F, 0.0F);
+            GL11.glRotatef(20.0F, 0.0F, 1.0F, 0.0F);
+            GL11.glScalef(0.5325F, 0.5325F, 0.5325F);
+            GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glDisable(GL11.GL_CULL_FACE);
+            GL11.glEnable(GL11.GL_ALPHA_TEST);
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+            drawBanner(false, 0.0F, ((BlockBanner.ItemBanner) stack.getItem()).tint(), 0.0F, BannerPatterns.of(stack));
             GL11.glPopMatrix();
             GL11.glPopAttrib();
         }

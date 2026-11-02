@@ -128,8 +128,11 @@ public final class DragonHeadRender extends TileEntitySpecialRenderer implements
         // As the other heads (SkullItemRender), the dragon's being twice as big drawn at 3/4
         GL11.glPushMatrix();
         if (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY) {
-            GL11.glScalef(0.75F, 0.75F, 0.75F);
-            head(0.0D, -0.3D, 0.0D, 180.0F, 0.0F);
+            // The head with its snout is 1.5 blocks long and 0.75 high, its middle 0.375 towards the snout: as big as
+            // 26.3 shows it (its gui scale 0.6 of a skull's, which is 1.6 here), its middle at the slot's, the face to
+            // the right (east)
+            GL11.glScalef(0.96F, 0.96F, 0.96F);
+            head(-0.375D, -0.375D, 0.0D, 90.0F, 0.0F);
         } else {
             GL11.glTranslatef(0.5F, 0.25F, 0.5F);
             GL11.glScalef(0.75F, 0.75F, 0.75F);

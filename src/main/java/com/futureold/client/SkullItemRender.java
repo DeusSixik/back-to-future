@@ -38,9 +38,11 @@ final class SkullItemRender implements IItemRenderer {
         }
         GL11.glPushMatrix();
         if (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY) {
-            // Centered as a block: the head's base a quarter below the middle
+            // 26.3's template_skull shows the head at scale 1 where blocks are at 0.625 (1.6 times a block's);
+            // centered as a block, the head's base a quarter below the middle, its face to the right (east)
+            GL11.glScalef(1.6F, 1.6F, 1.6F);
             TileEntitySkullRenderer.field_147536_b
-                .func_152674_a(-0.5F, -0.25F, -0.5F, 1, 180.0F, item.getItemDamage(), owner);
+                .func_152674_a(-0.5F, -0.25F, -0.5F, 1, 90.0F, item.getItemDamage(), owner);
         } else {
             TileEntitySkullRenderer.field_147536_b
                 .func_152674_a(0.0F, 0.25F, 0.0F, 1, 135.0F, item.getItemDamage(), owner);

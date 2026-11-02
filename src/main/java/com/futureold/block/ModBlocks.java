@@ -76,6 +76,20 @@ public final class ModBlocks {
         return false;
     }
 
+    /** As {@link #isAny}, any meta of a block that has no variants (leaves, natural or placed). */
+    static boolean isAnyBlock(java.util.List<String> refs, IBlockAccess world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        boolean variants = b instanceof HasVariants;
+        int meta = variants ? ((HasVariants) b).variants()
+            .index(world.getBlockMetadata(x, y, z)) : 0;
+        for (String ref : refs) {
+            if (Refs.block(ref) == b && (!variants || ref.endsWith(":*") || Refs.meta(ref) == meta)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean isDoubleSlab(Block b) {
         return b instanceof BlockModSlab && ((BlockModSlab) b).isDouble();
     }
@@ -131,6 +145,9 @@ public final class ModBlocks {
                     break;
                 case "shulker":
                     GameRegistry.registerBlock(block, BlockShulkerBox.ItemShulkerBox.class, spec.name);
+                    break;
+                case "segments":
+                    GameRegistry.registerBlock(block, BlockSegments.ItemSegments.class, spec.name);
                     break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
@@ -306,6 +323,12 @@ public final class ModBlocks {
                 return new BlockShelfMushroom(spec, m);
             case "lantern":
                 return new BlockLantern(spec, m);
+            case "torch":
+                return new BlockModTorch(spec);
+            case "propagule":
+                return new BlockPropagule(spec, m);
+            case "sapling":
+                return new BlockModSapling(spec, m);
             case "candle":
                 return new BlockCandle(spec, m);
             case "sign":
@@ -335,6 +358,34 @@ public final class ModBlocks {
                 return new BlockBigDripleaf(spec, m);
             case "button":
                 return new BlockModButton(spec, m);
+            case "segments":
+                return new BlockSegments(spec, m);
+            case "rod":
+                return new BlockLightningRod(spec, m);
+            case "nether_vines":
+                return new BlockNetherVines(spec, m);
+            case "berry_bush":
+                return new BlockSweetBerryBush(spec, m);
+            case "sensor":
+                return new BlockSculkSensor(spec, m);
+            case "shrieker":
+                return new BlockSculkShrieker(spec, m);
+            case "catalyst":
+                return new BlockSculkCatalyst(spec, m);
+            case "campfire":
+                return new BlockCampfire(spec, m);
+            case "plate":
+                return new BlockModPressurePlate(spec, m);
+            case "furnace":
+                return new BlockModFurnace(spec, m);
+            case "stonecutter":
+                return new BlockStonecutter(spec, m);
+            case "grindstone":
+                return new BlockGrindstone(spec, m);
+            case "composter":
+                return new BlockComposter(spec, m);
+            case "loom":
+                return new BlockLoom(spec, m);
             default:
                 return CaveBlocks.create(spec);
         }
@@ -389,7 +440,11 @@ public final class ModBlocks {
                     || spec.name.equals("big_dripleaf_stem")
                     // Vanilla's items are theirs
                     || spec.name.equals("oak_button")
-                    || spec.name.equals("stone_button");
+                    || spec.name.equals("stone_button")
+                    // Placed by the vines' tip item and by sweet berries
+                    || spec.name.equals("weeping_vines_plant")
+                    || spec.name.equals("twisting_vines_plant")
+                    || spec.name.equals("sweet_berry_bush");
         }
     }
 
@@ -428,6 +483,8 @@ public final class ModBlocks {
                 return Material.plants;
             case "vine":
                 return Material.vine;
+            case "circuits":
+                return Material.circuits;
             default:
                 return ROCK_SOFT;
         }

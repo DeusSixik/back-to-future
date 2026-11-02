@@ -145,7 +145,7 @@ public class BlockSeaPlant extends Block implements IGrowable, IShearable, ModBl
         if (magma != null && magma.isMagma(world.getBlockMetadata(x, y - 1, z))) {
             return false;
         }
-        return below.isSideSolid(world, x, y - 1, z, ForgeDirection.UP);
+        return Support.full(world, x, y - 1, z, ForgeDirection.UP);
     }
 
     @Override

@@ -117,8 +117,7 @@ public final class BlockEvents {
         int wx = x + Facing.offsetsXForSide[face];
         int wy = y + Facing.offsetsYForSide[face];
         int wz = z + Facing.offsetsZForSide[face];
-        if (!clicked.isSideSolid(world, x, y, z, ForgeDirection.getOrientation(face))
-            || !Water.isSource(world, wx, wy, wz)) {
+        if (!Support.full(world, x, y, z, ForgeDirection.getOrientation(face)) || !Water.isSource(world, wx, wy, wz)) {
             return;
         }
         event.setCanceled(true);
@@ -160,6 +159,65 @@ public final class BlockEvents {
         world.playAuxSFX(2005, wx, wy, wz, 0);
         if (!player.capabilities.isCreativeMode) {
             held.stackSize--;
+        }
+    }
+
+    /**
+     * 26.3's stripping: an axe on a log, wood, stem, hyphae or bamboo block makes it the stripped one, its axis kept
+     * (vanilla's logs of 1.7.10 too: their wood, all bark, is a log with meta 12). The mod's pillars keep vanilla's
+     * layout: the kind in bits 0-1, the axis in 2-3.
+     */
+    @SubscribeEvent
+    public void onStrip(PlayerInteractEvent event) {
+        EntityPlayer player = event.entityPlayer;
+        ItemStack held = player.getCurrentEquippedItem();
+        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || held == null
+            || !(held.getItem() instanceof net.minecraft.item.ItemAxe || held.getItem()
+                .getToolClasses(held)
+                .contains("axe"))) {
+            return;
+        }
+        World world = event.world;
+        int x = event.x;
+        int y = event.y;
+        int z = event.z;
+        Block b = world.getBlock(x, y, z);
+        int meta = world.getBlockMetadata(x, y, z);
+        String id = null;
+        int axis = meta & 12;
+        if (b == net.minecraft.init.Blocks.log || b == net.minecraft.init.Blocks.log2) {
+            String[] woods = b == net.minecraft.init.Blocks.log ? new String[] { "oak", "spruce", "birch", "jungle" }
+                : new String[] { "acacia", "dark_oak", null, null };
+            String w = woods[meta & 3];
+            if (w == null) {
+                return;
+            }
+            if (axis == 12) {
+                id = "stripped_" + w + "_wood";
+                axis = 0;
+            } else {
+                id = "stripped_" + w + "_log";
+            }
+        } else {
+            String own = ModBlocks.idAt(world, x, y, z);
+            if (own != null && !own.startsWith("stripped_") && ModBlocks.get("stripped_" + own) != null) {
+                id = "stripped_" + own;
+            }
+        }
+        Block to = id == null ? null : ModBlocks.get(id);
+        if (to == null) {
+            return;
+        }
+        event.setCanceled(true);
+        player.swingItem();
+        if (world.isRemote) {
+            FutureOld.proxy.sendClick(event);
+            return;
+        }
+        world.setBlock(x, y, z, to, ModBlocks.metaOf(id) | axis, 3);
+        world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":item.axe.strip", 1.0F, 1.0F);
+        if (!player.capabilities.isCreativeMode) {
+            held.damageItem(1, player);
         }
     }
 

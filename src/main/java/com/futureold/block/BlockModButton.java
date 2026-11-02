@@ -174,15 +174,13 @@ public class BlockModButton extends Block implements BakedModels.Holder {
 
     private static boolean held(World world, int x, int y, int z, int meta) {
         int[] s = support(x, y, z, meta);
-        return world.getBlock(s[0], s[1], s[2])
-            .isSideSolid(world, s[0], s[1], s[2], ForgeDirection.getOrientation(s[3]));
+        return Support.full(world, s[0], s[1], s[2], ForgeDirection.getOrientation(s[3]));
     }
 
     @Override
     public boolean canPlaceBlockOnSide(World world, int x, int y, int z, int side) {
         ForgeDirection d = ForgeDirection.getOrientation(side);
-        return world.getBlock(x - d.offsetX, y - d.offsetY, z - d.offsetZ)
-            .isSideSolid(world, x - d.offsetX, y - d.offsetY, z - d.offsetZ, d);
+        return Support.full(world, x - d.offsetX, y - d.offsetY, z - d.offsetZ, d);
     }
 
     @Override
@@ -339,6 +337,38 @@ public class BlockModButton extends Block implements BakedModels.Holder {
     /** Vanilla's oak and stone buttons used on a floor or a ceiling put the mod's (vanilla's cannot be there). */
     public static final class Placer {
 
+        private static final java.util.Map<Class<?>, Boolean> USABLE = new java.util.HashMap<>();
+
+        /** The block's class has a use of its own (overrides onBlockActivated). */
+        private static synchronized boolean usable(Block block) {
+            Boolean u = USABLE.get(block.getClass());
+            if (u == null) {
+                u = false;
+                for (String m : new String[] { "onBlockActivated", "func_149727_a" }) {
+                    try {
+                        u = block.getClass()
+                            .getMethod(
+                                m,
+                                World.class,
+                                int.class,
+                                int.class,
+                                int.class,
+                                EntityPlayer.class,
+                                int.class,
+                                float.class,
+                                float.class,
+                                float.class)
+                            .getDeclaringClass() != Block.class;
+                        break;
+                    } catch (NoSuchMethodException e) {
+                        // The other name (deobfuscated or not)
+                    }
+                }
+                USABLE.put(block.getClass(), u);
+            }
+            return u;
+        }
+
         @SubscribeEvent
         public void onInteract(PlayerInteractEvent event) {
             EntityPlayer player = event.entityPlayer;
@@ -354,8 +384,8 @@ public class BlockModButton extends Block implements BakedModels.Holder {
             }
             World world = event.world;
             Block clicked = world.getBlock(event.x, event.y, event.z);
-            // What opens (a chest under it) is opened, as vanilla's item would let it
-            if (!player.isSneaking() && clicked.hasTileEntity(world.getBlockMetadata(event.x, event.y, event.z))) {
+            // What is used by a click (a button, a chest) is used, as vanilla's item would let it be
+            if (!player.isSneaking() && usable(clicked)) {
                 return;
             }
             int x = event.x;

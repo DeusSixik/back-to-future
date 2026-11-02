@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
@@ -101,13 +102,62 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object stationGui(int id, net.minecraft.entity.player.EntityPlayer player, World world, int x, int y,
+        int z) {
+        if (id == com.futureold.block.BlockModFurnace.GUI
+            && world.getTileEntity(x, y, z) instanceof com.futureold.block.BlockModFurnace.Tile) {
+            return new net.minecraft.client.gui.inventory.GuiFurnace(
+                player.inventory,
+                (com.futureold.block.BlockModFurnace.Tile) world.getTileEntity(x, y, z));
+        }
+        if (id == com.futureold.block.BlockStonecutter.GUI) {
+            return new WorkstationGuis.Cutter(player.inventory, world, x, y, z);
+        }
+        if (id == com.futureold.block.BlockLoom.GUI) {
+            return new LoomGui(player.inventory, world, x, y, z);
+        }
+        if (id == com.futureold.block.BlockGrindstone.GUI) {
+            return new WorkstationGuis.Grind(player.inventory, world, x, y, z);
+        }
+        return null;
+    }
+
+    @Override
     public boolean isParticle(net.minecraft.entity.Entity e) {
         return e instanceof net.minecraft.client.particle.EntityFX;
     }
 
     @Override
+    public void vibrationParticle(double fx, double fy, double fz, double tx, double ty, double tz, int ticks) {
+        World world = Minecraft.getMinecraft().theWorld;
+        if (world != null) {
+            SculkParticles.vibration(world, fx, fy, fz, tx, ty, tz, ticks);
+        }
+    }
+
+    @Override
+    public void shriek(World world, int x, int y, int z) {
+        SculkParticles.shriek(world, x, y, z);
+    }
+
+    @Override
+    public void sculkSoul(World world, double x, double y, double z) {
+        SculkParticles.soul(world, x, y, z);
+    }
+
+    @Override
+    public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {
+        CampfireRender.smoke(world, x, y, z, signal, douse);
+    }
+
+    @Override
     public void smallFlame(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new SmallFlame(world, x, y, z));
+    }
+
+    @Override
+    public void torchFlame(World world, double x, double y, double z, IIcon icon) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new TorchFlame(world, x, y, z, icon));
     }
 
     @Override
@@ -117,7 +167,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
         RenderingRegistry.registerEntityRenderingHandler(EntityModBoat.class, new RenderModBoat());
         RenderingRegistry
-            .registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, new RenderFlatFrame());
+            .registerEntityRenderingHandler(com.futureold.entity.EntityCushion.class, new RenderCushion());
+        RenderFlatFrame flatFrame = new RenderFlatFrame();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, flatFrame);
+        MinecraftForge.EVENT_BUS.register(flatFrame);
+        ClientRegistry
+            .bindTileEntitySpecialRenderer(com.futureold.block.BlockCampfire.Tile.class, new CampfireRender());
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);

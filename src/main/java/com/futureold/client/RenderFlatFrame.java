@@ -5,17 +5,20 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.event.RenderItemInFrameEvent;
 
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.entity.EntityFlatFrame;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * A frame on a floor or under a ceiling: vanilla's renderer draws it as a frame on the north face of a wall (its back
  * 8 pixels south of the middle of its place, the item's top up), turned here to lie on the block, the item's top
  * pointing the way the placer looked.
  */
-final class RenderFlatFrame extends Render {
+public final class RenderFlatFrame extends Render {
 
     @Override
     public void doRender(Entity entity, double x, double y, double z, float yaw, float partial) {
@@ -46,6 +49,18 @@ final class RenderFlatFrame extends Render {
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
         return null;
+    }
+
+    /**
+     * The item lies 1/32 higher than vanilla's renderer puts it against a wall, as 26.3's lies on a floor: what stands
+     * round it (a coral fan) covers no more of it than in 26.3.
+     */
+    @SubscribeEvent
+    public void onItemInFrame(RenderItemInFrameEvent event) {
+        if (event.entityItemFrame instanceof EntityFlatFrame) {
+            // Out of the frame (vanilla's matrix here: z toward the viewer)
+            GL11.glTranslatef(0.0F, 0.0F, 0.03125F);
+        }
     }
 
 }

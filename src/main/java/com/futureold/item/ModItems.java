@@ -5,14 +5,18 @@ import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 
 import com.futureold.FutureOld;
 import com.futureold.block.ModBlocks;
 import com.futureold.content.Spec;
+import com.futureold.entity.EntityCushion;
 import com.futureold.entity.EntityModBoat;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -42,7 +46,7 @@ public final class ModItems {
 
     /** 26.3's fuels among the mod's things that 1.7.10 does not burn by their material. */
     public static int burnTime(ItemStack stack) {
-        if (is(stack, "bamboo")) {
+        if (is(stack, "bamboo") || stack.getItem() instanceof ItemCushion) {
             return 50;
         }
         Block b = Block.getBlockFromItem(stack.getItem());
@@ -70,7 +74,10 @@ public final class ModItems {
             Item item;
             switch (spec.name) {
                 case "glow_berries":
-                    item = new ItemGlowBerries();
+                    item = new ItemGlowBerries("cave_vines");
+                    break;
+                case "sweet_berries":
+                    item = new ItemGlowBerries("sweet_berry_bush");
                     break;
                 case "powder_snow_bucket":
                     item = new ItemPowderSnowBucket();
@@ -92,6 +99,15 @@ public final class ModItems {
                     item = new ItemArmorStand();
                     break;
                 default:
+                    if (spec.name.endsWith("_spawn_egg")) {
+                        item = new ItemModSpawnEgg(spec.name);
+                        break;
+                    }
+                    if (spec.name.endsWith("_cushion")) {
+                        item = new ItemCushion(java.util.Arrays.asList(EntityCushion.COLORS)
+                            .indexOf(spec.name.substring(0, spec.name.length() - "_cushion".length())));
+                        break;
+                    }
                     item = spec.name.endsWith("_boat") || spec.name.endsWith("_raft") ? boat(spec.name)
                         : new ItemVariants(spec);
                     break;
@@ -156,6 +172,17 @@ public final class ModItems {
         @SideOnly(Side.CLIENT)
         public IIcon getIconFromDamage(int damage) {
             return this.icons[get(damage).meta];
+        }
+
+        /** A description line where 26.3 has one (the pattern items': futureold.<id>.desc). */
+        @Override
+        @SideOnly(Side.CLIENT)
+        @SuppressWarnings({ "rawtypes", "unchecked" })
+        public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+            String key = FutureOld.MOD_ID + "." + get(stack.getItemDamage()).id + ".desc";
+            if (StatCollector.canTranslate(key)) {
+                lines.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal(key));
+            }
         }
 
         @Override

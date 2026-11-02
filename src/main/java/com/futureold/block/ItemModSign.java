@@ -81,8 +81,7 @@ public class ItemModSign extends Item {
         if (name.endsWith("_hanging_sign")) {
             if (side == 0) {
                 // Under a block: a full face holds it straight, facing the placer; else (or sneaking) by a chain
-                boolean full = world.getBlock(x, y + 1, z)
-                    .isSideSolid(world, x, y + 1, z, ForgeDirection.DOWN);
+                boolean full = Support.full(world, x, y + 1, z, ForgeDirection.DOWN);
                 if (full && !player.isSneaking()) {
                     block = ModBlocks.get(wood + "_hanging_sign_loose");
                     int look = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;

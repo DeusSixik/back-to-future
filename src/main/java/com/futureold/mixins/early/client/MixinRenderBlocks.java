@@ -48,6 +48,20 @@ public abstract class MixinRenderBlocks {
         return net.minecraft.block.BlockLiquid.getLiquidIcon(name);
     }
 
+    /** Vanilla's stairs and wall items (and the mod's walls, of vanilla's kind) face as 26.3's (ItemShapes). */
+    @Inject(method = "renderBlockAsItem", at = @At("HEAD"), cancellable = true)
+    private void futureold$turnedItem(Block block, int meta, float brightness,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        int type = block.getRenderType();
+        if (type == 10) {
+            com.futureold.client.ItemShapes.stairs(block, meta, (RenderBlocks) (Object) this);
+            ci.cancel();
+        } else if (type == 32) {
+            com.futureold.client.ItemShapes.wall(block, meta, (RenderBlocks) (Object) this);
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "renderBlockWall", at = @At("HEAD"), cancellable = true)
     private void futureold$wall(BlockWall wall, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(ConnectedRender.wall((RenderBlocks) (Object) this, wall, x, y, z));

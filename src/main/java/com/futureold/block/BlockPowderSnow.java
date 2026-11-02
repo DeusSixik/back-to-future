@@ -154,11 +154,6 @@ public class BlockPowderSnow extends Block {
     }
 
     @Override
-    public boolean isLadder(IBlockAccess world, int x, int y, int z, EntityLivingBase entity) {
-        return canWalkOn(entity);
-    }
-
-    @Override
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity e) {
         // 1.7.10's particles are entities that touch blocks too: the snow's own would make more without end
         if (FutureOld.proxy.isParticle(e)) {
@@ -253,10 +248,31 @@ public class BlockPowderSnow extends Block {
     }
 
     /** The frost of a tick: up by 1 in powder snow, down by 2 out of it; the slowness; the damage. */
+    private static java.lang.reflect.Field jumpingField;
+
+    /** EntityLivingBase.isJumping (protected), the jump key of a player or a mob's will to jump. */
+    private static boolean jumping(EntityLivingBase e) {
+        try {
+            if (jumpingField == null) {
+                jumpingField = cpw.mods.fml.relauncher.ReflectionHelper
+                    .findField(EntityLivingBase.class, "isJumping", "field_70703_bu");
+            }
+            return jumpingField.getBoolean(e);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
     @SubscribeEvent
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;
         boolean in = IN.remove(e);
+        // 26.3's climb in powder snow: in leather boots, jumping or against a wall, up at 0.2 (Shift: down, its top
+        // holding nothing then)
+        if (in && canWalkOn(e) && (e.isCollidedHorizontally || jumping(e))) {
+            e.motionY = 0.2D;
+            e.fallDistance = 0.0F;
+        }
         boolean can = canFreeze(e);
         int was = ticksFrozen(e);
         int now = in && can ? Math.min(TICKS_TO_FREEZE, was + 1) : Math.max(0, was - 2);

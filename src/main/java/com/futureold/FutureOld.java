@@ -61,6 +61,13 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockShulkerBox.Tile.class, MOD_ID + ":shulker_box");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBanner.Tile.class, MOD_ID + ":banner");
         GameRegistry.registerTileEntity(com.futureold.block.BlockItemShelf.Tile.class, MOD_ID + ":shelf");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockLightningRod.Tile.class, MOD_ID + ":lightning_rod");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockSculkSensor.Tile.class, MOD_ID + ":sculk_sensor");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockSculkShrieker.Tile.class, MOD_ID + ":sculk_shrieker");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockSculkCatalyst.Tile.class, MOD_ID + ":sculk_catalyst");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockCampfire.Tile.class, MOD_ID + ":campfire");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockModFurnace.Tile.class, MOD_ID + ":furnace");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockComposter.Tile.class, MOD_ID + ":composter");
         GameRegistry
             .registerTileEntity(com.futureold.block.BlockChiseledBookshelf.Tile.class, MOD_ID + ":chiseled_bookshelf");
         com.futureold.network.SignNet.register();
@@ -68,8 +75,26 @@ public class FutureOld {
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
+        EntityRegistry.registerModEntity(
+            com.futureold.entity.EntityCushion.class,
+            "cushion",
+            4,
+            this,
+            160,
+            Integer.MAX_VALUE,
+            false);
+        // Vanilla's pressure plates under 26.3's names (1.7.10's stone and wooden ones share one)
+        net.minecraft.init.Blocks.stone_pressure_plate.setBlockName(MOD_ID + ".stone_pressure_plate");
+        net.minecraft.init.Blocks.wooden_pressure_plate.setBlockName(MOD_ID + ".oak_pressure_plate");
+        net.minecraft.init.Blocks.light_weighted_pressure_plate.setBlockName(MOD_ID + ".light_weighted_pressure_plate");
+        net.minecraft.init.Blocks.heavy_weighted_pressure_plate.setBlockName(MOD_ID + ".heavy_weighted_pressure_plate");
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFlatFrame.Placer());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockModButton.Placer());
+        com.futureold.block.Vibrations vibrations = new com.futureold.block.Vibrations();
+        MinecraftForge.EVENT_BUS.register(vibrations);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(vibrations);
         ItemModBoat.Replacer boats = new ItemModBoat.Replacer();
         MinecraftForge.EVENT_BUS.register(boats);
         FMLCommonHandler.instance()

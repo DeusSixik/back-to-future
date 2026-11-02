@@ -48,6 +48,10 @@ public class BlockModBed extends BlockBed implements BakedModels.Holder {
 
     /** The bed an item places. */
     public static BlockModBed blockOf(Item item) {
+        if (item == net.minecraft.init.Items.bed) {
+            // Vanilla's bed puts the mod's red one (MixinItemBed)
+            return (BlockModBed) ModBlocks.get("red_bed");
+        }
         for (Map.Entry<String, Item> e : ITEMS.entrySet()) {
             if (e.getValue() == item) {
                 return (BlockModBed) ModBlocks.get(e.getKey() + "_bed");

@@ -146,12 +146,10 @@ public class BlockCoral extends Block implements ModBlocks.HasVariants, BakedMod
 
     boolean supported(World world, int x, int y, int z, int meta) {
         if (!wall()) {
-            return world.getBlock(x, y - 1, z)
-                .isSideSolid(world, x, y - 1, z, ForgeDirection.UP);
+            return Support.full(world, x, y - 1, z, ForgeDirection.UP);
         }
         ForgeDirection behind = FACING[meta & 3].getOpposite();
-        return world.getBlock(x + behind.offsetX, y, z + behind.offsetZ)
-            .isSideSolid(world, x + behind.offsetX, y, z + behind.offsetZ, FACING[meta & 3]);
+        return Support.full(world, x + behind.offsetX, y, z + behind.offsetZ, FACING[meta & 3]);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.futureold;
 
 import java.util.Random;
 
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
@@ -42,7 +43,33 @@ public class CommonProxy {
         return null;
     }
 
+    /** The screen of a workstation (smoker and blast furnace, stonecutter, grindstone, loom) at a place (client). */
+    public Object stationGui(int id, net.minecraft.entity.player.EntityPlayer player, World world, int x, int y,
+        int z) {
+        return null;
+    }
+
     /** A candle's small flame (client). */
     public void smallFlame(World world, double x, double y, double z) {}
+
+    /** A soul or copper torch's flame, of its sprite (client). */
+    public void torchFlame(World world, double x, double y, double z, IIcon icon) {}
+
+    /** A vibration on its way from a place to a sculk sensor over some ticks: sent to the clients near (server). */
+    public void vibrationTo(World world, double fx, double fy, double fz, double tx, double ty, double tz, int ticks) {
+        com.futureold.network.SignNet.sendVibration(world, fx, fy, fz, tx, ty, tz, ticks);
+    }
+
+    /** The vibration's particle (client). */
+    public void vibrationParticle(double fx, double fy, double fz, double tx, double ty, double tz, int ticks) {}
+
+    /** A sculk shrieker's rings (client). */
+    public void shriek(World world, int x, int y, int z) {}
+
+    /** A sculk catalyst's soul rising (client). */
+    public void sculkSoul(World world, double x, double y, double z) {}
+
+    /** A campfire's smoke (client): a signal fire's lasting longer; douse: the puff of putting it out. */
+    public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {}
 
 }

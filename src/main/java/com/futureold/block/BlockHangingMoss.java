@@ -100,7 +100,7 @@ public class BlockHangingMoss extends Block implements IGrowable, IShearable {
     public boolean canBlockStay(World world, int x, int y, int z) {
         Block above = world.getBlock(x, y + 1, z);
         return above == this || above.getMaterial() == Material.leaves
-            || above.isSideSolid(world, x, y + 1, z, ForgeDirection.DOWN);
+            || Support.full(world, x, y + 1, z, ForgeDirection.DOWN);
     }
 
     @Override

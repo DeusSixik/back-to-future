@@ -129,6 +129,16 @@
    "futureold:copper_chest_1:0",
    "futureold:copper_chest_1:2",
    "futureold:copper_chest_1:1"
+  ],
+  [
+   "futureold:lightning_rod:0",
+   "futureold:exposed_lightning_rod:0",
+   "futureold:weathered_lightning_rod:0",
+   "futureold:oxidized_lightning_rod:0",
+   "futureold:waxed_lightning_rod:0",
+   "futureold:waxed_exposed_lightning_rod:0",
+   "futureold:waxed_weathered_lightning_rod:0",
+   "futureold:waxed_oxidized_lightning_rod:0"
   ]
  ]
 }

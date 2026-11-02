@@ -375,7 +375,36 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
         @Override
         @SideOnly(Side.CLIENT)
         public int getColorFromItemStack(ItemStack stack, int pass) {
-            return this.field_150939_a.getRenderColor(stack.getItemDamage());
+            return pass > 0 ? 0xFFFFFF : this.field_150939_a.getRenderColor(stack.getItemDamage());
+        }
+
+        /** The open eyeblossom's item has its glowing sprite over it (26.3's layer1). */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public boolean requiresMultipleRenderPasses() {
+            return true;
+        }
+
+        @Override
+        public int getRenderPasses(int meta) {
+            return ((BlockModPlant) this.field_150939_a).variants()
+                .get(meta).special != null
+                && Variants.sprites(
+                    ((BlockModPlant) this.field_150939_a).variants()
+                        .get(meta)).length
+                    > 1 ? 2 : 1;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIconFromDamageForRenderPass(int damage, int pass) {
+            if (pass > 0) {
+                IIcon glow = ((BlockModPlant) this.field_150939_a).glow(damage);
+                if (glow != null) {
+                    return glow;
+                }
+            }
+            return getIconFromDamage(damage);
         }
     }
 

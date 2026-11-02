@@ -43,6 +43,18 @@ public abstract class MixinEntity implements Stuck {
     @Shadow
     public abstract void extinguish();
 
+    /**
+     * In a boat the mouse turns the rider at most 105 degrees aside from the boat, every frame (26.3's
+     * onPassengerTurned): clamped once a tick only, the view went past and jumped back.
+     */
+    @Inject(method = "setAngles", at = @At("TAIL"))
+    private void futureold$boatTurn(float yaw, float pitch, CallbackInfo ci) {
+        Entity self = (Entity) (Object) this;
+        if (self.ridingEntity instanceof com.futureold.entity.EntityModBoat) {
+            ((com.futureold.entity.EntityModBoat) self.ridingEntity).clampRider(self);
+        }
+    }
+
     /** In milk as in water: swimming, its drag, no fall damage, no fire (vanilla's handleWaterMovement). */
     @Inject(method = "handleWaterMovement", at = @At("RETURN"), cancellable = true)
     private void futureold$milk(CallbackInfoReturnable<Boolean> cir) {
