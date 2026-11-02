@@ -267,12 +267,24 @@ public class BlockSegments extends Block implements IGrowable, BakedModels.Holde
             super(block);
         }
 
-        /** The client asks first: on a bed of its own kind with room, yes (vanilla would look above it). */
+        /**
+         * The client asks first: a bed of its own kind with room where the item goes, yes, whether its own box or the
+         * block it lies on was clicked (26.3's canBeReplaced). Vanilla would find the bed there not replaceable.
+         */
         @Override
         @SideOnly(Side.CLIENT)
         public boolean func_150936_a(World world, int x, int y, int z, int side, EntityPlayer player, ItemStack stack) {
-            if (!player.isSneaking() && world.getBlock(x, y, z) == this.field_150939_a
-                && amount(world.getBlockMetadata(x, y, z)) < 4) {
+            Block block = this.field_150939_a;
+            int tx = x;
+            int ty = y;
+            int tz = z;
+            if (world.getBlock(x, y, z) != block) {
+                tx += Facing.offsetsXForSide[side];
+                ty += Facing.offsetsYForSide[side];
+                tz += Facing.offsetsZForSide[side];
+            }
+            if (!player.isSneaking() && world.getBlock(tx, ty, tz) == block
+                && amount(world.getBlockMetadata(tx, ty, tz)) < 4) {
                 return true;
             }
             return super.func_150936_a(world, x, y, z, side, player, stack);
