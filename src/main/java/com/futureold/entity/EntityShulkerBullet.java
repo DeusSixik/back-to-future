@@ -152,8 +152,12 @@ public class EntityShulkerBullet extends Entity {
         return null;
     }
 
+    /** Its owner; one not found is forgotten (so the loaded entities are not looked through again each tick). */
     private Entity getOwner() {
         this.owner = resolve(this.owner, this.ownerId);
+        if (this.owner == null) {
+            this.ownerId = null;
+        }
         return this.owner;
     }
 

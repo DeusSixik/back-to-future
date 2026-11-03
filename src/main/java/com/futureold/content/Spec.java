@@ -128,6 +128,15 @@ public final class Spec {
         public List<Smelting> stonecutting = new ArrayList<>();
         public List<Smelting> blasting = new ArrayList<>();
         public List<Smelting> smoking = new ArrayList<>();
+        /** 26.3's crafting_transmute of one input and one material. */
+        public List<Transmute> transmute = new ArrayList<>();
+    }
+
+    public static final class Transmute {
+
+        public String input;
+        public String material;
+        public String result;
     }
 
     public static final class Shaped {

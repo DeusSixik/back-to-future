@@ -6,6 +6,8 @@ import java.util.Map;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
+import net.minecraftforge.oredict.RecipeSorter.Category;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
@@ -64,6 +66,21 @@ public final class ModRecipes {
             }
             if (ok) {
                 GameRegistry.addRecipe(new ShapelessOreRecipe(out, args.toArray()));
+            } else {
+                skipped++;
+            }
+        }
+        RecipeSorter.register(
+            FutureOld.MOD_ID + ":transmute",
+            TransmuteRecipe.class,
+            Category.SHAPELESS,
+            "after:minecraft:shapeless");
+        for (Spec.Transmute r : spec.transmute) {
+            ItemStack out = Refs.stack(r.result, 1);
+            Object input = ingredient(r.input);
+            Object material = ingredient(r.material);
+            if (out != null && input != null && material != null) {
+                GameRegistry.addRecipe(new TransmuteRecipe(input, material, out));
             } else {
                 skipped++;
             }
