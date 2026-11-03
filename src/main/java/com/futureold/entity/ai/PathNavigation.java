@@ -14,6 +14,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's PathNavigation: finds paths with its node evaluator, follows them node by node (cutting corners where it
  * may), gives up a path when the mob is stuck or late, and finds its path again when a block changes along it.
@@ -166,7 +168,7 @@ public abstract class PathNavigation {
         if (targets.isEmpty()) {
             return null;
         }
-        if (this.mob.posY < 0.0D) {
+        if (this.mob.posY < Height.minY(this.mob.worldObj)) {
             return null;
         }
         if (!canUpdatePath()) {

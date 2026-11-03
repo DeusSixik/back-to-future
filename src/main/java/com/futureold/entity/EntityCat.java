@@ -35,6 +35,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.futureold.FutureOld;
 import com.futureold.block.BannerPatterns;
 import com.futureold.block.ModBlocks;
+import com.futureold.compat.Height;
 import com.futureold.content.Refs;
 import com.futureold.entity.ai.Goal;
 import com.futureold.entity.ai.Goals;
@@ -921,7 +922,7 @@ public class EntityCat extends EntityModTamable {
             return false;
         }
         int by = y;
-        while (by > 0) {
+        while (by > Height.minY(world)) {
             by--;
             Block b = world.getBlock(x, by, z);
             if (b.getMaterial()

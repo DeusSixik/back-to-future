@@ -24,6 +24,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 import com.futureold.block.BlockComposter;
+import com.futureold.compat.Height;
 import com.futureold.item.ModItems;
 
 /**
@@ -271,7 +272,7 @@ public class EntityCushion extends Entity {
         if (this.worldObj.isRemote) {
             return;
         }
-        if (this.posY < -64.0D) {
+        if (this.posY < Height.minY(this.worldObj) - 64.0D) {
             setDead();
             return;
         }

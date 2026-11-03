@@ -21,6 +21,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.Height;
 import com.futureold.content.Refs;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -41,7 +42,7 @@ public final class WaterEvents {
      * The column through the water source at (x, y, z): 1 up (soul sand under the sources), -1 down (magma), 0 none.
      */
     public static int column(World world, int x, int y, int z) {
-        for (int yy = y; yy >= 0 && yy > y - 256; yy--) {
+        for (int yy = y, bottom = Height.minY(world); yy >= bottom && yy > y - 256; yy--) {
             if (Water.isSource(world, x, yy, z)) {
                 continue;
             }

@@ -6,6 +6,9 @@ dependencies {
     // Waterlogging (soft dependency): its API only, all calls in compat/Waterlog
     compileOnly(files("libs/waterlogging-1.0.0-api.jar"))
 
+    // ExtendedHeight (soft dependency): worlds below 0 and above 255; its API only, all calls in compat/Height
+    compileOnly(files("libs/extendedheight-1.0.1-api.jar"))
+
     // Angelica's API: ThreadSafeISBRH (an annotation, ignored when Angelica is absent)
     compileOnly('com.github.GTNewHorizons:Angelica:2.2.35:api') { transitive = false }
 }

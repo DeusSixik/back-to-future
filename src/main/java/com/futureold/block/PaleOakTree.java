@@ -10,6 +10,8 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's pale oak (TreeGrower.PALE_OAK: only pale_oak_bonemeal, from four saplings in a square), as TreeFeature places
  * it: dirt under the four (unless dirt, mud or moss is there), DarkOakTrunkPlacer's trunk of 2x2, 6-9 high, leaning 0-2
@@ -67,7 +69,7 @@ final class PaleOakTree extends ModTree {
 
     private boolean place(Pos origin) {
         int treeHeight = 6 + this.random.nextInt(3) + this.random.nextInt(2);
-        if (origin.y < 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
             return false;
         }
         if (freeHeight(treeHeight, origin) < treeHeight) {

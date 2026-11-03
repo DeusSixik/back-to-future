@@ -322,17 +322,20 @@ public class BlockBigDripleaf extends Block implements IGrowable, BakedModels.Ho
     // ------------------------------------------------------------------ bone meal
 
     /** The leaf this block belongs to (up the stem), or -1. */
+    /** No leaf on the stem: below any world (y -1 is a block in a world of ExtendedHeight). */
+    private static final int NO_LEAF = Integer.MIN_VALUE;
+
     private static int leafY(World world, int x, int y, int z) {
         while (world.getBlock(x, y, z) == stem()) {
             y++;
         }
-        return world.getBlock(x, y, z) == leaf() ? y : -1;
+        return world.getBlock(x, y, z) == leaf() ? y : NO_LEAF;
     }
 
     @Override
     public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
         int top = leafY(world, x, y, z);
-        return top >= 0 && canGrowInto(world, x, top + 1, z);
+        return top != NO_LEAF && canGrowInto(world, x, top + 1, z);
     }
 
     @Override
@@ -344,7 +347,7 @@ public class BlockBigDripleaf extends Block implements IGrowable, BakedModels.Ho
     @Override
     public void func_149853_b(World world, Random random, int x, int y, int z) {
         int top = leafY(world, x, y, z);
-        if (top < 0 || !canGrowInto(world, x, top + 1, z)) {
+        if (top == NO_LEAF || !canGrowInto(world, x, top + 1, z)) {
             return;
         }
         int facing = world.getBlockMetadata(x, top, z) & 3;

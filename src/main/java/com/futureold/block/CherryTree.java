@@ -9,6 +9,8 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's cherry tree (TreeGrower.CHERRY; its cherry_bees_005 only adds a beehive, which 1.7.10 has no bees for), as
  * TreeFeature places it: dirt under the trunk (unless dirt, mud or moss is there), CherryTrunkPlacer's trunk of 7-8
@@ -51,7 +53,7 @@ final class CherryTree extends ModTree {
 
     private boolean place(Pos origin) {
         int treeHeight = 7 + this.random.nextInt(2);
-        if (origin.y < 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
             return false;
         }
         // TwoLayersFeatureSize with its default limit (1)

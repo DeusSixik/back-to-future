@@ -13,6 +13,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
 import com.futureold.compat.Waterlog;
 
 /**
@@ -58,7 +59,7 @@ final class PoplarTree extends ModTree {
         // radius: 5 and 6 weighing 5 each, 7 and 8 one each
         int w = this.random.nextInt(12);
         int leafRadius = w < 5 ? 5 : w < 10 ? 6 : w == 10 ? 7 : 8;
-        if (origin.y < 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
             return false;
         }
         // TwoLayersFeatureSize with its default limit (1)

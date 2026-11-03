@@ -4,6 +4,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's GroundPathNavigation: walking paths (the walk node evaluator) to the surface over or under the target, while
  * on the ground, swimming or riding; a swimmer counts from the water's surface.
@@ -48,14 +50,14 @@ public class GroundPathNavigation extends PathNavigation {
     private int[] findSurfacePosition(int x, int y, int z) {
         if (this.level.isAirBlock(x, y, z)) {
             int column = y - 1;
-            while (column >= 0 && this.level.isAirBlock(x, column, z)) {
+            while (column >= Height.minY(this.level) && this.level.isAirBlock(x, column, z)) {
                 column--;
             }
-            if (column >= 0) {
+            if (column >= Height.minY(this.level)) {
                 return new int[] { x, column + 1, z };
             }
             column = y + 1;
-            while (column <= 255 && this.level.isAirBlock(x, column, z)) {
+            while (column <= Height.maxY(this.level) && this.level.isAirBlock(x, column, z)) {
                 column++;
             }
             y = column;
@@ -64,7 +66,7 @@ public class GroundPathNavigation extends PathNavigation {
             return new int[] { x, y, z };
         }
         int column = y + 1;
-        while (column <= 255 && RandomPos.isSolid(this.level, x, column, z)) {
+        while (column <= Height.maxY(this.level) && RandomPos.isSolid(this.level, x, column, z)) {
             column++;
         }
         return new int[] { x, column, z };

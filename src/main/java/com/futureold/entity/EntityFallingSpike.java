@@ -13,6 +13,8 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import io.netty.buffer.ByteBuf;
 
@@ -86,7 +88,7 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
         }
         if (this.onGround) {
             land();
-        } else if (this.ticks > 100 && (this.posY < 1 || this.ticks > 600)) {
+        } else if (this.ticks > 100 && (this.posY < Height.minY(this.worldObj) + 1 || this.ticks > 600)) {
             drop();
         }
     }

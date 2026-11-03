@@ -13,6 +13,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's WalkNodeEvaluator: the 4 cells about one and the diagonal ones between open sides, stepping up as far as
  * the mob jumps (1.125 or its step) and down to the ground within the fall it allows; each cell's type is the worst of
@@ -48,7 +50,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
             startY = MathHelper.floor_double(this.mob.posY + 0.5D);
         } else {
             int y = MathHelper.floor_double(this.mob.posY + 1.0D);
-            while (y > 0) {
+            while (y > Height.minY(this.world)) {
                 startY = y;
                 y--;
                 if (!this.world.isAirBlock(x, y, z) && !PathTypes.pathfindableOnLand(this.world, x, y, z)) {
@@ -306,7 +308,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
 
     private Node tryFindFirstNonWaterBelow(int x, int y, int z, Node best) {
         y--;
-        while (y > 0) {
+        while (y > Height.minY(this.world)) {
             PathType pathTypeLocal = getCachedPathType(x, y, z);
             if (pathTypeLocal != PathType.WATER) {
                 return best;
@@ -320,7 +322,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
     private Node tryFindFirstGroundNodeBelow(int x, int y, int z) {
         int maxFall = this.owner.ai()
             .getMaxFallDistance();
-        for (int currentY = y - 1; currentY >= 0; currentY--) {
+        for (int currentY = y - 1; currentY >= Height.minY(this.world); currentY--) {
             if (y - currentY > maxFall) {
                 return getBlockedNode(x, currentY, z);
             }
@@ -427,7 +429,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
     /** A walker's view of a cell: open air takes the kind of what is under it, and of what is about it. */
     public static PathType getPathTypeStatic(World world, int x, int y, int z) {
         PathType blockPathType = PathTypes.of(world, x, y, z);
-        if (blockPathType == PathType.OPEN && y >= 1) {
+        if (blockPathType == PathType.OPEN && y >= Height.minY(world) + 1) {
             switch (PathTypes.of(world, x, y - 1, z)) {
                 case OPEN:
                 case WATER:

@@ -11,6 +11,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.Height;
 
 /**
  * The chorus fruit, as 26.3's: food (4, 0.3) eaten even when full, that then teleports the eater
@@ -58,7 +59,7 @@ public class ItemChorusFruit extends ItemFood {
             double y = MathHelper.clamp_double(
                 player.posY + (player.getRNG()
                     .nextDouble() - 0.5D) * DIAMETER,
-                0.0D,
+                Height.minY(world),
                 world.getActualHeight() - 1);
             double z = player.posZ + (player.getRNG()
                 .nextDouble() - 0.5D) * DIAMETER;
@@ -111,7 +112,7 @@ public class ItemChorusFruit extends ItemFood {
         if (!world.blockExists(bx, by, bz)) {
             return false;
         }
-        while (by > 0) {
+        while (by > Height.minY(world)) {
             by--;
             if (world.getBlock(bx, by, bz)
                 .getMaterial()

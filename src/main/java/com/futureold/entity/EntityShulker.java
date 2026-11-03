@@ -23,6 +23,7 @@ import net.minecraft.world.World;
 import com.futureold.FutureOld;
 import com.futureold.block.BannerPatterns;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.Height;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goal;
 import com.futureold.entity.ai.Goals;
@@ -635,7 +636,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
             int tx = ox + this.rand.nextInt(17) - 8;
             int ty = oy + this.rand.nextInt(17) - 8;
             int tz = oz + this.rand.nextInt(17) - 8;
-            if (ty > 0 && this.worldObj.isAirBlock(tx, ty, tz)
+            if (ty > Height.minY(this.worldObj) && this.worldObj.isAirBlock(tx, ty, tz)
                 && this.worldObj
                     .getCollidingBoundingBoxes(
                         this,

@@ -8,6 +8,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's FlyNodeEvaluator: the 26 neighbors of a cell, the diagonal ones only past open sides, each cell's type
  * for the mob's size (WalkNodeEvaluator's) and its malus.
@@ -247,7 +249,7 @@ public class FlyNodeEvaluator extends WalkNodeEvaluator {
     @Override
     public PathType getPathType(World world, int x, int y, int z) {
         PathType blockPathType = PathTypes.of(world, x, y, z);
-        if (blockPathType == PathType.OPEN && y >= 1) {
+        if (blockPathType == PathType.OPEN && y >= Height.minY(world) + 1) {
             PathType below = PathTypes.of(world, x, y - 1, z);
             if (below == PathType.FIRE || below == PathType.LAVA) {
                 blockPathType = PathType.FIRE;

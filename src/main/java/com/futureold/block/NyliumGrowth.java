@@ -6,6 +6,8 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * Bone meal on nylium, as 26.3's feature nylium_bonemeal: 9 tries (a spread of up to 2 each way, more often near the
  * middle) on the layer above the nylium, each into air over that nylium and only where the plant can stand. Crimson
@@ -89,7 +91,7 @@ final class NyliumGrowth {
             // Down to what is not air (32 at most), then the place above it
             int steps = 0;
             py--;
-            while (steps < 32 && py > 0 && world.isAirBlock(px, py, pz)) {
+            while (steps < 32 && py > Height.minY(world) && world.isAirBlock(px, py, pz)) {
                 py--;
                 steps++;
             }

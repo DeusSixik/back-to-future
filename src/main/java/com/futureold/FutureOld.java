@@ -33,7 +33,12 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /** Blocks, items, recipes and simple mechanics of Minecraft 26.3 in Minecraft 1.7.10. */
-@Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.7.10]")
+@Mod(
+    modid = Tags.MOD_ID,
+    name = Tags.MOD_NAME,
+    version = Tags.VERSION,
+    acceptedMinecraftVersions = "[1.7.10]",
+    dependencies = "after:extendedheight")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;

@@ -11,6 +11,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
 import com.futureold.compat.Waterlog;
 
 /**
@@ -51,7 +52,7 @@ public final class RandomPos {
                 pos,
                 mob.getRNG()
                     .nextInt(hoverMaxHeight - hoverMinHeight + 1) + hoverMinHeight,
-                255);
+                Height.maxY(mob.worldObj));
             return !isWater(mob.worldObj, pos) && !hasMalus(owner, pos) ? pos : null;
         });
     }
@@ -110,10 +111,10 @@ public final class RandomPos {
             return null;
         }
         int[] pos = towardDirection(mob, horizontalDist, mob.getRNG(), direction);
-        if (isOutsideLimits(pos) || isRestricted(restrict, mob, pos)) {
+        if (Height.isOutside(mob.worldObj, pos[1]) || isRestricted(restrict, mob, pos)) {
             return null;
         }
-        pos = moveUpOutOfSolid(mob.worldObj, pos, 255);
+        pos = moveUpOutOfSolid(mob.worldObj, pos, Height.maxY(mob.worldObj));
         return hasMalus(owner, pos) ? null : pos;
     }
 
@@ -206,7 +207,7 @@ public final class RandomPos {
             if (pos == null) {
                 return null;
             }
-            pos = moveUpOutOfSolid(mob.worldObj, pos, 255);
+            pos = moveUpOutOfSolid(mob.worldObj, pos, Height.maxY(mob.worldObj));
             return !isWater(mob.worldObj, pos) && !hasMalus(owner, pos) ? pos : null;
         });
     }
@@ -259,7 +260,7 @@ public final class RandomPos {
     private static int[] landTowardDirection(AiMob owner, double horizontalDist, boolean restrict, int[] direction) {
         EntityCreature mob = owner.ai().mob;
         int[] pos = towardDirection(mob, horizontalDist, mob.getRNG(), direction);
-        return !isOutsideLimits(pos) && !isRestricted(restrict, mob, pos)
+        return !Height.isOutside(mob.worldObj, pos[1]) && !isRestricted(restrict, mob, pos)
             && owner.ai().navigation.isStableDestination(pos[0], pos[1], pos[2]) ? pos : null;
     }
 
@@ -322,10 +323,6 @@ public final class RandomPos {
         double dy = home.posY + 0.5D - mob.posY;
         double dz = home.posZ + 0.5D - mob.posZ;
         return dx * dx + dy * dy + dz * dz < r * r;
-    }
-
-    private static boolean isOutsideLimits(int[] pos) {
-        return pos[1] < 0 || pos[1] >= 256;
     }
 
     public static boolean isRestricted(boolean restrict, EntityCreature mob, int[] pos) {

@@ -14,6 +14,8 @@ import net.minecraft.tileentity.TileEntityPiston;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
+import com.futureold.compat.Height;
+
 /**
  * 26.3's pistons on 1.7.10's (MixinBlockPistonBase): what they move is found as PistonStructureResolver finds it, up
  * to 12 blocks, slime and honey dragging the movable blocks stuck to them along (but not each other), and moved as
@@ -54,14 +56,14 @@ public final class Pistons {
 
     /** PistonBaseBlock.isPushable, with 1.7.10's mobility (0 normal, 1 destroyed, 2 blocking). */
     static boolean isPushable(World world, int x, int y, int z, int dir, boolean allowDestroy, int connection) {
-        if (y < 0 || y >= world.getHeight()) {
+        if (Height.isOutside(world, y)) {
             return false;
         }
         Block b = world.getBlock(x, y, z);
         if (b.isAir(world, x, y, z)) {
             return true;
         }
-        if (dir == 0 && y == 0 || dir == 1 && y == world.getHeight() - 1) {
+        if (dir == 0 && y == Height.minY(world) || dir == 1 && y == Height.maxY(world)) {
             return false;
         }
         int meta = world.getBlockMetadata(x, y, z);
