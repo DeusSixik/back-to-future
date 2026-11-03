@@ -34,10 +34,15 @@ public final class EffectParticles {
 
     private static final ResourceLocation GLINT = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glint.png");
     private static final ResourceLocation[] BREATH = new ResourceLocation[3];
+    /** The end rod's sprites, as particles/end_rod.json lists them (glitter_7 to glitter_0). */
+    private static final ResourceLocation[] GLITTER = new ResourceLocation[8];
 
     static {
         for (int i = 0; i < BREATH.length; i++) {
             BREATH[i] = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/generic_" + (5 + i) + ".png");
+        }
+        for (int i = 0; i < GLITTER.length; i++) {
+            GLITTER[i] = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glitter_" + (7 - i) + ".png");
         }
     }
 
@@ -50,6 +55,10 @@ public final class EffectParticles {
 
     static void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new DragonBreath(world, x, y, z, vx, vy, vz, power));
+    }
+
+    static void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
 
     /** The mod's level events (MixinRenderGlobal): whether it was one. */
@@ -90,6 +99,17 @@ public final class EffectParticles {
                 return true;
             case Potions.TELEPORT:
                 teleport(world, x, y, z, data, random);
+                return true;
+            case Potions.SHULKER_TELEPORT:
+                singleBlockTeleportationParticles(
+                    world,
+                    x,
+                    y,
+                    z,
+                    x + (data >> 16 & 255) - 8,
+                    y + (data >> 8 & 255) - 8,
+                    z + (data & 255) - 8,
+                    random);
                 return true;
             default:
                 return false;
@@ -137,17 +157,7 @@ public final class EffectParticles {
         int tx = x + (data >> 16 & 255) - 127;
         int ty = y + (data >> 8 & 255) - 127;
         int tz = z + (data & 255) - 127;
-        for (int i = 0; i < 128; i++) {
-            double d = random.nextDouble();
-            world.spawnParticle(
-                "portal",
-                tx + (x - tx) * d + (random.nextDouble() - 0.5D) + 0.5D,
-                ty + (y - ty) * d + random.nextDouble() - 0.5D,
-                tz + (z - tz) * d + (random.nextDouble() - 0.5D) + 0.5D,
-                (random.nextFloat() - 0.5F) * 0.2F,
-                (random.nextFloat() - 0.5F) * 0.2F,
-                (random.nextFloat() - 0.5F) * 0.2F);
-        }
+        singleBlockTeleportationParticles(world, x, y, z, tx, ty, tz, random);
         // A player's size, from where it was to where it is (it is the eater's)
         for (int i = 0; i < 128; i++) {
             double d = i / 127.0D;
@@ -159,6 +169,25 @@ public final class EffectParticles {
                 (random.nextFloat() - 0.5F) * 0.2F,
                 (random.nextFloat() - 0.5F) * 0.2F,
                 (random.nextFloat() - 0.5F) * 0.2F);
+        }
+    }
+
+    /** singleBlockTeleportationParticles: 128 portal particles along the way between two blocks. */
+    private static void singleBlockTeleportationParticles(World world, int x, int y, int z, int tx, int ty, int tz,
+        Random random) {
+        for (int i = 0; i < 128; i++) {
+            double d = random.nextDouble();
+            float vx = (random.nextFloat() - 0.5F) * 0.2F;
+            float vy = (random.nextFloat() - 0.5F) * 0.2F;
+            float vz = (random.nextFloat() - 0.5F) * 0.2F;
+            world.spawnParticle(
+                "portal",
+                tx + (x - tx) * d + (random.nextDouble() - 0.5D) + 0.5D,
+                ty + (y - ty) * d + random.nextDouble() - 0.5D,
+                tz + (z - tz) * d + (random.nextDouble() - 0.5D) + 0.5D,
+                vx,
+                vy,
+                vz);
         }
     }
 
@@ -256,6 +285,66 @@ public final class EffectParticles {
         @Override
         ResourceLocation texture() {
             return GLINT;
+        }
+    }
+
+    /**
+     * EndRodParticle (SimpleAnimatedParticle): 3 to 3.6 s, three quarters the size, falling a little (gravity 0.0125),
+     * slowing by 0.91 a tick, through blocks, fully lit; its sprite by age, and past half its life fading out toward
+     * 0xF2DEC9.
+     */
+    private static final class EndRod extends Own {
+
+        private static final float FADE_R = 0xF2 / 255.0F;
+        private static final float FADE_G = 0xDE / 255.0F;
+        private static final float FADE_B = 0xC9 / 255.0F;
+
+        EndRod(World world, double x, double y, double z, double vx, double vy, double vz) {
+            super(world, x, y, z);
+            this.motionX = vx;
+            this.motionY = vy;
+            this.motionZ = vz;
+            this.particleGravity = 0.0125F;
+            this.particleScale *= 0.75F;
+            this.particleMaxAge = 60 + this.rand.nextInt(12);
+            this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
+            this.noClip = true;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return GLITTER[this.particleAge * (GLITTER.length - 1) / this.particleMaxAge];
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return 15 << 20 | 15 << 4;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            this.motionY -= 0.04D * this.particleGravity;
+            // move: the box only, no collision
+            this.boundingBox.offset(this.motionX, this.motionY, this.motionZ);
+            this.posX = (this.boundingBox.minX + this.boundingBox.maxX) / 2.0D;
+            this.posY = this.boundingBox.minY;
+            this.posZ = (this.boundingBox.minZ + this.boundingBox.maxZ) / 2.0D;
+            this.motionX *= 0.91D;
+            this.motionY *= 0.91D;
+            this.motionZ *= 0.91D;
+            if (this.particleAge > this.particleMaxAge / 2) {
+                this.particleAlpha = 1.0F - ((float) this.particleAge - this.particleMaxAge / 2) / this.particleMaxAge;
+                this.particleRed += (FADE_R - this.particleRed) * 0.2F;
+                this.particleGreen += (FADE_G - this.particleGreen) * 0.2F;
+                this.particleBlue += (FADE_B - this.particleBlue) * 0.2F;
+            }
         }
     }
 

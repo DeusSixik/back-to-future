@@ -573,7 +573,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
             if ((this.isCollidedHorizontally || this.isJumping) && isOnLadder()) {
                 this.motionY = 0.2D;
             }
-            double movementY = this.motionY - 0.08D;
+            double movementY = this.motionY - Levitation.gravity(this, 0.08D);
             if (this.discardFriction) {
                 this.motionY = movementY;
             } else {

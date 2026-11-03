@@ -144,6 +144,11 @@
      "tex": "bordure_indented_banner_pattern"
     },
     {
+     "meta": 31,
+     "id": "shulker_shell",
+     "tex": "shulker_shell"
+    },
+    {
      "meta": 28,
      "id": "rabbit_hide",
      "tex": "rabbit_hide"
@@ -357,6 +362,16 @@
      "meta": 0,
      "id": "tadpole_spawn_egg",
      "tex": "tadpole_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "shulker_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "shulker_spawn_egg",
+     "tex": "shulker_spawn_egg"
     }
    ]
   },

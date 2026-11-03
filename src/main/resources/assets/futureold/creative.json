@@ -1484,6 +1484,7 @@
     "minecraft:nether_star:0",
     "minecraft:ender_pearl:0",
     "minecraft:ender_eye:0",
+    "futureold:material:31",
     "futureold:material:30",
     "futureold:material:14",
     "minecraft:dye:7",
@@ -1579,6 +1580,7 @@
     "futureold:wither_skeleton_spawn_egg:0",
     "minecraft:spawn_egg:57",
     "minecraft:spawn_egg:58",
+    "futureold:shulker_spawn_egg:0",
     "futureold:ender_dragon_spawn_egg:0",
     "futureold:wither_spawn_egg:0",
     "@spawn_eggs"

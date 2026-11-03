@@ -590,9 +590,12 @@ public final class Goals {
 
         private boolean alertSameType;
         private int timestamp;
+        private final Class<?>[] toIgnoreDamage;
 
-        public HurtByTarget(MobAi ai) {
+        /** Hurt by one of these kinds, it does not answer. */
+        public HurtByTarget(MobAi ai, Class<?>... ignoreDamageFromTheseTypes) {
             super(ai, true);
+            this.toIgnoreDamage = ignoreDamageFromTheseTypes;
             setFlags(TARGET);
         }
 
@@ -606,6 +609,11 @@ public final class Goals {
             int ts = this.ai.mob.func_142015_aE();
             EntityLivingBase lastHurtByMob = this.ai.mob.getAITarget();
             if (ts != this.timestamp && lastHurtByMob != null) {
+                for (Class<?> ignoreClass : this.toIgnoreDamage) {
+                    if (ignoreClass.isAssignableFrom(lastHurtByMob.getClass())) {
+                        return false;
+                    }
+                }
                 return test(this.ai, lastHurtByMob, true, 0.0D, false, false, null) && this.ai.mob.isWithinHomeDistance(
                     net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posX),
                     net.minecraft.util.MathHelper.floor_double(lastHurtByMob.posY),
@@ -681,7 +689,12 @@ public final class Goals {
             return this.target != null;
         }
 
-        /** The players, or the entities of its kind in its box grown by the follow range, nearest its eyes. */
+        /** Where it looks for targets other than players: its box grown by the follow range. */
+        protected AxisAlignedBB getTargetSearchArea(double followDistance) {
+            return this.ai.mob.boundingBox.expand(followDistance, followDistance, followDistance);
+        }
+
+        /** The players, or the entities of its kind in its search area, nearest its eyes. */
         protected void findTarget() {
             double range = this.ai.followRange();
             if (EntityPlayer.class.isAssignableFrom(this.targetType)) {
@@ -692,8 +705,7 @@ public final class Goals {
             double eyeY = LookControl.eyeY(mob);
             this.target = null;
             double best = -1.0D;
-            for (Object o : mob.worldObj
-                .getEntitiesWithinAABB(this.targetType, mob.boundingBox.expand(range, range, range))) {
+            for (Object o : mob.worldObj.getEntitiesWithinAABB(this.targetType, getTargetSearchArea(range))) {
                 EntityLivingBase e = (EntityLivingBase) o;
                 if (test(this.ai, e, true, range, true, true, this.selector)) {
                     double d = e.getDistanceSq(mob.posX, eyeY, mob.posZ);
@@ -995,7 +1007,10 @@ public final class Goals {
         return true;
     }
 
-    /** 26.3's LookAtPlayerGoal: now and then (2% a check) it looks 2 to 4 s at the nearest player in the distance. */
+    /**
+     * 26.3's LookAtPlayerGoal: now and then (2% a check) it looks 2 to 4 s at the nearest player in the distance (only
+     * horizontally: at the height of its own eyes).
+     */
     public static class LookAtPlayer extends Goal {
 
         private final MobAi ai;
@@ -1003,15 +1018,21 @@ public final class Goals {
         private final float lookDistance;
         private int lookTime;
         private final float probability;
+        private final boolean onlyHorizontal;
 
         public LookAtPlayer(MobAi ai, float lookDistance) {
             this(ai, lookDistance, 0.02F);
         }
 
         public LookAtPlayer(MobAi ai, float lookDistance, float probability) {
+            this(ai, lookDistance, probability, false);
+        }
+
+        public LookAtPlayer(MobAi ai, float lookDistance, float probability, boolean onlyHorizontal) {
             this.ai = ai;
             this.lookDistance = lookDistance;
             this.probability = probability;
+            this.onlyHorizontal = onlyHorizontal;
             setFlags(LOOK);
         }
 
@@ -1052,9 +1073,57 @@ public final class Goals {
         @Override
         public void tick() {
             if (this.lookAt.isEntityAlive()) {
-                this.ai.lookControl.setLookAt(this.lookAt.posX, LookControl.eyeY(this.lookAt), this.lookAt.posZ);
+                double targetY = this.onlyHorizontal ? LookControl.eyeY(this.ai.mob) : LookControl.eyeY(this.lookAt);
+                this.ai.lookControl.setLookAt(this.lookAt.posX, targetY, this.lookAt.posZ);
                 this.lookTime--;
             }
+        }
+    }
+
+    /** 26.3's RandomLookAroundGoal: now and then (2% a check) it looks 1 to 2 s a random way, level. */
+    public static class RandomLookAround extends Goal {
+
+        private final MobAi ai;
+        private double relX;
+        private double relZ;
+        private int lookTime;
+
+        public RandomLookAround(MobAi ai) {
+            this.ai = ai;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.ai.mob.getRNG()
+                .nextFloat() < 0.02F;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.lookTime >= 0;
+        }
+
+        @Override
+        public void start() {
+            double rnd = (Math.PI * 2) * this.ai.mob.getRNG()
+                .nextDouble();
+            this.relX = Math.cos(rnd);
+            this.relZ = Math.sin(rnd);
+            this.lookTime = 20 + this.ai.mob.getRNG()
+                .nextInt(20);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            this.lookTime--;
+            EntityCreature mob = this.ai.mob;
+            this.ai.lookControl.setLookAt(mob.posX + this.relX, LookControl.eyeY(mob), mob.posZ + this.relZ);
         }
     }
 

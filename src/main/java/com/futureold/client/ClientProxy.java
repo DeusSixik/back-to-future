@@ -172,6 +172,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
+        EffectParticles.endRod(world, x, y, z, vx, vy, vz);
+    }
+
+    @Override
     public void ageLockParticles(int entity, boolean locked) {
         EffectParticles.ageLock(entity, locked);
     }
@@ -227,6 +232,9 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRabbit.class, new RenderRabbit());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFrog.class, new RenderFrog());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityTadpole.class, new RenderTadpole());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityShulker.class, new RenderShulker());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityShulkerBullet.class, new RenderShulkerBullet());
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntityLingeringPotion.class,
             new RenderPotions.Lingering());

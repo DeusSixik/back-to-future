@@ -566,7 +566,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
             if (this.isCollidedHorizontally && isOnLadder()) {
                 this.motionY = 0.2D;
             }
-            double movementY = this.motionY - gravity;
+            double movementY = this.motionY - Levitation.gravity(this, gravity);
             float friction = blockFriction * 0.91F;
             this.motionX *= friction;
             this.motionY = movementY * 0.91F;

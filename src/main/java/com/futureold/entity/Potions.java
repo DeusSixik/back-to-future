@@ -39,6 +39,8 @@ public final class Potions {
     public static final int INSTANT_SPLASH = 3007;
     public static final int DRAGON_BREATH = 3006;
     public static final int TELEPORT = 3017;
+    /** 26.3's 2016: a shulker's teleport (the particles from the old place to the new, within 8). */
+    public static final int SHULKER_TELEPORT = 3016;
     /** PotionContents.BASE_POTION_COLOR (water's). */
     public static final int WATER_COLOR = 0x385DC6;
     /** 1.7.10's splash bit. */

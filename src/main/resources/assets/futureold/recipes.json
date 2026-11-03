@@ -5871,6 +5871,19 @@
   },
   {
    "pattern": [
+    "-",
+    "#",
+    "-"
+   ],
+   "key": {
+    "#": "minecraft:chest:0",
+    "-": "futureold:material:31"
+   },
+   "result": "futureold:shulker_7:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###",
     "###"

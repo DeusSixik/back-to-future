@@ -86,6 +86,9 @@ public class CommonProxy {
                                                                                                            */
     public void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {}
 
+    /** 26.3's end rod particle (the shulker's bullet's trail). */
+    public void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {}
+
     /** A golden dandelion's glints over a baby for 2 s, rising when its age was let go (client). */
     public void ageLockParticles(int entity, boolean locked) {}
 

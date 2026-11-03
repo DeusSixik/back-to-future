@@ -52,6 +52,7 @@ public class FutureOld {
         ModBlocks.register();
         ModItems.register();
         BlockMilk.register();
+        com.futureold.entity.Levitation.register();
         com.futureold.block.WaterLook.load();
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
         GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
@@ -106,6 +107,7 @@ public class FutureOld {
             Integer.MAX_VALUE,
             false);
         com.futureold.entity.EntityDragonFireball.register(this);
+        com.futureold.entity.EntityShulker.register(this);
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

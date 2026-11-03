@@ -203,34 +203,13 @@ final class ContainerRenders {
         GL11.glTranslatef(0.5F, 0.5F, 0.5F);
         GL11.glScalef(0.9995F, 0.9995F, 0.9995F);
         // 26.3's Direction.getRotation
-        switch (facing) {
-            case 0:
-                GL11.glRotatef(180.0F, 1.0F, 0.0F, 0.0F);
-                break;
-            case 2:
-                GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
-                GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);
-                break;
-            case 3:
-                GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
-                break;
-            case 4:
-                GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
-                GL11.glRotatef(90.0F, 0.0F, 0.0F, 1.0F);
-                break;
-            case 5:
-                GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
-                GL11.glRotatef(-90.0F, 0.0F, 0.0F, 1.0F);
-                break;
-            default:
-                break;
-        }
+        RenderShulker.rotate(facing);
         GL11.glScalef(1.0F, -1.0F, -1.0F);
         GL11.glTranslatef(0.0F, -1.0F, 0.0F);
         SHULKER.lid.rotationPointY = 24.0F - progress * 0.5F * 16.0F;
         SHULKER.lid.rotateAngleY = 270.0F * progress * (float) Math.PI / 180.0F;
         SHULKER.base.render(0.0625F);
-        SHULKER.lid.render(0.0625F);
+        RenderShulker.renderLid(SHULKER.lid, 0.0625F);
         GL11.glPopMatrix();
     }
 
