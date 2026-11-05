@@ -15,6 +15,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class ElytraEvents {
 
     private boolean wasFlying;
+    /** The glide's wind while it plays: never more than one (each holds a channel of the sound system). */
+    private ElytraSound wind;
 
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
@@ -24,9 +26,10 @@ public class ElytraEvents {
             return;
         }
         boolean flying = Elytra.isFlying(mc.thePlayer);
-        if (flying && !this.wasFlying) {
+        if (flying && !this.wasFlying && (this.wind == null || this.wind.isDonePlaying())) {
+            this.wind = new ElytraSound(mc.thePlayer);
             mc.getSoundHandler()
-                .playSound(new ElytraSound(mc.thePlayer));
+                .playSound(this.wind);
         }
         this.wasFlying = flying;
     }

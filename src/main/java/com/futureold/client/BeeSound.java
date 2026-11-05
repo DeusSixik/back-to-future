@@ -17,20 +17,55 @@ public final class BeeSound extends MovingSound {
     /** SoundManager.queueTickingSound: the sounds to start on the next client tick. */
     private static final java.util.List<BeeSound> QUEUE = new java.util.ArrayList<>();
 
-    /** Starts the queued sounds (ClientTickEvent). */
+    /**
+     * A bee hums only while it is near the player: 1.7.10 fades every sound out at 16 blocks (26.3's bee loop at 6,
+     * the angry one at 10), and a looping sound farther away is silent but still holds one of the sound system's few
+     * channels; many bees (a hive farm) used them all up and stalled the game for two seconds at a time (Java Sound).
+     * Started within {@link #NEAR}, stopped beyond {@link #FAR}.
+     */
+    private static final double NEAR = 16.0D, FAR = 20.0D;
+
+    /** The sound of each bee, while it plays. */
+    private static final java.util.Map<EntityBee, BeeSound> LIVE = new java.util.WeakHashMap<>();
+
+    private static void play(BeeSound s) {
+        LIVE.put(s.bee, s);
+        Minecraft.getMinecraft()
+            .getSoundHandler()
+            .playSound(s);
+    }
+
+    /** Starts the queued sounds and the sounds of bees that came near (ClientTickEvent). */
     public static final class Queue {
+
+        private int ticks;
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onTick(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent event) {
-            if (event.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || QUEUE.isEmpty()) {
+            if (event.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END) {
                 return;
             }
-            java.util.List<BeeSound> now = new java.util.ArrayList<>(QUEUE);
-            QUEUE.clear();
-            for (BeeSound s : now) {
-                Minecraft.getMinecraft()
-                    .getSoundHandler()
-                    .playSound(s);
+            if (!QUEUE.isEmpty()) {
+                java.util.List<BeeSound> now = new java.util.ArrayList<>(QUEUE);
+                QUEUE.clear();
+                for (BeeSound s : now) {
+                    play(s);
+                }
+            }
+            Minecraft mc = Minecraft.getMinecraft();
+            if (mc.theWorld == null || mc.thePlayer == null || ++this.ticks % 10 != 0) {
+                return;
+            }
+            for (Object o : mc.theWorld.loadedEntityList) {
+                if (!(o instanceof EntityBee)) {
+                    continue;
+                }
+                EntityBee bee = (EntityBee) o;
+                BeeSound s = LIVE.get(bee);
+                if (!bee.isDead && (s == null || s.isDonePlaying())
+                    && mc.thePlayer.getDistanceSqToEntity(bee) < NEAR * NEAR) {
+                    play(new BeeSound(bee, bee.isAngry()));
+                }
             }
         }
     }
@@ -60,7 +95,9 @@ public final class BeeSound extends MovingSound {
             QUEUE.add(new BeeSound(this.bee, !this.aggressive));
             this.hasSwitched = true;
         }
-        if (!this.bee.isDead && !this.hasSwitched) {
+        net.minecraft.entity.player.EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+        boolean far = player == null || player.getDistanceSqToEntity(this.bee) > FAR * FAR;
+        if (!this.bee.isDead && !this.hasSwitched && !far) {
             this.xPosF = (float) this.bee.posX;
             this.yPosF = (float) this.bee.posY;
             this.zPosF = (float) this.bee.posZ;

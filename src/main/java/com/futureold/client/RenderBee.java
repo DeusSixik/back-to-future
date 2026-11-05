@@ -12,7 +12,6 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderPlayerEvent;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import org.lwjgl.opengl.GL11;
 
@@ -69,15 +68,7 @@ public class RenderBee extends RenderLiving {
 
     // ------------------------------------------------------------------ the bees' sounds
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent event) {
-        if (event.world.isRemote && event.entity instanceof EntityBee) {
-            EntityBee bee = (EntityBee) event.entity;
-            Minecraft.getMinecraft()
-                .getSoundHandler()
-                .playSound(new BeeSound(bee, bee.isAngry()));
-        }
-    }
+    // (started and stopped by BeeSound.Queue, by the bee's distance)
 
     // ------------------------------------------------------------------ stingers in players
 
