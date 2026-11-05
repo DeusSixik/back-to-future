@@ -38,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight")
+    dependencies = "after:extendedheight;after:modernposes")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;

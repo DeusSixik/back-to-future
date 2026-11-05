@@ -14,7 +14,7 @@
 		"screenshots": [],
 		"parent": "",
 		"requiredMods": ["unimixins"],
-		"dependencies": ["unimixins"],
+		"dependencies": ["unimixins", "modernposes"],
 		"dependants": [],
 		"useDependencyInformation": true
 	}]
