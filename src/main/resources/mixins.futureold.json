@@ -42,7 +42,10 @@
     "early.MixinItemPotion",
     "early.MixinTileEntityBrewingStand",
     "early.MixinEntityDragon",
-    "early.MixinEntityAgeable"
+    "early.MixinEntityAgeable",
+    "early.MixinEntityPlayerMP",
+    "early.MixinNetHandlerPlayServer",
+    "early.MixinItemFirework"
   ],
   "client": [
     "early.client.MixinRenderBlocks",
@@ -50,7 +53,8 @@
     "early.client.MixinBlockCommandBlockIcons",
     "early.client.MixinRenderLiving",
     "early.client.MixinRenderGlobal",
-    "early.client.MixinItemPotionIcons"
+    "early.client.MixinItemPotionIcons",
+    "early.client.MixinEntityPlayerSP"
   ],
   "server": []
 }

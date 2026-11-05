@@ -139,6 +139,16 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public boolean isOwnPlayer(net.minecraft.entity.Entity e) {
+        return e instanceof net.minecraft.client.entity.EntityPlayerSP;
+    }
+
+    @Override
+    public String elytraTexture(net.minecraft.entity.Entity e) {
+        return ElytraEvents.texture(e);
+    }
+
+    @Override
     public boolean isParticle(net.minecraft.entity.Entity e) {
         return e instanceof net.minecraft.client.particle.EntityFX;
     }
@@ -221,6 +231,11 @@ public class ClientProxy extends CommonProxy {
         BlockRenderers.register();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
+        ElytraEvents elytra = new ElytraEvents();
+        MinecraftForge.EVENT_BUS.register(elytra);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(elytra);
         RenderingRegistry.registerEntityRenderingHandler(EntityModBoat.class, new RenderModBoat());
         RenderBee bee = new RenderBee();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityBee.class, bee);

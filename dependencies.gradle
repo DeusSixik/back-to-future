@@ -9,6 +9,8 @@ dependencies {
     // ExtendedHeight (soft dependency): worlds below 0 and above 255; its API only, all calls in compat/Height
     compileOnly(files("libs/extendedheight-1.0.1-api.jar"))
 
+    compileOnly(files("libs/modernposes-1.1.0-api.jar"))
+
     // Angelica's API: ThreadSafeISBRH (an annotation, ignored when Angelica is absent)
     compileOnly('com.github.GTNewHorizons:Angelica:2.2.35:api') { transitive = false }
 }

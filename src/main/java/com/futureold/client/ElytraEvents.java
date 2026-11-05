@@ -1,0 +1,53 @@
+package com.futureold.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+
+import com.futureold.entity.Elytra;
+import com.futureold.item.ItemElytra;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
+/** The own glide's wind (LocalPlayer: when the flag comes on) and no cape over elytra (26.3's CapeLayer). */
+public class ElytraEvents {
+
+    private boolean wasFlying;
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (event.phase != TickEvent.Phase.END || mc.thePlayer == null) {
+            this.wasFlying = false;
+            return;
+        }
+        boolean flying = Elytra.isFlying(mc.thePlayer);
+        if (flying && !this.wasFlying) {
+            mc.getSoundHandler()
+                .playSound(new ElytraSound(mc.thePlayer));
+        }
+        this.wasFlying = flying;
+    }
+
+    @SubscribeEvent
+    public void onSpecials(RenderPlayerEvent.Specials.Pre event) {
+        ItemStack chest = event.entityPlayer.getEquipmentInSlot(3);
+        if (chest != null && chest.getItem() instanceof ItemElytra) {
+            event.renderCape = false;
+        }
+    }
+
+    /** The elytra's texture: the player's cape if it has one shown (26.3's WingsLayer), else 26.3's elytra. */
+    static String texture(net.minecraft.entity.Entity e) {
+        if (e instanceof net.minecraft.client.entity.AbstractClientPlayer) {
+            net.minecraft.client.entity.AbstractClientPlayer p = (net.minecraft.client.entity.AbstractClientPlayer) e;
+            if (p.func_152122_n() && !((EntityPlayer) p).getHideCape()) {
+                return p.getLocationCape()
+                    .toString();
+            }
+        }
+        return com.futureold.FutureOld.MOD_ID + ":textures/entity/elytra.png";
+    }
+}

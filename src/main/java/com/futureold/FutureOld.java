@@ -113,6 +113,10 @@ public class FutureOld {
             false);
         com.futureold.entity.EntityDragonFireball.register(this);
         com.futureold.entity.EntityShulker.register(this);
+        com.futureold.entity.EntityElytraRocket.register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.Elytra.Ticks());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
@@ -167,6 +171,7 @@ public class FutureOld {
         ModRecipes.register();
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
+        com.futureold.compat.Poses.register();
     }
 
     @Mod.EventHandler

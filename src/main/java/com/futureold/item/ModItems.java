@@ -139,6 +139,9 @@ public final class ModItems {
                 case "lingering_potion":
                     item = new ItemLingeringPotion();
                     break;
+                case "elytra":
+                    item = new ItemElytra();
+                    break;
                 case "dragon_breath":
                     item = new Item() {
 

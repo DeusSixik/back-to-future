@@ -10948,5 +10948,31 @@
   "sounds": [
    "mob/ghast/fireball4"
   ]
+ },
+ "item.elytra.flying": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/elytra/elytra_loop",
+    "volume": 0.6
+   }
+  ]
+ },
+ "item.armor.equip_elytra": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_leather1",
+   "item/armor/equip_leather2",
+   "item/armor/equip_leather3",
+   "item/armor/equip_leather4",
+   "item/armor/equip_leather5",
+   "item/armor/equip_leather6"
+  ]
+ },
+ "item.lead.break": {
+  "category": "player",
+  "sounds": [
+   "entity/leashknot/break"
+  ]
  }
 }

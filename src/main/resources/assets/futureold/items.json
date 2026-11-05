@@ -874,6 +874,16 @@
      "tex": "lingering_potion"
     }
    ]
+  },
+  {
+   "name": "elytra",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "elytra",
+     "tex": "elytra"
+    }
+   ]
   }
  ]
 }

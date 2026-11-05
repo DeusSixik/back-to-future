@@ -46,6 +46,8 @@ public final class SignNet {
         net.registerMessage(VibrationHandler.class, Vibration.class, 2, Side.CLIENT);
         net.registerMessage(StingersHandler.class, StingerCount.class, 3, Side.CLIENT);
         net.registerMessage(AgeLockHandler.class, AgeLock.class, 4, Side.CLIENT);
+        net.registerMessage(GlideHandler.class, Glide.class, 5, Side.SERVER);
+        net.registerMessage(WallHandler.class, Wall.class, 6, Side.SERVER);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -84,6 +86,68 @@ public final class SignNet {
         for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
             .getTrackingPlayers(player)) {
             net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    /** The own player starts gliding on elytra, the server is asked to agree (client). */
+    public static void startGliding() {
+        net.sendToServer(new Glide());
+    }
+
+    /** The own player, gliding, flew into a wall: the damage (client; only it moves its player). */
+    public static void flewIntoWall(float damage) {
+        net.sendToServer(new Wall(damage));
+    }
+
+    public static final class Glide implements IMessage {
+
+        public Glide() {}
+
+        @Override
+        public void fromBytes(ByteBuf buf) {}
+
+        @Override
+        public void toBytes(ByteBuf buf) {}
+    }
+
+    public static final class GlideHandler implements IMessageHandler<Glide, IMessage> {
+
+        @Override
+        public IMessage onMessage(Glide m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> com.futureold.entity.Elytra.serverStart(player));
+            return null;
+        }
+    }
+
+    public static final class Wall implements IMessage {
+
+        float damage;
+
+        public Wall() {}
+
+        Wall(float damage) {
+            this.damage = damage;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.damage = buf.readFloat();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeFloat(this.damage);
+        }
+    }
+
+    public static final class WallHandler implements IMessageHandler<Wall, IMessage> {
+
+        @Override
+        public IMessage onMessage(Wall m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> com.futureold.entity.Elytra.serverWallHit(player, m.damage));
+            return null;
         }
     }
 

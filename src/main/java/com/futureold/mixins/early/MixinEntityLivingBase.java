@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.BlockMilk;
+import com.futureold.entity.Elytra;
 import com.futureold.entity.Levitation;
 
 /**
@@ -29,6 +30,14 @@ public abstract class MixinEntityLivingBase {
         EntityLivingBase self = (EntityLivingBase) (Object) this;
         if (Levitation.of(self) != null) {
             self.fallDistance = 0.0F;
+        }
+    }
+
+    /** The own player gliding on elytra moves by 26.3's travelFallFlying (entity/Elytra). */
+    @Inject(method = "moveEntityWithHeading", at = @At("HEAD"), cancellable = true)
+    private void futureold$glide(float strafe, float forward, CallbackInfo ci) {
+        if (Elytra.travel((EntityLivingBase) (Object) this)) {
+            ci.cancel();
         }
     }
 

@@ -35,6 +35,16 @@ public class CommonProxy {
     /** The trail an eyeblossom sends off when it opens or closes (client). */
     public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {}
 
+    /** Whether the entity is the client's own player (its EntityPlayerSP). */
+    public boolean isOwnPlayer(net.minecraft.entity.Entity e) {
+        return false;
+    }
+
+    /** The texture of elytra worn by the entity (client). */
+    public String elytraTexture(net.minecraft.entity.Entity e) {
+        return FutureOld.MOD_ID + ":textures/entity/elytra.png";
+    }
+
     /** Whether the entity is a particle (client's EntityFX). */
     public boolean isParticle(net.minecraft.entity.Entity e) {
         return false;
