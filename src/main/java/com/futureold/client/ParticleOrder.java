@@ -22,9 +22,13 @@ import com.futureold.compat.Waterlog;
  * surface between them still covers it.</li>
  * </ul>
  * The particles themselves draw as before. Until the call after the water is known to run (another mod may have
- * changed EntityRenderer.renderWorld), every particle is drawn before it, as vanilla's.
+ * changed EntityRenderer.renderWorld), or with {@code -Dfutureold.particleOrder=false}, every particle is drawn before
+ * it, as vanilla's.
  */
 public final class ParticleOrder {
+
+    /** {@code -Dfutureold.particleOrder=false}: vanilla's order (every particle before the water). */
+    private static final boolean ON = !"false".equals(System.getProperty("futureold.particleOrder"));
 
     /** The call after the water has run (so the one before may leave particles to it). */
     private static boolean hooked;
@@ -55,6 +59,9 @@ public final class ParticleOrder {
      * from then on.
      */
     public static boolean startAfter() {
+        if (!ON) {
+            return false;
+        }
         if (!hooked) {
             hooked = true;
             return false;
