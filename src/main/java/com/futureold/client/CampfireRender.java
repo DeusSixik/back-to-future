@@ -131,12 +131,12 @@ final class CampfireRender extends TileEntitySpecialRenderer {
             Minecraft.getMinecraft()
                 .getTextureManager()
                 .bindTexture(SMOKE[frame]);
+            // As vanilla's particles (EffectRenderer.renderParticles): blended, no depth written, nearly no alpha cut;
+            // water behind it is kept off it by drawing it after the water (ParticleOrder)
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-            // Its depth written (the clear parts cut away): water drawn after the particles stays behind it
-            GL11.glDepthMask(true);
-            GL11.glEnable(GL11.GL_ALPHA_TEST);
-            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+            GL11.glDepthMask(false);
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.003921569F);
             float s = 0.1F * this.particleScale;
             float x = (float) (this.prevPosX + (this.posX - this.prevPosX) * partial - interpPosX);
             float y = (float) (this.prevPosY + (this.posY - this.prevPosY) * partial - interpPosY);
@@ -150,6 +150,7 @@ final class CampfireRender extends TileEntitySpecialRenderer {
             t.addVertexWithUV(x + rx * s - ryz * s, y - rxz * s, z + rz * s - rxy * s, 0, 1);
             t.draw();
             GL11.glDepthMask(true);
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
         }
     }
 

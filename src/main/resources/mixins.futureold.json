@@ -54,7 +54,9 @@
     "early.client.MixinRenderLiving",
     "early.client.MixinRenderGlobal",
     "early.client.MixinItemPotionIcons",
-    "early.client.MixinEntityPlayerSP"
+    "early.client.MixinEntityPlayerSP",
+    "early.client.MixinEffectRenderer",
+    "early.client.MixinEntityRenderer"
   ],
   "server": []
 }
