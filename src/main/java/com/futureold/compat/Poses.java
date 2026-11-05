@@ -20,7 +20,13 @@ public final class Poses {
     /** Call in init. */
     public static void register() {
         if (LOADED) {
-            Api.register();
+            try {
+                Api.register();
+            } catch (LinkageError e) { // Modern Poses older than 1.1.0: no pose triggers
+                com.futureold.FutureOld.LOGGER.warn(
+                    "Modern Poses is older than 1.1.0: gliding on elytra keeps the standing pose ({})",
+                    e.toString());
+            }
         }
     }
 
