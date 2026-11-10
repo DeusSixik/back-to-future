@@ -3,6 +3,7 @@ package com.futureold.item;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.item.Item;
+import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.ItemAxe;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemPickaxe;
@@ -15,31 +16,37 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 
 /**
- * 26.3's copper tools (Items.COPPER_SWORD ... COPPER_HOE): 1.7.10's sword, shovel, pickaxe, axe and hoe of
- * ToolMaterial.COPPER (ItemSpear.COPPER: mines what stone does, 190 uses, speed 5, enchantability 13), mended with
- * the copper ingot (tag copper_tool_materials). Their attack damage is 26.3's: the item's damage plus the material's
- * bonus 1, on the player's 1 (sword 3, shovel 1.5, pickaxe 1, axe 7, hoe -1), not 1.7.10's (4, 1, 2, 3 and none on
- * the material's). 1.7.10 has no attack speed, so 26.3's (-2.4, -3, -2.8, -3.2, -2) is not there.
+ * 26.3's copper and netherite tools (Items.COPPER_SWORD ... NETHERITE_HOE): 1.7.10's sword, shovel, pickaxe, axe and
+ * hoe of ToolMaterial.COPPER (ItemSpear.COPPER: mines what stone does, 190 uses, speed 5, bonus 1, enchantability 13)
+ * or NETHERITE (ItemSpear.NETHERITE: mines everything, 2031 uses, speed 9, bonus 4, enchantability 15), mended with
+ * the material's ingot (tags copper_tool_materials, netherite_tool_materials). Their attack damage is 26.3's: the
+ * item's damage plus the material's bonus, on the player's 1 (copper: sword 3, shovel 1.5, pickaxe 1, axe 7, hoe -1;
+ * netherite: 3, 1.5, 1, 5, -4), not 1.7.10's (4, 1, 2, 3 and none on the material's). 1.7.10 has no attack speed, so
+ * 26.3's is not there. Netherite's do not burn (item/FireResistant).
  */
 public final class ModTools {
 
-    private static final String REPAIR = "ingotCopper";
-
     private ModTools() {}
 
-    /** The copper tool of a 26.3 name, or null. */
+    /** The copper or netherite tool of a 26.3 name, or null. */
     public static Item of(String name) {
-        switch (name) {
-            case "copper_sword":
-                return new Sword(3.0F);
-            case "copper_shovel":
-                return new Shovel(1.5F);
-            case "copper_pickaxe":
-                return new Pickaxe(1.0F);
-            case "copper_axe":
-                return new Axe(7.0F);
-            case "copper_hoe":
-                return new Hoe();
+        boolean copper = name.startsWith("copper_");
+        if (!copper && !name.startsWith("netherite_")) {
+            return null;
+        }
+        ToolMaterial m = copper ? ItemSpear.COPPER : ItemSpear.NETHERITE;
+        String repair = copper ? "ingotCopper" : "ingotNetherite";
+        switch (name.substring(name.indexOf('_') + 1)) {
+            case "sword":
+                return new Sword(m, repair, 3.0F);
+            case "shovel":
+                return new Shovel(m, repair, 1.5F);
+            case "pickaxe":
+                return new Pickaxe(m, repair, 1.0F);
+            case "axe":
+                return new Axe(m, repair, copper ? 7.0F : 5.0F);
+            case "hoe":
+                return new Hoe(m, repair, copper ? -1.0F : -4.0F);
             default:
                 return null;
         }
@@ -47,17 +54,20 @@ public final class ModTools {
 
     /** Item.Properties.tool: the item's damage plus the material's bonus, an addition on the player's 1. */
     @SuppressWarnings({ "rawtypes", "unchecked" })
-    private static Multimap damage(java.util.UUID id, float damage) {
+    private static Multimap damage(java.util.UUID id, ToolMaterial m, float damage) {
         Multimap map = HashMultimap.create();
-        map.put(
-            SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
-            new AttributeModifier(id, "Tool modifier", damage + ItemSpear.COPPER.getDamageVsEntity(), 0));
+        float total = damage + m.getDamageVsEntity();
+        if (total != 0.0F) {
+            map.put(
+                SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
+                new AttributeModifier(id, "Tool modifier", total, 0));
+        }
         return map;
     }
 
-    /** Repairable with the copper ingot (by its ore name, as the copper spear). */
-    private static boolean copper(ItemStack material) {
-        int wanted = OreDictionary.getOreID(REPAIR);
+    /** Repairable with the material's ingot (by its ore name, as the spears). */
+    private static boolean repairs(String repair, ItemStack material) {
+        int wanted = OreDictionary.getOreID(repair);
         for (int id : OreDictionary.getOreIDs(material)) {
             if (id == wanted) {
                 return true;
@@ -68,101 +78,120 @@ public final class ModTools {
 
     static final class Sword extends ItemSword {
 
+        private final ToolMaterial m;
+        private final String repair;
         private final float damage;
 
-        Sword(float damage) {
-            super(ItemSpear.COPPER);
+        Sword(ToolMaterial m, String repair, float damage) {
+            super(m);
+            this.m = m;
+            this.repair = repair;
             this.damage = damage;
         }
 
         @Override
         public Multimap getItemAttributeModifiers() {
-            return ModTools.damage(field_111210_e, this.damage);
+            return ModTools.damage(field_111210_e, this.m, this.damage);
         }
 
         /** What mobs weigh a weapon by. */
         @Override
         public float func_150931_i() {
-            return this.damage + ItemSpear.COPPER.getDamageVsEntity();
+            return this.damage + this.m.getDamageVsEntity();
         }
 
         @Override
         public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-            return copper(material);
+            return repairs(this.repair, material);
         }
     }
 
     static final class Shovel extends ItemSpade {
 
+        private final ToolMaterial m;
+        private final String repair;
         private final float damage;
 
-        Shovel(float damage) {
-            super(ItemSpear.COPPER);
+        Shovel(ToolMaterial m, String repair, float damage) {
+            super(m);
+            this.m = m;
+            this.repair = repair;
             this.damage = damage;
         }
 
         @Override
         public Multimap getItemAttributeModifiers() {
-            return ModTools.damage(field_111210_e, this.damage);
+            return ModTools.damage(field_111210_e, this.m, this.damage);
         }
 
         @Override
         public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-            return copper(material);
+            return repairs(this.repair, material);
         }
     }
 
     static final class Pickaxe extends ItemPickaxe {
 
+        private final ToolMaterial m;
+        private final String repair;
         private final float damage;
 
-        Pickaxe(float damage) {
-            super(ItemSpear.COPPER);
+        Pickaxe(ToolMaterial m, String repair, float damage) {
+            super(m);
+            this.m = m;
+            this.repair = repair;
             this.damage = damage;
         }
 
         @Override
         public Multimap getItemAttributeModifiers() {
-            return ModTools.damage(field_111210_e, this.damage);
+            return ModTools.damage(field_111210_e, this.m, this.damage);
         }
 
         @Override
         public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-            return copper(material);
+            return repairs(this.repair, material);
         }
     }
 
     /** An axe to 1.7.10 too: it strips, scrapes copper and disables shields (ItemAxe, as the mod checks). */
     static final class Axe extends ItemAxe {
 
+        private final ToolMaterial m;
+        private final String repair;
         private final float damage;
 
-        Axe(float damage) {
-            super(ItemSpear.COPPER);
+        Axe(ToolMaterial m, String repair, float damage) {
+            super(m);
+            this.m = m;
+            this.repair = repair;
             this.damage = damage;
         }
 
         @Override
         public Multimap getItemAttributeModifiers() {
-            return ModTools.damage(field_111210_e, this.damage);
+            return ModTools.damage(field_111210_e, this.m, this.damage);
         }
 
         @Override
         public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-            return copper(material);
+            return repairs(this.repair, material);
         }
     }
 
-    /** The hoe's damage is -1 + 1: nothing on the player's 1, as 1.7.10's hoes. */
+    /** The hoe's damage is -1 + 1 (copper) or -4 + 4 (netherite): nothing on the player's 1, as 1.7.10's hoes. */
     static final class Hoe extends ItemHoe {
 
-        Hoe() {
-            super(ItemSpear.COPPER);
+        private final String repair;
+
+        Hoe(ToolMaterial m, String repair, float damage) {
+            super(m);
+            this.repair = repair;
         }
 
         @Override
         public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-            return copper(material);
+            return repairs(this.repair, material);
         }
     }
 }

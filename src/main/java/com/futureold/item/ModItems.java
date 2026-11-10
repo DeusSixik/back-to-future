@@ -173,8 +173,13 @@ public final class ModItems {
                         item = new ItemModSpawnEgg(spec.name);
                         break;
                     }
-                    if (spec.name.equals("copper_horse_armor")) {
-                        item = new ItemModHorseArmor();
+                    if (spec.name.equals("copper_horse_armor") || spec.name.equals("netherite_horse_armor")) {
+                        item = new ItemModHorseArmor(
+                            spec.name.startsWith("copper") ? ItemModHorseArmor.COPPER : ItemModHorseArmor.NETHERITE);
+                        break;
+                    }
+                    if (spec.name.equals("netherite_upgrade_smithing_template")) {
+                        item = new ItemSmithingTemplate();
                         break;
                     }
                     item = ModTools.of(spec.name);

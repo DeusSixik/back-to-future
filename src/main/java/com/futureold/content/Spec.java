@@ -130,6 +130,16 @@ public final class Spec {
         public List<Smelting> smoking = new ArrayList<>();
         /** 26.3's crafting_transmute of one input and one material. */
         public List<Transmute> transmute = new ArrayList<>();
+        /** 26.3's smithing_transform. */
+        public List<Smithing> smithing = new ArrayList<>();
+    }
+
+    public static final class Smithing {
+
+        public String template;
+        public String base;
+        public String addition;
+        public String result;
     }
 
     public static final class Transmute {

@@ -21,8 +21,8 @@ import com.futureold.item.ItemModHorseArmor;
 /**
  * ZombieHorse.canBeLeashed (skeleton horses alike): the undead too, when tame or not ridden by a mob.
  * <p>
- * 26.3's copper horse armor worn as vanilla's: armor index {@link ItemModHorseArmor#INDEX} after vanilla's three
- * (its texture, texture key and armor value added to vanilla's tables), taken by the armor slot, kept in the save,
+ * 26.3's copper and netherite horse armor worn as vanilla's: armor indexes after vanilla's three
+ * (ItemModHorseArmor: their textures, texture keys and armor values added to vanilla's tables), taken by the armor slot, kept in the save,
  * and right-clicked on a horse as vanilla's armor is (the horse's inventory opens, or an untamed horse rears).
  */
 @Mixin(EntityHorse.class)
@@ -55,12 +55,18 @@ public abstract class MixinEntityHorse {
 
     @Inject(method = "<clinit>", at = @At("RETURN"))
     private static void futureold$copperTables(CallbackInfo ci) {
-        horseArmorTextures = java.util.Arrays.copyOf(horseArmorTextures, ItemModHorseArmor.INDEX + 1);
-        horseArmorTextures[ItemModHorseArmor.INDEX] = FutureOld.MOD_ID + ":textures/entity/horse/armor/copper.png";
-        field_110273_bx = java.util.Arrays.copyOf(field_110273_bx, ItemModHorseArmor.INDEX + 1);
-        field_110273_bx[ItemModHorseArmor.INDEX] = "coo";
-        armorValues = java.util.Arrays.copyOf(armorValues, ItemModHorseArmor.INDEX + 1);
-        armorValues[ItemModHorseArmor.INDEX] = ItemModHorseArmor.DEFENSE;
+        int n = ItemModHorseArmor.COPPER + ItemModHorseArmor.MATERIALS.length;
+        horseArmorTextures = java.util.Arrays.copyOf(horseArmorTextures, n);
+        field_110273_bx = java.util.Arrays.copyOf(field_110273_bx, n);
+        armorValues = java.util.Arrays.copyOf(armorValues, n);
+        for (int i = 0; i < ItemModHorseArmor.MATERIALS.length; i++) {
+            int index = ItemModHorseArmor.COPPER + i;
+            horseArmorTextures[index] = FutureOld.MOD_ID + ":textures/entity/horse/armor/"
+                + ItemModHorseArmor.MATERIALS[i]
+                + ".png";
+            field_110273_bx[index] = ItemModHorseArmor.KEYS[i];
+            armorValues[index] = ItemModHorseArmor.DEFENSE[i];
+        }
     }
 
     @Inject(method = "allowLeashing", at = @At("HEAD"), cancellable = true)
@@ -83,7 +89,7 @@ public abstract class MixinEntityHorse {
     @Inject(method = "getHorseArmorIndex", at = @At("HEAD"), cancellable = true)
     private void futureold$armorIndex(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (stack != null && stack.getItem() instanceof ItemModHorseArmor) {
-            cir.setReturnValue(ItemModHorseArmor.INDEX);
+            cir.setReturnValue(((ItemModHorseArmor) stack.getItem()).index);
         }
     }
 

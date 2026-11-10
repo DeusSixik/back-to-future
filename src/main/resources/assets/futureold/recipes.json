@@ -4628,6 +4628,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:netherrack:0",
+    "S": "futureold:netherite_upgrade_smithing_template:0"
+   },
+   "result": "futureold:netherite_upgrade_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "X X",
     "###",
     "###"
@@ -12280,6 +12294,74 @@
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:11",
    "result": "futureold:shulker_8:0"
+  }
+ ],
+ "smithing": [
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_axe:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_axe:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_boots:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_boots:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_chestplate:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_chestplate:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_helmet:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_helmet:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_hoe:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_hoe:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_horse_armor:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_horse_armor:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_leggings:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_leggings:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_pickaxe:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_pickaxe:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_shovel:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_shovel:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "futureold:diamond_spear:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_spear:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "minecraft:diamond_sword:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_sword:0"
   }
  ]
 }

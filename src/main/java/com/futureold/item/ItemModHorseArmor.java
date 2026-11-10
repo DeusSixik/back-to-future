@@ -9,9 +9,10 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
 
 /**
- * 26.3's copper horse armor (Items.COPPER_HORSE_ARMOR: ArmorMaterials.COPPER's body defense 4, one to a stack). The
- * horse wears it as vanilla's armor (MixinEntityHorse: armor index {@link #INDEX}, its texture
- * entity/horse/armor/copper, 26.3's laid out for 1.7.10's horse by the generator). 26.3's shears do not take horse
+ * 26.3's copper and netherite horse armor (Items.COPPER_HORSE_ARMOR, NETHERITE_HORSE_ARMOR: their ArmorMaterials'
+ * body defense 4 and 19, netherite's toughness 3 and knockback resistance 0.1, one to a stack; netherite's does not
+ * burn). The horse wears them as vanilla's armor (MixinEntityHorse: armor index {@link #index}, the texture
+ * entity/horse/armor/[material], 26.3's laid out for 1.7.10's horse by the generator). 26.3's shears do not take horse
  * armor off here, as they do not take vanilla's.
  * <p>
  * Found where 26.3 puts it, always as often as the iron horse armor beside it (each 26.3 table weighs them the same):
@@ -20,16 +21,32 @@ import net.minecraftforge.common.ChestGenHooks;
  */
 public class ItemModHorseArmor extends Item {
 
-    /** The horse's armor index after vanilla's 0 none, 1 iron, 2 gold, 3 diamond. */
-    public static final int INDEX = 4;
-    /** ArmorMaterials.COPPER, ArmorType.BODY. */
-    public static final int DEFENSE = 4;
+    /** The horse's armor indexes after vanilla's 0 none, 1 iron, 2 gold, 3 diamond. */
+    public static final int COPPER = 4, NETHERITE = 5;
+    /** By the armor index: the texture's material, the texture key, ArmorType.BODY defense, toughness, knockback. */
+    public static final String[] MATERIALS = { "copper", "netherite" };
+    public static final String[] KEYS = { "coo", "neo" };
+    public static final int[] DEFENSE = { 4, 19 };
+    public static final float[] TOUGHNESS = { 0.0F, 3.0F };
+    public static final float[] KNOCKBACK = { 0.0F, 0.1F };
+
+    public final int index;
     /** 26.3's dungeon, desert pyramid, jungle temple, stronghold corridor and weaponsmith tables. */
     private static final String[] CHESTS = { ChestGenHooks.DUNGEON_CHEST, ChestGenHooks.PYRAMID_DESERT_CHEST,
         ChestGenHooks.PYRAMID_JUNGLE_CHEST, ChestGenHooks.STRONGHOLD_CORRIDOR, ChestGenHooks.VILLAGE_BLACKSMITH };
 
-    public ItemModHorseArmor() {
+    public ItemModHorseArmor(int index) {
+        this.index = index;
         setMaxStackSize(1);
+    }
+
+    /** Toughness (ArmorMaterials' body attributes) of a horse armor index, vanilla's diamond 2 among them. */
+    public static float toughness(int index) {
+        return index == 3 ? 2.0F : index >= COPPER ? TOUGHNESS[index - COPPER] : 0.0F;
+    }
+
+    public static float knockbackResistance(int index) {
+        return index >= COPPER ? KNOCKBACK[index - COPPER] : 0.0F;
     }
 
     /** Call after the items are registered. */

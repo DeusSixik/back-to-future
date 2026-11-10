@@ -1074,6 +1074,116 @@
      "tex": "copper_horse_armor"
     }
    ]
+  },
+  {
+   "name": "netherite_sword",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_sword",
+     "tex": "netherite_sword"
+    }
+   ]
+  },
+  {
+   "name": "netherite_shovel",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_shovel",
+     "tex": "netherite_shovel"
+    }
+   ]
+  },
+  {
+   "name": "netherite_pickaxe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_pickaxe",
+     "tex": "netherite_pickaxe"
+    }
+   ]
+  },
+  {
+   "name": "netherite_axe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_axe",
+     "tex": "netherite_axe"
+    }
+   ]
+  },
+  {
+   "name": "netherite_hoe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_hoe",
+     "tex": "netherite_hoe"
+    }
+   ]
+  },
+  {
+   "name": "netherite_helmet",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_helmet",
+     "tex": "netherite_helmet"
+    }
+   ]
+  },
+  {
+   "name": "netherite_chestplate",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_chestplate",
+     "tex": "netherite_chestplate"
+    }
+   ]
+  },
+  {
+   "name": "netherite_leggings",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_leggings",
+     "tex": "netherite_leggings"
+    }
+   ]
+  },
+  {
+   "name": "netherite_boots",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_boots",
+     "tex": "netherite_boots"
+    }
+   ]
+  },
+  {
+   "name": "netherite_horse_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_horse_armor",
+     "tex": "netherite_horse_armor"
+    }
+   ]
+  },
+  {
+   "name": "netherite_upgrade_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_upgrade_smithing_template",
+     "tex": "netherite_upgrade_smithing_template"
+    }
+   ]
   }
  ]
 }

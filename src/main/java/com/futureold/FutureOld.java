@@ -131,6 +131,7 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.item.ItemModArmor.Sounds());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.SmithingTable.Opener());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

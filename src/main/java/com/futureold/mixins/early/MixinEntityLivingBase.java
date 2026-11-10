@@ -69,4 +69,43 @@ public abstract class MixinEntityLivingBase {
     private boolean futureold$underMilk(EntityLivingBase self, Material material) {
         return self.isInsideOfMaterial(material) || material == Material.water && BlockMilk.eyesIn(self);
     }
+
+    /** 26.3's armor for mobs (entity/Armor); players' is Forge's ApplyArmor (MixinArmorProperties). */
+    @Inject(method = "applyArmorCalculations", at = @At("HEAD"), cancellable = true)
+    private void futureold$armor(net.minecraft.util.DamageSource source, float damage,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
+        cir.setReturnValue(com.futureold.entity.Armor.absorbMob((EntityLivingBase) (Object) this, source, damage));
+    }
+
+    /**
+     * LivingEntity.knockback's resistance: it scales the push (1 - resistance, the worn armor's added; none at 1)
+     * instead of 1.7.10's chance of none. The push is 1.7.10's.
+     */
+    @Inject(method = "knockBack", at = @At("HEAD"), cancellable = true)
+    private void futureold$knockback(net.minecraft.entity.Entity attacker, float unused, double x, double z,
+        CallbackInfo ci) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        ci.cancel();
+        double power = 0.4D * (1.0D - com.futureold.entity.Armor.knockbackResistance(self));
+        if (power <= 0.0D) {
+            return;
+        }
+        while (x * x + z * z < 1.0E-5D) {
+            x = (self.getRNG()
+                .nextDouble()
+                - self.getRNG()
+                    .nextDouble())
+                * 0.01D;
+            z = (self.getRNG()
+                .nextDouble()
+                - self.getRNG()
+                    .nextDouble())
+                * 0.01D;
+        }
+        self.isAirBorne = true;
+        double length = Math.sqrt(x * x + z * z);
+        self.motionX = self.motionX / 2.0D - x / length * power;
+        self.motionY = Math.min(0.4000000059604645D, self.motionY / 2.0D + power);
+        self.motionZ = self.motionZ / 2.0D - z / length * power;
+    }
 }

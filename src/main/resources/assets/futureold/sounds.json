@@ -11107,5 +11107,54 @@
    "item/armor/equip_copper5",
    "item/armor/equip_copper6"
   ]
+ },
+ "item.armor.equip_netherite": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/armor/equip_netherite1",
+    "volume": 0.8
+   },
+   {
+    "name": "item/armor/equip_netherite1",
+    "volume": 0.8,
+    "pitch": 0.9
+   },
+   {
+    "name": "item/armor/equip_netherite2",
+    "volume": 0.8
+   },
+   {
+    "name": "item/armor/equip_netherite2",
+    "volume": 0.8,
+    "pitch": 0.9
+   },
+   {
+    "name": "item/armor/equip_netherite3",
+    "volume": 0.8
+   },
+   {
+    "name": "item/armor/equip_netherite3",
+    "volume": 0.8,
+    "pitch": 0.9
+   },
+   {
+    "name": "item/armor/equip_netherite4",
+    "volume": 0.8
+   },
+   {
+    "name": "item/armor/equip_netherite4",
+    "volume": 0.8,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "block.smithing_table.use": {
+  "category": "block",
+  "sounds": [
+   "block/smithing_table/smithing_table1",
+   "block/smithing_table/smithing_table2",
+   "block/smithing_table/smithing_table3"
+  ]
  }
 }

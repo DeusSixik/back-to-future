@@ -46,7 +46,9 @@
     "early.MixinEntityPlayerMP",
     "early.MixinNetHandlerPlayServer",
     "early.MixinItemFirework",
-    "early.MixinNetherBridgePiece"
+    "early.MixinNetherBridgePiece",
+    "early.MixinArmorProperties",
+    "early.MixinEntityItem"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

@@ -116,6 +116,9 @@ public class ClientProxy extends CommonProxy {
         if (id == com.futureold.block.BlockLoom.GUI) {
             return new LoomGui(player.inventory, world, x, y, z);
         }
+        if (id == com.futureold.block.SmithingTable.GUI) {
+            return new SmithingGui(player.inventory, world, x, y, z);
+        }
         if (id == com.futureold.block.BlockGrindstone.GUI) {
             return new WorkstationGuis.Grind(player.inventory, world, x, y, z);
         }

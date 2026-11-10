@@ -15,7 +15,7 @@ import cpw.mods.fml.common.network.IGuiHandler;
 
 /**
  * The mod's containers with a GUI of their own: the shulker box, the smoker and blast furnace (vanilla's furnace
- * screen), the stonecutter, the grindstone and the loom (their screens are the client proxy's).
+ * screen), the stonecutter, the grindstone, the loom and the smithing table (their screens are the client proxy's).
  */
 public final class Guis implements IGuiHandler {
 
@@ -36,6 +36,9 @@ public final class Guis implements IGuiHandler {
         }
         if (id == BlockLoom.GUI) {
             return new BlockLoom.ContainerLoom(player.inventory, world, x, y, z);
+        }
+        if (id == com.futureold.block.SmithingTable.GUI) {
+            return new com.futureold.block.SmithingTable.ContainerSmithing(player.inventory, world, x, y, z);
         }
         if (id == com.futureold.block.BlockCrafter.GUI && te instanceof com.futureold.block.BlockCrafter.Tile) {
             return new com.futureold.block.BlockCrafter.ContainerCrafter(

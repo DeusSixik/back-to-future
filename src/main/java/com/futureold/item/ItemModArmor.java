@@ -18,10 +18,12 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * 26.3's copper armor (Items.COPPER_HELMET ... COPPER_BOOTS, ArmorMaterials.COPPER): durability 11 times the slot's
- * (121, 176, 165, 143: 26.3's ArmorType factors are 1.7.10's), defense 2, 4, 3, 1, no toughness, enchantability 8,
- * mended with the copper ingot (tag repairs_copper_armor). On the body: 26.3's entity/equipment/humanoid[_leggings]
- * copper texture. Right-click swaps it with what is worn there (26.3's equippable swap; vanilla's armor only goes on
+ * 26.3's copper and netherite armor (Items.COPPER_HELMET ... NETHERITE_BOOTS, ArmorMaterials): durability the
+ * material's times the slot's (26.3's ArmorType factors are 1.7.10's), copper: 11, defense 2, 4, 3, 1, no toughness,
+ * enchantability 8; netherite: 37, defense 3, 8, 6, 3, toughness 3, knockback resistance 0.1 a piece, enchantability
+ * 15, not burning (item/FireResistant). Toughness and knockback resistance work through entity/Armor (26.3's
+ * formulas). Mended with the material's ingot (tags repairs_copper_armor, repairs_netherite_armor). On the body:
+ * 26.3's entity/equipment/humanoid[_leggings] texture of the material. Right-click swaps it with what is worn there (26.3's equippable swap; vanilla's armor only goes on
  * an empty slot), and it sounds item.armor.equip_copper whenever it comes into its slot ({@link Sounds}; 1.7.10's
  * armor has no equip sounds).
  */
@@ -31,19 +33,28 @@ public class ItemModArmor extends ItemArmor {
     private static final String[] KINDS = { "helmet", "chestplate", "leggings", "boots" };
     public static final ArmorMaterial COPPER = EnumHelper
         .addArmorMaterial("FUTUREOLD_COPPER", 11, new int[] { 2, 4, 3, 1 }, 8);
+    public static final ArmorMaterial NETHERITE = EnumHelper
+        .addArmorMaterial("FUTUREOLD_NETHERITE", 37, new int[] { 3, 8, 6, 3 }, 15);
 
     private final String material;
+    public final float toughness;
+    public final float knockbackResistance;
 
-    private ItemModArmor(String material, ArmorMaterial armor, int type) {
+    private ItemModArmor(String material, ArmorMaterial armor, int type, float toughness, float knockbackResistance) {
         super(armor, 0, type);
         this.material = material;
+        this.toughness = toughness;
+        this.knockbackResistance = knockbackResistance;
     }
 
     /** The armor of a 26.3 name (copper_helmet ...), or null. */
     public static Item of(String name) {
         for (int i = 0; i < KINDS.length; i++) {
             if (name.equals("copper_" + KINDS[i])) {
-                return new ItemModArmor("copper", COPPER, i);
+                return new ItemModArmor("copper", COPPER, i, 0.0F, 0.0F);
+            }
+            if (name.equals("netherite_" + KINDS[i])) {
+                return new ItemModArmor("netherite", NETHERITE, i, 3.0F, 0.1F);
             }
         }
         return null;
