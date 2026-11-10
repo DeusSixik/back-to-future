@@ -974,6 +974,106 @@
      "tex": "spyglass"
     }
    ]
+  },
+  {
+   "name": "copper_sword",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_sword",
+     "tex": "copper_sword"
+    }
+   ]
+  },
+  {
+   "name": "copper_shovel",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_shovel",
+     "tex": "copper_shovel"
+    }
+   ]
+  },
+  {
+   "name": "copper_pickaxe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_pickaxe",
+     "tex": "copper_pickaxe"
+    }
+   ]
+  },
+  {
+   "name": "copper_axe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_axe",
+     "tex": "copper_axe"
+    }
+   ]
+  },
+  {
+   "name": "copper_hoe",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_hoe",
+     "tex": "copper_hoe"
+    }
+   ]
+  },
+  {
+   "name": "copper_helmet",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_helmet",
+     "tex": "copper_helmet"
+    }
+   ]
+  },
+  {
+   "name": "copper_chestplate",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_chestplate",
+     "tex": "copper_chestplate"
+    }
+   ]
+  },
+  {
+   "name": "copper_leggings",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_leggings",
+     "tex": "copper_leggings"
+    }
+   ]
+  },
+  {
+   "name": "copper_boots",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_boots",
+     "tex": "copper_boots"
+    }
+   ]
+  },
+  {
+   "name": "copper_horse_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_horse_armor",
+     "tex": "copper_horse_armor"
+    }
+   ]
   }
  ]
 }

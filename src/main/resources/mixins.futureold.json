@@ -45,7 +45,8 @@
     "early.MixinEntityAgeable",
     "early.MixinEntityPlayerMP",
     "early.MixinNetHandlerPlayServer",
-    "early.MixinItemFirework"
+    "early.MixinItemFirework",
+    "early.MixinNetherBridgePiece"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

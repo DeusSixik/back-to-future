@@ -2581,6 +2581,19 @@
   },
   {
    "pattern": [
+    "XX",
+    "X#",
+    " #"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_axe:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###"
    ],
@@ -2600,6 +2613,17 @@
     "#": "futureold:material:3"
    },
    "result": "futureold:cube_9:1",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_boots:0",
    "count": 1
   },
   {
@@ -2644,6 +2668,18 @@
   },
   {
    "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+   ],
+   "key": {
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_chestplate:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "##",
     "##",
     "##"
@@ -2665,6 +2701,30 @@
    },
    "result": "futureold:cube_17:0",
    "count": 4
+  },
+  {
+   "pattern": [
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_helmet:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "XX",
+    " #",
+    " #"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_hoe:0",
+   "count": 1
   },
   {
    "pattern": [
@@ -2693,6 +2753,44 @@
   },
   {
    "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+   ],
+   "key": {
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_leggings:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_pickaxe:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_shovel:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "  X",
     " # ",
     "#  "
@@ -2702,6 +2800,19 @@
     "X": "futureold:material:3"
    },
    "result": "futureold:copper_spear:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_sword:0",
    "count": 1
   },
   {
@@ -9452,7 +9563,67 @@
    "xp": 0.7
   },
   {
+   "input": "futureold:copper_pickaxe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_shovel:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_axe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_hoe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_sword:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:copper_spear:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_helmet:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_chestplate:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_leggings:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_boots:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_horse_armor:0",
    "result": "futureold:material:4",
    "count": 1,
    "xp": 0.1
@@ -11649,7 +11820,67 @@
    "xp": 0.7
   },
   {
+   "input": "futureold:copper_pickaxe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_shovel:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_axe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_hoe:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_sword:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:copper_spear:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_helmet:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_chestplate:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_leggings:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_boots:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:copper_horse_armor:0",
    "result": "futureold:material:4",
    "count": 1,
    "xp": 0.1

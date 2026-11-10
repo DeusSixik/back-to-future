@@ -2,15 +2,66 @@ package com.futureold.mixins.early;
 
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** ZombieHorse.canBeLeashed (skeleton horses alike): the undead too, when tame or not ridden by a mob. */
+import com.futureold.FutureOld;
+import com.futureold.item.ItemModHorseArmor;
+
+/**
+ * ZombieHorse.canBeLeashed (skeleton horses alike): the undead too, when tame or not ridden by a mob.
+ * <p>
+ * 26.3's copper horse armor worn as vanilla's: armor index {@link ItemModHorseArmor#INDEX} after vanilla's three
+ * (its texture, texture key and armor value added to vanilla's tables), taken by the armor slot, kept in the save,
+ * and right-clicked on a horse as vanilla's armor is (the horse's inventory opens, or an untamed horse rears).
+ */
 @Mixin(EntityHorse.class)
 public abstract class MixinEntityHorse {
+
+    @Shadow
+    @Final
+    @Mutable
+    private static String[] horseArmorTextures;
+    @Shadow
+    @Final
+    @Mutable
+    private static String[] field_110273_bx;
+    @Shadow
+    @Final
+    @Mutable
+    private static int[] armorValues;
+
+    @Shadow
+    public abstract boolean func_110259_cr();
+
+    @Shadow
+    public abstract boolean func_110253_bW();
+
+    @Shadow
+    public abstract void openGUI(EntityPlayer player);
+
+    @Shadow
+    public abstract void makeHorseRearWithSound();
+
+    @Inject(method = "<clinit>", at = @At("RETURN"))
+    private static void futureold$copperTables(CallbackInfo ci) {
+        horseArmorTextures = java.util.Arrays.copyOf(horseArmorTextures, ItemModHorseArmor.INDEX + 1);
+        horseArmorTextures[ItemModHorseArmor.INDEX] = FutureOld.MOD_ID + ":textures/entity/horse/armor/copper.png";
+        field_110273_bx = java.util.Arrays.copyOf(field_110273_bx, ItemModHorseArmor.INDEX + 1);
+        field_110273_bx[ItemModHorseArmor.INDEX] = "coo";
+        armorValues = java.util.Arrays.copyOf(armorValues, ItemModHorseArmor.INDEX + 1);
+        armorValues[ItemModHorseArmor.INDEX] = ItemModHorseArmor.DEFENSE;
+    }
 
     @Inject(method = "allowLeashing", at = @At("HEAD"), cancellable = true)
     private void futureold$undead(CallbackInfoReturnable<Boolean> cir) {
@@ -19,5 +70,38 @@ public abstract class MixinEntityHorse {
             cir.setReturnValue(
                 !horse.getLeashed() && (horse.isTame() || !(horse.riddenByEntity instanceof EntityLiving)));
         }
+    }
+
+    /** Horse armor: what the armor slot takes and the save keeps. */
+    @Inject(method = "func_146085_a", at = @At("HEAD"), cancellable = true)
+    private static void futureold$isArmor(Item item, CallbackInfoReturnable<Boolean> cir) {
+        if (item instanceof ItemModHorseArmor) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "getHorseArmorIndex", at = @At("HEAD"), cancellable = true)
+    private void futureold$armorIndex(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
+        if (stack != null && stack.getItem() instanceof ItemModHorseArmor) {
+            cir.setReturnValue(ItemModHorseArmor.INDEX);
+        }
+    }
+
+    /** interact's horse armor branch, past the earlier ones (spawn egg, untamed undead, sneaking, ridden). */
+    @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
+    private void futureold$interact(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+        EntityHorse horse = (EntityHorse) (Object) this;
+        ItemStack held = player.inventory.getCurrentItem();
+        if (held == null || !(held.getItem() instanceof ItemModHorseArmor)
+            || !func_110259_cr()
+            || (func_110253_bW() && horse.riddenByEntity != null)) {
+            return;
+        }
+        if (!horse.isTame()) {
+            makeHorseRearWithSound();
+        } else {
+            openGUI(player);
+        }
+        cir.setReturnValue(true);
     }
 }

@@ -173,6 +173,17 @@ public final class ModItems {
                         item = new ItemModSpawnEgg(spec.name);
                         break;
                     }
+                    if (spec.name.equals("copper_horse_armor")) {
+                        item = new ItemModHorseArmor();
+                        break;
+                    }
+                    item = ModTools.of(spec.name);
+                    if (item == null) {
+                        item = ItemModArmor.of(spec.name);
+                    }
+                    if (item != null) {
+                        break;
+                    }
                     if (spec.name.endsWith("_spear")) {
                         item = ItemSpear.of(spec.name);
                         break;

@@ -128,6 +128,9 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.Elytra.Ticks());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.item.ItemModArmor.Sounds());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
@@ -189,6 +192,11 @@ public class FutureOld {
     public void postInit(FMLPostInitializationEvent event) {
         com.futureold.entity.EntityRabbit.addSpawns();
         com.futureold.entity.EntityFrog.addSpawns();
+        // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
+        // (the nether fortress's: MixinNetherBridgePiece)
+        com.futureold.item.ItemModHorseArmor.addLoot(
+            ModItems.stack("copper_horse_armor", 1)
+                .getItem());
     }
 
 }
