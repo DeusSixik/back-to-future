@@ -21,7 +21,7 @@ import com.futureold.content.Spec;
  * nearest rod within 128 blocks that is the top of its column; struck, it gives 15 (strongly to its block) for 8
  * ticks.
  */
-public class BlockLightningRod extends Block implements BakedModels.Holder, ITileEntityProvider {
+public class BlockLightningRod extends Block implements BakedModels.Holder, ITileEntityProvider, Pistons.Movable {
 
     static final int POWERED = 8;
     /** 26.3's search radius of a lightning for a rod. */

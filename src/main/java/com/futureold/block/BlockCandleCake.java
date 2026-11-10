@@ -90,10 +90,48 @@ public class BlockCandleCake extends Block implements ModBlocks.HasVariants, Bak
         return (world.getBlockMetadata(x, y, z) & LIT) != 0 ? 3 : 0;
     }
 
-    /** Aimed at, the cake and its candle (whose half puts it out); one collides with the cake (and walks over it). */
+    /** 26.3's SHAPE: the cake (1..15 across, 8 high) and the candle on it (7..9 across, 8..14 up), in pixels. */
+    public static final int[][] BOXES = { { 1, 0, 1, 15, 8, 15 }, { 7, 8, 7, 9, 14, 9 } };
+
+    private void bounds(int[] b) {
+        setBlockBounds(b[0] / 16.0F, b[1] / 16.0F, b[2] / 16.0F, b[3] / 16.0F, b[4] / 16.0F, b[5] / 16.0F);
+    }
+
+    /** Both boxes collide. */
     @Override
-    public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
-        return AxisAlignedBB.getBoundingBox(x + 1.0D / 16, y, z + 1.0D / 16, x + 15.0D / 16, y + 0.5D, z + 15.0D / 16);
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB mask, java.util.List list,
+        Entity entity) {
+        for (int[] b : BOXES) {
+            AxisAlignedBB box = AxisAlignedBB.getBoundingBox(
+                x + b[0] / 16.0D,
+                y + b[1] / 16.0D,
+                z + b[2] / 16.0D,
+                x + b[3] / 16.0D,
+                y + b[4] / 16.0D,
+                z + b[5] / 16.0D);
+            if (mask.intersectsWith(box)) {
+                list.add(box);
+            }
+        }
+    }
+
+    /** Aimed at by its two boxes only (the outline of both: client/CandleCakeOutline). */
+    @Override
+    public net.minecraft.util.MovingObjectPosition collisionRayTrace(World world, int x, int y, int z,
+        net.minecraft.util.Vec3 from, net.minecraft.util.Vec3 to) {
+        net.minecraft.util.MovingObjectPosition best = null;
+        double dist = Double.MAX_VALUE;
+        for (int[] b : BOXES) {
+            bounds(b);
+            net.minecraft.util.MovingObjectPosition hit = super.collisionRayTrace(world, x, y, z, from, to);
+            if (hit != null && hit.hitVec.squareDistanceTo(from) < dist) {
+                dist = hit.hitVec.squareDistanceTo(from);
+                best = hit;
+            }
+        }
+        setBlockBounds(1.0F / 16, 0.0F, 1.0F / 16, 15.0F / 16, 14.0F / 16, 15.0F / 16);
+        return best;
     }
 
     @Override

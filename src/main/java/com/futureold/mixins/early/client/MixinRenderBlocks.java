@@ -35,6 +35,23 @@ public abstract class MixinRenderBlocks {
     public net.minecraft.world.IBlockAccess blockAccess;
 
     /**
+     * Fire the client puts on soul sand or soul soil, until the server's soul fire (MixinBlockFire) replaces it, is
+     * drawn as soul fire: no frame of plain fire.
+     */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockFire",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/block/BlockFire;getFireIcon(I)Lnet/minecraft/util/IIcon;"))
+    private net.minecraft.util.IIcon futureold$soulFireIcon(net.minecraft.block.BlockFire fire, int layer,
+        net.minecraft.block.BlockFire block, int x, int y, int z) {
+        Block soul = com.futureold.block.ModBlocks.get("soul_fire");
+        if (fire == net.minecraft.init.Blocks.fire && soul instanceof net.minecraft.block.BlockFire
+            && com.futureold.block.BlockSoulFire.base(this.blockAccess, x, y - 1, z)) {
+            return ((net.minecraft.block.BlockFire) soul).getFireIcon(layer);
+        }
+        return fire.getFireIcon(layer);
+    }
+
+    /**
      * The mod's plants in a pot (MixinBlockFlowerPot, block/Pots) are drawn as vanilla's crossed ones; those of a
      * potted model (azaleas, the propagule) by it, after the pot.
      */

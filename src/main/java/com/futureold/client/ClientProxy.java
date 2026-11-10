@@ -310,6 +310,7 @@ public class ClientProxy extends CommonProxy {
         RenderFlatFrame flatFrame = new RenderFlatFrame();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, flatFrame);
         MinecraftForge.EVENT_BUS.register(flatFrame);
+        MinecraftForge.EVENT_BUS.register(new CandleCakeOutline());
         ClientRegistry
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockCampfire.Tile.class, new CampfireRender());
         DragonHeadRender dragon = new DragonHeadRender();

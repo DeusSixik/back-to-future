@@ -927,7 +927,7 @@
     "futureold:plant_6:0",
     "futureold:bamboo:0",
     "minecraft:reeds:0",
-    "minecraft:cactus:0",
+    "minecraft:cactus:*",
     "minecraft:vine:0",
     "futureold:glow_lichen:0",
     "futureold:hanging_roots:0",

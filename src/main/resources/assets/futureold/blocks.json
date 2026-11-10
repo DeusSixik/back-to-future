@@ -13762,7 +13762,7 @@
      ],
      "special": "cactus_flower",
      "support": [
-      "minecraft:cactus:0",
+      "minecraft:cactus:*",
       "minecraft:farmland:*"
      ]
     }
@@ -14892,7 +14892,8 @@
      "resistance": 0.0,
      "tool": null,
      "level": 0,
-     "light": 0
+     "light": 0,
+     "item": "resin_clump"
     }
    ],
    "water": true

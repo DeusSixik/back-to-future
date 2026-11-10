@@ -17,7 +17,7 @@
  "minecraft:brown_mushroom:0": 65,
  "minecraft:brown_mushroom_block:0": 85,
  "futureold:plant_0:0": 30,
- "minecraft:cactus:0": 50,
+ "minecraft:cactus:*": 50,
  "futureold:plant_5:0": 30,
  "minecraft:cake:0": 100,
  "minecraft:carrot:0": 65,

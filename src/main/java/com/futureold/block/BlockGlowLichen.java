@@ -36,6 +36,8 @@ public class BlockGlowLichen extends Block {
     final BlockGlowLichen[] parts;
     private final int part;
     private final String texture;
+    /** Its item's own sprite (resin clump's item/resin_clump), or null: the block's. */
+    private final String itemSprite;
     /** Sculk vein: taken by silk touch only, 1 experience otherwise. */
     final boolean sculk;
     @SideOnly(Side.CLIENT)
@@ -50,6 +52,7 @@ public class BlockGlowLichen extends Block {
         this.parts = parts;
         this.part = part;
         this.texture = Variants.sprites(spec.variants.get(0))[0];
+        this.itemSprite = spec.variants.get(0).item;
         this.sculk = spec.name.equals("sculk_vein");
         parts[part] = this;
     }
@@ -97,6 +100,12 @@ public class BlockGlowLichen extends Block {
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
         return this.icon;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public String getItemIconName() {
+        return this.itemSprite == null ? null : FutureOld.MOD_ID + ":" + this.itemSprite;
     }
 
     @Override

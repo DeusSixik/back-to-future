@@ -9122,7 +9122,7 @@
   ]
  },
  "block.firefly_bush.idle": {
-  "category": "block",
+  "category": "ambient",
   "sounds": [
    {
     "name": "block/firefly_bush/firefly_bush1",

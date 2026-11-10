@@ -53,7 +53,7 @@
   "futureold:soul_campfire:0",
   "futureold:soul_fire:0",
   "futureold:sweet_berry_bush:0",
-  "minecraft:cactus:0",
+  "minecraft:cactus:*",
   "minecraft:fire:0"
  ],
  "gift": [

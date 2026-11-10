@@ -86,8 +86,14 @@ public final class Pistons {
                 return dir == connection;
             }
         }
-        return !b.hasTileEntity(meta);
+        return !b.hasTileEntity(meta) || b instanceof Movable;
     }
+
+    /**
+     * A block whose tile keeps nothing (a marker: the lightning rod's), moved as one without: 26.3's has none. The
+     * tile is made again where it lands.
+     */
+    public interface Movable {}
 
     private static boolean isAir(World world, Pos p) {
         return world.getBlock(p.x, p.y, p.z)

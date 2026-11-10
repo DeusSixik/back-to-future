@@ -107,6 +107,12 @@ public class BlockEndRod extends Block implements BakedModels.Holder {
         return side;
     }
 
+    /** Pushed by pistons as any block (26.3's PushReaction.NORMAL); its material alone would break it. */
+    @Override
+    public int getMobilityFlag() {
+        return 0;
+    }
+
     @Override
     public int damageDropped(int meta) {
         return 0;

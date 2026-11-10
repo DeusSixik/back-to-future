@@ -275,9 +275,21 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
                 }
                 break;
             case "firefly":
-                // FireflyBushBlock.animateTick: its sound at night under the open sky, fireflies where it is dark
-                if (random.nextInt(30) == 0 && !world.isDaytime() && world.getPrecipitationHeight(x, z) <= y) {
-                    world.playSound(x, y, z, FutureOld.MOD_ID + ":block.firefly_bush.idle", 1.0F, 1.0F, false);
+                // FireflyBushBlock.animateTick: its sound at night (timeline day's audio/firefly_bush_sounds: from
+                // 12600 to 23401) under the open sky, fireflies where it is dark. Its sounds' volume of 4 carries them
+                // 64 blocks: 1.7.10 takes the distance from the volume played with
+                long time = world.getWorldTime() % 24000L;
+                if (random.nextInt(30) == 0 && time >= 12600L
+                    && time < 23401L
+                    && world.getPrecipitationHeight(x, z) <= y) {
+                    world.playSound(
+                        x + 0.5D,
+                        y + 0.5D,
+                        z + 0.5D,
+                        FutureOld.MOD_ID + ":block.firefly_bush.idle",
+                        4.0F,
+                        1.0F,
+                        false);
                 }
                 if (world.getBlockLightValue(x, y, z) <= 13 && random.nextDouble() <= 0.7D) {
                     FutureOld.proxy.firefly(

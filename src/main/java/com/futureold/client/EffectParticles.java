@@ -259,6 +259,13 @@ public final class EffectParticles {
                 .getTextureManager()
                 .bindTexture(texture());
             GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+            // Drawn among the lit particles, where vanilla leaves the items' lighting on: a flat quad would be shaded
+            // by it, darker than 26.3's; blended as 26.3's translucent ones
+            boolean lighting = GL11.glIsEnabled(GL11.GL_LIGHTING);
+            boolean blend = GL11.glIsEnabled(GL11.GL_BLEND);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             float s = size(partial);
             float x = (float) (this.prevPosX + (this.posX - this.prevPosX) * partial - interpPosX);
             float y = (float) (this.prevPosY + (this.posY - this.prevPosY) * partial - interpPosY);
@@ -271,6 +278,12 @@ public final class EffectParticles {
             t.addVertexWithUV(x + rx * s + ryz * s, y + rxz * s, z + rz * s + rxy * s, 0, 0);
             t.addVertexWithUV(x + rx * s - ryz * s, y - rxz * s, z + rz * s - rxy * s, 0, 1);
             t.draw();
+            if (lighting) {
+                GL11.glEnable(GL11.GL_LIGHTING);
+            }
+            if (!blend) {
+                GL11.glDisable(GL11.GL_BLEND);
+            }
         }
     }
 
