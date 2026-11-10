@@ -57,6 +57,10 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new DragonBreath(world, x, y, z, vx, vy, vz, power));
     }
 
+    static void firefly(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new Firefly(world, x, y, z));
+    }
+
     static void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
@@ -285,6 +289,81 @@ public final class EffectParticles {
         @Override
         ResourceLocation texture() {
             return GLINT;
+        }
+    }
+
+    /**
+     * FireflyParticle: 10 to 15 s, three quarters the size, drifting (a new random way now and then), slowed by 0.96
+     * a tick, gone in a block; it fades in and out, and so does its light.
+     */
+    private static final class Firefly extends Own {
+
+        private static final ResourceLocation TEXTURE = new ResourceLocation(
+            FutureOld.MOD_ID,
+            "textures/particle/firefly.png");
+
+        Firefly(World world, double x, double y, double z) {
+            super(world, x, y, z);
+            this.particleScale *= 0.75F;
+            this.particleMaxAge = 200 + this.rand.nextInt(101);
+            this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
+            this.particleAlpha = 0.0F;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return TEXTURE;
+        }
+
+        private float progress(float age) {
+            return Math.max(0.0F, Math.min(1.0F, age / this.particleMaxAge));
+        }
+
+        private static float fade(float p, float in, float out) {
+            return p >= 1.0F - in ? (1.0F - p) / in : p <= out ? p / out : 1.0F;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return (int) (255.0F * fade(progress(this.particleAge + partial), 0.1F, 0.3F));
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            double oy = this.motionY;
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            if (oy != this.motionY && this.motionY == 0.0D) {
+                // speedUpWhenYMotionIsBlocked
+                this.motionX *= 1.1D;
+                this.motionZ *= 1.1D;
+            }
+            this.motionX *= 0.96D;
+            this.motionY *= 0.96D;
+            this.motionZ *= 0.96D;
+            if (this.onGround) {
+                this.motionX *= 0.7D;
+                this.motionZ *= 0.7D;
+            }
+            if (!this.worldObj.isAirBlock(
+                net.minecraft.util.MathHelper.floor_double(this.posX),
+                net.minecraft.util.MathHelper.floor_double(this.posY),
+                net.minecraft.util.MathHelper.floor_double(this.posZ))) {
+                setDead();
+                return;
+            }
+            this.particleAlpha = fade(progress(this.particleAge), 0.3F, 0.5F);
+            if (this.rand.nextFloat() > 0.95F || this.particleAge == 1) {
+                this.motionX = -0.05F + 0.1F * this.rand.nextFloat();
+                this.motionY = -0.05F + 0.1F * this.rand.nextFloat();
+                this.motionZ = -0.05F + 0.1F * this.rand.nextFloat();
+            }
         }
     }
 

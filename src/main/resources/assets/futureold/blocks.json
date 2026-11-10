@@ -1929,6 +1929,342 @@
    "model": true
   },
   {
+   "name": "candle_cake_0",
+   "kind": "candle_cake",
+   "material": "cake",
+   "sound": "futureold:wool",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "black_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_0:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 1,
+     "id": "blue_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_0:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 2,
+     "id": "brown_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_1:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 3,
+     "id": "candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 3,
+     "drop": {
+      "item": "futureold:candle_1:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 4,
+     "id": "cyan_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_2:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 5,
+     "id": "gray_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_2:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 6,
+     "id": "green_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_3:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 7,
+     "id": "light_blue_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_3:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "candle_cake_1",
+   "kind": "candle_cake",
+   "material": "cake",
+   "sound": "futureold:wool",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_gray_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_4:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 1,
+     "id": "lime_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_4:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 2,
+     "id": "magenta_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_5:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 3,
+     "id": "orange_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_5:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 4,
+     "id": "pink_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_6:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 5,
+     "id": "purple_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_6:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 6,
+     "id": "red_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_7:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    },
+    {
+     "meta": 7,
+     "id": "white_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_7:1",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    }
+   ],
+   "model": true
+  },
+  {
+   "name": "candle_cake_2",
+   "kind": "candle_cake",
+   "material": "cake",
+   "sound": "futureold:wool",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "yellow_candle_cake",
+     "tex": [
+      "cake_side"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:candle_8:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "cave_vines",
    "kind": "vines",
    "material": "plants",
@@ -2230,6 +2566,8 @@
        "minecraft:red_flower:6",
        "minecraft:red_flower:7",
        "minecraft:red_flower:8",
+       "futureold:plant_0:7",
+       "futureold:plant_0:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
@@ -2249,6 +2587,7 @@
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
+       "futureold:plant_6:0",
        "futureold:plant_3:1",
        "futureold:plant_4:0",
        "futureold:plant_3:0",
@@ -7311,6 +7650,28 @@
    ]
   },
   {
+   "name": "end_rod",
+   "kind": "end_rod",
+   "material": "circuits",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "end_rod",
+     "tex": [
+      "end_rod"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 14
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "end_stone_brick_stairs",
    "kind": "stairs",
    "material": "rock",
@@ -10630,6 +10991,8 @@
        "minecraft:red_flower:6",
        "minecraft:red_flower:7",
        "minecraft:red_flower:8",
+       "futureold:plant_0:7",
+       "futureold:plant_0:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
@@ -10649,6 +11012,7 @@
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
+       "futureold:plant_6:0",
        "futureold:plant_3:1",
        "futureold:plant_4:0",
        "futureold:plant_3:0",
@@ -11608,6 +11972,8 @@
        "minecraft:red_flower:6",
        "minecraft:red_flower:7",
        "minecraft:red_flower:8",
+       "futureold:plant_0:7",
+       "futureold:plant_0:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
@@ -11627,6 +11993,7 @@
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
+       "futureold:plant_6:0",
        "futureold:plant_3:1",
        "futureold:plant_4:0",
        "futureold:plant_3:0",
@@ -13080,6 +13447,64 @@
       "minecraft:mycelium:0",
       "minecraft:farmland:*"
      ]
+    },
+    {
+     "meta": 7,
+     "id": "cornflower",
+     "tex": [
+      "cornflower"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      6,
+      10
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
+    },
+    {
+     "meta": 8,
+     "id": "lily_of_the_valley",
+     "tex": [
+      "lily_of_the_valley"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      6,
+      10
+     ],
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
+     ]
     }
    ]
   },
@@ -13309,6 +13734,76 @@
       "futureold:cube_20:0",
       "futureold:cube_20:1",
       "futureold:cube_46:0"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plant_5",
+   "kind": "plant",
+   "material": "plants",
+   "sound": "futureold:cactus_flower",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cactus_flower",
+     "tex": [
+      "cactus_flower"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "shape": [
+      14,
+      12
+     ],
+     "special": "cactus_flower",
+     "support": [
+      "minecraft:cactus:0",
+      "minecraft:farmland:*"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plant_6",
+   "kind": "plant",
+   "material": "plants",
+   "sound": "futureold:sweet_berry_bush",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "firefly_bush",
+     "tex": [
+      "firefly_bush",
+      "firefly_bush_emissive"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 2,
+     "shape": [
+      16,
+      16
+     ],
+     "special": "firefly",
+     "support": [
+      "minecraft:dirt:0",
+      "minecraft:dirt:1",
+      "futureold:cube_42:0",
+      "futureold:cube_30:0",
+      "futureold:pillar_10:0",
+      "futureold:cube_29:0",
+      "futureold:cube_29:1",
+      "minecraft:grass:0",
+      "minecraft:dirt:2",
+      "minecraft:mycelium:0",
+      "minecraft:farmland:*"
      ]
     }
    ]
@@ -13823,6 +14318,8 @@
        "minecraft:red_flower:6",
        "minecraft:red_flower:7",
        "minecraft:red_flower:8",
+       "futureold:plant_0:7",
+       "futureold:plant_0:8",
        "futureold:plant_0:5",
        "futureold:plant_0:1",
        "futureold:plant_0:6",
@@ -13842,6 +14339,7 @@
        "futureold:seagrass:0",
        "futureold:tall_seagrass:0",
        "futureold:plant_0:0",
+       "futureold:plant_6:0",
        "futureold:plant_3:1",
        "futureold:plant_4:0",
        "futureold:plant_3:0",
@@ -14371,6 +14869,28 @@
      "hardness": 1.5,
      "resistance": 6.0,
      "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "resin_clump",
+   "kind": "face",
+   "material": "vine",
+   "sound": "futureold:resin",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "resin_clump",
+     "tex": [
+      "resin_clump"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
      "level": 0,
      "light": 0
     }
@@ -16524,6 +17044,29 @@
     20
    ],
    "model": true
+  },
+  {
+   "name": "soul_fire",
+   "kind": "soul_fire",
+   "material": "fire",
+   "sound": "futureold:wool",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "soul_fire",
+     "tex": [
+      "soul_fire_0",
+      "soul_fire_1"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 10,
+     "drop": "none"
+    }
+   ]
   },
   {
    "name": "soul_torch",

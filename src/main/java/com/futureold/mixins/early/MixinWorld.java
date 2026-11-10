@@ -45,4 +45,13 @@ public abstract class MixinWorld {
             }
         }
     }
+
+    /** A punch puts soul fire out as fire (26.3's BaseFireBlock both are). */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "extinguishFire",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;"))
+    private net.minecraft.block.Block futureold$soulFire(World world, int x, int y, int z) {
+        net.minecraft.block.Block b = world.getBlock(x, y, z);
+        return b instanceof com.futureold.block.BlockSoulFire ? Blocks.fire : b;
+    }
 }

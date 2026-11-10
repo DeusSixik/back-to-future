@@ -61,15 +61,6 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
         return this.variants;
     }
 
-    /**
-     * The plants 26.3 puts in a flower pot (its potted_<plant>) that the mod lets in vanilla's (MixinBlockFlowerPot).
-     */
-    private static final java.util.Set<String> POTTED = java.util.Collections.singleton("golden_dandelion");
-
-    public static boolean pottable(Block block, int meta) {
-        return block instanceof BlockModPlant && POTTED.contains(((BlockModPlant) block).variants.get(meta).id);
-    }
-
     private String special(int meta) {
         String s = this.variants.get(meta).special;
         return s == null ? "" : s;
@@ -137,7 +128,9 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
     // ------------------------------------------------------------------ what it stands on
 
     private boolean supports(World world, int x, int y, int z, int meta) {
-        return ModBlocks.isAny(this.variants.get(meta).support, world, x, y - 1, z);
+        return ModBlocks.isAny(this.variants.get(meta).support, world, x, y - 1, z)
+            // CactusFlowerBlock.mayPlaceOn: its tag or a sturdy top
+            || special(meta).equals("cactus_flower") && World.doesBlockHaveSolidTopSurface(world, x, y - 1, z);
     }
 
     @Override
@@ -218,6 +211,7 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
             case "dry_short":
                 return true;
             case "spread":
+            case "firefly":
             case "dry_tall":
                 return spreadable(world, x, y, z, spreads(meta), null) != null;
             default:
@@ -278,6 +272,19 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
                             0.0D,
                             0.0D);
                     }
+                }
+                break;
+            case "firefly":
+                // FireflyBushBlock.animateTick: its sound at night under the open sky, fireflies where it is dark
+                if (random.nextInt(30) == 0 && !world.isDaytime() && world.getPrecipitationHeight(x, z) <= y) {
+                    world.playSound(x, y, z, FutureOld.MOD_ID + ":block.firefly_bush.idle", 1.0F, 1.0F, false);
+                }
+                if (world.getBlockLightValue(x, y, z) <= 13 && random.nextDouble() <= 0.7D) {
+                    FutureOld.proxy.firefly(
+                        world,
+                        x + random.nextDouble() * 10.0D - 5.0D,
+                        y + random.nextDouble() * 5.0D,
+                        z + random.nextDouble() * 10.0D - 5.0D);
                 }
                 break;
             case "eyeblossom":

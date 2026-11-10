@@ -1351,6 +1351,11 @@
    "minecraft:soul_sand:0",
    "futureold:cube_46:0"
   ],
+  "futureold:mushrooms": [
+   "minecraft:brown_mushroom:0",
+   "minecraft:red_mushroom:0",
+   "futureold:shelf_mushroom:0"
+  ],
   "futureold:warped_stems": [
    "futureold:pillar_6:3",
    "futureold:pillar_6:2",
@@ -3446,6 +3451,18 @@
    },
    "result": "futureold:cube_25:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "/",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:material:30",
+    "/": "minecraft:blaze_rod:0"
+   },
+   "result": "futureold:end_rod:0",
+   "count": 4
   },
   {
    "pattern": [
@@ -6009,6 +6026,18 @@
   },
   {
    "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:resin_clump:0"
+   },
+   "result": "futureold:cube_41:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###"
    ],
    "key": {
@@ -7565,6 +7594,13 @@
   },
   {
    "ingredients": [
+    "futureold:plant_0:7"
+   ],
+   "result": "futureold:material:25",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:packed_ice:0",
     "minecraft:packed_ice:0",
     "minecraft:packed_ice:0",
@@ -8593,6 +8629,13 @@
   },
   {
    "ingredients": [
+    "futureold:plant_5:0"
+   ],
+   "result": "minecraft:dye:9",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "futureold:cube_22:14"
    ],
    "result": "futureold:polished_blackstone_button:0",
@@ -8759,6 +8802,13 @@
   },
   {
    "ingredients": [
+    "futureold:cube_41:0"
+   ],
+   "result": "futureold:resin_clump:0",
+   "count": 9
+  },
+  {
+   "ingredients": [
     "minecraft:paper:0",
     "minecraft:skull:1"
    ],
@@ -8793,6 +8843,262 @@
    ],
    "result": "minecraft:sugar:0",
    "count": 3
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:2"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "fire_resistance",
+     "duration": 60
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:3"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "blindness",
+     "duration": 220
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:1"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "saturation",
+     "duration": 7
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:1"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "nausea",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:7"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "jump_boost",
+     "duration": 100
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:yellow_flower:0"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "saturation",
+     "duration": 7
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:6"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "saturation",
+     "duration": 7
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:8"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "poison",
+     "duration": 220
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:2"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "blindness",
+     "duration": 220
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:5"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "weakness",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:8"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "regeneration",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:7"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "weakness",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:0"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "night_vision",
+     "duration": 100
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:4"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "weakness",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "minecraft:red_flower:6"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "weakness",
+     "duration": 140
+    }
+   ]
+  },
+  {
+   "ingredients": [
+    "minecraft:bowl:0",
+    "ore:futureold:mushrooms",
+    "ore:futureold:mushrooms",
+    "futureold:plant_0:5"
+   ],
+   "result": "futureold:suspicious_stew:0",
+   "count": 1,
+   "effects": [
+    {
+     "id": "wither",
+     "duration": 140
+    }
+   ]
   },
   {
    "ingredients": [
@@ -9282,6 +9588,13 @@
   {
    "ingredients": [
     "minecraft:dye:15"
+   ],
+   "result": "futureold:material:14",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:plant_0:8"
    ],
    "result": "futureold:material:14",
    "count": 1
@@ -9995,6 +10308,12 @@
    "result": "minecraft:redstone:0",
    "count": 1,
    "xp": 0.7
+  },
+  {
+   "input": "futureold:resin_clump:0",
+   "result": "futureold:material:8",
+   "count": 1,
+   "xp": 0.1
   },
   {
    "input": "futureold:pillar_2:0",

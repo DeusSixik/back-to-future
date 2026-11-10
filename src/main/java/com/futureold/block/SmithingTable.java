@@ -47,7 +47,11 @@ public final class SmithingTable {
                 return;
             }
             event.setCanceled(true);
-            if (!event.world.isRemote) {
+            event.entityPlayer.swingItem();
+            if (event.world.isRemote) {
+                // A click the client cancels never reaches the server: sent on by hand
+                com.futureold.FutureOld.proxy.sendClick(event);
+            } else {
                 event.entityPlayer.openGui(FutureOld.instance, GUI, event.world, event.x, event.y, event.z);
             }
         }

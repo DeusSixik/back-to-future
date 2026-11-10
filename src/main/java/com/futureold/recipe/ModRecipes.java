@@ -57,6 +57,9 @@ public final class ModRecipes {
         }
         for (Spec.Shapeless r : spec.shapeless) {
             ItemStack out = Refs.stack(r.result, r.count);
+            if (out != null && r.effects != null) {
+                com.futureold.item.ItemSuspiciousStew.setEffects(out, r.effects);
+            }
             List<Object> args = new ArrayList<>();
             boolean ok = out != null;
             for (String i : r.ingredients) {

@@ -586,6 +586,16 @@
    ]
   },
   {
+   "name": "suspicious_stew",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "suspicious_stew",
+     "tex": "suspicious_stew"
+    }
+   ]
+  },
+  {
    "name": "white_cushion",
    "variants": [
     {

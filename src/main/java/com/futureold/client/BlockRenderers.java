@@ -27,7 +27,7 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
  * The client's renderers of the blocks 1.7.10 cannot draw: buds that grow out of any face, flat veins on a face (from
  * Reverworld 2), and chains.
  */
-final class BlockRenderers {
+public final class BlockRenderers {
 
     private BlockRenderers() {}
 
@@ -443,6 +443,18 @@ final class BlockRenderers {
         @Override
         public int getRenderId() {
             return this.id;
+        }
+    }
+
+    /** Baked quads at a place in one light, shaded by the side they look to (a plant in a flower pot: block/Pots). */
+    public static void drawQuads(float[][] quads, double x, double y, double z, int light) {
+        Tessellator t = Tessellator.instance;
+        t.setBrightness(light);
+        for (float[] q : quads) {
+            int shade = (int) q[2];
+            float c = shade < 0 ? 1.0F : Model.SHADE[shade];
+            t.setColorOpaque_F(c, c, c);
+            Model.quad(t, q, x, y, z);
         }
     }
 

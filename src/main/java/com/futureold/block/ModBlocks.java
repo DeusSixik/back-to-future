@@ -406,6 +406,12 @@ public final class ModBlocks {
                 return new BlockChorusFlower(spec, m);
             case "rod":
                 return new BlockLightningRod(spec, m);
+            case "end_rod":
+                return new BlockEndRod(spec, m);
+            case "candle_cake":
+                return new BlockCandleCake(spec, m);
+            case "soul_fire":
+                return new BlockSoulFire(spec);
             case "nether_vines":
                 return new BlockNetherVines(spec, m);
             case "berry_bush":
@@ -465,6 +471,8 @@ public final class ModBlocks {
     private static boolean hasNoItem(Spec.BlockSpec spec) {
         switch (spec.kind) {
             case "wall_fan":
+            case "candle_cake":
+            case "soul_fire":
             case "tall_seagrass":
             case "bamboo":
             case "bamboo_sapling":
@@ -524,6 +532,10 @@ public final class ModBlocks {
                 return Material.packedIce;
             case "sponge":
                 return Material.sponge;
+            case "cake":
+                return Material.cake;
+            case "fire":
+                return Material.fire;
             case "cloth":
                 return Material.cloth;
             case "plants":

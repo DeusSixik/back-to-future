@@ -54,7 +54,8 @@ public final class Variants {
                 this.mask = 3;
                 break;
             case "lantern":
-                // variant << 1 | hanging
+            case "candle_cake":
+                // variant << 1 | hanging (lit)
                 this.shift = 1;
                 this.mask = 7;
                 break;

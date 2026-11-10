@@ -242,6 +242,8 @@ public final class PathTypes {
             "lantern",
             "path",
             "rod",
+            "end_rod",
+            "candle_cake",
             "sensor",
             "sea_pickle",
             "item_shelf",

@@ -48,7 +48,9 @@
     "early.MixinItemFirework",
     "early.MixinNetherBridgePiece",
     "early.MixinArmorProperties",
-    "early.MixinEntityItem"
+    "early.MixinEntityItem",
+    "early.MixinBlockFire",
+    "early.MixinBlockCactus"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

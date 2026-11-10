@@ -171,7 +171,7 @@ public class BlockCandle extends Block implements ModBlocks.HasVariants, BakedMo
         Block b = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
         if (!(b instanceof BlockCandle) || (meta & LIT) == 0) {
-            return false;
+            return BlockCandleCake.extinguishAt(world, x, y, z);
         }
         ((BlockCandle) b).extinguish(world, x, y, z, meta);
         return true;

@@ -162,6 +162,14 @@ public final class Spec {
         public List<String> ingredients;
         public String result;
         public int count = 1;
+        /** A suspicious stew's effects (26.3's suspicious_stew_effects component of the result). */
+        public List<StewEffect> effects;
+    }
+
+    public static final class StewEffect {
+
+        public String id;
+        public int duration;
     }
 
     public static final class Smelting {

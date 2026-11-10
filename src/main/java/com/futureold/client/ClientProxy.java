@@ -202,6 +202,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void firefly(World world, double x, double y, double z) {
+        EffectParticles.firefly(world, x, y, z);
+    }
+
+    @Override
     public void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
         EffectParticles.endRod(world, x, y, z, vx, vy, vz);
     }

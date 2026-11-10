@@ -1227,6 +1227,51 @@
    "block/candle/step5"
   ]
  },
+ "block.wool.break": {
+  "category": "block",
+  "sounds": [
+   "dig/cloth1",
+   "dig/cloth2",
+   "dig/cloth3",
+   "dig/cloth4"
+  ]
+ },
+ "block.wool.step": {
+  "category": "block",
+  "sounds": [
+   "step/cloth1",
+   "step/cloth2",
+   "step/cloth3",
+   "step/cloth4"
+  ]
+ },
+ "block.wool.place": {
+  "category": "block",
+  "sounds": [
+   "dig/cloth1",
+   "dig/cloth2",
+   "dig/cloth3",
+   "dig/cloth4"
+  ]
+ },
+ "block.wool.hit": {
+  "category": "block",
+  "sounds": [
+   "step/cloth1",
+   "step/cloth2",
+   "step/cloth3",
+   "step/cloth4"
+  ]
+ },
+ "block.wool.fall": {
+  "category": "block",
+  "sounds": [
+   "step/cloth1",
+   "step/cloth2",
+   "step/cloth3",
+   "step/cloth4"
+  ]
+ },
  "block.sand.break": {
   "category": "block",
   "sounds": [
@@ -1273,51 +1318,6 @@
    "step/sand3",
    "step/sand4",
    "step/sand5"
-  ]
- },
- "block.wool.break": {
-  "category": "block",
-  "sounds": [
-   "dig/cloth1",
-   "dig/cloth2",
-   "dig/cloth3",
-   "dig/cloth4"
-  ]
- },
- "block.wool.step": {
-  "category": "block",
-  "sounds": [
-   "step/cloth1",
-   "step/cloth2",
-   "step/cloth3",
-   "step/cloth4"
-  ]
- },
- "block.wool.place": {
-  "category": "block",
-  "sounds": [
-   "dig/cloth1",
-   "dig/cloth2",
-   "dig/cloth3",
-   "dig/cloth4"
-  ]
- },
- "block.wool.hit": {
-  "category": "block",
-  "sounds": [
-   "step/cloth1",
-   "step/cloth2",
-   "step/cloth3",
-   "step/cloth4"
-  ]
- },
- "block.wool.fall": {
-  "category": "block",
-  "sounds": [
-   "step/cloth1",
-   "step/cloth2",
-   "step/cloth3",
-   "step/cloth4"
   ]
  },
  "block.glass.break": {
@@ -1625,6 +1625,25 @@
    "step/grass4",
    "step/grass5",
    "step/grass6"
+  ]
+ },
+ "block.cactus_flower.break": {
+  "category": "block",
+  "sounds": [
+   "block/cactus_flower/break1",
+   "block/cactus_flower/break2",
+   "block/cactus_flower/break3",
+   "block/cactus_flower/break4",
+   "block/cactus_flower/break5"
+  ]
+ },
+ "block.cactus_flower.place": {
+  "category": "block",
+  "sounds": [
+   "block/cactus_flower/place1",
+   "block/cactus_flower/place2",
+   "block/cactus_flower/place3",
+   "block/cactus_flower/place4"
   ]
  },
  "block.calcite.break": {
@@ -3526,6 +3545,56 @@
    "block/dripstone/step4",
    "block/dripstone/step5",
    "block/dripstone/step6"
+  ]
+ },
+ "block.sweet_berry_bush.break": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/sweet_berry_bush/break1",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/break2",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/break3",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/break4",
+    "volume": 0.8
+   }
+  ]
+ },
+ "block.sweet_berry_bush.place": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/sweet_berry_bush/place1",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/place2",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/place3",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/place4",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/place5",
+    "volume": 0.8
+   },
+   {
+    "name": "block/sweet_berry_bush/place6",
+    "volume": 0.8
+   }
   ]
  },
  "block.flowering_azalea.break": {
@@ -7287,56 +7356,6 @@
    "block/sulfur_spike/land7"
   ]
  },
- "block.sweet_berry_bush.break": {
-  "category": "block",
-  "sounds": [
-   {
-    "name": "block/sweet_berry_bush/break1",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/break2",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/break3",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/break4",
-    "volume": 0.8
-   }
-  ]
- },
- "block.sweet_berry_bush.place": {
-  "category": "block",
-  "sounds": [
-   {
-    "name": "block/sweet_berry_bush/place1",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/place2",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/place3",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/place4",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/place5",
-    "volume": 0.8
-   },
-   {
-    "name": "block/sweet_berry_bush/place6",
-    "volume": 0.8
-   }
-  ]
- },
  "block.weeping_vines.break": {
   "category": "block",
   "sounds": [
@@ -9100,6 +9119,67 @@
    "entity/itemframe/rotate_item2",
    "entity/itemframe/rotate_item3",
    "entity/itemframe/rotate_item4"
+  ]
+ },
+ "block.firefly_bush.idle": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/firefly_bush/firefly_bush1",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush2",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush3",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush4",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush5",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush6",
+    "volume": 4.0
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush7",
+    "volume": 4.0,
+    "weight": 2
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush8",
+    "volume": 4.0,
+    "weight": 2
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush9",
+    "volume": 4.0,
+    "weight": 2
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush10",
+    "volume": 4.0,
+    "weight": 2
+   },
+   {
+    "name": "block/firefly_bush/firefly_bush11",
+    "volume": 4.0
+   }
+  ]
+ },
+ "block.cake.add_candle": {
+  "category": "block",
+  "sounds": [
+   "block/cake/add_candle1",
+   "block/cake/add_candle2",
+   "block/cake/add_candle3"
   ]
  },
  "block.barrel.open": {

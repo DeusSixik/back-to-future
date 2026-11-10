@@ -34,12 +34,46 @@ public abstract class MixinRenderBlocks {
     @Shadow
     public net.minecraft.world.IBlockAccess blockAccess;
 
-    /** The mod's flowers in a pot (MixinBlockFlowerPot) are drawn as vanilla's crossed ones. */
+    /**
+     * The mod's plants in a pot (MixinBlockFlowerPot, block/Pots) are drawn as vanilla's crossed ones; those of a
+     * potted model (azaleas, the propagule) by it, after the pot.
+     */
     @org.spongepowered.asm.mixin.injection.Redirect(
         method = "renderBlockFlowerpot",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;getRenderType()I"))
     private int futureold$pottedPlant(Block block) {
-        return block instanceof com.futureold.block.BlockModPlant ? 1 : block.getRenderType();
+        if (com.futureold.block.Pots.model(block, 0) != null) {
+            return -1;
+        }
+        return block instanceof com.futureold.block.BlockModPlant || block instanceof com.futureold.block.BlockModSapling
+            ? 1
+            : block.getRenderType();
+    }
+
+    @Inject(method = "renderBlockFlowerpot", at = @At("RETURN"))
+    private void futureold$pottedModel(net.minecraft.block.BlockFlowerPot pot, int x, int y, int z,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        net.minecraft.tileentity.TileEntity te = this.blockAccess.getTileEntity(x, y, z);
+        if (!(te instanceof net.minecraft.tileentity.TileEntityFlowerPot)) {
+            return;
+        }
+        net.minecraft.tileentity.TileEntityFlowerPot fp = (net.minecraft.tileentity.TileEntityFlowerPot) te;
+        if (fp.getFlowerPotItem() == null) {
+            return;
+        }
+        String key = com.futureold.block.Pots.model(fp.getFlowerPotItem());
+        if (key == null) {
+            key = com.futureold.block.Pots
+                .model(Block.getBlockFromItem(fp.getFlowerPotItem()), fp.getFlowerPotData());
+        }
+        if (key != null) {
+            com.futureold.client.BlockRenderers.drawQuads(
+                com.futureold.block.BakedModels.quads("potted", key),
+                x,
+                y,
+                z,
+                pot.getMixedBrightnessForBlock(this.blockAccess, x, y, z));
+        }
     }
 
     /** Water in a cauldron in the biome's water color, as 26.3's (its texture is grey now: WaterLook). */

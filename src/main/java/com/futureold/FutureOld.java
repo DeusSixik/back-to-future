@@ -132,6 +132,8 @@ public class FutureOld {
             .bus()
             .register(new com.futureold.item.ItemModArmor.Sounds());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.SmithingTable.Opener());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockCandleCake.Placer());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.Pots.BambooPotter());
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);

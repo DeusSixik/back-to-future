@@ -178,6 +178,10 @@ public final class ModItems {
                             spec.name.startsWith("copper") ? ItemModHorseArmor.COPPER : ItemModHorseArmor.NETHERITE);
                         break;
                     }
+                    if (spec.name.equals("suspicious_stew")) {
+                        item = new ItemSuspiciousStew();
+                        break;
+                    }
                     if (spec.name.equals("netherite_upgrade_smithing_template")) {
                         item = new ItemSmithingTemplate();
                         break;
