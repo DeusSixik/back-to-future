@@ -48,6 +48,10 @@ public final class SignNet {
         net.registerMessage(AgeLockHandler.class, AgeLock.class, 4, Side.CLIENT);
         net.registerMessage(GlideHandler.class, Glide.class, 5, Side.SERVER);
         net.registerMessage(WallHandler.class, Wall.class, 6, Side.SERVER);
+        net.registerMessage(ShieldDownHandler.class, ShieldDown.class, 7, Side.CLIENT);
+        net.registerMessage(StabHandler.class, Stab.class, 8, Side.SERVER);
+        net.registerMessage(ImpulseHandler.class, Impulse.class, 9, Side.CLIENT);
+        net.registerMessage(KineticHitHandler.class, KineticHit.class, 10, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -86,6 +90,143 @@ public final class SignNet {
         for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
             .getTrackingPlayers(player)) {
             net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    /** The own player jabbed with a spear (client). */
+    public static void stab() {
+        net.sendToServer(new Stab());
+    }
+
+    /** Lunge's push of the own player, which only its client moves (server). */
+    public static void sendImpulse(EntityPlayerMP player, double x, double z) {
+        net.sendTo(new Impulse(x, z), player);
+    }
+
+    /** A charged spear hit something: its sound and jolt where the player is seen (server). */
+    public static void sendKineticHit(EntityPlayer player) {
+        KineticHit m = new KineticHit(player.getEntityId());
+        for (EntityPlayerMP to : com.futureold.entity.Spears.watchers(player)) {
+            net.sendTo(m, to);
+        }
+    }
+
+    public static final class Stab implements IMessage {
+
+        public Stab() {}
+
+        @Override
+        public void fromBytes(ByteBuf buf) {}
+
+        @Override
+        public void toBytes(ByteBuf buf) {}
+    }
+
+    public static final class StabHandler implements IMessageHandler<Stab, IMessage> {
+
+        @Override
+        public IMessage onMessage(Stab m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> com.futureold.entity.Spears.jab(player));
+            return null;
+        }
+    }
+
+    public static final class Impulse implements IMessage {
+
+        double x, z;
+
+        public Impulse() {}
+
+        Impulse(double x, double z) {
+            this.x = x;
+            this.z = z;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.x = buf.readDouble();
+            this.z = buf.readDouble();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeDouble(this.x);
+            buf.writeDouble(this.z);
+        }
+    }
+
+    public static final class ImpulseHandler implements IMessageHandler<Impulse, IMessage> {
+
+        @Override
+        public IMessage onMessage(Impulse m, MessageContext ctx) {
+            FutureOld.proxy.impulse(m.x, m.z);
+            return null;
+        }
+    }
+
+    public static final class KineticHit implements IMessage {
+
+        int entity;
+
+        public KineticHit() {}
+
+        KineticHit(int entity) {
+            this.entity = entity;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+        }
+    }
+
+    public static final class KineticHitHandler implements IMessageHandler<KineticHit, IMessage> {
+
+        @Override
+        public IMessage onMessage(KineticHit m, MessageContext ctx) {
+            FutureOld.proxy.kineticHit(m.entity);
+            return null;
+        }
+    }
+
+    /** The own shield was knocked down by an axe, for so many ticks (server). */
+    public static void sendShieldDown(EntityPlayerMP player, int ticks) {
+        net.sendTo(new ShieldDown(ticks), player);
+    }
+
+    public static final class ShieldDown implements IMessage {
+
+        int ticks;
+
+        public ShieldDown() {}
+
+        ShieldDown(int ticks) {
+            this.ticks = ticks;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.ticks = buf.readInt();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.ticks);
+        }
+    }
+
+    public static final class ShieldDownHandler implements IMessageHandler<ShieldDown, IMessage> {
+
+        @Override
+        public IMessage onMessage(ShieldDown m, MessageContext ctx) {
+            com.futureold.entity.Shields.clientDisabled = m.ticks;
+            return null;
         }
     }
 

@@ -10974,5 +10974,127 @@
   "sounds": [
    "entity/leashknot/break"
   ]
+ },
+ "item.shield.block": {
+  "category": "player",
+  "sounds": [
+   "item/shield/block1",
+   "item/shield/block2",
+   "item/shield/block3",
+   "item/shield/block4",
+   "item/shield/block5"
+  ]
+ },
+ "item.shield.break": {
+  "category": "player",
+  "sounds": [
+   "random/break"
+  ]
+ },
+ "item.spear.attack": {
+  "category": "player",
+  "sounds": [
+   "item/spear/attack1",
+   "item/spear/attack2",
+   "item/spear/attack3"
+  ]
+ },
+ "item.spear.hit": {
+  "category": "player",
+  "sounds": [
+   "item/spear/hit1",
+   "item/spear/hit2",
+   "item/spear/hit3"
+  ]
+ },
+ "item.spear.use": {
+  "category": "player",
+  "sounds": [
+   "item/spear/use"
+  ]
+ },
+ "item.spear.lunge_1": {
+  "category": "player",
+  "sounds": [
+   "item/spear/lunge1"
+  ]
+ },
+ "item.spear.lunge_2": {
+  "category": "player",
+  "sounds": [
+   "item/spear/lunge2"
+  ]
+ },
+ "item.spear.lunge_3": {
+  "category": "player",
+  "sounds": [
+   "item/spear/lunge3"
+  ]
+ },
+ "item.spear_wood.attack": {
+  "category": "player",
+  "sounds": [
+   "item/spear/wood/attack1",
+   "item/spear/wood/attack2",
+   "item/spear/wood/attack3"
+  ]
+ },
+ "item.spear_wood.hit": {
+  "category": "player",
+  "sounds": [
+   "item/spear/wood/hit1",
+   "item/spear/wood/hit2",
+   "item/spear/wood/hit3"
+  ]
+ },
+ "item.spear_wood.use": {
+  "category": "player",
+  "sounds": [
+   "item/spear/wood/use"
+  ]
+ },
+ "item.spyglass.use": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/spyglass/use",
+    "volume": 0.5,
+    "pitch": 1.15
+   },
+   {
+    "name": "item/spyglass/use",
+    "volume": 0.5,
+    "pitch": 1.33
+   },
+   {
+    "name": "item/spyglass/use",
+    "volume": 0.5,
+    "pitch": 1.4
+   },
+   {
+    "name": "item/spyglass/use",
+    "volume": 0.5,
+    "pitch": 1.55
+   }
+  ]
+ },
+ "item.spyglass.stop_using": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/spyglass/stop",
+    "volume": 0.5
+   },
+   {
+    "name": "item/spyglass/stop",
+    "volume": 0.5,
+    "pitch": 0.8
+   },
+   {
+    "name": "item/spyglass/stop",
+    "volume": 0.5,
+    "pitch": 0.9
+   }
+  ]
  }
 }

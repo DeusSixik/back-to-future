@@ -139,6 +139,12 @@ public final class ModItems {
                 case "lingering_potion":
                     item = new ItemLingeringPotion();
                     break;
+                case "spyglass":
+                    item = new ItemSpyglass();
+                    break;
+                case "shield":
+                    item = new ItemShield();
+                    break;
                 case "elytra":
                     item = new ItemElytra();
                     break;
@@ -165,6 +171,10 @@ public final class ModItems {
                 default:
                     if (spec.name.endsWith("_spawn_egg")) {
                         item = new ItemModSpawnEgg(spec.name);
+                        break;
+                    }
+                    if (spec.name.endsWith("_spear")) {
+                        item = ItemSpear.of(spec.name);
                         break;
                     }
                     if (spec.name.endsWith("_cushion")) {

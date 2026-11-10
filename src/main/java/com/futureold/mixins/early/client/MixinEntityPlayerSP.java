@@ -1,14 +1,17 @@
 package com.futureold.mixins.early.client;
 
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.item.ItemStack;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Elytra;
+import com.futureold.item.ItemSpear;
 
 /**
  * Jump pressed in the air starts gliding on elytra (LocalPlayer.aiStep): checked after the creative flight's toggle
@@ -27,6 +30,22 @@ public abstract class MixinEntityPlayerSP {
         EntityPlayerSP self = (EntityPlayerSP) (Object) this;
         this.futureold$wasJumping = self.movementInput != null && self.movementInput.jump;
         this.futureold$wasFlying = self.capabilities.isFlying;
+    }
+
+    /**
+     * A spear's charge neither slows its holder nor stops the sprint (26.3's spears: UseEffects(canSprint true, speed
+     * multiplier 1)): onLivingUpdate's checks of the item in use (the slowdown to 0.2, the sprint's start) do not see
+     * it. The charge's damage comes from the speed, which 1.7.10's slowdown kept under every threshold.
+     */
+    @Redirect(
+        method = "onLivingUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;isUsingItem()Z"))
+    private boolean futureold$spearKeepsPace(EntityPlayerSP self) {
+        if (!self.isUsingItem()) {
+            return false;
+        }
+        ItemStack using = self.getItemInUse();
+        return using == null || !(using.getItem() instanceof ItemSpear);
     }
 
     @Inject(

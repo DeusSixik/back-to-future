@@ -35,6 +35,12 @@ public class CommonProxy {
     /** The trail an eyeblossom sends off when it opens or closes (client). */
     public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {}
 
+    /** Lunge's push of the own player (client; from the network thread). */
+    public void impulse(double x, double z) {}
+
+    /** A charged spear hit, of this player (client; from the network thread). */
+    public void kineticHit(int entityId) {}
+
     /** Whether the entity is the client's own player (its EntityPlayerSP). */
     public boolean isOwnPlayer(net.minecraft.entity.Entity e) {
         return false;

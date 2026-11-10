@@ -56,7 +56,8 @@
     "early.client.MixinItemPotionIcons",
     "early.client.MixinEntityPlayerSP",
     "early.client.MixinEffectRenderer",
-    "early.client.MixinEntityRenderer"
+    "early.client.MixinEntityRenderer",
+    "early.client.MixinMinecraft"
   ],
   "server": []
 }

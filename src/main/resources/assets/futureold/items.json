@@ -884,6 +884,96 @@
      "tex": "elytra"
     }
    ]
+  },
+  {
+   "name": "shield",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "shield",
+     "tex": "shield"
+    }
+   ]
+  },
+  {
+   "name": "wooden_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wooden_spear",
+     "tex": "wooden_spear"
+    }
+   ]
+  },
+  {
+   "name": "stone_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "stone_spear",
+     "tex": "stone_spear"
+    }
+   ]
+  },
+  {
+   "name": "copper_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_spear",
+     "tex": "copper_spear"
+    }
+   ]
+  },
+  {
+   "name": "iron_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "iron_spear",
+     "tex": "iron_spear"
+    }
+   ]
+  },
+  {
+   "name": "golden_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "golden_spear",
+     "tex": "golden_spear"
+    }
+   ]
+  },
+  {
+   "name": "diamond_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "diamond_spear",
+     "tex": "diamond_spear"
+    }
+   ]
+  },
+  {
+   "name": "netherite_spear",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_spear",
+     "tex": "netherite_spear"
+    }
+   ]
+  },
+  {
+   "name": "spyglass",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spyglass",
+     "tex": "spyglass"
+    }
+   ]
   }
  ]
 }

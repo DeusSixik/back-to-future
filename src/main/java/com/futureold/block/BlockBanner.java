@@ -297,6 +297,12 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
             }
         }
 
+        /** The banner's color, 0 to 15 (BannerPatterns.COLOR_NAMES). */
+        public int colorIndex() {
+            return java.util.Arrays.asList(BannerPatterns.COLOR_NAMES)
+                .indexOf(this.color);
+        }
+
         public int tint() {
             return ((BlockBanner) ModBlocks.get(this.color + "_banner")).tint(0);
         }

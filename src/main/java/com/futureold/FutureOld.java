@@ -38,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight;after:modernposes")
+    dependencies = "after:extendedheight;required-after:modernposes@[1.3.0,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -114,6 +114,17 @@ public class FutureOld {
         com.futureold.entity.EntityDragonFireball.register(this);
         com.futureold.entity.EntityShulker.register(this);
         com.futureold.entity.EntityElytraRocket.register(this);
+        com.futureold.item.EnchantmentLunge.register();
+        com.futureold.entity.Spears spears = new com.futureold.entity.Spears();
+        MinecraftForge.EVENT_BUS.register(spears);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(spears);
+        com.futureold.entity.Shields shields = new com.futureold.entity.Shields();
+        MinecraftForge.EVENT_BUS.register(shields);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(shields);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.Elytra.Ticks());

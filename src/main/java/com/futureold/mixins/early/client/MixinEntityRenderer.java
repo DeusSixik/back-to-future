@@ -36,6 +36,14 @@ public abstract class MixinEntityRenderer {
     @Shadow
     private void setupFog(int mode, float partial) {}
 
+    /** The mouse's factor of 8 is dropped while looking through a spyglass (client/SpyglassClient). */
+    @org.spongepowered.asm.mixin.injection.ModifyConstant(
+        method = "updateCameraAndRender",
+        constant = @org.spongepowered.asm.mixin.injection.Constant(floatValue = 8.0F))
+    private float futureold$scopeMouse(float vanilla) {
+        return com.futureold.client.SpyglassClient.mouseFactor(vanilla);
+    }
+
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void futureold$frame(float partial, long finish, CallbackInfo ci) {
         ParticleOrder.beginFrame(this.mc.renderViewEntity);

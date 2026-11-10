@@ -8,12 +8,26 @@
    "futureold:cube_3:1",
    "futureold:cube_7:0",
    "futureold:cube_28:2",
+   "futureold:cube_28:1",
+   "futureold:cube_21:0",
+   "futureold:cube_21:1",
+   "futureold:cube_28:0",
+   "futureold:cube_3:1",
+   "futureold:cube_7:0",
+   "futureold:cube_28:2",
    "minecraft:planks:0",
    "minecraft:planks:1",
    "minecraft:planks:2",
    "minecraft:planks:3",
    "minecraft:planks:4",
    "minecraft:planks:5"
+  ],
+  "cobblestone": [
+   "futureold:cube_2:2",
+   "futureold:cube_16:0",
+   "futureold:cube_2:2",
+   "futureold:cube_16:0",
+   "minecraft:cobblestone:0"
   ],
   "logWood": [
    "futureold:pillar_0:2",
@@ -88,10 +102,6 @@
    "futureold:bamboo_stairs:0",
    "futureold:cherry_stairs:0",
    "futureold:poplar_stairs:0"
-  ],
-  "cobblestone": [
-   "futureold:cube_2:2",
-   "futureold:cube_16:0"
   ],
   "dyeWhite": [
    "futureold:material:14"
@@ -2683,6 +2693,19 @@
   },
   {
    "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:copper_spear:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "C",
     "X",
     "#"
@@ -3234,6 +3257,19 @@
   },
   {
    "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "minecraft:diamond:0"
+   },
+   "result": "futureold:diamond_spear:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "CQ",
     "QC"
    ],
@@ -3438,6 +3474,19 @@
     "I": "minecraft:yellow_flower:0"
    },
    "result": "futureold:plant_0:6",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "minecraft:gold_ingot:0"
+   },
+   "result": "futureold:golden_spear:0",
    "count": 1
   },
   {
@@ -3677,6 +3726,19 @@
     "N": "futureold:material:10"
    },
    "result": "futureold:iron_chain:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "minecraft:iron_ingot:0"
+   },
+   "result": "futureold:iron_spear:0",
    "count": 1
   },
   {
@@ -5890,6 +5952,19 @@
   },
   {
    "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+   ],
+   "key": {
+    "W": "ore:plankWood",
+    "o": "minecraft:iron_ingot:0"
+   },
+   "result": "futureold:shield:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "-",
     "#",
     "-"
@@ -6165,6 +6240,19 @@
   },
   {
    "pattern": [
+    " # ",
+    " X ",
+    " X "
+   ],
+   "key": {
+    "#": "futureold:material:5",
+    "X": "futureold:material:3"
+   },
+   "result": "futureold:spyglass:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###"
    ],
@@ -6183,6 +6271,19 @@
    },
    "result": "futureold:slab_20:4",
    "count": 6
+  },
+  {
+   "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "ore:cobblestone"
+   },
+   "result": "futureold:stone_spear:0",
+   "count": 1
   },
   {
    "pattern": [
@@ -7087,6 +7188,19 @@
    },
    "result": "futureold:white_wool_stairs:0",
    "count": 4
+  },
+  {
+   "pattern": [
+    "  X",
+    " # ",
+    "#  "
+   ],
+   "key": {
+    "#": "minecraft:stick:0",
+    "X": "ore:plankWood"
+   },
+   "result": "futureold:wooden_spear:0",
+   "count": 1
   },
   {
    "pattern": [
@@ -9338,6 +9452,12 @@
    "xp": 0.7
   },
   {
+   "input": "futureold:copper_spear:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:cube_10:2",
    "result": "futureold:cube_10:1",
    "count": 1,
@@ -9410,6 +9530,12 @@
    "xp": 1.0
   },
   {
+   "input": "futureold:golden_spear:0",
+   "result": "minecraft:gold_nugget:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "minecraft:stained_hardened_clay:7",
    "result": "futureold:glazed_1:0",
    "count": 1,
@@ -9459,6 +9585,12 @@
   },
   {
    "input": "minecraft:iron_sword:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:iron_spear:0",
    "result": "futureold:material:10",
    "count": 1,
    "xp": 0.1
@@ -11517,6 +11649,12 @@
    "xp": 0.7
   },
   {
+   "input": "futureold:copper_spear:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:cube_16:2",
    "result": "minecraft:diamond:0",
    "count": 1,
@@ -11595,6 +11733,12 @@
    "xp": 0.1
   },
   {
+   "input": "futureold:golden_spear:0",
+   "result": "minecraft:gold_nugget:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "minecraft:golden_helmet:0",
    "result": "minecraft:gold_nugget:0",
    "count": 1,
@@ -11668,6 +11812,12 @@
   },
   {
    "input": "minecraft:iron_sword:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:iron_spear:0",
    "result": "futureold:material:10",
    "count": 1,
    "xp": 0.1

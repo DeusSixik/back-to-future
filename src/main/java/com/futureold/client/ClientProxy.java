@@ -139,6 +139,23 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void impulse(double x, double z) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> {
+                net.minecraft.client.entity.EntityClientPlayerMP p = Minecraft.getMinecraft().thePlayer;
+                if (p != null) {
+                    p.addVelocity(x, 0.0D, z);
+                }
+            });
+    }
+
+    @Override
+    public void kineticHit(int entityId) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> SpearRender.onKineticHit(entityId));
+    }
+
+    @Override
     public boolean isOwnPlayer(net.minecraft.entity.Entity e) {
         return e instanceof net.minecraft.client.entity.EntityPlayerSP;
     }
@@ -231,6 +248,25 @@ public class ClientProxy extends CommonProxy {
         BlockRenderers.register();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
+        SpearRender spear = new SpearRender();
+        for (String s : new String[] { "wooden_spear", "stone_spear", "copper_spear", "iron_spear", "golden_spear",
+            "diamond_spear", "netherite_spear" }) {
+            com.grihail.modernposes.api.ModernHands.registerHeldModel(
+                com.futureold.item.ModItems.stack(s, 1)
+                    .getItem(),
+                spear);
+        }
+        SpyglassClient spyglass = new SpyglassClient();
+        MinecraftForge.EVENT_BUS.register(spyglass);
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("spyglass", 1)
+                .getItem(),
+            spyglass);
+        ShieldRender shield = new ShieldRender();
+        net.minecraft.item.Item shieldItem = com.futureold.item.ModItems.stack("shield", 1)
+            .getItem();
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(shieldItem, shield);
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(shieldItem, shield);
         ElytraEvents elytra = new ElytraEvents();
         MinecraftForge.EVENT_BUS.register(elytra);
         cpw.mods.fml.common.FMLCommonHandler.instance()

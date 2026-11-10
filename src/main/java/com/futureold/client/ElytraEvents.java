@@ -25,6 +25,11 @@ public class ElytraEvents {
             this.wasFlying = false;
             return;
         }
+        if (com.futureold.entity.Shields.clientDisabled > 0) {
+            com.futureold.entity.Shields.setCooldown(mc.thePlayer, com.futureold.entity.Shields.clientDisabled);
+            com.futureold.entity.Shields.clientDisabled = 0;
+            mc.thePlayer.clearItemInUse();
+        }
         boolean flying = Elytra.isFlying(mc.thePlayer);
         if (flying && !this.wasFlying && (this.wind == null || this.wind.isDonePlaying())) {
             this.wind = new ElytraSound(mc.thePlayer);

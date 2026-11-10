@@ -13,7 +13,7 @@
 		"logoFile": "",
 		"screenshots": [],
 		"parent": "",
-		"requiredMods": ["unimixins"],
+		"requiredMods": ["unimixins", "modernposes"],
 		"dependencies": ["unimixins", "modernposes"],
 		"dependants": [],
 		"useDependencyInformation": true
