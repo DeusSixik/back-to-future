@@ -57,6 +57,7 @@
     "early.client.MixinEntityPlayerSP",
     "early.client.MixinEffectRenderer",
     "early.client.MixinEntityRenderer",
+    "early.client.MixinSoundLibrary",
     "early.client.MixinMinecraft"
   ],
   "server": []
