@@ -33,6 +33,11 @@ public final class Waterlog {
         return LOADED && Api.isWaterlogged(world, x, y, z);
     }
 
+    /** The block there takes water (registered with the mod, not holding any yet). */
+    public static boolean canWaterlog(World world, int x, int y, int z) {
+        return LOADED && Api.canWaterlog(world, x, y, z);
+    }
+
     public static void setWaterlogged(World world, int x, int y, int z) {
         setWaterlogged(world, x, y, z, true);
     }
@@ -55,6 +60,11 @@ public final class Waterlog {
                     WaterloggingAPI.registerWaterloggable(e.getKey(), -1);
                 }
             }
+        }
+
+        static boolean canWaterlog(World world, int x, int y, int z) {
+            return !WaterloggingAPI.isWaterlogged(world, x, y, z)
+                && WaterloggingAPI.canWaterlog(world, x, y, z, net.minecraftforge.fluids.FluidRegistry.WATER);
         }
 
         static boolean isWaterlogged(World world, int x, int y, int z) {

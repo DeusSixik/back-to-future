@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 import com.futureold.block.Vibrations;
+import com.futureold.compat.Waterlog;
 import com.futureold.entity.BucketMob;
 import com.futureold.entity.EntityCod;
 import com.futureold.entity.EntityPufferfish;
@@ -79,7 +80,20 @@ public class ItemMobBucket extends Item {
             return stack;
         }
         boolean evaporates = world.provider.isHellWorld;
-        if (!((ItemBucket) Items.water_bucket).tryPlaceContainedLiquid(world, x, y, z)) {
+        // BucketItem.use/emptyContents: water goes into the block clicked if it holds water, else the one before it
+        // (into it too if it holds water); the nether takes it before anything
+        if (!evaporates && Waterlog.canWaterlog(world, hit.blockX, hit.blockY, hit.blockZ)) {
+            x = hit.blockX;
+            y = hit.blockY;
+            z = hit.blockZ;
+            if (!world.isRemote) {
+                Waterlog.setWaterlogged(world, x, y, z);
+            }
+        } else if (!evaporates && Waterlog.canWaterlog(world, x, y, z)) {
+            if (!world.isRemote) {
+                Waterlog.setWaterlogged(world, x, y, z);
+            }
+        } else if (!((ItemBucket) Items.water_bucket).tryPlaceContainedLiquid(world, x, y, z)) {
             return stack;
         }
         if (!evaporates) {
