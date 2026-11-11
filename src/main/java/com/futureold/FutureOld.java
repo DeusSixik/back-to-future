@@ -99,6 +99,10 @@ public class FutureOld {
         com.futureold.item.RabbitFoot.register();
         com.futureold.entity.EntityFrog.register(this);
         com.futureold.entity.EntityTadpole.register(this);
+        com.futureold.entity.EntityCod.register(this);
+        com.futureold.entity.EntitySalmon.register(this);
+        com.futureold.entity.EntityTropicalFish.register(this);
+        com.futureold.entity.EntityPufferfish.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFrog.Food());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.SheepMutton());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.AgeLock());

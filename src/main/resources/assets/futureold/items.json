@@ -376,6 +376,46 @@
    ]
   },
   {
+   "name": "cod_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cod_spawn_egg",
+     "tex": "cod_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "salmon_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "salmon_spawn_egg",
+     "tex": "salmon_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "tropical_fish_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "tropical_fish_spawn_egg",
+     "tex": "tropical_fish_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "pufferfish_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pufferfish_spawn_egg",
+     "tex": "pufferfish_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -762,6 +802,46 @@
      "meta": 0,
      "id": "honey_bottle",
      "tex": "honey_bottle"
+    }
+   ]
+  },
+  {
+   "name": "cod_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cod_bucket",
+     "tex": "cod_bucket"
+    }
+   ]
+  },
+  {
+   "name": "salmon_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "salmon_bucket",
+     "tex": "salmon_bucket"
+    }
+   ]
+  },
+  {
+   "name": "tropical_fish_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "tropical_fish_bucket",
+     "tex": "tropical_fish_bucket"
+    }
+   ]
+  },
+  {
+   "name": "pufferfish_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pufferfish_bucket",
+     "tex": "pufferfish_bucket"
     }
    ]
   },

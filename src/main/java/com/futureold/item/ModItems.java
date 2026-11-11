@@ -82,9 +82,6 @@ public final class ModItems {
                 case "powder_snow_bucket":
                     item = new ItemPowderSnowBucket();
                     break;
-                case "tadpole_bucket":
-                    item = new ItemTadpoleBucket();
-                    break;
                 case "dried_kelp":
                     // 26.3: nutrition 1, saturation 0.3, eaten in 0.8 s
                     item = new ItemFood(1, 0.3F, false) {
@@ -176,6 +173,10 @@ public final class ModItems {
                     if (spec.name.equals("copper_horse_armor") || spec.name.equals("netherite_horse_armor")) {
                         item = new ItemModHorseArmor(
                             spec.name.startsWith("copper") ? ItemModHorseArmor.COPPER : ItemModHorseArmor.NETHERITE);
+                        break;
+                    }
+                    item = ItemMobBucket.of(spec.name);
+                    if (item != null) {
                         break;
                     }
                     if (spec.name.equals("suspicious_stew")) {

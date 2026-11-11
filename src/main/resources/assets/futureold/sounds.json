@@ -9773,6 +9773,22 @@
    }
   ]
  },
+ "item.bucket.fill_fish": {
+  "category": "player",
+  "sounds": [
+   "item/bucket/fill_fish1",
+   "item/bucket/fill_fish2",
+   "item/bucket/fill_fish3"
+  ]
+ },
+ "item.bucket.empty_fish": {
+  "category": "player",
+  "sounds": [
+   "item/bucket/empty_fish1",
+   "item/bucket/empty_fish2",
+   "item/bucket/empty_fish3"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -10783,6 +10799,231 @@
    "entity/shulker_bullet/hit2",
    "entity/shulker_bullet/hit3",
    "entity/shulker_bullet/hit4"
+  ]
+ },
+ "entity.cod.death": {
+  "category": "player",
+  "sounds": [
+   "entity/fish/hurt1",
+   "entity/fish/hurt2",
+   "entity/fish/hurt3",
+   "entity/fish/hurt4"
+  ]
+ },
+ "entity.cod.flop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/flop1",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop2",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop3",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop4",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.cod.hurt": {
+  "category": "player",
+  "sounds": [
+   "entity/fish/hurt1",
+   "entity/fish/hurt2",
+   "entity/fish/hurt3",
+   "entity/fish/hurt4"
+  ]
+ },
+ "entity.salmon.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/hurt1",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt2",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt3",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt4",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.salmon.flop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/flop1",
+    "volume": 0.3,
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/flop2",
+    "volume": 0.3,
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/flop3",
+    "volume": 0.3,
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/flop4",
+    "volume": 0.3,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.salmon.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/hurt1",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt2",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt3",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt4",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.tropical_fish.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/hurt1",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt2",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt3",
+    "pitch": 0.8
+   },
+   {
+    "name": "entity/fish/hurt4",
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.tropical_fish.flop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/fish/flop1",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop2",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop3",
+    "volume": 0.3
+   },
+   {
+    "name": "entity/fish/flop4",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.tropical_fish.hurt": {
+  "category": "player",
+  "sounds": [
+   "entity/fish/hurt1",
+   "entity/fish/hurt2",
+   "entity/fish/hurt3",
+   "entity/fish/hurt4"
+  ]
+ },
+ "entity.puffer_fish.blow_out": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pufferfish/blow_out1",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/pufferfish/blow_out2",
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.puffer_fish.blow_up": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pufferfish/blow_up1",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/pufferfish/blow_up2",
+    "volume": 0.45
+   }
+  ]
+ },
+ "entity.puffer_fish.death": {
+  "category": "player",
+  "sounds": [
+   "mob/pufferfish/death1",
+   "mob/pufferfish/death2"
+  ]
+ },
+ "entity.puffer_fish.flop": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pufferfish/flop1",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/pufferfish/flop2",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/pufferfish/flop3",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/pufferfish/flop4",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.puffer_fish.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/pufferfish/hurt1",
+   "mob/pufferfish/hurt2"
+  ]
+ },
+ "entity.puffer_fish.sting": {
+  "category": "player",
+  "sounds": [
+   "mob/pufferfish/sting1",
+   "mob/pufferfish/sting2"
   ]
  },
  "block.beehive.drip": {

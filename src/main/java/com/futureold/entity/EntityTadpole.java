@@ -44,7 +44,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * A golden dandelion stops or starts again its growing up (entity/AgeLock). 1.7.10's ways: its sensor of the nearest
  * players is left out, as nothing of its brain reads it.
  */
-public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
+public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, BucketMob {
 
     public static final int TICKS_TO_BE_FROG = 24000;
     private static final int DATA_AGE_LOCKED = 16;
@@ -460,7 +460,12 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
         return super.interact(player);
     }
 
+    /** A tadpole is always as from a bucket: it never despawns. */
+    @Override
+    public void setFromBucket(boolean fromBucket) {}
+
     /** saveToBucketTag: its name (the bucket's), health, persistence, age and its lock. */
+    @Override
     public void saveToBucketTag(ItemStack bucket) {
         if (hasCustomNameTag()) {
             bucket.setStackDisplayName(getCustomNameTag());
@@ -480,6 +485,7 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob {
     }
 
     /** loadFromBucketTag. */
+    @Override
     public void loadFromBucketTag(NBTTagCompound data) {
         if (data.hasKey("Health")) {
             setHealth(data.getFloat("Health"));
