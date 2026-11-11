@@ -115,8 +115,13 @@ public final class Elytra {
      * starts the glide and tells the server.
      */
     public static void clientJump(EntityPlayer p, boolean wasJumping, boolean jumping, boolean toggledFlight) {
-        if (jumping && !wasJumping && !toggledFlight && !p.isOnLadder() && tryToStart(p)) {
-            SignNet.startGliding();
+        if (jumping && !wasJumping && !toggledFlight && !p.isOnLadder()) {
+            if (tryToStart(p)) {
+                debug(p, String.format("client: started (motion y %.2f)", p.motionY));
+                SignNet.startGliding();
+            } else if (!isFlying(p)) {
+                debug(p, "client: jump, no start (on ground " + p.onGround + ", can glide " + canGlide(p) + ")");
+            }
         }
     }
 
@@ -133,14 +138,20 @@ public final class Elytra {
             return false;
         }
         if (p.isOnLadder()) { // travelInAir this tick, as vanilla's
+            debug(p, "client: stopped on a ladder");
             stop(p);
             return false;
         }
+        travelCalls++;
         checkFall(p, p.motionY);
         double lastSpeed = Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ);
         glide(p);
         p.moveEntity(p.motionX, p.motionY, p.motionZ);
-        if (p.isCollidedHorizontally) {
+        // A hit is the tick it meets the wall: pressed against it (by a rocket, by flying on into it) it is not hit
+        // again each tick
+        boolean wasAgainstWall = againstWall;
+        againstWall = p.isCollidedHorizontally;
+        if (p.isCollidedHorizontally && !wasAgainstWall) {
             double speed = Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ);
             float damage = (float) ((lastSpeed - speed) * 10.0D - 3.0D);
             if (damage > 0.0F) {
@@ -155,6 +166,12 @@ public final class Elytra {
         p.limbSwing += p.limbSwingAmount;
         return true;
     }
+
+    /** Calls of the own player's glide (client/ElytraSpeedProbe counts them per tick). */
+    public static int travelCalls;
+
+    /** The own player was against a wall last tick while gliding. */
+    private static boolean againstWall;
 
     /** LivingEntity.updateFallFlyingMovement: lift by the pitch, the fall turned into speed and back, air drag. */
     private static void glide(EntityPlayer p) {
@@ -189,12 +206,18 @@ public final class Elytra {
 
     /**
      * A firework rocket used while gliding (FireworkRocketItem.use, MixinItemFirework): fired stuck to the player
-     * (EntityElytraRocket), the leashes the player holds dropped, one rocket used up (none in creative).
+     * (EntityModFirework), the leashes the player holds dropped (a fence rope too), one rocket used up (none in
+     * creative).
      */
     public static ItemStack useRocket(ItemStack stack, World world, EntityPlayer p) {
-        if (!isFlying(p) || world.isRemote) {
+        if (world.isRemote) {
             return stack;
         }
+        if (!isFlying(p)) {
+            debug(p, "server: rocket used, not gliding: nothing");
+            return stack;
+        }
+        debug(p, "server: rocket fired");
         boolean dropped = false;
         for (Object o : world.getEntitiesWithinAABB(EntityLiving.class, p.boundingBox.expand(10.0D, 10.0D, 10.0D))) {
             EntityLiving mob = (EntityLiving) o;
@@ -203,10 +226,11 @@ public final class Elytra {
                 dropped = true;
             }
         }
+        dropped |= EntityFenceRope.dropHeld(p);
         if (dropped) {
             world.playSoundAtEntity(p, FutureOld.MOD_ID + ":item.lead.break", 1.0F, 1.0F);
         }
-        world.spawnEntityInWorld(new EntityElytraRocket(world, stack, p));
+        world.spawnEntityInWorld(new EntityModFirework(world, stack, p));
         if (!p.capabilities.isCreativeMode) {
             stack.stackSize--;
         }
@@ -223,10 +247,45 @@ public final class Elytra {
         }
     }
 
+    /**
+     * The server's checkFall, from a player's move (EntityPlayerMP.handleFalling): 26.3 looks at the speed before the
+     * move, the server sees only how far the player moved. The move that lands is cut short by the ground: it keeps
+     * the fall distance as it was (else a fast landing would hurt nothing).
+     */
+    public static void serverCheckFall(EntityPlayerMP p, double dy, boolean onGround) {
+        if (!onGround) {
+            checkFall(p, dy);
+        } else if (isFlying(p)) {
+            debug(p, String.format("server: landed gliding, fall distance %.1f", p.fallDistance));
+        }
+    }
+
+    /** /elytraspeed's log of the glide's starts and ends (singleplayer: its client's switch). */
+    public static void debug(EntityPlayer p, String message) {
+        if (debugOn) {
+            p.addChatMessage(new net.minecraft.util.ChatComponentText(message));
+        }
+    }
+
+    /** Set by the client's /elytraspeed (the integrated server shares it). */
+    public static volatile boolean debugOn;
+
     /** The own client asks to glide (ServerGamePacketListenerImpl.handlePlayerCommand: START_FALL_FLYING). */
     public static void serverStart(EntityPlayerMP p) {
         if (!tryToStart(p)) {
+            debug(
+                p,
+                "server: start refused (gliding " + isFlying(p)
+                    + ", on ground "
+                    + p.onGround
+                    + ", in water "
+                    + p.isInWater()
+                    + ", can glide "
+                    + canGlide(p)
+                    + ")");
             stop(p);
+        } else {
+            debug(p, "server: started");
         }
     }
 
@@ -236,12 +295,14 @@ public final class Elytra {
             return;
         }
         damage = Math.min(damage, 100.0F);
-        p.worldObj.playSoundAtEntity(
-            p,
-            damage > 4.0F ? "game.player.hurt.fall.big" : "game.player.hurt.fall.small",
-            1.0F,
-            1.0F);
-        p.attackEntityFrom(FLY_INTO_WALL, damage);
+        // The sound only with a hit that is taken (not while still unhurtable from the last one)
+        if (p.attackEntityFrom(FLY_INTO_WALL, damage)) {
+            p.worldObj.playSoundAtEntity(
+                p,
+                damage > 4.0F ? "game.player.hurt.fall.big" : "game.player.hurt.fall.small",
+                1.0F,
+                1.0F);
+        }
     }
 
     /** Server, every player tick: LivingEntity.updateFallFlying (the glide's end, the elytra's wear), equip sound. */
@@ -260,6 +321,7 @@ public final class Elytra {
                 return;
             }
             if (!canGlide(p)) {
+                debug(p, "server: stopped (on ground " + p.onGround + ", elytra " + (glider(p) != null) + ")");
                 setFlying(p, false);
                 ticks[0] = 0;
                 return;

@@ -129,7 +129,7 @@ public class FutureOld {
             false);
         com.futureold.entity.EntityDragonFireball.register(this);
         com.futureold.entity.EntityShulker.register(this);
-        com.futureold.entity.EntityElytraRocket.register(this);
+        com.futureold.entity.EntityModFirework.register(this);
         com.futureold.item.EnchantmentLunge.register();
         com.futureold.entity.Spears spears = new com.futureold.entity.Spears();
         MinecraftForge.EVENT_BUS.register(spears);
@@ -202,6 +202,7 @@ public class FutureOld {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         ModRecipes.register();
+        com.futureold.item.Fireworks.register();
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
         com.futureold.compat.Poses.register();

@@ -140,6 +140,21 @@ public class EntityFenceRope extends Entity {
         }
     }
 
+    /**
+     * Leashable.dropAllLeashConnections for the rope a player holds (a rocket fired while gliding): it comes off,
+     * silently (the caller plays the lead's break once). True if there was one.
+     */
+    public static boolean dropHeld(EntityPlayer player) {
+        EntityFenceRope rope = Tying.pending(player);
+        if (rope == null) {
+            return false;
+        }
+        rope.setDead();
+        rope.entityDropItem(new ItemStack(Items.lead), 0.0F);
+        rope.release(rope.knotA);
+        return true;
+    }
+
     /** It comes off: the lead dropped (snapped: its break sound), the knots left if nothing else holds them. */
     private void breakRope(boolean snapped) {
         setDead();
@@ -305,7 +320,7 @@ public class EntityFenceRope extends Entity {
 
         /** The rope a player holds, if any. */
         @SuppressWarnings("unchecked")
-        private static EntityFenceRope pending(EntityPlayer player) {
+        static EntityFenceRope pending(EntityPlayer player) {
             double r = SNAP_DISTANCE + 2.0D;
             for (EntityFenceRope rope : (List<EntityFenceRope>) player.worldObj.getEntitiesWithinAABB(
                 EntityFenceRope.class,

@@ -1,0 +1,28 @@
+{
+ "dyes": {
+  "futureold:material:14": "white",
+  "minecraft:dye:14": "orange",
+  "minecraft:dye:13": "magenta",
+  "minecraft:dye:12": "light_blue",
+  "minecraft:dye:11": "yellow",
+  "minecraft:dye:10": "lime",
+  "minecraft:dye:9": "pink",
+  "minecraft:dye:8": "gray",
+  "minecraft:dye:7": "light_gray",
+  "minecraft:dye:6": "cyan",
+  "minecraft:dye:5": "purple",
+  "futureold:material:25": "blue",
+  "futureold:material:27": "brown",
+  "minecraft:dye:2": "green",
+  "minecraft:dye:1": "red",
+  "futureold:material:26": "black"
+ },
+ "skulls": [
+  "futureold:dragon_head:0",
+  "minecraft:skull:0",
+  "minecraft:skull:1",
+  "minecraft:skull:2",
+  "minecraft:skull:3",
+  "minecraft:skull:4"
+ ]
+}

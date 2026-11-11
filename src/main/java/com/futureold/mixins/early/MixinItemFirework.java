@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.entity.Elytra;
 
 /**
- * A firework rocket used while gliding pushes the player (FireworkRocketItem.use, entity/Elytra.useRocket); used on
- * a block while gliding, it is not placed there but used the same way (FireworkRocketItem.useOn passes).
+ * 26.3's FireworkRocketItem: used on a block it fires the mod's rocket (entity/EntityModFirework, its owner the
+ * player) from the clicked point 0.15 out of the face, one used up (none in creative); while gliding it is not placed
+ * there (useOn passes) but pushes the player (use, entity/Elytra.useRocket).
  */
 @Mixin(ItemFirework.class)
 public abstract class MixinItemFirework extends Item {
@@ -25,7 +26,27 @@ public abstract class MixinItemFirework extends Item {
         int side, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
         if (Elytra.isFlying(player)) {
             cir.setReturnValue(false);
+            return;
         }
+        if (!world.isRemote) {
+            double[] off = { 0, 0, 0 };
+            int[][] dirs = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
+            if (side >= 0 && side < 6) {
+                off = new double[] { dirs[side][0] * 0.15D, dirs[side][1] * 0.15D, dirs[side][2] * 0.15D };
+            }
+            world.spawnEntityInWorld(
+                new com.futureold.entity.EntityModFirework(
+                    world,
+                    x + hitX + off[0],
+                    y + hitY + off[1],
+                    z + hitZ + off[2],
+                    stack,
+                    player));
+            if (!player.capabilities.isCreativeMode) {
+                stack.stackSize--;
+            }
+        }
+        cir.setReturnValue(true);
     }
 
     @Override

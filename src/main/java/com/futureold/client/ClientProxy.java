@@ -275,6 +275,11 @@ public class ClientProxy extends CommonProxy {
             .getItem();
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(shieldItem, shield);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(shieldItem, shield);
+        ElytraSpeedProbe probe = new ElytraSpeedProbe();
+        net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(probe);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(probe);
         ElytraEvents elytra = new ElytraEvents();
         MinecraftForge.EVENT_BUS.register(elytra);
         cpw.mods.fml.common.FMLCommonHandler.instance()

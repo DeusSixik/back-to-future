@@ -15,6 +15,6 @@ public abstract class MixinEntityPlayerMP {
 
     @Inject(method = "handleFalling", at = @At("HEAD"))
     private void futureold$glideFall(double dy, boolean onGround, CallbackInfo ci) {
-        Elytra.checkFall((EntityPlayerMP) (Object) this, dy);
+        Elytra.serverCheckFall((EntityPlayerMP) (Object) this, dy, onGround);
     }
 }

@@ -122,6 +122,11 @@ public final class CreativeOrder {
                                 .getSubItems(lingering.getItem(), CreativeTabs.tabBrewing, add);
                         }
                         break;
+                    case "@fireworks":
+                        add.addAll(Fireworks.allDurations());
+                        // 26.3 lists no rocket without a flight
+                        listed.add(key(new ItemStack(Items.fireworks)));
+                        break;
                     case "@enchanted_books":
                         for (Enchantment e : Enchantment.enchantmentsList) {
                             if (e != null && e.type != null) {

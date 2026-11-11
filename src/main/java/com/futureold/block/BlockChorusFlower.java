@@ -227,12 +227,15 @@ public class BlockChorusFlower extends Block implements BakedModels.Holder {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockChorusFlower)
             || !(projectile instanceof EntityArrow || projectile instanceof EntitySnowball
                 || projectile instanceof EntityEgg
-                || projectile instanceof EntityFireball)) {
+                || projectile instanceof EntityFireball
+                || projectile instanceof com.futureold.entity.EntityModFirework)) {
             return;
         }
         Entity owner = projectile instanceof EntityArrow ? ((EntityArrow) projectile).shootingEntity
             : projectile instanceof EntityFireball ? ((EntityFireball) projectile).shootingEntity
-                : ((net.minecraft.entity.projectile.EntityThrowable) projectile).getThrower();
+                : projectile instanceof com.futureold.entity.EntityModFirework
+                    ? ((com.futureold.entity.EntityModFirework) projectile).owner()
+                    : ((net.minecraft.entity.projectile.EntityThrowable) projectile).getThrower();
         boolean may = owner instanceof EntityPlayer ? ((EntityPlayer) owner).capabilities.allowEdit
             : owner == null || world.getGameRules()
                 .getGameRuleBooleanValue("mobGriefing");
