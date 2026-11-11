@@ -208,6 +208,10 @@
    "futureold:shulker_6:1",
    "futureold:shulker_0:0"
   ],
+  "futureold:any/a09fe6a0": [
+   "futureold:cube_9:1",
+   "futureold:cube_9:10"
+  ],
   "futureold:coals": [
    "minecraft:coal:0",
    "minecraft:coal:1"
@@ -2049,6 +2053,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "ore:futureold:any/a09fe6a0",
+    "S": "futureold:bolt_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:bolt_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "###",
     "###",
     "###"
@@ -2552,6 +2570,20 @@
    },
    "result": "futureold:wall_1:1",
    "count": 6
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:cobblestone:0",
+    "S": "futureold:coast_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:coast_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -3480,6 +3512,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:sandstone:0",
+    "S": "futureold:dune_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:dune_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "/",
     "#"
    ],
@@ -3606,6 +3652,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:end_stone:0",
+    "S": "futureold:eye_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:eye_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "@@",
     "##",
     "##"
@@ -3616,6 +3676,20 @@
    },
    "result": "futureold:cube_28:4",
    "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:material:55",
+    "S": "futureold:flow_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:flow_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -4059,6 +4133,18 @@
     "#": "futureold:material:28"
    },
    "result": "minecraft:leather:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "X X",
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": "minecraft:leather:0"
+   },
+   "result": "futureold:leather_horse_armor:0",
    "count": 1
   },
   {
@@ -6136,6 +6222,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:netherrack:0",
+    "S": "futureold:rib_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:rib_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "###",
     "###"
    ],
@@ -6157,6 +6257,20 @@
    },
    "result": "futureold:cube_43:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:cobblestone:0",
+    "S": "futureold:sentry_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:sentry_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -6197,6 +6311,20 @@
    },
    "result": "futureold:shulker_7:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:cube_16:0",
+    "S": "futureold:silence_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:silence_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -6304,6 +6432,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:cube_2:2",
+    "S": "futureold:snout_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:snout_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     " S ",
     "S#S",
     "LLL"
@@ -6342,6 +6484,20 @@
    },
    "result": "futureold:soul_torch:0",
    "count": 4
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:cube_37:5",
+    "S": "futureold:spire_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:spire_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -6766,6 +6922,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:cube_37:2",
+    "S": "futureold:tide_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:tide_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     " S ",
     "SGS",
     " S "
@@ -6853,6 +7023,45 @@
    },
    "result": "futureold:wall_12:0",
    "count": 6
+  },
+  {
+   "pattern": [
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": "futureold:material:56"
+   },
+   "result": "futureold:turtle_helmet:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:cobblestone:0",
+    "S": "futureold:vex_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:vex_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "futureold:cube_16:0",
+    "S": "futureold:ward_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:ward_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -7424,6 +7633,32 @@
    },
    "result": "futureold:white_wool_stairs:0",
    "count": 4
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:mossy_cobblestone:0",
+    "S": "futureold:wild_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:wild_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "X  ",
+    "XXX",
+    "X X"
+   ],
+   "key": {
+    "X": "futureold:material:57"
+   },
+   "result": "futureold:wolf_armor:0",
+   "count": 1
   },
   {
    "pattern": [

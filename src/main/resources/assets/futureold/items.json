@@ -164,6 +164,21 @@
      "tex": "popped_chorus_fruit"
     },
     {
+     "meta": 55,
+     "id": "breeze_rod",
+     "tex": "breeze_rod"
+    },
+    {
+     "meta": 56,
+     "id": "turtle_scute",
+     "tex": "turtle_scute"
+    },
+    {
+     "meta": 57,
+     "id": "armadillo_scute",
+     "tex": "armadillo_scute"
+    },
+    {
      "meta": 32,
      "id": "angler_pottery_sherd",
      "tex": "angler_pottery_sherd"
@@ -1401,6 +1416,36 @@
    ]
   },
   {
+   "name": "leather_horse_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "leather_horse_armor",
+     "tex": "leather_horse_armor"
+    }
+   ]
+  },
+  {
+   "name": "turtle_helmet",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "turtle_helmet",
+     "tex": "turtle_helmet"
+    }
+   ]
+  },
+  {
+   "name": "wolf_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wolf_armor",
+     "tex": "wolf_armor"
+    }
+   ]
+  },
+  {
    "name": "brush",
    "variants": [
     {
@@ -1447,6 +1492,146 @@
      "meta": 0,
      "id": "host_armor_trim_smithing_template",
      "tex": "host_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "sentry_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sentry_armor_trim_smithing_template",
+     "tex": "sentry_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "vex_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "vex_armor_trim_smithing_template",
+     "tex": "vex_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "wild_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wild_armor_trim_smithing_template",
+     "tex": "wild_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "coast_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "coast_armor_trim_smithing_template",
+     "tex": "coast_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "dune_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dune_armor_trim_smithing_template",
+     "tex": "dune_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "ward_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ward_armor_trim_smithing_template",
+     "tex": "ward_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "silence_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "silence_armor_trim_smithing_template",
+     "tex": "silence_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "tide_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "tide_armor_trim_smithing_template",
+     "tex": "tide_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "snout_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snout_armor_trim_smithing_template",
+     "tex": "snout_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "rib_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "rib_armor_trim_smithing_template",
+     "tex": "rib_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "eye_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "eye_armor_trim_smithing_template",
+     "tex": "eye_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "spire_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "spire_armor_trim_smithing_template",
+     "tex": "spire_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "flow_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "flow_armor_trim_smithing_template",
+     "tex": "flow_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "bolt_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bolt_armor_trim_smithing_template",
+     "tex": "bolt_armor_trim_smithing_template"
     }
    ]
   },

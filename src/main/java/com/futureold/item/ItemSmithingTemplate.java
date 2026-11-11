@@ -14,10 +14,9 @@ import com.futureold.FutureOld;
 /**
  * 26.3's smithing templates (SmithingTemplateItem): uncommon, their tooltip (what they apply to and what they take),
  * the icons and descriptions their smithing table slots show when empty (client/SmithingGui). The netherite upgrade
- * (createNetheriteUpgradeTemplate) and the armor trims archaeology finds (createArmorTrimTemplate: wayfinder, raiser,
- * shaper, host; the trims themselves are not made, so the smithing table has no recipe for them). The mod does not put
- * them in the world (26.3's bastions, trail ruins' suspicious blocks with the world's loot tables): the world's
- * generator does.
+ * (createNetheriteUpgradeTemplate) and the eighteen armor trims (createArmorTrimTemplate; what they do is
+ * item/ArmorTrims). The mod does not put them in the world (26.3's structures' chests and suspicious blocks): the
+ * world's generator does.
  */
 public class ItemSmithingTemplate extends Item {
 

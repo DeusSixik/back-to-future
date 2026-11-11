@@ -170,9 +170,16 @@ public final class ModItems {
                         item = new ItemModSpawnEgg(spec.name);
                         break;
                     }
-                    if (spec.name.equals("copper_horse_armor") || spec.name.equals("netherite_horse_armor")) {
+                    if (spec.name.equals("copper_horse_armor") || spec.name.equals("netherite_horse_armor")
+                        || spec.name.equals("leather_horse_armor")) {
                         item = new ItemModHorseArmor(
-                            spec.name.startsWith("copper") ? ItemModHorseArmor.COPPER : ItemModHorseArmor.NETHERITE);
+                            spec.name.startsWith("copper") ? ItemModHorseArmor.COPPER
+                                : spec.name.startsWith("netherite") ? ItemModHorseArmor.NETHERITE
+                                    : ItemModHorseArmor.LEATHER);
+                        break;
+                    }
+                    if (spec.name.equals("wolf_armor")) {
+                        item = new ItemWolfArmor();
                         break;
                     }
                     item = ItemMobBucket.of(spec.name);

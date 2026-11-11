@@ -35,6 +35,9 @@ public class ItemModArmor extends ItemArmor {
         .addArmorMaterial("FUTUREOLD_COPPER", 11, new int[] { 2, 4, 3, 1 }, 8);
     public static final ArmorMaterial NETHERITE = EnumHelper
         .addArmorMaterial("FUTUREOLD_NETHERITE", 37, new int[] { 3, 8, 6, 3 }, 15);
+    /** ArmorMaterials.TURTLE_SCUTE: durability 25, the helmet's defense 2, enchantability 9. */
+    public static final ArmorMaterial TURTLE = EnumHelper
+        .addArmorMaterial("FUTUREOLD_TURTLE", 25, new int[] { 2, 6, 5, 2 }, 9);
 
     private final String material;
     public final float toughness;
@@ -57,11 +60,14 @@ public class ItemModArmor extends ItemArmor {
                 return new ItemModArmor("netherite", NETHERITE, i, 3.0F, 0.1F);
             }
         }
+        if (name.equals("turtle_helmet")) {
+            return new ItemModArmor("turtle_scute", TURTLE, 0, 0.0F, 0.0F);
+        }
         return null;
     }
 
     public String equipSound() {
-        return FutureOld.MOD_ID + ":item.armor.equip_" + this.material;
+        return FutureOld.MOD_ID + ":item.armor.equip_" + (this.material.equals("turtle_scute") ? "turtle" : this.material);
     }
 
     @Override
@@ -74,6 +80,12 @@ public class ItemModArmor extends ItemArmor {
 
     @Override
     public boolean getIsRepairable(ItemStack stack, ItemStack material) {
+        if (this.material.equals("turtle_scute")) {
+            // repairs_turtle_helmet
+            ItemStack scute = ModItems.stack("turtle_scute", 1);
+            return scute != null && material != null && material.getItem() == scute.getItem()
+                && material.getItemDamage() == scute.getItemDamage();
+        }
         int wanted = OreDictionary.getOreID("ingot" + Character.toUpperCase(this.material.charAt(0))
             + this.material.substring(1));
         for (int id : OreDictionary.getOreIDs(material)) {
@@ -121,6 +133,20 @@ public class ItemModArmor extends ItemArmor {
                 }
             }
             WORN.put(p, now);
+            turtleHelmetTick(p);
+        }
+
+        /**
+         * Player.turtleHelmetTick: a turtle helmet worn out of water (the eyes not in it) gives 10 seconds of water
+         * breathing (1.7.10's effects cannot hide their particles, as 26.3's do).
+         */
+        private static void turtleHelmetTick(EntityPlayer p) {
+            ItemStack head = p.getCurrentArmor(3);
+            if (head != null && head.getItem() instanceof ItemModArmor
+                && ((ItemModArmor) head.getItem()).material.equals("turtle_scute")
+                && !p.isInsideOfMaterial(net.minecraft.block.material.Material.water)) {
+                p.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.potion.Potion.waterBreathing.id, 200, 0, true));
+            }
         }
     }
 }

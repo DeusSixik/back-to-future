@@ -71,6 +71,9 @@ public final class Smithing {
 
     /** RecipePropertySet.SMITHING_TEMPLATE / BASE / ADDITION: what a slot takes. */
     public static boolean isTemplate(ItemStack s) {
+        if (com.futureold.item.ArmorTrims.patternOf(s) != null) {
+            return true;
+        }
         for (Recipe r : recipes()) {
             if (matches(r.template, s)) {
                 return true;
@@ -80,6 +83,9 @@ public final class Smithing {
     }
 
     public static boolean isBase(ItemStack s) {
+        if (com.futureold.item.ArmorTrims.isTrimmable(s)) {
+            return true;
+        }
         for (Recipe r : recipes()) {
             if (matches(r.base, s)) {
                 return true;
@@ -89,6 +95,9 @@ public final class Smithing {
     }
 
     public static boolean isAddition(ItemStack s) {
+        if (com.futureold.item.ArmorTrims.materialOf(s) != null) {
+            return true;
+        }
         for (Recipe r : recipes()) {
             if (matches(r.addition, s)) {
                 return true;
@@ -99,6 +108,10 @@ public final class Smithing {
 
     /** The result of the three, or null. */
     public static ItemStack result(ItemStack template, ItemStack base, ItemStack addition) {
+        // smithing_trim (item/ArmorTrims)
+        if (template != null && base != null && addition != null && com.futureold.item.ArmorTrims.patternOf(template) != null) {
+            return com.futureold.item.ArmorTrims.applyTrim(template, base, addition);
+        }
         for (Recipe r : recipes()) {
             if (matches(r.template, template) && matches(r.base, base) && matches(r.addition, addition)) {
                 ItemStack out = r.result.copy();

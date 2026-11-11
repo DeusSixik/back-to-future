@@ -1,0 +1,135 @@
+{
+ "patterns": {
+  "bolt": "futureold:bolt_armor_trim_smithing_template:0",
+  "coast": "futureold:coast_armor_trim_smithing_template:0",
+  "dune": "futureold:dune_armor_trim_smithing_template:0",
+  "eye": "futureold:eye_armor_trim_smithing_template:0",
+  "flow": "futureold:flow_armor_trim_smithing_template:0",
+  "host": "futureold:host_armor_trim_smithing_template:0",
+  "raiser": "futureold:raiser_armor_trim_smithing_template:0",
+  "rib": "futureold:rib_armor_trim_smithing_template:0",
+  "sentry": "futureold:sentry_armor_trim_smithing_template:0",
+  "shaper": "futureold:shaper_armor_trim_smithing_template:0",
+  "silence": "futureold:silence_armor_trim_smithing_template:0",
+  "snout": "futureold:snout_armor_trim_smithing_template:0",
+  "spire": "futureold:spire_armor_trim_smithing_template:0",
+  "tide": "futureold:tide_armor_trim_smithing_template:0",
+  "vex": "futureold:vex_armor_trim_smithing_template:0",
+  "ward": "futureold:ward_armor_trim_smithing_template:0",
+  "wayfinder": "futureold:wayfinder_armor_trim_smithing_template:0",
+  "wild": "futureold:wild_armor_trim_smithing_template:0"
+ },
+ "materials": {
+  "amethyst": {
+   "item": "futureold:material:5",
+   "color": "#9A5CC6",
+   "palette": "amethyst"
+  },
+  "copper": {
+   "item": "futureold:material:3",
+   "color": "#B4684D",
+   "palette": "copper"
+  },
+  "diamond": {
+   "item": "minecraft:diamond:0",
+   "color": "#6EECD2",
+   "palette": "diamond"
+  },
+  "emerald": {
+   "item": "minecraft:emerald:0",
+   "color": "#11A036",
+   "palette": "emerald"
+  },
+  "gold": {
+   "item": "minecraft:gold_ingot:0",
+   "color": "#DEB12D",
+   "palette": "gold"
+  },
+  "iron": {
+   "item": "minecraft:iron_ingot:0",
+   "color": "#ECECEC",
+   "palette": "iron"
+  },
+  "lapis": {
+   "item": "minecraft:dye:4",
+   "color": "#416E97",
+   "palette": "lapis"
+  },
+  "netherite": {
+   "item": "futureold:material:7",
+   "color": "#625859",
+   "palette": "netherite"
+  },
+  "quartz": {
+   "item": "minecraft:quartz:0",
+   "color": "#E3D4C4",
+   "palette": "quartz"
+  },
+  "redstone": {
+   "item": "minecraft:redstone:0",
+   "color": "#971607",
+   "palette": "redstone"
+  },
+  "resin": {
+   "item": "futureold:material:8",
+   "color": "#FC7812",
+   "palette": "resin"
+  }
+ },
+ "overrides": {
+  "copper": {
+   "copper": "copper_darker"
+  },
+  "diamond": {
+   "diamond": "diamond_darker"
+  },
+  "gold": {
+   "gold": "gold_darker"
+  },
+  "iron": {
+   "iron": "iron_darker"
+  },
+  "netherite": {
+   "netherite": "netherite_darker"
+  }
+ },
+ "trimmable": [
+  "futureold:copper_boots:0",
+  "futureold:copper_chestplate:0",
+  "futureold:copper_helmet:0",
+  "futureold:copper_leggings:0",
+  "futureold:netherite_boots:0",
+  "futureold:netherite_chestplate:0",
+  "futureold:netherite_helmet:0",
+  "futureold:netherite_leggings:0",
+  "futureold:turtle_helmet:0",
+  "minecraft:chainmail_boots:0",
+  "minecraft:chainmail_chestplate:0",
+  "minecraft:chainmail_helmet:0",
+  "minecraft:chainmail_leggings:0",
+  "minecraft:diamond_boots:0",
+  "minecraft:diamond_chestplate:0",
+  "minecraft:diamond_helmet:0",
+  "minecraft:diamond_leggings:0",
+  "minecraft:golden_boots:0",
+  "minecraft:golden_chestplate:0",
+  "minecraft:golden_helmet:0",
+  "minecraft:golden_leggings:0",
+  "minecraft:iron_boots:0",
+  "minecraft:iron_chestplate:0",
+  "minecraft:iron_helmet:0",
+  "minecraft:iron_leggings:0",
+  "minecraft:leather_boots:0",
+  "minecraft:leather_chestplate:0",
+  "minecraft:leather_helmet:0",
+  "minecraft:leather_leggings:0"
+ ],
+ "dyeable": [
+  "minecraft:leather_boots:0",
+  "minecraft:leather_chestplate:0",
+  "minecraft:leather_helmet:0",
+  "futureold:leather_horse_armor:0",
+  "minecraft:leather_leggings:0",
+  "futureold:wolf_armor:0"
+ ]
+}

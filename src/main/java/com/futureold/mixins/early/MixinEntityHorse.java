@@ -61,12 +61,28 @@ public abstract class MixinEntityHorse {
         armorValues = java.util.Arrays.copyOf(armorValues, n);
         for (int i = 0; i < ItemModHorseArmor.MATERIALS.length; i++) {
             int index = ItemModHorseArmor.COPPER + i;
-            horseArmorTextures[index] = FutureOld.MOD_ID + ":textures/entity/horse/armor/"
-                + ItemModHorseArmor.MATERIALS[i]
-                + ".png";
+            // Leather is dyed: drawn over the horse by itself (MixinRenderHorse), not in its layered texture
+            horseArmorTextures[index] = index == ItemModHorseArmor.LEATHER ? null
+                : FutureOld.MOD_ID + ":textures/entity/horse/armor/" + ItemModHorseArmor.MATERIALS[i] + ".png";
             field_110273_bx[index] = ItemModHorseArmor.KEYS[i];
             armorValues[index] = ItemModHorseArmor.DEFENSE[i];
         }
+    }
+
+    /** The leather horse armor's color, for the clients (-1 none). */
+    @Inject(method = "entityInit", at = @At("RETURN"))
+    private void futureold$armorColorData(CallbackInfo ci) {
+        ((EntityHorse) (Object) this).getDataWatcher()
+            .addObject(ItemModHorseArmor.COLOR_DATA, Integer.valueOf(-1));
+    }
+
+    @Inject(method = "func_146086_d", at = @At("HEAD"))
+    private void futureold$armorColor(ItemStack stack, CallbackInfo ci) {
+        int color = stack != null && stack.getItem() instanceof ItemModHorseArmor
+            ? ((ItemModHorseArmor) stack.getItem()).dyeColor(stack)
+            : -1;
+        ((EntityHorse) (Object) this).getDataWatcher()
+            .updateObject(ItemModHorseArmor.COLOR_DATA, Integer.valueOf(color));
     }
 
     @Inject(method = "allowLeashing", at = @At("HEAD"), cancellable = true)

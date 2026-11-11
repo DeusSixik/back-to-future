@@ -11,6 +11,7 @@
   "mixins": [
     "early.MixinBlockFence",
     "early.MixinBlockJukebox",
+    "early.MixinEntityWolf",
     "early.MixinBlockFenceGate",
     "early.MixinBlockPane",
     "early.MixinBlockWall",
@@ -65,7 +66,13 @@
     "early.client.MixinEntityRenderer",
     "early.client.MixinSoundLibrary",
     "early.client.MixinMinecraft",
-    "early.client.MixinEntityRendererLightmap"
+    "early.client.MixinEntityRendererLightmap",
+    "early.client.MixinRendererLivingEntity",
+    "early.client.AccessorRendererLivingEntity",
+    "early.client.MixinItemArmor",
+    "early.client.MixinRenderHorse",
+    "early.client.MixinRenderWolf",
+    "early.client.AccessorModelWolf"
   ],
   "server": []
 }

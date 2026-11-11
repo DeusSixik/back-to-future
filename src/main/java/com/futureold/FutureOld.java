@@ -203,6 +203,8 @@ public class FutureOld {
     public void init(FMLInitializationEvent event) {
         ModRecipes.register();
         com.futureold.item.Fireworks.register();
+        com.futureold.item.ArmorTrims.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.WolfArmor.Events());
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
         com.futureold.compat.Poses.register();
