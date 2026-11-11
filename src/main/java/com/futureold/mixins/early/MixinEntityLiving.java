@@ -18,7 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.item.ModItems;
 
 /**
- * Wolf.canBeLeashed: not an angry wolf.
+ * Wolf.canBeLeashed: not an angry wolf. Leashable.tickLeash: a dying mob drops its lead, and a fence's knot left
+ * holding nothing is gone (LeashFenceKnotEntity.notifyLeasheeRemoved, with the mod's fence ropes:
+ * entity/EntityFenceRope).
  * <p>
  * Mob.populateDefaultEquipmentSlots: 26.3's armor of six tiers (leather, copper, gold, chain, iron, diamond; first
  * nextInt(3), then three 0.1087 chances of one more) instead of 1.7.10's five (nextInt(2), 0.095). The rest is as
@@ -31,6 +33,35 @@ public abstract class MixinEntityLiving {
     private void futureold$angryWolf(CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this instanceof EntityWolf && ((EntityWolf) (Object) this).isAngry()) {
             cir.setReturnValue(false);
+        }
+    }
+
+    /** The holder a leash is being taken off (clearLeashed). */
+    @org.spongepowered.asm.mixin.Unique
+    private net.minecraft.entity.Entity futureold$oldHolder;
+
+    /** Leashable.tickLeash: a leashed mob that can no longer act (dying) drops its lead. */
+    @Inject(method = "updateLeashedState", at = @At("HEAD"))
+    private void futureold$dyingDropsLead(CallbackInfo ci) {
+        EntityLiving self = (EntityLiving) (Object) this;
+        if (self.getLeashed() && self.getHealth() <= 0.0F) {
+            self.clearLeashed(true, true);
+        }
+    }
+
+    @Inject(method = "clearLeashed", at = @At("HEAD"))
+    private void futureold$leashOff(boolean sendPacket, boolean dropLead, CallbackInfo ci) {
+        this.futureold$oldHolder = ((EntityLiving) (Object) this).getLeashedToEntity();
+    }
+
+    /** LeashFenceKnotEntity.notifyLeasheeRemoved: a knot holding nothing more is gone. */
+    @Inject(method = "clearLeashed", at = @At("RETURN"))
+    private void futureold$knotFreed(boolean sendPacket, boolean dropLead, CallbackInfo ci) {
+        net.minecraft.entity.Entity old = this.futureold$oldHolder;
+        this.futureold$oldHolder = null;
+        if (old instanceof net.minecraft.entity.EntityLeashKnot) {
+            com.futureold.entity.EntityFenceRope
+                .knotReleased((net.minecraft.entity.EntityLeashKnot) old, (EntityLiving) (Object) this);
         }
     }
 

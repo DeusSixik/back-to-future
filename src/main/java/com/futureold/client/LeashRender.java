@@ -127,6 +127,54 @@ public final class LeashRender {
         double sy = lerp(partial, e.prevPosY, e.posY) - e.yOffset + oy;
         double sz = lerp(partial, e.prevPosZ, e.posZ) + oz;
         double[] end = ropeHoldPosition(holder, partial);
+        rope(x + ox, y + oy, z + oz, sx, sy, sz, end, e.getBrightnessForRender(partial),
+            holder.getBrightnessForRender(partial));
+    }
+
+    /** The knot's rope hold position of a fence (its top, 0.375 + 0.2 up). */
+    private static double[] knotHold(int[] p) {
+        return new double[] { p[0] + 0.5D, p[1] + 0.375D + 0.2D, p[2] + 0.5D };
+    }
+
+    /** A lead between fences (entity/EntityFenceRope), or from a fence to the hand holding it. */
+    public static final class RopeRender extends net.minecraft.client.renderer.entity.Render {
+
+        @Override
+        public void doRender(Entity entity, double x, double y, double z, float yaw, float partial) {
+            com.futureold.entity.EntityFenceRope rope = (com.futureold.entity.EntityFenceRope) entity;
+            double[] start = knotHold(rope.posA());
+            double[] end;
+            int endLight;
+            if (rope.isTied()) {
+                int[] b = rope.posB();
+                end = knotHold(b);
+                endLight = entity.worldObj.getLightBrightnessForSkyBlocks(b[0], b[1], b[2], 0);
+            } else {
+                EntityPlayer holder = rope.holder();
+                if (holder == null) {
+                    return;
+                }
+                end = ropeHoldPosition(holder, partial);
+                endLight = holder.getBrightnessForRender(partial);
+            }
+            int[] a = rope.posA();
+            double ex = lerp(partial, entity.prevPosX, entity.posX);
+            double ey = lerp(partial, entity.prevPosY, entity.posY);
+            double ez = lerp(partial, entity.prevPosZ, entity.posZ);
+            // (x, y, z) is the entity's place in view: its start is that much off it
+            rope(x + start[0] - ex, y + start[1] - ey, z + start[2] - ez, start[0], start[1], start[2], end,
+                entity.worldObj.getLightBrightnessForSkyBlocks(a[0], a[1], a[2], 0), endLight);
+        }
+
+        @Override
+        protected net.minecraft.util.ResourceLocation getEntityTexture(Entity entity) {
+            return null;
+        }
+    }
+
+    /** A rope from (sx, sy, sz) in the world, drawn from (vx, vy, vz) in view, to an end in the world. */
+    private static void rope(double vx, double vy, double vz, double sx, double sy, double sz, double[] end,
+        int startLight, int endLight) {
         float dx = (float) (end[0] - sx);
         float dy = (float) (end[1] - sy);
         float dz = (float) (end[2] - sz);
@@ -134,10 +182,8 @@ public final class LeashRender {
         float offsetFactor = h > 0.0F ? (float) (1.0D / Math.sqrt(h)) * 0.05F / 2.0F : 0.0F;
         float dxOff = dz * offsetFactor;
         float dzOff = dx * offsetFactor;
-        int startLight = e.getBrightnessForRender(partial);
-        int endLight = holder.getBrightnessForRender(partial);
         GL11.glPushMatrix();
-        GL11.glTranslated(x + ox, y + oy, z + oz);
+        GL11.glTranslated(vx, vy, vz);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_CULL_FACE);

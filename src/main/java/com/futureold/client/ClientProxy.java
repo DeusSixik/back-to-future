@@ -298,6 +298,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityPufferfish.class, new RenderFish.Puffer());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityWarden.class, new RenderWarden());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityFenceRope.class, new LeashRender.RopeRender());
         DarknessClient darkness = new DarknessClient();
         MinecraftForge.EVENT_BUS.register(darkness);
         cpw.mods.fml.common.FMLCommonHandler.instance()

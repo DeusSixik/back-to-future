@@ -11505,6 +11505,22 @@
    "entity/leashknot/break"
   ]
  },
+ "item.lead.tied": {
+  "category": "player",
+  "sounds": [
+   "entity/leashknot/leash1",
+   "entity/leashknot/leash2",
+   "entity/leashknot/leash3"
+  ]
+ },
+ "item.lead.untied": {
+  "category": "player",
+  "sounds": [
+   "entity/leashknot/unleash1",
+   "entity/leashknot/unleash2",
+   "entity/leashknot/unleash3"
+  ]
+ },
  "item.shield.block": {
   "category": "player",
   "sounds": [
