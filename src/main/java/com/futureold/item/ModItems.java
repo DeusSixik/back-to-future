@@ -183,8 +183,16 @@ public final class ModItems {
                         item = new ItemSuspiciousStew();
                         break;
                     }
-                    if (spec.name.equals("netherite_upgrade_smithing_template")) {
-                        item = new ItemSmithingTemplate();
+                    if (spec.name.endsWith("_smithing_template")) {
+                        item = new ItemSmithingTemplate(spec.name.endsWith("_armor_trim_smithing_template"));
+                        break;
+                    }
+                    if (spec.name.equals("brush")) {
+                        item = new ItemBrush();
+                        break;
+                    }
+                    if (spec.name.equals("music_disc_relic")) {
+                        item = new ItemModRecord("relic", 14);
                         break;
                     }
                     item = ModTools.of(spec.name);
@@ -262,6 +270,13 @@ public final class ModItems {
         @Override
         public String getUnlocalizedName(ItemStack stack) {
             return "item." + FutureOld.MOD_ID + "." + get(stack.getItemDamage()).id;
+        }
+
+        /** 26.3's rarity: the pottery sherds are uncommon. */
+        @Override
+        public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
+            return get(stack.getItemDamage()).id.endsWith("_pottery_sherd") ? net.minecraft.item.EnumRarity.uncommon
+                : super.getRarity(stack);
         }
 
         @Override

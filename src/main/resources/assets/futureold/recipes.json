@@ -2151,6 +2151,20 @@
   },
   {
    "pattern": [
+    "X",
+    "#",
+    "I"
+   ],
+   "key": {
+    "#": "futureold:material:3",
+    "I": "minecraft:stick:0",
+    "X": "minecraft:feather:0"
+   },
+   "result": "futureold:brush:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     " # ",
     "#X#"
    ],
@@ -3285,6 +3299,18 @@
   },
   {
    "pattern": [
+    " # ",
+    "# #",
+    " # "
+   ],
+   "key": {
+    "#": "minecraft:brick:0"
+   },
+   "result": "futureold:decorated_pot:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###"
    ],
    "key": {
@@ -3842,6 +3868,20 @@
    },
    "result": "futureold:cube_27:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:hardened_clay:0",
+    "S": "futureold:host_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:host_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -5822,6 +5862,20 @@
   },
   {
    "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:hardened_clay:0",
+    "S": "futureold:raiser_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:raiser_armor_trim_smithing_template:0",
+   "count": 2
+  },
+  {
+   "pattern": [
     "###",
     "###",
     "###"
@@ -6103,6 +6157,20 @@
    },
    "result": "futureold:cube_43:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:hardened_clay:0",
+    "S": "futureold:shaper_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:shaper_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [
@@ -7193,6 +7261,20 @@
    },
    "result": "futureold:waxed_weathered_cut_copper_stairs:0",
    "count": 4
+  },
+  {
+   "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+   ],
+   "key": {
+    "#": "minecraft:diamond:0",
+    "C": "minecraft:hardened_clay:0",
+    "S": "futureold:wayfinder_armor_trim_smithing_template:0"
+   },
+   "result": "futureold:wayfinder_armor_trim_smithing_template:0",
+   "count": 2
   },
   {
    "pattern": [

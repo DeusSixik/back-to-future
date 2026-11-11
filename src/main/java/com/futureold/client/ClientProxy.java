@@ -327,6 +327,18 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(new CandleCakeOutline());
         ClientRegistry
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockCampfire.Tile.class, new CampfireRender());
+        ClientRegistry.bindTileEntitySpecialRenderer(
+            com.futureold.block.BlockBrushable.Tile.class,
+            new ArchaeologyRender.Brushable());
+        ClientRegistry
+            .bindTileEntitySpecialRenderer(com.futureold.block.BlockDecoratedPot.Tile.class, new ArchaeologyRender.Pot());
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
+            net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
+            new ArchaeologyRender.PotItem());
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("brush", 1)
+                .getItem(),
+            new ArchaeologyRender.Brush());
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);

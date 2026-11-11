@@ -162,6 +162,121 @@
      "meta": 30,
      "id": "popped_chorus_fruit",
      "tex": "popped_chorus_fruit"
+    },
+    {
+     "meta": 32,
+     "id": "angler_pottery_sherd",
+     "tex": "angler_pottery_sherd"
+    },
+    {
+     "meta": 33,
+     "id": "archer_pottery_sherd",
+     "tex": "archer_pottery_sherd"
+    },
+    {
+     "meta": 34,
+     "id": "arms_up_pottery_sherd",
+     "tex": "arms_up_pottery_sherd"
+    },
+    {
+     "meta": 35,
+     "id": "blade_pottery_sherd",
+     "tex": "blade_pottery_sherd"
+    },
+    {
+     "meta": 36,
+     "id": "brewer_pottery_sherd",
+     "tex": "brewer_pottery_sherd"
+    },
+    {
+     "meta": 37,
+     "id": "burn_pottery_sherd",
+     "tex": "burn_pottery_sherd"
+    },
+    {
+     "meta": 38,
+     "id": "danger_pottery_sherd",
+     "tex": "danger_pottery_sherd"
+    },
+    {
+     "meta": 39,
+     "id": "explorer_pottery_sherd",
+     "tex": "explorer_pottery_sherd"
+    },
+    {
+     "meta": 40,
+     "id": "flow_pottery_sherd",
+     "tex": "flow_pottery_sherd"
+    },
+    {
+     "meta": 41,
+     "id": "friend_pottery_sherd",
+     "tex": "friend_pottery_sherd"
+    },
+    {
+     "meta": 42,
+     "id": "guster_pottery_sherd",
+     "tex": "guster_pottery_sherd"
+    },
+    {
+     "meta": 43,
+     "id": "heart_pottery_sherd",
+     "tex": "heart_pottery_sherd"
+    },
+    {
+     "meta": 44,
+     "id": "heartbreak_pottery_sherd",
+     "tex": "heartbreak_pottery_sherd"
+    },
+    {
+     "meta": 45,
+     "id": "howl_pottery_sherd",
+     "tex": "howl_pottery_sherd"
+    },
+    {
+     "meta": 46,
+     "id": "miner_pottery_sherd",
+     "tex": "miner_pottery_sherd"
+    },
+    {
+     "meta": 47,
+     "id": "mourner_pottery_sherd",
+     "tex": "mourner_pottery_sherd"
+    },
+    {
+     "meta": 48,
+     "id": "plenty_pottery_sherd",
+     "tex": "plenty_pottery_sherd"
+    },
+    {
+     "meta": 49,
+     "id": "prize_pottery_sherd",
+     "tex": "prize_pottery_sherd"
+    },
+    {
+     "meta": 50,
+     "id": "scrape_pottery_sherd",
+     "tex": "scrape_pottery_sherd"
+    },
+    {
+     "meta": 51,
+     "id": "sheaf_pottery_sherd",
+     "tex": "sheaf_pottery_sherd"
+    },
+    {
+     "meta": 52,
+     "id": "shelter_pottery_sherd",
+     "tex": "shelter_pottery_sherd"
+    },
+    {
+     "meta": 53,
+     "id": "skull_pottery_sherd",
+     "tex": "skull_pottery_sherd"
+    },
+    {
+     "meta": 54,
+     "id": "snort_pottery_sherd",
+     "tex": "snort_pottery_sherd"
     }
    ]
   },
@@ -1282,6 +1397,66 @@
      "meta": 0,
      "id": "netherite_upgrade_smithing_template",
      "tex": "netherite_upgrade_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "brush",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brush",
+     "tex": "brush"
+    }
+   ]
+  },
+  {
+   "name": "wayfinder_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wayfinder_armor_trim_smithing_template",
+     "tex": "wayfinder_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "raiser_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "raiser_armor_trim_smithing_template",
+     "tex": "raiser_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "shaper_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "shaper_armor_trim_smithing_template",
+     "tex": "shaper_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "host_armor_trim_smithing_template",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "host_armor_trim_smithing_template",
+     "tex": "host_armor_trim_smithing_template"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_relic",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_relic",
+     "tex": "music_disc_relic"
     }
    ]
   }

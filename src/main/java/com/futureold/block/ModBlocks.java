@@ -175,6 +175,9 @@ public final class ModBlocks {
                 case "beehive":
                     GameRegistry.registerBlock(block, BlockBeehive.ItemBeehive.class, spec.name);
                     break;
+                case "decorated_pot":
+                    GameRegistry.registerBlock(block, BlockDecoratedPot.ItemDecoratedPot.class, spec.name);
+                    break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
                     ItemModDoor item = new ItemModDoor(block, spec.variants.get(0).item);
@@ -436,6 +439,10 @@ public final class ModBlocks {
                 return new BlockComposter(spec, m);
             case "loom":
                 return new BlockLoom(spec, m);
+            case "brushable":
+                return new BlockBrushable(spec, m);
+            case "decorated_pot":
+                return new BlockDecoratedPot(spec, m);
             default:
                 return CaveBlocks.create(spec);
         }

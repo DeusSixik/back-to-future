@@ -353,6 +353,7 @@
      "support": [
       "minecraft:sand:0",
       "minecraft:sand:1",
+      "futureold:suspicious_sand:0",
       "minecraft:dirt:0",
       "minecraft:dirt:1",
       "futureold:cube_42:0",
@@ -365,7 +366,8 @@
       "minecraft:mycelium:0",
       "futureold:bamboo:0",
       "futureold:bamboo_sapling:0",
-      "minecraft:gravel:0"
+      "minecraft:gravel:0",
+      "futureold:suspicious_gravel:0"
      ]
     }
    ],
@@ -589,6 +591,7 @@
      "support": [
       "minecraft:sand:0",
       "minecraft:sand:1",
+      "futureold:suspicious_sand:0",
       "minecraft:dirt:0",
       "minecraft:dirt:1",
       "futureold:cube_42:0",
@@ -601,7 +604,8 @@
       "minecraft:mycelium:0",
       "futureold:bamboo:0",
       "futureold:bamboo_sapling:0",
-      "minecraft:gravel:0"
+      "minecraft:gravel:0",
+      "futureold:suspicious_gravel:0"
      ]
     }
    ]
@@ -7510,6 +7514,29 @@
    "water": true
   },
   {
+   "name": "decorated_pot",
+   "kind": "decorated_pot",
+   "material": "rock_soft",
+   "sound": "futureold:decorated_pot",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "decorated_pot",
+     "tex": [
+      "terracotta"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "deepslate_brick_stairs",
    "kind": "stairs",
    "material": "rock",
@@ -13304,6 +13331,7 @@
      "support": [
       "minecraft:sand:0",
       "minecraft:sand:1",
+      "futureold:suspicious_sand:0",
       "minecraft:hardened_clay:0",
       "minecraft:stained_hardened_clay:0",
       "minecraft:stained_hardened_clay:1",
@@ -13356,6 +13384,7 @@
      "support": [
       "minecraft:sand:0",
       "minecraft:sand:1",
+      "futureold:suspicious_sand:0",
       "minecraft:hardened_clay:0",
       "minecraft:stained_hardened_clay:0",
       "minecraft:stained_hardened_clay:1",
@@ -17478,6 +17507,56 @@
     }
    ],
    "water": true
+  },
+  {
+   "name": "suspicious_gravel",
+   "kind": "brushable",
+   "material": "ground",
+   "sound": "futureold:suspicious_gravel",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "suspicious_gravel",
+     "tex": [
+      "suspicious_gravel_0",
+      "suspicious_gravel_1",
+      "suspicious_gravel_2",
+      "suspicious_gravel_3"
+     ],
+     "hardness": 0.25,
+     "resistance": 0.25,
+     "tool": "shovel",
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ]
+  },
+  {
+   "name": "suspicious_sand",
+   "kind": "brushable",
+   "material": "ground",
+   "sound": "futureold:suspicious_sand",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "suspicious_sand",
+     "tex": [
+      "suspicious_sand_0",
+      "suspicious_sand_1",
+      "suspicious_sand_2",
+      "suspicious_sand_3"
+     ],
+     "hardness": 0.25,
+     "resistance": 0.25,
+     "tool": "shovel",
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ]
   },
   {
    "name": "sweet_berry_bush",

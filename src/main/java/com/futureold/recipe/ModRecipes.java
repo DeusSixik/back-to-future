@@ -80,6 +80,12 @@ public final class ModRecipes {
             "after:minecraft:shapeless");
         GameRegistry.addRecipe(new ShieldDecorationRecipe());
         RecipeSorter.register(
+            FutureOld.MOD_ID + ":decorated_pot",
+            DecoratedPotRecipe.class,
+            Category.SHAPED,
+            "after:minecraft:shaped");
+        GameRegistry.addRecipe(new DecoratedPotRecipe());
+        RecipeSorter.register(
             FutureOld.MOD_ID + ":transmute",
             TransmuteRecipe.class,
             Category.SHAPELESS,

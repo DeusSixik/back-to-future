@@ -115,6 +115,29 @@ public final class EffectParticles {
                     z + (data & 255) - 8,
                     random);
                 return true;
+            case com.futureold.block.BlockBrushable.BRUSHING_DONE: {
+                // The brushing's sound (the block's), the breaking's pieces
+                net.minecraft.block.Block b = net.minecraft.block.Block.getBlockById(data & 4095);
+                if (b instanceof com.futureold.block.BlockBrushable) {
+                    world.playSound(
+                        x + 0.5D,
+                        y + 0.5D,
+                        z + 0.5D,
+                        ((com.futureold.block.BlockBrushable) b).brushSound(),
+                        1.0F,
+                        1.0F,
+                        false);
+                }
+                Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(x, y, z, b, data >> 12 & 255);
+                return true;
+            }
+            case com.futureold.block.BlockDecoratedPot.DUST_PLUME:
+                for (int i = 0; i < 7; i++) {
+                    Minecraft.getMinecraft().effectRenderer.addEffect(new DustPlume(world, x + 0.5D, y + 1.2D, z + 0.5D));
+                }
+                return true;
+            case 2001:
+                return potShatters(world, x, y, z, data);
             case com.futureold.entity.WardenAi.SONIC_BOOM_RING:
                 Minecraft.getMinecraft().effectRenderer.addEffect(
                     new SonicBoom(
@@ -125,6 +148,91 @@ public final class EffectParticles {
                 return true;
             default:
                 return false;
+        }
+    }
+
+    /**
+     * A decorated pot broken cracked (SoundType.DECORATED_POT_CRACKED): the shatter sound for its break. Others'
+     * breakings come cracked from the server; the player's own is told by the tool it breaks with.
+     */
+    private static boolean potShatters(World world, int x, int y, int z, int data) {
+        net.minecraft.block.Block b = net.minecraft.block.Block.getBlockById(data & 4095);
+        if (!(b instanceof com.futureold.block.BlockDecoratedPot)) {
+            return false;
+        }
+        int meta = data >> 12 & 255;
+        Minecraft mc = Minecraft.getMinecraft();
+        boolean mine = mc.thePlayer != null && mc.objectMouseOver != null
+            && mc.objectMouseOver.typeOfHit == net.minecraft.util.MovingObjectPosition.MovingObjectType.BLOCK
+            && mc.objectMouseOver.blockX == x
+            && mc.objectMouseOver.blockY == y
+            && mc.objectMouseOver.blockZ == z
+            && com.futureold.block.BlockDecoratedPot.shatters(mc.thePlayer);
+        if ((meta & com.futureold.block.BlockDecoratedPot.CRACKED) == 0 && !mine) {
+            return false;
+        }
+        world.playSound(
+            x + 0.5D,
+            y + 0.5D,
+            z + 0.5D,
+            FutureOld.MOD_ID + ":block.decorated_pot.shatter",
+            (b.stepSound.getVolume() + 1.0F) / 2.0F,
+            b.stepSound.getPitch() * 0.8F,
+            false);
+        mc.effectRenderer.addBlockDestroyEffects(x, y, z, b, meta);
+        return true;
+    }
+
+    /**
+     * DustPlumeParticle (a BaseAshSmokeParticle): rising grey dust of the smoke's sprites (generic_7 to _0 by age),
+     * 0.75 of a particle's size growing in, 7 ticks / (0.2..1), its gravity and drag lessening each tick.
+     */
+    private static final class DustPlume extends net.minecraft.client.particle.EntityFX {
+
+        private float gravity = 0.5F;
+        private float friction = 0.96F;
+
+        DustPlume(World world, double x, double y, double z) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.motionX *= 0.7D;
+            this.motionY = this.motionY * 0.6D + 0.15D;
+            this.motionZ *= 0.7D;
+            float shift = this.rand.nextFloat() * 0.2F;
+            this.particleRed = (12235202 >> 16 & 255) / 255.0F - shift;
+            this.particleGreen = (12235202 >> 8 & 255) / 255.0F - shift;
+            this.particleBlue = (12235202 & 255) / 255.0F - shift;
+            this.particleScale *= 0.75F;
+            this.particleMaxAge = Math.max(1, (int) (7.0D / (this.rand.nextFloat() * 0.8D + 0.2D)));
+            this.noClip = true;
+            setParticleTextureIndex(7);
+        }
+
+        @Override
+        public void onUpdate() {
+            this.gravity *= 0.88F;
+            this.friction *= 0.92F;
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            setParticleTextureIndex(7 - this.particleAge * 8 / this.particleMaxAge);
+            this.motionY -= 0.04D * this.gravity;
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= this.friction;
+            this.motionY *= this.friction;
+            this.motionZ *= this.friction;
+        }
+
+        @Override
+        public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {
+            float base = this.particleScale;
+            this.particleScale = base * MathHelper.clamp_float((this.particleAge + partial) / this.particleMaxAge * 32.0F,
+                0.0F, 1.0F);
+            super.renderParticle(t, partial, rx, rxz, rz, ryz, rxy);
+            this.particleScale = base;
         }
     }
 

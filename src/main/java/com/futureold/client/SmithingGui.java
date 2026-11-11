@@ -97,19 +97,20 @@ final class SmithingGui extends GuiContainer {
         }
     }
 
-    private boolean template() {
+    /** The template in its slot, or null. */
+    private ItemSmithingTemplate template() {
         ItemStack t = this.inventorySlots.getSlot(0)
             .getStack();
-        return t != null && t.getItem() instanceof ItemSmithingTemplate;
+        return t != null && t.getItem() instanceof ItemSmithingTemplate ? (ItemSmithingTemplate) t.getItem() : null;
     }
 
     @Override
     public void updateScreen() {
         super.updateScreen();
-        boolean t = template();
+        ItemSmithingTemplate t = template();
         this.icons[0].tick(TEMPLATE_ICONS);
-        this.icons[1].tick(t ? Arrays.asList(ItemSmithingTemplate.BASE_ICONS) : Collections.<String>emptyList());
-        this.icons[2].tick(t ? Arrays.asList(ItemSmithingTemplate.ADDITION_ICONS) : Collections.<String>emptyList());
+        this.icons[1].tick(t != null ? Arrays.asList(t.baseIcons()) : Collections.<String>emptyList());
+        this.icons[2].tick(t != null ? Arrays.asList(t.additionIcons()) : Collections.<String>emptyList());
     }
 
     @Override
@@ -189,11 +190,11 @@ final class SmithingGui extends GuiContainer {
                 if (i == 0) {
                     tip = I18n.format("container.upgrade.missing_template_tooltip");
                 }
-            } else if (template() && !s.getHasStack()) {
+            } else if (template() != null && !s.getHasStack()) {
                 if (i == 1) {
-                    tip = ItemSmithingTemplate.text("smithing_template.netherite_upgrade.base_slot_description");
+                    tip = template().baseSlotDescription();
                 } else if (i == 2) {
-                    tip = ItemSmithingTemplate.text("smithing_template.netherite_upgrade.additions_slot_description");
+                    tip = template().additionsSlotDescription();
                 }
             }
         }

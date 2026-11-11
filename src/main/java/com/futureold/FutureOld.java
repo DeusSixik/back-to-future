@@ -38,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight;required-after:modernposes@[1.3.0,)")
+    dependencies = "after:extendedheight;required-after:modernposes@[1.3.2,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -79,6 +79,9 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockComposter.Tile.class, MOD_ID + ":composter");
         GameRegistry
             .registerTileEntity(com.futureold.block.BlockChiseledBookshelf.Tile.class, MOD_ID + ":chiseled_bookshelf");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockBrushable.Tile.class, MOD_ID + ":brushable_block");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockDecoratedPot.Tile.class, MOD_ID + ":decorated_pot");
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
         com.futureold.network.SignNet.register();
         EntityFallingSpike.register(this);
         com.futureold.entity.EntityBee.register(this);

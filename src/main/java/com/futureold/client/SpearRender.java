@@ -165,7 +165,7 @@ public final class SpearRender implements HeldModel {
     }
 
     /** ItemTransform.apply (the left hand fix for left hands), into the model's 0..1 space. */
-    private static void display(float[] d, boolean leftFix) {
+    static void display(float[] d, boolean leftFix) {
         GL11.glTranslatef((leftFix ? -d[3] : d[3]) / 16.0F, d[4] / 16.0F, d[5] / 16.0F);
         GL11.glRotatef(d[0], 1.0F, 0.0F, 0.0F);
         GL11.glRotatef(leftFix ? -d[1] : d[1], 0.0F, 1.0F, 0.0F);

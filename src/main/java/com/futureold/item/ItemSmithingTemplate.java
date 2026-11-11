@@ -12,16 +12,48 @@ import net.minecraft.util.StatCollector;
 import com.futureold.FutureOld;
 
 /**
- * 26.3's netherite upgrade smithing template (SmithingTemplateItem.createNetheriteUpgradeTemplate): uncommon, its
- * tooltip (what it applies to and what it takes), the icons its smithing table slots show when empty
- * (client/SmithingGui). The mod does not put it in the world (26.3's bastions): the world's generator does.
+ * 26.3's smithing templates (SmithingTemplateItem): uncommon, their tooltip (what they apply to and what they take),
+ * the icons and descriptions their smithing table slots show when empty (client/SmithingGui). The netherite upgrade
+ * (createNetheriteUpgradeTemplate) and the armor trims archaeology finds (createArmorTrimTemplate: wayfinder, raiser,
+ * shaper, host; the trims themselves are not made, so the smithing table has no recipe for them). The mod does not put
+ * them in the world (26.3's bastions, trail ruins' suspicious blocks with the world's loot tables): the world's
+ * generator does.
  */
 public class ItemSmithingTemplate extends Item {
 
-    /** The base slot's empty icons (createNetheriteUpgradeIconList; no nautilus armor in the mod). */
-    public static final String[] BASE_ICONS = { "helmet", "sword", "chestplate", "pickaxe", "leggings", "axe",
+    /** The netherite upgrade's empty icons (createNetheriteUpgradeIconList; no nautilus armor in the mod). */
+    private static final String[] UPGRADE_BASE = { "helmet", "sword", "chestplate", "pickaxe", "leggings", "axe",
         "boots", "hoe", "shovel", "spear" };
-    public static final String[] ADDITION_ICONS = { "ingot" };
+    private static final String[] UPGRADE_ADDITION = { "ingot" };
+    /** createTrimmableArmorIconList, createTrimmableMaterialIconList. */
+    private static final String[] TRIM_BASE = { "helmet", "chestplate", "leggings", "boots" };
+    private static final String[] TRIM_ADDITION = { "ingot", "redstone_dust", "lapis_lazuli", "quartz", "diamond",
+        "emerald", "amethyst_shard" };
+
+    private final String kind;
+
+    /** @param trim an armor trim's template, else the netherite upgrade */
+    public ItemSmithingTemplate(boolean trim) {
+        this.kind = trim ? "armor_trim" : "netherite_upgrade";
+    }
+
+    public String[] baseIcons() {
+        return this.kind.equals("armor_trim") ? TRIM_BASE : UPGRADE_BASE;
+    }
+
+    public String[] additionIcons() {
+        return this.kind.equals("armor_trim") ? TRIM_ADDITION : UPGRADE_ADDITION;
+    }
+
+    /** getBaseSlotDescription. */
+    public String baseSlotDescription() {
+        return text("smithing_template." + this.kind + ".base_slot_description");
+    }
+
+    /** getAdditionSlotDescription. */
+    public String additionsSlotDescription() {
+        return text("smithing_template." + this.kind + ".additions_slot_description");
+    }
 
     @Override
     public EnumRarity getRarity(ItemStack stack) {
@@ -35,9 +67,9 @@ public class ItemSmithingTemplate extends Item {
         lines.add(gray + text("smithing_template"));
         lines.add("");
         lines.add(gray + text("smithing_template.applies_to"));
-        lines.add(" " + blue + text("smithing_template.netherite_upgrade.applies_to"));
+        lines.add(" " + blue + text("smithing_template." + this.kind + ".applies_to"));
         lines.add(gray + text("smithing_template.ingredients"));
-        lines.add(" " + blue + text("smithing_template.netherite_upgrade.ingredients"));
+        lines.add(" " + blue + text("smithing_template." + this.kind + ".ingredients"));
     }
 
     public static String text(String key) {

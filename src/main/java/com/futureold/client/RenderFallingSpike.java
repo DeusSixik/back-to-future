@@ -20,6 +20,25 @@ final class RenderFallingSpike extends Render {
         if (e.block == null) {
             return;
         }
+        if (e.block.getRenderType() == 0) {
+            // A falling full block (suspicious sand, gravel): RenderFallingBlock's drawing
+            GL11.glPushMatrix();
+            GL11.glTranslated(x, y, z);
+            bindEntityTexture(entity);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            this.field_147909_c.blockAccess = e.worldObj;
+            this.field_147909_c.setRenderBoundsFromBlock(e.block);
+            this.field_147909_c.renderBlockSandFalling(
+                e.block,
+                e.worldObj,
+                net.minecraft.util.MathHelper.floor_double(e.posX),
+                net.minecraft.util.MathHelper.floor_double(e.posY),
+                net.minecraft.util.MathHelper.floor_double(e.posZ),
+                e.meta);
+            GL11.glEnable(GL11.GL_LIGHTING);
+            GL11.glPopMatrix();
+            return;
+        }
         IIcon icon = e.block.getIcon(0, e.meta);
         GL11.glPushMatrix();
         GL11.glTranslated(x, y, z);

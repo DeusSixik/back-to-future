@@ -21,7 +21,9 @@ import io.netty.buffer.ByteBuf;
 /**
  * A falling stalactite (pointed dripstone, sulfur spike), as 26.3's FallingBlockEntity of one: falls, and when it
  * lands hurts what it lands on by {@code damagePerDistance} per block fallen (at most {@code maxDamage}; only the tip
- * of a falling stalactite hurts), then breaks into its item.
+ * of a falling stalactite hurts), then breaks into its item. A falling suspicious block (block/BlockBrushable,
+ * FallingBlockEntity.disableDrop) breaks where it lands, dropping nothing (onBrokenAfterFall: the breaking's sound and
+ * pieces).
  */
 public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawnData {
 
@@ -32,6 +34,8 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
     private float damagePerDistance;
     private int maxDamage;
     private int ticks;
+    /** FallingBlockEntity.cancelDrop: it breaks into nothing on landing. */
+    private boolean cancelDrop;
 
     public EntityFallingSpike(World world) {
         super(world);
@@ -48,6 +52,11 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
         this.prevPosX = this.posX;
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;
+    }
+
+    /** FallingBlockEntity.disableDrop. */
+    public void disableDrop() {
+        this.cancelDrop = true;
     }
 
     public void hurtEntities(float perDistance, int max) {
@@ -95,6 +104,16 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
 
     /** 26.3's FallingBlockEntity.causeFallDamage, then the stalactite breaks. */
     private void land() {
+        if (this.cancelDrop) {
+            setDead();
+            this.worldObj.playAuxSFX(
+                2001,
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ),
+                Block.getIdFromBlock(this.block) + (this.meta << 12));
+            return;
+        }
         if (this.damagePerDistance > 0) {
             int fallen = MathHelper.ceiling_float_int(this.fallDistance - 1.0F);
             if (fallen >= 0) {
@@ -144,6 +163,7 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
         tag.setFloat("FallHurtAmount", this.damagePerDistance);
         tag.setInteger("FallHurtMax", this.maxDamage);
         tag.setInteger("Time", this.ticks);
+        tag.setBoolean("CancelDrop", this.cancelDrop);
     }
 
     @Override
@@ -153,6 +173,7 @@ public class EntityFallingSpike extends Entity implements IEntityAdditionalSpawn
         this.damagePerDistance = tag.getFloat("FallHurtAmount");
         this.maxDamage = tag.getInteger("FallHurtMax");
         this.ticks = tag.getInteger("Time");
+        this.cancelDrop = tag.getBoolean("CancelDrop");
     }
 
     @Override
