@@ -8826,6 +8826,21 @@
   },
   {
    "ingredients": [
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58",
+    "futureold:material:58"
+   ],
+   "result": "futureold:music_disc_5:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "minecraft:nether_wart:0",
     "minecraft:nether_wart:0",
     "minecraft:nether_wart:0",

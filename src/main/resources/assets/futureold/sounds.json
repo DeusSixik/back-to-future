@@ -7613,6 +7613,105 @@
    "block/sponge/wet_sponge/step4"
   ]
  },
+ "music_disc.creator_music_box": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/creator_music_box",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.creator": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/creator",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.precipice": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/precipice",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.otherside": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/otherside",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.relic": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/relic",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.5": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/5",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.pigstep": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/pigstep",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.tears": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/tears",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.lava_chicken": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/lava_chicken",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.bounce": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/bounce",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.flurry": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "records/flurry",
+    "stream": true
+   }
+  ]
+ },
  "item.honeycomb.wax_on": {
   "category": "player",
   "sounds": [
@@ -12060,15 +12159,6 @@
    "block/decorated_pot/shatter3",
    "block/decorated_pot/shatter4",
    "block/decorated_pot/shatter5"
-  ]
- },
- "music_disc.relic": {
-  "category": "record",
-  "sounds": [
-   {
-    "name": "records/relic",
-    "stream": true
-   }
   ]
  }
 }

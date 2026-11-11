@@ -12,6 +12,7 @@
     "early.MixinBlockFence",
     "early.MixinBlockJukebox",
     "early.MixinEntityWolf",
+    "early.MixinTileEntityJukebox",
     "early.MixinBlockFenceGate",
     "early.MixinBlockPane",
     "early.MixinBlockWall",
@@ -72,7 +73,9 @@
     "early.client.MixinItemArmor",
     "early.client.MixinRenderHorse",
     "early.client.MixinRenderWolf",
-    "early.client.AccessorModelWolf"
+    "early.client.AccessorModelWolf",
+    "early.client.MixinItemRecord",
+    "early.client.MixinChannelJavaSound"
   ],
   "server": []
 }

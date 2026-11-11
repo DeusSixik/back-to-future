@@ -204,6 +204,8 @@ public class FutureOld {
         ModRecipes.register();
         com.futureold.item.Fireworks.register();
         com.futureold.item.ArmorTrims.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModRecord.Drops());
+        com.futureold.item.ItemModRecord.addLoot();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.WolfArmor.Events());
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();

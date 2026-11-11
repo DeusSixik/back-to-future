@@ -1,0 +1,117 @@
+{
+ "creator_music_box": {
+  "comparator": 11,
+  "length": 73.0,
+  "rare": false
+ },
+ "creator": {
+  "comparator": 12,
+  "length": 176.0,
+  "rare": true
+ },
+ "precipice": {
+  "comparator": 13,
+  "length": 299.0,
+  "rare": false
+ },
+ "otherside": {
+  "comparator": 14,
+  "length": 195.0,
+  "rare": true
+ },
+ "relic": {
+  "comparator": 14,
+  "length": 218.0,
+  "rare": false
+ },
+ "5": {
+  "comparator": 15,
+  "length": 178.0,
+  "rare": false
+ },
+ "pigstep": {
+  "comparator": 13,
+  "length": 149.0,
+  "rare": true
+ },
+ "tears": {
+  "comparator": 10,
+  "length": 175.0,
+  "rare": false
+ },
+ "lava_chicken": {
+  "comparator": 9,
+  "length": 134.0,
+  "rare": true
+ },
+ "bounce": {
+  "comparator": 8,
+  "length": 234.0,
+  "rare": false
+ },
+ "flurry": {
+  "comparator": 7,
+  "length": 154.0,
+  "rare": false
+ },
+ "11": {
+  "comparator": 11,
+  "length": 71.0,
+  "rare": false
+ },
+ "13": {
+  "comparator": 1,
+  "length": 178.0,
+  "rare": false
+ },
+ "blocks": {
+  "comparator": 3,
+  "length": 345.0,
+  "rare": false
+ },
+ "cat": {
+  "comparator": 2,
+  "length": 185.0,
+  "rare": false
+ },
+ "chirp": {
+  "comparator": 4,
+  "length": 185.0,
+  "rare": false
+ },
+ "far": {
+  "comparator": 5,
+  "length": 174.0,
+  "rare": false
+ },
+ "mall": {
+  "comparator": 6,
+  "length": 197.0,
+  "rare": false
+ },
+ "mellohi": {
+  "comparator": 7,
+  "length": 96.0,
+  "rare": false
+ },
+ "stal": {
+  "comparator": 8,
+  "length": 150.0,
+  "rare": false
+ },
+ "strad": {
+  "comparator": 9,
+  "length": 188.0,
+  "rare": false
+ },
+ "wait": {
+  "comparator": 12,
+  "length": 238.0,
+  "rare": false
+ },
+ "ward": {
+  "comparator": 10,
+  "length": 251.0,
+  "rare": false
+ }
+}

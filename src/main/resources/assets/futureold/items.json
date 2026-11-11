@@ -292,6 +292,11 @@
      "meta": 54,
      "id": "snort_pottery_sherd",
      "tex": "snort_pottery_sherd"
+    },
+    {
+     "meta": 58,
+     "id": "disc_fragment_5",
+     "tex": "disc_fragment_5"
     }
    ]
   },
@@ -1636,12 +1641,112 @@
    ]
   },
   {
+   "name": "music_disc_creator_music_box",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_creator_music_box",
+     "tex": "music_disc_creator_music_box"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_creator",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_creator",
+     "tex": "music_disc_creator"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_precipice",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_precipice",
+     "tex": "music_disc_precipice"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_otherside",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_otherside",
+     "tex": "music_disc_otherside"
+    }
+   ]
+  },
+  {
    "name": "music_disc_relic",
    "variants": [
     {
      "meta": 0,
      "id": "music_disc_relic",
      "tex": "music_disc_relic"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_5",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_5",
+     "tex": "music_disc_5"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_pigstep",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_pigstep",
+     "tex": "music_disc_pigstep"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_tears",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_tears",
+     "tex": "music_disc_tears"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_lava_chicken",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_lava_chicken",
+     "tex": "music_disc_lava_chicken"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_bounce",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_bounce",
+     "tex": "music_disc_bounce"
+    }
+   ]
+  },
+  {
+   "name": "music_disc_flurry",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "music_disc_flurry",
+     "tex": "music_disc_flurry"
     }
    ]
   }

@@ -1367,8 +1367,18 @@
     "minecraft:record_strad:0",
     "minecraft:record_ward:0",
     "minecraft:record_11:0",
+    "futureold:music_disc_creator_music_box:0",
     "minecraft:record_wait:0",
-    "futureold:music_disc_relic:0"
+    "futureold:music_disc_creator:0",
+    "futureold:music_disc_precipice:0",
+    "futureold:music_disc_otherside:0",
+    "futureold:music_disc_relic:0",
+    "futureold:music_disc_5:0",
+    "futureold:music_disc_pigstep:0",
+    "futureold:music_disc_tears:0",
+    "futureold:music_disc_lava_chicken:0",
+    "futureold:music_disc_bounce:0",
+    "futureold:music_disc_flurry:0"
    ]
   },
   {
@@ -1542,6 +1552,7 @@
     "minecraft:ender_eye:0",
     "futureold:material:31",
     "futureold:material:30",
+    "futureold:material:58",
     "futureold:material:14",
     "minecraft:dye:7",
     "minecraft:dye:8",

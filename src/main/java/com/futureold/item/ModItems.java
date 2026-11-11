@@ -198,8 +198,8 @@ public final class ModItems {
                         item = new ItemBrush();
                         break;
                     }
-                    if (spec.name.equals("music_disc_relic")) {
-                        item = new ItemModRecord("relic", 14);
+                    if (spec.name.startsWith("music_disc_")) {
+                        item = new ItemModRecord(spec.name.substring("music_disc_".length()));
                         break;
                     }
                     item = ModTools.of(spec.name);

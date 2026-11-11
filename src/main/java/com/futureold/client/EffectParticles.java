@@ -138,6 +138,10 @@ public final class EffectParticles {
                 return true;
             case 2001:
                 return potShatters(world, x, y, z, data);
+            case com.futureold.block.Jukebox.NOTE:
+                // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
+                world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);
+                return true;
             case com.futureold.entity.WardenAi.SONIC_BOOM_RING:
                 Minecraft.getMinecraft().effectRenderer.addEffect(
                     new SonicBoom(
