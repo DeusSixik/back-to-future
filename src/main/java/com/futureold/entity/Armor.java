@@ -83,6 +83,34 @@ public final class Armor {
         return r;
     }
 
+    /**
+     * LivingEntity.knockback at a power (1.7.10's own is 0.4): scaled by 1 - its knockback resistance, half its motion
+     * kept, pushed away from (x, z) and up (to 0.4 at most).
+     */
+    public static void knockback(EntityLivingBase self, double power, double x, double z) {
+        power *= 1.0D - knockbackResistance(self);
+        if (power <= 0.0D) {
+            return;
+        }
+        while (x * x + z * z < 1.0E-5D) {
+            x = (self.getRNG()
+                .nextDouble()
+                - self.getRNG()
+                    .nextDouble())
+                * 0.01D;
+            z = (self.getRNG()
+                .nextDouble()
+                - self.getRNG()
+                    .nextDouble())
+                * 0.01D;
+        }
+        self.isAirBorne = true;
+        double length = Math.sqrt(x * x + z * z);
+        self.motionX = self.motionX / 2.0D - x / length * power;
+        self.motionY = Math.min(0.4000000059604645D, self.motionY / 2.0D + power);
+        self.motionZ = self.motionZ / 2.0D - z / length * power;
+    }
+
     /** Whether a player wears another mod's ISpecialArmor (then Forge's ApplyArmor is kept). */
     public static boolean foreign(ItemStack[] armor) {
         for (ItemStack s : armor) {

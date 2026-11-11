@@ -159,7 +159,8 @@ public final class Shields {
         Entity direct = event.source.getSourceOfDamage();
         if (!event.source.isProjectile() && direct instanceof EntityLivingBase) {
             ItemStack weapon = ((EntityLivingBase) direct).getHeldItem();
-            if (weapon != null && weapon.getItem() instanceof ItemAxe) {
+            // getSecondsToDisableBlocking: an axe's, and the warden's own 5 s
+            if (weapon != null && weapon.getItem() instanceof ItemAxe || direct instanceof EntityWarden) {
                 disable(p);
             }
         }

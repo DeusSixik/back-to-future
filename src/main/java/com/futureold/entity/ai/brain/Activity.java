@@ -7,5 +7,11 @@ public enum Activity {
     SWIM,
     LAY_SPAWN,
     TONGUE,
-    LONG_JUMP
+    LONG_JUMP,
+    FIGHT,
+    INVESTIGATE,
+    ROAR,
+    EMERGE,
+    DIG,
+    SNIFF
 }

@@ -53,7 +53,7 @@ public abstract class PathNavigation {
         this.mob = ai.mob;
         this.level = this.mob.worldObj;
         this.nodeEvaluator = nodeEvaluator;
-        this.pathFinder = new PathFinder(
+        this.pathFinder = createPathFinder(
             nodeEvaluator,
             MathHelper.floor_double(
                 this.mob.getEntityAttribute(SharedMonsterAttributes.followRange)
@@ -66,6 +66,11 @@ public abstract class PathNavigation {
             }
             set.add(this);
         }
+    }
+
+    /** createPathFinder (a mob's own: the warden's). */
+    protected PathFinder createPathFinder(NodeEvaluator nodeEvaluator, int maxVisitedNodes) {
+        return new PathFinder(nodeEvaluator, maxVisitedNodes);
     }
 
     /**

@@ -54,6 +54,25 @@ public final class Memory<T> {
     public static final Memory<Boolean> IS_IN_WATER = new Memory<>("is_in_water", Codec.UNIT);
     public static final Memory<Boolean> IS_PREGNANT = new Memory<>("is_pregnant", Codec.UNIT);
     public static final Memory<Boolean> IS_PANICKING = new Memory<>("is_panicking", Codec.BOOL);
+    // The warden's (Warden, WardenAi and its behaviors)
+    public static final Memory<Boolean> ATTACK_COOLING_DOWN = new Memory<>("attack_cooling_down", Codec.NONE);
+    public static final Memory<EntityLivingBase> ROAR_TARGET = new Memory<>("roar_target", Codec.NONE);
+    /** A place, as {x, y, z}. */
+    public static final Memory<int[]> DISTURBANCE_LOCATION = new Memory<>("disturbance_location", Codec.NONE);
+    public static final Memory<Boolean> RECENT_PROJECTILE = new Memory<>("recent_projectile", Codec.UNIT);
+    public static final Memory<Boolean> IS_SNIFFING = new Memory<>("is_sniffing", Codec.UNIT);
+    public static final Memory<Boolean> IS_EMERGING = new Memory<>("is_emerging", Codec.UNIT);
+    public static final Memory<Boolean> ROAR_SOUND_DELAY = new Memory<>("roar_sound_delay", Codec.UNIT);
+    public static final Memory<Boolean> DIG_COOLDOWN = new Memory<>("dig_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> ROAR_SOUND_COOLDOWN = new Memory<>("roar_sound_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> SNIFF_COOLDOWN = new Memory<>("sniff_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> TOUCH_COOLDOWN = new Memory<>("touch_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> VIBRATION_COOLDOWN = new Memory<>("vibration_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> SONIC_BOOM_COOLDOWN = new Memory<>("sonic_boom_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> SONIC_BOOM_SOUND_COOLDOWN = new Memory<>(
+        "sonic_boom_sound_cooldown",
+        Codec.UNIT);
+    public static final Memory<Boolean> SONIC_BOOM_SOUND_DELAY = new Memory<>("sonic_boom_sound_delay", Codec.UNIT);
     public static final Memory<List<UUID>> UNREACHABLE_TONGUE_TARGETS = new Memory<>(
         "unreachable_tongue_targets",
         Codec.NONE);

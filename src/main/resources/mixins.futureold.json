@@ -63,7 +63,8 @@
     "early.client.MixinEffectRenderer",
     "early.client.MixinEntityRenderer",
     "early.client.MixinSoundLibrary",
-    "early.client.MixinMinecraft"
+    "early.client.MixinMinecraft",
+    "early.client.MixinEntityRendererLightmap"
   ],
   "server": []
 }

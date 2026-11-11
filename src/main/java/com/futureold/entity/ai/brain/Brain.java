@@ -79,6 +79,13 @@ public final class Brain<E extends EntityCreature> {
         useDefaultActivity();
     }
 
+    /** Brain.Provider's memories of the mob's own (none of its sensors' nor behaviors'). */
+    public void registerMemories(Memory<?>... types) {
+        for (Memory<?> type : types) {
+            registerMemory(type);
+        }
+    }
+
     private void registerMemory(Memory<?> type) {
         this.memories.computeIfAbsent(type, k -> new Slot());
     }

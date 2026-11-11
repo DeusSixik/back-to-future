@@ -51,6 +51,12 @@ public class Node {
         return MathHelper.sqrt_float(xd * xd + yd * yd + zd * zd);
     }
 
+    public float distanceToXZ(Node to) {
+        float xd = to.x - this.x;
+        float zd = to.z - this.z;
+        return MathHelper.sqrt_float(xd * xd + zd * zd);
+    }
+
     public float distanceToSqr(Node to) {
         float xd = to.x - this.x;
         float yd = to.y - this.y;

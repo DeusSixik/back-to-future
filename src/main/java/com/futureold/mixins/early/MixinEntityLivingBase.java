@@ -84,28 +84,7 @@ public abstract class MixinEntityLivingBase {
     @Inject(method = "knockBack", at = @At("HEAD"), cancellable = true)
     private void futureold$knockback(net.minecraft.entity.Entity attacker, float unused, double x, double z,
         CallbackInfo ci) {
-        EntityLivingBase self = (EntityLivingBase) (Object) this;
         ci.cancel();
-        double power = 0.4D * (1.0D - com.futureold.entity.Armor.knockbackResistance(self));
-        if (power <= 0.0D) {
-            return;
-        }
-        while (x * x + z * z < 1.0E-5D) {
-            x = (self.getRNG()
-                .nextDouble()
-                - self.getRNG()
-                    .nextDouble())
-                * 0.01D;
-            z = (self.getRNG()
-                .nextDouble()
-                - self.getRNG()
-                    .nextDouble())
-                * 0.01D;
-        }
-        self.isAirBorne = true;
-        double length = Math.sqrt(x * x + z * z);
-        self.motionX = self.motionX / 2.0D - x / length * power;
-        self.motionY = Math.min(0.4000000059604645D, self.motionY / 2.0D + power);
-        self.motionZ = self.motionZ / 2.0D - z / length * power;
+        com.futureold.entity.Armor.knockback((EntityLivingBase) (Object) this, 0.4D, x, z);
     }
 }

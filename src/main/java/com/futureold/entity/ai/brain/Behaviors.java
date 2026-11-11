@@ -1258,4 +1258,233 @@ public final class Behaviors {
     public static Predicate<int[]> blockIn(World world, List<String> refs) {
         return pos -> ModBlocks.isAnyBlock(refs, world, pos[0], pos[1], pos[2]);
     }
+
+    // ------------------------------------------------------------------ fighting (the warden's)
+
+    /**
+     * MeleeAttack: a target within its melee reach that it sees is hit (the mob's doHurtTarget, its arm swung), looked
+     * at, and the next hit waits the cooldown.
+     */
+    public static <E extends EntityCreature> OneShot<E> meleeAttack(int cooldownBetweenAttacks) {
+        return OneShot.create(
+            mem(
+                Memory.LOOK_TARGET,
+                REGISTERED,
+                Memory.ATTACK_TARGET,
+                PRESENT,
+                Memory.ATTACK_COOLING_DOWN,
+                ABSENT,
+                Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                    .get();
+                if (!Goals.isWithinMeleeAttackRange(body, target) || !brain.getMemory(
+                    Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                    .get()
+                    .contains(target)) {
+                    return false;
+                }
+                brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+                body.swingItem();
+                ((MeleeMob) body).doHurtTarget(target);
+                brain.setMemoryWithExpiry(Memory.ATTACK_COOLING_DOWN, Boolean.TRUE, cooldownBetweenAttacks);
+                return true;
+            });
+    }
+
+    /** A mob of its own Mob.doHurtTarget (MeleeAttack's hit). */
+    public interface MeleeMob {
+
+        boolean doHurtTarget(net.minecraft.entity.Entity target);
+    }
+
+    /**
+     * SetWalkTargetFromAttackTargetIfTargetOutOfReach: a seen target within reach stops the walk; else it walks to
+     * it, looking at it.
+     */
+    public static <E extends EntityCreature> OneShot<E> setWalkTargetFromAttackTargetIfTargetOutOfReach(
+        float speedModifier) {
+        return OneShot.create(
+            mem(
+                Memory.WALK_TARGET,
+                REGISTERED,
+                Memory.LOOK_TARGET,
+                REGISTERED,
+                Memory.ATTACK_TARGET,
+                PRESENT,
+                Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                    .get();
+                if (entityIsVisible(brain, target) && Goals.isWithinMeleeAttackRange(body, target)) {
+                    brain.eraseMemory(Memory.WALK_TARGET);
+                } else {
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(new PositionTracker.EntityTracker(target, false), speedModifier, 0));
+                }
+                return true;
+            });
+    }
+
+    /** StopAttackingIfTargetInvalid.create(stopAttackingWhen, onTargetErased, canGrowTiredOfTryingToReachTarget). */
+    public static <E extends EntityCreature> OneShot<E> stopAttackingIfTargetInvalid(
+        java.util.function.BiPredicate<E, EntityLivingBase> canAttack,
+        java.util.function.BiPredicate<E, EntityLivingBase> stopAttackingWhen,
+        java.util.function.BiConsumer<E, EntityLivingBase> onTargetErased, boolean canGrowTired) {
+        return OneShot.create(
+            mem(Memory.ATTACK_TARGET, PRESENT, Memory.CANT_REACH_WALK_TARGET_SINCE, REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                    .get();
+                Optional<Long> cantReachSince = brain.getMemory(Memory.CANT_REACH_WALK_TARGET_SINCE);
+                boolean tired = canGrowTired && cantReachSince.isPresent()
+                    && body.worldObj.getTotalWorldTime() - cantReachSince.get() > 200L;
+                if (canAttack.test(body, target) && !tired
+                    && target.isEntityAlive()
+                    && target.worldObj == body.worldObj
+                    && !stopAttackingWhen.test(body, target)) {
+                    return true;
+                }
+                onTargetErased.accept(body, target);
+                brain.eraseMemory(Memory.ATTACK_TARGET);
+                return true;
+            });
+    }
+
+    /** SetEntityLookTarget.create(predicate, maxDist): the nearest seen one within the distance, looked at. */
+    public static <E extends EntityCreature> OneShot<E> setEntityLookTarget(Predicate<EntityLivingBase> predicate,
+        float maxDist) {
+        float maxDistSqr = maxDist * maxDist;
+        return OneShot.create(
+            mem(Memory.LOOK_TARGET, ABSENT, Memory.NEAREST_VISIBLE_LIVING_ENTITIES, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                Optional<EntityLivingBase> target = brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                    .get()
+                    .findClosest(
+                        predicate.and(
+                            mob -> mob.getDistanceSqToEntity(body) <= maxDistSqr && body.riddenByEntity != mob));
+                if (!target.isPresent()) {
+                    return false;
+                }
+                brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target.get(), true));
+                return true;
+            });
+    }
+
+    /** GoToTargetLocation: not yet within the distance of the place, it walks to one of the 9 around it. */
+    public static <E extends EntityCreature> OneShot<E> goToTargetLocation(Memory<int[]> location, int closeEnoughDist,
+        float speedModifier) {
+        return OneShot.create(
+            mem(
+                location,
+                PRESENT,
+                Memory.ATTACK_TARGET,
+                ABSENT,
+                Memory.WALK_TARGET,
+                ABSENT,
+                Memory.LOOK_TARGET,
+                REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                int[] p = Brain.of(body)
+                    .getMemory(location)
+                    .get();
+                int[] here = blockPos(body);
+                double dx = p[0] - here[0];
+                double dy = p[1] - here[1];
+                double dz = p[2] - here[2];
+                if (dx * dx + dy * dy + dz * dz >= closeEnoughDist * closeEnoughDist) {
+                    Random random = level.rand;
+                    setWalkAndLookTargetMemories(
+                        body,
+                        new PositionTracker.BlockPosTracker(
+                            p[0] + random.nextInt(3) - 1,
+                            p[1],
+                            p[2] + random.nextInt(3) - 1),
+                        speedModifier,
+                        closeEnoughDist);
+                }
+                return true;
+            });
+    }
+
+    /** DoNothing: runs a random time between both, doing nothing. */
+    public static final class DoNothing<E extends EntityCreature> implements BehaviorControl<E> {
+
+        private final int minDuration;
+        private final int maxDuration;
+        private Status status = Status.STOPPED;
+        private long endTimestamp;
+
+        public DoNothing(int minDuration, int maxDuration) {
+            this.minDuration = minDuration;
+            this.maxDuration = maxDuration;
+        }
+
+        @Override
+        public Status getStatus() {
+            return this.status;
+        }
+
+        @Override
+        public java.util.Set<Memory<?>> getRequiredMemories() {
+            return java.util.Collections.emptySet();
+        }
+
+        @Override
+        public boolean tryStart(World level, E body, long timestamp) {
+            this.status = Status.RUNNING;
+            this.endTimestamp = timestamp + this.minDuration
+                + level.rand.nextInt(this.maxDuration + 1 - this.minDuration);
+            return true;
+        }
+
+        @Override
+        public void tickOrStop(World level, E body, long timestamp) {
+            if (timestamp > this.endTimestamp) {
+                doStop(level, body, timestamp);
+            }
+        }
+
+        @Override
+        public void doStop(World level, E body, long timestamp) {
+            this.status = Status.STOPPED;
+        }
+    }
+
+    /** Swim: in water (or lava) it jumps by the chance a tick. */
+    public static final class Swim<E extends EntityCreature> extends Behavior<E> {
+
+        private final float chance;
+
+        public Swim(float chance) {
+            super(java.util.Collections.<Memory<?>, Memory.Status>emptyMap());
+            this.chance = chance;
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            return body.isInWater() || body.handleLavaMovement();
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return checkExtraStartConditions(level, body);
+        }
+
+        @Override
+        protected void tick(World level, E body, long timestamp) {
+            if (body.getRNG()
+                .nextFloat() < this.chance) {
+                ai(body).jump();
+            }
+        }
+    }
 }

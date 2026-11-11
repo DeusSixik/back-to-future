@@ -115,6 +115,14 @@ public final class EffectParticles {
                     z + (data & 255) - 8,
                     random);
                 return true;
+            case com.futureold.entity.WardenAi.SONIC_BOOM_RING:
+                Minecraft.getMinecraft().effectRenderer.addEffect(
+                    new SonicBoom(
+                        world,
+                        x + (data >> 20 & 1023) / 1023.0D,
+                        y + (data >> 10 & 1023) / 1023.0D,
+                        z + (data & 1023) / 1023.0D));
+                return true;
             default:
                 return false;
         }
@@ -302,6 +310,54 @@ public final class EffectParticles {
         @Override
         ResourceLocation texture() {
             return GLINT;
+        }
+    }
+
+    /**
+     * SonicBoomParticle (a HugeExplosionParticle): 16 ticks, its sprite by age, 1.5 across, a grey of 0.4 to 1,
+     * fully lit.
+     */
+    private static final class SonicBoom extends Own {
+
+        private static final ResourceLocation[] SPRITES = new ResourceLocation[16];
+
+        static {
+            for (int i = 0; i < SPRITES.length; i++) {
+                SPRITES[i] = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/sonic_boom_" + i + ".png");
+            }
+        }
+
+        SonicBoom(World world, double x, double y, double z) {
+            super(world, x, y, z);
+            this.particleMaxAge = 16;
+            float col = this.rand.nextFloat() * 0.6F + 0.4F;
+            this.particleRed = this.particleGreen = this.particleBlue = col;
+            this.noClip = true;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return SPRITES[Math.min(SPRITES.length - 1, this.particleAge * SPRITES.length / this.particleMaxAge)];
+        }
+
+        @Override
+        float size(float partial) {
+            return 1.5F;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return 15 << 20 | 15 << 4;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+            }
         }
     }
 

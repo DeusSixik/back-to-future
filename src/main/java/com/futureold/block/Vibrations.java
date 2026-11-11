@@ -65,6 +65,18 @@ public final class Vibrations {
                 ((BlockSculkSensor.Tile) o).offer(x, y, z, frequency, source);
             }
         }
+        emitToWardens(world, x, y, z, source);
+    }
+
+    /** Wardens hear what sensors do (warden_can_listen), and a shriek besides (emitted for them alone). */
+    public static void emitToWardens(World world, double x, double y, double z, Entity source) {
+        com.futureold.entity.EntityWarden.hear(world, x, y, z, source);
+    }
+
+    /** {@link #occluded} for the mod's other listeners (the warden). */
+    public static boolean occludedBetween(World world, double ax, double ay, double az, double bx, double by,
+        double bz) {
+        return occluded(world, ax, ay, az, bx, by, bz);
     }
 
     /** Standing on wool or carpet (26.3's dampens_vibrations). */

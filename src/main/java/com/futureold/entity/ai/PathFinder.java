@@ -22,6 +22,11 @@ public class PathFinder {
         this.maxVisitedNodes = maxVisitedNodes;
     }
 
+    /** PathFinder.distance between nodes (the warden's: across only). */
+    protected float distance(Node from, Node to) {
+        return from.distanceTo(to);
+    }
+
     public void setMaxVisitedNodes(int maxVisitedNodes) {
         this.maxVisitedNodes = maxVisitedNodes;
     }
@@ -73,7 +78,7 @@ public class PathFinder {
                 int neighborCount = this.nodeEvaluator.getNeighbors(this.neighbors, current);
                 for (int i = 0; i < neighborCount; i++) {
                     Node neighbor = this.neighbors[i];
-                    float distance = current.distanceTo(neighbor);
+                    float distance = distance(current, neighbor);
                     neighbor.walkedDistance = current.walkedDistance + distance;
                     float tentativeGScore = current.g + distance + neighbor.costMalus;
                     if (neighbor.walkedDistance < maxPathLength

@@ -356,6 +356,8 @@ public class BlockSculkSensor extends Block implements BakedModels.Holder, ITile
             this.phaseEnd = now() + b.activeTicks();
             sound("clicking");
             BlockSculkShrieker.hear(this.worldObj, this.xCoord, this.yCoord, this.zCoord, source);
+            // GameEvent.SCULK_SENSOR_TENDRILS_CLICKING: wardens hear it (its source the vibration's)
+            Vibrations.emitToWardens(this.worldObj, this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D, source);
             resonate(frequency);
         }
 

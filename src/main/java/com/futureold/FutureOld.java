@@ -58,6 +58,7 @@ public class FutureOld {
         ModItems.register();
         BlockMilk.register();
         com.futureold.entity.Levitation.register();
+        com.futureold.entity.Darkness.register();
         com.futureold.block.WaterLook.load();
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
         GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
@@ -103,6 +104,12 @@ public class FutureOld {
         com.futureold.entity.EntitySalmon.register(this);
         com.futureold.entity.EntityTropicalFish.register(this);
         com.futureold.entity.EntityPufferfish.register(this);
+        com.futureold.entity.EntityWarden.register(this);
+        com.futureold.entity.WardenSpawnTracker.Events wardenTracker = new com.futureold.entity.WardenSpawnTracker.Events();
+        MinecraftForge.EVENT_BUS.register(wardenTracker);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(wardenTracker);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityFrog.Food());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.SheepMutton());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.AgeLock());
