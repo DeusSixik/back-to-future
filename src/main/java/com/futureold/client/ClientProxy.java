@@ -346,6 +346,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void reversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {
+        EffectParticles.reversePortal(world, x, y, z, vx, vy, vz);
+    }
+
+    @Override
     public void ageLockParticles(int entity, boolean locked) {
         EffectParticles.ageLock(entity, locked);
     }

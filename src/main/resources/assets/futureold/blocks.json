@@ -14980,6 +14980,28 @@
    "water": true
   },
   {
+   "name": "respawn_anchor",
+   "kind": "anchor",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "respawn_anchor",
+     "tex": [
+      "respawn_anchor_side0"
+     ],
+     "hardness": 50.0,
+     "resistance": 1200.0,
+     "tool": "pickaxe",
+     "level": 3,
+     "light": 15
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "sculk_catalyst",
    "kind": "catalyst",
    "material": "grass",

@@ -59,6 +59,7 @@
     "early.MixinEntityDragon",
     "early.MixinEntityAgeable",
     "early.MixinEntityPlayerMP",
+    "early.MixinServerConfigurationManager",
     "early.MixinNetHandlerPlayServer",
     "early.MixinItemFirework",
     "early.MixinNetherBridgePiece",

@@ -6762,6 +6762,19 @@
   },
   {
    "pattern": [
+    "OOO",
+    "GGG",
+    "OOO"
+   ],
+   "key": {
+    "G": "minecraft:glowstone:0",
+    "O": "futureold:cube_2:8"
+   },
+   "result": "futureold:respawn_anchor:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "#S#",
     "#C#",
     "###"
