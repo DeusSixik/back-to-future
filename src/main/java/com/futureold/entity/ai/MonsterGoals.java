@@ -52,7 +52,7 @@ public final class MonsterGoals {
     }
 
     /** Level.isBrightOutside: daytime (the sky not darkened 4 or more), not in a fixed-time dimension. */
-    static boolean isBrightOutside(World w) {
+    public static boolean isBrightOutside(World w) {
         return !w.provider.hasNoSky && w.skylightSubtracted < 4;
     }
 

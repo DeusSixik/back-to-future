@@ -151,6 +151,9 @@ public final class ModItems {
                 case "shield":
                     item = new ItemShield();
                     break;
+                case "trident":
+                    item = new ItemTrident();
+                    break;
                 case "elytra":
                     item = new ItemElytra();
                     break;

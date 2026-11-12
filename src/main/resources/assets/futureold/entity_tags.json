@@ -43,6 +43,7 @@
   "futureold.tropical_fish"
  ],
  "axolotl_always_hostiles": [
+  "futureold.drowned",
   "futureold.elder_guardian",
   "futureold.guardian"
  ],
@@ -58,7 +59,28 @@
   "Slime",
   "Spider",
   "Zombie",
+  "futureold.bogged",
   "futureold.breeze",
-  "futureold.husk"
+  "futureold.husk",
+  "futureold.stray"
+ ],
+ "sensitive_to_impaling": [
+  "Squid",
+  "futureold.axolotl",
+  "futureold.cod",
+  "futureold.dolphin",
+  "futureold.elder_guardian",
+  "futureold.guardian",
+  "futureold.nautilus",
+  "futureold.pufferfish",
+  "futureold.salmon",
+  "futureold.tadpole",
+  "futureold.tropical_fish",
+  "futureold.zombie_nautilus"
+ ],
+ "freeze_immune_entity_types": [
+  "SnowMan",
+  "WitherBoss",
+  "futureold.stray"
  ]
 }

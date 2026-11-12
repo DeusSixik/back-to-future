@@ -13,6 +13,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import com.futureold.client.TrimRender;
 
 /**
+ * A vanilla zombie or skeleton converting (into a drowned, a stray: entity/VanillaConversions) shakes
+ * (LivingEntityRenderer.setupRotations: isShaking).
+ * <p>
  * An armor's trim drawn over it (26.3's EquipmentLayerRenderer: the trim after the armor's layers): in the armor
  * passes of every body that wears armor (players, mobs, the armor stand), after the pass, or after leather's overlay.
  */
@@ -21,6 +24,17 @@ public abstract class MixinRendererLivingEntity {
 
     @Unique
     private int futureold$pass, futureold$result;
+
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(
+        method = "rotateCorpse",
+        at = @At("HEAD"),
+        argsOnly = true,
+        ordinal = 1)
+    private float futureold$shake(float yaw, EntityLivingBase e, float age) {
+        return com.futureold.entity.VanillaConversions.isConverting(e)
+            ? yaw + (float) (Math.cos(net.minecraft.util.MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F)
+            : yaw;
+    }
     @Unique
     private EntityLivingBase futureold$entity;
 

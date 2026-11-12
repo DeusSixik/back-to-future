@@ -16,11 +16,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityMagmaCube;
-import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -218,9 +216,13 @@ public class BlockPowderSnow extends Block {
         return ticksFrozen(e) >= TICKS_TO_FREEZE;
     }
 
-    /** 26.3's canFreeze: not freeze_immune_entity_types, no piece of freeze_immune_wearables (leather armor) on. */
+    /**
+     * 26.3's canFreeze: not freeze_immune_entity_types (nor a skeleton, which turns into a stray: Skeleton.canFreeze),
+     * no piece of freeze_immune_wearables (leather armor) on.
+     */
     static boolean canFreeze(EntityLivingBase e) {
-        if (e instanceof EntitySnowman || e instanceof EntityWither) {
+        if (com.futureold.entity.EntityTags.is(e, "freeze_immune_entity_types")
+            || com.futureold.entity.VanillaConversions.cannotFreeze(e)) {
             return false;
         }
         if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.disableDamage) {

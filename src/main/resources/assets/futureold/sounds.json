@@ -12789,6 +12789,228 @@
    "mob/parched/step4"
   ]
  },
+ "entity.stray.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/stray/idle1",
+   "mob/stray/idle2",
+   "mob/stray/idle3",
+   "mob/stray/idle4"
+  ]
+ },
+ "entity.stray.death": {
+  "category": "player",
+  "sounds": [
+   "mob/stray/death1",
+   "mob/stray/death2"
+  ]
+ },
+ "entity.stray.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/stray/hurt1",
+   "mob/stray/hurt2",
+   "mob/stray/hurt3",
+   "mob/stray/hurt4"
+  ]
+ },
+ "entity.stray.step": {
+  "category": "player",
+  "sounds": [
+   "mob/stray/step1",
+   "mob/stray/step2",
+   "mob/stray/step3",
+   "mob/stray/step4"
+  ]
+ },
+ "entity.skeleton.converted_to_stray": {
+  "category": "player",
+  "sounds": [
+   "mob/stray/convert1",
+   "mob/stray/convert2",
+   "mob/stray/convert3"
+  ]
+ },
+ "entity.bogged.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/bogged/ambient1",
+   "mob/bogged/ambient2",
+   "mob/bogged/ambient3",
+   "mob/bogged/ambient4"
+  ]
+ },
+ "entity.bogged.death": {
+  "category": "player",
+  "sounds": [
+   "mob/bogged/death"
+  ]
+ },
+ "entity.bogged.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/bogged/hurt1",
+   "mob/bogged/hurt2",
+   "mob/bogged/hurt3",
+   "mob/bogged/hurt4"
+  ]
+ },
+ "entity.bogged.shear": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/shear"
+  ]
+ },
+ "entity.bogged.step": {
+  "category": "player",
+  "sounds": [
+   "mob/bogged/step1",
+   "mob/bogged/step2",
+   "mob/bogged/step3",
+   "mob/bogged/step4"
+  ]
+ },
+ "entity.drowned.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/idle1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/idle2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/idle3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/idle4",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/idle5",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.ambient_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/water/idle1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/idle2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/idle3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/idle4",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/death1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/death2",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.death_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/water/death1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/death2",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/hurt1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/hurt2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/hurt3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.hurt_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/water/hurt1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/hurt2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/drowned/water/hurt3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.drowned.shoot": {
+  "category": "player",
+  "sounds": [
+   "item/trident/throw1",
+   "item/trident/throw2"
+  ]
+ },
+ "entity.drowned.step": {
+  "category": "player",
+  "sounds": [
+   "mob/drowned/step1",
+   "mob/drowned/step2",
+   "mob/drowned/step3",
+   "mob/drowned/step4",
+   "mob/drowned/step5"
+  ]
+ },
+ "entity.drowned.swim": {
+  "category": "player",
+  "sounds": [
+   "liquid/swim1",
+   "liquid/swim2",
+   "liquid/swim3",
+   "liquid/swim4",
+   "liquid/swim5"
+  ]
+ },
+ "entity.zombie.converted_to_drowned": {
+  "category": "player",
+  "sounds": [
+   "mob/drowned/convert1",
+   "mob/drowned/convert2",
+   "mob/drowned/convert3"
+  ]
+ },
  "entity.creaking.activate": {
   "category": "player",
   "sounds": [
@@ -14108,6 +14330,114 @@
     "volume": 0.5,
     "pitch": 0.9
    }
+  ]
+ },
+ "item.trident.hit": {
+  "category": "player",
+  "sounds": [
+   "item/trident/pierce1",
+   "item/trident/pierce2",
+   "item/trident/pierce3"
+  ]
+ },
+ "item.trident.hit_ground": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/trident/ground_impact1",
+    "volume": 0.9
+   },
+   {
+    "name": "item/trident/ground_impact2",
+    "volume": 0.9
+   },
+   {
+    "name": "item/trident/ground_impact3",
+    "volume": 0.9
+   },
+   {
+    "name": "item/trident/ground_impact4",
+    "volume": 0.9
+   }
+  ]
+ },
+ "item.trident.return": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/trident/return1",
+    "volume": 0.8
+   },
+   {
+    "name": "item/trident/return2",
+    "volume": 0.8
+   },
+   {
+    "name": "item/trident/return2",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "item/trident/return2",
+    "volume": 0.8,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/trident/return2",
+    "volume": 0.8,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/trident/return3",
+    "volume": 0.8
+   },
+   {
+    "name": "item/trident/return3",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "item/trident/return3",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "item/trident/return3",
+    "volume": 0.8,
+    "pitch": 1.2
+   }
+  ]
+ },
+ "item.trident.riptide_1": {
+  "category": "player",
+  "sounds": [
+   "item/trident/riptide1"
+  ]
+ },
+ "item.trident.riptide_2": {
+  "category": "player",
+  "sounds": [
+   "item/trident/riptide2"
+  ]
+ },
+ "item.trident.riptide_3": {
+  "category": "player",
+  "sounds": [
+   "item/trident/riptide3"
+  ]
+ },
+ "item.trident.throw": {
+  "category": "player",
+  "sounds": [
+   "item/trident/throw1",
+   "item/trident/throw2"
+  ]
+ },
+ "item.trident.thunder": {
+  "category": "player",
+  "sounds": [
+   "item/trident/thunder1",
+   "item/trident/thunder2"
   ]
  },
  "item.armor.equip_copper": {

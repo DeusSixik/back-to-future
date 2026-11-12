@@ -38,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight;required-after:modernposes@[1.3.2,)")
+    dependencies = "after:extendedheight;required-after:modernposes@[1.3.3,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -162,6 +162,10 @@ public class FutureOld {
         com.futureold.entity.EntityBreeze.register(this);
         com.futureold.entity.EntityCamel.register(this);
         com.futureold.entity.EntityCamelHusk.register(this);
+        com.futureold.entity.EntityStray.register(this);
+        com.futureold.entity.EntityBogged.register(this);
+        com.futureold.entity.EntityDrowned.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
         MinecraftForge.EVENT_BUS.register(windCharges);
         FMLCommonHandler.instance()
@@ -186,6 +190,13 @@ public class FutureOld {
             .register(new com.futureold.entity.DragonFight.Ticker());
         com.futureold.entity.EntityModFirework.register(this);
         com.futureold.item.EnchantmentLunge.register();
+        com.futureold.item.Tridents.register();
+        com.futureold.entity.EntityThrownTrident.register(this);
+        com.futureold.entity.Riptide riptide = new com.futureold.entity.Riptide();
+        MinecraftForge.EVENT_BUS.register(riptide);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(riptide);
         com.futureold.entity.Spears spears = new com.futureold.entity.Spears();
         MinecraftForge.EVENT_BUS.register(spears);
         FMLCommonHandler.instance()
@@ -263,6 +274,7 @@ public class FutureOld {
         com.futureold.entity.EntityCamel.registerDispensing();
         com.futureold.entity.EntityHappyGhast.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
+        com.futureold.entity.ShearsDispensing.register();
         com.futureold.item.ItemWindCharge
             .registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":wind_charge"));
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)

@@ -1,17 +1,12 @@
 package com.futureold.entity;
 
-import java.util.Random;
-
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
-import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
@@ -65,30 +60,11 @@ public class EntityParched extends EntityModSkeleton {
         return effect.getPotionID() != Potion.weakness.id && super.isPotionApplicable(effect);
     }
 
-    /** loot_table/entities/parched. */
+    /** loot_table/entities/parched: with an arrow of weakness. */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
-        Random r = this.rand;
-        int arrows = r.nextInt(3) + Math.round(looting * r.nextFloat());
-        if (arrows > 0) {
-            dropItem(Items.arrow, arrows);
-        }
-        int bones = r.nextInt(3) + Math.round(looting * r.nextFloat());
-        if (bones > 0) {
-            dropItem(Items.bone, bones);
-        }
-        if (recentlyHit) {
-            int tipped = Math.min(r.nextInt(2) + Math.round(looting * r.nextFloat()), 1);
-            ItemStack s = tipped > 0 ? ModItems.stack("tipped_arrow", tipped) : null;
-            if (s != null) {
-                s.setItemDamage(WEAKNESS_SPLASH);
-                entityDropItem(s, 0.0F);
-            }
-        }
+        dropSkeletonLoot(recentlyHit, looting, WEAKNESS_SPLASH);
     }
-
-    @Override
-    protected void dropRareDrop(int superRare) {}
 
     // ------------------------------------------------------------------ sounds
 

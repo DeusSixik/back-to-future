@@ -138,6 +138,27 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         return getHoneyLevel(world, x, y, z);
     }
 
+    /**
+     * ShearsDispenseItemBehavior.tryShearBeehive: a full hive in front of a dispenser of shears gives its honeycomb
+     * (its shear sound at the hive), its honey gone and its bees out (BEE_RELEASED: angry at nobody). Whether it did.
+     */
+    public static boolean shearFromDispenser(World world, int x, int y, int z) {
+        Tile t = world.getBlock(x, y, z) instanceof BlockBeehive ? ((BlockBeehive) world.getBlock(x, y, z)).tile(world, x, y, z)
+            : null;
+        if (t == null || t.honey < MAX_HONEY_LEVELS) {
+            return false;
+        }
+        world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.beehive.shear", 1.0F, 1.0F);
+        ItemStack combs = Refs.stack(EntityBee.data().honeycomb, 3);
+        if (combs != null) {
+            ((BlockBeehive) world.getBlock(x, y, z)).dropBlockAsItem(world, x, y, z, combs);
+        }
+        t.setHoneyLevel(0);
+        t.emptyAllLivingFromHive(null, false);
+        Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 6, null);
+        return true;
+    }
+
     /** useItemOn: full, shears take honeycomb, a bottle honey; bees not calmed by smoke come out angry. */
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx, float hy,

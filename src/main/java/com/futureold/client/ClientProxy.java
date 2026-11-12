@@ -404,6 +404,14 @@ public class ClientProxy extends CommonProxy {
             .getItem();
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(shieldItem, shield);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(shieldItem, shield);
+        TridentRender trident = new TridentRender();
+        net.minecraft.item.Item tridentItem = com.futureold.item.ModItems.stack("trident", 1)
+            .getItem();
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(tridentItem, trident);
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(tridentItem, trident);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(trident);
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityThrownTrident.class, new TridentRender.Thrown());
         ElytraSpeedProbe probe = new ElytraSpeedProbe();
         net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(probe);
         cpw.mods.fml.common.FMLCommonHandler.instance()
@@ -500,6 +508,46 @@ public class ClientProxy extends CommonProxy {
                 "textures/entity/skeleton/parched.png",
                 null,
                 1.0F));
+        // StrayRenderer, BoggedRenderer (SkeletonModel with its clothing layer), DrownedRenderer (its outer layers)
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityStray.class,
+            new RenderModMonster(
+                ModelHumanoid26.skeleton(),
+                null,
+                ModelHumanoid26.Kind.SKELETON,
+                "textures/entity/skeleton/stray.png",
+                null,
+                1.0F).withOuterLayer(
+                    new ModelHumanoid26(ModelHumanoid26.Kind.SKELETON, 0.25F, 32),
+                    null,
+                    "textures/entity/skeleton/stray_overlay.png",
+                    null));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityBogged.class,
+            new RenderModMonster(
+                ModelHumanoid26.bogged(),
+                null,
+                ModelHumanoid26.Kind.SKELETON,
+                "textures/entity/skeleton/bogged.png",
+                null,
+                1.0F).withOuterLayer(
+                    new ModelHumanoid26(ModelHumanoid26.Kind.SKELETON, 0.2F, 32),
+                    null,
+                    "textures/entity/skeleton/bogged_overlay.png",
+                    null));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityDrowned.class,
+            new RenderModMonster(
+                ModelHumanoid26.drowned(0.0F),
+                ModelHumanoid26.babyZombie(),
+                ModelHumanoid26.Kind.ZOMBIE,
+                "textures/entity/zombie/drowned.png",
+                "textures/entity/zombie/drowned_baby.png",
+                1.0F).withOuterLayer(
+                    ModelHumanoid26.drowned(0.25F),
+                    ModelHumanoid26.babyZombie(0.25F),
+                    "textures/entity/zombie/drowned_outer_layer.png",
+                    "textures/entity/zombie/drowned_outer_layer_baby.png"));
         RenderCamel camel = new RenderCamel();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);

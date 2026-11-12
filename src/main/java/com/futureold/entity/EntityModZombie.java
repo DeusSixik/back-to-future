@@ -100,10 +100,15 @@ public abstract class EntityModZombie extends EntityModMonster {
         this.dataWatcher.addObject(CONVERTING, (byte) 0);
     }
 
-    /** registerGoals and addBehaviourGoals (the turtle egg goal left out: no turtles). */
+    /** registerGoals (the turtle egg goal left out: no turtles), then addBehaviourGoals. */
     private void registerGoals() {
         this.ai.goalSelector.addGoal(8, new Goals.LookAtPlayer(this.ai, 8.0F));
         this.ai.goalSelector.addGoal(8, new Goals.RandomLookAround(this.ai));
+        addBehaviourGoals();
+    }
+
+    /** addBehaviourGoals (from the constructor: a kind's own fields are not set yet). */
+    protected void addBehaviourGoals() {
         this.ai.goalSelector.addGoal(2, new MonsterGoals.SpearUse(this.ai, 1.0D, 1.0D, 10.0F, 2.0F));
         this.ai.goalSelector.addGoal(3, new MonsterGoals.ZombieAttack(this.ai, 1.0D, false));
         this.ai.goalSelector.addGoal(6, new MonsterGoals.MoveThroughVillage(this.ai, 1.0D, true, 4, this::canBreakDoors));
@@ -319,6 +324,8 @@ public abstract class EntityModZombie extends EntityModMonster {
         if (reinforcement == null) {
             return;
         }
+        // its spawn rules know it is a reinforcement (the drowned's need water then)
+        reinforcement.spawnReason = SpawnReason.REINFORCEMENT;
         for (int i = 0; i < 50; i++) {
             int xt = x + nextInt(this.rand, 7, 40) * nextInt(this.rand, -1, 1);
             int yt = y + nextInt(this.rand, 7, 40) * nextInt(this.rand, -1, 1);

@@ -5,6 +5,7 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
@@ -159,6 +160,9 @@ public abstract class EntityModMonster extends EntityMob
         setCanPickUpLoot(false);
         super.onLivingUpdate();
         setCanPickUpLoot(canPickUp);
+        if (!this.worldObj.isRemote && burnsInDaylight()) {
+            burnUndead();
+        }
         if (this.worldObj.isRemote) {
             this.clientUseTicks = isUsingItem() ? this.clientUseTicks + 1 : 0;
             this.ticksSinceKineticHit++;
@@ -166,6 +170,53 @@ public abstract class EntityModMonster extends EntityMob
             Monsters.pickUpLoot(this, this);
             tickItemUse();
         }
+    }
+
+    // ------------------------------------------------------------------ the sun
+
+    /** Of burn_in_daylight (the stray, the bogged, the drowned; not the husk nor the parched). */
+    protected boolean burnsInDaylight() {
+        return false;
+    }
+
+    /**
+     * Mob.burnUndead after aiStep: on a sun burn tick its helmet takes 0 or 1 use (broken, it is gone), or without one
+     * it burns 8 s.
+     */
+    private void burnUndead() {
+        if (!isEntityAlive() || !isSunBurnTick()) {
+            return;
+        }
+        ItemStack helmet = getEquipmentInSlot(4);
+        if (helmet != null) {
+            if (helmet.isItemStackDamageable()) {
+                helmet.setItemDamage(helmet.getItemDamageForDisplay() + this.rand.nextInt(2));
+                if (helmet.getItemDamageForDisplay() >= helmet.getMaxDamage()) {
+                    renderBrokenItemStack(helmet);
+                    setCurrentItemOrArmor(4, null);
+                }
+            }
+        } else {
+            setFire(8);
+        }
+    }
+
+    /**
+     * Mob.isSunBurnTick: monsters burn (day: 1.7.10's isDaytime), brighter than 0.5 by chance ((br - 0.4) * 2 in 30),
+     * not in water or rain nor powder snow, the sky seen from the eyes' block.
+     */
+    private boolean isSunBurnTick() {
+        if (!this.worldObj.isDaytime()) {
+            return false;
+        }
+        float br = getBrightness(1.0F);
+        int x = MathHelper.floor_double(this.posX);
+        int y = MathHelper.floor_double(this.boundingBox.minY + getEyeHeight());
+        int z = MathHelper.floor_double(this.posZ);
+        boolean nonBurnable = isWet() || com.futureold.block.BlockPowderSnow.wasIn(this);
+        return br > 0.5F && this.rand.nextFloat() * 30.0F < (br - 0.4F) * 2.0F
+            && !nonBurnable
+            && this.worldObj.canBlockSeeTheSky(x, y, z);
     }
 
     @Override
@@ -196,6 +247,11 @@ public abstract class EntityModMonster extends EntityMob
         return true;
     }
 
+    /** The sky check of its natural spawn (canSeeSky at its place; the stray's above powder snow). */
+    protected boolean seesSkyToSpawn() {
+        return Monsters.seesSky(this);
+    }
+
     /** Whether it is being spawned naturally (SpawnerAnimals' CheckSpawn came first: EntitySpawnReason.NATURAL). */
     protected boolean spawnedNaturally;
 
@@ -206,7 +262,7 @@ public abstract class EntityModMonster extends EntityMob
         public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
             if (event.entityLiving instanceof EntityModMonster) {
                 EntityModMonster m = (EntityModMonster) event.entityLiving;
-                if (m.needsSkyToSpawn() && !Monsters.seesSky(m)) {
+                if (m.needsSkyToSpawn() && !m.seesSkyToSpawn()) {
                     event.setResult(Event.Result.DENY);
                 }
                 // EntitySpawnReason.NATURAL: only SpawnerAnimals asks this

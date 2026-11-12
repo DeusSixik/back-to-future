@@ -62,7 +62,7 @@ public final class MonsterSpawns {
         }
     }
 
-    /** VillagerHostilesSensor: villagers flee husks within 8 (as 1.7.10's villagers flee zombies). */
+    /** VillagerHostilesSensor: villagers flee husks and drowned within 8 (as 1.7.10's villagers flee zombies). */
     public static final class VillagerFear {
 
         @SubscribeEvent
@@ -70,6 +70,7 @@ public final class MonsterSpawns {
             if (event.entity instanceof EntityVillager && !event.world.isRemote) {
                 EntityVillager v = (EntityVillager) event.entity;
                 v.tasks.addTask(1, new EntityAIAvoidEntity(v, EntityHusk.class, 8.0F, 0.6D, 0.6D));
+                v.tasks.addTask(1, new EntityAIAvoidEntity(v, EntityDrowned.class, 8.0F, 0.6D, 0.6D));
             }
         }
     }

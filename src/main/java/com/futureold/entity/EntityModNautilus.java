@@ -543,8 +543,24 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
 
     // ------------------------------------------------------------------ movement
 
+    /**
+     * AbstractNautilus.getControllingPassenger: a player on it while it is saddled, else (Mob's) a mob first on it (a
+     * drowned on its zombie nautilus, which then steers it with its own goals).
+     */
+    @Override
+    public EntityLivingBase getControllingPassenger() {
+        EntityPlayer player = getControllingPlayer();
+        if (player != null) {
+            return player;
+        }
+        return this.riddenByEntity instanceof net.minecraft.entity.EntityLiving
+            && !(this.riddenByEntity instanceof net.minecraft.entity.monster.EntitySlime)
+                ? (EntityLivingBase) this.riddenByEntity
+                : null;
+    }
+
     /** The player that steers it: one on it while it is saddled. */
-    public EntityPlayer getControllingPassenger() {
+    public EntityPlayer getControllingPlayer() {
         return isSaddled() && this.riddenByEntity instanceof EntityPlayer ? (EntityPlayer) this.riddenByEntity : null;
     }
 
@@ -559,7 +575,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
             updateLimbs();
             return;
         }
-        EntityPlayer controller = getControllingPassenger();
+        EntityPlayer controller = getControllingPlayer();
         float up = this.ai.yya;
         float speed = this.ai.getSpeed();
         if (controller != null) {

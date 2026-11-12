@@ -105,7 +105,7 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
             new Goals.FollowPlayerRiddenEntity(
                 this.ai,
                 EntityModNautilus.class,
-                e -> ((EntityModNautilus) e).getControllingPassenger()));
+                e -> ((EntityModNautilus) e).getControllingPlayer()));
         this.ai.goalSelector.addGoal(9, new Goals.AvoidEntity(this.ai, EntityGuardian.class, 8.0F, 1.0D, 1.0D));
         this.ai.targetSelector.addGoal(1, new Goals.HurtByTarget(this.ai, EntityGuardian.class) {
 

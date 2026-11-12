@@ -201,6 +201,33 @@ public abstract class EntityModSkeleton extends EntityModMonster {
         reassessWeaponGoal();
     }
 
+    /**
+     * The skeletons' loot tables (parched, stray, bogged): 0 to 2 arrows and 0 to 2 bones (looting adding 0 to 1 a
+     * level), killed by a player 0 or 1 tipped arrow of a potion (looting adding, at most 1).
+     */
+    protected void dropSkeletonLoot(boolean recentlyHit, int looting, int tippedPotionDamage) {
+        java.util.Random r = this.rand;
+        int arrows = r.nextInt(3) + Math.round(looting * r.nextFloat());
+        if (arrows > 0) {
+            dropItem(Items.arrow, arrows);
+        }
+        int bones = r.nextInt(3) + Math.round(looting * r.nextFloat());
+        if (bones > 0) {
+            dropItem(Items.bone, bones);
+        }
+        if (recentlyHit) {
+            int tipped = Math.min(r.nextInt(2) + Math.round(looting * r.nextFloat()), 1);
+            ItemStack s = tipped > 0 ? com.futureold.item.ModItems.stack("tipped_arrow", tipped) : null;
+            if (s != null) {
+                s.setItemDamage(tippedPotionDamage);
+                entityDropItem(s, 0.0F);
+            }
+        }
+    }
+
+    @Override
+    protected void dropRareDrop(int superRare) {}
+
     // ------------------------------------------------------------------ sounds
 
     /** playStepSound: its step at 0.15. */

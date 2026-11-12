@@ -12,18 +12,22 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
+import com.futureold.entity.EntityDrowned;
 import com.futureold.entity.EntityModMonster;
 import com.futureold.entity.EntityModZombie;
 import com.futureold.item.ItemModArmor;
 import com.futureold.item.ItemSpear;
+import com.futureold.item.ItemTrident;
 
 /**
  * 26.3's renderers of the mod's zombies and skeletons (HuskRenderer, ParchedRenderer over AbstractZombieRenderer,
  * AbstractSkeletonRenderer, HumanoidMobRenderer) on 1.7.10's RenderBiped: the adult model (scaled, the husk's 1.0625)
  * or the baby's with its texture, adult armor on 1.7.10's armor layers (trims too), a baby's armor on 26.3's baby
  * armor model and textures (humanoid_baby: its material's, leather dyed under its overlay; no trims), a zombie shaking
- * while it converts, the held item where 1.7.10 puts it (a spear as 26.3's ItemInHandLayer with SpearAnimations), a
- * skeleton's hand a pixel outward (SkeletonModel.translateToHand).
+ * while it converts, the held item where 1.7.10 puts it (a spear as 26.3's ItemInHandLayer with SpearAnimations, a
+ * trident as its model: client/TridentRender), a skeleton's hand a pixel outward (SkeletonModel.translateToHand); an
+ * outer layer over the body (SkeletonClothingLayer: the stray's clothes, the bogged's; DrownedOuterLayer, the baby's
+ * its own), drawn with the body's pose; a swimming drowned tilted along its look (DrownedRenderer.setupRotations).
  */
 public class RenderModMonster extends RenderBiped {
 
@@ -36,6 +40,10 @@ public class RenderModMonster extends RenderBiped {
     private final ResourceLocation babyTexture;
     private final float adultScale;
     private final boolean skeleton;
+    private ModelHumanoid26 outerLayer;
+    private ModelHumanoid26 babyOuterLayer;
+    private ResourceLocation outerTexture;
+    private ResourceLocation babyOuterTexture;
 
     /** A renderer of an adult model (and a baby one, or null) with their textures (paths in the mod's assets). */
     public RenderModMonster(ModelHumanoid26 adult, ModelHumanoid26 baby, ModelHumanoid26.Kind kind, String texture,
@@ -56,6 +64,16 @@ public class RenderModMonster extends RenderBiped {
         this.adultScale = adultScale;
     }
 
+    /** An outer layer (its baby one, or null) over the body, with its textures (paths in the mod's assets). */
+    public RenderModMonster withOuterLayer(ModelHumanoid26 adult, ModelHumanoid26 baby, String texture,
+        String babyTexture) {
+        this.outerLayer = adult;
+        this.babyOuterLayer = baby;
+        this.outerTexture = new ResourceLocation(FutureOld.MOD_ID, texture);
+        this.babyOuterTexture = babyTexture == null ? null : new ResourceLocation(FutureOld.MOD_ID, babyTexture);
+        return this;
+    }
+
     private static boolean isBaby(Entity e) {
         return e instanceof EntityModZombie && ((EntityModZombie) e).isBaby();
     }
@@ -74,6 +92,12 @@ public class RenderModMonster extends RenderBiped {
             for (ModelHumanoid26 a : this.babyArmor) {
                 a.setState(m, partial);
             }
+            if (this.outerLayer != null) {
+                this.outerLayer.setState(m, partial);
+            }
+            if (this.babyOuterLayer != null) {
+                this.babyOuterLayer.setState(m, partial);
+            }
         }
         super.doRender(e, x, y, z, yaw, partial);
     }
@@ -91,13 +115,44 @@ public class RenderModMonster extends RenderBiped {
         }
     }
 
-    /** LivingEntityRenderer.setupRotations: a zombie converting shakes (AbstractZombieRenderer.isShaking). */
+    /**
+     * LivingEntityRenderer.setupRotations: a zombie converting shakes (AbstractZombieRenderer.isShaking); a swimming
+     * drowned tilts along its look (by swimAmount, -10 less its pitch, about its middle).
+     */
     @Override
     protected void rotateCorpse(EntityLivingBase e, float age, float yaw, float partial) {
         if (e instanceof EntityModZombie && ((EntityModZombie) e).isUnderWaterConverting()) {
             yaw += (float) (Math.cos(MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F);
         }
         super.rotateCorpse(e, age, yaw, partial);
+        if (e instanceof EntityDrowned) {
+            float swimAmount = ((EntityDrowned) e).getSwimAmount(partial);
+            if (swimAmount > 0.0F) {
+                float pitch = e.prevRotationPitch + (e.rotationPitch - e.prevRotationPitch) * partial;
+                float half = e.height / 2.0F;
+                GL11.glTranslatef(0.0F, half, 0.0F);
+                GL11.glRotatef(swimAmount * (-10.0F - pitch), 1.0F, 0.0F, 0.0F);
+                GL11.glTranslatef(0.0F, -half, 0.0F);
+            }
+        }
+    }
+
+    /** The body, then its outer layer in the same pose (RenderLayer.coloredCutoutModelCopyLayerRender). */
+    @Override
+    protected void renderModel(EntityLivingBase e, float limbSwing, float limbAmount, float age, float headYaw,
+        float headPitch, float scale) {
+        super.renderModel(e, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+        boolean baby = isBaby(e);
+        ModelHumanoid26 layer = baby ? this.babyOuterLayer : this.outerLayer;
+        ResourceLocation tex = baby ? this.babyOuterTexture : this.outerTexture;
+        if (layer == null || tex == null || e.isInvisible()) {
+            return;
+        }
+        layer.onGround = this.mainModel.onGround;
+        layer.isRiding = this.mainModel.isRiding;
+        layer.isChild = false;
+        bindTexture(tex);
+        layer.render(e, limbSwing, limbAmount, age, headYaw, headPitch, scale);
     }
 
     // ------------------------------------------------------------------ armor
@@ -173,11 +228,24 @@ public class RenderModMonster extends RenderBiped {
     protected void renderEquippedItems(EntityLiving e, float partial) {
         ItemStack held = e.getHeldItem();
         boolean spear = held != null && held.getItem() instanceof ItemSpear;
+        boolean trident = held != null && held.getItem() instanceof ItemTrident;
         float armX = this.modelBipedMain.bipedRightArm.rotationPointX;
         if (this.skeleton) {
             this.modelBipedMain.bipedRightArm.rotationPointX += 1.0F;
         }
-        if (spear) {
+        if (trident) {
+            e.setCurrentItemOrArmor(0, null);
+            try {
+                super.renderEquippedItems(e, partial);
+            } finally {
+                e.setCurrentItemOrArmor(0, held);
+            }
+            GL11.glPushMatrix();
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+            toHand(e);
+            TridentRender.inMobHand(held, e instanceof EntityModMonster && ((EntityModMonster) e).isUsingItem());
+            GL11.glPopMatrix();
+        } else if (spear) {
             // 1.7.10's hand without the spear (its head item), then the spear as 26.3 holds it
             e.setCurrentItemOrArmor(0, null);
             try {
@@ -190,6 +258,9 @@ public class RenderModMonster extends RenderBiped {
             super.renderEquippedItems(e, partial);
         }
         this.modelBipedMain.bipedRightArm.rotationPointX = armX;
+        if (e instanceof EntityDrowned && ((EntityDrowned) e).getOffhand() != null) {
+            renderOffhand(e, ((EntityDrowned) e).getOffhand());
+        }
     }
 
     /**
@@ -199,13 +270,9 @@ public class RenderModMonster extends RenderBiped {
     private void renderSpear(EntityLiving e, ItemStack stack, float partial) {
         ItemSpear spear = (ItemSpear) stack.getItem();
         ModelHumanoid26 model = (ModelHumanoid26) this.modelBipedMain;
-        boolean baby = isBaby(e);
         GL11.glPushMatrix();
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        model.bipedRightArm.postRender(0.0625F);
-        GL11.glRotatef(-90.0F, 1.0F, 0.0F, 0.0F);
-        GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
-        GL11.glTranslatef((baby ? 0.0F : 1.0F) / 16.0F, (baby ? 1.0F : 2.0F) / 16.0F, (baby ? -4.5F : -10.0F) / 16.0F);
+        toHand(e);
         float swing = model.onGround;
         float forward = spear.forwardMovement(stack);
         if (swing > 0.0F) {
@@ -234,6 +301,35 @@ public class RenderModMonster extends RenderBiped {
         SpearRender.display(SPEAR_THIRD_RIGHT, false);
         SpearRender.sprite(spear.inHandIcon(), stack.hasEffect(0));
         GL11.glPopMatrix();
+    }
+
+    /**
+     * The off hand's item (a drowned's nautilus shell; 1.7.10's mobs have none): 1.7.10's drawing of a held item in
+     * the right hand, mirrored onto the left arm (26.3's left hand is the right one mirrored).
+     */
+    private void renderOffhand(EntityLiving e, ItemStack stack) {
+        GL11.glPushMatrix();
+        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+        this.modelBipedMain.bipedLeftArm.postRender(0.0625F);
+        GL11.glTranslatef(0.0625F, 0.4375F, 0.0625F);
+        GL11.glScalef(-1.0F, 1.0F, 1.0F);
+        float s = 0.375F;
+        GL11.glTranslatef(0.25F, 0.1875F, -0.1875F);
+        GL11.glScalef(s, s, s);
+        GL11.glRotatef(60.0F, 0.0F, 0.0F, 1.0F);
+        GL11.glRotatef(-90.0F, 1.0F, 0.0F, 0.0F);
+        GL11.glRotatef(20.0F, 0.0F, 0.0F, 1.0F);
+        this.renderManager.itemRenderer.renderItem(e, stack, 0);
+        GL11.glPopMatrix();
+    }
+
+    /** ItemInHandLayer: from the right hand (translateToHand) into the item's space (a baby's offset less). */
+    private void toHand(EntityLiving e) {
+        boolean baby = isBaby(e);
+        this.modelBipedMain.bipedRightArm.postRender(0.0625F);
+        GL11.glRotatef(-90.0F, 1.0F, 0.0F, 0.0F);
+        GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
+        GL11.glTranslatef((baby ? 0.0F : 1.0F) / 16.0F, (baby ? 1.0F : 2.0F) / 16.0F, (baby ? -4.5F : -10.0F) / 16.0F);
     }
 
     /** spear_in_hand.json's thirdperson_righthand. */

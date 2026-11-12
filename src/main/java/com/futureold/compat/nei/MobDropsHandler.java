@@ -483,8 +483,13 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             for (int id = Item.getIdFromItem(Items.record_13); id <= Item.getIdFromItem(Items.record_wait); id++) {
                 discs.add(new ItemStack(Item.getItemById(id)));
             }
-            m.special(
-                oneOf(discs.toArray(new ItemStack[0])).when("skeleton_kill", lower(mobName(FutureOld.MOD_ID + ".parched"))));
+            // the skeletons tag: 1.7.10's skeleton and the mod's
+            StringBuilder others = new StringBuilder();
+            for (String k : new String[] { "parched", "stray", "bogged" }) {
+                others.append(others.length() == 0 ? "" : ", ")
+                    .append(lower(mobName(FutureOld.MOD_ID + "." + k)));
+            }
+            m.special(oneOf(discs.toArray(new ItemStack[0])).when("skeleton_kill", others.toString()));
         }
         if (e instanceof EntityGhast) {
             Drop d = new Drop(ItemModRecord.disc("tears")).when("own_fireball");
@@ -550,6 +555,16 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             }
             m.special(oneOf(carpets).when("worn"));
             m.special(new Drop(new ItemStack(Blocks.chest)).when("chested"));
+        }
+        if (e instanceof com.futureold.entity.EntityDrowned) {
+            // populateDefaultEquipmentSlots' trident or fishing rod, at 1.7.10's equipment drop chance (8.5%, +1% a
+            // level of looting, killed by a player); the nautilus shell of its off hand always (a guaranteed drop)
+            Drop held = oneOf(mod("trident"), new ItemStack(Items.fishing_rod)).when("held");
+            held.chance = 0.085D;
+            held.player = true;
+            held.looting = true;
+            m.special(held);
+            m.special(new Drop(mod("nautilus_shell")).when("held_offhand"));
         }
         if (e instanceof EntityHappyGhast) {
             String[] harnesses = new String[16];

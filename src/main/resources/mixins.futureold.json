@@ -10,6 +10,7 @@
   },
   "mixins": [
     "early.MixinBlockFence",
+    "early.MixinEnchantmentHelper",
     "early.MixinEntityArrow",
     "early.MixinItemBow",
     "early.MixinBlockJukebox",

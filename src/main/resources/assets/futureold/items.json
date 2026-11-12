@@ -766,6 +766,36 @@
    ]
   },
   {
+   "name": "bogged_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bogged_spawn_egg",
+     "tex": "bogged_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "drowned_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "drowned_spawn_egg",
+     "tex": "drowned_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "stray_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "stray_spawn_egg",
+     "tex": "stray_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1662,6 +1692,16 @@
      "meta": 0,
      "id": "spyglass",
      "tex": "spyglass"
+    }
+   ]
+  },
+  {
+   "name": "trident",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "trident",
+     "tex": "trident"
     }
    ]
   },

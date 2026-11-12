@@ -46,6 +46,13 @@ public class ModelHumanoid26 extends ModelBiped {
     public float useTicks;
     public float sinceKineticHit = 1000.0F;
     public boolean passenger;
+    /** DrownedRenderer.getArmPose: an aggressive drowned's trident raised (THROW_TRIDENT). */
+    public boolean throwTrident;
+    /** A drowned's swimAmount (DrownedModel.setupSwimAnimation). */
+    public float swimAmount;
+    public boolean sheared;
+    /** The bogged's mushrooms on the head (BoggedModel), hidden when it is sheared. */
+    protected ModelRenderer mushrooms;
 
     /** HumanoidModel.createMesh with a deformation (64 wide, the texture's height): the body and adult armor. */
     public ModelHumanoid26(Kind kind, float inflate, int textureHeight) {
@@ -103,6 +110,13 @@ public class ModelHumanoid26 extends ModelBiped {
         this.useTicks = this.usingItem ? e.clientUseTicks + partial : 0.0F;
         this.sinceKineticHit = e.ticksSinceKineticHit + partial;
         this.passenger = e.ridingEntity != null;
+        this.throwTrident = e instanceof com.futureold.entity.EntityDrowned && this.aggressive
+            && held != null
+            && held.getItem() instanceof com.futureold.item.ItemTrident;
+        this.swimAmount = e instanceof com.futureold.entity.EntityDrowned
+            ? ((com.futureold.entity.EntityDrowned) e).getSwimAmount(partial)
+            : 0.0F;
+        this.sheared = e instanceof com.futureold.entity.EntityBogged && ((com.futureold.entity.EntityBogged) e).isSheared();
         this.isChild = false;
     }
 
@@ -169,17 +183,52 @@ public class ModelHumanoid26 extends ModelBiped {
         if (this.kind == Kind.SKELETON) {
             skeletonAnim(age);
         }
+        if (this.swimAmount > 0.0F) {
+            drownedSwim(age, this.swimAmount);
+        }
+        if (this.mushrooms != null) {
+            this.mushrooms.showModel = !this.sheared;
+        }
         copy(head, this.bipedHeadwear);
     }
 
+    /** DrownedModel.setupSwimAnimation: the arms up over the head, waving, the legs kicking, the head straight. */
+    private void drownedSwim(float age, float swimAmount) {
+        ModelRenderer r = this.bipedRightArm, l = this.bipedLeftArm;
+        r.rotateAngleX = rotLerpRad(swimAmount, r.rotateAngleX, -PI * 4.0F / 5.0F)
+            + swimAmount * 0.35F * MathHelper.sin(0.1F * age);
+        l.rotateAngleX = rotLerpRad(swimAmount, l.rotateAngleX, -PI * 4.0F / 5.0F)
+            - swimAmount * 0.35F * MathHelper.sin(0.1F * age);
+        r.rotateAngleZ = rotLerpRad(swimAmount, r.rotateAngleZ, -0.15F);
+        l.rotateAngleZ = rotLerpRad(swimAmount, l.rotateAngleZ, 0.15F);
+        this.bipedLeftLeg.rotateAngleX -= swimAmount * 0.55F * MathHelper.sin(0.1F * age);
+        this.bipedRightLeg.rotateAngleX += swimAmount * 0.55F * MathHelper.sin(0.1F * age);
+        this.bipedHead.rotateAngleX = 0.0F;
+    }
+
+    /** Mth.rotLerpRad. */
+    private static float rotLerpRad(float a, float from, float to) {
+        float diff = to - from;
+        while (diff < -PI) {
+            diff += 2.0F * PI;
+        }
+        while (diff >= PI) {
+            diff -= 2.0F * PI;
+        }
+        return from + a * diff;
+    }
+
     private enum Pose {
-        EMPTY, BOW_AND_ARROW, SPEAR
+        EMPTY, BOW_AND_ARROW, SPEAR, THROW_TRIDENT
     }
 
     /** The main arm's pose: HumanoidMobRenderer's spear (or a stab), the skeleton's drawn bow, else empty. */
     private Pose rightPose() {
         if (this.spear != null) {
             return Pose.SPEAR;
+        }
+        if (this.throwTrident) {
+            return Pose.THROW_TRIDENT;
         }
         if (this.kind == Kind.SKELETON && this.aggressive && this.holdingBow) {
             return Pose.BOW_AND_ARROW;
@@ -205,6 +254,10 @@ public class ModelHumanoid26 extends ModelBiped {
                 break;
             case SPEAR:
                 spearHandUse(rightArm, head);
+                break;
+            case THROW_TRIDENT:
+                rightArm.rotateAngleX = rightArm.rotateAngleX * 0.5F - PI;
+                rightArm.rotateAngleY = 0.0F;
                 break;
         }
     }
@@ -245,7 +298,10 @@ public class ModelHumanoid26 extends ModelBiped {
         }
     }
 
-    /** AnimationUtils.animateZombieArms (not with a spear): raised, the higher when aggressive; a baby with an item keeps them down. */
+    /**
+     * AnimationUtils.animateZombieArms (not with a spear): raised, the higher when aggressive; a baby with an item
+     * keeps them down; an arm raising a trident keeps its pose.
+     */
     private void animateZombieArms() {
         if (this.spear != null) {
             return;
@@ -256,9 +312,11 @@ public class ModelHumanoid26 extends ModelBiped {
         float attackX = MathHelper.sin((1.0F - (1.0F - this.onGround) * (1.0F - this.onGround)) * PI);
         float xRot = armDrop + attackY * 1.2F - attackX * 0.4F;
         float yRot = 0.1F - attackY * 0.6F;
-        this.bipedRightArm.rotateAngleX = xRot;
-        this.bipedRightArm.rotateAngleY = raiseArms ? -yRot : yRot;
-        this.bipedRightArm.rotateAngleZ = 0.0F;
+        if (!this.throwTrident) {
+            this.bipedRightArm.rotateAngleX = xRot;
+            this.bipedRightArm.rotateAngleY = raiseArms ? -yRot : yRot;
+            this.bipedRightArm.rotateAngleZ = 0.0F;
+        }
         this.bipedLeftArm.rotateAngleX = xRot;
         this.bipedLeftArm.rotateAngleY = raiseArms ? yRot : -yRot;
         this.bipedLeftArm.rotateAngleZ = 0.0F;
@@ -443,11 +501,86 @@ public class ModelHumanoid26 extends ModelBiped {
         return m;
     }
 
+    /**
+     * SkeletonModel.createBodyLayer (the stray's, the bogged's under its mushrooms): HumanoidModel's head and body
+     * (64 x 32) with thin arms and legs, the left ones mirrored.
+     */
+    public static ModelHumanoid26 skeleton() {
+        ModelHumanoid26 m = new ModelHumanoid26(Kind.SKELETON, 32, true);
+        ModelBiped humanoid = new ModelBiped(0.0F, 0.0F, 64, 32);
+        m.bipedHead = humanoid.bipedHead;
+        m.bipedHeadwear = humanoid.bipedHeadwear;
+        m.bipedBody = humanoid.bipedBody;
+        m.bipedRightArm = part(m, 40, 16);
+        m.bipedRightArm.addBox(-1.0F, -2.0F, -1.0F, 2, 12, 2);
+        m.bipedRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
+        m.bipedLeftArm = part(m, 40, 16);
+        m.bipedLeftArm.mirror = true;
+        m.bipedLeftArm.addBox(-1.0F, -2.0F, -1.0F, 2, 12, 2);
+        m.bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
+        m.bipedRightLeg = part(m, 0, 16);
+        m.bipedRightLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 12, 2);
+        m.bipedRightLeg.setRotationPoint(-2.0F, 12.0F, 0.0F);
+        m.bipedLeftLeg = part(m, 0, 16);
+        m.bipedLeftLeg.mirror = true;
+        m.bipedLeftLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 12, 2);
+        m.bipedLeftLeg.setRotationPoint(2.0F, 12.0F, 0.0F);
+        m.rememberPose();
+        return m;
+    }
+
+    /** BoggedModel.createBodyLayer: the skeleton's, with six mushroom planes on the head (shown unless sheared). */
+    public static ModelHumanoid26 bogged() {
+        ModelHumanoid26 m = skeleton();
+        m.mushrooms = part(m, 0, 0);
+        m.bipedHead.addChild(m.mushrooms);
+        mushroom(m, 50, 16, -3.0F, 3.0F, -8.0F, 3.0F, 0.0F, PI / 4.0F, 0.0F);
+        mushroom(m, 50, 16, -3.0F, 3.0F, -8.0F, 3.0F, 0.0F, PI * 3.0F / 4.0F, 0.0F);
+        mushroom(m, 50, 22, -3.0F, -3.0F, -8.0F, -3.0F, 0.0F, PI / 4.0F, 0.0F);
+        mushroom(m, 50, 22, -3.0F, -3.0F, -8.0F, -3.0F, 0.0F, PI * 3.0F / 4.0F, 0.0F);
+        mushroom(m, 50, 28, -4.0F, -2.0F, -1.0F, 4.0F, -PI / 2.0F, 0.0F, PI / 4.0F);
+        mushroom(m, 50, 28, -4.0F, -2.0F, -1.0F, 4.0F, -PI / 2.0F, 0.0F, PI * 3.0F / 4.0F);
+        return m;
+    }
+
+    /** A mushroom plane of 6 x 4 (from y {@code top}) at its place and turn. */
+    private static void mushroom(ModelHumanoid26 m, int u, int v, float top, float x, float y, float z, float xRot,
+        float yRot, float zRot) {
+        ModelRenderer r = part(m, u, v);
+        r.addBox(-3.0F, top, 0.0F, 6, 4, 0);
+        r.setRotationPoint(x, y, z);
+        r.rotateAngleX = xRot;
+        r.rotateAngleY = yRot;
+        r.rotateAngleZ = zRot;
+        m.mushrooms.addChild(r);
+    }
+
+    /**
+     * DrownedModel.createBodyLayer: HumanoidModel's (64 x 64, its deformation: 0 or the outer layer's 0.25) with its
+     * own left arm and leg.
+     */
+    public static ModelHumanoid26 drowned(float g) {
+        ModelHumanoid26 m = new ModelHumanoid26(Kind.ZOMBIE, g, 64);
+        m.bipedLeftArm = part(m, 32, 48);
+        m.bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, g);
+        m.bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
+        m.bipedLeftLeg = part(m, 16, 48);
+        m.bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, g);
+        m.bipedLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
+        m.rememberPose();
+        return m;
+    }
+
     /** BabyZombieModel.createBodyLayer. */
     public static ModelHumanoid26 babyZombie() {
+        return babyZombie(0.0F);
+    }
+
+    /** BabyZombieModel.createBodyLayer of a deformation (the head keeps its own; BabyDrownedModel's outer 0.25). */
+    public static ModelHumanoid26 babyZombie(float g) {
         ModelHumanoid26 m = new ModelHumanoid26(Kind.ZOMBIE, 64, true);
         m.bipedBody = part(m, 16, 16);
-        m.bipedBody.addBox(-2.0F, -2.5F, -1.0F, 4, 5, 2);
+        m.bipedBody.addBox(-2.0F, -2.5F, -1.0F, 4, 5, 2, g);
         m.bipedBody.setRotationPoint(0.0F, 17.5F, 0.0F);
         m.bipedHead = part(m, 3, 3);
         m.bipedHead.addBox(-3.0F, -6.25F, -3.0F, 6, 6, 6);
@@ -457,16 +590,16 @@ public class ModelHumanoid26 extends ModelBiped {
         m.bipedHeadwear = part(m, 0, 0);
         m.bipedHeadwear.setRotationPoint(0.0F, 15.25F, 0.0F);
         m.bipedRightArm = part(m, 36, 16);
-        m.bipedRightArm.addBox(-1.0F, -0.5F, -1.0F, 2, 5, 2);
+        m.bipedRightArm.addBox(-1.0F, -0.5F, -1.0F, 2, 5, 2, g);
         m.bipedRightArm.setRotationPoint(-3.0F, 15.5F, 0.0F);
         m.bipedLeftArm = part(m, 28, 16);
-        m.bipedLeftArm.addBox(-1.0F, -0.5F, -1.0F, 2, 5, 2);
+        m.bipedLeftArm.addBox(-1.0F, -0.5F, -1.0F, 2, 5, 2, g);
         m.bipedLeftArm.setRotationPoint(3.0F, 15.5F, 0.0F);
         m.bipedRightLeg = part(m, 8, 16);
-        m.bipedRightLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 4, 2);
+        m.bipedRightLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 4, 2, g);
         m.bipedRightLeg.setRotationPoint(-1.0F, 20.0F, 0.0F);
         m.bipedLeftLeg = part(m, 0, 16);
-        m.bipedLeftLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 4, 2);
+        m.bipedLeftLeg.addBox(-1.0F, 0.0F, -1.0F, 2, 4, 2, g);
         m.bipedLeftLeg.setRotationPoint(1.0F, 20.0F, 0.0F);
         m.rememberPose();
         return m;
