@@ -893,6 +893,47 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         setPaddles(left, right);
     }
 
+    private long lastBumpLog;
+
+    /** Temporary: what stopped a ridden boat sideways (to find what a low ceiling hits). */
+    private void logBump(AxisAlignedBB before, double dx, double dz) {
+        if (this.worldObj.getTotalWorldTime() - this.lastBumpLog < 20L) {
+            return;
+        }
+        this.lastBumpLog = this.worldObj.getTotalWorldTime();
+        AxisAlignedBB swept = before.addCoord(dx, 0.0D, dz);
+        StringBuilder sb = new StringBuilder();
+        sb.append("[boat bump] boat y ").append(String.format("%.3f..%.3f", before.minY, before.maxY))
+            .append(" water ").append(String.format("%.3f", this.waterLevel)).append(" status ").append(this.status);
+        int x0 = MathHelper.floor_double(swept.minX), x1 = MathHelper.floor_double(swept.maxX);
+        int y0 = MathHelper.floor_double(swept.minY) - 1, y1 = MathHelper.floor_double(swept.maxY);
+        int z0 = MathHelper.floor_double(swept.minZ), z1 = MathHelper.floor_double(swept.maxZ);
+        for (int x = x0; x <= x1; x++) {
+            for (int y = y0; y <= y1; y++) {
+                for (int z = z0; z <= z1; z++) {
+                    List<AxisAlignedBB> boxes = new ArrayList<>();
+                    Block b = this.worldObj.getBlock(x, y, z);
+                    b.addCollisionBoxesToList(this.worldObj, x, y, z, swept, boxes, this);
+                    for (AxisAlignedBB bb : boxes) {
+                        sb.append(" | block ").append(Block.blockRegistry.getNameForObject(b)).append(':')
+                            .append(this.worldObj.getBlockMetadata(x, y, z)).append(" at ").append(x).append(',')
+                            .append(y).append(',').append(z)
+                            .append(String.format(" y %.3f..%.3f", bb.minY, bb.maxY));
+                    }
+                }
+            }
+        }
+        for (Object o : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, swept.expand(0.25D, 0.25D, 0.25D))) {
+            Entity e = (Entity) o;
+            AxisAlignedBB c = getCollisionBox(e);
+            if (c != null && c.intersectsWith(swept)) {
+                sb.append(" | entity ").append(e.getClass().getSimpleName())
+                    .append(String.format(" y %.3f..%.3f", c.minY, c.maxY));
+            }
+        }
+        FutureOld.LOGGER.info(sb.toString());
+    }
+
     /** The own player who rode this boat last tick (client): getting off puts it where the server will. */
     private Entity lastLocalRider;
 
@@ -956,9 +997,14 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             }
             floatBoat();
             control();
+            double wantX = this.motionX, wantZ = this.motionZ;
+            AxisAlignedBB before = this.boundingBox.copy();
             moveEntity(this.motionX, this.motionY, this.motionZ);
             if (this.worldObj.isRemote) {
                 com.futureold.network.SignNet.moveVehicle(this, paddle(0), paddle(1));
+                if (this.isCollidedHorizontally) {
+                    logBump(before, wantX, wantZ);
+                }
             }
         } else if (this.worldObj.isRemote) {
             lerp();
