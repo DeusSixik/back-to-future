@@ -176,6 +176,10 @@ public final class EffectParticles {
                         0.0D);
                 }
                 return true;
+            case com.futureold.entity.EntityPhantom.BITE:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.phantom.bite", 0.3F,
+                    random.nextFloat() * 0.1F + 0.9F, false);
+                return true;
             case com.futureold.entity.DragonFight.GROWL:
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.ender_dragon.growl", 64.0F,
                     0.8F + random.nextFloat() * 0.3F, false);

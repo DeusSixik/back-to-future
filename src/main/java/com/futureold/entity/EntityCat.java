@@ -436,6 +436,11 @@ public class EntityCat extends EntityModTamable {
 
     // ------------------------------------------------------------------ sounds
 
+    /** Cat.hiss: its set's hiss (a phantom swooping near). */
+    public void hiss() {
+        playSound(sound("hiss"), getSoundVolume(), getSoundPitch());
+    }
+
     /** The sound of the cat's set (CatSoundVariant: a baby's are the same for both). */
     private String sound(String name) {
         String set = isChild() ? "baby_cat" : isRoyal() ? "cat_royal" : "cat";

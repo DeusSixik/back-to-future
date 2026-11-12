@@ -80,6 +80,10 @@
   {
    "item": "minecraft:string:0",
    "weight": 10
+  },
+  {
+   "item": "futureold:material:59",
+   "weight": 2
   }
  ]
 }

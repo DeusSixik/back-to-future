@@ -312,6 +312,7 @@ public class ClientProxy extends CommonProxy {
             .register(darkness);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityShulker.class, new RenderShulker());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityEndermite.class, new RenderEndermite());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.item.EntityEnderCrystal.class, new RenderEndCrystal());
         RenderingRegistry

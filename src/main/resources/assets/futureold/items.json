@@ -144,6 +144,11 @@
      "tex": "bordure_indented_banner_pattern"
     },
     {
+     "meta": 59,
+     "id": "phantom_membrane",
+     "tex": "phantom_membrane"
+    },
+    {
      "meta": 31,
      "id": "shulker_shell",
      "tex": "shulker_shell"
@@ -567,6 +572,16 @@
      "meta": 0,
      "id": "endermite_spawn_egg",
      "tex": "endermite_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "phantom_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "phantom_spawn_egg",
+     "tex": "phantom_spawn_egg"
     }
    ]
   },

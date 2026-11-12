@@ -131,6 +131,12 @@ public class FutureOld {
         com.futureold.entity.EntityDragonFireball.register(this);
         com.futureold.entity.EntityShulker.register(this);
         com.futureold.entity.EntityEndermite.register(this);
+        com.futureold.entity.EntityPhantom.register(this);
+        com.futureold.entity.PhantomSpawner phantoms = new com.futureold.entity.PhantomSpawner();
+        MinecraftForge.EVENT_BUS.register(phantoms);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(phantoms);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.DragonFight.Ticker());
