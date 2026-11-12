@@ -124,11 +124,20 @@ public abstract class EntityModMonster extends EntityMob
             stopUsingItem();
             return;
         }
+        tickUse(held, this.useTicks);
         this.useTicks++;
         if (held.getItem() instanceof ItemSpear
             && Spears.mobCharge(this, held, (ItemSpear) held.getItem(), this.useTicks)) {
             this.worldObj.setEntityState(this, EVENT_KINETIC_HIT);
         }
+    }
+
+    /** LivingEntity.updateUsingItem's onUseTick of another item than a spear (the ticks it has been used). */
+    protected void tickUse(ItemStack held, int ticksUsed) {}
+
+    /** Whether its item use ticks before its AI (LivingEntity.tick's order; the piglin's crossbow needs it). */
+    protected boolean useTickBeforeAi() {
+        return false;
     }
 
     @Override
@@ -157,6 +166,9 @@ public abstract class EntityModMonster extends EntityMob
     @Override
     public void onLivingUpdate() {
         boolean canPickUp = canPickUpLoot();
+        if (!this.worldObj.isRemote && useTickBeforeAi()) {
+            tickItemUse();
+        }
         setCanPickUpLoot(false);
         super.onLivingUpdate();
         setCanPickUpLoot(canPickUp);
@@ -168,7 +180,9 @@ public abstract class EntityModMonster extends EntityMob
             this.ticksSinceKineticHit++;
         } else {
             Monsters.pickUpLoot(this, this);
-            tickItemUse();
+            if (!useTickBeforeAi()) {
+                tickItemUse();
+            }
         }
     }
 

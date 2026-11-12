@@ -55,7 +55,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * anchor). Its loot: 2 to 4 porkchops (cooked when it burns or its killer's weapon smelts loot), 0 to 1 leather, each
  * 0 to 1 more a level of looting; not from babies.
  * <p>
- * 1.7.10's ways: no piglins (see {@link HoglinAi}), so nothing hunts it and "CannotBeHunted" is only kept; the
+ * Piglins hunt adults that may be hunted (not "CannotBeHunted"); a baby piglin may ride a baby one (its riders sit at
+ * 1.49375, a baby's at its top: EntityType.passengerAttachments). 1.7.10's ways: the
  * respawn anchor is not in the mod; it spawns in 26.3's crimson forest only, which 1.7.10's Nether is not (hoglins.json
  * holds no 1.7.10 biome; Reverworld 2's crimson forest would add its spawns). The wiki's "does not attack the player
  * holding its lead" is not in 26.3's code (the lead only keeps it near).
@@ -164,6 +165,12 @@ public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, B
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(16.0D);
         getAttributeMap().registerAttribute(SharedMonsterAttributes.attackDamage);
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(6.0D);
+    }
+
+    /** passengerAttachments: 1.49375 up (a baby's BABY_DIMENSIONS have none: its top, 0.85). */
+    @Override
+    public double getMountedYOffset() {
+        return isChild() ? BABY_HEIGHT : 1.49375D;
     }
 
     /** BABY_DIMENSIONS: 0.75 by 0.85 (26.3's own, not half of it). */

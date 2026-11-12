@@ -66,7 +66,9 @@
     "early.MixinEntityItem",
     "early.MixinBlockFire",
     "early.MixinBlockCactus",
-    "early.MixinEntityCreature"
+    "early.MixinEntityCreature",
+    "early.MixinBlockSoulSand",
+    "early.MixinBlockEnderChest"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

@@ -25,6 +25,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.block.ModBlocks;
 import com.futureold.entity.ManhattanBox;
+import com.futureold.entity.Monsters;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MobAi;
@@ -1403,6 +1404,9 @@ public final class Behaviors {
                 Brain<?> brain = Brain.of(body);
                 EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
                     .get();
+                if (body instanceof NonMeleeWeaponUser && ((NonMeleeWeaponUser) body).isHoldingUsableNonMeleeWeapon()) {
+                    return false;
+                }
                 if (!Goals.isWithinMeleeAttackRange(body, target) || !brain.getMemory(
                     Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
                     .get()
@@ -1449,7 +1453,7 @@ public final class Behaviors {
                 Brain<?> brain = Brain.of(body);
                 EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
                     .get();
-                if (entityIsVisible(brain, target) && Goals.isWithinMeleeAttackRange(body, target)) {
+                if (entityIsVisible(brain, target) && isWithinAttackRange(body, target, 1)) {
                     brain.eraseMemory(Memory.WALK_TARGET);
                 } else {
                     brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
@@ -1882,5 +1886,1022 @@ public final class Behaviors {
                 nextOkStartTime[0] = timestamp + 40L;
                 return true;
             });
+    }
+
+    // ------------------------------------------------------------------ the piglins' (PiglinAi, PiglinBruteAi)
+
+    /** A mob of its own Mob.canUseNonMeleeWeapon: whether it holds one in either hand (MeleeAttack skips it then). */
+    public interface NonMeleeWeaponUser {
+
+        boolean isHoldingUsableNonMeleeWeapon();
+
+        /** The main hand's weapon is a crossbow it may use (BehaviorUtils.isWithinAttackRange's ProjectileWeaponItem). */
+        boolean usesProjectileWeaponInMainHand();
+    }
+
+    /**
+     * BehaviorUtils.isWithinAttackRange: with a crossbow it may use, nearer than its range (8) less the margin; else
+     * within melee reach.
+     */
+    public static boolean isWithinAttackRange(EntityCreature body, EntityLivingBase target, int margin) {
+        if (body instanceof NonMeleeWeaponUser && ((NonMeleeWeaponUser) body).usesProjectileWeaponInMainHand()) {
+            double max = com.futureold.item.Crossbows.DEFAULT_RANGE - margin;
+            return distSqrFeet(body, target) < max * max;
+        }
+        return Goals.isWithinMeleeAttackRange(body, target);
+    }
+
+    /** BehaviorUtils.canSee: among the living it sees. */
+    public static boolean canSee(EntityCreature body, EntityLivingBase target) {
+        return entityIsVisible(Brain.of(body), target);
+    }
+
+    /** Entity.closerThan: its feet nearer to the other's than the distance. */
+    public static boolean closerThan(net.minecraft.entity.Entity a, net.minecraft.entity.Entity b, double distance) {
+        double dx = a.posX - b.posX;
+        double dy = a.boundingBox.minY - b.boundingBox.minY;
+        double dz = a.posZ - b.posZ;
+        return dx * dx + dy * dy + dz * dz < distance * distance;
+    }
+
+    /** LivingEntity.isDeadOrDying. */
+    public static boolean isDeadOrDying(EntityLivingBase e) {
+        return e.getHealth() <= 0.0F;
+    }
+
+    /** GameRules.FORGIVE_DEAD_PLAYERS (26.3's default on; 1.7.10 has no such rule unless one sets it). */
+    public static boolean forgiveDeadPlayers(World level) {
+        net.minecraft.world.GameRules rules = level.getGameRules();
+        return !rules.hasRule("forgiveDeadPlayers") || rules.getGameRuleBooleanValue("forgiveDeadPlayers");
+    }
+
+    /** GameRules.UNIVERSAL_ANGER (26.3's default off). */
+    public static boolean universalAnger(World level) {
+        return level.getGameRules()
+            .getGameRuleBooleanValue("universalAnger");
+    }
+
+    /** The living ones each brain's ANGRY_AT named last, and when a name was not found (searched again 20 ticks on). */
+    private static final Map<EntityCreature, EntityLivingBase> UUID_CACHE = new java.util.WeakHashMap<>();
+    private static final Map<EntityCreature, long[]> UUID_MISS = new java.util.WeakHashMap<>();
+
+    /**
+     * BehaviorUtils.getLivingEntityFromUUIDMemory: the living one the memory names in its world (ServerLevel.getEntity:
+     * cached; 1.7.10 has no index by UUID, so a name not found is looked for again only every 20 ticks).
+     */
+    public static Optional<EntityLivingBase> livingFromUuidMemory(EntityCreature body, Memory<java.util.UUID> memory) {
+        Optional<java.util.UUID> id = Brain.of(body)
+            .getMemory(memory);
+        if (!id.isPresent()) {
+            UUID_CACHE.remove(body);
+            return Optional.empty();
+        }
+        EntityLivingBase cached = UUID_CACHE.get(body);
+        if (cached != null && !cached.isDead && cached.worldObj == body.worldObj && cached.getUniqueID()
+            .equals(id.get())) {
+            return Optional.of(cached);
+        }
+        UUID_CACHE.remove(body);
+        long now = body.worldObj.getTotalWorldTime();
+        long[] miss = UUID_MISS.get(body);
+        int hash = id.get()
+            .hashCode();
+        if (miss != null && miss[0] == hash && now - miss[1] < 20L) {
+            return Optional.empty();
+        }
+        for (Object o : body.worldObj.loadedEntityList) {
+            if (o instanceof EntityLivingBase && !((EntityLivingBase) o).isDead && id.get()
+                .equals(((EntityLivingBase) o).getUniqueID())) {
+                UUID_CACHE.put(body, (EntityLivingBase) o);
+                UUID_MISS.remove(body);
+                return Optional.of((EntityLivingBase) o);
+            }
+        }
+        UUID_MISS.put(body, new long[] { hash, now });
+        return Optional.empty();
+    }
+
+    /**
+     * BehaviorUtils.throwItem: an item from 0.3 under its eyes toward a place (its direction 0.3 long on each axis),
+     * thrown by it, with the usual pickup delay.
+     */
+    public static void throwItem(EntityLivingBase thrower, net.minecraft.item.ItemStack item, Vec3 targetPos) {
+        if (item == null || item.stackSize <= 0) {
+            return;
+        }
+        double yHandPos = thrower.boundingBox.minY + thrower.getEyeHeight() - 0.3F;
+        net.minecraft.entity.item.EntityItem itemEntity = new net.minecraft.entity.item.EntityItem(
+            thrower.worldObj,
+            thrower.posX,
+            yHandPos,
+            thrower.posZ,
+            item);
+        itemEntity.func_145799_b(thrower.getCommandSenderName());
+        double dx = targetPos.xCoord - thrower.posX;
+        double dy = targetPos.yCoord - thrower.boundingBox.minY;
+        double dz = targetPos.zCoord - thrower.posZ;
+        double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (len < 1.0E-5D) {
+            dx = dy = dz = 0.0D;
+        } else {
+            dx /= len;
+            dy /= len;
+            dz /= len;
+        }
+        itemEntity.motionX = dx * 0.3F;
+        itemEntity.motionY = dy * 0.3F;
+        itemEntity.motionZ = dz * 0.3F;
+        itemEntity.delayBeforeCanPickup = 10;
+        thrower.worldObj.spawnEntityInWorld(itemEntity);
+    }
+
+    /**
+     * InteractWithDoor: on a path under way, each new node (else 20 ticks of the same one) it opens the mob door
+     * (mob_interactable_doors: wooden and copper doors) it comes from and the one it goes to, remembering them to close,
+     * then closes those it opened or passed that are not where it is, unless too far (3), gone, shut already or
+     * another of its kind within 2 goes through.
+     */
+    public static <E extends EntityCreature> OneShot<E> interactWithDoor() {
+        Object[] lastCheckedNode = { null };
+        int[] remainingCooldown = { 0 };
+        return OneShot.create(
+            mem(Memory.PATH, PRESENT, Memory.DOORS_TO_CLOSE, REGISTERED, Memory.NEAREST_LIVING_ENTITIES, REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                com.futureold.entity.ai.Path path = brain.getMemory(Memory.PATH)
+                    .get();
+                if (path.notStarted() || path.isDone()) {
+                    return false;
+                }
+                if (java.util.Objects.equals(lastCheckedNode[0], path.getNextNode())) {
+                    remainingCooldown[0] = 20;
+                } else if (--remainingCooldown[0] > 0) {
+                    return false;
+                }
+                lastCheckedNode[0] = path.getNextNode();
+                com.futureold.entity.ai.Node fromNode = path.getPreviousNode();
+                com.futureold.entity.ai.Node toNode = path.getNextNode();
+                Optional<java.util.Set<List<Integer>>> doors = brain.getMemory(Memory.DOORS_TO_CLOSE);
+                if (Monsters.isMobDoor(level, fromNode.x, fromNode.y, fromNode.z)) {
+                    if (!Monsters.isDoorOpen(level, fromNode.x, fromNode.y, fromNode.z)) {
+                        Monsters.setDoorOpen(body, level, fromNode.x, fromNode.y, fromNode.z, true);
+                    }
+                    doors = rememberDoorToClose(brain, doors, level, fromNode.x, fromNode.y, fromNode.z);
+                }
+                if (Monsters.isMobDoor(level, toNode.x, toNode.y, toNode.z)
+                    && !Monsters.isDoorOpen(level, toNode.x, toNode.y, toNode.z)) {
+                    Monsters.setDoorOpen(body, level, toNode.x, toNode.y, toNode.z, true);
+                    doors = rememberDoorToClose(brain, doors, level, toNode.x, toNode.y, toNode.z);
+                }
+                if (doors.isPresent()) {
+                    closeDoorsThatIHaveOpenedOrPassedThrough(
+                        level,
+                        body,
+                        fromNode,
+                        toNode,
+                        doors.get(),
+                        brain.getMemory(Memory.NEAREST_LIVING_ENTITIES));
+                }
+                return true;
+            });
+    }
+
+    private static Optional<java.util.Set<List<Integer>>> rememberDoorToClose(Brain<?> brain,
+        Optional<java.util.Set<List<Integer>>> doors, World level, int x, int y, int z) {
+        List<Integer> door = java.util.Arrays.asList(level.provider.dimensionId, x, y, z);
+        if (doors.isPresent()) {
+            doors.get()
+                .add(door);
+            return doors;
+        }
+        java.util.Set<List<Integer>> set = new java.util.HashSet<>();
+        set.add(door);
+        brain.setMemory(Memory.DOORS_TO_CLOSE, set);
+        return Optional.of(set);
+    }
+
+    private static void closeDoorsThatIHaveOpenedOrPassedThrough(World level, EntityCreature body,
+        com.futureold.entity.ai.Node movingFromNode, com.futureold.entity.ai.Node movingToNode,
+        java.util.Set<List<Integer>> doors, Optional<List<EntityLivingBase>> nearestEntities) {
+        java.util.Iterator<List<Integer>> it = doors.iterator();
+        while (it.hasNext()) {
+            List<Integer> d = it.next();
+            int x = d.get(1), y = d.get(2), z = d.get(3);
+            if (isNode(movingFromNode, x, y, z) || isNode(movingToNode, x, y, z)) {
+                continue;
+            }
+            double cx = x + 0.5D - body.posX, cy = y + 0.5D - body.boundingBox.minY, cz = z + 0.5D - body.posZ;
+            if (d.get(0) != level.provider.dimensionId || !(cx * cx + cy * cy + cz * cz < 9.0D)) {
+                it.remove();
+            } else if (!Monsters.isMobDoor(level, x, y, z) || !Monsters.isDoorOpen(level, x, y, z)) {
+                it.remove();
+            } else if (areOtherMobsComingThroughDoor(body, x, y, z, nearestEntities)) {
+                it.remove();
+            } else {
+                Monsters.setDoorOpen(body, level, x, y, z, false);
+                it.remove();
+            }
+        }
+    }
+
+    private static boolean isNode(com.futureold.entity.ai.Node n, int x, int y, int z) {
+        return n != null && n.x == x && n.y == y && n.z == z;
+    }
+
+    private static boolean areOtherMobsComingThroughDoor(EntityCreature body, int x, int y, int z,
+        Optional<List<EntityLivingBase>> nearestEntities) {
+        if (!nearestEntities.isPresent()) {
+            return false;
+        }
+        for (EntityLivingBase other : nearestEntities.get()) {
+            if (other.getClass() != body.getClass() || !(other instanceof BrainMob)) {
+                continue;
+            }
+            double cx = x + 0.5D - other.posX, cy = y + 0.5D - other.boundingBox.minY, cz = z + 0.5D - other.posZ;
+            if (!(cx * cx + cy * cy + cz * cz < 4.0D)) {
+                continue;
+            }
+            Optional<com.futureold.entity.ai.Path> path = Brain.of((EntityCreature) other)
+                .getMemory(Memory.PATH);
+            if (!path.isPresent() || path.get()
+                .isDone()) {
+                continue;
+            }
+            com.futureold.entity.ai.Node from = path.get()
+                .getPreviousNode();
+            if (from == null) {
+                continue;
+            }
+            if (isNode(from, x, y, z) || isNode(
+                path.get()
+                    .getNextNode(),
+                x,
+                y,
+                z)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** CopyMemoryWithExpiry: when the test holds, the one memory copied into the other (absent) for a while. */
+    public static <E extends EntityCreature, T> OneShot<E> copyMemoryWithExpiry(Predicate<E> copyIfTrue,
+        Memory<? extends T> sourceMemory, Memory<T> targetMemory, int minDuration, int maxDuration) {
+        return OneShot.create(mem(sourceMemory, PRESENT, targetMemory, ABSENT), (OneShot.Trigger<E>) (level, body, t) -> {
+            if (!copyIfTrue.test(body)) {
+                return false;
+            }
+            Brain<?> brain = Brain.of(body);
+            T value = brain.getMemory(sourceMemory)
+                .get();
+            brain.setMemoryWithExpiry(targetMemory, value, sample(level.rand, minDuration, maxDuration));
+            return true;
+        });
+    }
+
+    /**
+     * StartCelebratingIfTargetDead: its attack target dead, it celebrates where it died (dancing too if it wants) for
+     * the time, and forgets its target and anger (a player's only if dead players are forgiven).
+     */
+    public static <E extends EntityCreature> OneShot<E> startCelebratingIfTargetDead(int celebrateDuration,
+        java.util.function.BiPredicate<E, EntityLivingBase> dancePredicate) {
+        return OneShot.create(
+            mem(
+                Memory.ATTACK_TARGET,
+                PRESENT,
+                Memory.ANGRY_AT,
+                REGISTERED,
+                Memory.CELEBRATE_LOCATION,
+                ABSENT,
+                Memory.DANCING,
+                REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                    .get();
+                if (!isDeadOrDying(target)) {
+                    return false;
+                }
+                if (dancePredicate.test(body, target)) {
+                    brain.setMemoryWithExpiry(Memory.DANCING, Boolean.TRUE, celebrateDuration);
+                }
+                brain.setMemoryWithExpiry(
+                    Memory.CELEBRATE_LOCATION,
+                    new int[] { MathHelper.floor_double(target.posX), MathHelper.floor_double(target.boundingBox.minY),
+                        MathHelper.floor_double(target.posZ) },
+                    celebrateDuration);
+                if (!(target instanceof net.minecraft.entity.player.EntityPlayer) || forgiveDeadPlayers(level)) {
+                    brain.eraseMemory(Memory.ATTACK_TARGET);
+                    brain.eraseMemory(Memory.ANGRY_AT);
+                }
+                return true;
+            });
+    }
+
+    /** StopBeingAngryIfTargetDead: the one it is angry at dead (a player only if forgiven), the anger is forgotten. */
+    public static <E extends EntityCreature> OneShot<E> stopBeingAngryIfTargetDead() {
+        return OneShot.create(mem(Memory.ANGRY_AT, PRESENT), (OneShot.Trigger<E>) (level, body, timestamp) -> {
+            Optional<EntityLivingBase> angerTarget = livingFromUuidMemory(body, Memory.ANGRY_AT);
+            if (angerTarget.isPresent() && isDeadOrDying(angerTarget.get())
+                && (!(angerTarget.get() instanceof net.minecraft.entity.player.EntityPlayer)
+                    || forgiveDeadPlayers(level))) {
+                Brain.of(body)
+                    .eraseMemory(Memory.ANGRY_AT);
+            }
+            return true;
+        });
+    }
+
+    /**
+     * GoToWantedItem: when the test holds and no pickup cooldown, it walks (interrupting a walk if asked) to the wanted
+     * item it sees within the distance, if it may pick up loot, looking at it.
+     */
+    public static <E extends EntityCreature> OneShot<E> goToWantedItem(Predicate<E> predicate, float speedModifier,
+        boolean interruptOngoingWalk, int maxDistToWalk) {
+        return OneShot.create(
+            mem(
+                Memory.LOOK_TARGET,
+                REGISTERED,
+                Memory.WALK_TARGET,
+                interruptOngoingWalk ? REGISTERED : ABSENT,
+                Memory.NEAREST_VISIBLE_WANTED_ITEM,
+                PRESENT,
+                Memory.ITEM_PICKUP_COOLDOWN_TICKS,
+                REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                net.minecraft.entity.item.EntityItem item = brain.getMemory(Memory.NEAREST_VISIBLE_WANTED_ITEM)
+                    .get();
+                if (!brain.hasMemoryValue(Memory.ITEM_PICKUP_COOLDOWN_TICKS) && predicate.test(body)
+                    && closerThan(item, body, maxDistToWalk)
+                    && body.canPickUpLoot()) {
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(item, true));
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(new PositionTracker.EntityTracker(item, false), speedModifier, 0));
+                    return true;
+                }
+                return false;
+            });
+    }
+
+    /** SetLookAndInteract: the nearest seen one of the kind within the range is its interaction target, looked at. */
+    public static <E extends EntityCreature> OneShot<E> setLookAndInteract(Predicate<EntityLivingBase> type,
+        int interactionRange) {
+        int rangeSqr = interactionRange * interactionRange;
+        return OneShot.create(
+            mem(Memory.LOOK_TARGET, REGISTERED, Memory.INTERACTION_TARGET, ABSENT, Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                Optional<EntityLivingBase> closest = brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                    .get()
+                    .findClosest(e -> e.getDistanceSqToEntity(body) <= rangeSqr && type.test(e));
+                if (!closest.isPresent()) {
+                    return false;
+                }
+                brain.setMemory(Memory.INTERACTION_TARGET, closest.get());
+                brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(closest.get(), true));
+                return true;
+            });
+    }
+
+    /**
+     * InteractWith.of: one of the kind among those it sees, the nearest within the range is its interaction target,
+     * looked at and walked to (to within the stop distance).
+     */
+    public static <E extends EntityCreature> OneShot<E> interactWith(Predicate<EntityLivingBase> type,
+        int interactionRange, float speedModifier, int stopDistance) {
+        int rangeSqr = interactionRange * interactionRange;
+        return OneShot.create(
+            mem(
+                Memory.INTERACTION_TARGET,
+                REGISTERED,
+                Memory.LOOK_TARGET,
+                REGISTERED,
+                Memory.WALK_TARGET,
+                ABSENT,
+                Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                NearestVisibleLivingEntities entities = brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                    .get();
+                if (!entities.findClosest(type)
+                    .isPresent()) {
+                    return false;
+                }
+                Optional<EntityLivingBase> closest = entities
+                    .findClosest(mob -> mob.getDistanceSqToEntity(body) <= rangeSqr && type.test(mob));
+                if (closest.isPresent()) {
+                    EntityLivingBase mob = closest.get();
+                    brain.setMemory(Memory.INTERACTION_TARGET, mob);
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(mob, true));
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(new PositionTracker.EntityTracker(mob, false), speedModifier, stopDistance));
+                }
+                return true;
+            });
+    }
+
+    /**
+     * BackUpIfTooClose: a target it sees nearer than the distance makes it strafe back from it (no walk target),
+     * looking at it, its body turned to its head.
+     */
+    public static <E extends EntityCreature> OneShot<E> backUpIfTooClose(int tooCloseDistance, float strafeSpeed) {
+        return OneShot.create(
+            mem(
+                Memory.WALK_TARGET,
+                ABSENT,
+                Memory.LOOK_TARGET,
+                REGISTERED,
+                Memory.ATTACK_TARGET,
+                PRESENT,
+                Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                    .get();
+                if (closerThan(target, body, tooCloseDistance) && brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                    .get()
+                    .contains(target)) {
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+                    ai(body).moveControl.strafe(-strafeSpeed, 0.0F);
+                    body.rotationYaw = body.rotationYawHead;
+                    return true;
+                }
+                return false;
+            });
+    }
+
+    /** Mount: not riding, it walks to its ride target (to within 1), and within 1 of it gets on. */
+    public static <E extends EntityCreature> OneShot<E> mount(float speedModifier) {
+        return OneShot.create(
+            mem(Memory.LOOK_TARGET, REGISTERED, Memory.WALK_TARGET, ABSENT, Memory.RIDE_TARGET, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                if (body.ridingEntity != null) {
+                    return false;
+                }
+                Brain<?> brain = Brain.of(body);
+                net.minecraft.entity.Entity ridable = brain.getMemory(Memory.RIDE_TARGET)
+                    .get();
+                if (closerThan(ridable, body, 1.0D)) {
+                    if (body instanceof Rider) {
+                        ((Rider) body).startRiding(ridable);
+                    } else {
+                        body.mountEntity(ridable);
+                    }
+                } else {
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(ridable, true));
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(new PositionTracker.EntityTracker(ridable, false), speedModifier, 1));
+                }
+                return true;
+            });
+    }
+
+    /** A mob of its own Entity.startRiding (the piglin's goes up a stack of riders). */
+    public interface Rider {
+
+        void startRiding(net.minecraft.entity.Entity vehicle);
+    }
+
+    /**
+     * DismountOrSkipMounting: what it rides (or would) gone, too far (the distance), elsewhere, or one it does not want
+     * to ride makes it get off and forget its ride target.
+     */
+    public static <E extends EntityCreature> OneShot<E> dismountOrSkipMounting(int maxWalkDistToRideTarget,
+        java.util.function.BiPredicate<E, net.minecraft.entity.Entity> dontRideIf) {
+        return OneShot.create(mem(Memory.RIDE_TARGET, REGISTERED), (OneShot.Trigger<E>) (level, body, timestamp) -> {
+            Brain<?> brain = Brain.of(body);
+            net.minecraft.entity.Entity currentVehicle = body.ridingEntity;
+            net.minecraft.entity.Entity targetVehicle = brain.getMemory(Memory.RIDE_TARGET)
+                .orElse(null);
+            if (currentVehicle == null && targetVehicle == null) {
+                return false;
+            }
+            net.minecraft.entity.Entity vehicle = currentVehicle == null ? targetVehicle : currentVehicle;
+            boolean valid = vehicle.isEntityAlive() && closerThan(vehicle, body, maxWalkDistToRideTarget)
+                && vehicle.worldObj == body.worldObj;
+            if (valid && !dontRideIf.test(body, vehicle)) {
+                return false;
+            }
+            if (body.ridingEntity != null) {
+                body.mountEntity(null);
+            }
+            brain.eraseMemory(Memory.RIDE_TARGET);
+            return true;
+        });
+    }
+
+    /**
+     * TriggerGate.triggerOneShuffled: the triggers shuffled by weight (ShufflingList), the first that fires (each with
+     * its memories' terms, as BehaviorBuilder's triggers check them); always done.
+     */
+    @SafeVarargs
+    public static <E extends EntityCreature> OneShot<E> triggerOneShuffled(Object... triggersAndWeights) {
+        Random random = new Random();
+        @SuppressWarnings("unchecked")
+        OneShot<? super E>[] triggers = new OneShot[triggersAndWeights.length / 2];
+        int[] weights = new int[triggers.length];
+        for (int i = 0; i < triggers.length; i++) {
+            @SuppressWarnings("unchecked")
+            OneShot<? super E> t = (OneShot<? super E>) triggersAndWeights[i * 2];
+            triggers[i] = t;
+            weights[i] = (Integer) triggersAndWeights[i * 2 + 1];
+        }
+        return OneShot.create(Collections.emptyMap(), (OneShot.Trigger<E>) (level, body, timestamp) -> {
+            double[] keys = new double[triggers.length];
+            Integer[] order = new Integer[triggers.length];
+            for (int i = 0; i < triggers.length; i++) {
+                keys[i] = -Math.pow(random.nextFloat(), 1.0F / weights[i]);
+                order[i] = i;
+            }
+            java.util.Arrays.sort(order, (a, b) -> Double.compare(keys[a], keys[b]));
+            for (int i : order) {
+                @SuppressWarnings("unchecked")
+                OneShot<E> t = (OneShot<E>) triggers[i];
+                if (t.checkAndTrigger(level, body, timestamp)) {
+                    break;
+                }
+            }
+            return true;
+        });
+    }
+
+    /**
+     * StrollToPoi: within the distance of its place (in its world), every 80 ticks it walks back to it (to within the
+     * close distance); while it waits it is done.
+     */
+    public static <E extends EntityCreature> OneShot<E> strollToPoi(Memory<int[]> memoryType, float speedModifier,
+        int closeEnoughDist, int maxDistanceFromPoi) {
+        long[] nextOkStartTime = { 0L };
+        return OneShot.create(
+            mem(Memory.WALK_TARGET, REGISTERED, memoryType, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                int[] pos = brain.getMemory(memoryType)
+                    .get();
+                if (level.provider.dimensionId != pos[0] || !closerToCenter(pos, body, maxDistanceFromPoi)) {
+                    return false;
+                }
+                if (timestamp <= nextOkStartTime[0]) {
+                    return true;
+                }
+                brain.setMemory(
+                    Memory.WALK_TARGET,
+                    new WalkTarget(new PositionTracker.BlockPosTracker(pos[1], pos[2], pos[3]), speedModifier,
+                        closeEnoughDist));
+                nextOkStartTime[0] = timestamp + 80L;
+                return true;
+            });
+    }
+
+    /**
+     * StrollAroundPoi: within the distance of its place (in its world), every 180 ticks it strolls to a random place on
+     * land within 8 (6 up and down), or stops walking if there is none.
+     */
+    public static <E extends EntityCreature> OneShot<E> strollAroundPoi(Memory<int[]> memoryType, float speedModifier,
+        int maxDistanceFromPoi) {
+        long[] nextOkStartTime = { 0L };
+        return OneShot.create(
+            mem(Memory.WALK_TARGET, REGISTERED, memoryType, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                int[] pos = brain.getMemory(memoryType)
+                    .get();
+                if (level.provider.dimensionId != pos[0] || !closerToCenter(pos, body, maxDistanceFromPoi)) {
+                    return false;
+                }
+                if (timestamp <= nextOkStartTime[0]) {
+                    return true;
+                }
+                Vec3 landPos = RandomPos.landPos((AiMob) body, 8, 6);
+                brain.setMemory(
+                    Memory.WALK_TARGET,
+                    Optional.ofNullable(landPos == null ? null : new WalkTarget(landPos, speedModifier, 1)));
+                nextOkStartTime[0] = timestamp + 180L;
+                return true;
+            });
+    }
+
+    /** BlockPos.closerToCenterThan of a {dimension, x, y, z} place: its middle nearer to the feet than the distance. */
+    private static boolean closerToCenter(int[] pos, EntityCreature body, double distance) {
+        double dx = pos[1] + 0.5D - body.posX, dy = pos[2] + 0.5D - body.boundingBox.minY, dz = pos[3] + 0.5D - body.posZ;
+        return dx * dx + dy * dy + dz * dz < distance * distance;
+    }
+
+    /** RandomStroll.stroll(speedModifier, maxHorizontalDistance, maxVerticalDistance): to a random place on land. */
+    public static <E extends EntityCreature> OneShot<E> stroll(float speedModifier, int maxHorizontalDistance,
+        int maxVerticalDistance) {
+        return strollOrSwim(
+            speedModifier,
+            body -> RandomPos.landPos((AiMob) body, maxHorizontalDistance, maxVerticalDistance),
+            b -> true);
+    }
+
+    // ------------------------------------------------------------------ the crossbow (CrossbowAttack)
+
+    /** CrossbowAttackMob: its charging flag, ranged attack and how sure its aim is. */
+    public interface CrossbowMob {
+
+        void setChargingCrossbow(boolean charging);
+
+        /** RangedAttackMob.performRangedAttack. */
+        void performRangedAttack(EntityLivingBase target, float power);
+
+        boolean isHoldingCrossbow();
+
+        /** LivingEntity's item use (startUsingItem/releaseUsingItem/stopUsingItem/getTicksUsingItem/getUseItem). */
+        void startUsingCrossbow();
+
+        boolean isUsingItem();
+
+        int getTicksUsingItem();
+
+        net.minecraft.item.ItemStack getUseItem();
+
+        void releaseUsingItem();
+
+        void stopUsingItem();
+    }
+
+    /**
+     * CrossbowAttack (up to 1200 ticks): holding a crossbow, a target it sees within the crossbow's range: it charges
+     * (its use) for the crossbow's charge time, waits 20 to 39 ticks charged, shoots and begins again, looking at the
+     * target; stopping, its use ends and its crossbow is emptied.
+     */
+    public static class CrossbowAttack<E extends EntityCreature> extends Behavior<E> {
+
+        private static final int UNCHARGED = 0, CHARGING = 1, CHARGED = 2, READY_TO_ATTACK = 3;
+        private int attackDelay;
+        private int crossbowState = UNCHARGED;
+
+        public CrossbowAttack() {
+            super(mem(Memory.LOOK_TARGET, REGISTERED, Memory.ATTACK_TARGET, PRESENT), 1200);
+        }
+
+        private static EntityLivingBase target(EntityCreature body) {
+            return Brain.of(body)
+                .getMemory(Memory.ATTACK_TARGET)
+                .get();
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            EntityLivingBase attackTarget = target(body);
+            return ((CrossbowMob) body).isHoldingCrossbow() && canSee(body, attackTarget)
+                && isWithinAttackRange(body, attackTarget, 0);
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return Brain.of(body)
+                .hasMemoryValue(Memory.ATTACK_TARGET) && checkExtraStartConditions(level, body);
+        }
+
+        @Override
+        protected void tick(World level, E body, long timestamp) {
+            EntityLivingBase target = target(body);
+            Brain.of(body)
+                .setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+            crossbowAttack(body, target);
+        }
+
+        @Override
+        protected void stop(World level, E body, long timestamp) {
+            CrossbowMob mob = (CrossbowMob) body;
+            if (mob.isUsingItem()) {
+                mob.stopUsingItem();
+            }
+            if (mob.isHoldingCrossbow()) {
+                mob.setChargingCrossbow(false);
+                net.minecraft.item.ItemStack use = mob.getUseItem();
+                if (use != null) {
+                    com.futureold.item.Crossbows.setCharged(use, new java.util.ArrayList<>());
+                }
+            }
+        }
+
+        private void crossbowAttack(E body, EntityLivingBase target) {
+            CrossbowMob mob = (CrossbowMob) body;
+            if (this.crossbowState == UNCHARGED) {
+                mob.startUsingCrossbow();
+                this.crossbowState = CHARGING;
+                mob.setChargingCrossbow(true);
+            } else if (this.crossbowState == CHARGING) {
+                if (!mob.isUsingItem()) {
+                    this.crossbowState = UNCHARGED;
+                }
+                int pullTime = mob.getTicksUsingItem();
+                net.minecraft.item.ItemStack useItem = mob.getUseItem();
+                if (useItem != null && pullTime >= com.futureold.item.Crossbows.chargeDuration(useItem)) {
+                    mob.releaseUsingItem();
+                    this.crossbowState = CHARGED;
+                    this.attackDelay = 20 + body.getRNG()
+                        .nextInt(20);
+                    mob.setChargingCrossbow(false);
+                }
+            } else if (this.crossbowState == CHARGED) {
+                this.attackDelay--;
+                if (this.attackDelay == 0) {
+                    this.crossbowState = READY_TO_ATTACK;
+                }
+            } else if (this.crossbowState == READY_TO_ATTACK) {
+                mob.performRangedAttack(target, 1.0F);
+                this.crossbowState = UNCHARGED;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the spear (SpearApproach, SpearAttack, SpearRetreat)
+
+    private static final int SPEAR_APPROACH = 0, SPEAR_CHARGING = 1, SPEAR_RETREAT = 2;
+
+    /** The spear in its main hand (DataComponents.KINETIC_WEAPON), or null. */
+    private static net.minecraft.item.ItemStack spear(EntityCreature mob) {
+        net.minecraft.item.ItemStack held = mob.getHeldItem();
+        return held != null && held.getItem() instanceof com.futureold.item.ItemSpear ? held : null;
+    }
+
+    private static boolean spearAbleToAttack(EntityCreature mob) {
+        return Brain.of(mob)
+            .getMemory(Memory.ATTACK_TARGET)
+            .isPresent() && spear(mob) != null;
+    }
+
+    /** Mob.chargeSpeedModifier of its root vehicle (a camel husk's 4, else 1). */
+    private static float chargeSpeedModifier(EntityCreature mob) {
+        net.minecraft.entity.Entity mount = mob;
+        while (mount.ridingEntity != null) {
+            mount = mount.ridingEntity;
+        }
+        return mount instanceof com.futureold.entity.EntityCamel
+            ? ((com.futureold.entity.EntityCamel) mount).chargeSpeedModifier()
+            : 1.0F;
+    }
+
+    private static boolean usingItem(EntityCreature mob) {
+        return mob instanceof com.futureold.entity.ai.MonsterGoals.Monster
+            && ((com.futureold.entity.ai.MonsterGoals.Monster) mob).isUsingItem();
+    }
+
+    /** SpearApproach: with a target and a spear, not using it, it walks up to the target until within the distance. */
+    public static class SpearApproach<E extends EntityCreature> extends Behavior<E> {
+
+        private final double speedModifierWhenRepositioning;
+        private final float approachDistanceSq;
+
+        public SpearApproach(double speedModifierWhenRepositioning, float approachDistance) {
+            super(mem(Memory.SPEAR_STATUS, ABSENT));
+            this.speedModifierWhenRepositioning = speedModifierWhenRepositioning;
+            this.approachDistanceSq = approachDistance * approachDistance;
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            return spearAbleToAttack(body) && !usingItem(body);
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).setAggressive(true);
+            Brain.of(body)
+                .setMemory(Memory.SPEAR_STATUS, SPEAR_APPROACH);
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            if (!spearAbleToAttack(body)) {
+                return false;
+            }
+            EntityLivingBase target = Brain.of(body)
+                .getMemory(Memory.ATTACK_TARGET)
+                .get();
+            return body.getDistanceSq(target.posX, target.boundingBox.minY, target.posZ) > this.approachDistanceSq;
+        }
+
+        @Override
+        protected void tick(World level, E mob, long timestamp) {
+            EntityLivingBase target = Brain.of(mob)
+                .getMemory(Memory.ATTACK_TARGET)
+                .get();
+            Brain.of(mob)
+                .setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+            ai(mob).navigation.moveTo(target, chargeSpeedModifier(mob) * this.speedModifierWhenRepositioning);
+        }
+
+        @Override
+        protected void stop(World level, E body, long timestamp) {
+            ai(body).navigation.stop();
+            Brain.of(body)
+                .setMemory(Memory.SPEAR_STATUS, SPEAR_CHARGING);
+        }
+
+        @Override
+        protected boolean timedOut(long timestamp) {
+            return false;
+        }
+    }
+
+    /**
+     * SpearAttack: charging with a target and a spear, it raises it (its use, for the kinetic weapon's damage time) and
+     * runs at the target; nearer than the range (or there) it picks a place 6 to 7 away (a mount's 2 more) to run off
+     * to and back; when the time is over, it retreats.
+     */
+    public static class SpearAttack<E extends EntityCreature> extends Behavior<E> {
+
+        private final double speedModifierWhenCharging;
+        private final double speedModifierWhenRepositioning;
+        private final float targetInRangeRadiusSq;
+
+        public SpearAttack(double speedModifierWhenCharging, double speedModifierWhenRepositioning,
+            float targetInRangeRadius) {
+            super(mem(Memory.SPEAR_STATUS, PRESENT));
+            this.speedModifierWhenCharging = speedModifierWhenCharging;
+            this.speedModifierWhenRepositioning = speedModifierWhenRepositioning;
+            this.targetInRangeRadiusSq = targetInRangeRadius * targetInRangeRadius;
+        }
+
+        /** KineticWeapon.computeDamageUseDuration: its delay and damage time. */
+        private static int useDuration(EntityCreature mob) {
+            net.minecraft.item.ItemStack s = spear(mob);
+            if (s == null) {
+                return 0;
+            }
+            com.futureold.item.ItemSpear spear = (com.futureold.item.ItemSpear) s.getItem();
+            return spear.delayTicks(s) + spear.damageTicks(s);
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            return Brain.of(body)
+                .getMemory(Memory.SPEAR_STATUS)
+                .orElse(SPEAR_APPROACH) == SPEAR_CHARGING && spearAbleToAttack(body) && !usingItem(body);
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).setAggressive(true);
+            Brain<?> brain = Brain.of(body);
+            brain.setMemory(Memory.SPEAR_ENGAGE_TIME, useDuration(body));
+            brain.eraseMemory(Memory.SPEAR_CHARGE_POSITION);
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).startUsingItem();
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return Brain.of(body)
+                .getMemory(Memory.SPEAR_ENGAGE_TIME)
+                .orElse(0) > 0 && spearAbleToAttack(body);
+        }
+
+        @Override
+        protected void tick(World level, E mob, long timestamp) {
+            Brain<?> brain = Brain.of(mob);
+            EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                .get();
+            double targetDistSqr = mob.getDistanceSq(target.posX, target.boundingBox.minY, target.posZ);
+            float speedModifier = chargeSpeedModifier(mob);
+            int mountDistance = mob.ridingEntity != null ? 2 : 0;
+            brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+            brain.setMemory(
+                Memory.SPEAR_ENGAGE_TIME,
+                brain.getMemory(Memory.SPEAR_ENGAGE_TIME)
+                    .orElse(0) - 1);
+            Vec3 awayPos = brain.getMemory(Memory.SPEAR_CHARGE_POSITION)
+                .orElse(null);
+            if (awayPos != null) {
+                ai(mob).navigation.moveTo(
+                    awayPos.xCoord,
+                    awayPos.yCoord,
+                    awayPos.zCoord,
+                    speedModifier * this.speedModifierWhenRepositioning);
+                if (ai(mob).navigation.isDone()) {
+                    brain.eraseMemory(Memory.SPEAR_CHARGE_POSITION);
+                }
+            } else {
+                ai(mob).navigation.moveTo(target, speedModifier * this.speedModifierWhenCharging);
+                if (targetDistSqr < this.targetInRangeRadiusSq || ai(mob).navigation.isDone()) {
+                    double distance = Math.sqrt(targetDistSqr);
+                    Vec3 newAwayPos = RandomPos.landPosAway(
+                        (AiMob) mob,
+                        6 + mountDistance - distance,
+                        7 + mountDistance - distance,
+                        7,
+                        Vec3.createVectorHelper(target.posX, target.boundingBox.minY, target.posZ));
+                    brain.setMemory(Memory.SPEAR_CHARGE_POSITION, Optional.ofNullable(newAwayPos));
+                }
+            }
+        }
+
+        @Override
+        protected void stop(World level, E body, long timestamp) {
+            ai(body).navigation.stop();
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).stopUsingItem();
+            Brain<?> brain = Brain.of(body);
+            brain.eraseMemory(Memory.SPEAR_CHARGE_POSITION);
+            brain.eraseMemory(Memory.SPEAR_ENGAGE_TIME);
+            brain.setMemory(Memory.SPEAR_STATUS, SPEAR_RETREAT);
+        }
+
+        @Override
+        protected boolean timedOut(long timestamp) {
+            return false;
+        }
+    }
+
+    /**
+     * SpearRetreat (up to 100 ticks): retreating with a target and a spear, it runs to a place 9 to 11 away from it
+     * (a mount's 2 more), looking at it, until there or 100 ticks; then the spear's turn starts over.
+     */
+    public static class SpearRetreat<E extends EntityCreature> extends Behavior<E> {
+
+        private final double speedModifierWhenRepositioning;
+
+        public SpearRetreat(double speedModifierWhenRepositioning) {
+            super(mem(Memory.SPEAR_STATUS, PRESENT), 100);
+            this.speedModifierWhenRepositioning = speedModifierWhenRepositioning;
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            if (!spearAbleToAttack(body) || usingItem(body)) {
+                return false;
+            }
+            Brain<?> brain = Brain.of(body);
+            if (brain.getMemory(Memory.SPEAR_STATUS)
+                .orElse(SPEAR_APPROACH) != SPEAR_RETREAT) {
+                return false;
+            }
+            EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                .get();
+            double distance = Math.sqrt(body.getDistanceSq(target.posX, target.boundingBox.minY, target.posZ));
+            int mountDistance = body.ridingEntity != null ? 2 : 0;
+            Vec3 awayPos = RandomPos.landPosAway(
+                (AiMob) body,
+                Math.max(0.0D, 9 + mountDistance - distance),
+                Math.max(1.0D, 11 + mountDistance - distance),
+                7,
+                Vec3.createVectorHelper(target.posX, target.boundingBox.minY, target.posZ));
+            if (awayPos == null) {
+                return false;
+            }
+            brain.setMemory(Memory.SPEAR_FLEEING_POSITION, awayPos);
+            return true;
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).setAggressive(true);
+            Brain.of(body)
+                .setMemory(Memory.SPEAR_FLEEING_TIME, 0);
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            Brain<?> brain = Brain.of(body);
+            return brain.getMemory(Memory.SPEAR_FLEEING_TIME)
+                .orElse(100) < 100
+                && brain.getMemory(Memory.SPEAR_FLEEING_POSITION)
+                    .isPresent()
+                && !ai(body).navigation.isDone()
+                && spearAbleToAttack(body);
+        }
+
+        @Override
+        protected void tick(World level, E mob, long timestamp) {
+            Brain<?> brain = Brain.of(mob);
+            EntityLivingBase target = brain.getMemory(Memory.ATTACK_TARGET)
+                .get();
+            float speedModifier = chargeSpeedModifier(mob);
+            brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
+            brain.setMemory(
+                Memory.SPEAR_FLEEING_TIME,
+                brain.getMemory(Memory.SPEAR_FLEEING_TIME)
+                    .orElse(0) + 1);
+            Optional<Vec3> flee = brain.getMemory(Memory.SPEAR_FLEEING_POSITION);
+            if (flee.isPresent()) {
+                ai(mob).navigation.moveTo(
+                    flee.get().xCoord,
+                    flee.get().yCoord,
+                    flee.get().zCoord,
+                    speedModifier * this.speedModifierWhenRepositioning);
+            }
+        }
+
+        @Override
+        protected void stop(World level, E body, long timestamp) {
+            ai(body).navigation.stop();
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).setAggressive(false);
+            ((com.futureold.entity.ai.MonsterGoals.Monster) body).stopUsingItem();
+            Brain<?> brain = Brain.of(body);
+            brain.eraseMemory(Memory.SPEAR_FLEEING_TIME);
+            brain.eraseMemory(Memory.SPEAR_FLEEING_POSITION);
+            brain.eraseMemory(Memory.SPEAR_STATUS);
+        }
     }
 }

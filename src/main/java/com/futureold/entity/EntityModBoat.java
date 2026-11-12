@@ -571,6 +571,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         if (this.chest && player.isSneaking()) {
             if (!this.worldObj.isRemote) {
                 player.displayGUIChest(this);
+                PiglinAi.angerNearbyPiglins(player, true);
             }
             return true;
         }

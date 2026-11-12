@@ -33,6 +33,7 @@ public final class Nei {
         tab("futureold.loom", "futureold:loom:0", 26);
         tab("futureold.grindstone", "futureold:grindstone:0", 26);
         tab("futureold.mob_drops", "minecraft:skull:2", 154, false);
+        tab("futureold.bartering", "futureold:piglin_spawn_egg:0", 26);
         // handlers sharing NEI's ids ("crafting", "brewing") are found by their class names
         tab("com.futureold.compat.nei.CraftingExtrasHandler", "minecraft:crafting_table", 65);
         tab("com.futureold.compat.nei.LingeringBrewingHandler", "minecraft:brewing_stand", 65);

@@ -62,6 +62,32 @@ public abstract class OneShot<E extends EntityCreature> implements BehaviorContr
 
     protected abstract boolean trigger(World level, E body, long timestamp);
 
+    /** The trigger as BehaviorBuilder's runs it in a gate (TriggerGate): its memories' terms, then the trigger. */
+    final boolean checkAndTrigger(World level, E body, long timestamp) {
+        Brain<?> brain = Brain.of(body);
+        for (Map.Entry<Memory<?>, Memory.Status> e : this.memories.entrySet()) {
+            if (!brain.checkMemory(e.getKey(), e.getValue())) {
+                return false;
+            }
+        }
+        return trigger(level, body, timestamp);
+    }
+
+    /** BehaviorBuilder.sequence: both memories' terms, the first trigger, then the second. */
+    public static <E extends EntityCreature> OneShot<E> sequence(OneShot<? super E> first, OneShot<? super E> second) {
+        Map<Memory<?>, Memory.Status> m = new java.util.LinkedHashMap<>(first.memories);
+        m.putAll(second.memories);
+        return new OneShot<E>(m) {
+
+            @Override
+            @SuppressWarnings("unchecked")
+            protected boolean trigger(World level, E body, long timestamp) {
+                return ((OneShot<E>) first).trigger(level, body, timestamp)
+                    && ((OneShot<E>) second).trigger(level, body, timestamp);
+            }
+        };
+    }
+
     @Override
     public final Status getStatus() {
         return this.status;

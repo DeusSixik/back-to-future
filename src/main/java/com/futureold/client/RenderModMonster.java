@@ -28,6 +28,8 @@ import com.futureold.item.ItemTrident;
  * trident as its model: client/TridentRender), a skeleton's hand a pixel outward (SkeletonModel.translateToHand); an
  * outer layer over the body (SkeletonClothingLayer: the stray's clothes, the bogged's; DrownedOuterLayer, the baby's
  * its own), drawn with the body's pose; a swimming drowned tilted along its look (DrownedRenderer.setupRotations).
+ * The piglins' (PiglinRenderer): their armor 1.02 and 0.5 out, a baby's of AbstractPiglinModel's baby armor, shaking
+ * while turning, a crossbow as 26.3's item model (client/CrossbowRender), the off hand's item in the left hand.
  */
 public class RenderModMonster extends RenderBiped {
 
@@ -52,12 +54,13 @@ public class RenderModMonster extends RenderBiped {
         this.adult = adult;
         this.baby = baby;
         this.skeleton = kind == ModelHumanoid26.Kind.SKELETON;
-        this.outer = new ModelHumanoid26(kind, 1.0F, 32);
+        boolean piglin = kind == ModelHumanoid26.Kind.PIGLIN;
+        this.outer = new ModelHumanoid26(kind, piglin ? 1.02F : 1.0F, 32);
         this.inner = new ModelHumanoid26(kind, 0.5F, 32);
         this.field_82423_g = this.outer;
         this.field_82425_h = this.inner;
         for (int i = 0; i < 4; i++) {
-            this.babyArmor[i] = ModelHumanoid26.babyArmor(i);
+            this.babyArmor[i] = piglin ? ModelHumanoid26.babyPiglinArmor(i) : ModelHumanoid26.babyArmor(i);
         }
         this.texture = new ResourceLocation(FutureOld.MOD_ID, texture);
         this.babyTexture = babyTexture == null ? null : new ResourceLocation(FutureOld.MOD_ID, babyTexture);
@@ -75,7 +78,8 @@ public class RenderModMonster extends RenderBiped {
     }
 
     private static boolean isBaby(Entity e) {
-        return e instanceof EntityModZombie && ((EntityModZombie) e).isBaby();
+        return e instanceof EntityModZombie && ((EntityModZombie) e).isBaby()
+            || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isBaby();
     }
 
     @Override
@@ -121,7 +125,8 @@ public class RenderModMonster extends RenderBiped {
      */
     @Override
     protected void rotateCorpse(EntityLivingBase e, float age, float yaw, float partial) {
-        if (e instanceof EntityModZombie && ((EntityModZombie) e).isUnderWaterConverting()) {
+        if (e instanceof EntityModZombie && ((EntityModZombie) e).isUnderWaterConverting()
+            || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isConverting()) {
             yaw += (float) (Math.cos(MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F);
         }
         super.rotateCorpse(e, age, yaw, partial);
@@ -229,6 +234,7 @@ public class RenderModMonster extends RenderBiped {
         ItemStack held = e.getHeldItem();
         boolean spear = held != null && held.getItem() instanceof ItemSpear;
         boolean trident = held != null && held.getItem() instanceof ItemTrident;
+        boolean crossbow = held != null && held.getItem() instanceof com.futureold.item.ItemCrossbow;
         float armX = this.modelBipedMain.bipedRightArm.rotationPointX;
         if (this.skeleton) {
             this.modelBipedMain.bipedRightArm.rotationPointX += 1.0F;
@@ -245,6 +251,22 @@ public class RenderModMonster extends RenderBiped {
             toHand(e);
             TridentRender.inMobHand(held, e instanceof EntityModMonster && ((EntityModMonster) e).isUsingItem());
             GL11.glPopMatrix();
+        } else if (crossbow) {
+            e.setCurrentItemOrArmor(0, null);
+            try {
+                super.renderEquippedItems(e, partial);
+            } finally {
+                e.setCurrentItemOrArmor(0, held);
+            }
+            GL11.glPushMatrix();
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+            toHand(e);
+            float charging = e instanceof com.futureold.entity.EntityModPiglin
+                && ((com.futureold.entity.EntityModPiglin) e).isChargingCrossbow()
+                    ? ((EntityModMonster) e).clientUseTicks + partial
+                    : -1.0F;
+            CrossbowRender.inMobHand(held, charging);
+            GL11.glPopMatrix();
         } else if (spear) {
             // 1.7.10's hand without the spear (its head item), then the spear as 26.3 holds it
             e.setCurrentItemOrArmor(0, null);
@@ -260,6 +282,10 @@ public class RenderModMonster extends RenderBiped {
         this.modelBipedMain.bipedRightArm.rotationPointX = armX;
         if (e instanceof EntityDrowned && ((EntityDrowned) e).getOffhand() != null) {
             renderOffhand(e, ((EntityDrowned) e).getOffhand());
+        }
+        if (e instanceof com.futureold.entity.EntityModPiglin
+            && ((com.futureold.entity.EntityModPiglin) e).getOffhand() != null) {
+            renderOffhand(e, ((com.futureold.entity.EntityModPiglin) e).getOffhand());
         }
     }
 

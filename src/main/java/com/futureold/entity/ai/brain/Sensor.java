@@ -409,4 +409,44 @@ public abstract class Sensor<E extends EntityCreature> {
             return set;
         }
     }
+
+    /** A mob of its own Mob.wantsToPickUp (NearestItemSensor asks it). */
+    public interface ItemWanter {
+
+        boolean wantsToPickUp(net.minecraft.item.ItemStack stack);
+    }
+
+    /**
+     * NearestItemSensor: the nearest item within 32 sideways and 16 up and down that it wants, within 32 and in its
+     * line of sight.
+     */
+    public static class NearestItems<E extends EntityCreature> extends Sensor<E> {
+
+        @Override
+        public Set<Memory<?>> requires() {
+            return memories(Memory.NEAREST_VISIBLE_WANTED_ITEM);
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        protected void doTick(World level, E body) {
+            List<net.minecraft.entity.item.EntityItem> items = new ArrayList<>(
+                (List<net.minecraft.entity.item.EntityItem>) level.getEntitiesWithinAABB(
+                    net.minecraft.entity.item.EntityItem.class,
+                    body.boundingBox.expand(32.0D, 16.0D, 32.0D)));
+            items.sort((a, b) -> Double.compare(body.getDistanceSqToEntity(a), body.getDistanceSqToEntity(b)));
+            net.minecraft.entity.item.EntityItem found = null;
+            for (net.minecraft.entity.item.EntityItem item : items) {
+                if (!item.isDead && item.getEntityItem() != null
+                    && ((ItemWanter) body).wantsToPickUp(item.getEntityItem())
+                    && Behaviors.closerThan(item, body, 32.0D)
+                    && body.canEntityBeSeen(item)) {
+                    found = item;
+                    break;
+                }
+            }
+            Brain.of(body)
+                .setMemory(Memory.NEAREST_VISIBLE_WANTED_ITEM, Optional.ofNullable(found));
+        }
+    }
 }

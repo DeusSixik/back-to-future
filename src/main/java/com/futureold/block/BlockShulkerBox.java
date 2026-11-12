@@ -116,6 +116,7 @@ public class BlockShulkerBox extends BlockContainer implements ModBlocks.HasVari
         float hz) {
         if (!world.isRemote && canOpen(world, x, y, z)) {
             player.openGui(FutureOld.instance, GUI, world, x, y, z);
+            com.futureold.entity.PiglinAi.angerNearbyPiglins(player, true);
         }
         return true;
     }

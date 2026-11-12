@@ -110,6 +110,9 @@ public class CommonProxy {
     /** A sculk catalyst's soul rising (client). */
     public void sculkSoul(World world, double x, double y, double z) {}
 
+    /** Soul Speed's soul particle (client). */
+    public void soulParticle(World world, double x, double y, double z, double xa, double ya, double za) {}
+
     /** A campfire's smoke (client): a signal fire's lasting longer; douse: the puff of putting it out. */
                                                                                                           /**
                                                                                                            * 26.3's

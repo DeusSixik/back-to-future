@@ -73,6 +73,15 @@ public final class Path {
         return this.nodes.get(this.nextNodeIndex);
     }
 
+    /** The node it comes from (null before the first). */
+    public Node getPreviousNode() {
+        return this.nextNodeIndex > 0 ? this.nodes.get(this.nextNodeIndex - 1) : null;
+    }
+
+    public boolean notStarted() {
+        return this.nextNodeIndex <= 0;
+    }
+
     public boolean sameAs(Path path) {
         return path != null && this.nodes.equals(path.nodes);
     }

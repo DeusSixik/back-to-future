@@ -37,7 +37,9 @@ import com.grihail.modernposes.api.ModernHands;
  * <p>
  * The bow shoots as 26.3's (Player.getProjectile): the arrow in the off hand, else the first in the inventory (the
  * hotbar first), else in creative a plain one; infinity spares only plain arrows. The flight, the damage and the
- * pickup rules stay 1.7.10's EntityArrow (not 26.3's AbstractArrow).
+ * pickup rules stay 1.7.10's EntityArrow (not 26.3's AbstractArrow), with AbstractArrow's piercing (a crossbow's
+ * Piercing: it goes through that many entities more, each hit once, and is gone at the one after) and its hit sound
+ * (the crossbow's), both saved ("PierceLevel", "SoundEvent").
  */
 public final class Arrows {
 
@@ -62,7 +64,18 @@ public final class Arrows {
         int futureold$color();
 
         boolean futureold$inGround();
+
+        /** AbstractArrow.setSoundEvent: its hit sound (null: 1.7.10's random.bowhit). */
+        void futureold$setHitSound(String sound);
+
+        /** AbstractArrow.setPierceLevel (synced: the client lets it through too). */
+        void futureold$setPierceLevel(int level);
+
+        int futureold$pierceLevel();
     }
+
+    /** The arrow's pierce level in its watcher. */
+    public static final int PIERCE_WATCHER = 18;
 
     // ------------------------------------------------------------------ the potion contents
 

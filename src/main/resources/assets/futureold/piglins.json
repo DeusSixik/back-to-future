@@ -1,0 +1,211 @@
+{
+ "loved": [
+  "futureold:cube_16:4",
+  "futureold:cube_26:0",
+  "futureold:cube_32:0",
+  "futureold:cube_37:7",
+  "futureold:golden_nautilus_armor:0",
+  "futureold:golden_spear:0",
+  "futureold:material:1",
+  "futureold:plant_0:6",
+  "minecraft:clock:0",
+  "minecraft:gold_block:0",
+  "minecraft:gold_ingot:0",
+  "minecraft:gold_ore:0",
+  "minecraft:golden_apple:0",
+  "minecraft:golden_apple:1",
+  "minecraft:golden_axe:0",
+  "minecraft:golden_boots:0",
+  "minecraft:golden_carrot:0",
+  "minecraft:golden_chestplate:0",
+  "minecraft:golden_helmet:0",
+  "minecraft:golden_hoe:0",
+  "minecraft:golden_horse_armor:0",
+  "minecraft:golden_leggings:0",
+  "minecraft:golden_pickaxe:0",
+  "minecraft:golden_shovel:0",
+  "minecraft:golden_sword:0",
+  "minecraft:light_weighted_pressure_plate:0",
+  "minecraft:speckled_melon:0"
+ ],
+ "food": [
+  "minecraft:cooked_porkchop:0",
+  "minecraft:porkchop:0"
+ ],
+ "repellent_items": [
+  "futureold:lantern_1:1",
+  "futureold:soul_campfire:0",
+  "futureold:soul_torch:0"
+ ],
+ "ignored_by_babies": [
+  "minecraft:leather:0"
+ ],
+ "safe_armor": [
+  "minecraft:golden_boots:0",
+  "minecraft:golden_chestplate:0",
+  "minecraft:golden_helmet:0",
+  "minecraft:golden_leggings:0"
+ ],
+ "repellent_blocks": [
+  "futureold:lantern_1:1",
+  "futureold:soul_campfire:0",
+  "futureold:soul_fire:0",
+  "futureold:soul_torch:0"
+ ],
+ "soul_campfire": "futureold:soul_campfire:0",
+ "guarded": [
+  "futureold:barrel:0",
+  "futureold:copper_chest_0:0",
+  "futureold:copper_chest_0:1",
+  "futureold:copper_chest_0:2",
+  "futureold:copper_chest_0:3",
+  "futureold:copper_chest_1:0",
+  "futureold:copper_chest_1:1",
+  "futureold:copper_chest_1:2",
+  "futureold:copper_chest_1:3",
+  "futureold:cube_16:4",
+  "futureold:cube_26:0",
+  "futureold:cube_32:0",
+  "futureold:cube_37:7",
+  "futureold:shulker_0:0",
+  "futureold:shulker_0:1",
+  "futureold:shulker_1:0",
+  "futureold:shulker_1:1",
+  "futureold:shulker_2:0",
+  "futureold:shulker_2:1",
+  "futureold:shulker_3:0",
+  "futureold:shulker_3:1",
+  "futureold:shulker_4:0",
+  "futureold:shulker_4:1",
+  "futureold:shulker_5:0",
+  "futureold:shulker_5:1",
+  "futureold:shulker_6:0",
+  "futureold:shulker_6:1",
+  "futureold:shulker_7:0",
+  "futureold:shulker_7:1",
+  "futureold:shulker_8:0",
+  "minecraft:chest:0",
+  "minecraft:ender_chest:0",
+  "minecraft:gold_block:0",
+  "minecraft:gold_ore:0",
+  "minecraft:trapped_chest:0"
+ ],
+ "bartering": [
+  {
+   "weight": 5,
+   "min": 1,
+   "max": 1,
+   "function": "soul_speed",
+   "item": "minecraft:book:0"
+  },
+  {
+   "weight": 8,
+   "min": 1,
+   "max": 1,
+   "function": "soul_speed",
+   "item": "minecraft:iron_boots:0"
+  },
+  {
+   "weight": 8,
+   "min": 1,
+   "max": 1,
+   "item": "minecraft:potion:8195"
+  },
+  {
+   "weight": 8,
+   "min": 1,
+   "max": 1,
+   "item": "minecraft:potion:16387"
+  },
+  {
+   "weight": 10,
+   "min": 1,
+   "max": 1,
+   "item": "minecraft:potion:0"
+  },
+  {
+   "weight": 10,
+   "min": 10,
+   "max": 36,
+   "item": "futureold:material:10"
+  },
+  {
+   "weight": 10,
+   "min": 2,
+   "max": 4,
+   "item": "minecraft:ender_pearl:0"
+  },
+  {
+   "weight": 10,
+   "min": 1,
+   "max": 1,
+   "item": "futureold:dried_ghast:0"
+  },
+  {
+   "weight": 20,
+   "min": 3,
+   "max": 9,
+   "item": "minecraft:string:0"
+  },
+  {
+   "weight": 20,
+   "min": 5,
+   "max": 12,
+   "item": "minecraft:quartz:0"
+  },
+  {
+   "weight": 40,
+   "min": 1,
+   "max": 1,
+   "item": "minecraft:obsidian:0"
+  },
+  {
+   "weight": 40,
+   "min": 1,
+   "max": 3,
+   "item": "futureold:cube_2:8"
+  },
+  {
+   "weight": 40,
+   "min": 1,
+   "max": 1,
+   "item": "minecraft:fire_charge:0"
+  },
+  {
+   "weight": 40,
+   "min": 2,
+   "max": 4,
+   "item": "minecraft:leather:0"
+  },
+  {
+   "weight": 40,
+   "min": 2,
+   "max": 8,
+   "item": "minecraft:soul_sand:0"
+  },
+  {
+   "weight": 40,
+   "min": 2,
+   "max": 8,
+   "item": "minecraft:netherbrick:0"
+  },
+  {
+   "weight": 40,
+   "min": 6,
+   "max": 12,
+   "item": "futureold:material:61"
+  },
+  {
+   "weight": 40,
+   "min": 8,
+   "max": 16,
+   "item": "minecraft:gravel:0"
+  },
+  {
+   "weight": 40,
+   "min": 8,
+   "max": 16,
+   "item": "futureold:cube_2:2"
+  }
+ ]
+}

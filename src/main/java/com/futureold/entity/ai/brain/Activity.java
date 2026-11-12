@@ -16,5 +16,8 @@ public enum Activity {
     DIG,
     SNIFF,
     PLAY_DEAD,
-    PANIC
+    PANIC,
+    ADMIRE_ITEM,
+    CELEBRATE,
+    RIDE
 }

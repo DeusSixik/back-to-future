@@ -25,10 +25,12 @@ final class SculkParticles {
     private static final ResourceLocation VIBRATION = tex("vibration");
     private static final ResourceLocation SHRIEK = tex("shriek");
     private static final ResourceLocation[] SOUL = new ResourceLocation[11];
+    private static final ResourceLocation[] SOUL_SPEED = new ResourceLocation[11];
 
     static {
         for (int i = 0; i < SOUL.length; i++) {
             SOUL[i] = tex("sculk_soul_" + i);
+            SOUL_SPEED[i] = tex("soul_" + i);
         }
     }
 
@@ -45,6 +47,11 @@ final class SculkParticles {
 
     static void soul(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new Soul(world, x, y, z));
+    }
+
+    /** 26.3's soul particle (EmissiveRisingParticle, not glowing): Soul Speed's. */
+    static void soulSpeed(World world, double x, double y, double z, double xa, double ya, double za) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new SoulRising(world, x, y, z, xa, ya, za));
     }
 
     /** A particle drawn by itself with its own texture, facing the camera. */
@@ -259,4 +266,82 @@ final class SculkParticles {
         }
     }
 
+
+    /**
+     * 26.3's EmissiveRisingParticle of the soul sprites (not glowing: lit by its place): Particle's random push of its
+     * speed, then RisingParticle's (a hundredth of it plus the given one, 0.05 of jitter, friction 0.96, 4 + 8 / (0.2
+     * to 1) ticks), 1.5 times its size, its 11 sprites by age, on the ground slowed sideways.
+     */
+    private static final class SoulRising extends Own {
+
+        private final float size;
+
+        SoulRising(World world, double x, double y, double z, double xa, double ya, double za) {
+            super(world, x, y, z);
+            double xd = xa + (Math.random() * 2.0D - 1.0D) * 0.4D;
+            double yd = ya + (Math.random() * 2.0D - 1.0D) * 0.4D;
+            double zd = za + (Math.random() * 2.0D - 1.0D) * 0.4D;
+            double speed = (Math.random() + Math.random() + 1.0D) * 0.15D;
+            double dd = Math.sqrt(xd * xd + yd * yd + zd * zd);
+            xd = xd / dd * speed * 0.4D;
+            yd = yd / dd * speed * 0.4D + 0.1D;
+            zd = zd / dd * speed * 0.4D;
+            this.motionX = xd * 0.01D + xa;
+            this.motionY = yd * 0.01D + ya;
+            this.motionZ = zd * 0.01D + za;
+            setPosition(
+                x + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F,
+                y + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F,
+                z + (this.rand.nextFloat() - this.rand.nextFloat()) * 0.05F);
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            this.particleMaxAge = (int) (8.0D / (this.rand.nextFloat() * 0.8D + 0.2D)) + 4;
+            this.size = 0.1F * (this.rand.nextFloat() * 0.5F + 0.5F) * 2.0F * 1.5F;
+            this.noClip = false;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return SOUL_SPEED[Math.min(SOUL_SPEED.length - 1, this.particleAge * (SOUL_SPEED.length - 1) / this.particleMaxAge)];
+        }
+
+        @Override
+        float size() {
+            return this.size;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            int x = net.minecraft.util.MathHelper.floor_double(this.posX);
+            int z = net.minecraft.util.MathHelper.floor_double(this.posZ);
+            if (!this.worldObj.blockExists(x, 0, z)) {
+                return 0;
+            }
+            return this.worldObj.getLightBrightnessForSkyBlocks(
+                x,
+                net.minecraft.util.MathHelper.floor_double(this.posY),
+                z,
+                0);
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.96F;
+            this.motionY *= 0.96F;
+            this.motionZ *= 0.96F;
+            if (this.onGround) {
+                this.motionX *= 0.7F;
+                this.motionZ *= 0.7F;
+            }
+        }
+    }
 }

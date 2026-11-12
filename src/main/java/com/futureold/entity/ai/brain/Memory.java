@@ -30,7 +30,9 @@ public final class Memory<T> {
         BOOL,
         UNIT,
         UUID,
-        POS
+        POS,
+        /** GlobalPos.CODEC: {"dimension": its key, "pos": three ints}; an int[] {dimension id, x, y, z} here. */
+        GLOBAL_POS
     }
 
     public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
@@ -97,7 +99,7 @@ public final class Memory<T> {
     public static final Memory<List<EntityLivingBase>> NEAREST_VISIBLE_ADULT_HOGLINS = new Memory<>(
         "nearest_visible_adult_hoglins",
         Codec.NONE);
-    /** 26.3's AbstractPiglin (the mod has no piglins yet). */
+    /** 26.3's AbstractPiglin (entity/EntityModPiglin). */
     public static final Memory<EntityLivingBase> NEAREST_VISIBLE_ADULT_PIGLIN = new Memory<>(
         "nearest_visible_adult_piglin",
         Codec.NONE);
@@ -118,6 +120,71 @@ public final class Memory<T> {
     /** A block (x, y, z). */
     public static final Memory<int[]> BREEZE_JUMP_TARGET = new Memory<>("breeze_jump_target", Codec.POS);
     public static final Memory<Boolean> BREEZE_LEAVING_WATER = new Memory<>("breeze_leaving_water", Codec.UNIT);
+
+    // the piglins' (entity/PiglinAi)
+    /** A place in a world, as {dimension, x, y, z}. */
+    public static final Memory<int[]> HOME = new Memory<>("home", Codec.GLOBAL_POS);
+    public static final Memory<EntityLivingBase> INTERACTION_TARGET = new Memory<>("interaction_target", Codec.NONE);
+    public static final Memory<net.minecraft.entity.Entity> RIDE_TARGET = new Memory<>("ride_target", Codec.NONE);
+    /** The doors it opened, as {dimension, x, y, z}. */
+    public static final Memory<java.util.Set<java.util.List<Integer>>> DOORS_TO_CLOSE = new Memory<>(
+        "doors_to_close",
+        Codec.NONE);
+    public static final Memory<net.minecraft.entity.item.EntityItem> NEAREST_VISIBLE_WANTED_ITEM = new Memory<>(
+        "nearest_visible_wanted_item",
+        Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_NEMESIS = new Memory<>(
+        "nearest_visible_nemesis",
+        Codec.NONE);
+    public static final Memory<Integer> SPEAR_FLEEING_TIME = new Memory<>("spear_fleeing_time", Codec.NONE);
+    public static final Memory<net.minecraft.util.Vec3> SPEAR_FLEEING_POSITION = new Memory<>(
+        "spear_fleeing_position",
+        Codec.NONE);
+    public static final Memory<net.minecraft.util.Vec3> SPEAR_CHARGE_POSITION = new Memory<>(
+        "spear_charge_position",
+        Codec.NONE);
+    public static final Memory<Integer> SPEAR_ENGAGE_TIME = new Memory<>("spear_engage_time", Codec.NONE);
+    /** SpearAttack.SpearStatus: 0 approach, 1 charging, 2 retreat. */
+    public static final Memory<Integer> SPEAR_STATUS = new Memory<>("spear_status", Codec.NONE);
+    public static final Memory<Boolean> UNIVERSAL_ANGER = new Memory<>("universal_anger", Codec.BOOL);
+    public static final Memory<Boolean> ADMIRING_ITEM = new Memory<>("admiring_item", Codec.BOOL);
+    public static final Memory<Integer> TIME_TRYING_TO_REACH_ADMIRE_ITEM = new Memory<>(
+        "time_trying_to_reach_admire_item",
+        Codec.NONE);
+    public static final Memory<Boolean> DISABLE_WALK_TO_ADMIRE_ITEM = new Memory<>(
+        "disable_walk_to_admire_item",
+        Codec.NONE);
+    public static final Memory<Boolean> ADMIRING_DISABLED = new Memory<>("admiring_disabled", Codec.BOOL);
+    public static final Memory<Boolean> HUNTED_RECENTLY = new Memory<>("hunted_recently", Codec.BOOL);
+    /** A block (x, y, z). */
+    public static final Memory<int[]> CELEBRATE_LOCATION = new Memory<>("celebrate_location", Codec.NONE);
+    public static final Memory<Boolean> DANCING = new Memory<>("dancing", Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_HUNTABLE_HOGLIN = new Memory<>(
+        "nearest_visible_huntable_hoglin",
+        Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_BABY_HOGLIN = new Memory<>(
+        "nearest_visible_baby_hoglin",
+        Codec.NONE);
+    public static final Memory<EntityPlayer> NEAREST_TARGETABLE_PLAYER_NOT_WEARING_GOLD = new Memory<>(
+        "nearest_targetable_player_not_wearing_gold",
+        Codec.NONE);
+    /** The piglins about (26.3's List<AbstractPiglin>). */
+    public static final Memory<List<EntityLivingBase>> NEARBY_ADULT_PIGLINS = new Memory<>(
+        "nearby_adult_piglins",
+        Codec.NONE);
+    public static final Memory<List<EntityLivingBase>> NEAREST_VISIBLE_ADULT_PIGLINS = new Memory<>(
+        "nearest_visible_adult_piglins",
+        Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_ZOMBIFIED = new Memory<>(
+        "nearest_visible_zombified",
+        Codec.NONE);
+    public static final Memory<EntityPlayer> NEAREST_PLAYER_HOLDING_WANTED_ITEM = new Memory<>(
+        "nearest_player_holding_wanted_item",
+        Codec.NONE);
+    public static final Memory<Boolean> ATE_RECENTLY = new Memory<>("ate_recently", Codec.NONE);
+    public static final Memory<Integer> ITEM_PICKUP_COOLDOWN_TICKS = new Memory<>(
+        "item_pickup_cooldown_ticks",
+        Codec.INT);
 
     public final String name;
     final Codec codec;

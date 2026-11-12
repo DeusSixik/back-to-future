@@ -796,6 +796,26 @@
    ]
   },
   {
+   "name": "piglin_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "piglin_spawn_egg",
+     "tex": "piglin_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "piglin_brute_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "piglin_brute_spawn_egg",
+     "tex": "piglin_brute_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1462,6 +1482,16 @@
      "meta": 0,
      "id": "wind_charge",
      "tex": "wind_charge"
+    }
+   ]
+  },
+  {
+   "name": "crossbow",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "crossbow",
+     "tex": "crossbow"
     }
    ]
   },

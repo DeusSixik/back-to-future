@@ -321,6 +321,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void soulParticle(World world, double x, double y, double z, double xa, double ya, double za) {
+        SculkParticles.soulSpeed(world, x, y, z, xa, ya, za);
+    }
+
+    @Override
     public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {
         CampfireRender.smoke(world, x, y, z, signal, douse);
     }
@@ -404,6 +409,10 @@ public class ClientProxy extends CommonProxy {
             .getItem();
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(shieldItem, shield);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(shieldItem, shield);
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("crossbow", 1)
+                .getItem(),
+            new CrossbowRender());
         TridentRender trident = new TridentRender();
         net.minecraft.item.Item tridentItem = com.futureold.item.ModItems.stack("trident", 1)
             .getItem();
@@ -549,6 +558,24 @@ public class ClientProxy extends CommonProxy {
                     "textures/entity/zombie/drowned_outer_layer.png",
                     "textures/entity/zombie/drowned_outer_layer_baby.png"));
         RenderCamel camel = new RenderCamel();
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityPiglin.class,
+            new RenderModMonster(
+                ModelHumanoid26.adultPiglin(),
+                ModelHumanoid26.babyPiglin(),
+                ModelHumanoid26.Kind.PIGLIN,
+                "textures/entity/piglin/piglin.png",
+                "textures/entity/piglin/piglin_baby.png",
+                1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityPiglinBrute.class,
+            new RenderModMonster(
+                ModelHumanoid26.adultPiglin(),
+                null,
+                ModelHumanoid26.Kind.PIGLIN,
+                "textures/entity/piglin/piglin_brute.png",
+                null,
+                1.0F));
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);
         RenderNautilus nautilus = new RenderNautilus();

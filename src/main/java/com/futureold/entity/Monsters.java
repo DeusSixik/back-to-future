@@ -170,6 +170,19 @@ public final class Monsters {
         boolean isPreferredWeapon(ItemStack stack);
 
         boolean hasPreferredWeapon();
+
+        /**
+         * The mob's own Mob.canReplaceCurrentItem before Mob's (the piglin's loved items and preferred weapons): 1 to
+         * replace, -1 not to, 0 for Mob's rules.
+         */
+        default int prefers(ItemStack stack, ItemStack current) {
+            return 0;
+        }
+
+        /** Its own pickUpItem (the piglin's), true if it took it so; false for Mob's. */
+        default boolean pickUpItem(EntityItem item) {
+            return false;
+        }
     }
 
     /**
@@ -190,7 +203,9 @@ public final class Monsters {
             ItemStack stack = item.getEntityItem();
             if (!item.isDead && stack != null && stack.stackSize > 0 && item.delayBeforeCanPickup <= 0
                 && picker.wantsToPickUp(stack)) {
-                pickUpItem(mob, picker, item);
+                if (!picker.pickUpItem(item)) {
+                    pickUpItem(mob, picker, item);
+                }
             }
         }
     }
@@ -247,10 +262,14 @@ public final class Monsters {
     }
 
     /** Mob.canReplaceCurrentItem: an empty slot; armor by its defense, then toughness; the hand by the weapon. */
-    private static boolean canReplaceCurrentItem(EntityLiving mob, Picker picker, ItemStack stack, ItemStack current,
+    public static boolean canReplaceCurrentItem(EntityLiving mob, Picker picker, ItemStack stack, ItemStack current,
         int slot) {
         if (current == null) {
             return true;
+        }
+        int own = picker.prefers(stack, current);
+        if (own != 0) {
+            return own > 0;
         }
         if (slot > 0) {
             int newDefense = stack.getItem() instanceof ItemArmor ? ((ItemArmor) stack.getItem()).damageReduceAmount
@@ -321,6 +340,44 @@ public final class Monsters {
     public static boolean isWoodenDoor(World world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
         return b instanceof BlockDoor && b.getMaterial() == Material.wood;
+    }
+
+    /** mob_interactable_doors: wooden doors and copper ones (opened by hand). */
+    public static boolean isMobDoor(World world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        if (!(b instanceof BlockDoor)) {
+            return false;
+        }
+        return b.getMaterial() == Material.wood
+            || b instanceof com.futureold.block.BlockModDoor && ((com.futureold.block.BlockModDoor) b).openByHand();
+    }
+
+    /**
+     * DoorBlock.setOpen by a mob: the door opened or shut with its sound (1.7.10's for wooden ones, the copper door's
+     * own) and its vibration.
+     */
+    public static void setDoorOpen(net.minecraft.entity.Entity by, World world, int x, int y, int z, boolean open) {
+        Block b = world.getBlock(x, y, z);
+        if (!(b instanceof BlockDoor) || isDoorOpen(world, x, y, z) == open) {
+            return;
+        }
+        if (b instanceof com.futureold.block.BlockModDoor && ((com.futureold.block.BlockModDoor) b).isCopperLike()) {
+            int meta = ((BlockDoor) b).func_150012_g(world, x, y, z);
+            int lowerY = (meta & 8) == 0 ? y : y - 1;
+            int m = (meta & 7) ^ 4;
+            world.setBlockMetadataWithNotify(x, lowerY, z, m, 2);
+            world.markBlockRangeForRenderUpdate(x, lowerY, z, x, lowerY + 1, z);
+            world.playSoundEffect(
+                x + 0.5D,
+                y + 0.5D,
+                z + 0.5D,
+                com.futureold.FutureOld.MOD_ID + ":block.copper_door." + (open ? "open" : "close"),
+                1.0F,
+                world.rand.nextFloat() * 0.1F + 0.9F);
+        } else {
+            ((BlockDoor) b).func_150014_a(world, x, y, z, open);
+        }
+        com.futureold.block.Vibrations.toggled(world, x, y, z, by);
     }
 
     /** DoorBlock's OPEN of the door there (1.7.10's whole door's meta, bit 4). */

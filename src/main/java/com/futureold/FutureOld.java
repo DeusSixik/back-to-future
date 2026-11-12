@@ -165,6 +165,9 @@ public class FutureOld {
         com.futureold.entity.EntityStray.register(this);
         com.futureold.entity.EntityBogged.register(this);
         com.futureold.entity.EntityDrowned.register(this);
+        com.futureold.entity.EntityPiglin.register(this);
+        com.futureold.entity.EntityPiglinBrute.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
         MinecraftForge.EVENT_BUS.register(windCharges);
@@ -191,6 +194,9 @@ public class FutureOld {
         com.futureold.entity.EntityModFirework.register(this);
         com.futureold.item.EnchantmentLunge.register();
         com.futureold.item.Tridents.register();
+        com.futureold.item.Crossbows.register();
+        com.futureold.item.SoulSpeed.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.SoulSpeed.Events());
         com.futureold.entity.EntityThrownTrident.register(this);
         com.futureold.entity.Riptide riptide = new com.futureold.entity.Riptide();
         MinecraftForge.EVENT_BUS.register(riptide);

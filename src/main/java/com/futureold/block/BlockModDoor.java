@@ -31,6 +31,19 @@ public class BlockModDoor extends BlockDoor {
         setBlockTextureName(FutureOld.MOD_ID + ":" + Variants.sprites(v)[0]);
     }
 
+    /** DoorBlock.type().canOpenByHand: a wooden one, or a copper one. */
+    public boolean openByHand() {
+        return this.hand || this.blockMaterial != Material.iron;
+    }
+
+    /**
+     * DoorBlock.setOpen of a copper door (opened by hand though of metal): the open bit and its sound, as its
+     * opening by hand; the rest are 1.7.10's (func_150014_a).
+     */
+    public boolean isCopperLike() {
+        return this.hand && this.blockMaterial == Material.iron;
+    }
+
     @Override
     public Item getItemDropped(int meta, Random random, int fortune) {
         return (meta & 8) != 0 ? null : this.item;

@@ -566,6 +566,36 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(held);
             m.special(new Drop(mod("nautilus_shell")).when("held_offhand"));
         }
+        if (e instanceof com.futureold.entity.EntityPiglin) {
+            // finalizeSpawn's weapon (a crossbow, a golden sword or spear) and golden armor, at 1.7.10's equipment drop
+            // chance; what it admires in its off hand always (a guaranteed drop); its inventory (gold nuggets, loved
+            // items it kept) always
+            Drop held = oneOf(mod("crossbow"), new ItemStack(Items.golden_sword), mod("golden_spear")).when("held");
+            equipmentChance(held);
+            m.special(held);
+            Drop worn = oneOf(
+                new ItemStack(Items.golden_helmet),
+                new ItemStack(Items.golden_chestplate),
+                new ItemStack(Items.golden_leggings),
+                new ItemStack(Items.golden_boots)).when("worn");
+            equipmentChance(worn);
+            m.special(worn);
+            List<ItemStack> loved = new ArrayList<>();
+            for (String ref : com.futureold.entity.PiglinAi.data().loved) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    loved.add(s);
+                }
+            }
+            m.special(oneOf(loved.toArray(new ItemStack[0])).when("held_offhand"));
+            loved.add(0, new ItemStack(Items.gold_nugget));
+            m.special(oneOf(loved.toArray(new ItemStack[0])).when("inventory"));
+        }
+        if (e instanceof com.futureold.entity.EntityPiglinBrute) {
+            Drop held = new Drop(new ItemStack(Items.golden_axe)).when("held");
+            equipmentChance(held);
+            m.special(held);
+        }
         if (e instanceof EntityHappyGhast) {
             String[] harnesses = new String[16];
             for (int c = 0; c < 16; c++) {
@@ -573,6 +603,13 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             }
             m.special(oneOf(mods(harnesses)).when("worn"));
         }
+    }
+
+    /** 1.7.10's equipment drop chance: 8.5%, 1% more a level of looting, killed by a player. */
+    private static void equipmentChance(Drop d) {
+        d.chance = 0.085D;
+        d.player = true;
+        d.looting = true;
     }
 
     // ------------------------------------------------------------------ texts

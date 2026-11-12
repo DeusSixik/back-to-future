@@ -35,6 +35,18 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
     @Unique
     private ItemStack futureold$pickup;
 
+    /** AbstractArrow.soundEvent (null: 1.7.10's bow hit). */
+    @Unique
+    private String futureold$hitSound;
+
+    /** AbstractArrow.piercingIgnoreEntityIds. */
+    @Unique
+    private java.util.Set<Integer> futureold$pierced;
+
+    /** Whether this tick's hit hurt what it hit (for the piercing that keeps it). */
+    @Unique
+    private boolean futureold$hurtIt;
+
     public MixinEntityArrow(World world) {
         super(world);
     }
@@ -65,9 +77,92 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
         return this.inGround;
     }
 
+    @Override
+    public void futureold$setHitSound(String sound) {
+        this.futureold$hitSound = sound;
+    }
+
+    @Override
+    public void futureold$setPierceLevel(int level) {
+        this.dataWatcher.updateObject(Arrows.PIERCE_WATCHER, (byte) level);
+    }
+
+    @Override
+    public int futureold$pierceLevel() {
+        return this.dataWatcher.getWatchableObjectByte(Arrows.PIERCE_WATCHER);
+    }
+
     @Inject(method = "entityInit", at = @At("TAIL"))
     private void futureold$color(CallbackInfo ci) {
         this.dataWatcher.addObject(Arrows.COLOR_WATCHER, -1);
+        this.dataWatcher.addObject(Arrows.PIERCE_WATCHER, (byte) 0);
+    }
+
+    @Inject(method = "onUpdate", at = @At("HEAD"))
+    private void futureold$tickStart(CallbackInfo ci) {
+        this.futureold$hurtIt = false;
+    }
+
+    /** canHitEntity: not one it has pierced (AbstractArrow.piercingIgnoreEntityIds). */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;canBeCollidedWith()Z"))
+    private boolean futureold$canHit(Entity e) {
+        return e.canBeCollidedWith()
+            && (this.futureold$pierced == null || !this.futureold$pierced.contains(e.getEntityId()));
+    }
+
+    /**
+     * onHitEntity's piercing: one that pierces remembers what it hits, and is gone (unhurt) once it has hit its level
+     * plus one. The client, which hurts nothing, takes such a hit as done (it flies on as the server's does).
+     */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/Entity;attackEntityFrom(Lnet/minecraft/util/DamageSource;F)Z"))
+    private boolean futureold$hit(Entity target, net.minecraft.util.DamageSource source, float damage) {
+        int pierce = futureold$pierceLevel();
+        if (pierce > 0) {
+            if (this.futureold$pierced == null) {
+                this.futureold$pierced = new java.util.HashSet<>();
+            }
+            if (this.futureold$pierced.size() >= pierce + 1) {
+                setDead();
+                return false;
+            }
+            this.futureold$pierced.add(target.getEntityId());
+            if (this.worldObj.isRemote) {
+                this.futureold$hurtIt = true;
+                return true;
+            }
+        }
+        boolean hurt = target.attackEntityFrom(source, damage);
+        this.futureold$hurtIt = hurt;
+        return hurt;
+    }
+
+    /** A piercing one that hurt what it hit flies on (26.3 discards only one of pierce level 0). */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/EntityArrow;setDead()V"))
+    private void futureold$dieOnHit(EntityArrow arrow) {
+        if (this.futureold$hurtIt && futureold$pierceLevel() > 0) {
+            this.futureold$hurtIt = false;
+            return;
+        }
+        arrow.setDead();
+    }
+
+    /** Its hit sound (a crossbow's), for entities and blocks. */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/EntityArrow;playSound(Ljava/lang/String;FF)V"))
+    private void futureold$hitSound(EntityArrow arrow, String sound, float volume, float pitch) {
+        arrow.playSound(
+            "random.bowhit".equals(sound) && this.futureold$hitSound != null ? this.futureold$hitSound : sound,
+            volume,
+            pitch);
     }
 
     @Inject(method = "onUpdate", at = @At("TAIL"))
@@ -115,12 +210,18 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
     @Inject(method = "writeEntityToNBT", at = @At("TAIL"))
     private void futureold$save(NBTTagCompound tag, CallbackInfo ci) {
         tag.setTag("item", futureold$pickup().writeToNBT(new NBTTagCompound()));
+        tag.setByte("PierceLevel", (byte) futureold$pierceLevel());
+        if (this.futureold$hitSound != null) {
+            tag.setString("SoundEvent", this.futureold$hitSound);
+        }
     }
 
     @Inject(method = "readEntityFromNBT", at = @At("TAIL"))
     private void futureold$load(NBTTagCompound tag, CallbackInfo ci) {
         ItemStack s = tag.hasKey("item", 10) ? ItemStack.loadItemStackFromNBT(tag.getCompoundTag("item")) : null;
         futureold$setPickup(s != null ? s : Arrows.defaultPickup((EntityArrow) (Object) this));
+        futureold$setPierceLevel(tag.getByte("PierceLevel"));
+        this.futureold$hitSound = tag.hasKey("SoundEvent", 8) ? tag.getString("SoundEvent") : null;
     }
 
     /** Arrow.handleEntityEvent: the puff of its effects running out. */

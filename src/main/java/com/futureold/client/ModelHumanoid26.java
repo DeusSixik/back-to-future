@@ -19,13 +19,14 @@ import com.futureold.item.ItemSpear;
  * armor, held items and heads with it): the layers of 26.3 (the 64x64 humanoid, the parched's two bodies, the new
  * baby zombie, the armor of adults and of babies) and HumanoidModel.setupAnim (walking, riding, the arms' poses: a
  * bow drawn, a spear held; the swing, a whack or a spear's stab; the arms' bobbing), with ZombieModel's raised arms
- * (AnimationUtils.animateZombieArms) or SkeletonModel's swing when it fights without a bow. A mob is right-handed
- * (1.7.10 has no left-handed mobs) and has no off hand.
+ * (AnimationUtils.animateZombieArms) or SkeletonModel's swing when it fights without a bow; the piglins'
+ * (AbstractPiglinModel's ears, PiglinModel's arm poses: dancing, a melee weapon raised and swung down, the crossbow
+ * held or charged, an item admired). A mob is right-handed (1.7.10 has no left-handed mobs).
  */
 public class ModelHumanoid26 extends ModelBiped {
 
     public enum Kind {
-        ZOMBIE, SKELETON
+        ZOMBIE, SKELETON, PIGLIN
     }
 
     private static final float PI = (float) Math.PI;
@@ -53,6 +54,13 @@ public class ModelHumanoid26 extends ModelBiped {
     public boolean sheared;
     /** The bogged's mushrooms on the head (BoggedModel), hidden when it is sheared. */
     protected ModelRenderer mushrooms;
+    /** A piglin's ears (none on its armor) and their angle at rest (adult 30, baby 5 degrees). */
+    protected ModelRenderer rightEar;
+    protected ModelRenderer leftEar;
+    protected float earAngleDeg = 30.0F;
+    /** A piglin's arm pose and its crossbow's charge time (PiglinRenderState). */
+    public com.futureold.entity.EntityModPiglin.PiglinArmPose piglinPose = com.futureold.entity.EntityModPiglin.PiglinArmPose.DEFAULT;
+    public float maxCrossbowChargeDuration = 25.0F;
 
     /** HumanoidModel.createMesh with a deformation (64 wide, the texture's height): the body and adult armor. */
     public ModelHumanoid26(Kind kind, float inflate, int textureHeight) {
@@ -117,6 +125,13 @@ public class ModelHumanoid26 extends ModelBiped {
             ? ((com.futureold.entity.EntityDrowned) e).getSwimAmount(partial)
             : 0.0F;
         this.sheared = e instanceof com.futureold.entity.EntityBogged && ((com.futureold.entity.EntityBogged) e).isSheared();
+        if (e instanceof com.futureold.entity.EntityModPiglin) {
+            com.futureold.entity.EntityModPiglin p = (com.futureold.entity.EntityModPiglin) e;
+            this.baby = p.isBaby();
+            this.piglinPose = p.getArmPose();
+            ItemStack use = held != null && held.getItem() instanceof com.futureold.item.ItemCrossbow ? held : null;
+            this.maxCrossbowChargeDuration = use != null ? com.futureold.item.Crossbows.chargeDuration(use) : 25.0F;
+        }
         this.isChild = false;
     }
 
@@ -189,7 +204,90 @@ public class ModelHumanoid26 extends ModelBiped {
         if (this.mushrooms != null) {
             this.mushrooms.showModel = !this.sheared;
         }
+        if (this.kind == Kind.PIGLIN) {
+            piglinAnim(pos, speed, age);
+        }
         copy(head, this.bipedHeadwear);
+    }
+
+    /**
+     * AbstractPiglinModel.setupAnim (the ears flapping by age and walk) and PiglinModel.setupAnim (the arm poses).
+     */
+    private void piglinAnim(float pos, float speed, float age) {
+        if (this.rightEar != null) {
+            float defaultAngle = this.earAngleDeg * PI / 180.0F;
+            float frequency = age * 0.1F + pos * 0.5F;
+            float amplitude = 0.08F + speed * 0.4F;
+            this.leftEar.rotateAngleZ = -defaultAngle - MathHelper.cos(frequency * 1.2F) * amplitude;
+            this.rightEar.rotateAngleZ = defaultAngle + MathHelper.cos(frequency) * amplitude;
+        }
+        ModelRenderer head = this.bipedHead, rightArm = this.bipedRightArm, leftArm = this.bipedLeftArm;
+        switch (this.piglinPose) {
+            case DANCING: {
+                float dancePos = age / 60.0F;
+                if (this.rightEar != null) {
+                    this.rightEar.rotateAngleZ = PI / 6.0F + PI / 180.0F * MathHelper.sin(dancePos * 30.0F) * 10.0F;
+                    this.leftEar.rotateAngleZ = -PI / 6.0F - PI / 180.0F * MathHelper.cos(dancePos * 30.0F) * 10.0F;
+                }
+                head.rotationPointX += MathHelper.sin(dancePos * 10.0F);
+                head.rotationPointY += MathHelper.sin(dancePos * 40.0F) + 0.4F;
+                rightArm.rotateAngleZ = PI / 180.0F * (70.0F + MathHelper.cos(dancePos * 40.0F) * 10.0F);
+                leftArm.rotateAngleZ = rightArm.rotateAngleZ * -1.0F;
+                rightArm.rotationPointY += MathHelper.sin(dancePos * 40.0F) * 0.5F - 0.5F;
+                leftArm.rotationPointY += MathHelper.sin(dancePos * 40.0F) * 0.5F + 0.5F;
+                this.bipedBody.rotationPointY += MathHelper.sin(dancePos * 40.0F) * 0.35F;
+                break;
+            }
+            case ATTACKING_WITH_MELEE_WEAPON:
+                if (this.onGround == 0.0F) {
+                    // holdWeaponHigh
+                    rightArm.rotateAngleX = -1.8F;
+                }
+                break;
+            case CROSSBOW_HOLD:
+                // AnimationUtils.animateCrossbowHold
+                rightArm.rotateAngleY = -0.3F + head.rotateAngleY;
+                leftArm.rotateAngleY = 0.6F + head.rotateAngleY;
+                rightArm.rotateAngleX = -PI / 2.0F + head.rotateAngleX + 0.1F;
+                leftArm.rotateAngleX = -1.5F + head.rotateAngleX;
+                break;
+            case CROSSBOW_CHARGE: {
+                // AnimationUtils.animateCrossbowCharge
+                rightArm.rotateAngleY = -0.8F;
+                rightArm.rotateAngleX = -0.97079635F;
+                leftArm.rotateAngleX = rightArm.rotateAngleX;
+                float useTicks = clamp(this.useTicks, 0.0F, this.maxCrossbowChargeDuration);
+                float lerpAlpha = useTicks / this.maxCrossbowChargeDuration;
+                leftArm.rotateAngleY = 0.4F + lerpAlpha * (0.85F - 0.4F);
+                leftArm.rotateAngleX = leftArm.rotateAngleX + lerpAlpha * (-PI / 2.0F - leftArm.rotateAngleX);
+                break;
+            }
+            case ADMIRING_ITEM:
+                head.rotateAngleX = 0.5F;
+                head.rotateAngleY = 0.0F;
+                leftArm.rotateAngleY = 0.5F;
+                leftArm.rotateAngleX = -0.9F;
+                break;
+            default:
+                break;
+        }
+    }
+
+    /** AnimationUtils.swingWeaponDown (the right arm the main one), with bobArms. */
+    private void swingWeaponDown(float attackTime, float age) {
+        ModelRenderer rightArm = this.bipedRightArm, leftArm = this.bipedLeftArm;
+        float attack2 = MathHelper.sin(attackTime * PI);
+        float attack = MathHelper.sin((1.0F - (1.0F - attackTime) * (1.0F - attackTime)) * PI);
+        rightArm.rotateAngleZ = 0.0F;
+        leftArm.rotateAngleZ = 0.0F;
+        rightArm.rotateAngleY = PI / 20.0F;
+        leftArm.rotateAngleY = -PI / 20.0F;
+        rightArm.rotateAngleX = -1.8849558F + MathHelper.cos(age * 0.09F) * 0.15F;
+        leftArm.rotateAngleX = -0.0F + MathHelper.cos(age * 0.19F) * 0.5F;
+        rightArm.rotateAngleX += attack2 * 2.2F - attack * 0.4F;
+        leftArm.rotateAngleX += attack2 * 1.2F - attack * 0.4F;
+        bob(rightArm, age, 1.0F);
+        bob(leftArm, age, -1.0F);
     }
 
     /** DrownedModel.setupSwimAnimation: the arms up over the head, waving, the legs kicking, the head straight. */
@@ -265,6 +363,12 @@ public class ModelHumanoid26 extends ModelBiped {
     /** setupAttackAnimation: the body turned with the swing, the arm a whack or (a spear's) stab; then the kind's. */
     private void setupAttackAnimation(float age) {
         float swing = this.onGround;
+        if (swing > 0.0F && this.kind == Kind.PIGLIN
+            && this.piglinPose == com.futureold.entity.EntityModPiglin.PiglinArmPose.ATTACKING_WITH_MELEE_WEAPON) {
+            // PiglinModel.setupAttackAnimation
+            swingWeaponDown(swing, age);
+            return;
+        }
         if (swing > 0.0F) {
             ModelRenderer body = this.bipedBody, rightArm = this.bipedRightArm, leftArm = this.bipedLeftArm;
             float ageScale = this.baby ? 0.5F : 1.0F;
@@ -611,8 +715,18 @@ public class ModelHumanoid26 extends ModelBiped {
      * (3, outer) - the other parts kept empty (retainExactParts). Its texture is the baby's (humanoid_baby, 64x64).
      */
     public static ModelHumanoid26 babyArmor(int slot) {
-        ModelHumanoid26 m = new ModelHumanoid26(Kind.ZOMBIE, 64, true);
-        float gx = -0.1F, gy = slot == 2 ? 0.3F : 0.5F, gz = 0.3F;
+        return babyArmor(Kind.ZOMBIE, slot, new float[] { -0.1F, 0.5F, 0.3F }, new float[] { -0.1F, 0.3F, 0.3F }, 0.0F,
+            0.0F);
+    }
+
+    /**
+     * HumanoidModel.createBabyArmorMesh of the outer and inner deformations (x, y, z) and an arm offset (x, y):
+     * AbstractPiglinModel.createBabyArmorMeshSet's is 0.7 all round, the arms 0.5 out and 0.5 up.
+     */
+    public static ModelHumanoid26 babyArmor(Kind kind, int slot, float[] outer, float[] inner, float armX, float armY) {
+        ModelHumanoid26 m = new ModelHumanoid26(kind, 64, true);
+        float[] g = slot == 2 ? inner : outer;
+        float gx = g[0], gy = g[1], gz = g[2];
         m.bipedHead = part(m, 0, 0);
         m.bipedHead.setRotationPoint(0.0F, 15.0F, 0.0F);
         m.bipedHeadwear = part(m, 0, 0);
@@ -622,9 +736,9 @@ public class ModelHumanoid26 extends ModelBiped {
         ModelRenderer waist = part(m, 0, 0);
         waist.setRotationPoint(0.0F, 19.0F, 0.0F);
         m.bipedRightArm = part(m, 0, 0);
-        m.bipedRightArm.setRotationPoint(-3.5F, 15.5F, 0.0F);
+        m.bipedRightArm.setRotationPoint(-3.5F - armX, 15.5F + armY, 0.0F);
         m.bipedLeftArm = part(m, 0, 0);
-        m.bipedLeftArm.setRotationPoint(3.5F, 15.5F, 0.0F);
+        m.bipedLeftArm.setRotationPoint(3.5F + armX, 15.5F + armY, 0.0F);
         // the mesh's "left_leg" is at +1.5, its "right_leg" at -1.5 (each with the other's foot, as 26.3 names them)
         m.bipedLeftLeg = part(m, 0, 0);
         m.bipedLeftLeg.setRotationPoint(1.5F, 20.0F, 0.5F);
@@ -658,5 +772,109 @@ public class ModelHumanoid26 extends ModelBiped {
         }
         m.rememberPose();
         return m;
+    }
+
+    /**
+     * AdultPiglinModel.createBodyLayer: PlayerModel's mesh (wide arms, sleeves and pants) without the jacket or hat,
+     * AbstractPiglinModel's head (snout, tusks) with its ears (64 x 64).
+     */
+    public static ModelHumanoid26 adultPiglin() {
+        ModelHumanoid26 m = new ModelHumanoid26(Kind.PIGLIN, 64, true);
+        m.bipedHead = part(m, 0, 0);
+        m.bipedHead.addBox(-5.0F, -8.0F, -4.0F, 10, 8, 8);
+        m.bipedHead.setTextureOffset(31, 1)
+            .addBox(-2.0F, -4.0F, -5.0F, 4, 4, 1);
+        m.bipedHead.setTextureOffset(2, 4)
+            .addBox(2.0F, -2.0F, -5.0F, 1, 2, 1);
+        m.bipedHead.setTextureOffset(2, 0)
+            .addBox(-3.0F, -2.0F, -5.0F, 1, 2, 1);
+        m.leftEar = part(m, 51, 6);
+        m.leftEar.addBox(0.0F, 0.0F, -2.0F, 1, 5, 4);
+        m.leftEar.setRotationPoint(4.5F, -6.0F, 0.0F);
+        m.leftEar.rotateAngleZ = -PI / 6.0F;
+        m.bipedHead.addChild(m.leftEar);
+        m.rightEar = part(m, 39, 6);
+        m.rightEar.addBox(-1.0F, 0.0F, -2.0F, 1, 5, 4);
+        m.rightEar.setRotationPoint(-4.5F, -6.0F, 0.0F);
+        m.rightEar.rotateAngleZ = PI / 6.0F;
+        m.bipedHead.addChild(m.rightEar);
+        m.bipedHeadwear = part(m, 0, 0);
+        m.bipedBody = part(m, 16, 16);
+        m.bipedBody.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4);
+        m.bipedRightArm = part(m, 40, 16);
+        m.bipedRightArm.addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4);
+        m.bipedRightArm.setTextureOffset(40, 32)
+            .addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, 0.25F);
+        m.bipedRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
+        m.bipedLeftArm = part(m, 32, 48);
+        m.bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4);
+        m.bipedLeftArm.setTextureOffset(48, 48)
+            .addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, 0.25F);
+        m.bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
+        m.bipedRightLeg = part(m, 0, 16);
+        m.bipedRightLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4);
+        m.bipedRightLeg.setTextureOffset(0, 32)
+            .addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, 0.25F);
+        m.bipedRightLeg.setRotationPoint(-1.9F, 12.0F, 0.0F);
+        m.bipedLeftLeg = part(m, 16, 48);
+        m.bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4);
+        m.bipedLeftLeg.setTextureOffset(0, 48)
+            .addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, 0.25F);
+        m.bipedLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
+        m.earAngleDeg = 30.0F;
+        m.rememberPose();
+        return m;
+    }
+
+    /** BabyPiglinModel.createBodyLayer (64 x 64): its own small body, head with a snout, ears at 5 degrees. */
+    public static ModelHumanoid26 babyPiglin() {
+        ModelHumanoid26 m = new ModelHumanoid26(Kind.PIGLIN, 64, true);
+        m.bipedBody = part(m, 0, 13);
+        m.bipedBody.addBox(-3.0F, -3.0F, -1.0F, 6, 5, 3);
+        m.bipedBody.setRotationPoint(0.0F, 18.0F, -0.5F);
+        m.bipedHead = part(m, 21, 30);
+        m.bipedHead.addBox(-1.5F, -3.0F, -4.5F, 3, 3, 1);
+        m.bipedHead.setTextureOffset(0, 0)
+            .addBox(-4.5F, -6.0F, -3.5F, 9, 6, 7);
+        m.bipedHead.setRotationPoint(0.0F, 15.0F, 0.0F);
+        m.bipedHeadwear = part(m, 0, 0);
+        m.bipedHeadwear.setRotationPoint(0.0F, 15.0F, 0.0F);
+        m.leftEar = part(m, 0, 0);
+        m.leftEar.setRotationPoint(4.2F, -4.0F, 0.0F);
+        ModelRenderer leftR1 = part(m, 0, 21);
+        leftR1.addBox(-0.5F, -3.0F, -2.0F, 1, 6, 4);
+        leftR1.setRotationPoint(1.0F, 1.75F, 0.0F);
+        leftR1.rotateAngleZ = -0.6109F;
+        m.leftEar.addChild(leftR1);
+        m.bipedHead.addChild(m.leftEar);
+        m.rightEar = part(m, 0, 0);
+        m.rightEar.setRotationPoint(-4.2F, -4.0F, 0.0F);
+        ModelRenderer rightR1 = part(m, 18, 13);
+        rightR1.addBox(-0.5F, -3.0F, -2.0F, 1, 6, 4);
+        rightR1.setRotationPoint(-1.0F, 1.75F, 0.0F);
+        rightR1.rotateAngleZ = 0.6109F;
+        m.rightEar.addChild(rightR1);
+        m.bipedHead.addChild(m.rightEar);
+        m.bipedLeftArm = part(m, 28, 13);
+        m.bipedLeftArm.addBox(-1.0F, 0.0F, -1.5F, 2, 5, 3);
+        m.bipedLeftArm.setRotationPoint(4.0F, 15.0F, 0.0F);
+        m.bipedRightArm = part(m, 10, 30);
+        m.bipedRightArm.addBox(-1.0F, 0.0F, -1.5F, 2, 5, 3);
+        m.bipedRightArm.setRotationPoint(-4.0F, 15.0F, 0.0F);
+        m.bipedRightLeg = part(m, 22, 23);
+        m.bipedRightLeg.addBox(-1.5F, 0.0F, -1.5F, 3, 4, 3);
+        m.bipedRightLeg.setRotationPoint(-1.5F, 20.0F, 0.0F);
+        m.bipedLeftLeg = part(m, 10, 23);
+        m.bipedLeftLeg.addBox(-1.5F, 0.0F, -1.5F, 3, 4, 3);
+        m.bipedLeftLeg.setRotationPoint(1.5F, 20.0F, 0.0F);
+        m.earAngleDeg = 5.0F;
+        m.rememberPose();
+        return m;
+    }
+
+    /** AbstractPiglinModel.createBabyArmorMeshSet(0.7, 0.7, arms 0.5 out and 0.5 up) of a slot. */
+    public static ModelHumanoid26 babyPiglinArmor(int slot) {
+        return babyArmor(Kind.PIGLIN, slot, new float[] { 0.7F, 0.7F, 0.7F }, new float[] { 0.7F, 0.7F, 0.7F }, 0.5F,
+            -0.5F);
     }
 }

@@ -356,6 +356,14 @@ public final class Brain<E extends EntityCreature> {
                 case POS:
                     m.setIntArray("value", ((int[]) s.value).clone());
                     break;
+                case GLOBAL_POS: {
+                    int[] g = (int[]) s.value;
+                    NBTTagCompound gp = new NBTTagCompound();
+                    gp.setString("dimension", dimensionKey(g[0]));
+                    gp.setIntArray("pos", new int[] { g[1], g[2], g[3] });
+                    m.setTag("value", gp);
+                    break;
+                }
                 default:
                     m.setTag("value", new NBTTagCompound());
                     break;
@@ -399,11 +407,57 @@ public final class Brain<E extends EntityCreature> {
                                 .clone()
                             : null;
                     break;
+                case GLOBAL_POS: {
+                    value = null;
+                    if (v instanceof NBTTagCompound) {
+                        NBTTagCompound gp = (NBTTagCompound) v;
+                        int[] p = gp.getIntArray("pos");
+                        Integer dim = dimensionOf(gp.getString("dimension"));
+                        if (p.length == 3 && dim != null) {
+                            value = new int[] { dim, p[0], p[1], p[2] };
+                        }
+                    }
+                    break;
+                }
                 default:
                     value = v != null ? Boolean.TRUE : null;
                     break;
             }
             setMemoryInternal(type, value, m.hasKey("ttl") ? m.getLong("ttl") : Slot.NEVER_EXPIRE);
+        }
+    }
+
+    /** A dimension's key (Level.OVERWORLD, NETHER, END; the others as the mod's of their id). */
+    static String dimensionKey(int id) {
+        switch (id) {
+            case 0:
+                return "minecraft:overworld";
+            case -1:
+                return "minecraft:the_nether";
+            case 1:
+                return "minecraft:the_end";
+            default:
+                return "futureold:dimension_" + id;
+        }
+    }
+
+    static Integer dimensionOf(String key) {
+        switch (key) {
+            case "minecraft:overworld":
+                return 0;
+            case "minecraft:the_nether":
+                return -1;
+            case "minecraft:the_end":
+                return 1;
+            default:
+                if (key.startsWith("futureold:dimension_")) {
+                    try {
+                        return Integer.valueOf(key.substring("futureold:dimension_".length()));
+                    } catch (NumberFormatException e) {
+                        return null;
+                    }
+                }
+                return null;
         }
     }
 

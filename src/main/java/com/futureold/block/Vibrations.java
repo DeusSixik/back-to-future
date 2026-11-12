@@ -184,7 +184,7 @@ public final class Vibrations {
      * 26.3's BLOCK_OPEN (10) and BLOCK_CLOSE (9) of a door, trapdoor or gate, by hand or by redstone (a sensor's
      * power too, which lets sensors with trapdoors beside them pass vibrations on).
      */
-    static void toggled(World world, int x, int y, int z, Entity source) {
+    public static void toggled(World world, int x, int y, int z, Entity source) {
         Block b = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
         boolean open;

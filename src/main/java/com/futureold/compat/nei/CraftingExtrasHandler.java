@@ -24,6 +24,7 @@ import com.futureold.item.ArmorTrims;
 import com.futureold.item.Fireworks;
 import com.futureold.item.ItemLingeringPotion;
 import com.futureold.item.ItemShield;
+import com.futureold.item.ItemTippedArrow;
 import com.futureold.item.ModItems;
 import com.futureold.recipe.DecoratedPotRecipe;
 import com.futureold.recipe.ShieldDecorationRecipe;
@@ -330,7 +331,8 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
         if (result == null) {
             return;
         }
-        if (ModItems.is(result, "tipped_arrow")) {
+        // a tipped arrow's damage is its potion's (ModItems.is compares the damage, so only the item here)
+        if (result.getItem() instanceof ItemTippedArrow) {
             ItemStack potion = ModItems.stack("lingering_potion", 1);
             potion.setItemDamage(result.getItemDamage());
             tipped(potion, null);

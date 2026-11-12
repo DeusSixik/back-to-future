@@ -240,6 +240,7 @@ public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVar
         IInventory inv = inventory(world, x, y, z);
         if (inv != null) {
             player.displayGUIChest(inv);
+            com.futureold.entity.PiglinAi.angerNearbyPiglins(player, true);
         }
         return true;
     }

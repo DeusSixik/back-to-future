@@ -35,9 +35,6 @@ import com.futureold.entity.ai.brain.Sensor;
  * what it fears at 1.3 to 15 off, 5 to 20 s), its anger shared with the adult hoglins it sees, its retreat from piglins
  * that outnumber them, and the sound of each activity. With HoglinSpecificSensor: the nearest repellent (8 across, 4
  * up and down) and the adult piglins and hoglins it sees.
- * <p>
- * The mod has no piglins yet ({@link #isPiglin} knows none): the hoglin never sees one, so it never retreats from
- * them nor walks off from them.
  */
 public final class HoglinAi {
 
@@ -57,9 +54,9 @@ public final class HoglinAi {
 
     private HoglinAi() {}
 
-    /** 26.3's Piglin (the mod has none yet). */
+    /** 26.3's Piglin (EntityTypes.PIGLIN: not the brute). */
     static boolean isPiglin(EntityLivingBase e) {
-        return false;
+        return e instanceof EntityPiglin;
     }
 
     /** HoglinAi.getActivities. */

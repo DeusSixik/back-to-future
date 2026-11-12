@@ -84,6 +84,7 @@ public class BlockBarrel extends BlockContainer implements BakedModels.Holder {
         float hz) {
         if (!world.isRemote && world.getTileEntity(x, y, z) instanceof Tile) {
             player.displayGUIChest((Tile) world.getTileEntity(x, y, z));
+            com.futureold.entity.PiglinAi.angerNearbyPiglins(player, true);
         }
         return true;
     }

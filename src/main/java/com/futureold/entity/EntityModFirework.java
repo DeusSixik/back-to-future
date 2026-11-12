@@ -80,7 +80,13 @@ public class EntityModFirework extends EntityFireworkRocket implements IEntityAd
 
     /** A rocket shot at an angle (FireworkRocketItem.asProjectile, a dispenser's). */
     public static EntityModFirework shotAtAngle(World world, double x, double y, double z, ItemStack stack) {
-        EntityModFirework rocket = new EntityModFirework(world, x, y, z, stack, null);
+        return shotAtAngle(world, x, y, z, stack, null);
+    }
+
+    /** FireworkRocketEntity(level, item, owner, x, y, z, true): shot at an angle by someone (a crossbow's). */
+    public static EntityModFirework shotAtAngle(World world, double x, double y, double z, ItemStack stack,
+        Entity owner) {
+        EntityModFirework rocket = new EntityModFirework(world, x, y, z, stack, owner);
         rocket.dataWatcher.updateObject(DATA_SHOT_AT_ANGLE, (byte) 1);
         return rocket;
     }
