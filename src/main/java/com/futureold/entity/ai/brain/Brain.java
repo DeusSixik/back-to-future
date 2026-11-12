@@ -150,6 +150,11 @@ public final class Brain<E extends EntityCreature> {
         return Optional.ofNullable((U) slot(type).value);
     }
 
+    /** getTimeUntilExpiry: the ticks its value has left (Long.MAX_VALUE: it never expires). */
+    public long getTimeUntilExpiry(Memory<?> type) {
+        return slot(type).timeToLive;
+    }
+
     public boolean isMemoryValue(Memory<?> type, Object value) {
         Slot s = this.memories.get(type);
         return s != null && Objects.equals(value, s.value);

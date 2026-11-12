@@ -369,4 +369,44 @@ public abstract class Sensor<E extends EntityCreature> {
             return set;
         }
     }
+
+    /**
+     * AxolotlAttackablesSensor: the nearest visible one within 8 in water that it may attack, of
+     * axolotl_always_hostiles, or of axolotl_hunt_targets while it has no hunting cooldown (the tests given).
+     */
+    public static class AxolotlAttackables<E extends EntityCreature> extends NearestVisibleLivingEntity<E> {
+
+        public static final float TARGET_DETECTION_DISTANCE = 8.0F;
+        private final Predicate<EntityLivingBase> alwaysHostile;
+        private final Predicate<EntityLivingBase> huntTarget;
+
+        public AxolotlAttackables(Predicate<EntityLivingBase> alwaysHostile, Predicate<EntityLivingBase> huntTarget) {
+            this.alwaysHostile = alwaysHostile;
+            this.huntTarget = huntTarget;
+        }
+
+        @Override
+        protected boolean isMatchingEntity(E body, EntityLivingBase mob) {
+            return mob.getDistanceSqToEntity(body) <= 64.0D && mob.isInWater()
+                && (this.alwaysHostile.test(mob) || isHuntTarget(body, mob))
+                && isEntityAttackable(body, mob);
+        }
+
+        private boolean isHuntTarget(E body, EntityLivingBase mob) {
+            return !Brain.of(body)
+                .hasMemoryValue(Memory.HAS_HUNTING_COOLDOWN) && this.huntTarget.test(mob);
+        }
+
+        @Override
+        protected Memory<EntityLivingBase> getMemoryToSet() {
+            return Memory.NEAREST_ATTACKABLE;
+        }
+
+        @Override
+        public Set<Memory<?>> requires() {
+            Set<Memory<?>> set = super.requires();
+            set.add(Memory.HAS_HUNTING_COOLDOWN);
+            return set;
+        }
+    }
 }

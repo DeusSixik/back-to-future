@@ -129,6 +129,10 @@ public final class Potions {
                     }
                 }
             }
+            // rehydrates_axolotls: water
+            for (Object o : world.getEntitiesWithinAABB(EntityAxolotl.class, around)) {
+                ((EntityAxolotl) o).rehydrate();
+            }
         }
         List<?> effects = stack != null ? Items.potionitem.getEffects(stack) : Items.potionitem.getEffects(damage);
         if (effects != null && !effects.isEmpty()) {

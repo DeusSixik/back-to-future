@@ -27,7 +27,7 @@ import com.futureold.entity.EntityTadpole;
 import com.futureold.entity.EntityTropicalFish;
 
 /**
- * 26.3's MobBucketItem of water (the fish's and the tadpole's buckets): aimed at a block (through fluids) it pours
+ * 26.3's MobBucketItem of water (the fish's, the tadpole's and the axolotl's buckets): aimed at a block (through fluids) it pours
  * its water by it, as a water bucket, with its empty sound, and lets out the mob kept in it (BucketEntityData; from a
  * bucket, so it stays), which makes its ambient sound; an empty bucket is left (not in creative). The tropical fish's
  * names its fish (TropicalFish.Pattern.addToTooltip: a common one's name, else its pattern and colors).
@@ -60,6 +60,11 @@ public class ItemMobBucket extends Item {
                 return new ItemMobBucket(EntityTropicalFish::new, fish, true);
             case "pufferfish_bucket":
                 return new ItemMobBucket(EntityPufferfish::new, fish, false);
+            case "axolotl_bucket":
+                return new ItemMobBucket(
+                    com.futureold.entity.EntityAxolotl::new,
+                    FutureOld.MOD_ID + ":item.bucket.empty_axolotl",
+                    false);
             default:
                 return null;
         }
@@ -105,7 +110,9 @@ public class ItemMobBucket extends Item {
             if (stack.hasDisplayName()) {
                 mob.setCustomNameTag(stack.getDisplayName());
             }
-            mob.onSpawnWithEgg(null);
+            if (((BucketMob) mob).finalizeFromBucket()) {
+                mob.onSpawnWithEgg(null);
+            }
             if (stack.hasTagCompound()) {
                 ((BucketMob) mob).loadFromBucketTag(data(stack));
             }

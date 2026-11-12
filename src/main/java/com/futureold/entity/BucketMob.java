@@ -12,6 +12,14 @@ public interface BucketMob {
     /** loadFromBucketTag: of the bucket's BucketEntityData. */
     void loadFromBucketTag(NBTTagCompound data);
 
+    /**
+     * Whether a bucket letting it out spawns it as a spawn egg would (1.7.10's onSpawnWithEgg); the axolotl's
+     * finalizeSpawn does nothing for EntitySpawnReason.BUCKET.
+     */
+    default boolean finalizeFromBucket() {
+        return true;
+    }
+
     /** setFromBucket(true): let out of a bucket, it stays. */
     void setFromBucket(boolean fromBucket);
 

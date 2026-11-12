@@ -103,6 +103,8 @@ public final class Memory<T> {
     /** A block (x, y, z). */
     public static final Memory<int[]> NEAREST_REPELLENT = new Memory<>("nearest_repellent", Codec.NONE);
     public static final Memory<Boolean> PACIFIED = new Memory<>("pacified", Codec.NONE);
+    public static final Memory<Integer> PLAY_DEAD_TICKS = new Memory<>("play_dead_ticks", Codec.INT);
+    public static final Memory<Boolean> HAS_HUNTING_COOLDOWN = new Memory<>("has_hunting_cooldown", Codec.BOOL);
 
     public final String name;
     final Codec codec;

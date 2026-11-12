@@ -706,6 +706,16 @@
    ]
   },
   {
+   "name": "axolotl_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "axolotl_spawn_egg",
+     "tex": "axolotl_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1352,6 +1362,16 @@
      "meta": 0,
      "id": "black_harness",
      "tex": "black_harness"
+    }
+   ]
+  },
+  {
+   "name": "axolotl_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "axolotl_bucket",
+     "tex": "axolotl_bucket"
     }
    ]
   },

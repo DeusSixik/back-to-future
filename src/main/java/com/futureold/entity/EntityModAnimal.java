@@ -88,13 +88,13 @@ public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
         if (stack != null && isBreedingItem(stack)) {
             int age = getGrowingAge();
             if (!this.worldObj.isRemote && age == 0 && canFallInLove()) {
-                usePlayerItem(player, stack);
+                useFood(player, stack);
                 func_146082_f(player);
                 playEatingSound();
                 return true;
             }
             if (AgeLock.canAgeUp(this)) {
-                usePlayerItem(player, stack);
+                useFood(player, stack);
                 if (!this.worldObj.isRemote) {
                     ageUp((int) ((-age / 20) * 0.1F));
                 }
@@ -116,6 +116,11 @@ public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
     }
 
     protected void playEatingSound() {}
+
+    /** The mob's usePlayerItem of its food (the axolotl's leaves a water bucket); Animal's by default. */
+    protected void useFood(EntityPlayer player, ItemStack held) {
+        usePlayerItem(player, held);
+    }
 
     /** Animal.usePlayerItem: one of the held stack used (not in creative). */
     protected static void usePlayerItem(EntityPlayer player, ItemStack held) {

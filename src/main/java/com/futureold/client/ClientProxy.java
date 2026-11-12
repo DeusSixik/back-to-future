@@ -402,6 +402,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCreaking.class, new RenderCreaking());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityHappyGhast.class, new RenderHappyGhast());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityAxolotl.class, new RenderAxolotl());
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntitySpectralArrow.class,
             new net.minecraft.client.renderer.entity.RenderArrow() {

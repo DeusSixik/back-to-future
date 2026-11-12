@@ -15,5 +15,6 @@ public enum Activity {
     EMERGE,
     DIG,
     SNIFF,
+    PLAY_DEAD,
     PANIC
 }

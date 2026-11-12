@@ -31,5 +31,14 @@
   "futureold.tadpole",
   "futureold.tropical_fish",
   "futureold.zombie_nautilus"
- ]
+ ],
+ "axolotl_hunt_targets": [
+  "Squid",
+  "futureold.cod",
+  "futureold.pufferfish",
+  "futureold.salmon",
+  "futureold.tadpole",
+  "futureold.tropical_fish"
+ ],
+ "axolotl_always_hostiles": []
 }

@@ -154,6 +154,7 @@ public class FutureOld {
         com.futureold.entity.EntityParched.register(this);
         com.futureold.entity.EntityCreaking.register(this);
         com.futureold.entity.EntityHappyGhast.register(this);
+        com.futureold.entity.EntityAxolotl.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Leashes());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());

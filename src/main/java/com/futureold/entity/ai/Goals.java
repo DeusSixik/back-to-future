@@ -43,6 +43,11 @@ public final class Goals {
         if (target instanceof EntityPlayer && ((EntityPlayer) target).capabilities.disableDamage) {
             return false;
         }
+        // Axolotl.canBeSeenAsEnemy: not while it plays dead
+        if (target instanceof com.futureold.entity.EntityAxolotl
+            && ((com.futureold.entity.EntityAxolotl) target).isPlayingDead()) {
+            return false;
+        }
         return !target.isEntityInvulnerable() && target.isEntityAlive();
     }
 

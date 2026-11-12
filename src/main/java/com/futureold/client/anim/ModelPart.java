@@ -166,11 +166,38 @@ public class ModelPart {
         }
         Tessellator t = Tessellator.instance;
         for (Object o : this.cubes.cubeList) {
-            ((ModelBox) o).render(t, scale);
+            ModelBox box = (ModelBox) o;
+            if (isFlat(box)) {
+                renderFlat(box, t, scale);
+            } else {
+                box.render(t, scale);
+            }
         }
         for (ModelPart child : this.children.values()) {
             child.render(scale);
         }
         GL11.glPopMatrix();
+    }
+
+    /** A cube of no thickness on some axis (a leg, a gill, a fin): its two big faces lie on one plane. */
+    private static boolean isFlat(ModelBox box) {
+        return box.posX1 == box.posX2 || box.posY1 == box.posY2 || box.posZ1 == box.posZ2;
+    }
+
+    /**
+     * A flat cube with its back faces culled, so that each side shows its own face only. 1.7.10 draws mobs without
+     * culling (RendererLivingEntity), and the two faces, a hair apart (a CubeDeformation) or on one plane, then fight
+     * over the depth and show in stripes. ModelBox's faces wind counter-clockwise seen from outside (mirrored ones are
+     * flipped back), and the renderer's scale of -1, -1, 1 keeps that.
+     */
+    private static void renderFlat(ModelBox box, Tessellator t, float scale) {
+        boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        if (!cull) {
+            GL11.glEnable(GL11.GL_CULL_FACE);
+        }
+        box.render(t, scale);
+        if (!cull) {
+            GL11.glDisable(GL11.GL_CULL_FACE);
+        }
     }
 }

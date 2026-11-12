@@ -586,7 +586,7 @@ public final class Behaviors {
     public static class FollowTemptation<E extends EntityCreature> extends Behavior<E> {
 
         public static final int TEMPTATION_COOLDOWN = 100;
-        private final float speedModifier;
+        private final Function<EntityCreature, Float> speedModifier;
         private final Function<EntityCreature, Double> closeEnough;
         /** It walks to the player's eyes (the ghastling's), not its feet. */
         private final boolean lookInTheEyes;
@@ -606,6 +606,16 @@ public final class Behaviors {
 
         public FollowTemptation(float speedModifier, Function<EntityCreature, Double> closeEnough,
             boolean lookInTheEyes) {
+            this(mob -> speedModifier, closeEnough, lookInTheEyes);
+        }
+
+        /** FollowTemptation(speedModifier): the speed by the mob (the axolotl's: in water or not). */
+        public FollowTemptation(Function<EntityCreature, Float> speedModifier) {
+            this(speedModifier, mob -> 2.5D, false);
+        }
+
+        public FollowTemptation(Function<EntityCreature, Float> speedModifier,
+            Function<EntityCreature, Double> closeEnough, boolean lookInTheEyes) {
             super(
                 mem(
                     Memory.LOOK_TARGET,
@@ -659,7 +669,7 @@ public final class Behaviors {
                     Memory.WALK_TARGET,
                     new WalkTarget(
                         new PositionTracker.EntityTracker(player, this.lookInTheEyes, this.lookInTheEyes),
-                        this.speedModifier,
+                        this.speedModifier.apply(body),
                         2));
             }
         }
@@ -914,16 +924,25 @@ public final class Behaviors {
     /** SetWalkTargetFromLookTarget: it walks to what it looks at. */
     public static <E extends EntityCreature> OneShot<E> setWalkTargetFromLookTarget(float speedModifier,
         int closeEnoughDistance) {
+        return setWalkTargetFromLookTarget(mob -> true, mob -> speedModifier, closeEnoughDistance);
+    }
+
+    /** SetWalkTargetFromLookTarget.create(canSetWalkTargetPredicate, speedModifier, closeEnoughDistance). */
+    public static <E extends EntityCreature> OneShot<E> setWalkTargetFromLookTarget(Predicate<E> canSetWalkTarget,
+        Function<E, Float> speedModifier, int closeEnoughDistance) {
         return OneShot.create(
             mem(Memory.WALK_TARGET, ABSENT, Memory.LOOK_TARGET, PRESENT),
             (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                if (!canSetWalkTarget.test(body)) {
+                    return false;
+                }
                 Brain<?> brain = Brain.of(body);
                 brain.setMemory(
                     Memory.WALK_TARGET,
                     new WalkTarget(
                         brain.getMemory(Memory.LOOK_TARGET)
                             .get(),
-                        speedModifier,
+                        speedModifier.apply(body),
                         closeEnoughDistance));
                 return true;
             });
@@ -1360,6 +1379,12 @@ public final class Behaviors {
      */
     public static <E extends EntityCreature> OneShot<E> setWalkTargetFromAttackTargetIfTargetOutOfReach(
         float speedModifier) {
+        return setWalkTargetFromAttackTargetIfTargetOutOfReach(mob -> speedModifier);
+    }
+
+    /** SetWalkTargetFromAttackTargetIfTargetOutOfReach.create(speedModifier): the speed by the mob. */
+    public static <E extends EntityCreature> OneShot<E> setWalkTargetFromAttackTargetIfTargetOutOfReach(
+        Function<E, Float> speedModifier) {
         return OneShot.create(
             mem(
                 Memory.WALK_TARGET,
@@ -1380,7 +1405,7 @@ public final class Behaviors {
                     brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(target, true));
                     brain.setMemory(
                         Memory.WALK_TARGET,
-                        new WalkTarget(new PositionTracker.EntityTracker(target, false), speedModifier, 0));
+                        new WalkTarget(new PositionTracker.EntityTracker(target, false), speedModifier.apply(body), 0));
                 }
                 return true;
             });
@@ -1726,5 +1751,86 @@ public final class Behaviors {
         double dy = other.boundingBox.minY - body.boundingBox.minY;
         double dz = other.posZ - body.posZ;
         return dx * dx + dy * dy + dz * dz;
+    }
+
+    /** StopAttackingIfTargetInvalid.create(onTargetErased): the mob's canAttack, never stopped otherwise, tiring. */
+    public static <E extends EntityCreature> OneShot<E> stopAttackingIfTargetInvalid(
+        java.util.function.BiConsumer<E, EntityLivingBase> onTargetErased) {
+        return stopAttackingIfTargetInvalid((b, t) -> Goals.canAttack(t), (b, t) -> false, onTargetErased, true);
+    }
+
+    /**
+     * ValidatePlayDead: its play dead ticks count down; at 0 they are forgotten, with who hurt it, and it goes back to
+     * its default activity.
+     */
+    public static <E extends EntityCreature> OneShot<E> validatePlayDead() {
+        return OneShot.create(
+            mem(Memory.PLAY_DEAD_TICKS, PRESENT, Memory.HURT_BY_ENTITY, REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                int ticks = brain.getMemory(Memory.PLAY_DEAD_TICKS)
+                    .get();
+                if (ticks <= 0) {
+                    brain.eraseMemory(Memory.PLAY_DEAD_TICKS);
+                    brain.eraseMemory(Memory.HURT_BY_ENTITY);
+                    brain.useDefaultActivity();
+                } else {
+                    brain.setMemory(Memory.PLAY_DEAD_TICKS, ticks - 1);
+                }
+                return true;
+            });
+    }
+
+    /**
+     * TryFindLiquid (of water): out of water, without a target, every 40 ticks it goes to a water block within the
+     * range (not straight up or down): the first with air over it, else the first not within 1.5 of it. While it
+     * waits, the wait is put 22 ticks on from then (26.3's own).
+     */
+    public static <E extends EntityCreature> OneShot<E> tryFindLiquid(int range, float speedModifier) {
+        long[] nextOkStartTime = { 0L };
+        return OneShot.create(
+            mem(Memory.ATTACK_TARGET, ABSENT, Memory.WALK_TARGET, ABSENT, Memory.LOOK_TARGET, REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                int[] p = blockPos(body);
+                if (RandomPos.isWater(level, p[0], p[1], p[2])) {
+                    return false;
+                }
+                if (timestamp < nextOkStartTime[0]) {
+                    nextOkStartTime[0] = timestamp + 20L + 2L;
+                    return true;
+                }
+                int[] found = null;
+                for (int[] d : ManhattanBox.offsets(range)) {
+                    if (d[0] == 0 && d[2] == 0) {
+                        continue;
+                    }
+                    int x = p[0] + d[0];
+                    int y = p[1] + d[1];
+                    int z = p[2] + d[2];
+                    // a LiquidBlock of water (not a waterlogged block)
+                    if (level.getBlock(x, y, z)
+                        .getMaterial() != net.minecraft.block.material.Material.water) {
+                        continue;
+                    }
+                    if (level.isAirBlock(x, y + 1, z)) {
+                        found = new int[] { x, y, z };
+                        break;
+                    }
+                    double cx = x + 0.5D - body.posX;
+                    double cy = y + 0.5D - body.posY;
+                    double cz = z + 0.5D - body.posZ;
+                    if (found == null && !(cx * cx + cy * cy + cz * cz < 1.5D * 1.5D)) {
+                        found = new int[] { x, y, z };
+                    }
+                }
+                if (found != null) {
+                    PositionTracker.BlockPosTracker t = new PositionTracker.BlockPosTracker(found[0], found[1], found[2]);
+                    Brain<?> brain = Brain.of(body);
+                    brain.setMemory(Memory.LOOK_TARGET, t);
+                    brain.setMemory(Memory.WALK_TARGET, new WalkTarget(t, speedModifier, 0));
+                }
+                nextOkStartTime[0] = timestamp + 40L;
+                return true;
+            });
     }
 }
