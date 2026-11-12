@@ -631,6 +631,16 @@
    ]
   },
   {
+   "name": "dolphin_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dolphin_spawn_egg",
+     "tex": "dolphin_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

@@ -143,6 +143,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void dolphinSpeed(World world, double x, double y, double z) {
+        net.minecraft.client.Minecraft.getMinecraft().effectRenderer
+            .addEffect(new DolphinSpeedParticle(world, x, y, z));
+    }
+
+    @Override
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
             .addEffect(new SpitParticle(world, x, y, z, vx, vy, vz));
@@ -331,6 +337,7 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityEndermite.class, new RenderEndermite());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityLlama.class, new RenderLlama());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityDolphin.class, new RenderDolphin());
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);

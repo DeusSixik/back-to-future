@@ -1860,4 +1860,272 @@ public final class Goals {
             }
         }
     }
+
+    // ------------------------------------------------------------------ water creatures
+
+    /** Entity.moveRelative of a mob's own input (xxa, yya, zza) at a speed, then Entity.move: its own push. */
+    static void pushSelf(MobAi ai, float speed) {
+        EntityCreature mob = ai.mob;
+        double x = mob.moveStrafing;
+        double y = ai.yya;
+        double z = mob.moveForward;
+        double length = x * x + y * y + z * z;
+        if (length >= 1.0E-7D) {
+            if (length > 1.0D) {
+                double l = Math.sqrt(length);
+                x /= l;
+                y /= l;
+                z /= l;
+            }
+            x *= speed;
+            y *= speed;
+            z *= speed;
+            float sin = MathHelper.sin(mob.rotationYaw * (float) (Math.PI / 180.0D));
+            float cos = MathHelper.cos(mob.rotationYaw * (float) (Math.PI / 180.0D));
+            mob.motionX += x * cos - z * sin;
+            mob.motionY += y;
+            mob.motionZ += z * cos + x * sin;
+        }
+        mob.moveEntity(mob.motionX, mob.motionY, mob.motionZ);
+    }
+
+    /**
+     * 26.3's BreathAirGoal: under 140 air it swims up to the first place within 8 above that gives air (no fluid,
+     * passable; 26.3's bubble columns too, which the mod lacks), else 8 up, pushing itself (0.02) besides.
+     */
+    public static class BreathAir extends Goal {
+
+        private final MobAi ai;
+
+        public BreathAir(MobAi ai) {
+            this.ai = ai;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.ai.mob.getAir() < 140;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
+        }
+
+        @Override
+        public boolean isInterruptable() {
+            return false;
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.stop();
+            findAirPosition();
+        }
+
+        private void findAirPosition() {
+            EntityCreature mob = this.ai.mob;
+            World world = mob.worldObj;
+            int x = MathHelper.floor_double(mob.posX);
+            int y = MathHelper.floor_double(mob.posY);
+            int z = MathHelper.floor_double(mob.posZ);
+            int[] dest = null;
+            for (int yy = y; yy <= y + 8 && dest == null; yy++) {
+                net.minecraft.block.Block b = world.getBlock(x, yy, z);
+                // givesAir: no fluid (the mod has no bubble columns), passable on land
+                if (!b.getMaterial()
+                    .isLiquid() && b.getBlocksMovement(world, x, yy, z)) {
+                    dest = new int[] { x, yy, z };
+                }
+            }
+            if (dest == null) {
+                dest = new int[] { x, MathHelper.floor_double(mob.posY + 8.0D), z };
+            }
+            this.ai.navigation.moveTo(dest[0], dest[1] + 1, dest[2], 1.0D);
+        }
+
+        @Override
+        public void tick() {
+            findAirPosition();
+            pushSelf(this.ai, 0.02F);
+        }
+    }
+
+    /** 26.3's TryFindLiquidGoal of water: on the ground out of water, it heads for water within 2 about and below. */
+    public static class TryFindWater extends Goal {
+
+        private final MobAi ai;
+
+        public TryFindWater(MobAi ai) {
+            this.ai = ai;
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            return mob.onGround && !isWater(mob.worldObj, mob.posX, mob.posY, mob.posZ);
+        }
+
+        @Override
+        public void start() {
+            EntityCreature mob = this.ai.mob;
+            int x0 = MathHelper.floor_double(mob.posX - 2.0D);
+            int y0 = MathHelper.floor_double(mob.posY - 2.0D);
+            int z0 = MathHelper.floor_double(mob.posZ - 2.0D);
+            int x1 = MathHelper.floor_double(mob.posX + 2.0D);
+            int y1 = MathHelper.floor_double(mob.posY);
+            int z1 = MathHelper.floor_double(mob.posZ + 2.0D);
+            // BlockPos.betweenClosed: x fastest, then y, then z
+            for (int z = z0; z <= z1; z++) {
+                for (int y = y0; y <= y1; y++) {
+                    for (int x = x0; x <= x1; x++) {
+                        if (RandomPos.isWater(mob.worldObj, x, y, z)) {
+                            this.ai.moveControl.setWantedPosition(x, y, z, 1.0D);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        private static boolean isWater(World world, double x, double y, double z) {
+            return RandomPos.isWater(
+                world,
+                MathHelper.floor_double(x),
+                MathHelper.floor_double(y),
+                MathHelper.floor_double(z));
+        }
+    }
+
+    /** 26.3's RandomSwimmingGoal: a random stroll to a place in water (BehaviorUtils.getRandomSwimmablePos 10, 7). */
+    public static class RandomSwimming extends RandomStroll {
+
+        public RandomSwimming(MobAi ai, double speedModifier, int interval) {
+            super(ai, speedModifier, interval, true);
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            return RandomPos.swimmablePos(this.ai.owner, 10, 7);
+        }
+    }
+
+    /**
+     * 26.3's FollowPlayerRiddenEntityGoal: a vehicle of the kind within 5 steered by a player that moved lately is
+     * followed: first to just behind the player, then (within 4) to 10 ahead of its way, back to behind beyond 12; a
+     * path every 10 ticks, its own push (0.015, then 0.01) besides.
+     */
+    public static class FollowPlayerRiddenEntity extends Goal {
+
+        private int timeToRecalcPath;
+        private final MobAi ai;
+        private final Class<? extends Entity> entityTypeToFollow;
+        private final java.util.function.Function<Entity, EntityPlayer> controller;
+        private EntityPlayer following;
+        private boolean goInDirection;
+
+        /** controller: the vehicle's getControllingPassenger, a player (or null). */
+        public FollowPlayerRiddenEntity(MobAi ai, Class<? extends Entity> entityTypeToFollow,
+            java.util.function.Function<Entity, EntityPlayer> controller) {
+            this.ai = ai;
+            this.entityTypeToFollow = entityTypeToFollow;
+            this.controller = controller;
+        }
+
+        /** Entity.hasMovedHorizontallyRecently: its last tick's move. */
+        private static boolean movedHorizontally(Entity e) {
+            Entity moved = e.ridingEntity != null ? e.ridingEntity : e;
+            double dx = moved.posX - moved.lastTickPosX;
+            double dz = moved.posZ - moved.lastTickPosZ;
+            return Math.sqrt(dx * dx + dz * dz) > 1.0E-5D;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.following != null && movedHorizontally(this.following)) {
+                return true;
+            }
+            for (Object o : this.ai.mob.worldObj
+                .getEntitiesWithinAABB(this.entityTypeToFollow, this.ai.mob.boundingBox.expand(5.0D, 5.0D, 5.0D))) {
+                EntityPlayer p = this.controller.apply((Entity) o);
+                if (p != null && movedHorizontally(p)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean isInterruptable() {
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.following != null && this.following.ridingEntity != null && movedHorizontally(this.following);
+        }
+
+        @Override
+        public void start() {
+            for (Object o : this.ai.mob.worldObj
+                .getEntitiesWithinAABB(this.entityTypeToFollow, this.ai.mob.boundingBox.expand(5.0D, 5.0D, 5.0D))) {
+                EntityPlayer p = this.controller.apply((Entity) o);
+                if (p != null) {
+                    this.following = p;
+                    break;
+                }
+            }
+            this.timeToRecalcPath = 0;
+            this.goInDirection = false;
+        }
+
+        @Override
+        public void stop() {
+            this.following = null;
+        }
+
+        @Override
+        public void tick() {
+            pushSelf(this.ai, this.goInDirection ? 0.01F : 0.015F);
+            if (--this.timeToRecalcPath <= 0) {
+                this.timeToRecalcPath = adjustedTickDelay(10);
+                EntityPlayer p = this.following;
+                int px = MathHelper.floor_double(p.posX);
+                int py = MathHelper.floor_double(p.boundingBox.minY);
+                int pz = MathHelper.floor_double(p.posZ);
+                if (!this.goInDirection) {
+                    // its facing (Entity.getDirection), the opposite of it, a block lower
+                    int[] d = horizontalStep(p.rotationYaw);
+                    this.ai.navigation.moveTo(px - d[0], py - 1, pz - d[1], 1.0D);
+                    if (this.ai.mob.getDistanceToEntity(p) < 4.0F) {
+                        this.timeToRecalcPath = 0;
+                        this.goInDirection = true;
+                    }
+                } else {
+                    // getMotionDirection: Entity.getDirection, its facing
+                    int[] d = horizontalStep(p.rotationYaw);
+                    this.ai.navigation.moveTo(px + d[0] * 10, py - 1, pz + d[1] * 10, 1.0D);
+                    if (this.ai.mob.getDistanceToEntity(p) > 12.0F) {
+                        this.timeToRecalcPath = 0;
+                        this.goInDirection = false;
+                    }
+                }
+            }
+        }
+
+        /** Direction.fromYRot: the step of the horizontal direction a yaw faces. */
+        public static int[] horizontalStep(float yaw) {
+            int i = MathHelper.floor_double(yaw / 90.0D + 0.5D) & 3;
+            switch (i) {
+                case 0:
+                    return new int[] { 0, 1 };
+                case 1:
+                    return new int[] { -1, 0 };
+                case 2:
+                    return new int[] { 0, -1 };
+                default:
+                    return new int[] { 1, 0 };
+            }
+        }
+    }
 }

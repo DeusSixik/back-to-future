@@ -192,9 +192,9 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         ItemStack old = getSaddle();
         setWatched(DATA_SADDLE, stack);
         if (stack != null && old == null) {
-            onEquip(isUnderWater() ? "item.nautilus_saddle_underwater_equip" : "item.nautilus_saddle_equip", true);
+            onEquip(true, true);
         } else if (stack == null && old != null) {
-            onEquip(null, false);
+            onEquip(false, true);
         }
     }
 
@@ -203,9 +203,9 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         ItemStack old = getBodyArmor();
         setWatched(DATA_BODY, stack);
         if (stack != null && old == null) {
-            onEquip("item.armor.equip_nautilus", true);
+            onEquip(true, false);
         } else if (stack == null && old != null) {
-            onEquip(null, false);
+            onEquip(false, false);
         }
     }
 
@@ -216,12 +216,19 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         }
     }
 
-    private void onEquip(String sound, boolean on) {
-        if (this.worldObj.isRemote || this.ticksExisted == 0) {
+    /**
+     * The equip's sound and vibration, of one already in the world only: an entity read from its chunk must not look
+     * at blocks (isUnderWater would load the chunk being loaded again, and with it this entity, endlessly).
+     */
+    private void onEquip(boolean on, boolean saddle) {
+        if (this.worldObj == null || this.worldObj.isRemote || this.ticksExisted == 0 || !this.addedToChunk) {
             return;
         }
         Vibrations.emit(this.worldObj, this.posX, this.posY, this.posZ, on ? 5 : 4, this);
-        if (sound != null) {
+        if (on) {
+            String sound = saddle
+                ? isUnderWater() ? "item.nautilus_saddle_underwater_equip" : "item.nautilus_saddle_equip"
+                : "item.armor.equip_nautilus";
             playSound(FutureOld.MOD_ID + ":" + sound, 1.0F, 1.0F);
         }
     }
@@ -307,10 +314,35 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
             && this.worldObj.checkNoEntityCollision(this.boundingBox);
     }
 
-    /** removeWhenFarAway, with requiresCustomPersistence: an untamed one. */
+    /**
+     * removeWhenFarAway, with requiresCustomPersistence: an untamed one neither leashed, ridden nor riding (Mob's
+     * requiresCustomPersistence: isPassenger() || isLeashed()).
+     */
     @Override
     protected boolean canDespawn() {
-        return !isTamed();
+        return !isTamed() && !getLeashed() && this.riddenByEntity == null && this.ridingEntity == null;
+    }
+
+    /**
+     * Its mob category's cap (NAUTILUS: water creatures; ZOMBIE_NAUTILUS: monsters): 1.7.10 counts by class, and an
+     * EntityTameable would count as a creature. Persistent ones are not counted (NaturalSpawner's).
+     */
+    @Override
+    public boolean isCreatureType(net.minecraft.entity.EnumCreatureType type, boolean forSpawnCount) {
+        if (forSpawnCount && (isNoDespawnRequired() || !canDespawn())) {
+            return false;
+        }
+        return type == category();
+    }
+
+    protected net.minecraft.entity.EnumCreatureType category() {
+        return net.minecraft.entity.EnumCreatureType.waterCreature;
+    }
+
+    /** PathfinderMob.isPanicking: the brain remembers it panics (the leash's walk to its holder waits). */
+    @Override
+    public boolean isPanicking() {
+        return brain().hasMemoryValue(Memory.IS_PANICKING);
     }
 
     // ------------------------------------------------------------------ brain
@@ -682,6 +714,23 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         if (stack != null && stack.getItem() == Items.name_tag) {
             return false;
         }
+        // Entity.interact's lead: any player leashes it when it may be (1.7.10 lets only the owner leash a tamed one)
+        if (stack != null && stack.getItem() == Items.lead && !(getLeashedToEntity() instanceof EntityPlayer)) {
+            // canHaveALeashAttachedTo: one tied elsewhere (a fence) drops that lead first
+            boolean wasLeashed = getLeashed();
+            if (wasLeashed ? canBeLeashedNow() : allowLeashing()) {
+                if (!this.worldObj.isRemote) {
+                    if (wasLeashed) {
+                        clearLeashed(true, true);
+                    }
+                    setLeashedToEntity(player, true);
+                    if (!player.capabilities.isCreativeMode) {
+                        stack.stackSize--;
+                    }
+                }
+                return true;
+            }
+        }
         if (stack != null && stack.getItem() == Items.shears && this.riddenByEntity == null && !player.isSneaking()) {
             ItemStack off = getBodyArmor() != null ? getBodyArmor() : getSaddle();
             if (off != null) {
@@ -818,7 +867,12 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
     /** canBeLeashed: not aggravated. */
     @Override
     public boolean allowLeashing() {
-        return !isAggravated() && super.allowLeashing();
+        return canBeLeashedNow() && super.allowLeashing();
+    }
+
+    /** canBeLeashed of 26.3 (whether or not it is leashed now). */
+    protected boolean canBeLeashedNow() {
+        return !isAggravated();
     }
 
     // ------------------------------------------------------------------ spawning, breeding, sounds

@@ -145,14 +145,19 @@ public class EntityZombieNautilus extends EntityModNautilus {
     }
 
     @Override
+    protected net.minecraft.entity.EnumCreatureType category() {
+        return net.minecraft.entity.EnumCreatureType.monster;
+    }
+
+    @Override
     public EnumCreatureAttribute getCreatureAttribute() {
         return EnumCreatureAttribute.UNDEAD;
     }
 
     /** canBeLeashed: not aggravated, nor ridden by a mob. */
     @Override
-    public boolean allowLeashing() {
-        return !(this.riddenByEntity instanceof EntityLiving) && super.allowLeashing();
+    protected boolean canBeLeashedNow() {
+        return !(this.riddenByEntity instanceof EntityLiving) && super.canBeLeashedNow();
     }
 
     /** It breathes air (no drying out): can_breathe_under_water lets it breathe in water too. */

@@ -1,0 +1,79 @@
+package com.futureold.entity;
+
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityHanging;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.item.EntityBoat;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.world.World;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+
+import com.futureold.FutureOld;
+import com.futureold.mixins.early.AccessorWorld;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/**
+ * A second copy of an entity already in the world (the same UUID) is not let in: 26.3 refuses an entity whose UUID is
+ * taken (PersistentEntitySectionManager.addEntityUuid), 1.7.10 lets both live. Such copies came from a chunk loaded
+ * again while it was being loaded (an entity that looked at blocks while read: each nested load made every entity of
+ * the chunk anew) and were saved; on loading they are dropped, so the next save keeps one. Mobs, frames, paintings,
+ * boats and minecarts only (what lives in chunks for long); one still being unloaded does not count.
+ */
+public final class DuplicateGuard {
+
+    private final Map<World, Map<UUID, WeakReference<Entity>>> seen = new WeakHashMap<>();
+
+    @SubscribeEvent
+    public void onJoin(EntityJoinWorldEvent event) {
+        Entity e = event.entity;
+        World world = event.world;
+        if (world.isRemote || !(e instanceof EntityLiving || e instanceof EntityHanging
+            || e instanceof EntityBoat
+            || e instanceof EntityModBoat
+            || e instanceof EntityMinecart)) {
+            return;
+        }
+        Map<UUID, WeakReference<Entity>> byId = this.seen.computeIfAbsent(world, w -> new HashMap<>());
+        UUID id = e.getUniqueID();
+        WeakReference<Entity> ref = byId.get(id);
+        Entity old = ref == null ? null : ref.get();
+        if (old != null && old != e
+            && !old.isDead
+            && old.worldObj == world
+            && world.loadedEntityList.contains(old)
+            && !((AccessorWorld) world).futureold$unloadedEntityList()
+                .contains(old)) {
+            FutureOld.LOGGER.warn(
+                "Dropped a copy of {} ({}) at {}, {}, {}: the same UUID is already in the world",
+                e.getClass()
+                    .getSimpleName(),
+                id,
+                (int) e.posX,
+                (int) e.posY,
+                (int) e.posZ);
+            // not let in, and dead: its chunk, which still lists it, does not save it again
+            event.setCanceled(true);
+            e.setDead();
+            return;
+        }
+        byId.put(id, new WeakReference<>(e));
+        if (byId.size() > 8192) {
+            for (Iterator<WeakReference<Entity>> it = byId.values()
+                .iterator(); it.hasNext();) {
+                Entity x = it.next()
+                    .get();
+                if (x == null || x.isDead) {
+                    it.remove();
+                }
+            }
+        }
+    }
+}

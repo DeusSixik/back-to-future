@@ -12098,6 +12098,130 @@
    "mob/nautilus/swim9"
   ]
  },
+ "entity.dolphin.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/blowhole1",
+   "mob/dolphin/blowhole2",
+   "mob/dolphin/idle1",
+   "mob/dolphin/idle2",
+   "mob/dolphin/idle3",
+   "mob/dolphin/idle4",
+   "mob/dolphin/idle5",
+   "mob/dolphin/idle6"
+  ]
+ },
+ "entity.dolphin.ambient_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/dolphin/idle_water1",
+    "volume": 0.8
+   },
+   "mob/dolphin/idle_water2",
+   "mob/dolphin/idle_water3",
+   "mob/dolphin/idle_water4",
+   "mob/dolphin/idle_water5",
+   "mob/dolphin/idle_water6",
+   {
+    "name": "mob/dolphin/idle_water7",
+    "volume": 0.75
+   },
+   {
+    "name": "mob/dolphin/idle_water8",
+    "volume": 0.75
+   },
+   "mob/dolphin/idle_water9",
+   {
+    "name": "mob/dolphin/idle_water10",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.dolphin.attack": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/attack1",
+   "mob/dolphin/attack2",
+   "mob/dolphin/attack3"
+  ]
+ },
+ "entity.dolphin.death": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/death1",
+   "mob/dolphin/death2"
+  ]
+ },
+ "entity.dolphin.eat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/dolphin/eat1",
+    "volume": 0.75
+   },
+   {
+    "name": "mob/dolphin/eat2",
+    "volume": 0.75
+   },
+   {
+    "name": "mob/dolphin/eat3",
+    "volume": 0.75
+   }
+  ]
+ },
+ "entity.dolphin.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/hurt1",
+   "mob/dolphin/hurt2",
+   "mob/dolphin/hurt3"
+  ]
+ },
+ "entity.dolphin.jump": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/dolphin/jump1",
+    "volume": 0.75
+   },
+   {
+    "name": "mob/dolphin/jump2",
+    "volume": 0.75
+   },
+   {
+    "name": "mob/dolphin/jump3",
+    "volume": 0.75
+   }
+  ]
+ },
+ "entity.dolphin.play": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/play1",
+   "mob/dolphin/play2"
+  ]
+ },
+ "entity.dolphin.splash": {
+  "category": "player",
+  "sounds": [
+   "mob/dolphin/splash1",
+   "mob/dolphin/splash2",
+   "mob/dolphin/splash3"
+  ]
+ },
+ "entity.dolphin.swim": {
+  "category": "player",
+  "sounds": [
+   "entity/fish/swim5",
+   "entity/fish/swim6",
+   "entity/fish/swim7",
+   "mob/dolphin/swim1",
+   "mob/dolphin/swim2",
+   "mob/dolphin/swim3",
+   "mob/dolphin/swim4"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [

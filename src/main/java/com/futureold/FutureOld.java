@@ -61,6 +61,10 @@ public class FutureOld {
         com.futureold.entity.Levitation.register();
         com.futureold.entity.Darkness.register();
         com.futureold.entity.BreathOfTheNautilus.register();
+        com.futureold.entity.DolphinsGrace.register();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.DolphinsGrace.Ticks());
         com.futureold.block.WaterLook.load();
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
         GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
@@ -97,6 +101,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityCat.CreeperFear());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityTags());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.DuplicateGuard());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.CatSpawner());
@@ -138,6 +143,7 @@ public class FutureOld {
         com.futureold.entity.EntityLlamaSpit.register(this);
         com.futureold.entity.EntityNautilus.register(this);
         com.futureold.entity.EntityZombieNautilus.register(this);
+        com.futureold.entity.EntityDolphin.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
@@ -244,6 +250,7 @@ public class FutureOld {
         com.futureold.entity.EntityFrog.addSpawns();
         com.futureold.entity.EntityLlama.addSpawns();
         com.futureold.entity.EntityNautilus.addSpawns();
+        com.futureold.entity.EntityDolphin.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

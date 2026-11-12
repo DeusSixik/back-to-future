@@ -5,10 +5,17 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/** World.spawnHostileMobs: 26.3's level.isSpawningMonsters (the server's spawn-monsters, off in peaceful). */
+/**
+ * World.spawnHostileMobs: 26.3's level.isSpawningMonsters (the server's spawn-monsters, off in peaceful); its unloaded
+ * entities (entity/DuplicateGuard).
+ */
 @Mixin(World.class)
 public interface AccessorWorld {
 
     @Accessor("spawnHostileMobs")
     boolean futureold$spawnHostileMobs();
+
+    /** World.unloadedEntityList: those of chunks unloaded, removed at the next entity update. */
+    @Accessor("unloadedEntityList")
+    java.util.List<net.minecraft.entity.Entity> futureold$unloadedEntityList();
 }
