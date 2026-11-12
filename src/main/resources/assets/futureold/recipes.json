@@ -189,6 +189,25 @@
    "futureold:pillar_1:0",
    "futureold:pillar_1:1"
   ],
+  "futureold:bundles": [
+   "futureold:bundle:0",
+   "futureold:white_bundle:0",
+   "futureold:orange_bundle:0",
+   "futureold:magenta_bundle:0",
+   "futureold:light_blue_bundle:0",
+   "futureold:yellow_bundle:0",
+   "futureold:lime_bundle:0",
+   "futureold:pink_bundle:0",
+   "futureold:gray_bundle:0",
+   "futureold:light_gray_bundle:0",
+   "futureold:cyan_bundle:0",
+   "futureold:purple_bundle:0",
+   "futureold:blue_bundle:0",
+   "futureold:brown_bundle:0",
+   "futureold:green_bundle:0",
+   "futureold:red_bundle:0",
+   "futureold:black_bundle:0"
+  ],
   "futureold:shulker_boxes": [
    "futureold:shulker_7:0",
    "futureold:shulker_7:1",
@@ -2490,6 +2509,18 @@
     "X": "minecraft:feather:0"
    },
    "result": "futureold:brush:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "-",
+    "#"
+   ],
+   "key": {
+    "#": "minecraft:leather:0",
+    "-": "minecraft:string:0"
+   },
+   "result": "futureold:bundle:0",
    "count": 1
   },
   {
@@ -13586,9 +13617,19 @@
  ],
  "transmute": [
   {
+   "input": "ore:futureold:bundles",
+   "material": "futureold:material:26",
+   "result": "futureold:black_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "futureold:material:26",
    "result": "futureold:shulker_0:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "futureold:material:25",
+   "result": "futureold:blue_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13596,9 +13637,19 @@
    "result": "futureold:shulker_0:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "futureold:material:27",
+   "result": "futureold:brown_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "futureold:material:27",
    "result": "futureold:shulker_1:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:6",
+   "result": "futureold:cyan_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13606,9 +13657,19 @@
    "result": "futureold:shulker_1:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:8",
+   "result": "futureold:gray_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:8",
    "result": "futureold:shulker_2:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:2",
+   "result": "futureold:green_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13616,9 +13677,19 @@
    "result": "futureold:shulker_2:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:12",
+   "result": "futureold:light_blue_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:12",
    "result": "futureold:shulker_3:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:7",
+   "result": "futureold:light_gray_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13626,9 +13697,19 @@
    "result": "futureold:shulker_3:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:10",
+   "result": "futureold:lime_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:10",
    "result": "futureold:shulker_4:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:13",
+   "result": "futureold:magenta_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13636,9 +13717,19 @@
    "result": "futureold:shulker_4:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:14",
+   "result": "futureold:orange_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:14",
    "result": "futureold:shulker_5:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:9",
+   "result": "futureold:pink_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13646,9 +13737,19 @@
    "result": "futureold:shulker_5:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:5",
+   "result": "futureold:purple_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "minecraft:dye:5",
    "result": "futureold:shulker_6:0"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:1",
+   "result": "futureold:red_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",
@@ -13656,9 +13757,19 @@
    "result": "futureold:shulker_6:1"
   },
   {
+   "input": "ore:futureold:bundles",
+   "material": "futureold:material:14",
+   "result": "futureold:white_bundle:0"
+  },
+  {
    "input": "ore:futureold:shulker_boxes",
    "material": "futureold:material:14",
    "result": "futureold:shulker_7:1"
+  },
+  {
+   "input": "ore:futureold:bundles",
+   "material": "minecraft:dye:11",
+   "result": "futureold:yellow_bundle:0"
   },
   {
    "input": "ore:futureold:shulker_boxes",

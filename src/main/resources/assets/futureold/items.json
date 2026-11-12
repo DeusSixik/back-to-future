@@ -2294,6 +2294,176 @@
      "tex": "music_disc_flurry"
     }
    ]
+  },
+  {
+   "name": "bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bundle",
+     "tex": "bundle"
+    }
+   ]
+  },
+  {
+   "name": "white_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "white_bundle",
+     "tex": "white_bundle"
+    }
+   ]
+  },
+  {
+   "name": "orange_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "orange_bundle",
+     "tex": "orange_bundle"
+    }
+   ]
+  },
+  {
+   "name": "magenta_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "magenta_bundle",
+     "tex": "magenta_bundle"
+    }
+   ]
+  },
+  {
+   "name": "light_blue_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_blue_bundle",
+     "tex": "light_blue_bundle"
+    }
+   ]
+  },
+  {
+   "name": "yellow_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "yellow_bundle",
+     "tex": "yellow_bundle"
+    }
+   ]
+  },
+  {
+   "name": "lime_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lime_bundle",
+     "tex": "lime_bundle"
+    }
+   ]
+  },
+  {
+   "name": "pink_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pink_bundle",
+     "tex": "pink_bundle"
+    }
+   ]
+  },
+  {
+   "name": "gray_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "gray_bundle",
+     "tex": "gray_bundle"
+    }
+   ]
+  },
+  {
+   "name": "light_gray_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_gray_bundle",
+     "tex": "light_gray_bundle"
+    }
+   ]
+  },
+  {
+   "name": "cyan_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cyan_bundle",
+     "tex": "cyan_bundle"
+    }
+   ]
+  },
+  {
+   "name": "purple_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "purple_bundle",
+     "tex": "purple_bundle"
+    }
+   ]
+  },
+  {
+   "name": "blue_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "blue_bundle",
+     "tex": "blue_bundle"
+    }
+   ]
+  },
+  {
+   "name": "brown_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brown_bundle",
+     "tex": "brown_bundle"
+    }
+   ]
+  },
+  {
+   "name": "green_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "green_bundle",
+     "tex": "green_bundle"
+    }
+   ]
+  },
+  {
+   "name": "red_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "red_bundle",
+     "tex": "red_bundle"
+    }
+   ]
+  },
+  {
+   "name": "black_bundle",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "black_bundle",
+     "tex": "black_bundle"
+    }
+   ]
   }
  ]
 }

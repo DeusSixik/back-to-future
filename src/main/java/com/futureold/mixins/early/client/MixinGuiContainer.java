@@ -1,0 +1,41 @@
+package com.futureold.mixins.early.client;
+
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.inventory.Slot;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.futureold.client.BundleClient;
+
+import cpw.mods.fml.common.Loader;
+
+/**
+ * A container screen and bundles (client/BundleClient): a bundle no longer hovered or left when the screen closes
+ * forgets its selection; a hovered bundle shows its tooltip while an item is carried (26.3's
+ * showTooltipWithItemInHand; NEI, when there, shows it itself — compat/nei/BundleTooltipHandler).
+ */
+@Mixin(GuiContainer.class)
+public abstract class MixinGuiContainer extends GuiScreen {
+
+    @Shadow
+    private Slot theSlot;
+
+    @Inject(method = "drawScreen", at = @At("TAIL"))
+    private void futureold$bundles(int mouseX, int mouseY, float partial, CallbackInfo ci) {
+        BundleClient.hovered(this.theSlot);
+        if (BundleClient.tooltipWithItemInHand((GuiContainer) (Object) this, this.theSlot)
+            && !Loader.isModLoaded("NotEnoughItems")) {
+            renderToolTip(this.theSlot.getStack(), mouseX, mouseY);
+        }
+    }
+
+    @Inject(method = "onGuiClosed", at = @At("HEAD"))
+    private void futureold$bundlesClosed(CallbackInfo ci) {
+        BundleClient.closed();
+    }
+}

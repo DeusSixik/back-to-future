@@ -200,6 +200,10 @@ public final class ModItems {
                         item = ItemNautilusArmor.of(spec.name);
                         break;
                     }
+                    if (spec.name.equals("bundle") || spec.name.endsWith("_bundle")) {
+                        item = ItemBundle.of(spec.name);
+                        break;
+                    }
                     if (spec.name.endsWith("_harness")) {
                         item = ItemHarness.of(spec.name);
                         break;

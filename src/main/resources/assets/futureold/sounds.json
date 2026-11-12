@@ -15632,6 +15632,96 @@
    "item/armor/repair_wolf4"
   ]
  },
+ "item.bundle.drop_contents": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/drop_contents1",
+   {
+    "name": "item/bundle/drop_contents1",
+    "pitch": 0.95
+   },
+   "item/bundle/drop_contents2",
+   {
+    "name": "item/bundle/drop_contents2",
+    "pitch": 0.95
+   },
+   "item/bundle/drop_contents3",
+   {
+    "name": "item/bundle/drop_contents3",
+    "pitch": 0.95
+   }
+  ]
+ },
+ "item.bundle.insert": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/insert1",
+   {
+    "name": "item/bundle/insert1",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert1",
+    "pitch": 1.05
+   },
+   "item/bundle/insert2",
+   {
+    "name": "item/bundle/insert2",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert2",
+    "pitch": 1.05
+   },
+   "item/bundle/insert3",
+   {
+    "name": "item/bundle/insert3",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert3",
+    "pitch": 1.05
+   }
+  ]
+ },
+ "item.bundle.insert_fail": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/insert_fail"
+  ]
+ },
+ "item.bundle.remove_one": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/remove_one1",
+   {
+    "name": "item/bundle/remove_one1",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one1",
+    "pitch": 1.1
+   },
+   "item/bundle/remove_one2",
+   {
+    "name": "item/bundle/remove_one2",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one2",
+    "pitch": 1.1
+   },
+   "item/bundle/remove_one3",
+   {
+    "name": "item/bundle/remove_one3",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one3",
+    "pitch": 1.1
+   }
+  ]
+ },
  "item.brush.brushing.generic": {
   "category": "player",
   "sounds": [

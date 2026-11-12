@@ -413,6 +413,18 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("crossbow", 1)
                 .getItem(),
             new CrossbowRender());
+        // the open bundle with its selected item (client/BundleClient)
+        BundleClient.OpenRender openBundle = new BundleClient.OpenRender();
+        for (String color : com.futureold.item.ItemBundle.COLORS) {
+            net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
+                com.futureold.item.ModItems.stack(color + "_bundle", 1)
+                    .getItem(),
+                openBundle);
+        }
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
+            com.futureold.item.ModItems.stack("bundle", 1)
+                .getItem(),
+            openBundle);
         TridentRender trident = new TridentRender();
         net.minecraft.item.Item tridentItem = com.futureold.item.ModItems.stack("trident", 1)
             .getItem();
