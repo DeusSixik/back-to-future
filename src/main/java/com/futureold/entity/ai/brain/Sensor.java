@@ -180,6 +180,36 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
+    /**
+     * AdultSensorAnyType: the nearest visible one of the followable friendly mobs (EntityTypeTags
+     * FOLLOWABLE_FRIENDLY_MOBS, the test given) that is not a baby.
+     */
+    public static class AdultAnyType<E extends EntityCreature> extends Sensor<E> {
+
+        private final Predicate<EntityLivingBase> followable;
+
+        public AdultAnyType(Predicate<EntityLivingBase> followable) {
+            this.followable = followable;
+        }
+
+        @Override
+        public Set<Memory<?>> requires() {
+            return memories(Memory.NEAREST_VISIBLE_ADULT, Memory.NEAREST_VISIBLE_LIVING_ENTITIES);
+        }
+
+        @Override
+        protected void doTick(World level, E body) {
+            Brain<?> brain = Brain.of(body);
+            Optional<NearestVisibleLivingEntities> visible = brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES);
+            if (visible.isPresent()) {
+                brain.setMemory(
+                    Memory.NEAREST_VISIBLE_ADULT,
+                    visible.get()
+                        .findClosest(e -> this.followable.test(e) && !e.isChild()));
+            }
+        }
+    }
+
     /** HurtBySensor: what hurt it last (within 2 s), and the living one that did while it is alive here. */
     public static class HurtBy<E extends EntityCreature> extends Sensor<E> {
 

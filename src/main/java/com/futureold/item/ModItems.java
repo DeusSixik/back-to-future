@@ -188,6 +188,10 @@ public final class ModItems {
                         item = ItemNautilusArmor.of(spec.name);
                         break;
                     }
+                    if (spec.name.endsWith("_harness")) {
+                        item = ItemHarness.of(spec.name);
+                        break;
+                    }
                     if (spec.name.equals("wolf_armor")) {
                         item = new ItemWolfArmor();
                         break;

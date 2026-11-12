@@ -63,7 +63,8 @@
     "early.MixinArmorProperties",
     "early.MixinEntityItem",
     "early.MixinBlockFire",
-    "early.MixinBlockCactus"
+    "early.MixinBlockCactus",
+    "early.MixinEntityCreature"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

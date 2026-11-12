@@ -40,12 +40,19 @@ public abstract class MixinEntityLiving {
     @org.spongepowered.asm.mixin.Unique
     private net.minecraft.entity.Entity futureold$oldHolder;
 
-    /** Leashable.tickLeash: a leashed mob that can no longer act (dying) drops its lead. */
+    /**
+     * Leashable.tickLeash: a leashed mob that can no longer act (dying) drops its lead; one tied to a happy ghast tells
+     * it (whenLeashedTo: notifyLeashHolder, its ropes shown for a horse's four).
+     */
     @Inject(method = "updateLeashedState", at = @At("HEAD"))
     private void futureold$dyingDropsLead(CallbackInfo ci) {
         EntityLiving self = (EntityLiving) (Object) this;
         if (self.getLeashed() && self.getHealth() <= 0.0F) {
             self.clearLeashed(true, true);
+        }
+        if (self.getLeashed() && !self.worldObj.isRemote
+            && self.getLeashedToEntity() instanceof com.futureold.entity.EntityHappyGhast) {
+            ((com.futureold.entity.EntityHappyGhast) self.getLeashedToEntity()).notifyLeashHolder(self);
         }
     }
 

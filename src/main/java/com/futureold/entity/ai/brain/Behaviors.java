@@ -126,10 +126,21 @@ public final class Behaviors {
     public static class AnimalPanic<E extends EntityCreature> extends Behavior<E> {
 
         private final float speedModifier;
+        /** AnimalPanic(speed, flyHeight): a flyer's place, in the air or water by its look; else on land. */
+        private final Integer flyHeight;
 
         public AnimalPanic(float speedModifier) {
+            this(speedModifier, null);
+        }
+
+        public AnimalPanic(float speedModifier, int flyHeight) {
+            this(speedModifier, Integer.valueOf(flyHeight));
+        }
+
+        private AnimalPanic(float speedModifier, Integer flyHeight) {
             super(mem(Memory.IS_PANICKING, REGISTERED, Memory.HURT_BY, REGISTERED), 100, 120);
             this.speedModifier = speedModifier;
+            this.flyHeight = flyHeight;
         }
 
         @Override
@@ -175,6 +186,10 @@ public final class Behaviors {
                 if (water != null) {
                     return Vec3.createVectorHelper(water[0] + 0.5D, water[1], water[2] + 0.5D);
                 }
+            }
+            if (this.flyHeight != null) {
+                double[] view = viewVector(body);
+                return RandomPos.airAndWater((AiMob) body, 5, 4, this.flyHeight, view[0], view[2], Math.PI / 2.0D);
             }
             return RandomPos.landPos((AiMob) body, 5, 4);
         }
@@ -573,6 +588,8 @@ public final class Behaviors {
         public static final int TEMPTATION_COOLDOWN = 100;
         private final float speedModifier;
         private final Function<EntityCreature, Double> closeEnough;
+        /** It walks to the player's eyes (the ghastling's), not its feet. */
+        private final boolean lookInTheEyes;
 
         public FollowTemptation(float speedModifier) {
             this(speedModifier, 2.5D);
@@ -584,6 +601,11 @@ public final class Behaviors {
 
         /** closeEnoughDistance by the mob (a baby nautilus 2.5, a grown one 3.5). */
         public FollowTemptation(float speedModifier, Function<EntityCreature, Double> closeEnough) {
+            this(speedModifier, closeEnough, false);
+        }
+
+        public FollowTemptation(float speedModifier, Function<EntityCreature, Double> closeEnough,
+            boolean lookInTheEyes) {
             super(
                 mem(
                     Memory.LOOK_TARGET,
@@ -600,6 +622,7 @@ public final class Behaviors {
                     ABSENT));
             this.speedModifier = speedModifier;
             this.closeEnough = closeEnough;
+            this.lookInTheEyes = lookInTheEyes;
         }
 
         @Override
@@ -634,7 +657,10 @@ public final class Behaviors {
             } else {
                 brain.setMemory(
                     Memory.WALK_TARGET,
-                    new WalkTarget(new PositionTracker.EntityTracker(player, false, false), this.speedModifier, 2));
+                    new WalkTarget(
+                        new PositionTracker.EntityTracker(player, this.lookInTheEyes, this.lookInTheEyes),
+                        this.speedModifier,
+                        2));
             }
         }
     }
@@ -800,6 +826,28 @@ public final class Behaviors {
             speedModifier,
             body -> RandomPos.landPos((AiMob) body, 10, 7),
             mayStrollFromWater ? b -> true : b -> !b.isInWater());
+    }
+
+    /**
+     * RandomStroll.fly: to a random place in the air or water within 10 (7 up and down, at least 2 under the ground's
+     * top), within 90 degrees of its look.
+     */
+    public static <E extends EntityCreature> OneShot<E> strollFly(float speedModifier) {
+        return strollOrSwim(speedModifier, body -> {
+            double[] view = viewVector(body);
+            return RandomPos.airAndWater((AiMob) body, 10, 7, -2, view[0], view[2], Math.PI / 2.0D);
+        }, b -> true);
+    }
+
+    /** LivingEntity.getViewVector(0): by its last tick's head turn and pitch. */
+    static double[] viewVector(EntityCreature body) {
+        float x = body.prevRotationPitch * (float) (Math.PI / 180.0D);
+        float y = -body.prevRotationYawHead * (float) (Math.PI / 180.0D);
+        float yc = MathHelper.cos(y);
+        float ys = MathHelper.sin(y);
+        float xc = MathHelper.cos(x);
+        float xs = MathHelper.sin(x);
+        return new double[] { ys * xc, -xs, yc * xc };
     }
 
     /** RandomStroll.swim: in water, to a random place in water, as far as it finds (SWIM_XY_DISTANCE_TIERS). */
@@ -1602,6 +1650,36 @@ public final class Behaviors {
                             speedModifier,
                             minRange - 1));
                     brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(adult, true, false));
+                    return true;
+                }
+                return false;
+            });
+    }
+
+    /**
+     * BabyFollowAdult.create(followRange, speedModifier, nearestVisibleType, targetEye): as above, the one it follows
+     * from a memory of its own (the ghastling's nearest player too), walked to and looked at by the eyes if asked.
+     */
+    public static <E extends EntityCreature> OneShot<E> babyFollowAdult(int minRange, int maxRange,
+        Function<E, Float> speedModifier, Memory<? extends EntityLivingBase> nearestVisibleType, boolean targetEye) {
+        return OneShot.create(
+            mem(nearestVisibleType, PRESENT, Memory.LOOK_TARGET, REGISTERED, Memory.WALK_TARGET, ABSENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                if (!body.isChild()) {
+                    return false;
+                }
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase adult = brain.getMemory(nearestVisibleType)
+                    .get();
+                double d = body.getDistanceSqToEntity(adult);
+                if (d < (maxRange + 1.0D) * (maxRange + 1.0D) && !(d < (double) minRange * minRange)) {
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(
+                            new PositionTracker.EntityTracker(adult, targetEye, targetEye),
+                            speedModifier.apply(body),
+                            minRange - 1));
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(adult, true, targetEye));
                     return true;
                 }
                 return false;

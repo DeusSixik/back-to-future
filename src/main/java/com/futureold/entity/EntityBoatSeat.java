@@ -10,17 +10,20 @@ import net.minecraft.world.World;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
 /**
- * The back place of a boat: 26.3's boats take two passengers, 1.7.10's entities one rider, so the second sits on
- * this unseen seat, which goes with its boat (EntityModBoat places it and its rider). It lives only while someone
- * sits on it; saved with its rider, it finds its boat again by its id ("Boat"), or is gone.
+ * A further place of a vehicle of more passengers ({@link SeatVehicle}: the back place of a boat, the other three of a
+ * happy ghast): 26.3's vehicles take more passengers, 1.7.10's entities one rider, so the others sit on such unseen
+ * seats, which go with their vehicle (it places them and their riders). A seat lives only while someone sits on it;
+ * saved with its rider, it finds its vehicle again by its id ("Boat"), or is gone. Its index is its passenger's place
+ * among the vehicle's passengers (26.3's index in getPassengers), kept for the client.
  */
 public class EntityBoatSeat extends Entity {
 
     private static final int DATA_BOAT = 16;
-    /** How long a loaded seat looks for its boat. */
+    private static final int DATA_INDEX = 17;
+    /** How long a loaded seat looks for its vehicle. */
     private static final int FIND_TICKS = 40;
 
-    private EntityModBoat boat;
+    private Entity vehicle;
     private UUID boatId;
     private int looking;
 
@@ -31,12 +34,14 @@ public class EntityBoatSeat extends Entity {
         this.isImmuneToFire = true;
     }
 
-    EntityBoatSeat(EntityModBoat boat) {
-        this(boat.worldObj);
-        this.boat = boat;
-        this.boatId = boat.getUniqueID();
-        this.dataWatcher.updateObject(DATA_BOAT, boat.getEntityId());
-        setPosition(boat.posX, boat.posY, boat.posZ);
+    /** A seat of a vehicle (a {@link SeatVehicle}), its passenger's place the index. */
+    EntityBoatSeat(Entity vehicle, int index) {
+        this(vehicle.worldObj);
+        this.vehicle = vehicle;
+        this.boatId = vehicle.getUniqueID();
+        this.dataWatcher.updateObject(DATA_BOAT, vehicle.getEntityId());
+        setIndex(index);
+        setPosition(vehicle.posX, vehicle.posY, vehicle.posZ);
     }
 
     public static void register(Object mod) {
@@ -46,15 +51,37 @@ public class EntityBoatSeat extends Entity {
     @Override
     protected void entityInit() {
         this.dataWatcher.addObject(DATA_BOAT, -1);
+        this.dataWatcher.addObject(DATA_INDEX, 1);
     }
 
-    /** Its boat (the client knows it by its entity id). */
-    public EntityModBoat boat() {
+    /** Its passenger's place among the vehicle's passengers (1 and on). */
+    public int index() {
+        return this.dataWatcher.getWatchableObjectInt(DATA_INDEX);
+    }
+
+    void setIndex(int index) {
+        if (index != index()) {
+            this.dataWatcher.updateObject(DATA_INDEX, index);
+        }
+    }
+
+    /** Its vehicle (the client knows it by its entity id), or null. */
+    public Entity vehicle() {
         if (this.worldObj.isRemote) {
             Entity e = this.worldObj.getEntityByID(this.dataWatcher.getWatchableObjectInt(DATA_BOAT));
-            return e instanceof EntityModBoat ? (EntityModBoat) e : null;
+            return e instanceof SeatVehicle ? e : null;
         }
-        return this.boat;
+        return this.vehicle;
+    }
+
+    /** Its boat, if a boat's. */
+    public EntityModBoat boat() {
+        Entity v = vehicle();
+        return v instanceof EntityModBoat ? (EntityModBoat) v : null;
+    }
+
+    private SeatVehicle seats() {
+        return (SeatVehicle) vehicle();
     }
 
     @Override
@@ -63,45 +90,45 @@ public class EntityBoatSeat extends Entity {
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;
         if (this.worldObj.isRemote) {
-            EntityModBoat b = boat();
-            if (b != null) {
-                b.placeSeat(this);
+            Entity v = vehicle();
+            if (v != null) {
+                ((SeatVehicle) v).placeSeat(this);
             }
             return;
         }
-        if (this.boat == null && this.boatId != null) {
+        if (this.vehicle == null && this.boatId != null) {
             for (Object o : this.worldObj.loadedEntityList) {
-                if (o instanceof EntityModBoat && this.boatId.equals(((EntityModBoat) o).getUniqueID())) {
-                    this.boat = (EntityModBoat) o;
-                    this.dataWatcher.updateObject(DATA_BOAT, this.boat.getEntityId());
-                    this.boat.adoptSeat(this);
+                if (o instanceof SeatVehicle && this.boatId.equals(((Entity) o).getUniqueID())) {
+                    this.vehicle = (Entity) o;
+                    this.dataWatcher.updateObject(DATA_BOAT, this.vehicle.getEntityId());
+                    ((SeatVehicle) o).adoptSeat(this);
                     break;
                 }
             }
-            if (this.boat == null && ++this.looking > FIND_TICKS) {
+            if (this.vehicle == null && ++this.looking > FIND_TICKS) {
                 leave();
                 return;
             }
         }
-        if (this.boat == null) {
+        if (this.vehicle == null) {
             if (this.boatId == null) {
                 leave();
             }
             return;
         }
-        if (this.boat.isDead || this.riddenByEntity == null || this.boat.seat() != this) {
+        if (this.vehicle.isDead || this.riddenByEntity == null || !seats().hasSeat(this)) {
             leave();
             return;
         }
-        this.boat.placeSeat(this);
+        seats().placeSeat(this);
     }
 
-    /** Its rider gets off (beside the boat), and it is gone. */
+    /** Its rider gets off (where its vehicle lets it), and it is gone. */
     private void leave() {
         if (this.riddenByEntity != null) {
             Entity rider = this.riddenByEntity;
-            if (this.boat != null && !this.boat.isDead) {
-                this.boat.dismount(rider);
+            if (this.vehicle != null && !this.vehicle.isDead) {
+                seats().dismount(rider);
             } else {
                 rider.mountEntity(null);
             }
@@ -109,19 +136,19 @@ public class EntityBoatSeat extends Entity {
         setDead();
     }
 
-    /** Its rider is placed by its boat. */
+    /** Its rider is placed by its vehicle. */
     @Override
     public void updateRiderPosition() {
-        EntityModBoat b = boat();
-        if (b != null && this.riddenByEntity != null) {
-            b.placeRider(this.riddenByEntity, 1);
+        Entity v = vehicle();
+        if (v != null && this.riddenByEntity != null) {
+            ((SeatVehicle) v).placeSeatRider(this, this.riddenByEntity);
         }
     }
 
     @Override
     public double getMountedYOffset() {
-        EntityModBoat b = boat();
-        return b == null ? 0.0D : b.getMountedYOffset();
+        Entity v = vehicle();
+        return v == null ? 0.0D : ((SeatVehicle) v).seatMountedYOffset(this);
     }
 
     @Override
@@ -149,6 +176,9 @@ public class EntityBoatSeat extends Entity {
         if (tag.hasKey("BoatMost")) {
             this.boatId = new UUID(tag.getLong("BoatMost"), tag.getLong("BoatLeast"));
         }
+        if (tag.hasKey("Index")) {
+            setIndex(tag.getInteger("Index"));
+        }
     }
 
     @Override
@@ -157,5 +187,6 @@ public class EntityBoatSeat extends Entity {
             tag.setLong("BoatMost", this.boatId.getMostSignificantBits());
             tag.setLong("BoatLeast", this.boatId.getLeastSignificantBits());
         }
+        tag.setInteger("Index", index());
     }
 }

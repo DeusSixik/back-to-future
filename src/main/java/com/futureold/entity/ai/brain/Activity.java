@@ -14,5 +14,6 @@ public enum Activity {
     ROAR,
     EMERGE,
     DIG,
-    SNIFF
+    SNIFF,
+    PANIC
 }

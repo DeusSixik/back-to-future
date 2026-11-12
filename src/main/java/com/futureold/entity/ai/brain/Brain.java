@@ -109,6 +109,13 @@ public final class Brain<E extends EntityCreature> {
         }
     }
 
+    /** clearMemories: every memory forgotten (still registered). */
+    public void clearMemories() {
+        for (Slot s : this.memories.values()) {
+            s.clear();
+        }
+    }
+
     public <U> void setMemory(Memory<U> type, U value) {
         setMemoryInternal(type, value, Slot.NEVER_EXPIRE);
     }

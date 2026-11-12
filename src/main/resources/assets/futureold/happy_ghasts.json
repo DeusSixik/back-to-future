@@ -1,0 +1,64 @@
+{
+ "food": [
+  "minecraft:snowball:0"
+ ],
+ "tempt": [
+  "futureold:black_harness:0",
+  "futureold:blue_harness:0",
+  "futureold:brown_harness:0",
+  "futureold:cyan_harness:0",
+  "futureold:gray_harness:0",
+  "futureold:green_harness:0",
+  "futureold:light_blue_harness:0",
+  "futureold:light_gray_harness:0",
+  "futureold:lime_harness:0",
+  "futureold:magenta_harness:0",
+  "futureold:orange_harness:0",
+  "futureold:pink_harness:0",
+  "futureold:purple_harness:0",
+  "futureold:red_harness:0",
+  "futureold:white_harness:0",
+  "futureold:yellow_harness:0",
+  "minecraft:snowball:0"
+ ],
+ "avoids": [
+  "futureold:cube_22:10",
+  "futureold:plant_0:5",
+  "futureold:pointed_dripstone:0",
+  "futureold:sulfur_spike:0",
+  "futureold:sweet_berry_bush:0",
+  "minecraft:cactus:*",
+  "minecraft:fire:*"
+ ],
+ "followable": [
+  "armadillo",
+  "bee",
+  "camel",
+  "cat",
+  "chicken",
+  "cow",
+  "donkey",
+  "fox",
+  "goat",
+  "happy_ghast",
+  "horse",
+  "llama",
+  "mule",
+  "ocelot",
+  "panda",
+  "parrot",
+  "pig",
+  "polar_bear",
+  "rabbit",
+  "sheep",
+  "skeleton_horse",
+  "sniffer",
+  "strider",
+  "villager",
+  "wolf"
+ ],
+ "dried_ghast_ambient_on": [
+  "futureold:cube_46:0",
+  "minecraft:soul_sand:0"
+ ]
+}

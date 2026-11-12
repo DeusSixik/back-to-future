@@ -254,7 +254,9 @@ public final class Goals {
         private final double speedModifier;
         private final Predicate<ItemStack> items;
         private final boolean canScare;
-        private final double stopDistance = 2.5D;
+        private final double stopDistance;
+        /** The mob's TEMPT_RANGE (10, the attribute's default; the happy ghast's 16). */
+        private final double temptRange;
         private double px;
         private double py;
         private double pz;
@@ -269,10 +271,17 @@ public final class Goals {
         }
 
         public Tempt(MobAi ai, double speedModifier, Predicate<ItemStack> items, boolean canScare) {
+            this(ai, speedModifier, items, canScare, 2.5D, 10.0D);
+        }
+
+        public Tempt(MobAi ai, double speedModifier, Predicate<ItemStack> items, boolean canScare,
+            double stopDistance, double temptRange) {
             this.ai = ai;
             this.speedModifier = speedModifier;
             this.items = items;
             this.canScare = canScare;
+            this.stopDistance = stopDistance;
+            this.temptRange = temptRange;
             setFlags(MOVE | LOOK);
         }
 
@@ -282,7 +291,7 @@ public final class Goals {
                 this.calmDown--;
                 return false;
             }
-            this.player = nearestPlayer(this.ai, false, 10.0D, false, true, p -> {
+            this.player = nearestPlayer(this.ai, false, this.temptRange, false, true, p -> {
                 ItemStack held = ((EntityPlayer) p).getHeldItem();
                 return held != null && this.items.test(held);
             });
@@ -326,7 +335,7 @@ public final class Goals {
         @Override
         public void stop() {
             this.player = null;
-            this.ai.navigation.stop();
+            stopNavigation();
             this.calmDown = reducedTickDelay(100);
             this.isRunning = false;
         }
@@ -336,14 +345,175 @@ public final class Goals {
             this.ai.lookControl
                 .setLookAt(this.player, this.ai.owner.getMaxHeadYRot() + 20, this.ai.owner.getMaxHeadXRot());
             if (this.ai.mob.getDistanceSqToEntity(this.player) < this.stopDistance * this.stopDistance) {
-                this.ai.navigation.stop();
+                stopNavigation();
             } else {
-                this.ai.navigation.moveTo(this.player, this.speedModifier);
+                navigateTowards(this.player);
             }
+        }
+
+        protected void stopNavigation() {
+            this.ai.navigation.stop();
+        }
+
+        protected void navigateTowards(EntityPlayer player) {
+            this.ai.navigation.moveTo(player, this.speedModifier);
         }
 
         public boolean isRunning() {
             return this.isRunning;
+        }
+    }
+
+    /**
+     * 26.3's TemptGoal.ForNonPathfinders (the happy ghast): no path; it is sent a random part of the way to the
+     * player's eyes, and stopped by waiting.
+     */
+    public static class TemptForNonPathfinders extends Tempt {
+
+        private final double speed;
+
+        public TemptForNonPathfinders(MobAi ai, double speedModifier, Predicate<ItemStack> items, boolean canScare,
+            double stopDistance, double temptRange) {
+            super(ai, speedModifier, items, canScare, stopDistance, temptRange);
+            this.speed = speedModifier;
+        }
+
+        @Override
+        protected void stopNavigation() {
+            this.ai.moveControl.setWait();
+        }
+
+        @Override
+        protected void navigateTowards(EntityPlayer player) {
+            EntityCreature mob = this.ai.mob;
+            double f = mob.getRNG()
+                .nextDouble();
+            double x = mob.posX + (player.posX - mob.posX) * f;
+            double y = mob.boundingBox.minY + (LookControl.eyeY(player) - mob.boundingBox.minY) * f;
+            double z = mob.posZ + (player.posZ - mob.posZ) * f;
+            this.ai.moveControl.setWantedPosition(x, y, z, this.speed);
+        }
+    }
+
+    /**
+     * 26.3's Ghast.RandomFloatAroundGoal: with nowhere to go, or the wanted place under 1 or over 60 away, a random
+     * place within 16 each way (in its home; 64 tries, one near a block within the distance if one is given, else any
+     * last one), kept no higher above the ground's top than it is below itself.
+     */
+    public static class RandomFloatAround extends Goal {
+
+        private final MobAi ai;
+        private final int distanceToBlocks;
+
+        public RandomFloatAround(MobAi ai, int distanceToBlocks) {
+            this.ai = ai;
+            this.distanceToBlocks = distanceToBlocks;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            MoveControl moveControl = this.ai.moveControl;
+            if (!moveControl.hasWanted()) {
+                return true;
+            }
+            EntityCreature mob = this.ai.mob;
+            double xd = moveControl.getWantedX() - mob.posX;
+            double yd = moveControl.getWantedY() - mob.posY;
+            double zd = moveControl.getWantedZ() - mob.posZ;
+            double dd = xd * xd + yd * yd + zd * zd;
+            return dd < 1.0D || dd > 3600.0D;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return false;
+        }
+
+        @Override
+        public void start() {
+            double[] result = getSuitableFlyToPosition(this.ai.mob, this.distanceToBlocks);
+            this.ai.moveControl.setWantedPosition(result[0], result[1], result[2], 1.0D);
+        }
+
+        public static double[] getSuitableFlyToPosition(EntityCreature mob, int distanceToBlocks) {
+            World level = mob.worldObj;
+            java.util.Random random = mob.getRNG();
+            double[] result = null;
+            for (int i = 0; i < 64; i++) {
+                result = chooseRandomPositionWithRestriction(mob, random);
+                if (result != null && isGoodTarget(level, result, distanceToBlocks)) {
+                    return result;
+                }
+            }
+            if (result == null) {
+                result = chooseRandomPosition(mob, random);
+            }
+            int x = MathHelper.floor_double(result[0]);
+            int y = MathHelper.floor_double(result[1]);
+            int z = MathHelper.floor_double(result[2]);
+            int heightY = motionBlockingHeight(level, x, z);
+            if (heightY < y && heightY > com.futureold.compat.Height.minY(level)) {
+                result = new double[] { result[0], mob.posY - Math.abs(mob.posY - result[1]), result[2] };
+            }
+            return result;
+        }
+
+        /**
+         * Heightmap.Types.MOTION_BLOCKING: one above the highest block that blocks motion or holds a fluid (the
+         * world's bottom where there is none, or the column is not loaded).
+         */
+        static int motionBlockingHeight(World level, int x, int z) {
+            int minY = com.futureold.compat.Height.minY(level);
+            if (!level.blockExists(x, minY, z)) {
+                return minY;
+            }
+            for (int y = com.futureold.compat.Height.maxY(level); y >= minY; y--) {
+                net.minecraft.block.Block b = level.getBlock(x, y, z);
+                if (b.getMaterial()
+                    .blocksMovement()
+                    || b.getMaterial()
+                        .isLiquid()
+                    || com.futureold.compat.Waterlog.isWaterlogged(level, x, y, z)) {
+                    return y + 1;
+                }
+            }
+            return minY;
+        }
+
+        private static boolean isGoodTarget(World level, double[] target, int distanceToBlocks) {
+            if (distanceToBlocks <= 0) {
+                return true;
+            }
+            int x = MathHelper.floor_double(target[0]);
+            int y = MathHelper.floor_double(target[1]);
+            int z = MathHelper.floor_double(target[2]);
+            if (!level.isAirBlock(x, y, z)) {
+                return false;
+            }
+            for (net.minecraftforge.common.util.ForgeDirection dir : net.minecraftforge.common.util.ForgeDirection.VALID_DIRECTIONS) {
+                for (int i = 1; i < distanceToBlocks; i++) {
+                    if (!level.isAirBlock(x + dir.offsetX * i, y + dir.offsetY * i, z + dir.offsetZ * i)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private static double[] chooseRandomPosition(EntityCreature mob, java.util.Random random) {
+            double x = mob.posX + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            double y = mob.posY + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            double z = mob.posZ + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            return new double[] { x, y, z };
+        }
+
+        private static double[] chooseRandomPositionWithRestriction(EntityCreature mob, java.util.Random random) {
+            double[] target = chooseRandomPosition(mob, random);
+            return mob.hasHome() && !mob.isWithinHomeDistance(
+                MathHelper.floor_double(target[0]),
+                MathHelper.floor_double(target[1]),
+                MathHelper.floor_double(target[2])) ? null : target;
         }
     }
 

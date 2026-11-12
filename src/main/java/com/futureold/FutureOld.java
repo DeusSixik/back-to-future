@@ -153,6 +153,8 @@ public class FutureOld {
         com.futureold.entity.EntityHusk.register(this);
         com.futureold.entity.EntityParched.register(this);
         com.futureold.entity.EntityCreaking.register(this);
+        com.futureold.entity.EntityHappyGhast.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Leashes());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.MonsterSpawns.VillagerFear());
@@ -244,6 +246,7 @@ public class FutureOld {
         com.futureold.item.Fireworks.register();
         com.futureold.entity.EntityLlama.registerDispensing();
         com.futureold.entity.EntityModNautilus.registerDispensing();
+        com.futureold.entity.EntityHappyGhast.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)
         net.minecraftforge.common.FishingHooks.addTreasure(

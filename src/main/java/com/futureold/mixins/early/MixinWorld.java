@@ -26,6 +26,7 @@ public abstract class MixinWorld {
         World world = (World) (Object) this;
         List<AxisAlignedBB> list = cir.getReturnValue();
         com.futureold.entity.EntityModBoat.addCollision(world, entity, box, list);
+        com.futureold.entity.EntityHappyGhast.addCollision(world, entity, box, list);
         int x0 = MathHelper.floor_double(box.minX);
         int x1 = MathHelper.floor_double(box.maxX + 1.0D);
         int y0 = MathHelper.floor_double(box.minY);

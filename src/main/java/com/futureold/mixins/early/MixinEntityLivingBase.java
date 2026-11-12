@@ -25,15 +25,22 @@ import com.futureold.entity.Levitation;
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
-    /** Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it). */
+    /**
+     * Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it); off a happy ghast, on
+     * its top (from any of its places).
+     */
     @Inject(method = "dismountEntity", at = @At("HEAD"), cancellable = true)
     private void futureold$boatDismount(net.minecraft.entity.Entity vehicle, CallbackInfo ci) {
         if (vehicle instanceof com.futureold.entity.EntityBoatSeat) {
-            vehicle = ((com.futureold.entity.EntityBoatSeat) vehicle).boat();
+            vehicle = ((com.futureold.entity.EntityBoatSeat) vehicle).vehicle();
         }
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
         if (vehicle instanceof com.futureold.entity.EntityModBoat) {
-            EntityLivingBase self = (EntityLivingBase) (Object) this;
             double[] at = ((com.futureold.entity.EntityModBoat) vehicle).dismountLocation(self);
+            self.setPositionAndUpdate(at[0], at[1], at[2]);
+            ci.cancel();
+        } else if (vehicle instanceof com.futureold.entity.EntityHappyGhast) {
+            double[] at = ((com.futureold.entity.EntityHappyGhast) vehicle).dismountLocation();
             self.setPositionAndUpdate(at[0], at[1], at[2]);
             ci.cancel();
         }

@@ -696,6 +696,16 @@
    ]
   },
   {
+   "name": "happy_ghast_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "happy_ghast_spawn_egg",
+     "tex": "happy_ghast_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1182,6 +1192,166 @@
      "meta": 0,
      "id": "netherite_nautilus_armor",
      "tex": "netherite_nautilus_armor"
+    }
+   ]
+  },
+  {
+   "name": "white_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "white_harness",
+     "tex": "white_harness"
+    }
+   ]
+  },
+  {
+   "name": "orange_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "orange_harness",
+     "tex": "orange_harness"
+    }
+   ]
+  },
+  {
+   "name": "magenta_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "magenta_harness",
+     "tex": "magenta_harness"
+    }
+   ]
+  },
+  {
+   "name": "light_blue_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_blue_harness",
+     "tex": "light_blue_harness"
+    }
+   ]
+  },
+  {
+   "name": "yellow_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "yellow_harness",
+     "tex": "yellow_harness"
+    }
+   ]
+  },
+  {
+   "name": "lime_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lime_harness",
+     "tex": "lime_harness"
+    }
+   ]
+  },
+  {
+   "name": "pink_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "pink_harness",
+     "tex": "pink_harness"
+    }
+   ]
+  },
+  {
+   "name": "gray_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "gray_harness",
+     "tex": "gray_harness"
+    }
+   ]
+  },
+  {
+   "name": "light_gray_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "light_gray_harness",
+     "tex": "light_gray_harness"
+    }
+   ]
+  },
+  {
+   "name": "cyan_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "cyan_harness",
+     "tex": "cyan_harness"
+    }
+   ]
+  },
+  {
+   "name": "purple_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "purple_harness",
+     "tex": "purple_harness"
+    }
+   ]
+  },
+  {
+   "name": "blue_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "blue_harness",
+     "tex": "blue_harness"
+    }
+   ]
+  },
+  {
+   "name": "brown_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brown_harness",
+     "tex": "brown_harness"
+    }
+   ]
+  },
+  {
+   "name": "green_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "green_harness",
+     "tex": "green_harness"
+    }
+   ]
+  },
+  {
+   "name": "red_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "red_harness",
+     "tex": "red_harness"
+    }
+   ]
+  },
+  {
+   "name": "black_harness",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "black_harness",
+     "tex": "black_harness"
     }
    ]
   },

@@ -443,6 +443,8 @@ public final class ModBlocks {
                 return new BlockBrushable(spec, m);
             case "creaking_heart":
                 return new BlockCreakingHeart(spec, m);
+            case "dried_ghast":
+                return new BlockDriedGhast(spec, m);
             case "decorated_pot":
                 return new BlockDecoratedPot(spec, m);
             default:

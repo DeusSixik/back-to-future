@@ -44,6 +44,23 @@ public abstract class MixinEntityRenderer {
         return com.futureold.client.SpyglassClient.mouseFactor(vanilla);
     }
 
+    @Shadow
+    private float thirdPersonDistance;
+
+    @Shadow
+    private float thirdPersonDistanceTemp;
+
+    /**
+     * Camera.setup: from behind, the camera is the more of the player's distance (4) and its mount's (a happy ghast's
+     * CAMERA_DISTANCE, 8) away.
+     */
+    @Inject(method = "orientCamera", at = @At("HEAD"))
+    private void futureold$cameraDistance(float partial, CallbackInfo ci) {
+        float d = com.futureold.entity.EntityHappyGhast.cameraDistance(this.mc.renderViewEntity);
+        this.thirdPersonDistance = d;
+        this.thirdPersonDistanceTemp = d;
+    }
+
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void futureold$frame(float partial, long finish, CallbackInfo ci) {
         ParticleOrder.beginFrame(this.mc.renderViewEntity);

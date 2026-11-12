@@ -73,6 +73,7 @@ public class ItemModSpawnEgg extends Item {
             case "husk":
             case "parched":
             case "creaking":
+            case "happy_ghast":
                 this.entity = com.futureold.FutureOld.MOD_ID + "." + m;
                 this.type = 0;
                 break;

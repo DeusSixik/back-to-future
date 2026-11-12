@@ -258,7 +258,7 @@ public class BlockPowderSnow extends Block {
     private static java.lang.reflect.Field jumpingField;
 
     /** EntityLivingBase.isJumping (protected), the jump key of a player or a mob's will to jump. */
-    private static boolean jumping(EntityLivingBase e) {
+    public static boolean jumping(EntityLivingBase e) {
         try {
             if (jumpingField == null) {
                 jumpingField = cpw.mods.fml.relauncher.ReflectionHelper

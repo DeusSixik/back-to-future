@@ -26,6 +26,53 @@ public final class Waterlog {
     public static void register() {
         if (LOADED) {
             Api.register();
+            FillEvents events = new FillEvents();
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(events);
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .bus()
+                .register(events);
+        }
+    }
+
+    /**
+     * DriedGhastBlock.placeLiquid's sound: a dried ghast standing there that water is about to be put in (the mod's
+     * event, which a mere question also sends) is looked at at the end of the tick, and if it holds water now, it
+     * soaks. One placed into water has its own sound (setPlacedBy).
+     */
+    public static final class FillEvents {
+
+        private final java.util.List<Object[]> pending = new java.util.ArrayList<>();
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onWaterloggable(io.github.waterlogging.api.WaterloggableEvent event) {
+            World w = event.world;
+            if (w == null || w.isRemote || !(event.block instanceof com.futureold.block.BlockDriedGhast)
+                || event.fluid != net.minecraftforge.fluids.FluidRegistry.WATER
+                || w.getBlock(event.x, event.y, event.z) != event.block
+                || event.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.DENY
+                || event.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.DEFAULT
+                    && !event.isAllowedByDefault()
+                || isWaterlogged(w, event.x, event.y, event.z)) {
+                return;
+            }
+            this.pending.add(new Object[] { w, event.x, event.y, event.z });
+        }
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent event) {
+            if (event.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || this.pending.isEmpty()) {
+                return;
+            }
+            for (Object[] p : this.pending) {
+                World w = (World) p[0];
+                int x = (Integer) p[1];
+                int y = (Integer) p[2];
+                int z = (Integer) p[3];
+                if (w.getBlock(x, y, z) instanceof com.futureold.block.BlockDriedGhast && isWaterlogged(w, x, y, z)) {
+                    com.futureold.block.BlockDriedGhast.onFilled(w, x, y, z);
+                }
+            }
+            this.pending.clear();
         }
     }
 

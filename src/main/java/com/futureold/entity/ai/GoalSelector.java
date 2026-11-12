@@ -29,6 +29,16 @@ public class GoalSelector {
         this.availableGoals.removeIf(goal -> goal.goal == toRemove);
     }
 
+    /** removeAllGoals: those the filter takes are stopped if they run, and taken out. */
+    public void removeAllGoals(java.util.function.Predicate<Goal> filter) {
+        for (WrappedGoal goal : this.availableGoals) {
+            if (filter.test(goal.goal) && goal.running) {
+                goal.stop();
+            }
+        }
+        this.availableGoals.removeIf(goal -> filter.test(goal.goal));
+    }
+
     private boolean goalContainsAnyFlags(WrappedGoal goal) {
         return (goal.goal.getFlags() & this.disabledFlags) != 0;
     }

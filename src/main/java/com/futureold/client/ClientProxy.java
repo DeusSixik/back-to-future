@@ -400,6 +400,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityZoglin.class, new RenderHoglin("zoglin"));
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCreaking.class, new RenderCreaking());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityHappyGhast.class, new RenderHappyGhast());
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntitySpectralArrow.class,
             new net.minecraft.client.renderer.entity.RenderArrow() {
@@ -439,7 +441,7 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
-            .register(new NautilusRidingSound.Starter());
+            .register(new RidingEntitySound.Starter());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityLlamaSpit.class, new RenderLlamaSpit());
         RenderingRegistry.registerEntityRenderingHandler(

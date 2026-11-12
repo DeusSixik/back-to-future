@@ -35,7 +35,7 @@ import io.netty.buffer.ByteBuf;
  * 3 seconds under water. It does not break on what it hits or falls on: only blows (40 damage, in tens per point;
  * creative at once). The paddles row, with their sound. A chest boat opens its chest to a sneaking player.
  */
-public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData, IInventory {
+public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData, IInventory, SeatVehicle {
 
     public static final String[] TYPES = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
         "cherry", "pale_oak", "poplar", "bamboo" };
@@ -184,7 +184,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     public static final ThreadLocal<Entity> CHECKED_PLAYER = new ThreadLocal<>();
 
     /**
-     * Who sits in a boat or its back seat, sent to a player who starts seeing it, right after it appears for them.
+     * Who sits in a boat or its back seat (or on a happy ghast or its seats), sent to a player who starts seeing it,
+     * right after it appears for them.
      * 1.7.10 sends a passenger's riding only with the passenger itself: a mob that came to a client before its boat
      * (as a world loads) had its riding thrown away there, so the client let it fall out while the server kept it
      * seated, until a rare full update put it back.
@@ -194,7 +195,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onStartTracking(net.minecraftforge.event.entity.player.PlayerEvent.StartTracking event) {
             Entity vehicle = event.target;
-            if (!(vehicle instanceof EntityModBoat || vehicle instanceof EntityBoatSeat)
+            if (!(vehicle instanceof EntityModBoat || vehicle instanceof EntityBoatSeat
+                || vehicle instanceof EntityHappyGhast)
                 || !(event.entityPlayer instanceof net.minecraft.entity.player.EntityPlayerMP)
                 || vehicle.riddenByEntity == null) {
                 return;
@@ -596,7 +598,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     }
 
     /** A loaded seat that found its boat again. */
-    void adoptSeat(EntityBoatSeat seat) {
+    @Override
+    public void adoptSeat(EntityBoatSeat seat) {
         if (this.seat == null || this.seat.isDead) {
             this.seat = seat;
         }
@@ -617,7 +620,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             && maxPassengers() > 1 && backRider() == null) {
             // Not 26.3's: a player getting in takes the front place (to steer), a mob there moves to the back
             Entity mob = this.riddenByEntity;
-            EntityBoatSeat s = new EntityBoatSeat(this);
+            EntityBoatSeat s = new EntityBoatSeat(this, 1);
             placeSeat(s);
             this.worldObj.spawnEntityInWorld(s);
             this.seat = s;
@@ -632,7 +635,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         } else if (this.riddenByEntity == null) {
             e.mountEntity(this);
         } else if (maxPassengers() > 1 && backRider() == null) {
-            EntityBoatSeat s = new EntityBoatSeat(this);
+            EntityBoatSeat s = new EntityBoatSeat(this, 1);
             placeSeat(s);
             this.worldObj.spawnEntityInWorld(s);
             this.seat = s;
@@ -640,7 +643,23 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         }
     }
 
+    @Override
+    public boolean hasSeat(EntityBoatSeat seat) {
+        return this.seat == seat;
+    }
+
+    @Override
+    public void placeSeatRider(EntityBoatSeat seat, Entity rider) {
+        placeRider(rider, 1);
+    }
+
+    @Override
+    public double seatMountedYOffset(EntityBoatSeat seat) {
+        return getMountedYOffset();
+    }
+
     /** A passenger gets off: beside the boat (getDismountLocationForPassenger), not on top of it. */
+    @Override
     public void dismount(Entity rider) {
         if (rider instanceof EntityPlayer) {
             // EntityPlayer.mountEntity(null) asks dismountEntity (MixinEntityLivingBase: dismountLocation)
@@ -681,7 +700,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     }
 
     /** Puts the back seat in its place. */
-    void placeSeat(EntityBoatSeat s) {
+    @Override
+    public void placeSeat(EntityBoatSeat s) {
         if (this.seat == null || this.seat.isDead) {
             // the client learns of its seat here
             this.seat = s;
@@ -700,7 +720,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
      * EntityTypes' ridingOffset of the kinds 1.7.10 has (a baby's half): zombies and skeletons -0.7, a wither
      * skeleton -0.875, a phantom -0.125; others 0.
      */
-    private static double ridingOffset(Entity e) {
+    static double ridingOffset(Entity e) {
         double r = 0.0D;
         if (e instanceof net.minecraft.entity.monster.EntityZombie) {
             r = -0.7D;

@@ -7706,6 +7706,29 @@
    ]
   },
   {
+   "name": "dried_ghast",
+   "kind": "dried_ghast",
+   "material": "rock_soft",
+   "sound": "futureold:dried_ghast",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "dried_ghast",
+     "tex": [
+      "dried_ghast_hydration_0_north"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
    "name": "end_rod",
    "kind": "end_rod",
    "material": "circuits",
