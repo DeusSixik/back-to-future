@@ -50,12 +50,13 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * It swims about, jumps out of the water now and then, follows boats and nautiluses steered by players, swims with a
  * player swimming within 10 (giving them dolphin's grace, 5 s, renewed now and then), plays with items in water
  * (taking one in its mouth and tossing it), and hurt it calls its pod to attack (3, at 1.2; not a baby). Fed fish, a
- * baby grows a tenth of what it has left, a grown one is "given a fish" to lead to treasure. It never breeds. Drops 0
- * or 1 cod (looting more; cooked if it burns), 1 to 3 experience; leashed or ridden it stays.
+ * baby grows a tenth of what it has left, a grown one is "given a fish" to lead to treasure. It never breeds. It keeps
+ * 8 away from guardians and does not answer their hits. Drops 0 or 1 cod (looting more; cooked if it burns), 1 to 3
+ * experience; leashed or ridden it stays.
  * <p>
  * 1.7.10's ways: there are neither shipwrecks nor ocean ruins (dolphin_located), so a fed dolphin finds no treasure
- * (26.3's stuck: it forgets the fish); no guardians to flee nor bubble columns to breathe in; a player swims by Modern
- * Poses' pose ("swim" is 26.3's isSwimming); the item in its mouth is drawn as 1.7.10's dropped item.
+ * (26.3's stuck: it forgets the fish); no bubble columns to breathe in; a player swims by Modern Poses' pose ("swim"
+ * is 26.3's isSwimming); the item in its mouth is drawn as 1.7.10's dropped item.
  */
 public class EntityDolphin extends EntityAgeable implements AiMob {
 
@@ -105,7 +106,8 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
                 this.ai,
                 EntityModNautilus.class,
                 e -> ((EntityModNautilus) e).getControllingPassenger()));
-        this.ai.targetSelector.addGoal(1, new Goals.HurtByTarget(this.ai) {
+        this.ai.goalSelector.addGoal(9, new Goals.AvoidEntity(this.ai, EntityGuardian.class, 8.0F, 1.0D, 1.0D));
+        this.ai.targetSelector.addGoal(1, new Goals.HurtByTarget(this.ai, EntityGuardian.class) {
 
             @Override
             public boolean canUse() {

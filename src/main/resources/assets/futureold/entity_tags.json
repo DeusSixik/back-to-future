@@ -25,6 +25,7 @@
   "futureold.cod",
   "futureold.creaking",
   "futureold.dolphin",
+  "futureold.elder_guardian",
   "futureold.nautilus",
   "futureold.pufferfish",
   "futureold.salmon",
@@ -40,5 +41,8 @@
   "futureold.tadpole",
   "futureold.tropical_fish"
  ],
- "axolotl_always_hostiles": []
+ "axolotl_always_hostiles": [
+  "futureold.elder_guardian",
+  "futureold.guardian"
+ ]
 }

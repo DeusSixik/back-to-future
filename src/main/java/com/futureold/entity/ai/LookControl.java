@@ -40,6 +40,23 @@ public class LookControl {
         this.lookAtCooldown = 2;
     }
 
+    public double getWantedX() {
+        return this.wantedX;
+    }
+
+    public double getWantedY() {
+        return this.wantedY;
+    }
+
+    public double getWantedZ() {
+        return this.wantedZ;
+    }
+
+    /** isLookingAtTarget: asked to look somewhere within the last 2 ticks. */
+    public boolean isLookingAtTarget() {
+        return this.lookAtCooldown > 0;
+    }
+
     /** An entity's eyes (a server's player stands at its feet). */
     public static double eyeY(Entity e) {
         return e.boundingBox.minY + e.getEyeHeight();

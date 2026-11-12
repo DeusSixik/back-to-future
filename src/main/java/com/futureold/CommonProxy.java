@@ -45,6 +45,12 @@ public class CommonProxy {
     /** Lunge's push of the own player (client; from the network thread). */
     public void impulse(double x, double z) {}
 
+    /** The elder guardian's curse on the own player: its ghost, and its sound (client; from the network thread). */
+    public void elderCurse(boolean sound) {}
+
+    /** A guardian's beam starts: its looping sound (client; entity event 21). */
+    public void guardianAttackSound(com.futureold.entity.EntityGuardian guardian) {}
+
     /** A charged spear hit, of this player (client; from the network thread). */
     public void kineticHit(int entityId) {}
 

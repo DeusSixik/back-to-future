@@ -51,7 +51,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 26.3's Axolotl, run by its brain (AxolotlAi): it swims and walks (amphibious paths; quick in water, slow on land),
  * goes back to water within 6 when out of it, follows players holding a bucket of tropical fish (axolotl_food), which
  * it breeds and grows with (the bucket leaves a water bucket), babies follow adults. It hunts what is in water within
- * 8: drowned and guardians always (axolotl_always_hostiles; none in 1.7.10), fish, squid and tadpoles
+ * 8: drowned (none in 1.7.10) and guardians always (axolotl_always_hostiles), fish, squid and tadpoles
  * (axolotl_hunt_targets) unless it hunted within 2 min (its hunting cooldown, set when a fight ends). When a player
  * kills what it fights, the player gets 5 s more regeneration (2 min at most) and loses mining fatigue. Hurt in water
  * by a mob or a projectile it may play dead for 10 s (regeneration; nothing takes it for an enemy then). Out of water

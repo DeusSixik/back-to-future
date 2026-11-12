@@ -233,6 +233,17 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void elderCurse(boolean sound) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> ElderGuardianCurse.start(sound));
+    }
+
+    @Override
+    public void guardianAttackSound(com.futureold.entity.EntityGuardian guardian) {
+        GuardianAttackSound.play(guardian);
+    }
+
+    @Override
     public void kineticHit(int entityId) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> SpearRender.onKineticHit(entityId));
@@ -404,6 +415,15 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(com.futureold.entity.EntityHappyGhast.class, new RenderHappyGhast());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityAxolotl.class, new RenderAxolotl());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityGuardian.class, new RenderGuardian(false));
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityElderGuardian.class, new RenderGuardian(true));
+        ElderGuardianCurse.Ticks curse = new ElderGuardianCurse.Ticks();
+        MinecraftForge.EVENT_BUS.register(curse);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(curse);
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntitySpectralArrow.class,
             new net.minecraft.client.renderer.entity.RenderArrow() {

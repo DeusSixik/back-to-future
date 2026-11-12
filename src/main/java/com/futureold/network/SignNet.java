@@ -54,6 +54,7 @@ public final class SignNet {
         net.registerMessage(KineticHitHandler.class, KineticHit.class, 10, Side.CLIENT);
         net.registerMessage(MoveVehicleHandler.class, MoveVehicle.class, 11, Side.SERVER);
         net.registerMessage(CreakingFxHandler.class, CreakingFx.class, 12, Side.CLIENT);
+        net.registerMessage(ElderCurseHandler.class, ElderCurse.class, 13, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -281,6 +282,44 @@ public final class SignNet {
                 double[] v = m.values;
                 FutureOld.proxy.creakingCrumble(v[0], v[1], v[2], v[3], v[4], v[5], m.ints[0], m.kind == 2);
             }
+            return null;
+        }
+    }
+
+    /**
+     * ClientboundGameEventPacket.GUARDIAN_ELDER_EFFECT: the elder guardian's ghost before the player's eyes, with its
+     * curse's sound unless the guardian is silent (server).
+     */
+    public static void sendElderCurse(EntityPlayerMP player, boolean sound) {
+        net.sendTo(new ElderCurse(sound), player);
+    }
+
+    public static final class ElderCurse implements IMessage {
+
+        boolean sound;
+
+        public ElderCurse() {}
+
+        ElderCurse(boolean sound) {
+            this.sound = sound;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.sound = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeBoolean(this.sound);
+        }
+    }
+
+    public static final class ElderCurseHandler implements IMessageHandler<ElderCurse, IMessage> {
+
+        @Override
+        public IMessage onMessage(ElderCurse m, MessageContext ctx) {
+            FutureOld.proxy.elderCurse(m.sound);
             return null;
         }
     }

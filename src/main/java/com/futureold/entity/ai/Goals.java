@@ -1163,6 +1163,61 @@ public final class Goals {
         public void trigger() {
             this.forceTrigger = true;
         }
+
+        public void setInterval(int interval) {
+            this.interval = interval;
+        }
+    }
+
+    /**
+     * 26.3's MoveTowardsRestrictionGoal: out of its home, to a place up to 16 away (7 up or down) toward the home's
+     * centre (within a quarter turn of straight at it).
+     */
+    public static class MoveTowardsRestriction extends Goal {
+
+        private final MobAi ai;
+        private double wantedX;
+        private double wantedY;
+        private double wantedZ;
+        private final double speedModifier;
+
+        public MoveTowardsRestriction(MobAi ai, double speedModifier) {
+            this.ai = ai;
+            this.speedModifier = speedModifier;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            if (mob.isWithinHomeDistanceCurrentPosition()) {
+                return false;
+            }
+            net.minecraft.util.ChunkCoordinates home = mob.getHomePosition();
+            Vec3 pos = RandomPos.defaultPosTowards(
+                this.ai.owner,
+                16,
+                7,
+                Vec3.createVectorHelper(home.posX + 0.5D, home.posY, home.posZ + 0.5D),
+                Math.PI / 2.0D);
+            if (pos == null) {
+                return false;
+            }
+            this.wantedX = pos.xCoord;
+            this.wantedY = pos.yCoord;
+            this.wantedZ = pos.zCoord;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.ai.navigation.isDone();
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.moveTo(this.wantedX, this.wantedY, this.wantedZ, this.speedModifier);
+        }
     }
 
     /** 26.3's WaterAvoidingRandomStrollGoal: on land mostly (out of water, always) to a place out of water. */
@@ -1209,6 +1264,8 @@ public final class Goals {
         private int lookTime;
         private final float probability;
         private final boolean onlyHorizontal;
+        /** lookAtType: players (EntityPlayer), or the living things of a class. */
+        private final Class<? extends EntityLivingBase> lookAtType;
 
         public LookAtPlayer(MobAi ai, float lookDistance) {
             this(ai, lookDistance, 0.02F);
@@ -1219,7 +1276,19 @@ public final class Goals {
         }
 
         public LookAtPlayer(MobAi ai, float lookDistance, float probability, boolean onlyHorizontal) {
+            this(ai, EntityPlayer.class, lookDistance, probability, onlyHorizontal);
+        }
+
+        /** LookAtPlayerGoal of another kind (a guardian at guardians). */
+        public LookAtPlayer(MobAi ai, Class<? extends EntityLivingBase> lookAtType, float lookDistance,
+            float probability) {
+            this(ai, lookAtType, lookDistance, probability, false);
+        }
+
+        public LookAtPlayer(MobAi ai, Class<? extends EntityLivingBase> lookAtType, float lookDistance,
+            float probability, boolean onlyHorizontal) {
             this.ai = ai;
+            this.lookAtType = lookAtType;
             this.lookDistance = lookDistance;
             this.probability = probability;
             this.onlyHorizontal = onlyHorizontal;
@@ -1235,7 +1304,34 @@ public final class Goals {
             if (this.ai.getTarget() != null) {
                 this.lookAt = this.ai.getTarget();
             }
-            this.lookAt = nearestPlayer(this.ai, false, this.lookDistance, true, true, p -> notRiding(this.ai.mob, p));
+            if (this.lookAtType == EntityPlayer.class) {
+                this.lookAt = nearestPlayer(
+                    this.ai,
+                    false,
+                    this.lookDistance,
+                    true,
+                    true,
+                    p -> notRiding(this.ai.mob, p));
+            } else {
+                // getNearestEntity of those in its box grown by the distance (3 up and down), from its eyes
+                EntityCreature mob = this.ai.mob;
+                double eyeY = LookControl.eyeY(mob);
+                EntityLivingBase best = null;
+                double bestDist = -1.0D;
+                for (Object o : mob.worldObj.getEntitiesWithinAABB(
+                    this.lookAtType,
+                    mob.boundingBox.expand(this.lookDistance, 3.0D, this.lookDistance))) {
+                    EntityLivingBase e = (EntityLivingBase) o;
+                    if (test(this.ai, e, false, this.lookDistance, true, true, null)) {
+                        double d = e.getDistanceSq(mob.posX, eyeY, mob.posZ);
+                        if (bestDist == -1.0D || d < bestDist) {
+                            bestDist = d;
+                            best = e;
+                        }
+                    }
+                }
+                this.lookAt = best;
+            }
             return this.lookAt != null;
         }
 

@@ -716,6 +716,26 @@
    ]
   },
   {
+   "name": "guardian_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "guardian_spawn_egg",
+     "tex": "guardian_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "elder_guardian_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "elder_guardian_spawn_egg",
+     "tex": "elder_guardian_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
