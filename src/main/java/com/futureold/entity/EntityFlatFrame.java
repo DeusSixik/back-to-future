@@ -86,7 +86,8 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
 
     @Override
     public boolean onValidSurface() {
-        if (!this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox)
+        // hasLevelCollision: blocks only (a boat beside it does not pop it)
+        if (!this.worldObj.func_147461_a(this.boundingBox)
             .isEmpty()) {
             return false;
         }

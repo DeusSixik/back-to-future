@@ -7,7 +7,9 @@ import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Elytra;
 
@@ -17,6 +19,33 @@ public abstract class MixinNetHandlerPlayServer {
 
     @Shadow
     public EntityPlayerMP playerEntity;
+
+    /** The player's move is checked without boats (EntityModBoat.CHECKED_PLAYER). */
+    @Inject(method = "processPlayer", at = @At("HEAD"))
+    private void futureold$checkStart(net.minecraft.network.play.client.C03PacketPlayer packet, CallbackInfo ci) {
+        com.futureold.entity.EntityModBoat.CHECKED_PLAYER.set(this.playerEntity);
+    }
+
+    /**
+     * The player's own server tick within processPlayer (gravity, then pushing what is near) does meet boats: without
+     * them its copy fell through the boat it stood on and, its feet under the bottom, pushed it away.
+     */
+    @Redirect(
+        method = "processPlayer",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayerMP;onUpdateEntity()V"))
+    private void futureold$tickWithBoats(EntityPlayerMP player) {
+        com.futureold.entity.EntityModBoat.CHECKED_PLAYER.remove();
+        try {
+            player.onUpdateEntity();
+        } finally {
+            com.futureold.entity.EntityModBoat.CHECKED_PLAYER.set(this.playerEntity);
+        }
+    }
+
+    @Inject(method = "processPlayer", at = @At("RETURN"))
+    private void futureold$checkEnd(net.minecraft.network.play.client.C03PacketPlayer packet, CallbackInfo ci) {
+        com.futureold.entity.EntityModBoat.CHECKED_PLAYER.remove();
+    }
 
     @Redirect(
         method = "processPlayer",

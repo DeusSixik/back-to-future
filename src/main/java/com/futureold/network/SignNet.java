@@ -52,6 +52,7 @@ public final class SignNet {
         net.registerMessage(StabHandler.class, Stab.class, 8, Side.SERVER);
         net.registerMessage(ImpulseHandler.class, Impulse.class, 9, Side.CLIENT);
         net.registerMessage(KineticHitHandler.class, KineticHit.class, 10, Side.CLIENT);
+        net.registerMessage(MoveVehicleHandler.class, MoveVehicle.class, 11, Side.SERVER);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -90,6 +91,69 @@ public final class SignNet {
         for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
             .getTrackingPlayers(player)) {
             net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    /** ServerboundMoveVehiclePacket: where the rider's client has its boat, and its paddles (client). */
+    public static void moveVehicle(com.futureold.entity.EntityModBoat boat, boolean left, boolean right) {
+        net.sendToServer(
+            new MoveVehicle(boat.getEntityId(), boat.posX, boat.posY, boat.posZ, boat.rotationYaw, left, right));
+    }
+
+    public static final class MoveVehicle implements IMessage {
+
+        int id;
+        double x, y, z;
+        float yaw;
+        boolean left, right;
+
+        public MoveVehicle() {}
+
+        MoveVehicle(int id, double x, double y, double z, float yaw, boolean left, boolean right) {
+            this.id = id;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.yaw = yaw;
+            this.left = left;
+            this.right = right;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.id = buf.readInt();
+            this.x = buf.readDouble();
+            this.y = buf.readDouble();
+            this.z = buf.readDouble();
+            this.yaw = buf.readFloat();
+            this.left = buf.readBoolean();
+            this.right = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.id);
+            buf.writeDouble(this.x);
+            buf.writeDouble(this.y);
+            buf.writeDouble(this.z);
+            buf.writeFloat(this.yaw);
+            buf.writeBoolean(this.left);
+            buf.writeBoolean(this.right);
+        }
+    }
+
+    public static final class MoveVehicleHandler implements IMessageHandler<MoveVehicle, IMessage> {
+
+        @Override
+        public IMessage onMessage(MoveVehicle m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> {
+                net.minecraft.entity.Entity e = player.worldObj.getEntityByID(m.id);
+                if (e instanceof com.futureold.entity.EntityModBoat) {
+                    ((com.futureold.entity.EntityModBoat) e).moveFromRider(player, m.x, m.y, m.z, m.yaw, m.left, m.right);
+                }
+            });
+            return null;
         }
     }
 

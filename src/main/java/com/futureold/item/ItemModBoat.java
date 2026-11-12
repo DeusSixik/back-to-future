@@ -36,7 +36,23 @@ public class ItemModBoat extends Item {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        MovingObjectPosition hit = getMovingObjectPositionFromPlayer(world, player, true);
+        return place(this, stack, world, player, this.type, this.chest);
+    }
+
+    /** Item's look ray (getPlayerPOVHitResult with fluids), for the vanilla boat item too. */
+    private static final class Ray extends Item {
+
+        MovingObjectPosition hit(World world, EntityPlayer player) {
+            return getMovingObjectPositionFromPlayer(world, player, true);
+        }
+    }
+
+    private static final Ray RAY = new Ray();
+
+    /** BoatItem.use, for the mod's boats and vanilla's (the oak boat, MixinItemBoat). */
+    public static ItemStack place(Item item, ItemStack stack, World world, EntityPlayer player, int type,
+        boolean chest) {
+        MovingObjectPosition hit = RAY.hit(world, player);
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
             return stack;
         }
@@ -61,11 +77,22 @@ public class ItemModBoat extends Item {
             hit.hitVec.yCoord,
             hit.hitVec.zCoord,
             player.rotationYaw,
-            this.type,
-            this.chest);
-        if (!world.getCollidingBoundingBoxes(boat, boat.boundingBox.expand(-0.1D, -0.1D, -0.1D))
+            type,
+            chest);
+        // noCollision: its whole box clear of blocks' collision (grass, flowers and corals have none) and of solid
+        // entities (another boat, a shulker); players and mobs do not stop it
+        if (!world.func_147461_a(boat.boundingBox)
             .isEmpty()) {
             return stack;
+        }
+        if (EntityModBoat.boatIn(world, boat.boundingBox)) {
+            return stack;
+        }
+        for (Object o : world.getEntitiesWithinAABBExcludingEntity(boat, boat.boundingBox.expand(0.25D, 0.25D, 0.25D))) {
+            AxisAlignedBB solid = ((Entity) o).getBoundingBox();
+            if (solid != null && solid.intersectsWith(boat.boundingBox)) {
+                return stack;
+            }
         }
         if (!world.isRemote) {
             world.spawnEntityInWorld(boat);

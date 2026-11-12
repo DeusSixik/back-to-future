@@ -25,6 +25,20 @@ import com.futureold.entity.Levitation;
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
+    /** Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it). */
+    @Inject(method = "dismountEntity", at = @At("HEAD"), cancellable = true)
+    private void futureold$boatDismount(net.minecraft.entity.Entity vehicle, CallbackInfo ci) {
+        if (vehicle instanceof com.futureold.entity.EntityBoatSeat) {
+            vehicle = ((com.futureold.entity.EntityBoatSeat) vehicle).boat();
+        }
+        if (vehicle instanceof com.futureold.entity.EntityModBoat) {
+            EntityLivingBase self = (EntityLivingBase) (Object) this;
+            double[] at = ((com.futureold.entity.EntityModBoat) vehicle).dismountLocation(self);
+            self.setPositionAndUpdate(at[0], at[1], at[2]);
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "onLivingUpdate", at = @At("HEAD"))
     private void futureold$levitationFall(CallbackInfo ci) {
         EntityLivingBase self = (EntityLivingBase) (Object) this;
@@ -67,6 +81,9 @@ public abstract class MixinEntityLivingBase {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/EntityLivingBase;isInsideOfMaterial(Lnet/minecraft/block/material/Material;)Z"))
     private boolean futureold$underMilk(EntityLivingBase self, Material material) {
+        if (material == Material.water && com.futureold.entity.EntityModBoat.eyesInDryBoat(self)) {
+            return false;
+        }
         return self.isInsideOfMaterial(material) || material == Material.water && BlockMilk.eyesIn(self);
     }
 

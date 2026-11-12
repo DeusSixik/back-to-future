@@ -16,7 +16,7 @@ import com.futureold.entity.EntityModBoat;
  * Boats and rafts, with or without a chest: 26.3's BoatModel and RaftModel (their parts from createBoatModel,
  * createRaftModel and the chest), the rowing paddles, and the shake of a hit (26.3's AbstractBoatRenderer).
  */
-final class RenderModBoat extends Render {
+public final class RenderModBoat extends Render {
 
     private static final class Model extends ModelBase {
 
@@ -105,12 +105,6 @@ final class RenderModBoat extends Render {
             }
             this.paddles[0].render(0.0625F);
             this.paddles[1].render(0.0625F);
-            if (this.waterPatch != null) {
-                // Water is drawn after the entities: where the patch is, it is behind it
-                GL11.glColorMask(false, false, false, false);
-                this.waterPatch.render(0.0625F);
-                GL11.glColorMask(true, true, true, true);
-            }
         }
     }
 
@@ -141,6 +135,99 @@ final class RenderModBoat extends Render {
         model.row(1, boat.rowingTime(1, partial));
         model.draw();
         GL11.glPopMatrix();
+        // its passengers before its water patch, which would hide what is drawn after it below the rim
+        drawRiders(boat, partial);
+        if (model.waterPatch != null) {
+            float hurtAngle = hurt > 0.0F ? MathHelper.sin(hurt) * hurt * damage / 10.0F * boat.hurtDir() : 0.0F;
+            PATCHES.add(new Patch(model.waterPatch, x, y, z, yaw, hurtAngle, bubble));
+            drawPatches();
+        }
+    }
+
+    /** Set while a boat draws its passengers (MixinRenderManager lets them through then only). */
+    public static boolean drawingRiders;
+
+    /** Whether an entity sits in a boat (drawn by its boat, not in the world's run of entities). */
+    public static boolean inBoat(Entity e) {
+        return EntityModBoat.inBoat(e);
+    }
+
+    private static void drawRiders(EntityModBoat boat, float partial) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+        drawingRiders = true;
+        try {
+            for (Entity rider : new Entity[] { boat.riddenByEntity, boat.backRider() }) {
+                if (rider == null || rider == mc.renderViewEntity && mc.gameSettings.thirdPersonView == 0
+                    && !mc.renderViewEntity.isPlayerSleeping()) {
+                    continue;
+                }
+                net.minecraft.client.renderer.entity.RenderManager.instance.renderEntitySimple(rider, partial);
+            }
+        } finally {
+            drawingRiders = false;
+        }
+    }
+
+    /** A boat's water patch to draw once all the entities are drawn. */
+    private static final class Patch {
+
+        final net.minecraft.client.model.ModelRenderer part;
+        final double x, y, z;
+        final float yaw, hurt, bubble;
+
+        Patch(net.minecraft.client.model.ModelRenderer part, double x, double y, double z, float yaw, float hurt,
+            float bubble) {
+            this.part = part;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.yaw = yaw;
+            this.hurt = hurt;
+            this.bubble = bubble;
+        }
+    }
+
+    private static final java.util.List<Patch> PATCHES = new java.util.ArrayList<>();
+
+    /**
+     * 26.3's water_patch (the top of the hull, into the depth only: the water, drawn after the entities, is behind
+     * it), drawn after the boat's passengers: drawn before them, it hid them below the rim (the legs of mobs, a whole
+     * endermite).
+     */
+    private static void drawPatches() {
+        if (PATCHES.isEmpty()) {
+            return;
+        }
+        // all its faces (the passengers' drawing leaves faces culled, and at some angles the patch was not drawn)
+        boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        // no texture, no alpha test: the texture bound then is the last passenger's, and where it was clear (an
+        // endermite's) the patch was cut away and the water showed through
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+        GL11.glDisable(GL11.GL_TEXTURE_2D);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        GL11.glColorMask(false, false, false, false);
+        for (Patch p : PATCHES) {
+            GL11.glPushMatrix();
+            GL11.glTranslated(p.x, p.y + 0.375D, p.z);
+            GL11.glRotatef(180.0F - p.yaw, 0.0F, 1.0F, 0.0F);
+            if (p.hurt != 0.0F) {
+                GL11.glRotatef(p.hurt, 1.0F, 0.0F, 0.0F);
+            }
+            if (p.bubble != 0.0F) {
+                GL11.glRotatef(p.bubble, 1.0F, 0.0F, 1.0F);
+            }
+            GL11.glScalef(-1.0F, -1.0F, 1.0F);
+            GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
+            p.part.render(0.0625F);
+            GL11.glPopMatrix();
+        }
+        GL11.glColorMask(true, true, true, true);
+        GL11.glPopAttrib();
+        if (cull) {
+            GL11.glEnable(GL11.GL_CULL_FACE);
+        }
+        PATCHES.clear();
     }
 
     @Override

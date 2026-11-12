@@ -52,6 +52,10 @@ public abstract class MixinEntity implements Stuck {
         Entity self = (Entity) (Object) this;
         if (self.ridingEntity instanceof com.futureold.entity.EntityModBoat) {
             ((com.futureold.entity.EntityModBoat) self.ridingEntity).clampRider(self);
+        } else if (self.ridingEntity instanceof com.futureold.entity.EntityBoatSeat
+            && ((com.futureold.entity.EntityBoatSeat) self.ridingEntity).boat() != null) {
+            ((com.futureold.entity.EntityBoatSeat) self.ridingEntity).boat()
+                .clampRider(self);
         }
     }
 

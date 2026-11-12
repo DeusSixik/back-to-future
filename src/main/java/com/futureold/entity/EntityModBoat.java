@@ -57,6 +57,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
 
     public int type;
     public boolean chest;
+    /** The back place's seat (server; null while no one sits there). */
+    private EntityBoatSeat seat;
     private final ItemStack[] items = new ItemStack[27];
 
     private Status status;
@@ -145,9 +147,13 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         return itemOf(this.type, this.chest);
     }
 
-    /** 26.3's getRowingTime: where the paddle is in its stroke. */
+    /**
+     * 26.3's getRowingTime: where the paddle is in its stroke. Not 26.3's (which puts a paddle back to the start of
+     * its stroke when it stops): a paddle that stops stays where it was, for every boat and every player looking.
+     */
     public float rowingTime(int side, float partial) {
-        return paddle(side) ? this.paddlePositions[side] - (float) (Math.PI / 8) * (1.0F - partial) : 0.0F;
+        return paddle(side) ? this.paddlePositions[side] - (float) (Math.PI / 8) * (1.0F - partial)
+            : this.paddlePositions[side];
     }
 
     // ------------------------------------------------------------------ collisions
@@ -159,17 +165,333 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
 
     @Override
     public AxisAlignedBB getCollisionBox(Entity e) {
-        return e.boundingBox;
+        // another boat's shape comes from addCollision
+        return e instanceof EntityModBoat || e instanceof EntityBoatSeat ? null : e.boundingBox;
     }
 
     @Override
     public AxisAlignedBB getBoundingBox() {
-        return this.boundingBox;
+        // what stands on it or bumps into it meets its shape (addCollision), not this square
+        return null;
+    }
+
+    /**
+     * The player whose move the server is checking (MixinNetHandlerPlayServer.processPlayer): boats are left out of
+     * it. 1.7.10's server moves the player again by its own boats and sends it back when it comes out more than
+     * 1/16 off; its boat, rocking, is never quite where the client draws it, so a player on a boat was sent back
+     * every move (jerking up and down, unable to jump). 26.3 does not send back a player standing on a boat.
+     */
+    public static final ThreadLocal<Entity> CHECKED_PLAYER = new ThreadLocal<>();
+
+    /**
+     * Who sits in a boat or its back seat, sent to a player who starts seeing it, right after it appears for them.
+     * 1.7.10 sends a passenger's riding only with the passenger itself: a mob that came to a client before its boat
+     * (as a world loads) had its riding thrown away there, so the client let it fall out while the server kept it
+     * seated, until a rare full update put it back.
+     */
+    public static final class RiderSync {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onStartTracking(net.minecraftforge.event.entity.player.PlayerEvent.StartTracking event) {
+            Entity vehicle = event.target;
+            if (!(vehicle instanceof EntityModBoat || vehicle instanceof EntityBoatSeat)
+                || !(event.entityPlayer instanceof net.minecraft.entity.player.EntityPlayerMP)
+                || vehicle.riddenByEntity == null) {
+                return;
+            }
+            ((net.minecraft.entity.player.EntityPlayerMP) event.entityPlayer).playerNetServerHandler.sendPacket(
+                new net.minecraft.network.play.server.S1BPacketEntityAttach(0, vehicle.riddenByEntity, vehicle));
+        }
+    }
+
+    /** isUnderWater: under the water (still or flowing). */
+    public boolean isUnderWater() {
+        return this.status == Status.UNDER_WATER || this.status == Status.UNDER_FLOWING_WATER;
+    }
+
+    /**
+     * Entity.updateFluidOnEyes of 1.13 to 1.21: a passenger of a boat not under water, its eyes within the boat's
+     * height, does not have them in the water (26.3's rewritten fluid code shows no such check, but nothing drowns
+     * in a boat there). A small mob (an endermite, its eyes 0.13 up) sat with its eyes in the water the boat floats
+     * in, and drowned.
+     */
+    public static boolean eyesInDryBoat(Entity e) {
+        Entity vehicle = e.ridingEntity;
+        if (vehicle instanceof EntityBoatSeat) {
+            vehicle = ((EntityBoatSeat) vehicle).boat();
+        }
+        if (!(vehicle instanceof EntityModBoat) || ((EntityModBoat) vehicle).isUnderWater()) {
+            return false;
+        }
+        // where isInsideOfMaterial looks: posY and the eye height (1.7.10's own player has posY at its eyes)
+        double eyeY = e.posY + e.getEyeHeight();
+        return eyeY >= vehicle.boundingBox.minY && eyeY <= vehicle.boundingBox.maxY;
+    }
+
+    /** Whether an entity sits in a boat (its front place or its back seat). */
+    public static boolean inBoat(Entity e) {
+        Entity v = e.ridingEntity;
+        return v instanceof EntityModBoat || v instanceof EntityBoatSeat && ((EntityBoatSeat) v).boat() != null;
+    }
+
+    /** A click on a mob in a boat with an empty hand: into the boat (the mob sits where one clicks the boat). */
+    public static final class PassengerClick {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onInteract(net.minecraftforge.event.entity.player.EntityInteractEvent event) {
+            Entity target = event.target;
+            if (target instanceof EntityPlayer || event.entityPlayer.getCurrentEquippedItem() != null
+                || event.entityPlayer.isSneaking()) {
+                return;
+            }
+            Entity vehicle = target.ridingEntity;
+            if (vehicle instanceof EntityBoatSeat) {
+                vehicle = ((EntityBoatSeat) vehicle).boat();
+            }
+            if (vehicle instanceof EntityModBoat) {
+                event.setCanceled(true);
+                vehicle.interactFirst(event.entityPlayer);
+            }
+        }
+    }
+
+    /** The side of its collision square (the model's width, 20 pixels). */
+    private static final double COLLISION_SIDE = 1.25D;
+    private AxisAlignedBB[] shape;
+    private double shapeX = Double.NaN, shapeY, shapeZ;
+
+    /**
+     * What collides with the boat meets a square as 26.3's (not turned), but 1.25 wide, the model's width, not its
+     * box's 1.375: at a turned boat's corners one stood further out over the water. Its box stays 1.375 for what
+     * 26.3 measures by it (who fits in it, where one gets off).
+     */
+    public AxisAlignedBB[] shape() {
+        if (this.shape != null && this.shapeX == this.posX && this.shapeY == this.boundingBox.minY
+            && this.shapeZ == this.posZ) {
+            return this.shape;
+        }
+        this.shapeX = this.posX;
+        this.shapeY = this.boundingBox.minY;
+        this.shapeZ = this.posZ;
+        double h = COLLISION_SIDE / 2.0D;
+        this.shape = new AxisAlignedBB[] { AxisAlignedBB.getBoundingBox(
+            this.posX - h,
+            this.boundingBox.minY,
+            this.posZ - h,
+            this.posX + h,
+            this.boundingBox.maxY,
+            this.posZ + h) };
+        return this.shape;
+    }
+
+    /**
+     * The boats' shapes that meet a box, for what moves (MixinWorld.getCollidingBoundingBoxes): not its own, not
+     * the one it rides.
+     */
+    public static void addCollision(net.minecraft.world.World world, Entity mover, AxisAlignedBB box,
+        List<AxisAlignedBB> list) {
+        if (mover instanceof EntityBoatSeat || mover != null && mover == CHECKED_PLAYER.get()) {
+            return;
+        }
+        for (Object o : world.getEntitiesWithinAABB(EntityModBoat.class, box.expand(1.5D, 1.0D, 1.5D))) {
+            EntityModBoat b = (EntityModBoat) o;
+            // its own passengers (as the boat has them too: not one just got off) pass through it
+            if (b == mover || b.isDead || mover != null && (mover.ridingEntity == b && b.riddenByEntity == mover
+                || mover.ridingEntity instanceof EntityBoatSeat && ((EntityBoatSeat) mover.ridingEntity).boat() == b
+                    && mover.ridingEntity.riddenByEntity == mover)) {
+                continue;
+            }
+            for (AxisAlignedBB s : b.shape()) {
+                // (a boat too: a boat lying on another sank into it as the one under it moved up, and fell through)
+                if (mover != null && mover.boundingBox.maxX > s.minX && mover.boundingBox.minX < s.maxX
+                    && mover.boundingBox.maxZ > s.minZ && mover.boundingBox.minZ < s.maxZ
+                    && mover.boundingBox.minY < s.maxY && mover.boundingBox.minY >= s.maxY - SINK) {
+                    // what stands a little into it (the boat rose into it: a client's boat moves by its position,
+                    // not colliding) rests where it is: 1.7.10 lets a box that is already in another fall through
+                    AxisAlignedBB rest = AxisAlignedBB
+                        .getBoundingBox(s.minX, s.minY, s.minZ, s.maxX, mover.boundingBox.minY, s.maxZ);
+                    if (rest.intersectsWith(box) || box.minY < rest.maxY) {
+                        list.add(rest);
+                    }
+                } else if (s.intersectsWith(box)) {
+                    list.add(s);
+                }
+            }
+        }
+    }
+
+    /** Whether a box meets a boat (placing one: noCollision, whole boats, none resting on another). */
+    public static boolean boatIn(net.minecraft.world.World world, AxisAlignedBB box) {
+        for (Object o : world.getEntitiesWithinAABB(EntityModBoat.class, box.expand(1.5D, 1.0D, 1.5D))) {
+            EntityModBoat b = (EntityModBoat) o;
+            if (!b.isDead && b.shape()[0].intersectsWith(box)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** How far into the boat's top what stands on it may be and still stand on it. */
+    private static final double SINK = 0.4D;
+
+    /**
+     * What stands a little into the boat's top is lifted onto it as it rises (the client's own player, on the server
+     * mobs and items): its moves come by its position, through what stands on it.
+     */
+    private void liftStanders() {
+        AxisAlignedBB s = shape()[0];
+        AxisAlignedBB above = AxisAlignedBB.getBoundingBox(s.minX, s.maxY - SINK, s.minZ, s.maxX, s.maxY + 0.01D, s.maxZ);
+        for (Object o : this.worldObj.getEntitiesWithinAABBExcludingEntity(this, above)) {
+            Entity e = (Entity) o;
+            if (e instanceof EntityBoatSeat || e.ridingEntity != null || e.noClip || e.boundingBox.minY >= s.maxY
+                || e.boundingBox.minY < s.maxY - SINK) {
+                continue;
+            }
+            // a boat on it is moved where it is moved: by the client of a player in it, else by the server
+            boolean ours = e instanceof EntityModBoat
+                ? (this.worldObj.isRemote ? e.riddenByEntity != null && FutureOld.proxy.isOwnPlayer(e.riddenByEntity)
+                    : !(e.riddenByEntity instanceof EntityPlayer))
+                : this.worldObj.isRemote ? FutureOld.proxy.isOwnPlayer(e) : !(e instanceof EntityPlayer);
+            if (ours) {
+                e.moveEntity(0.0D, s.maxY - e.boundingBox.minY, 0.0D);
+                if (e.motionY < 0.0D) {
+                    e.motionY = 0.0D;
+                }
+                e.onGround = true;
+            }
+        }
     }
 
     @Override
     public boolean canBePushed() {
         return true;
+    }
+
+    /** EntitySelector.pushableBy: what may be pushed (isPushable: a live mob not on a ladder, a boat, a minecart). */
+    private static boolean pushable(Entity e) {
+        if (e instanceof EntityModBoat || e instanceof net.minecraft.entity.item.EntityMinecart) {
+            return true;
+        }
+        if (!(e instanceof EntityLivingBase) || !e.isEntityAlive() || ((EntityLivingBase) e).isOnLadder()) {
+            return false;
+        }
+        // Bat, ArmorStand: not pushable; AbstractHorse: not while ridden; Warden: not while digging or emerging
+        if (e instanceof net.minecraft.entity.passive.EntityBat || e instanceof EntityArmorStand
+            || e instanceof net.minecraft.entity.passive.EntityHorse && e.riddenByEntity != null) {
+            return false;
+        }
+        if (e instanceof EntityWarden) {
+            int pose = ((EntityWarden) e).getPose();
+            return pose != EntityWarden.DIGGING && pose != EntityWarden.EMERGING;
+        }
+        return true;
+    }
+
+    /** hasEnoughSpaceFor: narrower than the boat. */
+    private boolean hasEnoughSpaceFor(Entity e) {
+        return e.width < this.width;
+    }
+
+    /**
+     * The pick-up of tick: a mob (no player, none of cannot_be_pushed_onto_boats: fish, squid, tadpoles...) that fits
+     * and may ride (canRide: not sneaking; the dragon, the wither and the warden never ride).
+     */
+    private boolean canPickUp(Entity e) {
+        return e instanceof EntityLivingBase && !(e instanceof EntityPlayer) && hasEnoughSpaceFor(e) && !e.isSneaking()
+            && !(e instanceof net.minecraft.entity.boss.EntityDragon)
+            && !(e instanceof net.minecraft.entity.boss.EntityWither) && !(e instanceof EntityWarden)
+            && !EntityTags.is(e, "cannot_be_pushed_onto_boats");
+    }
+
+    /**
+     * canAddPassenger: not with its eyes (0.5625 up) in water — under the water's surface there (isEyeInFluid), not
+     * only in a cell with water: afloat, its eyes are in its water's cell, over the surface (8/9 of the cell), and
+     * mobs were all but never taken in.
+     */
+    private boolean eyeInWater() {
+        double eyeY = this.boundingBox.minY + 0.5625D;
+        int x = MathHelper.floor_double(this.posX);
+        int y = MathHelper.floor_double(eyeY);
+        int z = MathHelper.floor_double(this.posZ);
+        return water(x, y, z) && eyeY < liquidHeight(x, y, z);
+    }
+
+    /**
+     * AbstractBoat.push and Entity.push: another boat whose bottom is under its top, anything else whose bottom is
+     * no higher than its own (in the water beside it, not climbing on it or standing on it); each moves 0.05 away
+     * unless it carries a rider (isVehicle) or cannot be pushed.
+     */
+    private void boatPush(Entity e) {
+        // 26.3: anything else with its feet no higher than the boat's bottom (so one climbing on it from the water
+        // or standing on it does not push it). Not 26.3's: a low box (Modern Poses' swimming pose, 0.6 high: a
+        // swimmer's feet are over the bottom) or a flying player pushes it with its feet under the middle of it.
+        double feetLimit = e.height < 1.0F
+            || e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isFlying
+                ? (this.boundingBox.minY + this.boundingBox.maxY) * 0.5D : this.boundingBox.minY + 1.0E-7D;
+        // a player's feet where its client had them (at the start of its tick), not where the server's own fall
+        // moved its copy: landing on a boat, it went into the server's boat (a little off the client's) and through
+        double feet = e instanceof EntityPlayer && !e.worldObj.isRemote ? Math.max(e.boundingBox.minY, e.prevPosY)
+            : e.boundingBox.minY;
+        // another boat: 26.3's "bottom under its top", but by more than 0.2 (side by side, not stacked): a boat a
+        // player rides is where its client has it, a little into the server's boat under it, and the stack was
+        // pushed apart
+        if (e instanceof EntityModBoat
+            ? !(e.boundingBox.minY < this.boundingBox.maxY - 0.2D && e.boundingBox.maxY > this.boundingBox.minY + 0.2D)
+            : !(feet < feetLimit)) {
+            return;
+        }
+        if (e.ridingEntity == this || this.ridingEntity == e || e.noClip || this.noClip) {
+            return;
+        }
+        // a passenger pushes the boats over its own (it pokes up into them, as in 26.3), not those its boat lies on:
+        // seated, its feet are under its boat's bottom, in the boat under it in a stack
+        if (!(e instanceof EntityModBoat) && inBoat(e)) {
+            Entity own = e.ridingEntity instanceof EntityBoatSeat ? ((EntityBoatSeat) e.ridingEntity).boat()
+                : e.ridingEntity;
+            if (own != null && this.boundingBox.minY <= own.boundingBox.minY + 0.2D) {
+                return;
+            }
+        }
+        double xa = e.posX - this.posX;
+        double za = e.posZ - this.posZ;
+        double dd = Math.max(Math.abs(xa), Math.abs(za));
+        if (dd < 0.01F) {
+            return;
+        }
+        dd = Math.sqrt(dd);
+        xa /= dd;
+        za /= dd;
+        double pow = Math.min(1.0D, 1.0D / dd);
+        xa *= pow * 0.05F;
+        za *= pow * 0.05F;
+        // Not 26.3's (which pushes only what overlaps, so a push is a nudge): pushed from 0.2 away every tick, the boat
+        // gained speed without end (to 0.5 a tick); it is pushed only while it goes slower than the push, 2.5 times
+        double len = Math.sqrt(xa * xa + za * za);
+        double along = len > 0.0D ? -(this.motionX * xa + this.motionZ * za) / len : 0.0D;
+        if (this.riddenByEntity == null && along < len * 2.5D) {
+            addVelocity(-xa, 0.0D, -za);
+        }
+        if (e.riddenByEntity == null && pushable(e)) {
+            e.addVelocity(xa, 0.0D, za);
+        }
+    }
+
+    /**
+     * Entity.push as 26.3 does it to a boat. Another boat pushes it from 0.2 away (the boat's own pushing, its box
+     * inflated). Anything else only when its box is in the boat's (LivingEntity.pushEntities, not inflated) — never,
+     * as the boat is solid — and not when it stands on it (its feet in the boat's upper half): 1.7.10 looks 0.2 about
+     * a mob for what to push, so one beside it (climbing up from the water) or on it would push it. 1.7.10's server
+     * has the player where its client stood, on the boat as the client drew it, so with the boat rocking the player
+     * is a little into it there.
+     */
+    /**
+     * A mob or player beside the boat (1.7.10 asks within 0.2 of it) pushes it, by boatPush's rule. Not 26.3's,
+     * which asks the boxes to overlap: the boat the client meets is where it was a moment ago, so one pushing it never
+     * got into the server's box, and the boat would not move.
+     */
+    @Override
+    public void applyEntityCollision(Entity e) {
+        boatPush(e);
     }
 
     @Override
@@ -194,7 +516,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             return true;
         }
         if (source instanceof EntityDamageSourceIndirect && source.getEntity() != null
-            && source.getEntity() == this.riddenByEntity) {
+            && (source.getEntity() == this.riddenByEntity || source.getEntity() == backRider())) {
             return false;
         }
         this.dataWatcher.updateObject(HURT_DIR, -hurtDir());
@@ -250,33 +572,280 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             }
             return true;
         }
-        if (this.riddenByEntity != null && this.riddenByEntity != player || player.isSneaking()) {
+        // AbstractBoat.interact: not sneaking; a place free (canAddPassenger), the boat not 3 s under water
+        if (player.isSneaking() || player.ridingEntity != null || eyeInWater()
+            || passengerCount() >= maxPassengers() && !(this.riddenByEntity != null
+                && !(this.riddenByEntity instanceof EntityPlayer) && maxPassengers() > 1 && backRider() == null)) {
             return false;
         }
         if (!this.worldObj.isRemote && this.outOfControlTicks < 60) {
-            player.mountEntity(this);
+            addPassenger(player);
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ passengers
+
+    /** getMaxPassengers: two, a chest boat one. */
+    public int maxPassengers() {
+        return this.chest ? 1 : 2;
+    }
+
+    public EntityBoatSeat seat() {
+        return this.seat;
+    }
+
+    /** A loaded seat that found its boat again. */
+    void adoptSeat(EntityBoatSeat seat) {
+        if (this.seat == null || this.seat.isDead) {
+            this.seat = seat;
+        }
+    }
+
+    /** Who sits in the back place, or null. */
+    public Entity backRider() {
+        return this.seat != null && !this.seat.isDead ? this.seat.riddenByEntity : null;
+    }
+
+    public int passengerCount() {
+        return (this.riddenByEntity != null ? 1 : 0) + (backRider() != null ? 1 : 0);
+    }
+
+    /** startRiding: the front place first (its rider controls the boat if a player), then the back one. */
+    public void addPassenger(Entity e) {
+        if (e instanceof EntityPlayer && this.riddenByEntity != null && !(this.riddenByEntity instanceof EntityPlayer)
+            && maxPassengers() > 1 && backRider() == null) {
+            // Not 26.3's: a player getting in takes the front place (to steer), a mob there moves to the back
+            Entity mob = this.riddenByEntity;
+            EntityBoatSeat s = new EntityBoatSeat(this);
+            placeSeat(s);
+            this.worldObj.spawnEntityInWorld(s);
+            this.seat = s;
+            mob.mountEntity(s);
+            // the clients learn the mob moved before the player's riding (sent at once): else one sees two in front,
+            // and 1.7.10 takes both off there, the player left standing while the server has it riding
+            if (this.worldObj instanceof net.minecraft.world.WorldServer) {
+                ((net.minecraft.world.WorldServer) this.worldObj).getEntityTracker()
+                    .func_151247_a(mob, new net.minecraft.network.play.server.S1BPacketEntityAttach(0, mob, s));
+            }
+            e.mountEntity(this);
+        } else if (this.riddenByEntity == null) {
+            e.mountEntity(this);
+        } else if (maxPassengers() > 1 && backRider() == null) {
+            EntityBoatSeat s = new EntityBoatSeat(this);
+            placeSeat(s);
+            this.worldObj.spawnEntityInWorld(s);
+            this.seat = s;
+            e.mountEntity(s);
+        }
+    }
+
+    /** A passenger gets off: beside the boat (getDismountLocationForPassenger), not on top of it. */
+    public void dismount(Entity rider) {
+        if (rider instanceof EntityPlayer) {
+            // EntityPlayer.mountEntity(null) asks dismountEntity (MixinEntityLivingBase: dismountLocation)
+            rider.mountEntity(null);
+            return;
+        }
+        rider.mountEntity(null);
+        if (rider instanceof EntityLivingBase) {
+            double[] at = dismountLocation((EntityLivingBase) rider);
+            rider.setLocationAndAngles(at[0], at[1], at[2], rider.rotationYaw, rider.rotationPitch);
+        }
+    }
+
+    /** ejectPassengers. */
+    public void ejectPassengers() {
+        Entity back = backRider();
+        if (this.riddenByEntity != null) {
+            dismount(this.riddenByEntity);
+        }
+        if (back != null) {
+            dismount(back);
+        }
+    }
+
+    /**
+     * getPassengerAttachmentPoint: alone in the middle (a chest boat's 0.15 forward); two, the first 0.2 forward and
+     * the second 0.6 back, an animal 0.2 further forward.
+     */
+    private double placeOffset(Entity rider, int index) {
+        double offset = this.chest ? 0.15D : 0.0D;
+        if (passengerCount() > 1) {
+            offset = index == 0 ? 0.2D : -0.6D;
+            if (rider instanceof net.minecraft.entity.passive.EntityAnimal) {
+                offset += 0.2D;
+            }
+        }
+        return offset;
+    }
+
+    /** Puts the back seat in its place. */
+    void placeSeat(EntityBoatSeat s) {
+        if (this.seat == null || this.seat.isDead) {
+            // the client learns of its seat here
+            this.seat = s;
+        }
+        double yaw = Math.toRadians(this.rotationYaw);
+        Entity rider = s.riddenByEntity;
+        double offset = rider != null ? placeOffset(rider, 1) : -0.6D;
+        s.setPosition(this.posX - Math.sin(yaw) * offset, this.posY, this.posZ + Math.cos(yaw) * offset);
+    }
+
+    /**
+     * positionRider: the passenger in its place, turned with the boat; a mob faces the boat's way (an animal of two
+     * sideways), its head kept within its turn of it; a player looks at most 105 degrees aside (clampRotation).
+     */
+    /**
+     * EntityTypes' ridingOffset of the kinds 1.7.10 has (a baby's half): zombies and skeletons -0.7, a wither
+     * skeleton -0.875, a phantom -0.125; others 0.
+     */
+    private static double ridingOffset(Entity e) {
+        double r = 0.0D;
+        if (e instanceof net.minecraft.entity.monster.EntityZombie) {
+            r = -0.7D;
+        } else if (e instanceof net.minecraft.entity.monster.EntitySkeleton) {
+            r = ((net.minecraft.entity.monster.EntitySkeleton) e).getSkeletonType() == 1 ? -0.875D : -0.7D;
+        } else if (e instanceof EntityPhantom) {
+            r = -0.125D;
+        }
+        if (e instanceof EntityLivingBase && ((EntityLivingBase) e).isChild()) {
+            r *= 0.5D;
+        }
+        return r;
+    }
+
+    void placeRider(Entity rider, int index) {
+        double offset = placeOffset(rider, index);
+        double yaw = Math.toRadians(this.rotationYaw);
+        // a player as before (26.3's vehicle attachment 0.6); a mob's feet at the boat's ride height (a third of it, a
+        // raft's 8/9) and its own ridingOffset, as 26.3's positionRider (they sank into the hull at the player's)
+        double y = rider instanceof EntityPlayer ? this.posY + getMountedYOffset() + rider.getYOffset()
+            : this.posY + this.height * (isRaft() ? 0.8888889D : 1.0D / 3.0D) + ridingOffset(rider) + rider.yOffset;
+        rider.setPosition(this.posX - Math.sin(yaw) * offset, y, this.posZ + Math.cos(yaw) * offset);
+        if (rider instanceof EntityLivingBase) {
+            // calculateEntityAnimation: a passenger's walk stops (1.7.10 swung its legs with the boat's moving)
+            EntityLivingBase living = (EntityLivingBase) rider;
+            living.limbSwingAmount = 0.0F;
+            living.prevLimbSwingAmount = 0.0F;
+        }
+        boolean local = this.worldObj.isRemote ? rider instanceof EntityLivingBase
+            && ((EntityLivingBase) rider).isClientWorld() : !(rider instanceof EntityPlayer);
+        if (local) {
+            rider.rotationYaw += this.deltaRotation;
+            if (rider instanceof EntityLivingBase) {
+                ((EntityLivingBase) rider).rotationYawHead += this.deltaRotation;
+            }
+        }
+        if (rider instanceof net.minecraft.entity.EntityLiving) {
+            net.minecraft.entity.EntityLiving mob = (net.minecraft.entity.EntityLiving) rider;
+            float body = this.rotationYaw;
+            if (rider instanceof net.minecraft.entity.passive.EntityAnimal && passengerCount() == maxPassengers()
+                && maxPassengers() > 1) {
+                body += rider.getEntityId() % 2 == 0 ? 90.0F : 270.0F;
+            }
+            // the previous turns stay the last tick's, so the turn is drawn smoothly between ticks
+            mob.renderYawOffset = body;
+            mob.rotationYaw = body;
+            // clampHeadRotationToBody
+            float limit = rider instanceof com.futureold.entity.ai.AiMob
+                ? ((com.futureold.entity.ai.AiMob) rider).getMaxHeadYRot() : 75.0F;
+            float delta = MathHelper.wrapAngleTo180_float(body - mob.rotationYawHead);
+            float target = MathHelper.clamp_float(delta, -limit, limit);
+            mob.rotationYawHead += delta - target;
+        } else {
+            if (rider instanceof EntityLivingBase) {
+                ((EntityLivingBase) rider).renderYawOffset = this.rotationYaw;
+            }
+            clampRider(rider);
+        }
+    }
+
+    /**
+     * AbstractBoat.getDismountLocationForPassenger: beside the boat the way the rider looks (out of its box), on the
+     * floor there or the block under it, where the rider fits standing (a player also crouching or swimming); over
+     * water, or with no room, on top of the boat (Entity's). Its feet.
+     */
+    public double[] dismountLocation(EntityLivingBase passenger) {
+        double distance = (this.width * MathHelper.sqrt_float(2.0F) + passenger.width + 1.0E-5F) / 2.0D;
+        float rad = passenger.rotationYaw * (float) (Math.PI / 180.0D);
+        float dirX = -MathHelper.sin(rad);
+        float dirZ = MathHelper.cos(rad);
+        float scale = Math.max(Math.abs(dirX), Math.abs(dirZ));
+        double targetX = this.posX + dirX * distance / scale;
+        double targetZ = this.posZ + dirZ * distance / scale;
+        int bx = MathHelper.floor_double(targetX);
+        int by = MathHelper.floor_double(this.boundingBox.maxY);
+        int bz = MathHelper.floor_double(targetZ);
+        if (this.worldObj.getBlock(bx, by - 1, bz)
+            .getMaterial() != net.minecraft.block.material.Material.water) {
+            List<double[]> targets = new ArrayList<>();
+            double floor = floorHeight(bx, by, bz);
+            if (floorValid(floor)) {
+                targets.add(new double[] { targetX, by + floor, targetZ });
+            }
+            double belowFloor = floorHeight(bx, by - 1, bz);
+            if (floorValid(belowFloor)) {
+                targets.add(new double[] { targetX, by - 1 + belowFloor, targetZ });
+            }
+            // getDismountPoses: standing; a player also crouching (1.5) and swimming (0.6)
+            float[] heights = passenger instanceof EntityPlayer ? new float[] { 1.8F, 1.5F, 0.6F }
+                : new float[] { passenger.height };
+            for (float h : heights) {
+                for (double[] t : targets) {
+                    double w = passenger.width / 2.0D;
+                    AxisAlignedBB box = AxisAlignedBB.getBoundingBox(t[0] - w, t[1], t[2] - w, t[0] + w, t[1] + h, t[2] + w);
+                    if (this.worldObj.func_147461_a(box)
+                        .isEmpty()) {
+                        return t;
+                    }
+                }
+            }
+        }
+        return new double[] { this.posX, this.boundingBox.maxY, this.posZ };
+    }
+
+    private static boolean floorValid(double floor) {
+        return !Double.isInfinite(floor) && floor < 1.0D;
+    }
+
+    /** BlockGetter.getBlockFloorHeight: the top of the block's collision there, or of the one under less 1. */
+    private double floorHeight(int x, int y, int z) {
+        double top = collisionTop(x, y, z);
+        if (!Double.isNaN(top)) {
+            return top - y;
+        }
+        double below = collisionTop(x, y - 1, z);
+        return !Double.isNaN(below) && below - (y - 1) >= 1.0D ? below - (y - 1) - 1.0D : Double.NEGATIVE_INFINITY;
+    }
+
+    /** The highest collision box of the block (NaN: none). */
+    private double collisionTop(int x, int y, int z) {
+        List<AxisAlignedBB> boxes = new ArrayList<>();
+        this.worldObj.getBlock(x, y, z)
+            .addCollisionBoxesToList(
+                this.worldObj,
+                x,
+                y,
+                z,
+                AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1),
+                boxes,
+                null);
+        double top = Double.NaN;
+        for (AxisAlignedBB b : boxes) {
+            if (Double.isNaN(top) || b.maxY > top) {
+                top = b.maxY;
+            }
+        }
+        return top;
     }
 
     /** The rider sits, turns with the boat and looks at most 105 degrees aside (26.3's clampRotation). */
     @Override
     public void updateRiderPosition() {
-        Entity rider = this.riddenByEntity;
-        if (rider == null) {
-            return;
+        if (this.riddenByEntity != null) {
+            placeRider(this.riddenByEntity, 0);
         }
-        double forward = this.chest ? 0.15D : 0.0D;
-        double yaw = Math.toRadians(this.rotationYaw);
-        rider.setPosition(
-            this.posX - Math.sin(yaw) * forward,
-            this.posY + getMountedYOffset() + rider.getYOffset(),
-            this.posZ + Math.cos(yaw) * forward);
-        rider.rotationYaw += this.deltaRotation;
-        if (rider instanceof EntityLivingBase) {
-            ((EntityLivingBase) rider).renderYawOffset = this.rotationYaw;
-        }
-        clampRider(rider);
     }
 
     /** 26.3's clampRotation: the rider looks at most 105 degrees aside from the boat. */
@@ -290,13 +859,61 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         }
     }
 
-    /** Whether this side moves the boat: the server, or the client of its rider. */
+    /**
+     * isLocalInstanceAuthoritative: the client of a player in the front place moves the boat and sends its moves
+     * (ServerboundMoveVehiclePacket); else the server moves it. 1.7.10 has the server move it from the rider's keys,
+     * which drifted from the rider's own boat, so on getting off the player stood on a boat the server had elsewhere.
+     */
     private boolean simulated() {
         if (!this.worldObj.isRemote) {
-            return true;
+            return !(this.riddenByEntity instanceof EntityPlayer);
         }
-        return this.riddenByEntity instanceof EntityLivingBase
+        return this.riddenByEntity instanceof EntityPlayer
             && ((EntityLivingBase) this.riddenByEntity).isClientWorld();
+    }
+
+    /**
+     * ServerGamePacketListenerImpl.handleMoveVehicle: where the rider's client has the boat (server). A move of more
+     * than 10 blocks is refused, the boat sent back to its place.
+     */
+    public void moveFromRider(EntityPlayer sender, double x, double y, double z, float yaw, boolean left,
+        boolean right) {
+        if (this.riddenByEntity != sender || this.isDead) {
+            return;
+        }
+        double dx = x - this.posX, dy = y - this.posY, dz = z - this.posZ;
+        if (dx * dx + dy * dy + dz * dz > 100.0D) {
+            return;
+        }
+        this.prevPosX = this.posX;
+        this.prevPosY = this.posY;
+        this.prevPosZ = this.posZ;
+        setPosition(x, y, z);
+        this.rotationYaw = yaw;
+        setPaddles(left, right);
+    }
+
+    /** The own player who rode this boat last tick (client): getting off puts it where the server will. */
+    private Entity lastLocalRider;
+
+    /**
+     * The own player got off (client): it stands at once where getDismountLocationForPassenger puts it, not where it
+     * sat (its feet under the boat's bottom) until the server's position comes, falling through the boat meanwhile.
+     */
+    private void placeLocalDismount() {
+        if (!this.worldObj.isRemote) {
+            return;
+        }
+        Entity front = this.riddenByEntity, back = backRider();
+        Entity local = front != null && FutureOld.proxy.isOwnPlayer(front) ? front
+            : back != null && FutureOld.proxy.isOwnPlayer(back) ? back : null;
+        Entity left = this.lastLocalRider;
+        if (left != null && local == null && left.ridingEntity == null && !left.isDead) {
+            double[] at = dismountLocation((EntityLivingBase) left);
+            left.setPosition(at[0], at[1] + left.yOffset, at[2]);
+            left.motionY = 0.0D;
+        }
+        this.lastLocalRider = local;
     }
 
     // ------------------------------------------------------------------ the tick
@@ -310,8 +927,15 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         } else {
             this.outOfControlTicks = 0;
         }
-        if (!this.worldObj.isRemote && this.outOfControlTicks >= 60 && this.riddenByEntity != null) {
-            this.riddenByEntity.mountEntity(null);
+        if (!this.worldObj.isRemote && this.outOfControlTicks >= 60) {
+            ejectPassengers();
+        }
+        if (!this.worldObj.isRemote && this.riddenByEntity == null) {
+            // the back passenger takes the front place when it is left (26.3's list of passengers)
+            Entity back = backRider();
+            if (back != null) {
+                back.mountEntity(this);
+            }
         }
         if (!this.worldObj.isRemote) {
             if (hurtTime() > 0) {
@@ -333,7 +957,10 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             floatBoat();
             control();
             moveEntity(this.motionX, this.motionY, this.motionZ);
-        } else {
+            if (this.worldObj.isRemote) {
+                com.futureold.network.SignNet.moveVehicle(this, paddle(0), paddle(1));
+            }
+        } else if (this.worldObj.isRemote) {
             lerp();
         }
         for (int i = 0; i < 2; i++) {
@@ -344,19 +971,33 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
                     paddleSound(i);
                 }
                 this.paddlePositions[i] = p + (float) (Math.PI / 8);
-            } else {
-                this.paddlePositions[i] = 0.0F;
             }
         }
         findColumn();
         tickBubbleColumn();
+        placeLocalDismount();
+        liftStanders();
         if (!this.worldObj.isRemote) {
             @SuppressWarnings("unchecked")
             List<Entity> near = new ArrayList<>(
                 this.worldObj.getEntitiesWithinAABBExcludingEntity(this, this.boundingBox.expand(0.2D, -0.01D, 0.2D)));
+            boolean addNewPassengers = !(this.riddenByEntity instanceof EntityPlayer);
             for (Entity e : near) {
-                if (e != this.riddenByEntity && e.canBePushed() && e instanceof EntityModBoat) {
-                    e.applyEntityCollision(this);
+                if (e == this.riddenByEntity || e == backRider() || e instanceof EntityBoatSeat || !pushable(e)) {
+                    continue;
+                }
+                if (addNewPassengers && passengerCount() < maxPassengers() && e.ridingEntity == null
+                    && canPickUp(e) && !eyeInWater()) {
+                    addPassenger(e);
+                } else {
+                    boatPush(e);
+                }
+            }
+            // AgeableMob: one grown too big for it gets off
+            for (Entity rider : new Entity[] { this.riddenByEntity, backRider() }) {
+                if (rider instanceof net.minecraft.entity.EntityAgeable
+                    && !((net.minecraft.entity.EntityAgeable) rider).isChild() && !hasEnoughSpaceFor(rider)) {
+                    dismount(rider);
                 }
             }
         }
@@ -375,7 +1016,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             for (int y = MathHelper.floor_double(bb.minY); y <= MathHelper.floor_double(bb.maxY - 1.0E-6D); y++) {
                 for (int z = MathHelper.floor_double(bb.minZ); z <= MathHelper.floor_double(bb.maxZ - 1.0E-6D); z++) {
                     if (!com.futureold.block.Water.isSource(this.worldObj, x, y, z)
-                        || isWater(this.worldObj.getBlock(x, y + 1, z))) {
+                        || water(x, y + 1, z)) {
                         continue;
                     }
                     int c = com.futureold.block.WaterEvents.column(this.worldObj, x, y, z);
@@ -423,17 +1064,36 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             this.dataWatcher.updateObject(BUBBLE_TIME, time);
             if (60 - time - 1 > 0 && time == 0) {
                 if (this.columnDown) {
-                    this.motionY -= 0.7D;
-                    if (this.riddenByEntity != null) {
-                        this.riddenByEntity.mountEntity(null);
-                    }
-                } else {
-                    this.motionY = this.riddenByEntity instanceof EntityPlayer ? 2.7D : 0.6D;
+                    ejectPassengers();
                 }
-                this.velocityChanged = true;
+                this.worldObj.setEntityState(this, this.columnDown ? (byte) 71 : (byte) 72);
+                handleBubbleColumnEffect(this.columnDown);
             }
         }
         this.aboveColumn = false;
+    }
+
+    /** handleEntityEvent 71 and 72: where the boat is moved (simulated), the column's drag or throw. */
+    @Override
+    public void handleHealthUpdate(byte id) {
+        if (id == 71 || id == 72) {
+            handleBubbleColumnEffect(id == 71);
+        } else {
+            super.handleHealthUpdate(id);
+        }
+    }
+
+    /** handleBubbleColumnEffect: down by 0.7, or up at 0.6 a tick (with a rider or not). */
+    private void handleBubbleColumnEffect(boolean dragDown) {
+        boolean simulates = this.worldObj.isRemote ? simulated() : !(this.riddenByEntity instanceof EntityPlayer);
+        if (!simulates) {
+            return;
+        }
+        if (dragDown) {
+            this.motionY -= 0.7D;
+        } else {
+            this.motionY = 0.6D;
+        }
     }
 
     private void paddleSound(int side) {
@@ -458,7 +1118,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
 
     /** 26.3's controlBoat, from the rider's keys (strafe: left +, forward: forward +). */
     private void control() {
-        if (!(this.riddenByEntity instanceof EntityLivingBase)) {
+        // getControllingPassenger: only a player in the front place steers (a mob's own walking does not)
+        if (!(this.riddenByEntity instanceof EntityPlayer)) {
             return;
         }
         EntityLivingBase rider = (EntityLivingBase) this.riddenByEntity;
@@ -534,8 +1195,18 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         return b.getMaterial() == Material.water;
     }
 
+    /** Water in the cell as 26.3's fluid state: a water block, or a block holding water (coral, seagrass, kelp). */
+    private boolean water(int x, int y, int z) {
+        return com.futureold.block.Water.has(this.worldObj, x, y, z);
+    }
+
+    /** The water's level: a waterlogged block holds a source (8/9 of the cell). */
+    private int waterMeta(int x, int y, int z) {
+        return isWater(this.worldObj.getBlock(x, y, z)) ? this.worldObj.getBlockMetadata(x, y, z) : 0;
+    }
+
     private float liquidHeight(int x, int y, int z) {
-        return y + 1 - BlockLiquid.getLiquidHeightPercent(this.worldObj.getBlockMetadata(x, y, z));
+        return y + 1 - BlockLiquid.getLiquidHeightPercent(waterMeta(x, y, z));
     }
 
     private Status status() {
@@ -568,7 +1239,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         for (int x = x0; x < x1; x++) {
             for (int y = y0; y < y1; y++) {
                 for (int z = z0; z < z1; z++) {
-                    if (isWater(this.worldObj.getBlock(x, y, z))) {
+                    if (water(x, y, z)) {
                         float h = liquidHeight(x, y, z);
                         this.waterLevel = Math.max(h, this.waterLevel);
                         in |= bb.minY < h;
@@ -592,8 +1263,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         for (int x = x0; x < x1; x++) {
             for (int y = y0; y < y1; y++) {
                 for (int z = z0; z < z1; z++) {
-                    if (isWater(this.worldObj.getBlock(x, y, z)) && top < liquidHeight(x, y, z)) {
-                        if (this.worldObj.getBlockMetadata(x, y, z) != 0) {
+                    if (water(x, y, z) && top < liquidHeight(x, y, z)) {
+                        if (waterMeta(x, y, z) != 0) {
                             return Status.UNDER_FLOWING_WATER;
                         }
                         under = true;
@@ -679,8 +1350,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             double dx = x - this.posX;
             double dy = y - this.posY;
             double dz = z - this.posZ;
-            // The rider's client moves the boat; it only follows the server when far off
-            if (dx * dx + dy * dy + dz * dz <= 1.0D) {
+            // The rider's client moves the boat (the server takes its moves); it follows the server only when sent back
+            if (dx * dx + dy * dy + dz * dz <= 100.0D) {
                 return;
             }
         }
@@ -697,9 +1368,6 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             this.motionX = x;
             this.motionY = y;
             this.motionZ = z;
-        } else if (Math.abs(y - this.motionY) >= 0.5D) {
-            // The rider's client moves it, but a bubble column's throw up or drag down comes from the server
-            this.motionY = y;
         }
     }
 

@@ -132,6 +132,9 @@ public class FutureOld {
         com.futureold.entity.EntityShulker.register(this);
         com.futureold.entity.EntityEndermite.register(this);
         com.futureold.entity.EntityPhantom.register(this);
+        com.futureold.entity.EntityBoatSeat.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.RiderSync());
         com.futureold.entity.PhantomSpawner phantoms = new com.futureold.entity.PhantomSpawner();
         MinecraftForge.EVENT_BUS.register(phantoms);
         FMLCommonHandler.instance()

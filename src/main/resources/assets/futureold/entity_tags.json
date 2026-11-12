@@ -18,5 +18,13 @@
   "Silverfish",
   "futureold.endermite",
   "futureold.rabbit"
+ ],
+ "cannot_be_pushed_onto_boats": [
+  "Squid",
+  "futureold.cod",
+  "futureold.pufferfish",
+  "futureold.salmon",
+  "futureold.tadpole",
+  "futureold.tropical_fish"
  ]
 }

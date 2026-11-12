@@ -313,6 +313,20 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityShulker.class, new RenderShulker());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityEndermite.class, new RenderEndermite());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityBoatSeat.class,
+            new net.minecraft.client.renderer.entity.Render() {
+
+                /** The back seat is not seen. */
+                @Override
+                public void doRender(net.minecraft.entity.Entity e, double x, double y, double z, float yaw,
+                    float partial) {}
+
+                @Override
+                protected net.minecraft.util.ResourceLocation getEntityTexture(net.minecraft.entity.Entity e) {
+                    return null;
+                }
+            });
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.item.EntityEnderCrystal.class, new RenderEndCrystal());
         RenderingRegistry

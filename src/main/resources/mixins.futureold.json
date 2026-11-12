@@ -16,6 +16,8 @@
     "early.MixinItemEnderPearl",
     "early.MixinEntityEnderCrystal",
     "early.MixinItemEnderEye",
+    "early.MixinEntityHanging",
+    "early.MixinItemBoat",
     "early.MixinEntityEnderman",
     "early.AccessorWorld",
     "early.MixinTileEntityJukebox",
@@ -63,6 +65,8 @@
   ],
   "client": [
     "early.client.MixinRenderBlocks",
+    "early.client.MixinItemRenderer",
+    "early.client.MixinRenderManager",
     "early.client.MixinItemMonsterPlacer",
     "early.client.MixinBlockCommandBlockIcons",
     "early.client.MixinRenderLiving",
