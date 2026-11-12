@@ -55,6 +55,7 @@ public final class SignNet {
         net.registerMessage(MoveVehicleHandler.class, MoveVehicle.class, 11, Side.SERVER);
         net.registerMessage(CreakingFxHandler.class, CreakingFx.class, 12, Side.CLIENT);
         net.registerMessage(ElderCurseHandler.class, ElderCurse.class, 13, Side.CLIENT);
+        net.registerMessage(WindBurstHandler.class, WindBurst.class, 14, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -320,6 +321,69 @@ public final class SignNet {
         @Override
         public IMessage onMessage(ElderCurse m, MessageContext ctx) {
             FutureOld.proxy.elderCurse(m.sound);
+            return null;
+        }
+    }
+
+    /**
+     * ClientboundExplodePacket of a wind burst: where, whether large (its gusts), whose (the sound), and the push the
+     * player took, or null (server).
+     */
+    public static void sendWindBurst(EntityPlayerMP player, double x, double y, double z, boolean large,
+        boolean breeze, double[] knockback) {
+        net.sendTo(new WindBurst(x, y, z, large, breeze, knockback), player);
+    }
+
+    public static final class WindBurst implements IMessage {
+
+        double x, y, z;
+        boolean large, breeze;
+        double[] knockback;
+
+        public WindBurst() {}
+
+        WindBurst(double x, double y, double z, boolean large, boolean breeze, double[] knockback) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.large = large;
+            this.breeze = breeze;
+            this.knockback = knockback;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.x = buf.readDouble();
+            this.y = buf.readDouble();
+            this.z = buf.readDouble();
+            this.large = buf.readBoolean();
+            this.breeze = buf.readBoolean();
+            if (buf.readBoolean()) {
+                this.knockback = new double[] { buf.readDouble(), buf.readDouble(), buf.readDouble() };
+            }
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeDouble(this.x);
+            buf.writeDouble(this.y);
+            buf.writeDouble(this.z);
+            buf.writeBoolean(this.large);
+            buf.writeBoolean(this.breeze);
+            buf.writeBoolean(this.knockback != null);
+            if (this.knockback != null) {
+                for (double v : this.knockback) {
+                    buf.writeDouble(v);
+                }
+            }
+        }
+    }
+
+    public static final class WindBurstHandler implements IMessageHandler<WindBurst, IMessage> {
+
+        @Override
+        public IMessage onMessage(WindBurst m, MessageContext ctx) {
+            FutureOld.proxy.windBurst(m.x, m.y, m.z, m.large, m.breeze, m.knockback);
             return null;
         }
     }

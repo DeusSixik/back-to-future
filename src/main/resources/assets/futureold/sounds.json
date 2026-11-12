@@ -10247,6 +10247,50 @@
    "block/creaking_heart/spawnmob/creaking_heart_spawnmob"
   ]
  },
+ "entity.wind_charge.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.wind_charge.wind_burst": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/wind_charge/wind_burst1",
+    "pitch": 1.25
+   },
+   {
+    "name": "entity/wind_charge/wind_burst2",
+    "pitch": 1.25
+   },
+   {
+    "name": "entity/wind_charge/wind_burst3",
+    "pitch": 1.25
+   }
+  ]
+ },
+ "entity.player.attack.nodamage": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/player/attack/weak1",
+    "volume": 0.7
+   },
+   {
+    "name": "entity/player/attack/weak2",
+    "volume": 0.7
+   },
+   {
+    "name": "entity/player/attack/weak3",
+    "volume": 0.7
+   },
+   {
+    "name": "entity/player/attack/weak4",
+    "volume": 0.7
+   }
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -13166,6 +13210,130 @@
    "mob/guardian/land_hit2",
    "mob/guardian/land_hit3",
    "mob/guardian/land_hit4"
+  ]
+ },
+ "entity.breeze.charge": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/charge1",
+   "mob/breeze/charge2",
+   "mob/breeze/charge3"
+  ]
+ },
+ "entity.breeze.death": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/death1",
+   "mob/breeze/death2"
+  ]
+ },
+ "entity.breeze.deflect": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/deflect1",
+   "mob/breeze/deflect2",
+   "mob/breeze/deflect3"
+  ]
+ },
+ "entity.breeze.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/hurt1",
+   "mob/breeze/hurt2",
+   "mob/breeze/hurt3"
+  ]
+ },
+ "entity.breeze.idle_air": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/idle_air1",
+   "mob/breeze/idle_air2",
+   "mob/breeze/idle_air3",
+   "mob/breeze/idle_air4"
+  ]
+ },
+ "entity.breeze.idle_ground": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/idle1",
+   "mob/breeze/idle2",
+   "mob/breeze/idle3",
+   "mob/breeze/idle4"
+  ]
+ },
+ "entity.breeze.inhale": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/inhale1",
+   {
+    "name": "mob/breeze/inhale1",
+    "pitch": 1.1
+   },
+   "mob/breeze/inhale2",
+   {
+    "name": "mob/breeze/inhale2",
+    "pitch": 1.1
+   }
+  ]
+ },
+ "entity.breeze.jump": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/jump1",
+   "mob/breeze/jump2"
+  ]
+ },
+ "entity.breeze.land": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/land1",
+   "mob/breeze/land2"
+  ]
+ },
+ "entity.breeze.shoot": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/shoot",
+   {
+    "name": "mob/breeze/shoot",
+    "pitch": 1.1
+   },
+   {
+    "name": "mob/breeze/shoot",
+    "pitch": 1.2
+   }
+  ]
+ },
+ "entity.breeze.slide": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/slide1",
+   "mob/breeze/slide2",
+   "mob/breeze/slide3",
+   "mob/breeze/slide4"
+  ]
+ },
+ "entity.breeze.whirl": {
+  "category": "player",
+  "sounds": [
+   "mob/breeze/whirl"
+  ]
+ },
+ "entity.breeze.wind_burst": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/breeze/wind_burst1",
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/breeze/wind_burst2",
+    "pitch": 1.2
+   },
+   {
+    "name": "mob/breeze/wind_burst3",
+    "pitch": 1.2
+   }
   ]
  },
  "block.beehive.drip": {

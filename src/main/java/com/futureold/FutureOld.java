@@ -157,6 +157,14 @@ public class FutureOld {
         com.futureold.entity.EntityAxolotl.register(this);
         com.futureold.entity.EntityGuardian.register(this);
         com.futureold.entity.EntityElderGuardian.register(this);
+        com.futureold.entity.EntityWindCharge.register(this);
+        com.futureold.entity.EntityBreezeWindCharge.register(this);
+        com.futureold.entity.EntityBreeze.register(this);
+        com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
+        MinecraftForge.EVENT_BUS.register(windCharges);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(windCharges);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.MiningFatigue());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Leashes());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
@@ -252,6 +260,8 @@ public class FutureOld {
         com.futureold.entity.EntityModNautilus.registerDispensing();
         com.futureold.entity.EntityHappyGhast.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
+        com.futureold.item.ItemWindCharge
+            .registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":wind_charge"));
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)
         net.minecraftforge.common.FishingHooks.addTreasure(
             new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));

@@ -232,6 +232,39 @@ public class ClientProxy extends CommonProxy {
             });
     }
 
+    /**
+     * ClientPacketListener.handleExplosion of a wind burst: its sound (4 loud, pitched 0.7 times 0.9 to 1.1), its gust
+     * emitter (GUST_EMITTER_SMALL or LARGE), the player pushed (pushFromExplosion).
+     */
+    @Override
+    public void windBurst(double x, double y, double z, boolean large, boolean breeze, double[] knockback) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> {
+                World world = Minecraft.getMinecraft().theWorld;
+                if (world == null) {
+                    return;
+                }
+                java.util.Random r = world.rand;
+                world.playSound(
+                    x,
+                    y,
+                    z,
+                    com.futureold.FutureOld.MOD_ID
+                        + (breeze ? ":entity.breeze.wind_burst" : ":entity.wind_charge.wind_burst"),
+                    4.0F,
+                    (1.0F + (r.nextFloat() - r.nextFloat()) * 0.2F) * 0.7F,
+                    false);
+                EffectParticles.gustEmitter(world, x, y, z, large);
+                net.minecraft.client.entity.EntityClientPlayerMP p = Minecraft.getMinecraft().thePlayer;
+                if (p != null && knockback != null) {
+                    p.motionX += knockback[0];
+                    p.motionY += knockback[1];
+                    p.motionZ += knockback[2];
+                    p.isAirBorne = true;
+                }
+            });
+    }
+
     @Override
     public void elderCurse(boolean sound) {
         Minecraft.getMinecraft()
@@ -419,6 +452,10 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(com.futureold.entity.EntityGuardian.class, new RenderGuardian(false));
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityElderGuardian.class, new RenderGuardian(true));
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityBreeze.class, new RenderBreeze());
+        RenderWindCharge windCharge = new RenderWindCharge();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityWindCharge.class, windCharge);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityBreezeWindCharge.class, windCharge);
         ElderGuardianCurse.Ticks curse = new ElderGuardianCurse.Ticks();
         MinecraftForge.EVENT_BUS.register(curse);
         cpw.mods.fml.common.FMLCommonHandler.instance()

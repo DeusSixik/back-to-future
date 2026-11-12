@@ -22,6 +22,7 @@
     "early.MixinItemBoat",
     "early.MixinEntityEnderman",
     "early.AccessorWorld",
+    "early.AccessorEntityLivingBase",
     "early.MixinTileEntityJukebox",
     "early.MixinBlockFenceGate",
     "early.MixinBlockPane",

@@ -61,6 +61,12 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new Firefly(world, x, y, z));
     }
 
+    /** GustSeedParticle.Provider: GUST_EMITTER_LARGE (3 across, 7 ticks, each tick) or SMALL (1, 3, each third). */
+    static void gustEmitter(World world, double x, double y, double z, boolean large) {
+        Minecraft.getMinecraft().effectRenderer
+            .addEffect(large ? new GustSeed(world, x, y, z, 3.0D, 7, 0) : new GustSeed(world, x, y, z, 1.0D, 3, 2));
+    }
+
     static void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
@@ -449,6 +455,84 @@ public final class EffectParticles {
             }
             if (!blend) {
                 GL11.glDisable(GL11.GL_BLEND);
+            }
+        }
+    }
+
+    /** GustSeedParticle: unseen; every (delay + 1) ticks of its life three gusts about it, spread by the scale. */
+    private static final class GustSeed extends EntityFX {
+
+        private final double scale;
+        private final int tickDelayInBetween;
+
+        GustSeed(World world, double x, double y, double z, double scale, int lifetime, int tickDelayInBetween) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.motionX = this.motionY = this.motionZ = 0.0D;
+            this.scale = scale;
+            this.particleMaxAge = lifetime;
+            this.tickDelayInBetween = tickDelayInBetween;
+        }
+
+        @Override
+        public void onUpdate() {
+            if (this.particleAge % (this.tickDelayInBetween + 1) == 0) {
+                for (int i = 0; i < 3; i++) {
+                    double x = this.posX + (this.rand.nextDouble() - this.rand.nextDouble()) * this.scale;
+                    double y = this.posY + (this.rand.nextDouble() - this.rand.nextDouble()) * this.scale;
+                    double z = this.posZ + (this.rand.nextDouble() - this.rand.nextDouble()) * this.scale;
+                    Minecraft.getMinecraft().effectRenderer.addEffect(new Gust(this.worldObj, x, y, z));
+                }
+            }
+            if (this.particleAge++ == this.particleMaxAge) {
+                setDead();
+            }
+        }
+
+        @Override
+        public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {}
+    }
+
+    /** GustParticle: 12 to 15 ticks, a quad of 1 at full light, its sprite by age (gust_0 to gust_11). */
+    private static final class Gust extends Own {
+
+        private static final ResourceLocation[] SPRITES = new ResourceLocation[12];
+
+        static {
+            for (int i = 0; i < SPRITES.length; i++) {
+                SPRITES[i] = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/gust_" + i + ".png");
+            }
+        }
+
+        Gust(World world, double x, double y, double z) {
+            super(world, x, y, z);
+            this.particleMaxAge = 12 + this.rand.nextInt(4);
+            this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
+            setSize(1.0F, 1.0F);
+            this.noClip = true;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return SPRITES[Math.min(SPRITES.length - 1, this.particleAge * SPRITES.length / this.particleMaxAge)];
+        }
+
+        @Override
+        float size(float partial) {
+            return 1.0F;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return 15 << 20 | 15 << 4;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
             }
         }
     }

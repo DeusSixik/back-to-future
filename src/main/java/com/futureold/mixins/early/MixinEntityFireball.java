@@ -15,7 +15,7 @@ import com.futureold.entity.EntityDragonFireball;
 
 /**
  * A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves); the
- * dragon's fireball's trail.
+ * dragon's fireball's trail; a breeze turns a fireball back unhit (entity/WindCharges).
  */
 @Mixin(EntityFireball.class)
 public abstract class MixinEntityFireball {
@@ -29,6 +29,9 @@ public abstract class MixinEntityFireball {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/projectile/EntityFireball;onImpact(Lnet/minecraft/util/MovingObjectPosition;)V"))
     private void futureold$target(EntityFireball self, MovingObjectPosition hit) {
+        if (hit.entityHit != null && com.futureold.entity.WindCharges.deflected(self, hit.entityHit)) {
+            return;
+        }
         BlockTarget.projectileHit(self, hit);
         onImpact(hit);
     }

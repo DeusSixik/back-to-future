@@ -45,6 +45,9 @@ public class CommonProxy {
     /** Lunge's push of the own player (client; from the network thread). */
     public void impulse(double x, double z) {}
 
+    /** A wind burst on the client: its sound, its gusts, the player's push (or null). */
+    public void windBurst(double x, double y, double z, boolean large, boolean breeze, double[] knockback) {}
+
     /** The elder guardian's curse on the own player: its ghost, and its sound (client; from the network thread). */
     public void elderCurse(boolean sound) {}
 

@@ -171,7 +171,7 @@ public class EntityWarden extends EntityCreature implements AiMob, BrainMob, IMo
         refreshDimensions();
     }
 
-    private boolean isDiggingOrEmerging() {
+    public boolean isDiggingOrEmerging() {
         int pose = getPose();
         return pose == DIGGING || pose == EMERGING;
     }

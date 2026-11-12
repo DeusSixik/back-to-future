@@ -10,7 +10,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.block.BlockTarget;
 
-/** A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves). */
+/**
+ * A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves); a
+ * breeze turns a thrown thing back unhit (entity/WindCharges).
+ */
 @Mixin(EntityThrowable.class)
 public abstract class MixinEntityThrowable {
 
@@ -23,6 +26,9 @@ public abstract class MixinEntityThrowable {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/projectile/EntityThrowable;onImpact(Lnet/minecraft/util/MovingObjectPosition;)V"))
     private void futureold$target(EntityThrowable self, MovingObjectPosition hit) {
+        if (hit.entityHit != null && com.futureold.entity.WindCharges.deflected(self, hit.entityHit)) {
+            return;
+        }
         BlockTarget.projectileHit(self, hit);
         onImpact(hit);
     }

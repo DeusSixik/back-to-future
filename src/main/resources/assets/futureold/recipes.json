@@ -10594,6 +10594,13 @@
   },
   {
    "ingredients": [
+    "futureold:material:55"
+   ],
+   "result": "futureold:wind_charge:0",
+   "count": 4
+  },
+  {
+   "ingredients": [
     "futureold:candle_1:1",
     "minecraft:dye:11"
    ],

@@ -353,6 +353,9 @@ public final class Brain<E extends EntityCreature> {
                 case UUID:
                     m.setIntArray("value", com.futureold.entity.EntityLlama.uuidToInts((java.util.UUID) s.value));
                     break;
+                case POS:
+                    m.setIntArray("value", ((int[]) s.value).clone());
+                    break;
                 default:
                     m.setTag("value", new NBTTagCompound());
                     break;
@@ -388,6 +391,13 @@ public final class Brain<E extends EntityCreature> {
                     value = v instanceof net.minecraft.nbt.NBTTagIntArray
                         ? com.futureold.entity.EntityLlama.uuidFromInts(((net.minecraft.nbt.NBTTagIntArray) v).func_150302_c())
                         : null;
+                    break;
+                case POS:
+                    value = v instanceof net.minecraft.nbt.NBTTagIntArray
+                        && ((net.minecraft.nbt.NBTTagIntArray) v).func_150302_c().length == 3
+                            ? ((net.minecraft.nbt.NBTTagIntArray) v).func_150302_c()
+                                .clone()
+                            : null;
                     break;
                 default:
                     value = v != null ? Boolean.TRUE : null;

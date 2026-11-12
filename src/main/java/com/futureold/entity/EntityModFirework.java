@@ -255,7 +255,10 @@ public class EntityModFirework extends EntityFireworkRocket implements IEntityAd
             }
             AxisAlignedBB box = e.boundingBox.expand(0.3D, 0.3D, 0.3D);
             if (box.isVecInside(from) || box.calculateIntercept(from, to) != null) {
-                explode();
+                // a breeze turns it back unhit (hitTargetOrDeflectSelf)
+                if (!WindCharges.deflected(this, e)) {
+                    explode();
+                }
                 return;
             }
         }

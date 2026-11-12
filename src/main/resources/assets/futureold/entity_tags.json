@@ -10,6 +10,7 @@
   "VillagerGolem",
   "WitherBoss",
   "futureold.bee",
+  "futureold.breeze",
   "futureold.cat",
   "futureold.happy_ghast",
   "futureold.phantom",
@@ -44,5 +45,20 @@
  "axolotl_always_hostiles": [
   "futureold.elder_guardian",
   "futureold.guardian"
+ ],
+ "deflects_projectiles": [
+  "futureold.breeze"
+ ],
+ "can_turn_in_boats": [
+  "futureold.breeze"
+ ],
+ "no_anger_from_wind_charge": [
+  "CaveSpider",
+  "Skeleton",
+  "Slime",
+  "Spider",
+  "Zombie",
+  "futureold.breeze",
+  "futureold.husk"
  ]
 }

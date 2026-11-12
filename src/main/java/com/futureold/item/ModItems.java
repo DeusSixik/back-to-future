@@ -145,6 +145,9 @@ public final class ModItems {
                 case "end_crystal":
                     item = new ItemEndCrystal();
                     break;
+                case "wind_charge":
+                    item = new ItemWindCharge();
+                    break;
                 case "shield":
                     item = new ItemShield();
                     break;

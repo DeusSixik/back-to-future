@@ -20,7 +20,8 @@ import com.futureold.entity.Arrows;
 
 /**
  * 26.3's arrows over 1.7.10's (entity/Arrows): the item it is picked up as (saved as "item"), the color of its
- * effects in the watcher, its effects given to what it hurts, their decay in the ground, its particles.
+ * effects in the watcher, its effects given to what it hurts, their decay in the ground, its particles; a breeze turns
+ * it back.
  */
 @Mixin(EntityArrow.class)
 public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable {
@@ -87,6 +88,18 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
     private void futureold$hurt(EntityLivingBase target, int count) {
         target.setArrowCountInEntity(count);
         Arrows.postHurt((EntityArrow) (Object) this, target);
+    }
+
+    /**
+     * Projectile.hitTargetOrDeflectSelf: an entity that deflects it (a breeze) turns it back and is not hit
+     * (entity/WindCharges); the block hit before it is let go too, as the arrow flies back.
+     */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(value = "NEW", target = "(Lnet/minecraft/entity/Entity;)Lnet/minecraft/util/MovingObjectPosition;"))
+    private net.minecraft.util.MovingObjectPosition futureold$deflect(Entity entity) {
+        return com.futureold.entity.WindCharges.deflected(this, entity) ? null
+            : new net.minecraft.util.MovingObjectPosition(entity);
     }
 
     /** Picked up as its item. */

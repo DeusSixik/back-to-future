@@ -12,7 +12,8 @@ import com.futureold.entity.ai.Path;
 
 /**
  * 26.3's MemoryModuleType: a kind of memory of a brain, by 26.3's name; those 26.3 saves (with a codec) are saved as
- * an int, a boolean, a UUID (four ints, UUIDUtil's) or a unit (26.3's Unit is {@link Boolean#TRUE} here). With MemoryStatus.
+ * an int, a boolean, a UUID (four ints, UUIDUtil's), a block (BlockPos.CODEC: three ints, an int[] here) or a unit (26.3's
+ * Unit is {@link Boolean#TRUE} here). With MemoryStatus.
  */
 public final class Memory<T> {
 
@@ -28,7 +29,8 @@ public final class Memory<T> {
         INT,
         BOOL,
         UNIT,
-        UUID
+        UUID,
+        POS
     }
 
     public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
@@ -105,6 +107,16 @@ public final class Memory<T> {
     public static final Memory<Boolean> PACIFIED = new Memory<>("pacified", Codec.NONE);
     public static final Memory<Integer> PLAY_DEAD_TICKS = new Memory<>("play_dead_ticks", Codec.INT);
     public static final Memory<Boolean> HAS_HUNTING_COOLDOWN = new Memory<>("has_hunting_cooldown", Codec.BOOL);
+    // the breeze's (entity/BreezeAi)
+    public static final Memory<Boolean> BREEZE_JUMP_COOLDOWN = new Memory<>("breeze_jump_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> BREEZE_SHOOT = new Memory<>("breeze_shoot", Codec.UNIT);
+    public static final Memory<Boolean> BREEZE_SHOOT_CHARGING = new Memory<>("breeze_shoot_charging", Codec.UNIT);
+    public static final Memory<Boolean> BREEZE_SHOOT_RECOVERING = new Memory<>("breeze_shoot_recover", Codec.UNIT);
+    public static final Memory<Boolean> BREEZE_SHOOT_COOLDOWN = new Memory<>("breeze_shoot_cooldown", Codec.UNIT);
+    public static final Memory<Boolean> BREEZE_JUMP_INHALING = new Memory<>("breeze_jump_inhaling", Codec.UNIT);
+    /** A block (x, y, z). */
+    public static final Memory<int[]> BREEZE_JUMP_TARGET = new Memory<>("breeze_jump_target", Codec.POS);
+    public static final Memory<Boolean> BREEZE_LEAVING_WATER = new Memory<>("breeze_leaving_water", Codec.UNIT);
 
     public final String name;
     final Codec codec;

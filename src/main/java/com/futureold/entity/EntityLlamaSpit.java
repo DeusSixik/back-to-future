@@ -247,8 +247,15 @@ public class EntityLlamaSpit extends Entity implements IEntityAdditionalSpawnDat
         return b.addCoord(x, y, z);
     }
 
-    /** Projectile.onHit: the entity or block, then where it landed heard (PROJECTILE_LAND). */
+    /**
+     * Projectile.onHit: the entity or block, then where it landed heard (PROJECTILE_LAND); a breeze turns it back
+     * unhit (hitTargetOrDeflectSelf).
+     */
     private void onHit(MovingObjectPosition hit) {
+        if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
+            && WindCharges.deflected(this, hit.entityHit)) {
+            return;
+        }
         if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY) {
             onHitEntity(hit.entityHit);
             if (!this.worldObj.isRemote) {

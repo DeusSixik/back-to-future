@@ -749,6 +749,10 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             living.limbSwingAmount = 0.0F;
             living.prevLimbSwingAmount = 0.0F;
         }
+        if (EntityTags.is(rider, "can_turn_in_boats")) {
+            // AbstractBoat.positionRider: a breeze is neither turned with the boat nor held to its way
+            return;
+        }
         boolean local = this.worldObj.isRemote ? rider instanceof EntityLivingBase
             && ((EntityLivingBase) rider).isClientWorld() : !(rider instanceof EntityPlayer);
         if (local) {

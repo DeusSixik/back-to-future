@@ -548,10 +548,14 @@ public class EntityShulkerBullet extends Entity {
         return false;
     }
 
-    /** hitTargetOrDeflectSelf: a block that is not air, or an entity, is hit. */
+    /** hitTargetOrDeflectSelf: a block that is not air, or an entity, is hit; a breeze turns it back unhit. */
     private void hitTargetOrDeflectSelf(MovingObjectPosition hit) {
         if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
             && this.worldObj.isAirBlock(hit.blockX, hit.blockY, hit.blockZ)) {
+            return;
+        }
+        if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY
+            && WindCharges.deflected(this, hit.entityHit)) {
             return;
         }
         onHit(hit);
