@@ -124,6 +124,9 @@ public class CommonProxy {
     /** 26.3's end rod particle (the shulker's bullet's trail). */
     public void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {}
 
+    /** 26.3's reverse portal particle (a charged respawn anchor's), client. */
+    public void reversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {}
+
     /** A firefly of the firefly bush. */
     public void firefly(World world, double x, double y, double z) {}
 

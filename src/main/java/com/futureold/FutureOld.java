@@ -280,6 +280,7 @@ public class FutureOld {
         com.futureold.entity.EntityModNautilus.registerDispensing();
         com.futureold.entity.EntityCamel.registerDispensing();
         com.futureold.entity.EntityHappyGhast.registerDispensing();
+        com.futureold.block.RespawnAnchors.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
         com.futureold.entity.ShearsDispensing.register();
         com.futureold.item.ItemWindCharge
