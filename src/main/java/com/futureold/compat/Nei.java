@@ -32,12 +32,18 @@ public final class Nei {
         tab("futureold.smithing", "futureold:cube_28:5", 22);
         tab("futureold.loom", "futureold:loom:0", 26);
         tab("futureold.grindstone", "futureold:grindstone:0", 26);
+        tab("futureold.mob_drops", "minecraft:skull:2", 154, false);
         // handlers sharing NEI's ids ("crafting", "brewing") are found by their class names
         tab("com.futureold.compat.nei.CraftingExtrasHandler", "minecraft:crafting_table", 65);
         tab("com.futureold.compat.nei.LingeringBrewingHandler", "minecraft:brewing_stand", 65);
     }
 
     private static void tab(String handler, String item, int height) {
+        tab(handler, item, height, true);
+    }
+
+    /** A tab: its handler, item and a recipe's height; several recipes a page or one. */
+    private static void tab(String handler, String item, int height, boolean several) {
         NBTTagCompound t = new NBTTagCompound();
         t.setString("handler", handler);
         t.setString("modName", Tags.MOD_NAME);
@@ -45,7 +51,7 @@ public final class Nei {
         t.setString("itemName", item);
         t.setInteger("handlerWidth", 166);
         t.setInteger("handlerHeight", height);
-        t.setBoolean("multipleWidgetsAllowed", true);
+        t.setBoolean("multipleWidgetsAllowed", several);
         t.setBoolean("showOverlayButton", false);
         FMLInterModComms.sendMessage(MOD, "registerHandlerInfo", t);
     }

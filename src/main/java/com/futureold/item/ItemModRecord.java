@@ -86,7 +86,8 @@ public class ItemModRecord extends ItemRecord {
         return this.rare ? EnumRarity.rare : EnumRarity.uncommon;
     }
 
-    private static ItemStack disc(String name) {
+    /** The mod's disc of a song, or null. */
+    public static ItemStack disc(String name) {
         return ModItems.stack("music_disc_" + name, 1);
     }
 

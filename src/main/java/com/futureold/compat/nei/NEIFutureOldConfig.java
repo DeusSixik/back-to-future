@@ -24,6 +24,7 @@ public class NEIFutureOldConfig implements IConfigureNEI {
         handler(new CampfireHandler(), "futureold:campfire:0", "futureold:soul_campfire:0");
         handler(new LoomHandler(), "futureold:loom:0");
         handler(new GrindstoneHandler(), "futureold:grindstone:0");
+        handler(new MobDropsHandler());
         // the crafting table's (handler "crafting", whose catalyst the crafter is too) and the brewing stand's
         handler(new CraftingExtrasHandler(), "futureold:crafter:0");
         // NEI has found vanilla's brewing before it loads plugins

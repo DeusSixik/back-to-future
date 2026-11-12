@@ -60,7 +60,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * channels would run out of. The flop sound on landing is played by the change of its height, as the client does
  * not move mobs here. 1.7.10 has no silent mobs (isSilent), so it is never quiet.
  */
-public class EntityGuardian extends EntityMob implements AiMob {
+public class EntityGuardian extends EntityMob implements AiMob, Preview {
 
     protected static final int ATTACK_TIME = 80;
     private static final int DATA_ID_MOVING = 16;
@@ -384,6 +384,13 @@ public class EntityGuardian extends EntityMob implements AiMob {
         float xCos = MathHelper.cos(xRot);
         float xSin = MathHelper.sin(xRot);
         return Vec3.createVectorHelper(ySin * xCos, -xSin, yCos * xCos);
+    }
+
+    /** clientTick of one idling in water: the tail at 0.125 a tick, the spikes out (their animation at 1). */
+    @Override
+    public void previewAt(float ticks) {
+        this.clientSideTailAnimationO = this.clientSideTailAnimation = ticks * 0.125F;
+        this.clientSideSpikesAnimationO = this.clientSideSpikesAnimation = 1.0F;
     }
 
     public float getTailAnimation(float a) {

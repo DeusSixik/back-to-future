@@ -1,0 +1,419 @@
+{
+ "mobs": {
+  "futureold.breeze": [
+   {
+    "item": "futureold:material:55",
+    "min": 1,
+    "max": 2,
+    "chance": 1.0,
+    "player": true,
+    "looting": true
+   }
+  ],
+  "futureold.camel_husk": [
+   {
+    "item": "minecraft:rotten_flesh:0",
+    "min": 2,
+    "max": 3,
+    "chance": 1.0,
+    "looting": true
+   }
+  ],
+  "futureold.cat": [
+   {
+    "item": "minecraft:string:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667
+   }
+  ],
+  "futureold.cod": [
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0,
+    "cooked": "minecraft:cooked_fished:0"
+   },
+   {
+    "item": "minecraft:dye:15",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   }
+  ],
+  "futureold.dolphin": [
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "looting": true,
+    "cooked": "minecraft:cooked_fished:0"
+   }
+  ],
+  "futureold.elder_guardian": [
+   {
+    "item": "futureold:material:11",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "looting": true,
+    "cooked": "minecraft:cooked_fished:0"
+   },
+   {
+    "item": "futureold:material:12",
+    "min": 1,
+    "max": 1,
+    "chance": 0.333333,
+    "looting": true
+   },
+   {
+    "item": "futureold:cube_49:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0,
+    "player": true
+   },
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.015,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:1",
+    "min": 1,
+    "max": 1,
+    "chance": 0.00625,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:2",
+    "min": 1,
+    "max": 1,
+    "chance": 0.0005,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:3",
+    "min": 1,
+    "max": 1,
+    "chance": 0.00325,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "futureold:tide_armor_trim_smithing_template:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.2
+   }
+  ],
+  "futureold.guardian": [
+   {
+    "item": "futureold:material:11",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.4,
+    "looting": true,
+    "cooked": "minecraft:cooked_fished:0"
+   },
+   {
+    "item": "futureold:material:12",
+    "min": 1,
+    "max": 1,
+    "chance": 0.4,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.015,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:1",
+    "min": 1,
+    "max": 1,
+    "chance": 0.00625,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:2",
+    "min": 1,
+    "max": 1,
+    "chance": 0.0005,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:fish:3",
+    "min": 1,
+    "max": 1,
+    "chance": 0.00325,
+    "player": true,
+    "looting": true
+   }
+  ],
+  "futureold.hoglin": [
+   {
+    "item": "minecraft:porkchop:0",
+    "min": 2,
+    "max": 4,
+    "chance": 1.0,
+    "looting": true,
+    "cooked": "minecraft:cooked_porkchop:0"
+   },
+   {
+    "item": "minecraft:leather:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "looting": true
+   }
+  ],
+  "futureold.husk": [
+   {
+    "item": "minecraft:rotten_flesh:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "futureold:material:29",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "vehicle": "camel_husk",
+    "looting": true
+   },
+   {
+    "item": "minecraft:iron_ingot:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:carrot:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:potato:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true,
+    "cooked": "minecraft:baked_potato:0"
+   }
+  ],
+  "futureold.llama": [
+   {
+    "item": "minecraft:leather:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   }
+  ],
+  "futureold.nautilus": [
+   {
+    "item": "futureold:material:60",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05,
+    "player": true,
+    "looting": true
+   }
+  ],
+  "futureold.parched": [
+   {
+    "item": "minecraft:arrow:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "minecraft:bone:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "futureold:tipped_arrow:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "player": true,
+    "looting": true,
+    "potion": "weakness"
+   }
+  ],
+  "futureold.phantom": [
+   {
+    "item": "futureold:material:59",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "player": true,
+    "looting": true
+   }
+  ],
+  "futureold.pufferfish": [
+   {
+    "item": "minecraft:fish:3",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "minecraft:dye:15",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   }
+  ],
+  "futureold.rabbit": [
+   {
+    "item": "futureold:material:28",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "looting": true
+   },
+   {
+    "item": "futureold:rabbit:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0,
+    "looting": true,
+    "cooked": "futureold:cooked_rabbit:0"
+   },
+   {
+    "item": "futureold:material:29",
+    "min": 1,
+    "max": 1,
+    "chance": 0.1,
+    "player": true,
+    "looting": true
+   }
+  ],
+  "futureold.salmon": [
+   {
+    "item": "minecraft:fish:1",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0,
+    "cooked": "minecraft:cooked_fished:1"
+   },
+   {
+    "item": "minecraft:dye:15",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   }
+  ],
+  "futureold.shulker": [
+   {
+    "item": "futureold:material:31",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "looting": true
+   }
+  ],
+  "futureold.trader_llama": [
+   {
+    "item": "minecraft:leather:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   }
+  ],
+  "futureold.tropical_fish": [
+   {
+    "item": "minecraft:fish:2",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "minecraft:dye:15",
+    "min": 1,
+    "max": 1,
+    "chance": 0.05
+   }
+  ],
+  "futureold.warden": [
+   {
+    "item": "futureold:sculk_catalyst:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
+  "futureold.zoglin": [
+   {
+    "item": "minecraft:rotten_flesh:0",
+    "min": 1,
+    "max": 3,
+    "chance": 1.0,
+    "looting": true
+   }
+  ],
+  "futureold.zombie_nautilus": [
+   {
+    "item": "minecraft:rotten_flesh:0",
+    "min": 1,
+    "max": 3,
+    "chance": 0.75,
+    "player": true,
+    "looting": true
+   }
+  ]
+ },
+ "added": {
+  "Sheep": [
+   {
+    "item": "futureold:mutton:0",
+    "min": 1,
+    "max": 2,
+    "chance": 1.0,
+    "looting": true,
+    "cooked": "futureold:cooked_mutton:0"
+   }
+  ]
+ }
+}

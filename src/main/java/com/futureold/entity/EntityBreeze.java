@@ -50,7 +50,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * Its idle sound plays on the clients alone, as 26.3's (playLocalSound); whether it is on the ground is sent to them
  * (1.7.10 does not, and the client does not move it). Its pose is a byte of its data.
  */
-public class EntityBreeze extends EntityMob implements AiMob, BrainMob {
+public class EntityBreeze extends EntityMob implements AiMob, BrainMob, Preview {
 
     /** 26.3's Pose of a breeze. */
     public static final byte STANDING = 0, SHOOTING = 1, INHALING = 2, SLIDING = 3, LONG_JUMPING = 4, DYING = 5;
@@ -249,6 +249,12 @@ public class EntityBreeze extends EntityMob implements AiMob, BrainMob {
         if (!this.worldObj.isRemote) {
             this.dataWatcher.updateObject(DATA_ON_GROUND, (byte) (this.onGround ? 1 : 0));
         }
+    }
+
+    /** Idling: its idle animation runs (onUpdate starts it every client tick). */
+    @Override
+    public void previewAt(float ticks) {
+        this.idle.startIfStopped(0);
     }
 
     private void resetAnimations() {

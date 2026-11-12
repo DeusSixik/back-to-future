@@ -276,6 +276,7 @@ public class FutureOld {
         Waterlog.register();
         com.futureold.compat.Poses.register();
         com.futureold.compat.Nei.register();
+        com.futureold.compat.MobsInfo.register();
     }
 
     @Mod.EventHandler
