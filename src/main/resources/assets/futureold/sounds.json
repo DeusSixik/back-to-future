@@ -12222,6 +12222,290 @@
    "mob/dolphin/swim4"
   ]
  },
+ "entity.hoglin.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/idle1",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/hoglin/idle2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle4",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/hoglin/idle5",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle6",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle7",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle8",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle9",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle10",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/idle11",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.hoglin.angry": {
+  "category": "player",
+  "sounds": [
+   "mob/hoglin/angry1",
+   "mob/hoglin/angry2",
+   "mob/hoglin/angry3",
+   "mob/hoglin/angry4",
+   "mob/hoglin/angry5",
+   "mob/hoglin/angry6"
+  ]
+ },
+ "entity.hoglin.attack": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/attack1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/attack1",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/hoglin/attack2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/attack2",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.hoglin.converted_to_zombified": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/converted1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/converted2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.hoglin.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/death1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/death2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/hoglin/death3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.hoglin.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/hurt1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/hurt2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/hurt3",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/hurt4",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.hoglin.retreat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/idle11",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/retreat1",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/hoglin/retreat2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/hoglin/retreat3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.hoglin.step": {
+  "category": "player",
+  "sounds": [
+   "mob/hoglin/step1",
+   "mob/hoglin/step2",
+   "mob/hoglin/step3",
+   "mob/hoglin/step4",
+   "mob/hoglin/step5",
+   "mob/hoglin/step6"
+  ]
+ },
+ "entity.zoglin.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/idle1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/idle1",
+    "volume": 0.9,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/zoglin/idle2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/idle3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/idle4",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/idle5",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/idle6",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.zoglin.angry": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/angry1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/zoglin/angry2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/zoglin/angry3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.zoglin.attack": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/attack1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/zoglin/attack1",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/zoglin/attack2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/zoglin/attack2",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.zoglin.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/death1",
+    "volume": 0.93
+   },
+   {
+    "name": "mob/zoglin/death2",
+    "volume": 0.93
+   },
+   {
+    "name": "mob/zoglin/death3",
+    "volume": 0.93
+   }
+  ]
+ },
+ "entity.zoglin.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/hurt1",
+    "volume": 0.83
+   },
+   {
+    "name": "mob/zoglin/hurt2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/zoglin/hurt3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.zoglin.step": {
+  "category": "player",
+  "sounds": [
+   "mob/zoglin/step1",
+   "mob/zoglin/step2",
+   "mob/zoglin/step3",
+   "mob/zoglin/step4",
+   "mob/zoglin/step5"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [

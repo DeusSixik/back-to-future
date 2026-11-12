@@ -80,6 +80,29 @@ public final class Memory<T> {
     public static final Memory<List<UUID>> UNREACHABLE_TONGUE_TARGETS = new Memory<>(
         "unreachable_tongue_targets",
         Codec.NONE);
+    public static final Memory<List<EntityPlayer>> NEAREST_PLAYERS = new Memory<>("nearest_players", Codec.NONE);
+    public static final Memory<EntityPlayer> NEAREST_VISIBLE_PLAYER = new Memory<>("nearest_visible_player", Codec.NONE);
+    public static final Memory<EntityPlayer> NEAREST_VISIBLE_ATTACKABLE_PLAYER = new Memory<>(
+        "nearest_visible_targetable_player",
+        Codec.NONE);
+    public static final Memory<List<EntityPlayer>> NEAREST_VISIBLE_ATTACKABLE_PLAYERS = new Memory<>(
+        "nearest_visible_targetable_players",
+        Codec.NONE);
+    public static final Memory<EntityLivingBase> AVOID_TARGET = new Memory<>("avoid_target", Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_ADULT = new Memory<>("nearest_visible_adult", Codec.NONE);
+    /** The hoglins seen (26.3's List<Hoglin>). */
+    public static final Memory<List<EntityLivingBase>> NEAREST_VISIBLE_ADULT_HOGLINS = new Memory<>(
+        "nearest_visible_adult_hoglins",
+        Codec.NONE);
+    /** 26.3's AbstractPiglin (the mod has no piglins yet). */
+    public static final Memory<EntityLivingBase> NEAREST_VISIBLE_ADULT_PIGLIN = new Memory<>(
+        "nearest_visible_adult_piglin",
+        Codec.NONE);
+    public static final Memory<Integer> VISIBLE_ADULT_PIGLIN_COUNT = new Memory<>("visible_adult_piglin_count", Codec.NONE);
+    public static final Memory<Integer> VISIBLE_ADULT_HOGLIN_COUNT = new Memory<>("visible_adult_hoglin_count", Codec.NONE);
+    /** A block (x, y, z). */
+    public static final Memory<int[]> NEAREST_REPELLENT = new Memory<>("nearest_repellent", Codec.NONE);
+    public static final Memory<Boolean> PACIFIED = new Memory<>("pacified", Codec.NONE);
 
     public final String name;
     final Codec codec;

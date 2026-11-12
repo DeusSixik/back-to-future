@@ -212,6 +212,46 @@ public final class RandomPos {
         });
     }
 
+    /**
+     * LandRandomPos.getPosAway: such a cell away from a place (within 90 degrees of straight away; a random way when
+     * it stands right there).
+     */
+    public static Vec3 landPosAway(AiMob owner, int horizontalDist, int verticalDist, Vec3 avoidPos) {
+        EntityCreature mob = owner.ai().mob;
+        double dx = mob.posX - avoidPos.xCoord;
+        double dy = mob.boundingBox.minY - avoidPos.yCoord;
+        double dz = mob.posZ - avoidPos.zCoord;
+        if (dx * dx + dy * dy + dz * dz == 0.0D) {
+            dx = mob.getRNG()
+                .nextDouble() - 0.5D;
+            dz = mob.getRNG()
+                .nextDouble() - 0.5D;
+        }
+        double dirX = dx;
+        double dirZ = dz;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        return generateRandomPos(owner, () -> {
+            int[] direction = generateRandomDirectionWithinRadians(
+                mob.getRNG(),
+                0.0D,
+                horizontalDist,
+                verticalDist,
+                0,
+                dirX,
+                dirZ,
+                (float) (Math.PI / 2));
+            if (direction == null) {
+                return null;
+            }
+            int[] pos = landTowardDirection(owner, horizontalDist, restrict, direction);
+            if (pos == null) {
+                return null;
+            }
+            pos = moveUpOutOfSolid(mob.worldObj, pos, Height.maxY(mob.worldObj));
+            return !isWater(mob.worldObj, pos) && !hasMalus(owner, pos) ? pos : null;
+        });
+    }
+
     public static int[] generateRandomDirection(Random random, int horizontalDist, int verticalDist) {
         int xt = random.nextInt(2 * horizontalDist + 1) - horizontalDist;
         int yt = random.nextInt(2 * verticalDist + 1) - verticalDist;

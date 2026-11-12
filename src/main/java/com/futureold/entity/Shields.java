@@ -163,6 +163,10 @@ public final class Shields {
             if (weapon != null && weapon.getItem() instanceof ItemAxe || direct instanceof EntityWarden) {
                 disable(p);
             }
+            // blockUsingItem: the attacker's blockedByItem (a hoglin's and a zoglin's throw)
+            if (direct instanceof HoglinBase) {
+                ((HoglinBase) direct).blockedByItem(p);
+            }
         }
     }
 

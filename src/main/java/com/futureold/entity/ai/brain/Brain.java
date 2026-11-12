@@ -173,6 +173,16 @@ public final class Brain<E extends EntityCreature> {
         return this.activeActivities.contains(activity);
     }
 
+    /** getActiveNonCoreActivity: the active one that is not a core activity, if any. */
+    public java.util.Optional<Activity> getActiveNonCoreActivity() {
+        for (Activity activity : this.activeActivities) {
+            if (!this.coreActivities.contains(activity)) {
+                return java.util.Optional.of(activity);
+            }
+        }
+        return java.util.Optional.empty();
+    }
+
     private void setActiveActivity(Activity activity) {
         if (!isActive(activity)) {
             eraseMemoriesForOtherActivitesThan(activity);

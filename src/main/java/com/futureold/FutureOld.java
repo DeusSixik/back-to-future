@@ -144,6 +144,8 @@ public class FutureOld {
         com.futureold.entity.EntityNautilus.register(this);
         com.futureold.entity.EntityZombieNautilus.register(this);
         com.futureold.entity.EntityDolphin.register(this);
+        com.futureold.entity.EntityHoglin.register(this);
+        com.futureold.entity.EntityZoglin.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
@@ -251,6 +253,7 @@ public class FutureOld {
         com.futureold.entity.EntityLlama.addSpawns();
         com.futureold.entity.EntityNautilus.addSpawns();
         com.futureold.entity.EntityDolphin.addSpawns();
+        com.futureold.entity.EntityHoglin.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

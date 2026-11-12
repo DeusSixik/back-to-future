@@ -338,6 +338,10 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityLlama.class, new RenderLlama());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityDolphin.class, new RenderDolphin());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityHoglin.class, new RenderHoglin("hoglin"));
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityZoglin.class, new RenderHoglin("zoglin"));
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);

@@ -45,6 +45,21 @@ public abstract class OneShot<E extends EntityCreature> implements BehaviorContr
         return create(Collections.emptyMap(), (OneShot.Trigger<E>) (level, body, timestamp) -> test.test(body));
     }
 
+    /**
+     * BehaviorBuilder.triggerIf(predicate, behavior) (a sequence of the test and the behavior): the behavior's
+     * memories, the test, then the behavior's trigger.
+     */
+    public static <E extends EntityCreature> OneShot<E> triggerIf(java.util.function.Predicate<E> test,
+        OneShot<? super E> behavior) {
+        return new OneShot<E>(behavior.memories) {
+
+            @Override
+            protected boolean trigger(World level, E body, long timestamp) {
+                return test.test(body) && behavior.trigger(level, body, timestamp);
+            }
+        };
+    }
+
     protected abstract boolean trigger(World level, E body, long timestamp);
 
     @Override

@@ -87,7 +87,7 @@ public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
         ItemStack stack = player.inventory.getCurrentItem();
         if (stack != null && isBreedingItem(stack)) {
             int age = getGrowingAge();
-            if (!this.worldObj.isRemote && age == 0 && !isInLove()) {
+            if (!this.worldObj.isRemote && age == 0 && canFallInLove()) {
                 usePlayerItem(player, stack);
                 func_146082_f(player);
                 playEatingSound();
@@ -104,8 +104,15 @@ public abstract class EntityModAnimal extends EntityAnimal implements AiMob {
             if (this.worldObj.isRemote) {
                 return true;
             }
+            // Mob.mobInteract's pass (EntityAnimal's own breeding would let it fall in love anyway)
+            return false;
         }
         return super.interact(player);
+    }
+
+    /** Animal.canFallInLove: not in love already. */
+    protected boolean canFallInLove() {
+        return !isInLove();
     }
 
     protected void playEatingSound() {}

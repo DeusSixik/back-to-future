@@ -9,6 +9,7 @@ public enum Activity {
     TONGUE,
     LONG_JUMP,
     FIGHT,
+    AVOID,
     INVESTIGATE,
     ROAR,
     EMERGE,

@@ -37,6 +37,17 @@ public final class NearestVisibleLivingEntities {
         return Optional.empty();
     }
 
+    /** findAll: the visible ones that match, nearest first. */
+    public java.util.List<EntityLivingBase> findAll(Predicate<EntityLivingBase> filter) {
+        java.util.List<EntityLivingBase> out = new java.util.ArrayList<>();
+        for (EntityLivingBase e : this.nearbyEntities) {
+            if (filter.test(e) && lineOfSightTest(e)) {
+                out.add(e);
+            }
+        }
+        return out;
+    }
+
     public boolean contains(EntityLivingBase target) {
         return this.nearbyEntities.contains(target) && lineOfSightTest(target);
     }

@@ -68,6 +68,8 @@ public class ItemModSpawnEgg extends Item {
             case "nautilus":
             case "zombie_nautilus":
             case "dolphin":
+            case "hoglin":
+            case "zoglin":
                 this.entity = com.futureold.FutureOld.MOD_ID + "." + m;
                 this.type = 0;
                 break;
@@ -254,6 +256,8 @@ public class ItemModSpawnEgg extends Item {
                 ((EntityAgeable) offspring).setGrowingAge(-24000);
             } else if (offspring instanceof EntityZombie) {
                 ((EntityZombie) offspring).setChild(true);
+            } else if (offspring instanceof com.futureold.entity.EntityZoglin) {
+                ((com.futureold.entity.EntityZoglin) offspring).setBaby(true);
             }
             if (!offspring.isChild()) {
                 return;

@@ -111,6 +111,75 @@ public abstract class Sensor<E extends EntityCreature> {
         }
     }
 
+    /**
+     * PlayerSensor: the players within the follow range, nearest first; of them the nearest it can target, and those
+     * (and the nearest) it can attack. 1.7.10 has no spectators.
+     */
+    public static class Players<E extends EntityCreature> extends Sensor<E> {
+
+        @Override
+        public Set<Memory<?>> requires() {
+            return memories(
+                Memory.NEAREST_PLAYERS,
+                Memory.NEAREST_VISIBLE_PLAYER,
+                Memory.NEAREST_VISIBLE_ATTACKABLE_PLAYER,
+                Memory.NEAREST_VISIBLE_ATTACKABLE_PLAYERS);
+        }
+
+        @Override
+        protected void doTick(World level, E body) {
+            double followRange = ai(body).followRange();
+            List<EntityPlayer> players = new ArrayList<>();
+            for (Object o : level.playerEntities) {
+                EntityPlayer p = (EntityPlayer) o;
+                if (body.getDistanceSqToEntity(p) < followRange * followRange) {
+                    players.add(p);
+                }
+            }
+            players.sort((a, b) -> Double.compare(body.getDistanceSqToEntity(a), body.getDistanceSqToEntity(b)));
+            Brain<?> brain = Brain.of(body);
+            brain.setMemory(Memory.NEAREST_PLAYERS, players);
+            List<EntityPlayer> visible = new ArrayList<>();
+            for (EntityPlayer p : players) {
+                if (isEntityTargetable(body, p)) {
+                    visible.add(p);
+                }
+            }
+            brain.setMemory(Memory.NEAREST_VISIBLE_PLAYER, Optional.ofNullable(visible.isEmpty() ? null : visible.get(0)));
+            List<EntityPlayer> attackable = new ArrayList<>();
+            for (EntityPlayer p : visible) {
+                if (isEntityAttackable(body, p)) {
+                    attackable.add(p);
+                }
+            }
+            brain.setMemory(Memory.NEAREST_VISIBLE_ATTACKABLE_PLAYERS, attackable);
+            brain.setMemory(
+                Memory.NEAREST_VISIBLE_ATTACKABLE_PLAYER,
+                Optional.ofNullable(attackable.isEmpty() ? null : attackable.get(0)));
+        }
+    }
+
+    /** AdultSensor: the nearest visible one of its own kind that is not a baby. */
+    public static class Adult<E extends EntityCreature> extends Sensor<E> {
+
+        @Override
+        public Set<Memory<?>> requires() {
+            return memories(Memory.NEAREST_VISIBLE_ADULT, Memory.NEAREST_VISIBLE_LIVING_ENTITIES);
+        }
+
+        @Override
+        protected void doTick(World level, E body) {
+            Brain<?> brain = Brain.of(body);
+            Optional<NearestVisibleLivingEntities> visible = brain.getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES);
+            if (visible.isPresent()) {
+                brain.setMemory(
+                    Memory.NEAREST_VISIBLE_ADULT,
+                    visible.get()
+                        .findClosest(e -> e.getClass() == body.getClass() && !e.isChild()));
+            }
+        }
+    }
+
     /** HurtBySensor: what hurt it last (within 2 s), and the living one that did while it is alive here. */
     public static class HurtBy<E extends EntityCreature> extends Sensor<E> {
 

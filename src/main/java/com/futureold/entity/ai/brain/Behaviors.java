@@ -1493,4 +1493,160 @@ public final class Behaviors {
             }
         }
     }
+
+    // ------------------------------------------------------------------ the hoglin's
+
+    /**
+     * BecomePassiveIfMemoryPresent: while the memory is there and it is not yet pacified, it is for the time and
+     * forgets its attack target.
+     */
+    public static <E extends EntityCreature> OneShot<E> becomePassiveIfMemoryPresent(Memory<?> pacifyingMemory,
+        int pacifyDuration) {
+        return OneShot.create(
+            mem(Memory.ATTACK_TARGET, REGISTERED, Memory.PACIFIED, ABSENT, pacifyingMemory, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                brain.setMemoryWithExpiry(Memory.PACIFIED, Boolean.TRUE, pacifyDuration);
+                brain.eraseMemory(Memory.ATTACK_TARGET);
+                return true;
+            });
+    }
+
+    /** SetWalkTargetAwayFrom.pos: away from a block (the bottom middle of it). */
+    public static <E extends EntityCreature> OneShot<E> setWalkTargetAwayFromPos(Memory<int[]> memory,
+        float speedModifier, int desiredDistance, boolean interruptCurrentWalk) {
+        return setWalkTargetAwayFrom(
+            memory,
+            speedModifier,
+            desiredDistance,
+            interruptCurrentWalk,
+            p -> Vec3.createVectorHelper(p[0] + 0.5D, p[1], p[2] + 0.5D));
+    }
+
+    /** SetWalkTargetAwayFrom.entity: away from an entity (its feet). */
+    public static <E extends EntityCreature, T extends net.minecraft.entity.Entity> OneShot<E> setWalkTargetAwayFromEntity(
+        Memory<T> memory, float speedModifier, int desiredDistance, boolean interruptCurrentWalk) {
+        return setWalkTargetAwayFrom(
+            memory,
+            speedModifier,
+            desiredDistance,
+            interruptCurrentWalk,
+            e -> Vec3.createVectorHelper(e.posX, e.boundingBox.minY, e.posZ));
+    }
+
+    /**
+     * SetWalkTargetAwayFrom: nearer to it than the distance, it walks to a place up to 16 away from it (LandRandomPos,
+     * 10 tries); a walk it has goes on unless it should interrupt it, or keeps going if of the same speed and not
+     * toward it.
+     */
+    private static <E extends EntityCreature, T> OneShot<E> setWalkTargetAwayFrom(Memory<T> walkAwayFromMemory,
+        float speedModifier, int desiredDistance, boolean interruptCurrentWalk, Function<T, Vec3> toPosition) {
+        return OneShot.create(
+            mem(Memory.WALK_TARGET, REGISTERED, walkAwayFromMemory, PRESENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Brain<?> brain = Brain.of(body);
+                Optional<WalkTarget> target = brain.getMemory(Memory.WALK_TARGET);
+                if (target.isPresent() && !interruptCurrentWalk) {
+                    return false;
+                }
+                double bx = body.posX, by = body.boundingBox.minY, bz = body.posZ;
+                Vec3 avoidPosition = toPosition.apply(
+                    brain.getMemory(walkAwayFromMemory)
+                        .get());
+                double ax = avoidPosition.xCoord - bx, ay = avoidPosition.yCoord - by, az = avoidPosition.zCoord - bz;
+                if (!(ax * ax + ay * ay + az * az < (double) desiredDistance * desiredDistance)) {
+                    return false;
+                }
+                if (target.isPresent() && target.get()
+                    .getSpeedModifier() == speedModifier) {
+                    Vec3 current = target.get()
+                        .getTarget()
+                        .currentPosition();
+                    double cx = current.xCoord - bx, cy = current.yCoord - by, cz = current.zCoord - bz;
+                    if (cx * ax + cy * ay + cz * az < 0.0D) {
+                        return false;
+                    }
+                }
+                for (int j = 0; j < 10; j++) {
+                    Vec3 fleeToPos = RandomPos.landPosAway((AiMob) body, 16, 7, avoidPosition);
+                    if (fleeToPos != null) {
+                        brain.setMemory(Memory.WALK_TARGET, new WalkTarget(fleeToPos, speedModifier, 0));
+                        break;
+                    }
+                }
+                return true;
+            });
+    }
+
+    /**
+     * BabyFollowAdult: a baby between the least and the most (plus 1) of the range from the nearest adult walks to it
+     * (to within the least less 1), looking at it.
+     */
+    public static <E extends EntityCreature> OneShot<E> babyFollowAdult(int minRange, int maxRange,
+        float speedModifier) {
+        return OneShot.create(
+            mem(Memory.NEAREST_VISIBLE_ADULT, PRESENT, Memory.LOOK_TARGET, REGISTERED, Memory.WALK_TARGET, ABSENT),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                if (!body.isChild()) {
+                    return false;
+                }
+                Brain<?> brain = Brain.of(body);
+                EntityLivingBase adult = brain.getMemory(Memory.NEAREST_VISIBLE_ADULT)
+                    .get();
+                double d = body.getDistanceSqToEntity(adult);
+                if (d < (maxRange + 1.0D) * (maxRange + 1.0D) && !(d < (double) minRange * minRange)) {
+                    brain.setMemory(
+                        Memory.WALK_TARGET,
+                        new WalkTarget(
+                            new PositionTracker.EntityTracker(adult, false, false),
+                            speedModifier,
+                            minRange - 1));
+                    brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(adult, true, false));
+                    return true;
+                }
+                return false;
+            });
+    }
+
+    /** EraseMemoryIf: the memory is forgotten when the test holds. */
+    public static <E extends EntityCreature> OneShot<E> eraseMemoryIf(Predicate<E> predicate, Memory<?> memoryType) {
+        return OneShot.create(mem(memoryType, PRESENT), (OneShot.Trigger<E>) (level, body, timestamp) -> {
+            if (predicate.test(body)) {
+                Brain.of(body)
+                    .eraseMemory(memoryType);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    /** BehaviorUtils.isOtherTargetMuchFurtherAwayThanCurrentAttackTarget. */
+    public static boolean isOtherTargetMuchFurtherAwayThanCurrentAttackTarget(EntityCreature body,
+        EntityLivingBase otherTarget, double howMuchFurtherAway) {
+        Optional<EntityLivingBase> current = Brain.of(body)
+            .getMemory(Memory.ATTACK_TARGET);
+        if (!current.isPresent()) {
+            return false;
+        }
+        double toCurrent = distSqrFeet(body, current.get());
+        double toOther = distSqrFeet(body, otherTarget);
+        return toOther > toCurrent + howMuchFurtherAway * howMuchFurtherAway;
+    }
+
+    /** BehaviorUtils.getNearestTarget: the nearer of the remembered one (if any) and the other. */
+    public static EntityLivingBase getNearestTarget(EntityCreature body, Optional<EntityLivingBase> target1,
+        EntityLivingBase target2) {
+        if (!target1.isPresent()) {
+            return target2;
+        }
+        return distSqrFeet(body, target1.get()) < distSqrFeet(body, target2) ? target1.get() : target2;
+    }
+
+    /** distanceToSqr of the other's position (its feet). */
+    private static double distSqrFeet(EntityCreature body, EntityLivingBase other) {
+        double dx = other.posX - body.posX;
+        double dy = other.boundingBox.minY - body.boundingBox.minY;
+        double dz = other.posZ - body.posZ;
+        return dx * dx + dy * dy + dz * dz;
+    }
 }
