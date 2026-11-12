@@ -232,6 +232,16 @@ public final class Goals {
                 this.mob.attackEntityAsMob(target);
             }
         }
+
+        /** MeleeAttackGoal.getTicksUntilNextAttack. */
+        protected int getTicksUntilNextAttack() {
+            return this.ticksUntilNextAttack;
+        }
+
+        /** MeleeAttackGoal.getAttackInterval: a second. */
+        protected int getAttackInterval() {
+            return adjustedTickDelay(20);
+        }
     }
 
     /**

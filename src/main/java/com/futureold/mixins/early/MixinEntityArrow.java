@@ -1,0 +1,122 @@
+package com.futureold.mixins.early;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.futureold.entity.Arrows;
+
+/**
+ * 26.3's arrows over 1.7.10's (entity/Arrows): the item it is picked up as (saved as "item"), the color of its
+ * effects in the watcher, its effects given to what it hurts, their decay in the ground, its particles.
+ */
+@Mixin(EntityArrow.class)
+public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable {
+
+    @Shadow
+    private boolean inGround;
+
+    @Shadow
+    private int ticksInGround;
+
+    @Unique
+    private ItemStack futureold$pickup;
+
+    public MixinEntityArrow(World world) {
+        super(world);
+    }
+
+    @Override
+    public ItemStack futureold$pickup() {
+        if (this.futureold$pickup == null) {
+            this.futureold$pickup = Arrows.defaultPickup((EntityArrow) (Object) this);
+        }
+        return this.futureold$pickup;
+    }
+
+    @Override
+    public void futureold$setPickup(ItemStack stack) {
+        this.futureold$pickup = stack;
+        if (!this.worldObj.isRemote) {
+            this.dataWatcher.updateObject(Arrows.COLOR_WATCHER, Arrows.color(stack));
+        }
+    }
+
+    @Override
+    public int futureold$color() {
+        return this.dataWatcher.getWatchableObjectInt(Arrows.COLOR_WATCHER);
+    }
+
+    @Override
+    public boolean futureold$inGround() {
+        return this.inGround;
+    }
+
+    @Inject(method = "entityInit", at = @At("TAIL"))
+    private void futureold$color(CallbackInfo ci) {
+        this.dataWatcher.addObject(Arrows.COLOR_WATCHER, -1);
+    }
+
+    @Inject(method = "onUpdate", at = @At("TAIL"))
+    private void futureold$tick(CallbackInfo ci) {
+        if (this.worldObj.isRemote) {
+            Arrows.particles((EntityArrow) (Object) this, this.inGround, this.ticksInGround);
+        } else {
+            Arrows.decay((EntityArrow) (Object) this, this.inGround, this.ticksInGround);
+        }
+    }
+
+    /** doPostHurtEffects: after it counts in the hurt one (the server's part of a hit on the living). */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/EntityLivingBase;setArrowCountInEntity(I)V"))
+    private void futureold$hurt(EntityLivingBase target, int count) {
+        target.setArrowCountInEntity(count);
+        Arrows.postHurt((EntityArrow) (Object) this, target);
+    }
+
+    /** Picked up as its item. */
+    @ModifyArg(
+        method = "onCollideWithPlayer",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/InventoryPlayer;addItemStackToInventory(Lnet/minecraft/item/ItemStack;)Z"))
+    private ItemStack futureold$pickedUp(ItemStack plain) {
+        return futureold$pickup().copy();
+    }
+
+    @Inject(method = "writeEntityToNBT", at = @At("TAIL"))
+    private void futureold$save(NBTTagCompound tag, CallbackInfo ci) {
+        tag.setTag("item", futureold$pickup().writeToNBT(new NBTTagCompound()));
+    }
+
+    @Inject(method = "readEntityFromNBT", at = @At("TAIL"))
+    private void futureold$load(NBTTagCompound tag, CallbackInfo ci) {
+        ItemStack s = tag.hasKey("item", 10) ? ItemStack.loadItemStackFromNBT(tag.getCompoundTag("item")) : null;
+        futureold$setPickup(s != null ? s : Arrows.defaultPickup((EntityArrow) (Object) this));
+    }
+
+    /** Arrow.handleEntityEvent: the puff of its effects running out. */
+    @Override
+    public void handleHealthUpdate(byte id) {
+        if (id == Arrows.EVENT_POTION_PUFF) {
+            Arrows.puff((EntityArrow) (Object) this);
+        } else {
+            super.handleHealthUpdate(id);
+        }
+    }
+}

@@ -136,6 +136,142 @@ public final class Spears {
         }
     }
 
+    // ------------------------------------------------------------------ mobs
+
+    /** The entities each mob stabbed with its charge, and when (LivingEntity.recentKineticEnemies). */
+    private static final Map<EntityLivingBase, Map<Entity, Long>> MOB_STABBED = new WeakHashMap<>();
+
+    /** The mob raised its spear (a new charge, stabbed ones forgotten). */
+    public static void startMobCharge(EntityLivingBase mob) {
+        MOB_STABBED.put(mob, new HashMap<>());
+    }
+
+    /**
+     * KineticWeapon.damageEntities for a mob's spear (each tick of its use, ticksUsed from its start): as a player's
+     * charge, but the speeds asked of it are a fifth (actionFactor 0.2), its movement is its vehicle's, and it reaches
+     * half as far (the spears' AttackRange mobFactor 0.5: 1 to 2.25). True if it affected any (event 2 of 26.3, the
+     * hit feedback).
+     */
+    public static boolean mobCharge(EntityLivingBase mob, ItemStack stack, ItemSpear spear, int ticksUsed) {
+        int used = ticksUsed;
+        if (used < spear.delayTicks(stack)) {
+            return false;
+        }
+        used -= spear.delayTicks(stack);
+        Vec3 look = mob.getLook(1.0F);
+        Vec3 own = movement(mob);
+        double speed = look.dotProduct(own) * 20.0D;
+        double base = mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+            .getBaseValue();
+        Map<Entity, Long> stabbed = MOB_STABBED.computeIfAbsent(mob, k -> new HashMap<>());
+        long now = mob.worldObj.getTotalWorldTime();
+        float factor = 0.2F;
+        boolean affected = false;
+        for (Entity e : alongMob(mob)) {
+            if (e instanceof EntityDragonPart) {
+                e = (Entity) ((EntityDragonPart) e).entityDragonObj;
+            }
+            Long when = stabbed.get(e);
+            if (when != null && now - when < ItemSpear.CONTACT_COOLDOWN) {
+                continue;
+            }
+            stabbed.put(e, now);
+            double relative = Math.max(0.0D, speed - look.dotProduct(movement(e)) * 20.0D);
+            boolean dismount = used <= spear.dismountTicks(stack) && speed >= spear.dismountThreshold() * factor;
+            boolean knockback = used <= spear.knockbackTicks(stack) && speed >= spear.knockbackThreshold() * factor;
+            boolean damage = used <= spear.damageTicks(stack) && relative >= spear.damageThreshold() * factor;
+            if (dismount || knockback || damage) {
+                float dealt = (float) base + MathHelper.floor_double(relative * spear.damageMultiplier());
+                affected |= mobStab(mob, e, dealt, damage, knockback, dismount);
+            }
+        }
+        return affected;
+    }
+
+    /** ProjectileUtil.getHitEntitiesAlong for a mob: from 1 to 2.25 along its look, margin 0.125, not through blocks. */
+    private static List<Entity> alongMob(EntityLivingBase mob) {
+        double min = 2.0D * 0.5D, max = 4.5D * 0.5D, margin = 0.125D;
+        Vec3 look = mob.getLook(1.0F);
+        Vec3 eye = Vec3.createVectorHelper(mob.posX, mob.boundingBox.minY + mob.getEyeHeight(), mob.posZ);
+        Vec3 from = eye.addVector(look.xCoord * min, look.yCoord * min, look.zCoord * min);
+        Vec3 to = eye.addVector(look.xCoord * max, look.yCoord * max, look.zCoord * max);
+        MovingObjectPosition block = mob.worldObj.func_147447_a(
+            Vec3.createVectorHelper(eye.xCoord, eye.yCoord, eye.zCoord),
+            Vec3.createVectorHelper(to.xCoord, to.yCoord, to.zCoord),
+            false,
+            true,
+            false);
+        if (block != null) {
+            to = block.hitVec;
+        }
+        List<Entity> out = new ArrayList<>();
+        AxisAlignedBB area = AxisAlignedBB
+            .getBoundingBox(
+                Math.min(eye.xCoord, to.xCoord),
+                Math.min(eye.yCoord, to.yCoord),
+                Math.min(eye.zCoord, to.zCoord),
+                Math.max(eye.xCoord, to.xCoord),
+                Math.max(eye.yCoord, to.yCoord),
+                Math.max(eye.zCoord, to.zCoord))
+            .expand(1.0D, 1.0D, 1.0D);
+        for (Object o : mob.worldObj.getEntitiesWithinAABBExcludingEntity(mob, area)) {
+            Entity e = (Entity) o;
+            if (e.isDead || !e.canBeCollidedWith() || e instanceof EntityItem
+                || e instanceof EntityLivingBase && ((EntityLivingBase) e).getHealth() <= 0.0F
+                || mob.ridingEntity != null && mob.ridingEntity == e.ridingEntity) {
+                continue;
+            }
+            AxisAlignedBB box = e.boundingBox.expand(margin, margin, margin);
+            if (box.isVecInside(from) || box.calculateIntercept(from, to) != null) {
+                out.add(e);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * LivingEntity.stabAttack: the damage (the weapon's enchantments added) as a mob's attack, the knockback (0.4 and
+     * its knockback enchantment), the dismount; the weapon hurts the enemy; fire aspect after a hit.
+     */
+    private static boolean mobStab(EntityLivingBase mob, Entity target, float base, boolean dealsDamage,
+        boolean knockback, boolean dismount) {
+        ItemStack weapon = mob.getHeldItem();
+        DamageSource source = DamageSource.causeMobDamage(mob);
+        float magic = target instanceof EntityLivingBase
+            ? EnchantmentHelper.getEnchantmentModifierLiving(mob, (EntityLivingBase) target)
+            : 0.0F;
+        boolean affected = knockback;
+        boolean hurt = dealsDamage && target.attackEntityFrom(source, base + magic);
+        affected |= hurt;
+        if (knockback) {
+            float strength = 0.4F + EnchantmentHelper.getKnockbackModifier(mob, target instanceof EntityLivingBase
+                ? (EntityLivingBase) target
+                : mob);
+            float yaw = mob.rotationYaw * (float) Math.PI / 180.0F;
+            target.addVelocity(-MathHelper.sin(yaw) * strength * 0.5F, 0.1D, MathHelper.cos(yaw) * strength * 0.5F);
+            target.velocityChanged = true;
+        }
+        if (dismount && target.ridingEntity != null) {
+            affected = true;
+            target.mountEntity(null);
+        }
+        if (target instanceof EntityLivingBase && weapon != null) {
+            weapon.getItem()
+                .hitEntity(weapon, (EntityLivingBase) target, mob);
+        }
+        if (hurt && target instanceof EntityLivingBase) {
+            int fire = EnchantmentHelper.getFireAspectModifier(mob);
+            if (fire > 0) {
+                target.setFire(fire * 4);
+            }
+        }
+        if (!affected) {
+            return false;
+        }
+        mob.setLastAttacker(target);
+        return true;
+    }
+
     // ------------------------------------------------------------------ shared
 
     /** Its movement of the last tick, blocks (Entity.getKnownMovement). */

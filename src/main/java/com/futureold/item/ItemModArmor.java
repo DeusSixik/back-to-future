@@ -66,6 +66,11 @@ public class ItemModArmor extends ItemArmor {
         return null;
     }
 
+    /** Its equipment asset (26.3's EquipmentAssets: copper, netherite, turtle_scute). */
+    public String material() {
+        return this.material;
+    }
+
     public String equipSound() {
         return FutureOld.MOD_ID + ":item.armor.equip_" + (this.material.equals("turtle_scute") ? "turtle" : this.material);
     }

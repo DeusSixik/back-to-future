@@ -56,6 +56,11 @@ public class ItemLingeringPotion extends ItemPotion {
     @SideOnly(Side.CLIENT)
     private IIcon bottle;
 
+    /** 26.3's potion name of a 1.7.10 effect (the first effect of a potion), or null. */
+    public static String potionName(int effectId) {
+        return POTIONS.get(effectId);
+    }
+
     public ItemLingeringPotion() {
         setMaxStackSize(1);
     }

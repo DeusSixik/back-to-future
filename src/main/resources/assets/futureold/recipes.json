@@ -6501,6 +6501,19 @@
   },
   {
    "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": "minecraft:glowstone_dust:0",
+    "X": "minecraft:arrow:0"
+   },
+   "result": "futureold:material:61",
+   "count": 2
+  },
+  {
+   "pattern": [
     "#S#",
     "#C#",
     "###"

@@ -62,6 +62,8 @@ public class FutureOld {
         com.futureold.entity.Darkness.register();
         com.futureold.entity.BreathOfTheNautilus.register();
         com.futureold.entity.DolphinsGrace.register();
+        com.futureold.entity.Glowing.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.DolphinsGrace.Ticks());
@@ -146,6 +148,12 @@ public class FutureOld {
         com.futureold.entity.EntityDolphin.register(this);
         com.futureold.entity.EntityHoglin.register(this);
         com.futureold.entity.EntityZoglin.register(this);
+        com.futureold.entity.EntitySpectralArrow.register(this);
+        com.futureold.entity.EntityHusk.register(this);
+        com.futureold.entity.EntityParched.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.MonsterSpawns.VillagerFear());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
@@ -234,6 +242,7 @@ public class FutureOld {
         com.futureold.item.Fireworks.register();
         com.futureold.entity.EntityLlama.registerDispensing();
         com.futureold.entity.EntityModNautilus.registerDispensing();
+        com.futureold.entity.Arrows.registerDispensing();
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)
         net.minecraftforge.common.FishingHooks.addTreasure(
             new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));
@@ -254,6 +263,7 @@ public class FutureOld {
         com.futureold.entity.EntityNautilus.addSpawns();
         com.futureold.entity.EntityDolphin.addSpawns();
         com.futureold.entity.EntityHoglin.addSpawns();
+        com.futureold.entity.MonsterSpawns.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

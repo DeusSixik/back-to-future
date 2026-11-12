@@ -86,6 +86,12 @@ public final class ModRecipes {
             "after:minecraft:shaped");
         GameRegistry.addRecipe(new DecoratedPotRecipe());
         RecipeSorter.register(
+            FutureOld.MOD_ID + ":tipped_arrow",
+            TippedArrowRecipe.class,
+            Category.SHAPED,
+            "after:minecraft:shaped");
+        GameRegistry.addRecipe(new TippedArrowRecipe());
+        RecipeSorter.register(
             FutureOld.MOD_ID + ":transmute",
             TransmuteRecipe.class,
             Category.SHAPELESS,

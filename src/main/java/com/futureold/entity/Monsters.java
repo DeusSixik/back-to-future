@@ -1,0 +1,331 @@
+package com.futureold.entity;
+
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.List;
+import java.util.Random;
+import java.util.function.Predicate;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockDoor;
+import net.minecraft.block.material.Material;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.EnumDifficulty;
+import net.minecraft.world.EnumSkyBlock;
+import net.minecraft.world.World;
+
+import com.google.common.collect.Multimap;
+
+/**
+ * What 26.3's Mob and Monster give the mod's humanoid monsters (EntityModZombie, EntityModSkeleton), over 1.7.10's
+ * EntityMob: the regional difficulty, the spawn rules, picking up items, the spawned equipment's enchanting, the
+ * Halloween heads, the spawn bonus to the follow range, wooden doors. Equipment slots are 1.7.10's (0 the hand, 1 the
+ * feet to 4 the head); 1.7.10 mobs have no off hand, so shields are not picked up.
+ */
+public final class Monsters {
+
+    private Monsters() {}
+
+    // ------------------------------------------------------------------ difficulty
+
+    /** DifficultyInstance.getEffectiveDifficulty at a place. */
+    public static float effectiveDifficulty(World world, double x, double z) {
+        return PhantomSpawner.effectiveDifficulty(world, MathHelper.floor_double(x), MathHelper.floor_double(z));
+    }
+
+    /** DifficultyInstance.getSpecialMultiplier: 0 below 2, 1 above 4, linear between. */
+    public static float specialMultiplier(World world, double x, double z) {
+        float d = effectiveDifficulty(world, x, z);
+        if (d < 2.0F) {
+            return 0.0F;
+        }
+        return d > 4.0F ? 1.0F : (d - 2.0F) / 2.0F;
+    }
+
+    // ------------------------------------------------------------------ spawning
+
+    /**
+     * Monster.isDarkEnoughToSpawn in the overworld (monster_spawn_block_light_limit 0, monster_spawn_light_level
+     * uniform 0 to 7): no more sky light than a roll under 32, no block light, and the light (10 below the sky in a
+     * thunderstorm, MAX_LOCAL_RAW_BRIGHTNESS) at most the roll.
+     */
+    public static boolean isDarkEnoughToSpawn(World world, int x, int y, int z, Random random) {
+        if (world.getSavedLightValue(EnumSkyBlock.Sky, x, y, z) > random.nextInt(32)) {
+            return false;
+        }
+        int blockLimit = world.provider.isHellWorld ? 15 : 0;
+        if (blockLimit < 15 && world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) > blockLimit) {
+            return false;
+        }
+        int brightness;
+        if (world.isThundering()) {
+            int was = world.skylightSubtracted;
+            world.skylightSubtracted = 10;
+            brightness = world.getBlockLightValue(x, y, z);
+            world.skylightSubtracted = was;
+        } else {
+            brightness = world.getBlockLightValue(x, y, z);
+        }
+        int test = world.provider.isHellWorld ? 7 : random.nextInt(8);
+        return brightness <= test;
+    }
+
+    /**
+     * Monster.checkMonsterSpawnRules (not in peaceful, dark enough, a block below to spawn on: Mob.checkMobSpawnRules)
+     * and the spawn obstruction test (no liquid, nothing in the way). Natural spawns also need the sky
+     * (checkSurfaceMonstersSpawnRules: the mob's CheckSpawn handler; spawners skip it as 26.3's isSpawner).
+     */
+    public static boolean monsterSpawnRules(EntityLiving mob) {
+        World w = mob.worldObj;
+        if (w.difficultySetting == EnumDifficulty.PEACEFUL) {
+            return false;
+        }
+        int x = MathHelper.floor_double(mob.posX);
+        int y = MathHelper.floor_double(mob.boundingBox.minY);
+        int z = MathHelper.floor_double(mob.posZ);
+        if (!isDarkEnoughToSpawn(w, x, y, z, mob.getRNG())) {
+            return false;
+        }
+        Block below = w.getBlock(x, y - 1, z);
+        if (!below.isSideSolid(w, x, y - 1, z, net.minecraftforge.common.util.ForgeDirection.UP)
+            || below == Blocks.bedrock) {
+            return false;
+        }
+        return w.checkNoEntityCollision(mob.boundingBox) && w.getCollidingBoundingBoxes(mob, mob.boundingBox)
+            .isEmpty() && !w.isAnyLiquid(mob.boundingBox);
+    }
+
+    /** checkSurfaceMonstersSpawnRules' sky (canSeeSky at the feet). */
+    public static boolean seesSky(EntityLiving mob) {
+        return mob.worldObj.canBlockSeeTheSky(
+            MathHelper.floor_double(mob.posX),
+            MathHelper.floor_double(mob.boundingBox.minY),
+            MathHelper.floor_double(mob.posZ));
+    }
+
+    /** Mob.finalizeSpawn: the follow range's random spawn bonus (triangle 0 +- 0.11485, of the base). */
+    public static void followRangeBonus(EntityLiving mob) {
+        IAttributeInstance range = mob.getEntityAttribute(SharedMonsterAttributes.followRange);
+        if (range.getModifier(RANDOM_SPAWN_BONUS) == null) {
+            Random r = mob.getRNG();
+            range.applyModifier(
+                new AttributeModifier(RANDOM_SPAWN_BONUS, "Random spawn bonus", 0.11485D * (r.nextDouble() - r.nextDouble()), 1));
+        }
+    }
+
+    /** Mob.RANDOM_SPAWN_BONUS_ID (1.7.10's own "Random spawn bonus" id). */
+    public static final java.util.UUID RANDOM_SPAWN_BONUS = java.util.UUID
+        .fromString("7f10172d-de69-49d7-81bd-9594286a6827");
+
+    /** SpecialDates.isHalloween: October 20 to November 3. */
+    public static boolean isHalloween() {
+        Calendar c = Calendar.getInstance();
+        int month = c.get(Calendar.MONTH) + 1;
+        int day = c.get(Calendar.DAY_OF_MONTH);
+        return month == 10 && day >= 20 || month == 11 && day <= 3;
+    }
+
+    /** finalizeSpawn's Halloween head: 1 in 4 an empty head gets a carved pumpkin (1 in 10 a jack o'lantern), never dropped. */
+    public static void halloween(EntityLiving mob) {
+        Random r = mob.getRNG();
+        if (mob.getEquipmentInSlot(4) == null && isHalloween() && r.nextFloat() < 0.25F) {
+            mob.setCurrentItemOrArmor(4, new ItemStack(r.nextFloat() < 0.1F ? Blocks.lit_pumpkin : Blocks.pumpkin));
+            mob.setEquipmentDropChance(4, 0.0F);
+        }
+    }
+
+    /**
+     * Mob.populateDefaultEquipmentEnchantments: the weapon (a chance of 0.25 times the special multiplier) and each
+     * armor piece (0.5) enchanted at a cost of 5 plus the multiplier times up to 17 (mob_spawn_equipment).
+     */
+    public static void enchantEquipment(EntityLiving mob) {
+        float special = specialMultiplier(mob.worldObj, mob.posX, mob.posZ);
+        Random r = mob.getRNG();
+        for (int slot = 0; slot < 5; slot++) {
+            ItemStack s = mob.getEquipmentInSlot(slot);
+            float chance = slot == 0 ? 0.25F : 0.5F;
+            if (s != null && r.nextFloat() < chance * special) {
+                EnchantmentHelper.addRandomEnchantment(r, s, 5 + (int) (special * r.nextInt(18)));
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ picking up items
+
+    /** What a mob says about items to pick up (Mob.wantsToPickUp/canHoldItem/getPreferredWeaponType). */
+    public interface Picker {
+
+        boolean wantsToPickUp(ItemStack stack);
+
+        /** The weapon it prefers (ItemTags.SKELETON_PREFERRED_WEAPONS for skeletons), or false for none. */
+        boolean isPreferredWeapon(ItemStack stack);
+
+        boolean hasPreferredWeapon();
+    }
+
+    /**
+     * Mob.aiStep's looting (server, mobGriefing on, able to pick up): every item within 1 sideways that it wants and
+     * that has no pickup delay, taken by equipItemIfPossible.
+     */
+    @SuppressWarnings("unchecked")
+    public static void pickUpLoot(EntityLiving mob, Picker picker) {
+        if (mob.worldObj.isRemote || !mob.canPickUpLoot()
+            || mob.isDead
+            || mob.getHealth() <= 0.0F
+            || !mob.worldObj.getGameRules()
+                .getGameRuleBooleanValue("mobGriefing")) {
+            return;
+        }
+        for (EntityItem item : (List<EntityItem>) mob.worldObj
+            .getEntitiesWithinAABB(EntityItem.class, mob.boundingBox.expand(1.0D, 0.0D, 1.0D))) {
+            ItemStack stack = item.getEntityItem();
+            if (!item.isDead && stack != null && stack.stackSize > 0 && item.delayBeforeCanPickup <= 0
+                && picker.wantsToPickUp(stack)) {
+                pickUpItem(mob, picker, item);
+            }
+        }
+    }
+
+    /** Mob.pickUpItem. */
+    private static void pickUpItem(EntityLiving mob, Picker picker, EntityItem entity) {
+        ItemStack stack = entity.getEntityItem();
+        ItemStack equipped = equipItemIfPossible(mob, picker, stack.copy());
+        if (equipped != null) {
+            mob.onItemPickup(entity, equipped.stackSize);
+            stack.stackSize -= equipped.stackSize;
+            if (stack.stackSize <= 0) {
+                entity.setDead();
+            } else {
+                entity.setEntityItemStack(stack);
+            }
+        }
+    }
+
+    /**
+     * Mob.equipItemIfPossible: into its slot (armor and heads where they go, the rest in the hand) if it is better
+     * than what is there (armor that cannot replace goes to an empty hand); what is replaced drops by its chance;
+     * picked up it always drops and the mob stays.
+     */
+    public static ItemStack equipItemIfPossible(EntityLiving mob, Picker picker, ItemStack stack) {
+        int slot = EntityLiving.getArmorPosition(stack);
+        if (slot < 0) {
+            return null;
+        }
+        ItemStack current = mob.getEquipmentInSlot(slot);
+        boolean replace = canReplaceCurrentItem(mob, picker, stack, current, slot);
+        if (slot > 0 && !replace) {
+            slot = 0;
+            current = mob.getEquipmentInSlot(0);
+            replace = current == null;
+        }
+        if (!replace) {
+            return null;
+        }
+        float dropChance = mob instanceof Conversion.DropChances ? ((Conversion.DropChances) mob).dropChance(slot)
+            : 0.085F;
+        if (current != null && Math.max(mob.getRNG()
+            .nextFloat() - 0.1F, 0.0F) < dropChance) {
+            mob.entityDropItem(current, 0.0F);
+        }
+        ItemStack toEquip = stack.copy();
+        if (slot > 0) {
+            toEquip.stackSize = 1;
+        }
+        mob.setCurrentItemOrArmor(slot, toEquip);
+        mob.setEquipmentDropChance(slot, 2.0F);
+        mob.func_110163_bv();
+        return toEquip;
+    }
+
+    /** Mob.canReplaceCurrentItem: an empty slot; armor by its defense, then toughness; the hand by the weapon. */
+    private static boolean canReplaceCurrentItem(EntityLiving mob, Picker picker, ItemStack stack, ItemStack current,
+        int slot) {
+        if (current == null) {
+            return true;
+        }
+        if (slot > 0) {
+            int newDefense = stack.getItem() instanceof ItemArmor ? ((ItemArmor) stack.getItem()).damageReduceAmount
+                : 0;
+            int oldDefense = current.getItem() instanceof ItemArmor ? ((ItemArmor) current.getItem()).damageReduceAmount
+                : 0;
+            if (newDefense != oldDefense) {
+                return newDefense > oldDefense;
+            }
+            float newTough = Armor.toughness(stack);
+            float oldTough = Armor.toughness(current);
+            return newTough != oldTough ? newTough > oldTough : canReplaceEqualItem(stack, current);
+        }
+        if (picker.hasPreferredWeapon()) {
+            if (picker.isPreferredWeapon(current) && !picker.isPreferredWeapon(stack)) {
+                return false;
+            }
+            if (!picker.isPreferredWeapon(current) && picker.isPreferredWeapon(stack)) {
+                return true;
+            }
+        }
+        double base = mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+            .getBaseValue();
+        double newDamage = base + attackModifiers(stack);
+        double oldDamage = base + attackModifiers(current);
+        return newDamage != oldDamage ? newDamage > oldDamage : canReplaceEqualItem(stack, current);
+    }
+
+    /** The item's attack damage modifiers (its ADD_VALUE ones, as 1.7.10's tools have). */
+    @SuppressWarnings("unchecked")
+    private static double attackModifiers(ItemStack s) {
+        Multimap<String, AttributeModifier> mods = s.getAttributeModifiers();
+        double sum = 0.0D;
+        Collection<AttributeModifier> list = mods.get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName());
+        for (AttributeModifier m : list) {
+            if (m.getOperation() == 0) {
+                sum += m.getAmount();
+            }
+        }
+        return sum;
+    }
+
+    /** Mob.canReplaceEqualItem: more enchantments, then less damage, then a custom name. */
+    private static boolean canReplaceEqualItem(ItemStack stack, ItemStack current) {
+        int newEnch = stack.getEnchantmentTagList() == null ? 0
+            : stack.getEnchantmentTagList()
+                .tagCount();
+        int oldEnch = current.getEnchantmentTagList() == null ? 0
+            : current.getEnchantmentTagList()
+                .tagCount();
+        if (newEnch != oldEnch) {
+            return newEnch > oldEnch;
+        }
+        if (stack.getItemDamage() != current.getItemDamage()) {
+            return stack.getItemDamage() < current.getItemDamage();
+        }
+        return stack.hasDisplayName() && !current.hasDisplayName();
+    }
+
+    /** Whether an item goes to the hand and is a weapon of a kind (for Picker). */
+    public static boolean is(ItemStack s, Predicate<ItemStack> kind) {
+        return s != null && kind.test(s);
+    }
+
+    // ------------------------------------------------------------------ doors
+
+    /** DoorBlock.isWoodenDoor: a door of a wooden material (not iron's). */
+    public static boolean isWoodenDoor(World world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        return b instanceof BlockDoor && b.getMaterial() == Material.wood;
+    }
+
+    /** DoorBlock's OPEN of the door there (1.7.10's whole door's meta, bit 4). */
+    public static boolean isDoorOpen(World world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        return b instanceof BlockDoor && (((BlockDoor) b).func_150012_g(world, x, y, z) & 4) != 0;
+    }
+}

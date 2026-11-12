@@ -217,6 +217,12 @@ public final class RandomPos {
      * it stands right there).
      */
     public static Vec3 landPosAway(AiMob owner, int horizontalDist, int verticalDist, Vec3 avoidPos) {
+        return landPosAway(owner, 0.0D, horizontalDist, verticalDist, avoidPos);
+    }
+
+    /** LandRandomPos.getPosAway with a least distance (SpearUseGoal's backing off). */
+    public static Vec3 landPosAway(AiMob owner, double minHorizontalDist, double horizontalDist, int verticalDist,
+        Vec3 avoidPos) {
         EntityCreature mob = owner.ai().mob;
         double dx = mob.posX - avoidPos.xCoord;
         double dy = mob.boundingBox.minY - avoidPos.yCoord;
@@ -233,7 +239,7 @@ public final class RandomPos {
         return generateRandomPos(owner, () -> {
             int[] direction = generateRandomDirectionWithinRadians(
                 mob.getRNG(),
-                0.0D,
+                minHorizontalDist,
                 horizontalDist,
                 verticalDist,
                 0,

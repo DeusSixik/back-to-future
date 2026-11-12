@@ -122,6 +122,14 @@ public final class CreativeOrder {
                                 .getSubItems(lingering.getItem(), CreativeTabs.tabBrewing, add);
                         }
                         break;
+                    case "@tipped_arrows":
+                        // 26.3's: a tipped arrow of each potion (ItemTippedArrow: as the lingering potions)
+                        ItemStack tipped = ModItems.stack("tipped_arrow", 1);
+                        if (tipped != null) {
+                            tipped.getItem()
+                                .getSubItems(tipped.getItem(), CreativeTabs.tabCombat, add);
+                        }
+                        break;
                     case "@fireworks":
                         add.addAll(Fireworks.allDurations());
                         // 26.3 lists no rocket without a flight

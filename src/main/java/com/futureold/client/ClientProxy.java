@@ -342,6 +342,40 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(com.futureold.entity.EntityHoglin.class, new RenderHoglin("hoglin"));
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityZoglin.class, new RenderHoglin("zoglin"));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntitySpectralArrow.class,
+            new net.minecraft.client.renderer.entity.RenderArrow() {
+
+                private final net.minecraft.util.ResourceLocation texture = new net.minecraft.util.ResourceLocation(
+                    com.futureold.FutureOld.MOD_ID,
+                    "textures/entity/projectiles/arrow_spectral.png");
+
+                /** SpectralArrowRenderer: 26.3's arrow model with its own texture. */
+                @Override
+                protected net.minecraft.util.ResourceLocation getEntityTexture(
+                    net.minecraft.entity.projectile.EntityArrow arrow) {
+                    return this.texture;
+                }
+            });
+        MinecraftForge.EVENT_BUS.register(new GlowingOutline());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityHusk.class,
+            new RenderModMonster(
+                new ModelHumanoid26(ModelHumanoid26.Kind.ZOMBIE, 0.0F, 64),
+                ModelHumanoid26.babyZombie(),
+                ModelHumanoid26.Kind.ZOMBIE,
+                "textures/entity/zombie/husk.png",
+                "textures/entity/zombie/husk_baby.png",
+                1.0625F));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityParched.class,
+            new RenderModMonster(
+                ModelHumanoid26.parched(),
+                null,
+                ModelHumanoid26.Kind.SKELETON,
+                "textures/entity/skeleton/parched.png",
+                null,
+                1.0F));
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);

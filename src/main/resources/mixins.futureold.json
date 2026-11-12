@@ -10,6 +10,8 @@
   },
   "mixins": [
     "early.MixinBlockFence",
+    "early.MixinEntityArrow",
+    "early.MixinItemBow",
     "early.MixinBlockJukebox",
     "early.MixinEntityWolf",
     "early.MixinEntityEnderPearl",

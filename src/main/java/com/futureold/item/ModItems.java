@@ -136,6 +136,9 @@ public final class ModItems {
                 case "lingering_potion":
                     item = new ItemLingeringPotion();
                     break;
+                case "tipped_arrow":
+                    item = new ItemTippedArrow();
+                    break;
                 case "spyglass":
                     item = new ItemSpyglass();
                     break;

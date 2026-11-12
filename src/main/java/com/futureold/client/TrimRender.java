@@ -38,6 +38,10 @@ public final class TrimRender {
         if (e == null || result <= 0 || pass < 0 || pass > 3) {
             return;
         }
+        // 26.3 draws no trims on a baby's armor (EquipmentLayerRenderer: HUMANOID_BABY)
+        if (e instanceof com.futureold.entity.EntityModZombie && ((com.futureold.entity.EntityModZombie) e).isBaby()) {
+            return;
+        }
         ItemStack stack = e.getEquipmentInSlot(4 - pass);
         if (stack == null || !(stack.getItem() instanceof ItemArmor)) {
             return;

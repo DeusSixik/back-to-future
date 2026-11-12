@@ -1,0 +1,250 @@
+package com.futureold.entity;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.monster.EntityMob;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
+import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+
+import com.futureold.entity.ai.GroundPathNavigation;
+import com.futureold.entity.ai.LookControl;
+import com.futureold.entity.ai.MobAi;
+import com.futureold.entity.ai.MonsterGoals;
+import com.futureold.entity.ai.MoveControl;
+import com.futureold.item.ItemSpear;
+
+import cpw.mods.fml.common.eventhandler.Event;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/**
+ * 26.3's Monster (a PathfinderMob with Mob's AI) for the mod's humanoid monsters (EntityModZombie, EntityModSkeleton):
+ * the ported AI on the ground (MobAi), Mob's aggressive flag (the arms the clients draw), LivingEntity's use of the
+ * item in hand (a bow's pull, a spear's charge: KineticWeapon.damageEntities each tick, entity/Spears), Mob's picking
+ * up of items (entity/Monsters), the spawn rules (checkMonsterSpawnRules; a surface monster's sky only for natural
+ * spawns, through CheckSpawn: spawners skip it as 26.3's isSpawner) and the walk target value (darker is better).
+ */
+public abstract class EntityModMonster extends EntityMob
+    implements MonsterGoals.Monster, Monsters.Picker, Conversion.DropChances {
+
+    /** Mob's DATA_MOB_FLAGS_ID (aggressive 4) and LivingEntity's item use (1: the main hand in use). */
+    private static final int FLAGS = 16;
+    private static final int USING = 19;
+    private static final int FLAG_AGGRESSIVE = 4;
+    /** 26.3's entity event 2 (a kinetic weapon hit something): the hit feedback of the spear's pose. */
+    public static final byte EVENT_KINETIC_HIT = 62;
+
+    protected final MobAi ai;
+    private int useTicks;
+    /** Client: ticks of item use, and since the last kinetic hit (for the poses). */
+    public int clientUseTicks;
+    public int ticksSinceKineticHit = Integer.MAX_VALUE / 2;
+
+    protected EntityModMonster(World world) {
+        super(world);
+        this.experienceValue = 5;
+        this.ai = new MobAi(this);
+        this.ai.moveControl = new MoveControl(this.ai);
+        this.ai.lookControl = new LookControl(this.ai);
+        this.ai.navigation = new GroundPathNavigation(this.ai);
+    }
+
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        this.dataWatcher.addObject(FLAGS, (byte) 0);
+        this.dataWatcher.addObject(USING, (byte) 0);
+    }
+
+    @Override
+    public MobAi ai() {
+        return this.ai;
+    }
+
+    @Override
+    public boolean isAIEnabled() {
+        return true;
+    }
+
+    @Override
+    public EnumCreatureAttribute getCreatureAttribute() {
+        return EnumCreatureAttribute.UNDEAD;
+    }
+
+    // ------------------------------------------------------------------ flags
+
+    public boolean isAggressive() {
+        return (this.dataWatcher.getWatchableObjectByte(FLAGS) & FLAG_AGGRESSIVE) != 0;
+    }
+
+    @Override
+    public void setAggressive(boolean aggressive) {
+        byte b = this.dataWatcher.getWatchableObjectByte(FLAGS);
+        this.dataWatcher.updateObject(FLAGS, (byte) (aggressive ? b | FLAG_AGGRESSIVE : b & ~FLAG_AGGRESSIVE));
+    }
+
+    @Override
+    public boolean isUsingItem() {
+        return this.dataWatcher.getWatchableObjectByte(USING) != 0;
+    }
+
+    @Override
+    public void startUsingItem() {
+        ItemStack held = getHeldItem();
+        if (held == null || isUsingItem()) {
+            return;
+        }
+        this.useTicks = 0;
+        this.dataWatcher.updateObject(USING, (byte) 1);
+        if (held.getItem() instanceof ItemSpear) {
+            Spears.startMobCharge(this);
+        }
+    }
+
+    @Override
+    public void stopUsingItem() {
+        this.useTicks = 0;
+        this.dataWatcher.updateObject(USING, (byte) 0);
+    }
+
+    @Override
+    public int getTicksUsingItem() {
+        return isUsingItem() ? this.useTicks : 0;
+    }
+
+    /** LivingEntity.updatingUsingItem (server): a spear's charge hits each tick of its use. */
+    private void tickItemUse() {
+        if (!isUsingItem()) {
+            return;
+        }
+        ItemStack held = getHeldItem();
+        if (held == null) {
+            stopUsingItem();
+            return;
+        }
+        this.useTicks++;
+        if (held.getItem() instanceof ItemSpear
+            && Spears.mobCharge(this, held, (ItemSpear) held.getItem(), this.useTicks)) {
+            this.worldObj.setEntityState(this, EVENT_KINETIC_HIT);
+        }
+    }
+
+    @Override
+    public void handleHealthUpdate(byte id) {
+        if (id == EVENT_KINETIC_HIT) {
+            this.ticksSinceKineticHit = 0;
+        } else {
+            super.handleHealthUpdate(id);
+        }
+    }
+
+    // ------------------------------------------------------------------ ticks
+
+    @Override
+    protected void updateAITasks() {
+        this.entityAge++;
+        despawnEntity();
+        this.ai.serverAiStep(this::customServerAiStep);
+        this.isJumping = this.ai.jumping;
+    }
+
+    /** Mob.customServerAiStep. */
+    protected void customServerAiStep() {}
+
+    /** Mob.aiStep: 1.7.10's looting replaced by 26.3's; the item use. */
+    @Override
+    public void onLivingUpdate() {
+        boolean canPickUp = canPickUpLoot();
+        setCanPickUpLoot(false);
+        super.onLivingUpdate();
+        setCanPickUpLoot(canPickUp);
+        if (this.worldObj.isRemote) {
+            this.clientUseTicks = isUsingItem() ? this.clientUseTicks + 1 : 0;
+            this.ticksSinceKineticHit++;
+        } else {
+            Monsters.pickUpLoot(this, this);
+            tickItemUse();
+        }
+    }
+
+    @Override
+    public boolean attackEntityFrom(DamageSource source, float amount) {
+        boolean hurt = super.attackEntityFrom(source, amount);
+        if (hurt && !this.worldObj.isRemote) {
+            this.ai.hurtBy(source);
+        }
+        return hurt;
+    }
+
+    /** Monster.getWalkTargetValue: darker is better (0.5 less the brightness). */
+    @Override
+    public float getBlockPathWeight(int x, int y, int z) {
+        return 0.5F - this.worldObj.getLightBrightness(x, y, z);
+    }
+
+    // ------------------------------------------------------------------ spawning
+
+    /** Monster.checkMonsterSpawnRules (the sky of a surface monster: its CheckSpawn handler). */
+    @Override
+    public boolean getCanSpawnHere() {
+        return Monsters.monsterSpawnRules(this);
+    }
+
+    /** Whether 26.3 spawns it with checkSurfaceMonstersSpawnRules (the sky, for natural spawns). */
+    protected boolean needsSkyToSpawn() {
+        return true;
+    }
+
+    /** Natural spawns (SpawnerAnimals' CheckSpawn) of a surface monster need the sky as well. */
+    public static final class SpawnRules {
+
+        @SubscribeEvent
+        public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
+            if (event.entityLiving instanceof EntityModMonster) {
+                EntityModMonster m = (EntityModMonster) event.entityLiving;
+                if (m.needsSkyToSpawn() && !Monsters.seesSky(m)) {
+                    event.setResult(Event.Result.DENY);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ equipment
+
+    @Override
+    public float dropChance(int slot) {
+        return this.equipmentDropChances[slot];
+    }
+
+    /** Mob.populateDefaultEquipmentSlots: the armor of its tier (1.7.10's, with 26.3's tiers: MixinEntityLiving). */
+    protected void populateDefaultEquipmentSlots() {
+        addRandomArmor();
+    }
+
+    @Override
+    public boolean wantsToPickUp(ItemStack stack) {
+        return canHoldItem(stack);
+    }
+
+    /** Mob.canHoldItem. */
+    public boolean canHoldItem(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public boolean isPreferredWeapon(ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public boolean hasPreferredWeapon() {
+        return false;
+    }
+
+    /** The mob's weapon attack (1.7.10's EntityMob: the held weapon's damage, its enchantments, knockback, fire). */
+    @Override
+    public boolean attackEntityAsMob(Entity target) {
+        return super.attackEntityAsMob(target);
+    }
+}

@@ -12506,6 +12506,84 @@
    "mob/zoglin/step5"
   ]
  },
+ "entity.husk.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/husk/idle1",
+   "mob/husk/idle2",
+   "mob/husk/idle3"
+  ]
+ },
+ "entity.husk.converted_to_zombie": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/husk/convert1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/husk/convert2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.husk.death": {
+  "category": "player",
+  "sounds": [
+   "mob/husk/death1",
+   "mob/husk/death2"
+  ]
+ },
+ "entity.husk.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/husk/hurt1",
+   "mob/husk/hurt2"
+  ]
+ },
+ "entity.husk.step": {
+  "category": "player",
+  "sounds": [
+   "mob/husk/step1",
+   "mob/husk/step2",
+   "mob/husk/step3",
+   "mob/husk/step4",
+   "mob/husk/step5"
+  ]
+ },
+ "entity.parched.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/parched/ambient1",
+   "mob/parched/ambient2",
+   "mob/parched/ambient3",
+   "mob/parched/ambient4"
+  ]
+ },
+ "entity.parched.death": {
+  "category": "player",
+  "sounds": [
+   "mob/parched/death"
+  ]
+ },
+ "entity.parched.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/parched/hurt1",
+   "mob/parched/hurt2",
+   "mob/parched/hurt3",
+   "mob/parched/hurt4"
+  ]
+ },
+ "entity.parched.step": {
+  "category": "player",
+  "sounds": [
+   "mob/parched/step1",
+   "mob/parched/step2",
+   "mob/parched/step3",
+   "mob/parched/step4"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [

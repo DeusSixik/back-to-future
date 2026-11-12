@@ -1455,7 +1455,9 @@
     "minecraft:egg:0",
     "minecraft:bow:0",
     "@fireworks",
-    "minecraft:arrow:0"
+    "minecraft:arrow:0",
+    "futureold:material:61",
+    "@tipped_arrows"
    ]
   },
   {
@@ -1691,6 +1693,8 @@
     "futureold:snow_golem_spawn_egg:0",
     "futureold:trader_llama_spawn_egg:0",
     "minecraft:spawn_egg:120",
+    "futureold:husk_spawn_egg:0",
+    "futureold:parched_spawn_egg:0",
     "minecraft:spawn_egg:51",
     "futureold:skeleton_horse_spawn_egg:0",
     "minecraft:spawn_egg:54",

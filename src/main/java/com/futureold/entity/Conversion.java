@@ -59,6 +59,10 @@ public final class Conversion {
         if (from.isChild()) {
             if (to instanceof EntityZoglin) {
                 ((EntityZoglin) to).setBaby(true);
+            } else if (to instanceof EntityModZombie) {
+                ((EntityModZombie) to).setBaby(true);
+            } else if (to instanceof net.minecraft.entity.monster.EntityZombie) {
+                ((net.minecraft.entity.monster.EntityZombie) to).setChild(true);
             }
         }
         if (from instanceof net.minecraft.entity.EntityAgeable && to instanceof net.minecraft.entity.EntityAgeable) {

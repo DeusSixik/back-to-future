@@ -70,6 +70,8 @@ public class ItemModSpawnEgg extends Item {
             case "dolphin":
             case "hoglin":
             case "zoglin":
+            case "husk":
+            case "parched":
                 this.entity = com.futureold.FutureOld.MOD_ID + "." + m;
                 this.type = 0;
                 break;
@@ -258,6 +260,12 @@ public class ItemModSpawnEgg extends Item {
                 ((EntityZombie) offspring).setChild(true);
             } else if (offspring instanceof com.futureold.entity.EntityZoglin) {
                 ((com.futureold.entity.EntityZoglin) offspring).setBaby(true);
+            } else if (offspring instanceof com.futureold.entity.EntityModZombie) {
+                // Zombie.onOffspringSpawnedFromEgg: its chance to pick up items
+                ((com.futureold.entity.EntityModZombie) offspring).setBaby(true);
+                offspring.setCanPickUpLoot(
+                    world.rand.nextFloat() < 0.55F
+                        * com.futureold.entity.Monsters.specialMultiplier(world, parent.posX, parent.posZ));
             }
             if (!offspring.isChild()) {
                 return;
