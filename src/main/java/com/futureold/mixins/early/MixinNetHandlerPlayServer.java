@@ -13,7 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.entity.Elytra;
 
-/** A player gliding on elytra is not kicked for flying (26.3 skips the check while fall flying). */
+/**
+ * A player gliding on elytra is not kicked for flying (26.3 skips the check while fall flying); the inventory key on a
+ * llama (action 7) opens its inventory, as 1.7.10's does a horse's.
+ */
 @Mixin(NetHandlerPlayServer.class)
 public abstract class MixinNetHandlerPlayServer {
 
@@ -52,5 +55,15 @@ public abstract class MixinNetHandlerPlayServer {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;isFlightAllowed()Z"))
     private boolean futureold$glideAllowed(MinecraftServer server) {
         return server.isFlightAllowed() || Elytra.isFlying(this.playerEntity);
+    }
+
+    @Inject(method = "processEntityAction", at = @At("RETURN"))
+    private void futureold$llamaInventory(net.minecraft.network.play.client.C0BPacketEntityAction packet,
+        CallbackInfo ci) {
+        if (packet.func_149513_d() == 7
+            && this.playerEntity.ridingEntity instanceof com.futureold.entity.EntityLlama) {
+            ((com.futureold.entity.EntityLlama) this.playerEntity.ridingEntity)
+                .openCustomInventoryScreen(this.playerEntity);
+        }
     }
 }

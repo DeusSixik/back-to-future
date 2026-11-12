@@ -113,4 +113,12 @@ public class CommonProxy {
 
     public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {}
 
+
+    /** A llama's inventory screen (client). */
+    public Object llamaGui(net.minecraft.entity.player.EntityPlayer player, com.futureold.entity.EntityLlama llama) {
+        return null;
+    }
+
+    /** 26.3's spit particle (client). */
+    public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {}
 }

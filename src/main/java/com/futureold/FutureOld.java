@@ -132,6 +132,10 @@ public class FutureOld {
         com.futureold.entity.EntityShulker.register(this);
         com.futureold.entity.EntityEndermite.register(this);
         com.futureold.entity.EntityPhantom.register(this);
+        com.futureold.entity.EntityLlama.register(this);
+        com.futureold.entity.EntityTraderLlama.register(this);
+        com.futureold.entity.EntityLlamaSpit.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.RiderSync());
@@ -217,6 +221,7 @@ public class FutureOld {
     public void init(FMLInitializationEvent event) {
         ModRecipes.register();
         com.futureold.item.Fireworks.register();
+        com.futureold.entity.EntityLlama.registerDispensing();
         com.futureold.item.ArmorTrims.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModRecord.Drops());
         com.futureold.item.ItemModRecord.addLoot();
@@ -230,6 +235,7 @@ public class FutureOld {
     public void postInit(FMLPostInitializationEvent event) {
         com.futureold.entity.EntityRabbit.addSpawns();
         com.futureold.entity.EntityFrog.addSpawns();
+        com.futureold.entity.EntityLlama.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

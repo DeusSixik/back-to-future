@@ -85,7 +85,8 @@
     "early.client.MixinRenderWolf",
     "early.client.AccessorModelWolf",
     "early.client.MixinItemRecord",
-    "early.client.MixinChannelJavaSound"
+    "early.client.MixinChannelJavaSound",
+    "early.client.MixinPlayerControllerMP"
   ],
   "server": []
 }

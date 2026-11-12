@@ -545,6 +545,11 @@ public final class Goals {
             this.mustSee = mustSee;
         }
 
+        /** getFollowDistance: the follow range (some goals look less far). */
+        protected double getFollowDistance() {
+            return this.ai.followRange();
+        }
+
         @Override
         public boolean canContinueToUse() {
             EntityLivingBase target = this.ai.getTarget();
@@ -554,7 +559,7 @@ public final class Goals {
             if (target == null || !canAttack(target) || this.ai.mob.isOnSameTeam(target)) {
                 return false;
             }
-            double within = this.ai.followRange();
+            double within = getFollowDistance();
             if (this.ai.mob.getDistanceSqToEntity(target) > within * within) {
                 return false;
             }
@@ -636,7 +641,7 @@ public final class Goals {
 
         protected void alertOthers() {
             EntityCreature mob = this.ai.mob;
-            double within = this.ai.followRange();
+            double within = getFollowDistance();
             AxisAlignedBB box = AxisAlignedBB
                 .getBoundingBox(mob.posX, mob.posY, mob.posZ, mob.posX + 1.0D, mob.posY + 1.0D, mob.posZ + 1.0D)
                 .expand(within, 10.0D, within);
@@ -696,7 +701,7 @@ public final class Goals {
 
         /** The players, or the entities of its kind in its search area, nearest its eyes. */
         protected void findTarget() {
-            double range = this.ai.followRange();
+            double range = getFollowDistance();
             if (EntityPlayer.class.isAssignableFrom(this.targetType)) {
                 this.target = nearestPlayer(this.ai, true, range, true, true, this.selector);
                 return;
@@ -1662,5 +1667,197 @@ public final class Goals {
             }
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------ ranged attacks and mounts
+
+    /** 26.3's RangedAttackMob: what a ranged attack does. */
+    public interface RangedAttacker {
+
+        void performRangedAttack(EntityLivingBase target, float power);
+    }
+
+    /**
+     * 26.3's RangedAttackGoal: at its target, coming within the attack radius and, seeing it 5 ticks there, stopping;
+     * it shoots when its wait is over and it sees the target (the wait from the distance, between the two intervals).
+     */
+    public static class RangedAttack extends Goal {
+
+        private final MobAi ai;
+        private final RangedAttacker rangedAttackMob;
+        private EntityLivingBase target;
+        private int attackTime = -1;
+        private final double speedModifier;
+        private int seeTime;
+        private final int attackIntervalMin;
+        private final int attackIntervalMax;
+        private final float attackRadius;
+        private final float attackRadiusSqr;
+
+        public RangedAttack(MobAi ai, double speedModifier, int attackInterval, float attackRadius) {
+            this(ai, speedModifier, attackInterval, attackInterval, attackRadius);
+        }
+
+        public RangedAttack(MobAi ai, double speedModifier, int attackIntervalMin, int attackIntervalMax,
+            float attackRadius) {
+            this.ai = ai;
+            this.rangedAttackMob = (RangedAttacker) ai.mob;
+            this.speedModifier = speedModifier;
+            this.attackIntervalMin = attackIntervalMin;
+            this.attackIntervalMax = attackIntervalMax;
+            this.attackRadius = attackRadius;
+            this.attackRadiusSqr = attackRadius * attackRadius;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityLivingBase bestTarget = this.ai.getTarget();
+            if (bestTarget != null && bestTarget.isEntityAlive()) {
+                this.target = bestTarget;
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse() || this.target.isEntityAlive() && !this.ai.navigation.isDone();
+        }
+
+        @Override
+        public void stop() {
+            this.target = null;
+            this.seeTime = 0;
+            this.attackTime = -1;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            EntityCreature mob = this.ai.mob;
+            double targetDistSqr = mob.getDistanceSq(this.target.posX, this.target.posY, this.target.posZ);
+            boolean hasLineOfSight = mob.getEntitySenses()
+                .canSee(this.target);
+            if (hasLineOfSight) {
+                this.seeTime++;
+            } else {
+                this.seeTime = 0;
+            }
+            if (!(targetDistSqr > this.attackRadiusSqr) && this.seeTime >= 5) {
+                this.ai.navigation.stop();
+            } else {
+                this.ai.navigation.moveTo(this.target, this.speedModifier);
+            }
+            this.ai.lookControl.setLookAt(this.target, 30.0F, 30.0F);
+            if (--this.attackTime == 0) {
+                if (!hasLineOfSight) {
+                    return;
+                }
+                float dist = (float) Math.sqrt(targetDistSqr) / this.attackRadius;
+                float power = MathHelper.clamp_float(dist, 0.1F, 1.0F);
+                this.rangedAttackMob.performRangedAttack(this.target, power);
+                this.attackTime = MathHelper
+                    .floor_float(dist * (this.attackIntervalMax - this.attackIntervalMin) + this.attackIntervalMin);
+            } else if (this.attackTime < 0) {
+                double t = Math.sqrt(targetDistSqr) / this.attackRadius;
+                this.attackTime = MathHelper
+                    .floor_double(this.attackIntervalMin + t * (this.attackIntervalMax - this.attackIntervalMin));
+            }
+        }
+    }
+
+    /** What 26.3's RunAroundLikeCrazyGoal asks of its AbstractHorse. */
+    public interface Mount {
+
+        boolean isTamed();
+
+        int getTemper();
+
+        int getMaxTemper();
+
+        int modifyTemper(int amount);
+
+        /** tameWithName: the player its owner, tamed, the hearts shown. */
+        void tameWithName(EntityPlayer player);
+
+        /** makeMad: rearing if it can, its angry sound. */
+        void makeMad();
+    }
+
+    /**
+     * 26.3's RunAroundLikeCrazyGoal: an untamed mount with a rider runs about (within 5, 4 up and down); now and then
+     * (1 time in 50) a player on it tames it if a roll under its maximum temper is under its temper, or else it gets
+     * 5 more temper and throws the rider (with its angry sound and the smoke of event 6).
+     */
+    public static class RunAroundLikeCrazy extends Goal {
+
+        private final MobAi ai;
+        private final Mount horse;
+        private final double speedModifier;
+        private double posX;
+        private double posY;
+        private double posZ;
+
+        public RunAroundLikeCrazy(MobAi ai, double speedModifier) {
+            this.ai = ai;
+            this.horse = (Mount) ai.mob;
+            this.speedModifier = speedModifier;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!this.horse.isTamed() && this.ai.mob.riddenByEntity != null) {
+                Vec3 pos = RandomPos.defaultPos(this.ai.owner, 5, 4);
+                if (pos == null) {
+                    return false;
+                }
+                this.posX = pos.xCoord;
+                this.posY = pos.yCoord;
+                this.posZ = pos.zCoord;
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public void start() {
+            this.ai.navigation.moveTo(this.posX, this.posY, this.posZ, this.speedModifier);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.horse.isTamed() && !this.ai.navigation.isDone() && this.ai.mob.riddenByEntity != null;
+        }
+
+        @Override
+        public void tick() {
+            EntityCreature mob = this.ai.mob;
+            if (!this.horse.isTamed() && mob.getRNG()
+                .nextInt(adjustedTickDelay(50)) == 0) {
+                Entity passenger = mob.riddenByEntity;
+                if (passenger == null) {
+                    return;
+                }
+                if (passenger instanceof EntityPlayer) {
+                    int temper = this.horse.getTemper();
+                    int maxTemper = this.horse.getMaxTemper();
+                    if (maxTemper > 0 && mob.getRNG()
+                        .nextInt(maxTemper) < temper) {
+                        this.horse.tameWithName((EntityPlayer) passenger);
+                        return;
+                    }
+                    this.horse.modifyTemper(5);
+                }
+                passenger.mountEntity(null);
+                this.horse.makeMad();
+                mob.worldObj.setEntityState(mob, (byte) 6);
+            }
+        }
     }
 }

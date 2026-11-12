@@ -11697,6 +11697,80 @@
    "mob/warden/tendril_clicks_6"
   ]
  },
+ "entity.llama.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/idle1",
+   "mob/llama/idle2",
+   "mob/llama/idle3",
+   "mob/llama/idle4",
+   "mob/llama/idle5"
+  ]
+ },
+ "entity.llama.angry": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/angry1"
+  ]
+ },
+ "entity.llama.chest": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/plop"
+  ]
+ },
+ "entity.llama.death": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/death1",
+   "mob/llama/death2"
+  ]
+ },
+ "entity.llama.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/eat1",
+   "mob/llama/eat2",
+   "mob/llama/eat3"
+  ]
+ },
+ "entity.llama.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/hurt1",
+   "mob/llama/hurt2",
+   "mob/llama/hurt3"
+  ]
+ },
+ "entity.llama.spit": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/spit1",
+   "mob/llama/spit2"
+  ]
+ },
+ "entity.llama.step": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/step1",
+   "mob/llama/step2",
+   "mob/llama/step3",
+   "mob/llama/step4",
+   "mob/llama/step5"
+  ]
+ },
+ "entity.llama.swag": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/swag"
+  ]
+ },
+ "item.llama_carpet.unequip": {
+  "category": "player",
+  "sounds": [
+   "mob/llama/unequip"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [

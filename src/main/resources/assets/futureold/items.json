@@ -586,6 +586,26 @@
    ]
   },
   {
+   "name": "llama_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "llama_spawn_egg",
+     "tex": "llama_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "trader_llama_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "trader_llama_spawn_egg",
+     "tex": "trader_llama_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

@@ -15,12 +15,19 @@ import cpw.mods.fml.common.network.IGuiHandler;
 
 /**
  * The mod's containers with a GUI of their own: the shulker box, the smoker and blast furnace (vanilla's furnace
- * screen), the stonecutter, the grindstone, the loom and the smithing table (their screens are the client proxy's).
+ * screen), the stonecutter, the grindstone, the loom and the smithing table (their screens are the client proxy's),
+ * and a llama's inventory (its entity id for x).
  */
 public final class Guis implements IGuiHandler {
 
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        if (id == com.futureold.entity.EntityLlama.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e instanceof com.futureold.entity.EntityLlama
+                ? new com.futureold.entity.ContainerLlama(player.inventory, (com.futureold.entity.EntityLlama) e)
+                : null;
+        }
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return new BlockShulkerBox.ContainerBox(player.inventory, (BlockShulkerBox.Tile) te);
@@ -50,6 +57,12 @@ public final class Guis implements IGuiHandler {
 
     @Override
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        if (id == com.futureold.entity.EntityLlama.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e instanceof com.futureold.entity.EntityLlama
+                ? FutureOld.proxy.llamaGui(player, (com.futureold.entity.EntityLlama) e)
+                : null;
+        }
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return FutureOld.proxy.shulkerGui(player, (BlockShulkerBox.Tile) te);

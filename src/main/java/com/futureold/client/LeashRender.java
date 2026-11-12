@@ -86,6 +86,9 @@ public final class LeashRender {
             z = 0.2F;
         } else if (e instanceof EntityRabbit) {
             y = 0.6F;
+        } else if (e instanceof com.futureold.entity.EntityLlama) {
+            y = 0.75F;
+            z = 0.5F;
         }
         return new double[] { y * s[0], z * s[1] };
     }

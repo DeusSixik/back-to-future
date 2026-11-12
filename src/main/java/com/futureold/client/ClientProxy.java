@@ -132,6 +132,17 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object llamaGui(net.minecraft.entity.player.EntityPlayer player, com.futureold.entity.EntityLlama llama) {
+        return new LlamaGui(player.inventory, llama);
+    }
+
+    @Override
+    public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {
+        net.minecraft.client.Minecraft.getMinecraft().effectRenderer
+            .addEffect(new SpitParticle(world, x, y, z, vx, vy, vz));
+    }
+
+    @Override
     public void honeyDrip(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(HoneyParticle.hang(world, x, y, z));
     }
@@ -313,6 +324,9 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityShulker.class, new RenderShulker());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityEndermite.class, new RenderEndermite());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityLlama.class, new RenderLlama());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityLlamaSpit.class, new RenderLlamaSpit());
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntityBoatSeat.class,
             new net.minecraft.client.renderer.entity.Render() {
