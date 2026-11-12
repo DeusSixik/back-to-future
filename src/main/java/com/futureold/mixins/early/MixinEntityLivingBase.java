@@ -27,7 +27,7 @@ public abstract class MixinEntityLivingBase {
 
     /**
      * Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it); off a happy ghast, on
-     * its top (from any of its places).
+     * its top (from any of its places); off a camel, beside it (AbstractHorse's).
      */
     @Inject(method = "dismountEntity", at = @At("HEAD"), cancellable = true)
     private void futureold$boatDismount(net.minecraft.entity.Entity vehicle, CallbackInfo ci) {
@@ -37,6 +37,10 @@ public abstract class MixinEntityLivingBase {
         EntityLivingBase self = (EntityLivingBase) (Object) this;
         if (vehicle instanceof com.futureold.entity.EntityModBoat) {
             double[] at = ((com.futureold.entity.EntityModBoat) vehicle).dismountLocation(self);
+            self.setPositionAndUpdate(at[0], at[1], at[2]);
+            ci.cancel();
+        } else if (vehicle instanceof com.futureold.entity.EntityCamel) {
+            double[] at = ((com.futureold.entity.EntityCamel) vehicle).dismountLocation(self);
             self.setPositionAndUpdate(at[0], at[1], at[2]);
             ci.cancel();
         } else if (vehicle instanceof com.futureold.entity.EntityHappyGhast) {

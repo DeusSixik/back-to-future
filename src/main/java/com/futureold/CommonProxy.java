@@ -141,6 +141,11 @@ public class CommonProxy {
         return null;
     }
 
+    /** A camel's inventory screen (client). */
+    public Object camelGui(net.minecraft.entity.player.EntityPlayer player, com.futureold.entity.EntityCamel camel) {
+        return null;
+    }
+
     /** 26.3's dolphin particle (SuspendedTownParticle's DolphinSpeedProvider; client). */
     public void dolphinSpeed(World world, double x, double y, double z) {}
 

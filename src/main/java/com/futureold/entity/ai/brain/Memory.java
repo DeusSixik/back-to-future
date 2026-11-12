@@ -55,6 +55,7 @@ public final class Memory<T> {
     public static final Memory<Integer> TEMPTATION_COOLDOWN_TICKS = new Memory<>(
         "temptation_cooldown_ticks",
         Codec.INT);
+    public static final Memory<Integer> GAZE_COOLDOWN_TICKS = new Memory<>("gaze_cooldown_ticks", Codec.INT);
     public static final Memory<Integer> LONG_JUMP_COOLDOWN_TICKS = new Memory<>("long_jump_cooling_down", Codec.INT);
     public static final Memory<Boolean> LONG_JUMP_MID_JUMP = new Memory<>("long_jump_mid_jump", Codec.NONE);
     public static final Memory<Boolean> IS_IN_WATER = new Memory<>("is_in_water", Codec.UNIT);

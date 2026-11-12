@@ -717,10 +717,10 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
      * sideways), its head kept within its turn of it; a player looks at most 105 degrees aside (clampRotation).
      */
     /**
-     * EntityTypes' ridingOffset of the kinds 1.7.10 has (a baby's half): zombies and skeletons -0.7, a wither
-     * skeleton -0.875, a phantom -0.125; others 0.
+     * EntityTypes' ridingOffset of the kinds 1.7.10 has (a baby's half): zombies and skeletons -0.7 (the husk and
+     * the parched too; a baby husk's own 0.1875), a wither skeleton -0.875, a phantom -0.125; others 0.
      */
-    static double ridingOffset(Entity e) {
+    public static double ridingOffset(Entity e) {
         double r = 0.0D;
         if (e instanceof net.minecraft.entity.monster.EntityZombie) {
             r = -0.7D;
@@ -728,6 +728,12 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             r = ((net.minecraft.entity.monster.EntitySkeleton) e).getSkeletonType() == 1 ? -0.875D : -0.7D;
         } else if (e instanceof EntityPhantom) {
             r = -0.125D;
+        } else if (e instanceof EntityHusk && ((EntityHusk) e).isChild()) {
+            // Husk.BABY_DIMENSIONS: its own vehicle attachment, 0.1875
+            return -0.1875D;
+        } else if (e instanceof EntityModZombie || e instanceof EntityModSkeleton) {
+            // 26.3's husk and parched
+            r = -0.7D;
         }
         if (e instanceof EntityLivingBase && ((EntityLivingBase) e).isChild()) {
             r *= 0.5D;

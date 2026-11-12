@@ -111,11 +111,35 @@ public final class Goals {
         return best;
     }
 
-    /** Mob.isWithinMeleeAttackRange: its box grown by about 0.83 sideways meets the target's. */
+    /**
+     * Mob.isWithinMeleeAttackRange: its box grown by about 0.83 sideways meets the target's; riding, its box takes in
+     * its mount's sideways (getAttackBoundingBox).
+     */
     public static boolean isWithinMeleeAttackRange(EntityCreature mob, EntityLivingBase target) {
         double reach = Math.sqrt(2.04F) - 0.6F;
-        return mob.boundingBox.expand(reach, 0.0D, reach)
+        return attackBoundingBox(mob).expand(reach, 0.0D, reach)
             .intersectsWith(target.boundingBox);
+    }
+
+    /** Mob.getAttackBoundingBox: its box, as wide as its mount's too while it rides. */
+    public static net.minecraft.util.AxisAlignedBB attackBoundingBox(EntityCreature mob) {
+        net.minecraft.entity.Entity vehicle = mob.ridingEntity;
+        if (vehicle instanceof com.futureold.entity.EntityBoatSeat
+            && ((com.futureold.entity.EntityBoatSeat) vehicle).vehicle() != null) {
+            vehicle = ((com.futureold.entity.EntityBoatSeat) vehicle).vehicle();
+        }
+        net.minecraft.util.AxisAlignedBB own = mob.boundingBox;
+        if (vehicle == null) {
+            return own;
+        }
+        net.minecraft.util.AxisAlignedBB mount = vehicle.boundingBox;
+        return net.minecraft.util.AxisAlignedBB.getBoundingBox(
+            Math.min(own.minX, mount.minX),
+            own.minY,
+            Math.min(own.minZ, mount.minZ),
+            Math.max(own.maxX, mount.maxX),
+            own.maxY,
+            Math.max(own.maxZ, mount.maxZ));
     }
 
     // ------------------------------------------------------------------ goals

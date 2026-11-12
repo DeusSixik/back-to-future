@@ -460,6 +460,56 @@ public final class Behaviors {
             });
     }
 
+    /**
+     * RandomLookAround: with nothing to look at and its gaze not cooling down, it looks a random way within the yaw of
+     * its turn, at a pitch between both, then not again for a time of the interval's (min to max ticks).
+     */
+    public static class RandomLookAround<E extends EntityCreature> extends Behavior<E> {
+
+        private final int minInterval;
+        private final int maxInterval;
+        private final float maxYaw;
+        private final float minPitch;
+        private final float pitchRange;
+
+        public RandomLookAround(int minInterval, int maxInterval, float maxYaw, float minPitch, float maxPitch) {
+            super(mem(Memory.LOOK_TARGET, ABSENT, Memory.GAZE_COOLDOWN_TICKS, ABSENT));
+            if (minPitch > maxPitch) {
+                throw new IllegalArgumentException(
+                    "Minimum pitch is larger than maximum pitch! " + minPitch + " > " + maxPitch);
+            }
+            this.minInterval = minInterval;
+            this.maxInterval = maxInterval;
+            this.maxYaw = maxYaw;
+            this.minPitch = minPitch;
+            this.pitchRange = maxPitch - minPitch;
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            Random random = body.getRNG();
+            float pitch = MathHelper.clamp_float(random.nextFloat() * this.pitchRange + this.minPitch, -90.0F, 90.0F);
+            float rotation = MathHelper
+                .wrapAngleTo180_float(body.rotationYaw + 2.0F * random.nextFloat() * this.maxYaw - this.maxYaw);
+            // Vec3.directionFromRotation
+            float x = pitch * (float) (Math.PI / 180.0D);
+            float y = -rotation * (float) (Math.PI / 180.0D);
+            float yc = MathHelper.cos(y);
+            float ys = MathHelper.sin(y);
+            float xc = MathHelper.cos(x);
+            float xs = MathHelper.sin(x);
+            Brain<?> brain = Brain.of(body);
+            brain.setMemory(
+                Memory.LOOK_TARGET,
+                new PositionTracker.BlockPosTracker(
+                    Vec3.createVectorHelper(
+                        body.posX + ys * xc,
+                        body.posY + body.getEyeHeight() - xs,
+                        body.posZ + yc * xc)));
+            brain.setMemory(Memory.GAZE_COOLDOWN_TICKS, sample(random, this.minInterval, this.maxInterval));
+        }
+    }
+
     /** Players (EntityTypes.PLAYER). */
     public static final Predicate<EntityLivingBase> PLAYER = e -> e instanceof EntityPlayer;
 

@@ -20,6 +20,14 @@ public interface AiMob {
         return 75;
     }
 
+    /**
+     * The passenger steering it (Mob.getControllingPassenger); a mob that gives it steers it with its goals
+     * ({@link MobAi#updateControlledVehicle}). None by default: 26.3's mobs of the port that riders steer say so.
+     */
+    default net.minecraft.entity.EntityLivingBase getControllingPassenger() {
+        return null;
+    }
+
     /** Mob.getHeadRotSpeed. */
     default int getHeadRotSpeed() {
         return 10;

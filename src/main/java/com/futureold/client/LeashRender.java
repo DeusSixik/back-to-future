@@ -122,6 +122,11 @@ public final class LeashRender {
             : quadOffsets(width, height, 0.04D, 0.52D, 0.23D, 0.87D);
     }
 
+    /** Camel.getQuadLeashOffsets (its size by its pose and age). */
+    private static double[][] camelQuadOffsets(com.futureold.entity.EntityCamel c) {
+        return quadOffsets(c.width, c.height, 0.02D, 0.48D, 0.25D, 0.82D);
+    }
+
     /** HappyGhast.getQuadLeashHolderOffsets. */
     private static double[][] ghastHolderOffsets(com.futureold.entity.EntityHappyGhast g) {
         return quadOffsets(g.width, g.height, -0.03125D, 0.4375D, 0.46875D, 0.03125D);
@@ -158,9 +163,11 @@ public final class LeashRender {
         if (holder == null) {
             return;
         }
-        if (holder instanceof com.futureold.entity.EntityHappyGhast && e instanceof EntityHorse) {
+        if (holder instanceof com.futureold.entity.EntityHappyGhast
+            && (e instanceof EntityHorse || e instanceof com.futureold.entity.EntityCamel)) {
             com.futureold.entity.EntityHappyGhast g = (com.futureold.entity.EntityHappyGhast) holder;
-            double[][] mine = horseQuadOffsets((EntityHorse) e);
+            double[][] mine = e instanceof EntityHorse ? horseQuadOffsets((EntityHorse) e)
+                : camelQuadOffsets((com.futureold.entity.EntityCamel) e);
             double[][] its = ghastHolderOffsets(g);
             double a = lerp(partial, e.prevRenderYawOffset, e.renderYawOffset) * Math.PI / 180.0D;
             double ga = lerp(partial, g.prevRenderYawOffset, g.renderYawOffset) * Math.PI / 180.0D;
@@ -179,7 +186,9 @@ public final class LeashRender {
             }
             return;
         }
-        double[] off = leashOffset(e);
+        double[] off = e instanceof com.futureold.entity.EntityCamel
+            ? ((com.futureold.entity.EntityCamel) e).leashOffset(partial)
+            : leashOffset(e);
         double a = lerp(partial, e.prevRenderYawOffset, e.renderYawOffset) * Math.PI / 180.0D;
         double ox = -off[1] * Math.sin(a);
         double oy = off[0];

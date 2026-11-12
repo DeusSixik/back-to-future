@@ -36,6 +36,12 @@ public final class Guis implements IGuiHandler {
                     (com.futureold.entity.EntityModNautilus) e)
                 : null;
         }
+        if (id == com.futureold.entity.EntityCamel.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e instanceof com.futureold.entity.EntityCamel
+                ? new com.futureold.entity.ContainerCamel(player.inventory, (com.futureold.entity.EntityCamel) e)
+                : null;
+        }
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return new BlockShulkerBox.ContainerBox(player.inventory, (BlockShulkerBox.Tile) te);
@@ -75,6 +81,12 @@ public final class Guis implements IGuiHandler {
             net.minecraft.entity.Entity e = world.getEntityByID(x);
             return e instanceof com.futureold.entity.EntityModNautilus
                 ? FutureOld.proxy.nautilusGui(player, (com.futureold.entity.EntityModNautilus) e)
+                : null;
+        }
+        if (id == com.futureold.entity.EntityCamel.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e instanceof com.futureold.entity.EntityCamel
+                ? FutureOld.proxy.camelGui(player, (com.futureold.entity.EntityCamel) e)
                 : null;
         }
         TileEntity te = world.getTileEntity(x, y, z);

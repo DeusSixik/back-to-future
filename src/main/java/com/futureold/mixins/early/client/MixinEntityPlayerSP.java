@@ -61,7 +61,7 @@ public abstract class MixinEntityPlayerSP {
     }
 
     /**
-     * A saddled nautilus is ridden with 1.7.10's horse jump bar (26.3's PlayerRideableJumping): its charge, shown in
+     * A saddled nautilus and camel are ridden with 1.7.10's horse jump bar (26.3's PlayerRideableJumping): its charge, shown in
      * place of the experience bar, is sent on letting go (action 6: the dash, MixinNetHandlerPlayServer).
      */
     @Inject(method = "isRidingHorse", at = @At("HEAD"), cancellable = true)
@@ -70,6 +70,12 @@ public abstract class MixinEntityPlayerSP {
         net.minecraft.entity.Entity vehicle = ((EntityPlayerSP) (Object) this).ridingEntity;
         if (vehicle instanceof com.futureold.entity.EntityModNautilus
             && ((com.futureold.entity.EntityModNautilus) vehicle).canJump()) {
+            cir.setReturnValue(true);
+        }
+        // a camel this player steers (getControlledVehicle), able to dash
+        if (vehicle instanceof com.futureold.entity.EntityCamel
+            && ((com.futureold.entity.EntityCamel) vehicle).getControllingPassenger() == (Object) this
+            && ((com.futureold.entity.EntityCamel) vehicle).canJump()) {
             cir.setReturnValue(true);
         }
     }

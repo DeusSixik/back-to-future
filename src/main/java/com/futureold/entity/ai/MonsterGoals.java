@@ -773,8 +773,18 @@ public final class MonsterGoals {
                 return;
             }
             double targetDistSqr = m.getDistanceSq(target.posX, target.boundingBox.minY, target.posZ);
-            // Mob.chargeSpeedModifier: 1 (camels have their own; none here)
-            float speedModifier = 1.0F;
+            // the root vehicle's Mob.chargeSpeedModifier (1; a camel husk's 4), a seat standing for its vehicle
+            net.minecraft.entity.Entity mount = m;
+            while (mount.ridingEntity != null) {
+                mount = mount.ridingEntity;
+                if (mount instanceof com.futureold.entity.EntityBoatSeat
+                    && ((com.futureold.entity.EntityBoatSeat) mount).vehicle() != null) {
+                    mount = ((com.futureold.entity.EntityBoatSeat) mount).vehicle();
+                }
+            }
+            float speedModifier = mount instanceof com.futureold.entity.EntityCamel
+                ? ((com.futureold.entity.EntityCamel) mount).chargeSpeedModifier()
+                : 1.0F;
             int mountDistance = m.ridingEntity != null ? 2 : 0;
             m.faceEntity(target, 30.0F, 30.0F);
             this.ai.lookControl.setLookAt(target, 30.0F, 30.0F);

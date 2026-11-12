@@ -27,10 +27,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * conversion sound); a baby's eyes are at 0.825. Its sounds are its own, its texture 26.3's (adults drawn 1.0625 times
  * as large: client/RenderModZombie). It drops rotten flesh (0 to 2, looting adding), and killed by a player, by 2.5%
  * (looting I 3.5%, +1% a level) an iron ingot, a carrot or a potato (baked if it burned or the weapon has fire aspect).
- *
- * <p>
- * 26.3's camel husk (not in the mod) is left out: no husk spawns on one with a spear and a parched behind it (10% of
- * natural spawns), and none drops a rabbit's foot (only while riding one).
+ * Riding a camel husk it drops 0 to 1 rabbit's foot (looting adding). One in 10 natural spawns (the first of its pack
+ * that tries, where a camel husk fits) rides a camel husk with an iron spear, a parched behind it.
  */
 public class EntityHusk extends EntityModZombie {
 
@@ -84,13 +82,62 @@ public class EntityHusk extends EntityModZombie {
         return result;
     }
 
-    /** finalizeSpawn: the zombie's, then its own roll for picking up items (not when converted). */
+    /** Husk.HuskGroupData: whether the pack tried its camel husk (any not natural has). */
+    public static class HuskGroupData extends GroupData {
+
+        public boolean triedToSpawnCamelHusk;
+
+        public HuskGroupData(GroupData groupData) {
+            super(groupData.isBaby, groupData.canSpawnJockey);
+        }
+    }
+
+    /**
+     * finalizeSpawn: the zombie's, then its own roll for picking up items (not when converted); the first of a natural
+     * pack where a camel husk fits tries it: one in 10 takes an iron spear and rides a new camel husk (off a chicken it
+     * was put on), a new parched behind it.
+     */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         groupData = super.onSpawnWithEgg(groupData);
         float difficultyModifier = Monsters.specialMultiplier(this.worldObj, this.posX, this.posZ);
         if (this.spawnReason != SpawnReason.CONVERSION) {
             setCanPickUpLoot(this.rand.nextFloat() < 0.55F * difficultyModifier);
+        }
+        if (groupData instanceof GroupData) {
+            boolean tried = groupData instanceof HuskGroupData && ((HuskGroupData) groupData).triedToSpawnCamelHusk;
+            HuskGroupData husk = new HuskGroupData((GroupData) groupData);
+            husk.triedToSpawnCamelHusk = tried || !this.spawnedNaturally || this.spawnReason != SpawnReason.NATURAL;
+            groupData = husk;
+        }
+        if (groupData instanceof HuskGroupData && !((HuskGroupData) groupData).triedToSpawnCamelHusk) {
+            HuskGroupData huskGroupData = (HuskGroupData) groupData;
+            double w = 1.7D / 2.0D;
+            double x = Math.floor(this.posX) + 0.5D;
+            double y = Math.floor(this.posY);
+            double z = Math.floor(this.posZ) + 0.5D;
+            net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB
+                .getBoundingBox(x - w, y, z - w, x + w, y + 2.375D, z + w);
+            if (this.worldObj.func_147461_a(box)
+                .isEmpty() && this.worldObj.checkNoEntityCollision(box)) {
+                huskGroupData.triedToSpawnCamelHusk = true;
+                if (this.rand.nextFloat() < 0.1F) {
+                    setCurrentItemOrArmor(0, com.futureold.item.ModItems.stack("iron_spear", 1));
+                    EntityCamelHusk camelHusk = new EntityCamelHusk(this.worldObj);
+                    camelHusk.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
+                    camelHusk.onSpawnWithEgg(null);
+                    if (this.ridingEntity != null) {
+                        mountEntity(null);
+                    }
+                    this.worldObj.spawnEntityInWorld(camelHusk);
+                    camelHusk.addPassenger(this);
+                    EntityParched parched = new EntityParched(this.worldObj);
+                    parched.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
+                    parched.onSpawnWithEgg(null);
+                    this.worldObj.spawnEntityInWorld(parched);
+                    camelHusk.addPassenger(parched);
+                }
+            }
         }
         return groupData;
     }
@@ -103,13 +150,19 @@ public class EntityHusk extends EntityModZombie {
         super.onDeath(source);
     }
 
-    /** loot_table/entities/husk. */
+    /** loot_table/entities/husk: riding a camel husk, also 0 to 1 rabbit's foot (looting adding). */
     @Override
     protected void dropFewItems(boolean recentlyHit, int looting) {
         Random r = this.rand;
         int flesh = r.nextInt(3) + Math.round(looting * r.nextFloat());
         if (flesh > 0) {
             dropItem(Items.rotten_flesh, flesh);
+        }
+        if (this.ridingEntity instanceof EntityCamelHusk) {
+            int feet = r.nextInt(2) + Math.round(looting * r.nextFloat());
+            if (feet > 0) {
+                entityDropItem(com.futureold.item.ModItems.stack("rabbit_foot", feet), 0.0F);
+            }
         }
         float chance = looting > 0 ? 0.035F + 0.01F * (looting - 1) : 0.025F;
         if (recentlyHit && r.nextFloat() < chance) {

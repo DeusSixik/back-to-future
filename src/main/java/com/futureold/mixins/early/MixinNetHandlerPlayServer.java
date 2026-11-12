@@ -15,8 +15,8 @@ import com.futureold.entity.Elytra;
 
 /**
  * A player gliding on elytra is not kicked for flying (26.3 skips the check while fall flying); the inventory key on a
- * llama or a nautilus (action 7) opens its inventory, as 1.7.10's does a horse's; the jump bar let go on a nautilus
- * (action 6, its charge) is its dash.
+ * llama, a nautilus or a camel (action 7) opens its inventory, as 1.7.10's does a horse's; the jump bar let go on a
+ * nautilus or a camel (action 6, its charge) is its dash.
  */
 @Mixin(NetHandlerPlayServer.class)
 public abstract class MixinNetHandlerPlayServer {
@@ -70,6 +70,18 @@ public abstract class MixinNetHandlerPlayServer {
             && this.playerEntity.ridingEntity instanceof com.futureold.entity.EntityModNautilus) {
             ((com.futureold.entity.EntityModNautilus) this.playerEntity.ridingEntity)
                 .openCustomInventoryScreen(this.playerEntity);
+        }
+        // a camel's, from either of its places
+        net.minecraft.entity.Entity vehicle = this.playerEntity.ridingEntity;
+        if (vehicle instanceof com.futureold.entity.EntityBoatSeat) {
+            vehicle = ((com.futureold.entity.EntityBoatSeat) vehicle).vehicle();
+        }
+        if (packet.func_149513_d() == 7 && vehicle instanceof com.futureold.entity.EntityCamel) {
+            ((com.futureold.entity.EntityCamel) vehicle).openCustomInventoryScreen(this.playerEntity);
+        }
+        if (packet.func_149513_d() == 6 && vehicle instanceof com.futureold.entity.EntityCamel
+            && ((com.futureold.entity.EntityCamel) vehicle).getControllingPassenger() == this.playerEntity) {
+            ((com.futureold.entity.EntityCamel) vehicle).onRiderJump(packet.func_149512_e());
         }
         // the rider let go of the jump bar (MixinEntityPlayerSP): a nautilus's dash
         if (packet.func_149513_d() == 6

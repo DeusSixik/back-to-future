@@ -36,6 +36,12 @@ public final class MobAi {
     public boolean jumping;
     private DamageSource lastDamageSource;
     private long lastDamageStamp;
+    /**
+     * Its own navigation and move control while it rides a mob it controls: then {@link #navigation} and
+     * {@link #moveControl} are the vehicle's (Mob.getNavigation, getMoveControl), its goals steering the vehicle.
+     */
+    private PathNavigation ownNavigation;
+    private MoveControl ownMoveControl;
 
     public MobAi(AiMob owner) {
         this.owner = owner;
@@ -113,8 +119,42 @@ public final class MobAi {
             target instanceof EntityPlayer && ((EntityPlayer) target).capabilities.disableDamage ? null : target);
     }
 
+    /**
+     * Entity.getControlledVehicle of a mob of the port: the one it rides, when that is a mob of the port whose
+     * controlling passenger it is (AiMob.getControllingPassenger).
+     */
+    public MobAi controlledVehicle() {
+        net.minecraft.entity.Entity v = this.mob.ridingEntity;
+        if (v instanceof AiMob && ((AiMob) v).getControllingPassenger() == this.mob) {
+            return ((AiMob) v).ai();
+        }
+        return null;
+    }
+
+    /**
+     * Mob.getNavigation and getMoveControl: while it controls a vehicle of the port, its goals use the vehicle's (the
+     * vehicle ticks them); its own are back once it gets off.
+     */
+    public void updateControlledVehicle() {
+        MobAi vehicle = controlledVehicle();
+        if (vehicle != null) {
+            if (this.ownNavigation == null) {
+                this.ownNavigation = this.navigation;
+                this.ownMoveControl = this.moveControl;
+            }
+            this.navigation = vehicle.navigation;
+            this.moveControl = vehicle.moveControl;
+        } else if (this.ownNavigation != null) {
+            this.navigation = this.ownNavigation;
+            this.moveControl = this.ownMoveControl;
+            this.ownNavigation = null;
+            this.ownMoveControl = null;
+        }
+    }
+
     /** Mob.serverAiStep, with the mob's customServerAiStep where 26.3 calls it. */
     public void serverAiStep(Runnable customServerAiStep) {
+        updateControlledVehicle();
         boolean noController = !(this.mob.riddenByEntity instanceof EntityLiving);
         this.goalSelector.setControlFlag(Goal.MOVE, noController);
         this.goalSelector.setControlFlag(Goal.JUMP, noController);
@@ -129,9 +169,10 @@ public final class MobAi {
             this.targetSelector.tick();
             this.goalSelector.tick();
         }
-        this.navigation.tick();
+        // its own navigation and move control (Mob's fields; a vehicle it controls ticks its own)
+        (this.ownNavigation != null ? this.ownNavigation : this.navigation).tick();
         customServerAiStep.run();
-        this.moveControl.tick();
+        (this.ownMoveControl != null ? this.ownMoveControl : this.moveControl).tick();
         this.lookControl.tick();
         this.jumpControl.tick();
     }

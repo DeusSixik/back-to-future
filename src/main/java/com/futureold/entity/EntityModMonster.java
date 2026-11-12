@@ -196,6 +196,9 @@ public abstract class EntityModMonster extends EntityMob
         return true;
     }
 
+    /** Whether it is being spawned naturally (SpawnerAnimals' CheckSpawn came first: EntitySpawnReason.NATURAL). */
+    protected boolean spawnedNaturally;
+
     /** Natural spawns (SpawnerAnimals' CheckSpawn) of a surface monster need the sky as well. */
     public static final class SpawnRules {
 
@@ -206,6 +209,8 @@ public abstract class EntityModMonster extends EntityMob
                 if (m.needsSkyToSpawn() && !Monsters.seesSky(m)) {
                     event.setResult(Event.Result.DENY);
                 }
+                // EntitySpawnReason.NATURAL: only SpawnerAnimals asks this
+                m.spawnedNaturally = true;
             }
         }
     }

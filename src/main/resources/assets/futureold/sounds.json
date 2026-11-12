@@ -10291,6 +10291,22 @@
    }
   ]
  },
+ "entity.horse.land": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/land"
+  ]
+ },
+ "entity.baby_horse.land": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/land",
+    "volume": 0.5,
+    "pitch": 0.75
+   }
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -13333,6 +13349,356 @@
    {
     "name": "mob/breeze/wind_burst3",
     "pitch": 1.2
+   }
+  ]
+ },
+ "entity.camel.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/ambient1",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/ambient2",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/ambient3",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/ambient4",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/ambient5",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/ambient6",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/ambient7",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/ambient8",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.camel.dash": {
+  "category": "player",
+  "sounds": [
+   "mob/camel/dash1",
+   "mob/camel/dash2",
+   "mob/camel/dash3",
+   "mob/camel/dash4",
+   "mob/camel/dash5",
+   "mob/camel/dash6"
+  ]
+ },
+ "entity.camel.dash_ready": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/dash_ready1",
+    "volume": 0.25
+   }
+  ]
+ },
+ "entity.camel.death": {
+  "category": "player",
+  "sounds": [
+   "mob/camel/death1",
+   "mob/camel/death2"
+  ]
+ },
+ "entity.camel.eat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/eat1",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/camel/eat2",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/camel/eat3",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/camel/eat4",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/camel/eat5",
+    "volume": 0.2
+   }
+  ]
+ },
+ "entity.camel.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/camel/hurt1",
+   "mob/camel/hurt2",
+   "mob/camel/hurt3",
+   "mob/camel/hurt4"
+  ]
+ },
+ "entity.camel.saddle": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/leather",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.camel.sit": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/sit1",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/sit2",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/sit3",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/sit4",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.camel.stand": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/stand1",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/stand2",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/stand3",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/stand4",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel/stand5",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.camel.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/step5",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/camel/step6",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.camel.step_sand": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel/step_sand1",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/step_sand2",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/step_sand3",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/step_sand4",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/step_sand5",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/camel/step_sand6",
+    "volume": 0.45
+   }
+  ]
+ },
+ "entity.camel_husk.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/ambient1",
+   "mob/camel_husk/ambient2",
+   "mob/camel_husk/ambient3",
+   "mob/camel_husk/ambient4",
+   "mob/camel_husk/ambient5",
+   "mob/camel_husk/ambient6",
+   "mob/camel_husk/ambient7",
+   "mob/camel_husk/ambient8"
+  ]
+ },
+ "entity.camel_husk.dash": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/dash1",
+   "mob/camel_husk/dash2",
+   "mob/camel_husk/dash3",
+   "mob/camel_husk/dash4",
+   "mob/camel_husk/dash5",
+   "mob/camel_husk/dash6"
+  ]
+ },
+ "entity.camel_husk.dash_ready": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/dash_ready"
+  ]
+ },
+ "entity.camel_husk.death": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/death1",
+   "mob/camel_husk/death2"
+  ]
+ },
+ "entity.camel_husk.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/eat1",
+   "mob/camel_husk/eat2",
+   "mob/camel_husk/eat3",
+   "mob/camel_husk/eat4",
+   "mob/camel_husk/eat5"
+  ]
+ },
+ "entity.camel_husk.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/hurt1",
+   "mob/camel_husk/hurt2",
+   "mob/camel_husk/hurt3",
+   "mob/camel_husk/hurt4"
+  ]
+ },
+ "entity.camel_husk.saddle": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/leather"
+  ]
+ },
+ "entity.camel_husk.sit": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/sit1",
+   "mob/camel_husk/sit2",
+   "mob/camel_husk/sit3",
+   "mob/camel_husk/sit4"
+  ]
+ },
+ "entity.camel_husk.stand": {
+  "category": "player",
+  "sounds": [
+   "mob/camel_husk/stand1",
+   "mob/camel_husk/stand2",
+   "mob/camel_husk/stand3",
+   "mob/camel_husk/stand4",
+   "mob/camel_husk/stand5"
+  ]
+ },
+ "entity.camel_husk.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel_husk/step1",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step2",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step3",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step4",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step5",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step6",
+    "volume": 0.3
+   }
+  ]
+ },
+ "entity.camel_husk.step_sand": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel_husk/step_sand1",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step_sand2",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step_sand3",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step_sand4",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step_sand5",
+    "volume": 0.3
+   },
+   {
+    "name": "mob/camel_husk/step_sand6",
+    "volume": 0.3
    }
   ]
  },

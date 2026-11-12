@@ -160,6 +160,8 @@ public class FutureOld {
         com.futureold.entity.EntityWindCharge.register(this);
         com.futureold.entity.EntityBreezeWindCharge.register(this);
         com.futureold.entity.EntityBreeze.register(this);
+        com.futureold.entity.EntityCamel.register(this);
+        com.futureold.entity.EntityCamelHusk.register(this);
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
         MinecraftForge.EVENT_BUS.register(windCharges);
         FMLCommonHandler.instance()
@@ -258,6 +260,7 @@ public class FutureOld {
         com.futureold.item.Fireworks.register();
         com.futureold.entity.EntityLlama.registerDispensing();
         com.futureold.entity.EntityModNautilus.registerDispensing();
+        com.futureold.entity.EntityCamel.registerDispensing();
         com.futureold.entity.EntityHappyGhast.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
         com.futureold.item.ItemWindCharge
@@ -280,6 +283,7 @@ public class FutureOld {
         com.futureold.entity.EntityRabbit.addSpawns();
         com.futureold.entity.EntityFrog.addSpawns();
         com.futureold.entity.EntityLlama.addSpawns();
+        com.futureold.entity.EntityCamel.addSpawns();
         com.futureold.entity.EntityNautilus.addSpawns();
         com.futureold.entity.EntityDolphin.addSpawns();
         com.futureold.entity.EntityHoglin.addSpawns();

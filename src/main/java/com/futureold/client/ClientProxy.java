@@ -200,6 +200,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object camelGui(net.minecraft.entity.player.EntityPlayer player, com.futureold.entity.EntityCamel camel) {
+        return new CamelGui(player.inventory, camel);
+    }
+
+    @Override
     public void dolphinSpeed(World world, double x, double y, double z) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
             .addEffect(new DolphinSpeedParticle(world, x, y, z));
@@ -495,6 +500,9 @@ public class ClientProxy extends CommonProxy {
                 "textures/entity/skeleton/parched.png",
                 null,
                 1.0F));
+        RenderCamel camel = new RenderCamel();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);

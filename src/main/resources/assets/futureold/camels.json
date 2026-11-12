@@ -1,0 +1,56 @@
+{
+ "food": [
+  "minecraft:cactus:*"
+ ],
+ "husk_food": [
+  "futureold:material:29"
+ ],
+ "spawnable_on": [
+  "futureold:suspicious_sand:0",
+  "minecraft:sand:0",
+  "minecraft:sand:1"
+ ],
+ "sand_step": [
+  "futureold:falling_0:0",
+  "futureold:falling_0:1",
+  "futureold:falling_0:10",
+  "futureold:falling_0:11",
+  "futureold:falling_0:12",
+  "futureold:falling_0:13",
+  "futureold:falling_0:14",
+  "futureold:falling_0:15",
+  "futureold:falling_0:2",
+  "futureold:falling_0:3",
+  "futureold:falling_0:4",
+  "futureold:falling_0:5",
+  "futureold:falling_0:6",
+  "futureold:falling_0:7",
+  "futureold:falling_0:8",
+  "futureold:falling_0:9",
+  "futureold:suspicious_sand:0",
+  "minecraft:sand:0",
+  "minecraft:sand:1"
+ ],
+ "spawns": {
+  "2": [
+   1,
+   1,
+   1
+  ],
+  "17": [
+   1,
+   1,
+   1
+  ],
+  "130": [
+   1,
+   1,
+   1
+  ],
+  "145": [
+   1,
+   1,
+   1
+  ]
+ }
+}

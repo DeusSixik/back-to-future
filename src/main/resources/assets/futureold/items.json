@@ -746,6 +746,26 @@
    ]
   },
   {
+   "name": "camel_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "camel_spawn_egg",
+     "tex": "camel_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "camel_husk_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "camel_husk_spawn_egg",
+     "tex": "camel_husk_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
