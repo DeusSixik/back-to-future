@@ -167,6 +167,7 @@ public class FutureOld {
         com.futureold.entity.EntityDrowned.register(this);
         com.futureold.entity.EntityPiglin.register(this);
         com.futureold.entity.EntityPiglinBrute.register(this);
+        com.futureold.entity.EntityGoat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();

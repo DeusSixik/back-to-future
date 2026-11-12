@@ -130,6 +130,14 @@ public final class CreativeOrder {
                                 .getSubItems(tipped.getItem(), CreativeTabs.tabCombat, add);
                         }
                         break;
+                    case "@goat_horns":
+                        // 26.3's generateInstrumentTypes: a goat horn of each instrument (ItemGoatHorn)
+                        ItemStack horn = ModItems.stack("goat_horn", 1);
+                        if (horn != null) {
+                            horn.getItem()
+                                .getSubItems(horn.getItem(), CreativeTabs.tabTools, add);
+                        }
+                        break;
                     case "@fireworks":
                         add.addAll(Fireworks.allDurations());
                         // 26.3 lists no rocket without a flight

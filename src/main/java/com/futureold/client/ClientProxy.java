@@ -578,6 +578,7 @@ public class ClientProxy extends CommonProxy {
                 1.0F));
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGoat.class, new RenderGoat());
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);
@@ -635,6 +636,10 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("brush", 1)
                 .getItem(),
             new ArchaeologyRender.Brush());
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("goat_horn", 1)
+                .getItem(),
+            new GoatHornRender());
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);

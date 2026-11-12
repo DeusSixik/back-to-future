@@ -19,7 +19,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
@@ -30,6 +29,7 @@ import com.futureold.compat.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityFallingSpike;
+import com.futureold.entity.FallDamage;
 import com.futureold.item.ModItems;
 
 import cpw.mods.fml.relauncher.Side;
@@ -964,11 +964,14 @@ public final class CaveBlocks {
             }
         }
 
-        /** Falling on the tip of a stalagmite: as 26.3, the fall counts 2.5 blocks more and twice. */
+        /**
+         * Falling on the tip of a stalagmite: as 26.3, the fall counts 2.5 blocks more and twice (the entity's
+         * calculateFallDamage: {@link FallDamage}).
+         */
         @Override
         public void onFallenUpon(World world, int x, int y, int z, Entity e, float distance) {
             if (world.getBlockMetadata(x, y, z) == TIP && e instanceof EntityLivingBase) {
-                int damage = MathHelper.ceiling_float_int((distance + 2.5F - 3.0F) * 2.0F);
+                int damage = FallDamage.calculate(e, distance + 2.5F, 2.0F);
                 e.fallDistance = 0.0F;
                 if (damage > 0) {
                     e.attackEntityFrom(BlockEvents.STALAGMITE, damage);

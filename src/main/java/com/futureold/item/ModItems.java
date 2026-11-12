@@ -148,6 +148,9 @@ public final class ModItems {
                 case "wind_charge":
                     item = new ItemWindCharge();
                     break;
+                case "goat_horn":
+                    item = new ItemGoatHorn();
+                    break;
                 case "shield":
                     item = new ItemShield();
                     break;

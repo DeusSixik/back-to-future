@@ -18,7 +18,6 @@ import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityBoat;
@@ -46,7 +45,6 @@ import com.futureold.block.BlockCandle;
 import com.futureold.block.BlockModButton;
 import com.futureold.block.Vibrations;
 import com.futureold.compat.Height;
-import com.futureold.mixins.early.AccessorEntityLivingBase;
 import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -396,27 +394,10 @@ public final class WindCharges {
      * (LivingEntity.resolveMobResponsibleForDamage): what they had is put back. Whether it was hurt.
      */
     public static boolean hurt(Entity target, Entity charge, Entity owner, float damage) {
-        boolean noAnger = target instanceof EntityLivingBase && EntityTags.is(target, "no_anger_from_wind_charge");
-        EntityLivingBase revenge = null;
-        int revengeTimer = 0;
-        Entity creatureTarget = null;
-        if (noAnger) {
-            revenge = ((EntityLivingBase) target).getAITarget();
-            revengeTimer = ((AccessorEntityLivingBase) target).futureold$revengeTimer();
-            if (target instanceof EntityCreature) {
-                creatureTarget = ((EntityCreature) target).getEntityToAttack();
-            }
+        if (target instanceof EntityLivingBase && EntityTags.is(target, "no_anger_from_wind_charge")) {
+            return NoAnger.hurt(target, damage(charge, owner), scaled(target, owner, damage));
         }
-        boolean hurt = target.attackEntityFrom(damage(charge, owner), scaled(target, owner, damage));
-        if (noAnger) {
-            AccessorEntityLivingBase a = (AccessorEntityLivingBase) target;
-            a.futureold$setRevengeTarget(revenge);
-            a.futureold$setRevengeTimer(revengeTimer);
-            if (target instanceof EntityCreature) {
-                ((EntityCreature) target).setTarget(creatureTarget);
-            }
-        }
-        return hurt;
+        return target.attackEntityFrom(damage(charge, owner), scaled(target, owner, damage));
     }
 
     // ------------------------------------------------------------------ turned back by a breeze

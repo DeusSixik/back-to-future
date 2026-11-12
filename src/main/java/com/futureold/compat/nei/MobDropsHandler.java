@@ -470,8 +470,8 @@ public class MobDropsHandler extends TemplateRecipeHandler {
      * Drops of a death's own code and of the mod's events, each with its condition: the ender dragon's egg (DragonFight),
      * a creeper's disc (EntityCreeper.onDeath and EntityModSkeleton.Drops), the discs of ItemModRecord.Drops, a slime and
      * a magma cube eaten by a frog (EntityFrog.Food), and what mobs wear: a pig's saddle (EntityPig.dropFewItems),
-     * horses' saddle, armor and chest (EntityHorse.dropChestItems), a wolf's armor (WolfArmor), and the mod's mounts'
-     * (their dropEquipment).
+     * horses' saddle, armor and chest (EntityHorse.dropChestItems), a wolf's armor (WolfArmor), the mod's mounts'
+     * (their dropEquipment), and a goat's horns, which its rams break off (EntityGoat.dropHorn).
      */
     private static void specials(Mob m) {
         EntityLiving e = m.entity;
@@ -602,6 +602,15 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                 harnesses[c] = BannerPatterns.COLOR_NAMES[c] + "_harness";
             }
             m.special(oneOf(mods(harnesses)).when("worn"));
+        }
+        if (e instanceof com.futureold.entity.EntityGoat) {
+            // not of its death: a horn broken off by a ram (EntityGoat.dropHorn), its instrument by its UUID
+            int n = com.futureold.entity.EntityGoat.data().instruments.size();
+            ItemStack[] horns = new ItemStack[n];
+            for (int i = 0; i < n; i++) {
+                horns[i] = com.futureold.item.ItemGoatHorn.create(i);
+            }
+            m.special(oneOf(horns).when("goat_horn"));
         }
     }
 

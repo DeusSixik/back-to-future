@@ -117,6 +117,26 @@ public final class Shields {
         return Math.acos(Math.max(-1.0D, Math.min(1.0D, (dx * lookX + dz * lookZ) / len)));
     }
 
+    /**
+     * LivingEntity.applyItemBlocking, asked by code of its own (a goat's ram, for its knockback): the damage a player's
+     * raised shield takes from the source (all of it, facing it), the shield worn by it.
+     */
+    public static float applyItemBlocking(EntityLivingBase target, DamageSource source, float damage) {
+        if (damage <= 0.0F || !(target instanceof EntityPlayer) || target.worldObj.isRemote) {
+            return 0.0F;
+        }
+        EntityPlayer p = (EntityPlayer) target;
+        ItemStack shield = p.getItemInUse();
+        if (shield == null || !(shield.getItem() instanceof ItemShield)
+            || p.getItemInUseDuration() < BLOCK_DELAY
+            || bypasses(source)
+            || angle(p, source) > BLOCK_ANGLE) {
+            return 0.0F;
+        }
+        wear(p, shield, damage);
+        return damage;
+    }
+
     /** ExplosionEvent.Detonate comes right before the explosion's damage. */
     @SubscribeEvent
     public void onDetonate(ExplosionEvent.Detonate event) {
