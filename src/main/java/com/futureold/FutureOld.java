@@ -52,6 +52,7 @@ public class FutureOld {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        ModConfig.load(event.getSuggestedConfigurationFile());
         CreativeOrder.init();
         ModBlocks.TAB = CreativeOrder.modTab();
         ModBlocks.register();
@@ -129,6 +130,10 @@ public class FutureOld {
             false);
         com.futureold.entity.EntityDragonFireball.register(this);
         com.futureold.entity.EntityShulker.register(this);
+        com.futureold.entity.EntityEndermite.register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.DragonFight.Ticker());
         com.futureold.entity.EntityModFirework.register(this);
         com.futureold.item.EnchantmentLunge.register();
         com.futureold.entity.Spears spears = new com.futureold.entity.Spears();

@@ -15,13 +15,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.FutureOld;
+import com.futureold.entity.DragonFight;
 import com.futureold.entity.EntityDragonFireball;
 
 /**
  * DragonStrafePlayerPhase's fireball: 1.7.10's dragon has no phases, so while it flies at a player (its target) within
  * 64 blocks whom it sees, its charge grows by one a tick (else falls), and at 5 with the player within 10 degrees of
  * where it faces it shoots a dragon fireball from its head at them (its sound), then looks for a new target (as 26.3
- * goes back to its holding pattern).
+ * goes back to its holding pattern). A player in creative is no target (26.3's TargetingConditions.forCombat): it
+ * neither flies at nor shoots one. Its death is 26.3's (entity/DragonFight.tickDeath).
  */
 @Mixin(EntityDragon.class)
 public abstract class MixinEntityDragon {
@@ -33,8 +35,48 @@ public abstract class MixinEntityDragon {
     @Shadow
     public EntityDragonPart dragonPartHead;
 
+    @Shadow
+    public double targetX;
+    @Shadow
+    public double targetY;
+    @Shadow
+    public double targetZ;
+
     @Unique
     private int futureold$fireballCharge;
+
+    @Unique
+    private static boolean futureold$untargetable(Entity e) {
+        return e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.disableDamage;
+    }
+
+    /** A player in creative picked: a point about 0, 0 instead (setNewTarget's other way). */
+    @Inject(method = "setNewTarget", at = @At("RETURN"))
+    private void futureold$noCreativeTarget(CallbackInfo ci) {
+        if (!futureold$untargetable(this.target)) {
+            return;
+        }
+        EntityDragon dragon = (EntityDragon) (Object) this;
+        double d;
+        do {
+            this.targetX = dragon.getRNG()
+                .nextFloat() * 120.0F - 60.0F;
+            this.targetY = 70.0F + dragon.getRNG()
+                .nextFloat() * 50.0F;
+            this.targetZ = dragon.getRNG()
+                .nextFloat() * 120.0F - 60.0F;
+            double dx = dragon.posX - this.targetX, dy = dragon.posY - this.targetY, dz = dragon.posZ - this.targetZ;
+            d = dx * dx + dy * dy + dz * dz;
+        } while (d <= 100.0D);
+        this.target = null;
+    }
+
+    /** EnderDragon.tickDeath (entity/DragonFight). */
+    @Inject(method = "onDeathUpdate", at = @At("HEAD"), cancellable = true)
+    private void futureold$death(CallbackInfo ci) {
+        DragonFight.tickDeath((EntityDragon) (Object) this);
+        ci.cancel();
+    }
 
     @Inject(method = "onLivingUpdate", at = @At("TAIL"))
     private void futureold$strafe(CallbackInfo ci) {
@@ -42,7 +84,12 @@ public abstract class MixinEntityDragon {
         if (dragon.worldObj.isRemote || dragon.getHealth() <= 0.0F) {
             return;
         }
-        if (!(this.target instanceof EntityPlayer) || this.target.getDistanceSqToEntity(dragon) >= 4096.0D
+        if (futureold$untargetable(this.target)) {
+            // a target gone creative is dropped (forCombat no longer holds)
+            this.forceNewTarget = true;
+        }
+        if (!(this.target instanceof EntityPlayer) || futureold$untargetable(this.target)
+            || this.target.getDistanceSqToEntity(dragon) >= 4096.0D
             || !dragon.canEntityBeSeen(this.target)) {
             if (this.futureold$fireballCharge > 0) {
                 this.futureold$fireballCharge--;

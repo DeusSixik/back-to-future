@@ -10047,6 +10047,29 @@
    "item/bucket/empty_fish3"
   ]
  },
+ "block.end_portal_frame.fill": {
+  "category": "block",
+  "sounds": [
+   "block/end_portal/eyeplace1",
+   "block/end_portal/eyeplace2",
+   "block/end_portal/eyeplace3"
+  ]
+ },
+ "block.end_portal.spawn": {
+  "category": "block",
+  "sounds": [
+   "block/end_portal/endportal"
+  ]
+ },
+ "entity.ender_dragon.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/enderdragon/growl1",
+   "mob/enderdragon/growl2",
+   "mob/enderdragon/growl3",
+   "mob/enderdragon/growl4"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -11282,6 +11305,29 @@
   "sounds": [
    "mob/pufferfish/sting1",
    "mob/pufferfish/sting2"
+  ]
+ },
+ "entity.endermite.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/silverfish/say1",
+   "mob/silverfish/say2",
+   "mob/silverfish/say3",
+   "mob/silverfish/say4"
+  ]
+ },
+ "entity.endermite.death": {
+  "category": "player",
+  "sounds": [
+   "mob/silverfish/kill"
+  ]
+ },
+ "entity.endermite.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/silverfish/hit1",
+   "mob/silverfish/hit2",
+   "mob/silverfish/hit3"
   ]
  },
  "entity.warden.agitated": {

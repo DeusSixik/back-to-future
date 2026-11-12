@@ -561,6 +561,16 @@
    ]
   },
   {
+   "name": "endermite_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "endermite_spawn_egg",
+     "tex": "endermite_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -987,6 +997,16 @@
      "meta": 0,
      "id": "pufferfish_bucket",
      "tex": "pufferfish_bucket"
+    }
+   ]
+  },
+  {
+   "name": "end_crystal",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "end_crystal",
+     "tex": "end_crystal"
     }
    ]
   },

@@ -146,6 +146,11 @@ public abstract class MixinEntity implements Stuck {
     @Inject(method = "getPickedResult", at = @At("HEAD"), cancellable = true, remap = false)
     private void futureold$pickEgg(net.minecraft.util.MovingObjectPosition target,
         CallbackInfoReturnable<net.minecraft.item.ItemStack> cir) {
+        if ((Object) this instanceof net.minecraft.entity.item.EntityEnderCrystal) {
+            // EndCrystal.getPickResult
+            cir.setReturnValue(com.futureold.item.ModItems.stack("end_crystal", 1));
+            return;
+        }
         net.minecraft.item.ItemStack egg = com.futureold.item.ItemModSpawnEgg.forEntity((Entity) (Object) this);
         if (egg != null) {
             cir.setReturnValue(egg);

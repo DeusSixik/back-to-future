@@ -19,6 +19,13 @@ public abstract class MixinRenderGlobal {
     @Shadow
     private WorldClient theWorld;
 
+    @Inject(method = "broadcastSound", at = @At("HEAD"), cancellable = true)
+    private void futureold$globalEvent(int type, int x, int y, int z, int data, CallbackInfo ci) {
+        if (this.theWorld != null && EffectParticles.globalEvent(this.theWorld, type, x, y, z)) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "playAuxSFX", at = @At("HEAD"), cancellable = true)
     private void futureold$levelEvent(EntityPlayer player, int type, int x, int y, int z, int data, CallbackInfo ci) {
         if (this.theWorld != null && EffectParticles.levelEvent(this.theWorld, type, x, y, z, data)) {

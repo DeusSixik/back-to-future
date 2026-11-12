@@ -139,6 +139,9 @@ public final class ModItems {
                 case "spyglass":
                     item = new ItemSpyglass();
                     break;
+                case "end_crystal":
+                    item = new ItemEndCrystal();
+                    break;
                 case "shield":
                     item = new ItemShield();
                     break;

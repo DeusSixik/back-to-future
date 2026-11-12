@@ -65,6 +65,29 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
 
+    /**
+     * The mod's global events (MixinRenderGlobal.broadcastSound): 1038, END_PORTAL_SPAWN, heard 2 blocks from the
+     * camera on its way to the portal. Whether it was one.
+     */
+    public static boolean globalEvent(World world, int type, int x, int y, int z) {
+        if (type != 1038) {
+            return false;
+        }
+        net.minecraft.entity.EntityLivingBase camera = Minecraft.getMinecraft().renderViewEntity;
+        if (camera != null) {
+            double dx = x + 0.5D - camera.posX, dy = y + 0.5D - camera.posY, dz = z + 0.5D - camera.posZ;
+            double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            double sx = camera.posX, sy = camera.posY, sz = camera.posZ;
+            if (d > 0.0D) {
+                sx += dx / d * 2.0D;
+                sy += dy / d * 2.0D;
+                sz += dz / d * 2.0D;
+            }
+            world.playSound(sx, sy, sz, FutureOld.MOD_ID + ":block.end_portal.spawn", 1.0F, 1.0F, false);
+        }
+        return true;
+    }
+
     /** The mod's level events (MixinRenderGlobal): whether it was one. */
     public static boolean levelEvent(World world, int type, int x, int y, int z, int data) {
         Random random = world.rand;
@@ -138,6 +161,25 @@ public final class EffectParticles {
                 return true;
             case 2001:
                 return potShatters(world, x, y, z, data);
+            case 1503:
+                // END_PORTAL_FRAME_FILL: its sound and 16 smoke over the eye
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.end_portal_frame.fill", 1.0F,
+                    1.0F, false);
+                for (int i = 0; i < 16; i++) {
+                    world.spawnParticle(
+                        "smoke",
+                        x + (5.0D + random.nextDouble() * 6.0D) / 16.0D,
+                        y + 0.8125D,
+                        z + (5.0D + random.nextDouble() * 6.0D) / 16.0D,
+                        0.0D,
+                        0.0D,
+                        0.0D);
+                }
+                return true;
+            case com.futureold.entity.DragonFight.GROWL:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.ender_dragon.growl", 64.0F,
+                    0.8F + random.nextFloat() * 0.3F, false);
+                return true;
             case com.futureold.block.Jukebox.NOTE:
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
                 world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);

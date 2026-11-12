@@ -3526,6 +3526,20 @@
   },
   {
    "pattern": [
+    "GGG",
+    "GEG",
+    "GTG"
+   ],
+   "key": {
+    "E": "minecraft:ender_eye:0",
+    "G": "minecraft:glass:0",
+    "T": "minecraft:ghast_tear:0"
+   },
+   "result": "futureold:end_crystal:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "/",
     "#"
    ],
