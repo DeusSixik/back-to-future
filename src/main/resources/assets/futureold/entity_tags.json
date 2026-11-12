@@ -22,9 +22,11 @@
  "cannot_be_pushed_onto_boats": [
   "Squid",
   "futureold.cod",
+  "futureold.nautilus",
   "futureold.pufferfish",
   "futureold.salmon",
   "futureold.tadpole",
-  "futureold.tropical_fish"
+  "futureold.tropical_fish",
+  "futureold.zombie_nautilus"
  ]
 }

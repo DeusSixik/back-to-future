@@ -10302,6 +10302,12 @@
    "xp": 0.1
   },
   {
+   "input": "futureold:copper_nautilus_armor:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:cube_10:2",
    "result": "futureold:cube_10:1",
    "count": 1,
@@ -10375,6 +10381,12 @@
   },
   {
    "input": "futureold:golden_spear:0",
+   "result": "minecraft:gold_nugget:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:golden_nautilus_armor:0",
    "result": "minecraft:gold_nugget:0",
    "count": 1,
    "xp": 0.1
@@ -10489,6 +10501,12 @@
   },
   {
    "input": "minecraft:chainmail_boots:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:iron_nautilus_armor:0",
    "result": "futureold:material:10",
    "count": 1,
    "xp": 0.1
@@ -12565,6 +12583,12 @@
    "xp": 0.1
   },
   {
+   "input": "futureold:copper_nautilus_armor:0",
+   "result": "futureold:material:4",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:cube_16:2",
    "result": "minecraft:diamond:0",
    "count": 1,
@@ -12679,6 +12703,12 @@
    "xp": 0.1
   },
   {
+   "input": "futureold:golden_nautilus_armor:0",
+   "result": "minecraft:gold_nugget:0",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
    "input": "futureold:cube_23:1",
    "result": "minecraft:iron_ingot:0",
    "count": 1,
@@ -12758,6 +12788,12 @@
   },
   {
    "input": "minecraft:iron_horse_armor:0",
+   "result": "futureold:material:10",
+   "count": 1,
+   "xp": 0.1
+  },
+  {
+   "input": "futureold:iron_nautilus_armor:0",
    "result": "futureold:material:10",
    "count": 1,
    "xp": 0.1
@@ -13003,6 +13039,12 @@
    "base": "minecraft:diamond_leggings:0",
    "addition": "futureold:material:7",
    "result": "futureold:netherite_leggings:0"
+  },
+  {
+   "template": "futureold:netherite_upgrade_smithing_template:0",
+   "base": "futureold:diamond_nautilus_armor:0",
+   "addition": "futureold:material:7",
+   "result": "futureold:netherite_nautilus_armor:0"
   },
   {
    "template": "futureold:netherite_upgrade_smithing_template:0",

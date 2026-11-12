@@ -137,6 +137,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public Object nautilusGui(net.minecraft.entity.player.EntityPlayer player,
+        com.futureold.entity.EntityModNautilus nautilus) {
+        return new NautilusGui(player.inventory, nautilus);
+    }
+
+    @Override
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
             .addEffect(new SpitParticle(world, x, y, z, vx, vy, vz));
@@ -325,6 +331,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityEndermite.class, new RenderEndermite());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPhantom.class, new RenderPhantom());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityLlama.class, new RenderLlama());
+        RenderNautilus nautilus = new RenderNautilus();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new NautilusRidingSound.Starter());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityLlamaSpit.class, new RenderLlamaSpit());
         RenderingRegistry.registerEntityRenderingHandler(

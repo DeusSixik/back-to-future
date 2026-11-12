@@ -67,6 +67,9 @@ public final class Armor {
         if (e instanceof EntityHorse) {
             t += ItemModHorseArmor.toughness(((EntityHorse) e).func_110241_cb());
         }
+        if (e instanceof EntityModNautilus) {
+            t += ((EntityModNautilus) e).bodyToughness();
+        }
         return t;
     }
 
@@ -79,6 +82,9 @@ public final class Armor {
         }
         if (e instanceof EntityHorse) {
             r += ItemModHorseArmor.knockbackResistance(((EntityHorse) e).func_110241_cb());
+        }
+        if (e instanceof EntityModNautilus) {
+            r += ((EntityModNautilus) e).bodyKnockbackResistance();
         }
         return r;
     }

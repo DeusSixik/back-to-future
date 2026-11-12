@@ -149,6 +149,11 @@
      "tex": "phantom_membrane"
     },
     {
+     "meta": 60,
+     "id": "nautilus_shell",
+     "tex": "nautilus_shell"
+    },
+    {
      "meta": 31,
      "id": "shulker_shell",
      "tex": "shulker_shell"
@@ -606,6 +611,26 @@
    ]
   },
   {
+   "name": "nautilus_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "nautilus_spawn_egg",
+     "tex": "nautilus_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "zombie_nautilus_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "zombie_nautilus_spawn_egg",
+     "tex": "zombie_nautilus_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1042,6 +1067,56 @@
      "meta": 0,
      "id": "end_crystal",
      "tex": "end_crystal"
+    }
+   ]
+  },
+  {
+   "name": "copper_nautilus_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_nautilus_armor",
+     "tex": "copper_nautilus_armor"
+    }
+   ]
+  },
+  {
+   "name": "iron_nautilus_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "iron_nautilus_armor",
+     "tex": "iron_nautilus_armor"
+    }
+   ]
+  },
+  {
+   "name": "golden_nautilus_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "golden_nautilus_armor",
+     "tex": "golden_nautilus_armor"
+    }
+   ]
+  },
+  {
+   "name": "diamond_nautilus_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "diamond_nautilus_armor",
+     "tex": "diamond_nautilus_armor"
+    }
+   ]
+  },
+  {
+   "name": "netherite_nautilus_armor",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "netherite_nautilus_armor",
+     "tex": "netherite_nautilus_armor"
     }
    ]
   },

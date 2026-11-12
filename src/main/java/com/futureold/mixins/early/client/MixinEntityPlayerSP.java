@@ -59,4 +59,18 @@ public abstract class MixinEntityPlayerSP {
             self.movementInput.jump,
             this.futureold$wasFlying != self.capabilities.isFlying);
     }
+
+    /**
+     * A saddled nautilus is ridden with 1.7.10's horse jump bar (26.3's PlayerRideableJumping): its charge, shown in
+     * place of the experience bar, is sent on letting go (action 6: the dash, MixinNetHandlerPlayServer).
+     */
+    @Inject(method = "isRidingHorse", at = @At("HEAD"), cancellable = true)
+    private void futureold$nautilusJump(
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        net.minecraft.entity.Entity vehicle = ((EntityPlayerSP) (Object) this).ridingEntity;
+        if (vehicle instanceof com.futureold.entity.EntityModNautilus
+            && ((com.futureold.entity.EntityModNautilus) vehicle).canJump()) {
+            cir.setReturnValue(true);
+        }
+    }
 }

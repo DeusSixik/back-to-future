@@ -181,6 +181,10 @@ public final class ModItems {
                                     : ItemModHorseArmor.LEATHER);
                         break;
                     }
+                    if (spec.name.endsWith("_nautilus_armor")) {
+                        item = ItemNautilusArmor.of(spec.name);
+                        break;
+                    }
                     if (spec.name.equals("wolf_armor")) {
                         item = new ItemWolfArmor();
                         break;

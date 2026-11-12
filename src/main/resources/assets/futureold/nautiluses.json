@@ -1,0 +1,57 @@
+{
+ "food": [
+  "futureold:cod_bucket:0",
+  "futureold:pufferfish_bucket:0",
+  "futureold:salmon_bucket:0",
+  "futureold:tropical_fish_bucket:0",
+  "minecraft:cooked_fished:0",
+  "minecraft:cooked_fished:1",
+  "minecraft:fish:0",
+  "minecraft:fish:1",
+  "minecraft:fish:2",
+  "minecraft:fish:3"
+ ],
+ "taming": [
+  "futureold:pufferfish_bucket:0",
+  "minecraft:fish:3"
+ ],
+ "bucket_food": [
+  "futureold:cod_bucket:0",
+  "futureold:pufferfish_bucket:0",
+  "futureold:salmon_bucket:0",
+  "futureold:tropical_fish_bucket:0"
+ ],
+ "spawns": {
+  "0": [
+   5,
+   1,
+   1
+  ],
+  "10": [
+   2,
+   1,
+   1
+  ],
+  "24": [
+   5,
+   1,
+   1
+  ],
+  "128": [
+   5,
+   1,
+   1
+  ],
+  "138": [
+   2,
+   1,
+   1
+  ],
+  "152": [
+   5,
+   1,
+   1
+  ]
+ },
+ "coral": []
+}

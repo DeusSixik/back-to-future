@@ -21,7 +21,7 @@ public final class FireResistant {
     private static final String[] IDS = { "ancient_debris", "netherite_block", "netherite_ingot", "netherite_scrap",
         "netherite_sword", "netherite_shovel", "netherite_pickaxe", "netherite_axe", "netherite_hoe",
         "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "netherite_horse_armor",
-        "netherite_spear" };
+        "netherite_spear", "netherite_nautilus_armor" };
     /** Item id << 16 | damage. */
     private static Set<Integer> keys;
 

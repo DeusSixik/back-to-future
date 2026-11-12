@@ -15,7 +15,8 @@ import com.futureold.entity.Elytra;
 
 /**
  * A player gliding on elytra is not kicked for flying (26.3 skips the check while fall flying); the inventory key on a
- * llama (action 7) opens its inventory, as 1.7.10's does a horse's.
+ * llama or a nautilus (action 7) opens its inventory, as 1.7.10's does a horse's; the jump bar let go on a nautilus
+ * (action 6, its charge) is its dash.
  */
 @Mixin(NetHandlerPlayServer.class)
 public abstract class MixinNetHandlerPlayServer {
@@ -64,6 +65,17 @@ public abstract class MixinNetHandlerPlayServer {
             && this.playerEntity.ridingEntity instanceof com.futureold.entity.EntityLlama) {
             ((com.futureold.entity.EntityLlama) this.playerEntity.ridingEntity)
                 .openCustomInventoryScreen(this.playerEntity);
+        }
+        if (packet.func_149513_d() == 7
+            && this.playerEntity.ridingEntity instanceof com.futureold.entity.EntityModNautilus) {
+            ((com.futureold.entity.EntityModNautilus) this.playerEntity.ridingEntity)
+                .openCustomInventoryScreen(this.playerEntity);
+        }
+        // the rider let go of the jump bar (MixinEntityPlayerSP): a nautilus's dash
+        if (packet.func_149513_d() == 6
+            && this.playerEntity.ridingEntity instanceof com.futureold.entity.EntityModNautilus) {
+            ((com.futureold.entity.EntityModNautilus) this.playerEntity.ridingEntity)
+                .onRiderJump(packet.func_149512_e());
         }
     }
 }

@@ -10070,6 +10070,38 @@
    "mob/enderdragon/growl4"
   ]
  },
+ "item.armor.equip_nautilus": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_wolf1",
+   "item/armor/equip_wolf2"
+  ]
+ },
+ "item.armor.unequip_nautilus": {
+  "category": "player",
+  "sounds": [
+   "item/armor/unequip_wolf1",
+   "item/armor/unequip_wolf2"
+  ]
+ },
+ "item.nautilus_saddle_equip": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/nautilus_saddle_equip"
+  ]
+ },
+ "item.nautilus_saddle_underwater_equip": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/nautilus_saddle_underwater_equip"
+  ]
+ },
+ "item.saddle.unequip": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/saddle_unequip"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -11769,6 +11801,301 @@
   "category": "player",
   "sounds": [
    "mob/llama/unequip"
+  ]
+ },
+ "entity.nautilus.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/ambient1",
+   "mob/nautilus/ambient2",
+   "mob/nautilus/ambient3",
+   "mob/nautilus/ambient4",
+   "mob/nautilus/ambient5",
+   "mob/nautilus/ambient6",
+   "mob/nautilus/ambient7",
+   "mob/nautilus/ambient8"
+  ]
+ },
+ "entity.nautilus.ambient_land": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/ambient_land1",
+   "mob/nautilus/ambient_land2",
+   "mob/nautilus/ambient_land3",
+   "mob/nautilus/ambient_land4",
+   "mob/nautilus/ambient_land5",
+   "mob/nautilus/ambient_land6",
+   "mob/nautilus/ambient_land7"
+  ]
+ },
+ "entity.nautilus.dash": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/dash1",
+   "mob/nautilus/dash2",
+   "mob/nautilus/dash3",
+   "mob/nautilus/dash4"
+  ]
+ },
+ "entity.nautilus.dash_land": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/dash_land1",
+   "mob/nautilus/dash_land2",
+   "mob/nautilus/dash_land3",
+   "mob/nautilus/dash_land4"
+  ]
+ },
+ "entity.nautilus.dash_ready": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/dash_ready1",
+   "mob/nautilus/dash_ready2",
+   "mob/nautilus/dash_ready3"
+  ]
+ },
+ "entity.nautilus.dash_ready_land": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/dash_ready_land1",
+   "mob/nautilus/dash_ready_land2",
+   "mob/nautilus/dash_ready_land3",
+   "mob/nautilus/dash_ready_land4"
+  ]
+ },
+ "entity.nautilus.death": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/death"
+  ]
+ },
+ "entity.nautilus.death_land": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/death_land"
+  ]
+ },
+ "entity.nautilus.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/eat1",
+   "mob/nautilus/eat2"
+  ]
+ },
+ "entity.nautilus.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/hurt1",
+   "mob/nautilus/hurt2",
+   "mob/nautilus/hurt3",
+   "mob/nautilus/hurt4"
+  ]
+ },
+ "entity.nautilus.hurt_land": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/hurt_land1",
+   "mob/nautilus/hurt_land2",
+   "mob/nautilus/hurt_land3",
+   "mob/nautilus/hurt_land4"
+  ]
+ },
+ "entity.nautilus.riding": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/ride"
+  ]
+ },
+ "entity.nautilus.swim": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/swim1",
+   "mob/nautilus/swim2",
+   "mob/nautilus/swim3",
+   "mob/nautilus/swim4",
+   "mob/nautilus/swim5",
+   "mob/nautilus/swim6",
+   "mob/nautilus/swim7",
+   "mob/nautilus/swim8",
+   "mob/nautilus/swim9"
+  ]
+ },
+ "entity.baby_nautilus.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/ambient1",
+   "mob/baby_nautilus/ambient2",
+   "mob/baby_nautilus/ambient3",
+   "mob/baby_nautilus/ambient4",
+   "mob/baby_nautilus/ambient5",
+   "mob/baby_nautilus/ambient6"
+  ]
+ },
+ "entity.baby_nautilus.ambient_land": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/ambient_land1",
+   "mob/baby_nautilus/ambient_land2",
+   "mob/baby_nautilus/ambient_land3",
+   "mob/baby_nautilus/ambient_land4"
+  ]
+ },
+ "entity.baby_nautilus.death": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/death"
+  ]
+ },
+ "entity.baby_nautilus.death_land": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/death_land"
+  ]
+ },
+ "entity.baby_nautilus.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/eat1",
+   "mob/baby_nautilus/eat2"
+  ]
+ },
+ "entity.baby_nautilus.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/hurt1",
+   "mob/baby_nautilus/hurt2",
+   "mob/baby_nautilus/hurt3",
+   "mob/baby_nautilus/hurt4"
+  ]
+ },
+ "entity.baby_nautilus.hurt_land": {
+  "category": "player",
+  "sounds": [
+   "mob/baby_nautilus/hurt_land1",
+   "mob/baby_nautilus/hurt_land2",
+   "mob/baby_nautilus/hurt_land3",
+   "mob/baby_nautilus/hurt_land4"
+  ]
+ },
+ "entity.baby_nautilus.swim": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/swim1",
+   "mob/nautilus/swim2",
+   "mob/nautilus/swim3",
+   "mob/nautilus/swim4",
+   "mob/nautilus/swim5",
+   "mob/nautilus/swim6",
+   "mob/nautilus/swim7",
+   "mob/nautilus/swim8",
+   "mob/nautilus/swim9"
+  ]
+ },
+ "entity.zombie_nautilus.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/ambient1",
+   "mob/zombie_nautilus/ambient2",
+   "mob/zombie_nautilus/ambient3",
+   "mob/zombie_nautilus/ambient4",
+   "mob/zombie_nautilus/ambient5"
+  ]
+ },
+ "entity.zombie_nautilus.ambient_land": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/ambient_land1",
+   "mob/zombie_nautilus/ambient_land2",
+   "mob/zombie_nautilus/ambient_land3",
+   "mob/zombie_nautilus/ambient_land4",
+   "mob/zombie_nautilus/ambient_land5",
+   "mob/zombie_nautilus/ambient_land6"
+  ]
+ },
+ "entity.zombie_nautilus.dash": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/dash1",
+   "mob/nautilus/dash2",
+   "mob/nautilus/dash3",
+   "mob/nautilus/dash4"
+  ]
+ },
+ "entity.zombie_nautilus.dash_land": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/dash_land1",
+   "mob/zombie_nautilus/dash_land2",
+   "mob/zombie_nautilus/dash_land3",
+   "mob/zombie_nautilus/dash_land4"
+  ]
+ },
+ "entity.zombie_nautilus.dash_ready": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/dash_ready1",
+   "mob/zombie_nautilus/dash_ready2",
+   "mob/zombie_nautilus/dash_ready3"
+  ]
+ },
+ "entity.zombie_nautilus.dash_ready_land": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/dash_ready_land1",
+   "mob/zombie_nautilus/dash_ready_land2",
+   "mob/zombie_nautilus/dash_ready_land3",
+   "mob/zombie_nautilus/dash_ready_land4"
+  ]
+ },
+ "entity.zombie_nautilus.death": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/death"
+  ]
+ },
+ "entity.zombie_nautilus.death_land": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/death_land"
+  ]
+ },
+ "entity.zombie_nautilus.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/eat1",
+   "mob/zombie_nautilus/eat2"
+  ]
+ },
+ "entity.zombie_nautilus.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/hurt1",
+   "mob/zombie_nautilus/hurt2",
+   "mob/zombie_nautilus/hurt3",
+   "mob/zombie_nautilus/hurt4"
+  ]
+ },
+ "entity.zombie_nautilus.hurt_land": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_nautilus/hurt_land1",
+   "mob/zombie_nautilus/hurt_land2",
+   "mob/zombie_nautilus/hurt_land3",
+   "mob/zombie_nautilus/hurt_land4"
+  ]
+ },
+ "entity.zombie_nautilus.swim": {
+  "category": "player",
+  "sounds": [
+   "mob/nautilus/swim1",
+   "mob/nautilus/swim2",
+   "mob/nautilus/swim3",
+   "mob/nautilus/swim4",
+   "mob/nautilus/swim5",
+   "mob/nautilus/swim6",
+   "mob/nautilus/swim7",
+   "mob/nautilus/swim8",
+   "mob/nautilus/swim9"
   ]
  },
  "block.beehive.drip": {

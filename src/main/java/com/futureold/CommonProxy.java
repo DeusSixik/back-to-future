@@ -119,6 +119,12 @@ public class CommonProxy {
         return null;
     }
 
+    /** A nautilus's inventory screen (client). */
+    public Object nautilusGui(net.minecraft.entity.player.EntityPlayer player,
+        com.futureold.entity.EntityModNautilus nautilus) {
+        return null;
+    }
+
     /** 26.3's spit particle (client). */
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {}
 }

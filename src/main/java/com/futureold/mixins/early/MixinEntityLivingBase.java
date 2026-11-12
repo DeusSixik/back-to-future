@@ -88,6 +88,15 @@ public abstract class MixinEntityLivingBase {
     }
 
     /** 26.3's armor for mobs (entity/Armor); players' is Forge's ApplyArmor (MixinArmorProperties). */
+    /** Breath of the nautilus (MobEffectUtil.hasWaterBreathing): under water the air does not run out. */
+    @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
+    private void futureold$nautilusBreath(int air,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
+        if (com.futureold.entity.BreathOfTheNautilus.has((EntityLivingBase) (Object) this)) {
+            cir.setReturnValue(air);
+        }
+    }
+
     @Inject(method = "applyArmorCalculations", at = @At("HEAD"), cancellable = true)
     private void futureold$armor(net.minecraft.util.DamageSource source, float damage,
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {

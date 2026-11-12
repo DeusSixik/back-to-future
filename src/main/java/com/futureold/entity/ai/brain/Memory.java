@@ -12,7 +12,7 @@ import com.futureold.entity.ai.Path;
 
 /**
  * 26.3's MemoryModuleType: a kind of memory of a brain, by 26.3's name; those 26.3 saves (with a codec) are saved as
- * an int, a boolean or a unit (26.3's Unit is {@link Boolean#TRUE} here). With MemoryStatus.
+ * an int, a boolean, a UUID (four ints, UUIDUtil's) or a unit (26.3's Unit is {@link Boolean#TRUE} here). With MemoryStatus.
  */
 public final class Memory<T> {
 
@@ -27,7 +27,8 @@ public final class Memory<T> {
         NONE,
         INT,
         BOOL,
-        UNIT
+        UNIT,
+        UUID
     }
 
     public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
@@ -46,6 +47,9 @@ public final class Memory<T> {
         "cant_reach_walk_target_since",
         Codec.NONE);
     public static final Memory<EntityPlayer> TEMPTING_PLAYER = new Memory<>("tempting_player", Codec.NONE);
+    public static final Memory<java.util.UUID> ANGRY_AT = new Memory<>("angry_at", Codec.UUID);
+    public static final Memory<Integer> ATTACK_TARGET_COOLDOWN = new Memory<>("attack_target_cooldown", Codec.INT);
+    public static final Memory<Integer> CHARGE_COOLDOWN_TICKS = new Memory<>("charge_cooldown_ticks", Codec.INT);
     public static final Memory<Integer> TEMPTATION_COOLDOWN_TICKS = new Memory<>(
         "temptation_cooldown_ticks",
         Codec.INT);

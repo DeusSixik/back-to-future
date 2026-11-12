@@ -74,6 +74,13 @@ public abstract class Sensor<E extends EntityCreature> {
         return Goals.test(ai(body), target, true, ai(body).followRange(), true, !current, null);
     }
 
+    /** isEntityAttackableIgnoringLineOfSight: as an enemy, within the follow range, seen or not. */
+    public static boolean isEntityAttackableIgnoringLineOfSight(EntityCreature body, EntityLivingBase target) {
+        boolean current = Brain.of(body)
+            .isMemoryValue(Memory.ATTACK_TARGET, target);
+        return Goals.test(ai(body), target, true, ai(body).followRange(), false, !current, null);
+    }
+
     private static Set<Memory<?>> memories(Memory<?>... types) {
         return new HashSet<>(Arrays.asList(types));
     }

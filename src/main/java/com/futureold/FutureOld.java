@@ -60,6 +60,7 @@ public class FutureOld {
         BlockMilk.register();
         com.futureold.entity.Levitation.register();
         com.futureold.entity.Darkness.register();
+        com.futureold.entity.BreathOfTheNautilus.register();
         com.futureold.block.WaterLook.load();
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
         GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
@@ -135,6 +136,8 @@ public class FutureOld {
         com.futureold.entity.EntityLlama.register(this);
         com.futureold.entity.EntityTraderLlama.register(this);
         com.futureold.entity.EntityLlamaSpit.register(this);
+        com.futureold.entity.EntityNautilus.register(this);
+        com.futureold.entity.EntityZombieNautilus.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
@@ -222,6 +225,10 @@ public class FutureOld {
         ModRecipes.register();
         com.futureold.item.Fireworks.register();
         com.futureold.entity.EntityLlama.registerDispensing();
+        com.futureold.entity.EntityModNautilus.registerDispensing();
+        // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)
+        net.minecraftforge.common.FishingHooks.addTreasure(
+            new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));
         com.futureold.item.ArmorTrims.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModRecord.Drops());
         com.futureold.item.ItemModRecord.addLoot();
@@ -236,6 +243,7 @@ public class FutureOld {
         com.futureold.entity.EntityRabbit.addSpawns();
         com.futureold.entity.EntityFrog.addSpawns();
         com.futureold.entity.EntityLlama.addSpawns();
+        com.futureold.entity.EntityNautilus.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

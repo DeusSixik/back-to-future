@@ -572,13 +572,18 @@ public final class Behaviors {
 
         public static final int TEMPTATION_COOLDOWN = 100;
         private final float speedModifier;
-        private final double closeEnough;
+        private final Function<EntityCreature, Double> closeEnough;
 
         public FollowTemptation(float speedModifier) {
             this(speedModifier, 2.5D);
         }
 
         public FollowTemptation(float speedModifier, double closeEnough) {
+            this(speedModifier, mob -> closeEnough);
+        }
+
+        /** closeEnoughDistance by the mob (a baby nautilus 2.5, a grown one 3.5). */
+        public FollowTemptation(float speedModifier, Function<EntityCreature, Double> closeEnough) {
             super(
                 mem(
                     Memory.LOOK_TARGET,
@@ -623,7 +628,8 @@ public final class Behaviors {
             EntityPlayer player = brain.getMemory(Memory.TEMPTING_PLAYER)
                 .get();
             brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(player, true));
-            if (body.getDistanceSqToEntity(player) < this.closeEnough * this.closeEnough) {
+            double close = this.closeEnough.apply(body);
+            if (body.getDistanceSqToEntity(player) < close * close) {
                 brain.eraseMemory(Memory.WALK_TARGET);
             } else {
                 brain.setMemory(
