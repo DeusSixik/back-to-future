@@ -574,7 +574,7 @@ public class EntityShulker extends EntityCreature implements IMob, AiMob {
      * Block.isFaceSturdy with SupportType.FULL (entityCanStandOnFace): the block's collision for the entity covers that
      * face of its cell wholly.
      */
-    static boolean isFaceFull(World world, int x, int y, int z, int side, Entity entity) {
+    public static boolean isFaceFull(World world, int x, int y, int z, int side, Entity entity) {
         Block block = world.getBlock(x, y, z);
         List<AxisAlignedBB> boxes = new ArrayList<>();
         AxisAlignedBB cell = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1);

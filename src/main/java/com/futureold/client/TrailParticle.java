@@ -26,6 +26,12 @@ final class TrailParticle extends EntityFX {
         this.noClip = true;
     }
 
+    /** One sent by the server (a creaking heart's): from the place to the target, of the color, over the lifetime. */
+    static TrailParticle of(World world, double x, double y, double z, double tx, double ty, double tz, int color,
+        int lifetime) {
+        return new TrailParticle(world, x, y, z, tx, ty, tz, color, lifetime);
+    }
+
     /**
      * 26.3's EyeblossomBlock.Type.spawnTransformParticle: from the middle of the block up and out, half a block to a
      * block and a half, orange when it opens, grey when it closes.

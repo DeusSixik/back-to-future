@@ -99,6 +99,7 @@ public class FutureOld {
             .bus()
             .register(stingers);
         GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockCreakingHeart.Tile.class, MOD_ID + ":creaking_heart");
         com.futureold.entity.EntityCat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityCat.CreeperFear());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());
@@ -151,6 +152,7 @@ public class FutureOld {
         com.futureold.entity.EntitySpectralArrow.register(this);
         com.futureold.entity.EntityHusk.register(this);
         com.futureold.entity.EntityParched.register(this);
+        com.futureold.entity.EntityCreaking.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.MonsterSpawns.VillagerFear());

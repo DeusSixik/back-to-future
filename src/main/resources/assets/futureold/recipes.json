@@ -2908,6 +2908,19 @@
   },
   {
    "pattern": [
+    " L ",
+    " R ",
+    " L "
+   ],
+   "key": {
+    "L": "futureold:pillar_9:3",
+    "R": "futureold:cube_41:0"
+   },
+   "result": "futureold:creaking_heart:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "##",
     "##",
     "##"

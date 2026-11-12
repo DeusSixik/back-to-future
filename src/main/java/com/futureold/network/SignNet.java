@@ -53,6 +53,7 @@ public final class SignNet {
         net.registerMessage(ImpulseHandler.class, Impulse.class, 9, Side.CLIENT);
         net.registerMessage(KineticHitHandler.class, KineticHit.class, 10, Side.CLIENT);
         net.registerMessage(MoveVehicleHandler.class, MoveVehicle.class, 11, Side.SERVER);
+        net.registerMessage(CreakingFxHandler.class, CreakingFx.class, 12, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -192,6 +193,94 @@ public final class SignNet {
         public IMessage onMessage(Stab m, MessageContext ctx) {
             EntityPlayerMP player = ctx.getServerHandler().playerEntity;
             SERVER.add(() -> com.futureold.entity.Spears.jab(player));
+            return null;
+        }
+    }
+
+    /**
+     * The trails between a creaking heart and its creaking (26.3's TrailParticleOption sent with sendParticles, forced:
+     * seen within 512): from and to of each (six numbers), its lifetime, one color (server).
+     */
+    public static void sendTrails(net.minecraft.world.World world, double x, double y, double z, int color,
+        double[] trails, int[] lifetimes) {
+        net.sendToAllAround(
+            new CreakingFx(color, trails, lifetimes),
+            new NetworkRegistry.TargetPoint(world.provider.dimensionId, x, y, z, 512.0D));
+    }
+
+    /**
+     * A tearing creaking's crumbs (26.3's BLOCK_CRUMBLE sent with sendParticles: seen within 32): the count about the
+     * middle, spread by the three, of pale oak wood or (heart) the awake creaking heart (server).
+     */
+    public static void sendCrumble(net.minecraft.world.World world, double x, double y, double z, double xs, double ys,
+        double zs, int count, boolean heart) {
+        net.sendToAllAround(
+            new CreakingFx(new double[] { x, y, z, xs, ys, zs }, count, heart),
+            new NetworkRegistry.TargetPoint(world.provider.dimensionId, x, y, z, 32.0D));
+    }
+
+    public static final class CreakingFx implements IMessage {
+
+        /** 0 trails, 1 crumbs of wood, 2 crumbs of the heart. */
+        int kind;
+        int color;
+        double[] values;
+        int[] ints;
+
+        public CreakingFx() {}
+
+        CreakingFx(int color, double[] trails, int[] lifetimes) {
+            this.kind = 0;
+            this.color = color;
+            this.values = trails;
+            this.ints = lifetimes;
+        }
+
+        CreakingFx(double[] place, int count, boolean heart) {
+            this.kind = heart ? 2 : 1;
+            this.values = place;
+            this.ints = new int[] { count };
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.kind = buf.readByte();
+            this.color = buf.readInt();
+            this.values = new double[buf.readShort()];
+            for (int i = 0; i < this.values.length; i++) {
+                this.values[i] = buf.readDouble();
+            }
+            this.ints = new int[buf.readShort()];
+            for (int i = 0; i < this.ints.length; i++) {
+                this.ints[i] = buf.readInt();
+            }
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeByte(this.kind);
+            buf.writeInt(this.color);
+            buf.writeShort(this.values.length);
+            for (double v : this.values) {
+                buf.writeDouble(v);
+            }
+            buf.writeShort(this.ints.length);
+            for (int v : this.ints) {
+                buf.writeInt(v);
+            }
+        }
+    }
+
+    public static final class CreakingFxHandler implements IMessageHandler<CreakingFx, IMessage> {
+
+        @Override
+        public IMessage onMessage(CreakingFx m, MessageContext ctx) {
+            if (m.kind == 0) {
+                FutureOld.proxy.creakingTrails(m.color, m.values, m.ints);
+            } else {
+                double[] v = m.values;
+                FutureOld.proxy.creakingCrumble(v[0], v[1], v[2], v[3], v[4], v[5], m.ints[0], m.kind == 2);
+            }
             return null;
         }
     }

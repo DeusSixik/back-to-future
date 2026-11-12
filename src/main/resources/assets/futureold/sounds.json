@@ -3062,6 +3062,51 @@
    }
   ]
  },
+ "block.creaking_heart.break": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/creaking_heart/break/creaking_heart_break",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.creaking_heart.step": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/step/creaking_heart_step1",
+   "block/creaking_heart/step/creaking_heart_step2",
+   "block/creaking_heart/step/creaking_heart_step3",
+   "block/creaking_heart/step/creaking_heart_step4",
+   "block/creaking_heart/step/creaking_heart_step5",
+   "block/creaking_heart/step/creaking_heart_step6"
+  ]
+ },
+ "block.creaking_heart.place": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/place/creaking_heart_place1",
+   "block/creaking_heart/place/creaking_heart_place2",
+   "block/creaking_heart/place/creaking_heart_place3",
+   "block/creaking_heart/place/creaking_heart_place4"
+  ]
+ },
+ "block.creaking_heart.hit": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/hit/creaking_heart_hit1",
+   "block/creaking_heart/hit/creaking_heart_hit2",
+   "block/creaking_heart/hit/creaking_heart_hit3",
+   "block/creaking_heart/hit/creaking_heart_hit4",
+   "block/creaking_heart/hit/creaking_heart_hit5"
+  ]
+ },
+ "block.creaking_heart.fall": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/fall/creaking_heart_fall"
+  ]
+ },
  "block.nether_wood.break": {
   "category": "block",
   "sounds": [
@@ -10102,6 +10147,33 @@
    "mob/horse/saddle_unequip"
   ]
  },
+ "block.creaking_heart.hurt": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/hurt/trail1",
+   "block/creaking_heart/hurt/trail2",
+   "block/creaking_heart/hurt/trail3",
+   "block/creaking_heart/hurt/trail4",
+   "block/creaking_heart/hurt/trail5",
+   "block/creaking_heart/hurt/trail6",
+   "block/creaking_heart/hurt/trail7"
+  ]
+ },
+ "block.creaking_heart.idle": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/idle/creaking_heart_idle1",
+   "block/creaking_heart/idle/creaking_heart_idle2",
+   "block/creaking_heart/idle/creaking_heart_idle3",
+   "block/creaking_heart/idle/creaking_heart_idle4"
+  ]
+ },
+ "block.creaking_heart.spawn": {
+  "category": "block",
+  "sounds": [
+   "block/creaking_heart/spawnmob/creaking_heart_spawnmob"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -12582,6 +12654,92 @@
    "mob/parched/step2",
    "mob/parched/step3",
    "mob/parched/step4"
+  ]
+ },
+ "entity.creaking.activate": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_activate"
+  ]
+ },
+ "entity.creaking.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_idle1",
+   "mob/creaking/creaking_idle2",
+   "mob/creaking/creaking_idle3",
+   "mob/creaking/creaking_idle4",
+   "mob/creaking/creaking_idle5",
+   "mob/creaking/creaking_idle6"
+  ]
+ },
+ "entity.creaking.attack": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_attack1",
+   "mob/creaking/creaking_attack2",
+   "mob/creaking/creaking_attack3",
+   "mob/creaking/creaking_attack4"
+  ]
+ },
+ "entity.creaking.deactivate": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_deactivate"
+  ]
+ },
+ "entity.creaking.death": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_death"
+  ]
+ },
+ "entity.creaking.freeze": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_freeze1",
+   "mob/creaking/creaking_freeze2",
+   "mob/creaking/creaking_freeze3",
+   "mob/creaking/creaking_freeze4"
+  ]
+ },
+ "entity.creaking.spawn": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_spawn"
+  ]
+ },
+ "entity.creaking.step": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_step1",
+   "mob/creaking/creaking_step2",
+   "mob/creaking/creaking_step3",
+   "mob/creaking/creaking_step4",
+   "mob/creaking/creaking_step5"
+  ]
+ },
+ "entity.creaking.sway": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_sway1",
+   "mob/creaking/creaking_sway2",
+   "mob/creaking/creaking_sway3",
+   "mob/creaking/creaking_sway4"
+  ]
+ },
+ "entity.creaking.twitch": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_twitch"
+  ]
+ },
+ "entity.creaking.unfreeze": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/creaking_unfreeze1",
+   "mob/creaking/creaking_unfreeze2",
+   "mob/creaking/creaking_unfreeze3"
   ]
  },
  "block.beehive.drip": {

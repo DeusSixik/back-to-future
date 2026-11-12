@@ -1466,7 +1466,7 @@ public final class Behaviors {
     }
 
     /** Swim: in water (or lava) it jumps by the chance a tick. */
-    public static final class Swim<E extends EntityCreature> extends Behavior<E> {
+    public static class Swim<E extends EntityCreature> extends Behavior<E> {
 
         private final float chance;
 

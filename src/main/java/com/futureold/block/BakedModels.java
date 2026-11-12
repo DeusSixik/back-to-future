@@ -190,4 +190,11 @@ public final class BakedModels {
         return q.length > 0 ? icons[(int) q[0][0]] : null;
     }
 
+    /** The first sprite of a block's model for the meta (the creaking heart's by its state), else as particle. */
+    @SideOnly(Side.CLIENT)
+    public static IIcon particle(String name, int meta) {
+        float[][] q = quads(name, meta);
+        return q.length > 0 ? icons[(int) q[0][0]] : particle(name);
+    }
+
 }

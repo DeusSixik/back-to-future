@@ -3513,6 +3513,35 @@
    "model": true
   },
   {
+   "name": "creaking_heart",
+   "kind": "creaking_heart",
+   "material": "wood",
+   "sound": "futureold:creaking_heart",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "creaking_heart",
+     "tex": [
+      "creaking_heart_awake"
+     ],
+     "hardness": 10.0,
+     "resistance": 10.0,
+     "tool": "axe",
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "futureold:resin_clump:0",
+      "min": 1,
+      "max": 3,
+      "fortune": "uniform"
+     },
+     "silk": true
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "crimson_button",
    "kind": "button",
    "material": "wood",

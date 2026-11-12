@@ -16,7 +16,12 @@ public class GroundPathNavigation extends PathNavigation {
     private boolean canPathToTargetsBelowSurface;
 
     public GroundPathNavigation(MobAi ai) {
-        super(ai, new WalkNodeEvaluator());
+        this(ai, new WalkNodeEvaluator());
+    }
+
+    /** A mob's own walker (createPathFinder of 26.3's: the creaking's HomeNodeEvaluator). */
+    protected GroundPathNavigation(MobAi ai, WalkNodeEvaluator nodeEvaluator) {
+        super(ai, nodeEvaluator);
     }
 
     @Override

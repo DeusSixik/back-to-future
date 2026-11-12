@@ -32,6 +32,13 @@ public class CommonProxy {
     /** A drop of water or lava hanging from pointed dripstone (client). */
     public void drip(World world, double x, double y, double z, boolean lava) {}
 
+    /** Trails between a creaking heart and its creaking: from and to of each, its lifetime (client). */
+    public void creakingTrails(int color, double[] trails, int[] lifetimes) {}
+
+    /** A tearing creaking's crumbs, of pale oak wood or the awake heart (client). */
+    public void creakingCrumble(double x, double y, double z, double xs, double ys, double zs, int count,
+        boolean heart) {}
+
     /** The trail an eyeblossom sends off when it opens or closes (client). */
     public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {}
 

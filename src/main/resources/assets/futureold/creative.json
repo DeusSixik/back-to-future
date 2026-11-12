@@ -1665,6 +1665,7 @@
    "icon": "minecraft:mob_spawner:0",
    "items": [
     "minecraft:mob_spawner:0",
+    "futureold:creaking_heart:0",
     "minecraft:spawn_egg:93",
     "minecraft:spawn_egg:92",
     "minecraft:spawn_egg:90",
@@ -1702,6 +1703,7 @@
     "futureold:zombie_nautilus_spawn_egg:0",
     "minecraft:spawn_egg:59",
     "minecraft:spawn_egg:52",
+    "futureold:creaking_spawn_egg:0",
     "minecraft:spawn_egg:50",
     "futureold:phantom_spawn_egg:0",
     "minecraft:spawn_egg:60",

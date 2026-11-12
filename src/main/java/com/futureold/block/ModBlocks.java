@@ -441,6 +441,8 @@ public final class ModBlocks {
                 return new BlockLoom(spec, m);
             case "brushable":
                 return new BlockBrushable(spec, m);
+            case "creaking_heart":
+                return new BlockCreakingHeart(spec, m);
             case "decorated_pot":
                 return new BlockDecoratedPot(spec, m);
             default:

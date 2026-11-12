@@ -63,6 +63,63 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void creakingTrails(int color, double[] trails, int[] lifetimes) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> {
+                World world = Minecraft.getMinecraft().theWorld;
+                if (world == null) {
+                    return;
+                }
+                for (int i = 0; i < lifetimes.length; i++) {
+                    double[] t = trails;
+                    int k = i * 6;
+                    Minecraft.getMinecraft().effectRenderer.addEffect(
+                        TrailParticle.of(world, t[k], t[k + 1], t[k + 2], t[k + 3], t[k + 4], t[k + 5], color, lifetimes[i]));
+                }
+            });
+    }
+
+    /**
+     * BLOCK_CRUMBLE (TerrainParticle.CrumblingProvider): terrain particles of the block, still, falling, living 1 to
+     * 10 ticks, about the middle by the gaussian spread.
+     */
+    @Override
+    public void creakingCrumble(double x, double y, double z, double xs, double ys, double zs, int count,
+        boolean heart) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> {
+                World world = Minecraft.getMinecraft().theWorld;
+                net.minecraft.block.Block block = com.futureold.block.ModBlocks.get(heart ? "creaking_heart" : "pale_oak_wood");
+                if (world == null || block == null) {
+                    return;
+                }
+                int meta = heart ? com.futureold.block.BlockCreakingHeart.AWAKE
+                    : com.futureold.block.ModBlocks.metaOf("pale_oak_wood");
+                java.util.Random r = world.rand;
+                for (int i = 0; i < count; i++) {
+                    final int lifetime = r.nextInt(10) + 1;
+                    net.minecraft.client.particle.EntityDiggingFX fx = new net.minecraft.client.particle.EntityDiggingFX(
+                        world,
+                        x + r.nextGaussian() * xs,
+                        y + r.nextGaussian() * ys,
+                        z + r.nextGaussian() * zs,
+                        0.0D,
+                        0.0D,
+                        0.0D,
+                        block,
+                        meta) {
+
+                        {
+                            this.motionX = this.motionY = this.motionZ = 0.0D;
+                            this.particleMaxAge = lifetime;
+                        }
+                    };
+                    Minecraft.getMinecraft().effectRenderer.addEffect(fx);
+                }
+            });
+    }
+
+    @Override
     public void eyeblossomTrail(World world, int x, int y, int z, boolean open) {
         Minecraft.getMinecraft().effectRenderer.addEffect(TrailParticle.eyeblossom(world, x, y, z, open));
     }
@@ -342,6 +399,7 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(com.futureold.entity.EntityHoglin.class, new RenderHoglin("hoglin"));
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityZoglin.class, new RenderHoglin("zoglin"));
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCreaking.class, new RenderCreaking());
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntitySpectralArrow.class,
             new net.minecraft.client.renderer.entity.RenderArrow() {
