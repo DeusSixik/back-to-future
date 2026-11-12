@@ -263,8 +263,12 @@ public class BlockGrindstone extends Block implements BakedModels.Holder {
 
         @Override
         public void onCraftMatrixChanged(IInventory inv) {
-            ItemStack a = this.input.getStackInSlot(0);
-            ItemStack b = this.input.getStackInSlot(1);
+            this.output.setInventorySlotContents(0, result(this.input.getStackInSlot(0), this.input.getStackInSlot(1)));
+            detectAndSendChanges();
+        }
+
+        /** What the two slots (either may be empty) give, or null. */
+        public static ItemStack result(ItemStack a, ItemStack b) {
             ItemStack out = null;
             if (a != null && b != null) {
                 if (a.getItem() == b.getItem() && a.isItemStackDamageable() && a.stackSize == 1 && b.stackSize == 1) {
@@ -280,8 +284,7 @@ public class BlockGrindstone extends Block implements BakedModels.Holder {
                     out.stackSize = 1;
                 }
             }
-            this.output.setInventorySlotContents(0, out);
-            detectAndSendChanges();
+            return out;
         }
 
         @Override

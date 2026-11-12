@@ -93,6 +93,15 @@ public class TransmuteRecipe implements IRecipe {
         return false;
     }
 
+    /** The item changed and what changes it: items or ore dictionary names (recipe viewers). */
+    public Object input() {
+        return this.input;
+    }
+
+    public Object material() {
+        return this.material;
+    }
+
     @Override
     public int getRecipeSize() {
         return 2;

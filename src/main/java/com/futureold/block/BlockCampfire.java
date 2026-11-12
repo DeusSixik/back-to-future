@@ -281,7 +281,7 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
     }
 
     /** What a food cooks into here (what a furnace makes of it, if that is food), or null. */
-    static ItemStack cooked(ItemStack raw) {
+    public static ItemStack cooked(ItemStack raw) {
         if (raw == null) {
             return null;
         }

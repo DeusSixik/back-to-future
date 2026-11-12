@@ -21,6 +21,8 @@ public final class Workstations {
     private static Map<String, List<ItemStack>> stonecutting;
     private static Map<String, Spec.Smelting> blasting;
     private static Map<String, Spec.Smelting> smoking;
+    /** All of them as input and result, in the file's order (recipe viewers). */
+    private static List<ItemStack[]> stonecuttingList, blastingList, smokingList;
 
     private Workstations() {}
 
@@ -34,16 +36,27 @@ public final class Workstations {
         }
         Spec.RecipeSpec spec = Spec.recipes();
         stonecutting = new HashMap<>();
-        for (Spec.Smelting r : spec.stonecutting) {
-            ItemStack in = Refs.stack(r.input, 1);
-            ItemStack out = Refs.stack(r.result, r.count);
-            if (in != null && out != null) {
-                stonecutting.computeIfAbsent(key(in), k -> new ArrayList<>())
-                    .add(out);
-            }
+        stonecuttingList = pairs(spec.stonecutting);
+        for (ItemStack[] r : stonecuttingList) {
+            stonecutting.computeIfAbsent(key(r[0]), k -> new ArrayList<>())
+                .add(r[1]);
         }
         blasting = byInput(spec.blasting);
         smoking = byInput(spec.smoking);
+        blastingList = pairs(spec.blasting);
+        smokingList = pairs(spec.smoking);
+    }
+
+    private static List<ItemStack[]> pairs(List<Spec.Smelting> list) {
+        List<ItemStack[]> out = new ArrayList<>();
+        for (Spec.Smelting r : list) {
+            ItemStack in = Refs.stack(r.input, 1);
+            ItemStack result = Refs.stack(r.result, r.count);
+            if (in != null && result != null) {
+                out.add(new ItemStack[] { in, result });
+            }
+        }
+        return Collections.unmodifiableList(out);
     }
 
     private static Map<String, Spec.Smelting> byInput(List<Spec.Smelting> list) {
@@ -62,6 +75,18 @@ public final class Workstations {
         load();
         List<ItemStack> l = in == null ? null : stonecutting.get(key(in));
         return l == null ? Collections.<ItemStack>emptyList() : l;
+    }
+
+    /** Every stonecutting recipe: input and result (copy them before changing). */
+    public static List<ItemStack[]> stonecuttingRecipes() {
+        load();
+        return stonecuttingList;
+    }
+
+    /** Every blast furnace (blast) or smoker recipe: input and result (copy them before changing). */
+    public static List<ItemStack[]> cookingRecipes(boolean blast) {
+        load();
+        return blast ? blastingList : smokingList;
     }
 
     /** What a blast furnace (blast) or a smoker cooks an item into, or null. */

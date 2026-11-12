@@ -63,7 +63,7 @@ public final class Fireworks {
 
     private Fireworks() {}
 
-    static Data data() {
+    public static Data data() {
         if (data == null) {
             try (InputStream in = Fireworks.class.getResourceAsStream("/assets/futureold/fireworks.json")) {
                 data = new Gson().fromJson(new InputStreamReader(in, "UTF-8"), Data.class);

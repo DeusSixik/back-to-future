@@ -93,6 +93,11 @@ public final class BannerPatterns {
         return null;
     }
 
+    /** Pattern items (references) and the patterns each gives. */
+    public static Map<String, List<String>> patternItems() {
+        return Collections.unmodifiableMap(data().items);
+    }
+
     /** The ore name of a color's dyes (26.3's order). */
     public static String dyeName(int color) {
         return DYES[color];

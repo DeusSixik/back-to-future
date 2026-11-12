@@ -147,6 +147,14 @@ public final class ArmorTrims {
             .setTag("Trim", t);
     }
 
+    /** A copy of one armor (one item) with a trim of the data's pattern and material. */
+    public static ItemStack withTrim(ItemStack base, String pattern, String material) {
+        ItemStack out = base.copy();
+        out.stackSize = 1;
+        setTrim(out, pattern, material);
+        return out;
+    }
+
     /** SmithingTrimRecipe.applyTrim: the armor with the trim, or null (no material, or the same trim). */
     public static ItemStack applyTrim(ItemStack template, ItemStack base, ItemStack addition) {
         String pattern = patternOf(template);
@@ -158,10 +166,7 @@ public final class ArmorTrims {
         if (had != null && had[0].equals(pattern) && had[1].equals(material)) {
             return null;
         }
-        ItemStack out = base.copy();
-        out.stackSize = 1;
-        setTrim(out, pattern, material);
-        return out;
+        return withTrim(base, pattern, material);
     }
 
     /** 26.3's equipment asset of an armor (whose trim_overrides darken its own material's trim). */

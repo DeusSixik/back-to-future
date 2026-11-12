@@ -258,6 +258,7 @@ public class FutureOld {
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
         com.futureold.compat.Poses.register();
+        com.futureold.compat.Nei.register();
     }
 
     @Mod.EventHandler

@@ -16,10 +16,11 @@ import com.futureold.content.Spec;
  */
 public final class Smithing {
 
-    private static final class Recipe {
+    /** A smithing_transform recipe; ingredients are items or ore dictionary names. */
+    public static final class Recipe {
 
-        final Object template, base, addition;
-        final ItemStack result;
+        public final Object template, base, addition;
+        public final ItemStack result;
 
         Recipe(Object template, Object base, Object addition, ItemStack result) {
             this.template = template;
@@ -46,6 +47,11 @@ public final class Smithing {
             recipes = list;
         }
         return recipes;
+    }
+
+    /** Every smithing_transform recipe (smithing_trim is ArmorTrims'). */
+    public static List<Recipe> all() {
+        return java.util.Collections.unmodifiableList(recipes());
     }
 
     private static Object ingredient(String ref) {
