@@ -1011,6 +1011,17 @@ public final class Goals {
     }
 
     /**
+     * The damage types of 26.3's panic_environmental_causes that 1.7.10 (and the mod) has: cactus, freeze, a hot floor,
+     * fire, lava, burning (1.7.10's lightning burns: inFire).
+     */
+    private static final java.util.Set<String> PANIC_ENVIRONMENTAL_CAUSES = new java.util.HashSet<>(
+        java.util.Arrays.asList("cactus", "freeze", "hotFloor", "inFire", "lava", "onFire"));
+
+    public static boolean isPanicEnvironmentalCause(DamageSource source) {
+        return PANIC_ENVIRONMENTAL_CAUSES.contains(source.getDamageType());
+    }
+
+    /**
      * 26.3's PanicGoal: hurt by something that panics it (panic_causes) within 2 s, it runs to a random place within
      * 5 (4 up and down), or to water within 5 if it burns.
      */

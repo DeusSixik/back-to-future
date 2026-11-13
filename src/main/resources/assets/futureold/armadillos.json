@@ -1,0 +1,23 @@
+{
+ "food": [
+  "minecraft:spider_eye:0"
+ ],
+ "spawnable_on": [
+  "minecraft:dirt:1",
+  "minecraft:grass:0",
+  "minecraft:hardened_clay:0",
+  "minecraft:sand:1",
+  "minecraft:stained_hardened_clay:0",
+  "minecraft:stained_hardened_clay:1",
+  "minecraft:stained_hardened_clay:12",
+  "minecraft:stained_hardened_clay:14",
+  "minecraft:stained_hardened_clay:4",
+  "minecraft:stained_hardened_clay:8"
+ ],
+ "shed": [
+  "futureold:material:57"
+ ],
+ "brush": [
+  "futureold:material:57"
+ ]
+}

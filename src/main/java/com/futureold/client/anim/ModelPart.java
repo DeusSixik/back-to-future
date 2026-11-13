@@ -27,6 +27,8 @@ public class ModelPart {
     public float yScale = 1.0F;
     public float zScale = 1.0F;
     public boolean visible = true;
+    /** skipDraw: its own cubes not drawn, its children still are (not part of the pose). */
+    public boolean skipDraw;
     private final float[] initial = new float[6];
     private final ModelRenderer cubes;
     private final Map<String, ModelPart> children = new LinkedHashMap<>();
@@ -165,7 +167,7 @@ public class ModelPart {
             GL11.glScalef(this.xScale, this.yScale, this.zScale);
         }
         Tessellator t = Tessellator.instance;
-        for (Object o : this.cubes.cubeList) {
+        for (Object o : this.skipDraw ? java.util.Collections.emptyList() : this.cubes.cubeList) {
             ModelBox box = (ModelBox) o;
             if (isFlat(box)) {
                 renderFlat(box, t, scale);

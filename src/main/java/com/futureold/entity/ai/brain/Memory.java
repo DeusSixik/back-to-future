@@ -63,6 +63,8 @@ public final class Memory<T> {
     public static final Memory<Boolean> IS_IN_WATER = new Memory<>("is_in_water", Codec.UNIT);
     public static final Memory<Boolean> IS_PREGNANT = new Memory<>("is_pregnant", Codec.UNIT);
     public static final Memory<Boolean> IS_PANICKING = new Memory<>("is_panicking", Codec.BOOL);
+    // The armadillo's (ArmadilloAi, its MobSensor)
+    public static final Memory<Boolean> DANGER_DETECTED_RECENTLY = new Memory<>("danger_detected_recently", Codec.BOOL);
     // The goat's (GoatAi, RamTarget, PrepareRamNearestTarget)
     public static final Memory<Integer> RAM_COOLDOWN_TICKS = new Memory<>("ram_cooldown_ticks", Codec.INT);
     public static final Memory<net.minecraft.util.Vec3> RAM_TARGET = new Memory<>("ram_target", Codec.NONE);

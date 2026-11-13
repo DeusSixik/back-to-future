@@ -15064,6 +15064,150 @@
    }
   ]
  },
+ "entity.armadillo.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/ambient1",
+   "mob/armadillo/ambient2",
+   "mob/armadillo/ambient3",
+   "mob/armadillo/ambient4",
+   "mob/armadillo/ambient5",
+   "mob/armadillo/ambient6",
+   "mob/armadillo/ambient7",
+   "mob/armadillo/ambient8"
+  ]
+ },
+ "entity.armadillo.brush": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/armadillo/brush_armadillo1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/armadillo/brush_armadillo1",
+    "volume": 0.9,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/armadillo/brush_armadillo1",
+    "volume": 0.9,
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/armadillo/brush_armadillo2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/armadillo/brush_armadillo2",
+    "volume": 0.9,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/armadillo/brush_armadillo2",
+    "volume": 0.9,
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.armadillo.death": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/death1",
+   "mob/armadillo/death2",
+   "mob/armadillo/death3",
+   "mob/armadillo/death4"
+  ]
+ },
+ "entity.armadillo.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/eat1",
+   "mob/armadillo/eat2",
+   "mob/armadillo/eat3"
+  ]
+ },
+ "entity.armadillo.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/hurt1",
+   "mob/armadillo/hurt2",
+   "mob/armadillo/hurt3",
+   "mob/armadillo/hurt4",
+   "mob/armadillo/hurt5"
+  ]
+ },
+ "entity.armadillo.hurt_reduced": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/hurt_reduced1",
+   "mob/armadillo/hurt_reduced2",
+   "mob/armadillo/hurt_reduced3",
+   "mob/armadillo/hurt_reduced4"
+  ]
+ },
+ "entity.armadillo.land": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/land1",
+   "mob/armadillo/land2",
+   "mob/armadillo/land3",
+   "mob/armadillo/land4"
+  ]
+ },
+ "entity.armadillo.peek": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/peek"
+  ]
+ },
+ "entity.armadillo.roll": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/roll1",
+   "mob/armadillo/roll2",
+   "mob/armadillo/roll3",
+   "mob/armadillo/roll4"
+  ]
+ },
+ "entity.armadillo.scute_drop": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/scute_drop1",
+   {
+    "name": "mob/armadillo/scute_drop1",
+    "pitch": 0.9
+   },
+   "mob/armadillo/scute_drop2",
+   {
+    "name": "mob/armadillo/scute_drop2",
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.armadillo.step": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/step1",
+   "mob/armadillo/step2",
+   "mob/armadillo/step3",
+   "mob/armadillo/step4",
+   "mob/armadillo/step5"
+  ]
+ },
+ "entity.armadillo.unroll_finish": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/unroll_finish1",
+   "mob/armadillo/unroll_finish2"
+  ]
+ },
+ "entity.armadillo.unroll_start": {
+  "category": "player",
+  "sounds": [
+   "mob/armadillo/unroll_start"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [

@@ -471,7 +471,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
      * a creeper's disc (EntityCreeper.onDeath and EntityModSkeleton.Drops), the discs of ItemModRecord.Drops, a slime and
      * a magma cube eaten by a frog (EntityFrog.Food), and what mobs wear: a pig's saddle (EntityPig.dropFewItems),
      * horses' saddle, armor and chest (EntityHorse.dropChestItems), a wolf's armor (WolfArmor), the mod's mounts'
-     * (their dropEquipment), and a goat's horns, which its rams break off (EntityGoat.dropHorn).
+     * (their dropEquipment), a goat's horns, which its rams break off (EntityGoat.dropHorn), and an armadillo's scutes, shed and brushed off.
      */
     private static void specials(Mob m) {
         EntityLiving e = m.entity;
@@ -611,6 +611,22 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                 horns[i] = com.futureold.item.ItemGoatHorn.create(i);
             }
             m.special(oneOf(horns).when("goat_horn"));
+        }
+        if (e instanceof com.futureold.entity.EntityArmadillo) {
+            // not of its death: an adult's shed scute (gameplay/armadillo_shed) and the one brushed off (brush/armadillo)
+            com.futureold.entity.EntityArmadillo.Data a = com.futureold.entity.EntityArmadillo.data();
+            for (String ref : a.shed) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    m.special(new Drop(s).when("armadillo_shed"));
+                }
+            }
+            for (String ref : a.brush) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    m.special(new Drop(s).when("armadillo_brush"));
+                }
+            }
         }
     }
 

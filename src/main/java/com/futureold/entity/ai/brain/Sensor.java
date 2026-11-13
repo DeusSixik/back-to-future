@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 import net.minecraft.entity.EntityCreature;
@@ -447,6 +448,51 @@ public abstract class Sensor<E extends EntityCreature> {
             }
             Brain.of(body)
                 .setMemory(Memory.NEAREST_VISIBLE_WANTED_ITEM, Optional.ofNullable(found));
+        }
+    }
+    /**
+     * MobSensor: every scan, while the mob is ready, a living one near it (nearest_living_entities) that passes the
+     * test sets the memory (true) for its time to live; not ready, the memory is forgotten.
+     */
+    public static class MobSensor<E extends EntityCreature> extends Sensor<E> {
+
+        private final BiPredicate<E, EntityLivingBase> mobTest;
+        private final Predicate<E> readyTest;
+        private final Memory<Boolean> toSet;
+        private final int memoryTimeToLive;
+
+        public MobSensor(int scanRate, BiPredicate<E, EntityLivingBase> mobTest, Predicate<E> readyTest,
+            Memory<Boolean> toSet, int memoryTimeToLive) {
+            super(scanRate);
+            this.mobTest = mobTest;
+            this.readyTest = readyTest;
+            this.toSet = toSet;
+            this.memoryTimeToLive = memoryTimeToLive;
+        }
+
+        @Override
+        protected void doTick(World level, E body) {
+            if (!this.readyTest.test(body)) {
+                Brain.of(body)
+                    .eraseMemory(this.toSet);
+            } else {
+                checkForMobsNearby(body);
+            }
+        }
+
+        @Override
+        public Set<Memory<?>> requires() {
+            return memories(Memory.NEAREST_LIVING_ENTITIES, this.toSet);
+        }
+
+        private void checkForMobsNearby(E body) {
+            Brain<?> brain = Brain.of(body);
+            Optional<List<EntityLivingBase>> living = brain.getMemory(Memory.NEAREST_LIVING_ENTITIES);
+            if (living.isPresent() && living.get()
+                .stream()
+                .anyMatch(entity -> this.mobTest.test(body, entity))) {
+                brain.setMemoryWithExpiry(this.toSet, Boolean.TRUE, this.memoryTimeToLive);
+            }
         }
     }
 }

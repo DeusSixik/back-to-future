@@ -831,6 +831,16 @@
    ]
   },
   {
+   "name": "armadillo_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "armadillo_spawn_egg",
+     "tex": "armadillo_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

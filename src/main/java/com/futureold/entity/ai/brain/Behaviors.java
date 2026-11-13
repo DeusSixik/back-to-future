@@ -135,26 +135,35 @@ public final class Behaviors {
         private final float speedModifier;
         /** AnimalPanic(speed, flyHeight): a flyer's place, in the air or water by its look; else on land. */
         private final Integer flyHeight;
+        /** panicCausingDamageTypes: panic_causes by default. */
+        private final Predicate<DamageSource> panicCauses;
 
         public AnimalPanic(float speedModifier) {
-            this(speedModifier, null);
+            this(speedModifier, null, Goals::isPanicCause);
         }
 
         public AnimalPanic(float speedModifier, int flyHeight) {
-            this(speedModifier, Integer.valueOf(flyHeight));
+            this(speedModifier, Integer.valueOf(flyHeight), Goals::isPanicCause);
         }
 
-        private AnimalPanic(float speedModifier, Integer flyHeight) {
+        /** AnimalPanic(speed, panicCausingDamageTypes): on land, panicked by what the test takes. */
+        public AnimalPanic(float speedModifier, Predicate<DamageSource> panicCauses) {
+            this(speedModifier, null, panicCauses);
+        }
+
+        private AnimalPanic(float speedModifier, Integer flyHeight, Predicate<DamageSource> panicCauses) {
             super(mem(Memory.IS_PANICKING, REGISTERED, Memory.HURT_BY, REGISTERED), 100, 120);
             this.speedModifier = speedModifier;
             this.flyHeight = flyHeight;
+            this.panicCauses = panicCauses;
         }
 
         @Override
         protected boolean checkExtraStartConditions(World level, E body) {
             Brain<?> brain = Brain.of(body);
             Optional<DamageSource> hurtBy = brain.getMemory(Memory.HURT_BY);
-            return hurtBy.isPresent() && Goals.isPanicCause(hurtBy.get()) || brain.hasMemoryValue(Memory.IS_PANICKING);
+            return hurtBy.isPresent() && this.panicCauses.test(hurtBy.get())
+                || brain.hasMemoryValue(Memory.IS_PANICKING);
         }
 
         @Override

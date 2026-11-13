@@ -28,6 +28,13 @@ public class AnimationState {
         this.startTick = STOPPED;
     }
 
+    /** fastForward: as if started the ticks earlier (at the time scale). */
+    public void fastForward(int ticks, float timeScale) {
+        if (isStarted()) {
+            this.startTick -= (int) (ticks * timeScale);
+        }
+    }
+
     public long getTimeInMillis(float ageInTicks) {
         float timeInTicks = ageInTicks - this.startTick;
         return (long) (timeInTicks * 50.0F);
