@@ -3140,6 +3140,29 @@
    ]
   },
   {
+   "name": "copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_golem_statue",
+     "tex": [
+      "copper_block"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "copper_torch",
    "kind": "torch",
    "material": "circuits",
@@ -7891,6 +7914,29 @@
    ]
   },
   {
+   "name": "exposed_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "exposed_copper_golem_statue",
+     "tex": [
+      "exposed_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_exposed"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "exposed_copper_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
@@ -11760,6 +11806,29 @@
      "hand": true
     }
    ]
+  },
+  {
+   "name": "oxidized_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "oxidized_copper_golem_statue",
+     "tex": [
+      "oxidized_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_oxidized"
+    }
+   ],
+   "water": true
   },
   {
    "name": "oxidized_copper_trapdoor",
@@ -19850,6 +19919,29 @@
    ]
   },
   {
+   "name": "waxed_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_copper_golem_statue",
+     "tex": [
+      "copper_block"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "waxed_copper_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
@@ -19965,6 +20057,29 @@
      "hand": true
     }
    ]
+  },
+  {
+   "name": "waxed_exposed_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_exposed_copper_golem_statue",
+     "tex": [
+      "exposed_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_exposed"
+    }
+   ],
+   "water": true
   },
   {
    "name": "waxed_exposed_copper_trapdoor",
@@ -20128,6 +20243,29 @@
    ]
   },
   {
+   "name": "waxed_oxidized_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_oxidized_copper_golem_statue",
+     "tex": [
+      "oxidized_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_oxidized"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "waxed_oxidized_copper_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
@@ -20267,6 +20405,29 @@
    ]
   },
   {
+   "name": "waxed_weathered_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "waxed_weathered_copper_golem_statue",
+     "tex": [
+      "weathered_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_weathered"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "waxed_weathered_copper_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
@@ -20404,6 +20565,29 @@
      "hand": true
     }
    ]
+  },
+  {
+   "name": "weathered_copper_golem_statue",
+   "kind": "copper_golem_statue",
+   "material": "rock_soft",
+   "sound": "futureold:copper_golem_statue",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "weathered_copper_golem_statue",
+     "tex": [
+      "weathered_copper"
+     ],
+     "hardness": 3.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "copper_golem_weathered"
+    }
+   ],
+   "water": true
   },
   {
    "name": "weathered_copper_trapdoor",

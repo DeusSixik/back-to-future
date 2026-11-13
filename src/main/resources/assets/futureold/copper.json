@@ -139,6 +139,16 @@
    "futureold:waxed_exposed_lightning_rod:0",
    "futureold:waxed_weathered_lightning_rod:0",
    "futureold:waxed_oxidized_lightning_rod:0"
+  ],
+  [
+   "futureold:copper_golem_statue:0",
+   "futureold:exposed_copper_golem_statue:0",
+   "futureold:weathered_copper_golem_statue:0",
+   "futureold:oxidized_copper_golem_statue:0",
+   "futureold:waxed_copper_golem_statue:0",
+   "futureold:waxed_exposed_copper_golem_statue:0",
+   "futureold:waxed_weathered_copper_golem_statue:0",
+   "futureold:waxed_oxidized_copper_golem_statue:0"
   ]
  ]
 }

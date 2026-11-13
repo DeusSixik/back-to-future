@@ -911,6 +911,16 @@
    ]
   },
   {
+   "name": "copper_golem_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "copper_golem_spawn_egg",
+     "tex": "copper_golem_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

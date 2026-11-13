@@ -176,15 +176,20 @@ public final class SpearRender implements HeldModel {
 
     /** item/generated: the sprite from z 7.5 to 8.5 px, its edges filled in, with the glint if enchanted. */
     static void sprite(IIcon icon, boolean glint) {
+        sprite(icon, glint, TextureMap.locationItemsTexture, 0xFFFFFF);
+    }
+
+    /** The same of a sprite of that atlas (a block item's: the blocks'), tinted (a render pass's color). */
+    static void sprite(IIcon icon, boolean glint, net.minecraft.util.ResourceLocation atlas, int color) {
         if (icon == null) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
         mc.getTextureManager()
-            .bindTexture(TextureMap.locationItemsTexture);
+            .bindTexture(atlas);
         GL11.glPushMatrix();
         GL11.glTranslatef(0.0F, 0.0F, 8.5F / 16.0F);
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+        GL11.glColor4f((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         Tessellator t = Tessellator.instance;
         ItemRenderer.renderItemIn2D(

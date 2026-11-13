@@ -1201,6 +1201,7 @@
     "minecraft:dragon_egg:0",
     "minecraft:end_portal_frame:0",
     "minecraft:ender_eye:0",
+    "futureold:copper_golem_statue:0",
     "futureold:pillar_8:0"
    ]
   },
@@ -1755,6 +1756,7 @@
     "futureold:tropical_fish_spawn_egg:0",
     "minecraft:spawn_egg:96",
     "futureold:sniffer_spawn_egg:0",
+    "futureold:copper_golem_spawn_egg:0",
     "futureold:iron_golem_spawn_egg:0",
     "futureold:snow_golem_spawn_egg:0",
     "futureold:trader_llama_spawn_egg:0",

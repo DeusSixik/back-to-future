@@ -221,8 +221,77 @@ public class BlockCopperChest extends BlockContainer implements ModBlocks.HasVar
         return new InventoryLargeChest("container.chestDouble", left, right);
     }
 
+    /**
+     * ChestBlock.getContainer(.., false) (the copper golem's): what the chest shows, none when it or its other half is
+     * blocked.
+     */
+    public static IInventory container(World world, int x, int y, int z) {
+        Tile o = other(world, x, y, z);
+        if (blocked(world, x, y, z) || o != null && blocked(world, o.xCoord, o.yCoord, o.zCoord)) {
+            return null;
+        }
+        return inventory(world, x, y, z);
+    }
+
+    /** ChestBlock.getConnectedBlockPos: where the other half is, if it is still one. */
+    public static int[] partnerPos(IBlockAccess world, int x, int y, int z) {
+        Tile o = other(world, x, y, z);
+        return o == null ? null : new int[] { o.xCoord, o.yCoord, o.zCoord };
+    }
+
+    /**
+     * CopperChestBlock.getFromCopperBlock (the copper golem built on a copper block): the copper chest of that copper's
+     * age (unwaxed) facing so (south, west, north, east), joined to a single copper chest of the same facing on its
+     * left, else on its right (ChestBlock.getChestType); joined, both are the less aged of the two, unwaxed
+     * (getLeastOxidizedChestOfConnectedBlocks, and the other's updateShape taking the new one's block).
+     */
+    public static void placeFromCopperBlock(World world, int x, int y, int z, int stage, int facing) {
+        Block plain = ModBlocks.get("copper_chest");
+        int[] fam = Copper.of(plain, ModBlocks.metaOf("copper_chest"));
+        if (fam == null) {
+            return;
+        }
+        stage &= 3;
+        int type = SINGLE;
+        Tile partner = null;
+        for (int t : new int[] { LEFT, RIGHT }) {
+            int[] d = partner(facing, t);
+            Block nb = world.getBlock(x + d[0], y, z + d[1]);
+            Tile o = tile(world, x + d[0], y, z + d[1]);
+            if (nb instanceof BlockCopperChest && o != null
+                && o.type == SINGLE
+                && (world.getBlockMetadata(x + d[0], y, z + d[1]) & 3) == facing) {
+                type = t;
+                partner = o;
+                break;
+            }
+        }
+        if (partner != null) {
+            int[] pe = Copper.of(partner.getBlockType(), partner.getBlockMetadata());
+            if (pe != null) {
+                stage = Math.min(stage, pe[1] & 3);
+            }
+        }
+        world.setBlock(x, y, z, Copper.block(fam[0], stage), Copper.variantMeta(fam[0], stage) | facing, 2);
+        if (partner != null) {
+            int px = partner.xCoord, pz = partner.zCoord;
+            int[] pe = Copper.of(world.getBlock(px, y, pz), world.getBlockMetadata(px, y, pz));
+            if (pe != null && pe[1] != stage) {
+                Copper.set(world, px, y, pz, stage);
+            }
+            Tile t = tile(world, x, y, z);
+            Tile o = tile(world, px, y, pz);
+            if (t != null && o != null) {
+                t.type = type;
+                o.type = type == LEFT ? RIGHT : LEFT;
+                t.sync();
+                o.sync();
+            }
+        }
+    }
+
     /** ChestBlock.isChestBlockedAt: a block over it, or a cat sitting on it. */
-    private static boolean blocked(World world, int x, int y, int z) {
+    public static boolean blocked(World world, int x, int y, int z) {
         return world.getBlock(x, y + 1, z)
             .isNormalCube() || com.futureold.entity.EntityCat.sittingOn(world, x, y, z);
     }

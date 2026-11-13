@@ -97,9 +97,22 @@ public final class Copper {
     }
 
     /** {family, stage} of a block of the world, or null when it is not aging copper. */
-    static int[] of(Block b, int meta) {
+    public static int[] of(Block b, int meta) {
         int[][] v = BY_BLOCK.get(b);
         return v == null ? null : v[variant(b, meta)];
+    }
+
+    /** The block of a family's stage (0 to 3 unwaxed, 4 to 7 the waxed ones). */
+    public static Block block(int family, int stage) {
+        return blocks[family][stage];
+    }
+
+    /** The meta of a family's stage (the variant's: its block's own state, such as facing, is left out). */
+    public static int variantMeta(int family, int stage) {
+        Block b = blocks[family][stage];
+        int m = metas[family][stage];
+        return b instanceof ModBlocks.HasVariants ? ((ModBlocks.HasVariants) b).variants()
+            .withVariant(m, 0) : m;
     }
 
     /** Turns the copper at (x, y, z) into another stage of its family, keeping its state (facing, half...). */

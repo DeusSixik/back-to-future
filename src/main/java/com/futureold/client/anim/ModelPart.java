@@ -147,6 +147,23 @@ public class ModelPart {
         this.zScale += v.z;
     }
 
+    /** ModelPart.translateAndRotate: its pose onto the GL matrix (for what is drawn at it: a held item, a block). */
+    public void translateAndRotate(float scale) {
+        GL11.glTranslatef(this.x * scale, this.y * scale, this.z * scale);
+        if (this.zRot != 0.0F) {
+            GL11.glRotatef(this.zRot * (180.0F / (float) Math.PI), 0.0F, 0.0F, 1.0F);
+        }
+        if (this.yRot != 0.0F) {
+            GL11.glRotatef(this.yRot * (180.0F / (float) Math.PI), 0.0F, 1.0F, 0.0F);
+        }
+        if (this.xRot != 0.0F) {
+            GL11.glRotatef(this.xRot * (180.0F / (float) Math.PI), 1.0F, 0.0F, 0.0F);
+        }
+        if (this.xScale != 1.0F || this.yScale != 1.0F || this.zScale != 1.0F) {
+            GL11.glScalef(this.xScale, this.yScale, this.zScale);
+        }
+    }
+
     /** ModelPart.render: its pose, its cubes, its children. */
     public void render(float scale) {
         if (!this.visible) {

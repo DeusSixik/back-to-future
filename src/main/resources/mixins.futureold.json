@@ -80,7 +80,10 @@
     "early.MixinEntityCreature",
     "early.MixinBlockSoulSand",
     "early.MixinBlockEnderChest",
-    "early.MixinContainer"
+    "early.MixinContainer",
+    "early.MixinBlockPumpkin",
+    "early.MixinEntityAILookAtVillager",
+    "early.MixinTileEntityChest"
   ],
   "client": [
     "early.client.MixinRenderBlocks",

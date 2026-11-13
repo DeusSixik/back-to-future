@@ -631,6 +631,11 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(held);
             m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
         }
+        if (e instanceof com.futureold.entity.EntityCopperGolem) {
+            // The poppy an iron golem put on its antenna, always (a guaranteed drop); what it carries from a chest
+            // (anything) drops too, which no page can list
+            m.special(new Drop(new ItemStack(Blocks.red_flower, 1, 0)).when("antenna"));
+        }
         if (e instanceof com.futureold.entity.EntityVindicator) {
             // finalizeSpawn's iron axe, at 1.7.10's equipment drop chance; a captain's ominous banner always (2.0)
             Drop held = new Drop(new ItemStack(Items.iron_axe)).when("held");

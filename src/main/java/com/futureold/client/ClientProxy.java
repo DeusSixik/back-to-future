@@ -630,6 +630,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityVex.class, new RenderVex());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRavager.class, new RenderRavager());
         RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityCopperGolem.class, new RenderCopperGolem());
+        RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntitySniffer.class, new RenderSniffer());
@@ -696,6 +698,16 @@ public class ClientProxy extends CommonProxy {
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
             net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
             new ArchaeologyRender.PotItem());
+        ClientRegistry.bindTileEntitySpecialRenderer(
+            com.futureold.block.BlockCopperGolemStatue.Tile.class,
+            new CopperGolemStatueRender());
+        CopperGolemStatueRender.Item statueItem = new CopperGolemStatueRender.Item();
+        for (net.minecraft.block.Block b : ModBlocks.all()
+            .keySet()) {
+            if (b instanceof com.futureold.block.BlockCopperGolemStatue) {
+                MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(b), statueItem);
+            }
+        }
         ConduitRender conduit = new ConduitRender();
         ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockConduit.Tile.class, conduit);
         MinecraftForgeClient

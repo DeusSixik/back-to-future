@@ -10310,6 +10310,14 @@
   },
   {
    "ingredients": [
+    "futureold:copper_golem_statue:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_copper_golem_statue:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "futureold:cube_17:0",
     "futureold:material:9"
    ],
@@ -10410,6 +10418,14 @@
     "futureold:material:9"
    ],
    "result": "futureold:cube_9:13",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:exposed_copper_golem_statue:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_exposed_copper_golem_statue:0",
    "count": 1
   },
   {
@@ -10534,6 +10550,14 @@
   },
   {
    "ingredients": [
+    "futureold:oxidized_copper_golem_statue:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_oxidized_copper_golem_statue:0",
+   "count": 1
+  },
+  {
+   "ingredients": [
     "futureold:cube_17:2",
     "futureold:material:9"
    ],
@@ -10642,6 +10666,14 @@
     "futureold:material:9"
    ],
    "result": "futureold:cube_48:3",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "futureold:weathered_copper_golem_statue:0",
+    "futureold:material:9"
+   ],
+   "result": "futureold:waxed_weathered_copper_golem_statue:0",
    "count": 1
   },
   {

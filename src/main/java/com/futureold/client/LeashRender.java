@@ -90,6 +90,10 @@ public final class LeashRender {
         } else if (e instanceof com.futureold.entity.EntityLlama) {
             y = 0.75F;
             z = 0.5F;
+        } else if (e instanceof com.futureold.entity.EntityCopperGolem) {
+            // CopperGolem.getLeashOffset: (0, 0.75 of its eye height, 0)
+            y = 0.75F;
+            z = 0.0F;
         } else if (e instanceof com.futureold.entity.EntityHappyGhast) {
             // HappyGhast.getLeashOffset: Vec3.ZERO
             return new double[] { 0.0D, 0.0D };

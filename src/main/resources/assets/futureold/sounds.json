@@ -2849,6 +2849,50 @@
    "block/chain/step6"
   ]
  },
+ "block.copper_golem_statue.break": {
+  "category": "block",
+  "sounds": [
+   "block/copper_statue/break1",
+   "block/copper_statue/break2",
+   "block/copper_statue/break3"
+  ]
+ },
+ "block.copper_golem_statue.step": {
+  "category": "block",
+  "sounds": [
+   "block/copper_statue/hit1",
+   "block/copper_statue/hit2",
+   "block/copper_statue/hit3",
+   "block/copper_statue/hit4"
+  ]
+ },
+ "block.copper_golem_statue.place": {
+  "category": "block",
+  "sounds": [
+   "block/copper_statue/place1",
+   "block/copper_statue/place2",
+   "block/copper_statue/place3",
+   "block/copper_statue/place4"
+  ]
+ },
+ "block.copper_golem_statue.hit": {
+  "category": "block",
+  "sounds": [
+   "block/copper_statue/hit1",
+   "block/copper_statue/hit2",
+   "block/copper_statue/hit3",
+   "block/copper_statue/hit4"
+  ]
+ },
+ "block.copper_golem_statue.fall": {
+  "category": "block",
+  "sounds": [
+   "block/copper_statue/hit1",
+   "block/copper_statue/hit2",
+   "block/copper_statue/hit3",
+   "block/copper_statue/hit4"
+  ]
+ },
  "block.copper_grate.break": {
   "category": "block",
   "sounds": [
@@ -15252,6 +15296,174 @@
    "mob/ravager/stun1",
    "mob/ravager/stun2",
    "mob/ravager/stun3"
+  ]
+ },
+ "entity.copper_golem.death": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/regular/death"
+  ]
+ },
+ "entity.copper_golem.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/regular/hurt1",
+   "mob/coppergolem/regular/hurt2",
+   "mob/coppergolem/regular/hurt3",
+   "mob/coppergolem/regular/hurt4"
+  ]
+ },
+ "entity.copper_golem.item_drop": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/item_drop"
+  ]
+ },
+ "entity.copper_golem.item_no_drop": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/item_no_drop"
+  ]
+ },
+ "entity.copper_golem.no_item_get": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/no_item_get"
+  ]
+ },
+ "entity.copper_golem.no_item_no_get": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/no_item_no_get"
+  ]
+ },
+ "entity.copper_golem.shear": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/shear"
+  ]
+ },
+ "entity.copper_golem.spawn": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/spawn"
+  ]
+ },
+ "entity.copper_golem.spin": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/regular/spin1",
+   "mob/coppergolem/regular/spin2",
+   "mob/coppergolem/regular/spin3",
+   "mob/coppergolem/regular/spin4",
+   "mob/coppergolem/regular/spin5",
+   "mob/coppergolem/regular/spin6",
+   "mob/coppergolem/regular/spin7"
+  ]
+ },
+ "entity.copper_golem.step": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/regular/step1",
+   "mob/coppergolem/regular/step2",
+   "mob/coppergolem/regular/step3",
+   "mob/coppergolem/regular/step4",
+   "mob/coppergolem/regular/step5",
+   "mob/coppergolem/regular/step6",
+   "mob/coppergolem/regular/step7",
+   "mob/coppergolem/regular/step8",
+   "mob/coppergolem/regular/step9"
+  ]
+ },
+ "entity.copper_golem_weathered.death": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/weathered/death"
+  ]
+ },
+ "entity.copper_golem_weathered.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/weathered/hurt1",
+   "mob/coppergolem/weathered/hurt2",
+   "mob/coppergolem/weathered/hurt3",
+   "mob/coppergolem/weathered/hurt4"
+  ]
+ },
+ "entity.copper_golem_weathered.spin": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/weathered/spin1",
+   "mob/coppergolem/weathered/spin2",
+   "mob/coppergolem/weathered/spin3",
+   "mob/coppergolem/weathered/spin4",
+   "mob/coppergolem/weathered/spin5",
+   "mob/coppergolem/weathered/spin6",
+   "mob/coppergolem/weathered/spin7"
+  ]
+ },
+ "entity.copper_golem_weathered.step": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/weathered/step1",
+   "mob/coppergolem/weathered/step2",
+   "mob/coppergolem/weathered/step3",
+   "mob/coppergolem/weathered/step4",
+   "mob/coppergolem/weathered/step5",
+   "mob/coppergolem/weathered/step6",
+   "mob/coppergolem/weathered/step7",
+   "mob/coppergolem/weathered/step8",
+   "mob/coppergolem/weathered/step9"
+  ]
+ },
+ "entity.copper_golem_oxidized.death": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/oxidized/death"
+  ]
+ },
+ "entity.copper_golem_oxidized.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/oxidized/hurt1",
+   "mob/coppergolem/oxidized/hurt2",
+   "mob/coppergolem/oxidized/hurt3",
+   "mob/coppergolem/oxidized/hurt4"
+  ]
+ },
+ "entity.copper_golem_oxidized.spin": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/oxidized/spin1",
+   "mob/coppergolem/oxidized/spin2",
+   "mob/coppergolem/oxidized/spin3",
+   "mob/coppergolem/oxidized/spin4",
+   "mob/coppergolem/oxidized/spin5",
+   "mob/coppergolem/oxidized/spin6",
+   "mob/coppergolem/oxidized/spin7"
+  ]
+ },
+ "entity.copper_golem_oxidized.step": {
+  "category": "player",
+  "sounds": [
+   "mob/coppergolem/oxidized/step1",
+   "mob/coppergolem/oxidized/step2",
+   "mob/coppergolem/oxidized/step3",
+   "mob/coppergolem/oxidized/step4",
+   "mob/coppergolem/oxidized/step5",
+   "mob/coppergolem/oxidized/step6",
+   "mob/coppergolem/oxidized/step7",
+   "mob/coppergolem/oxidized/step8",
+   "mob/coppergolem/oxidized/step9"
+  ]
+ },
+ "entity.copper_golem_become_statue": {
+  "category": "player",
+  "sounds": [
+   "block/copper_statue/become_statue1",
+   "block/copper_statue/become_statue2",
+   "block/copper_statue/become_statue3",
+   "block/copper_statue/become_statue4"
   ]
  },
  "entity.goat.ambient": {

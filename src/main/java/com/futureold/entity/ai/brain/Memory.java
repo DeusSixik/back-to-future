@@ -196,6 +196,17 @@ public final class Memory<T> {
         "nearest_player_holding_wanted_item",
         Codec.NONE);
     public static final Memory<Boolean> ATE_RECENTLY = new Memory<>("ate_recently", Codec.NONE);
+    // the copper golem's (TransportItemsBetweenContainers): the chests it looked into or could not reach, each
+    // {dimension id, x, y, z} (26.3's Set<GlobalPos>, saved as a list); its cooldown has no codec (not saved)
+    public static final Memory<List<int[]>> VISITED_BLOCK_POSITIONS = new Memory<>(
+        "visited_block_positions",
+        Codec.GLOBAL_POS_LIST);
+    public static final Memory<List<int[]>> UNREACHABLE_TRANSPORT_BLOCK_POSITIONS = new Memory<>(
+        "unreachable_transport_block_positions",
+        Codec.GLOBAL_POS_LIST);
+    public static final Memory<Integer> TRANSPORT_ITEMS_COOLDOWN_TICKS = new Memory<>(
+        "transport_items_cooldown_ticks",
+        Codec.NONE);
     public static final Memory<Integer> ITEM_PICKUP_COOLDOWN_TICKS = new Memory<>(
         "item_pickup_cooldown_ticks",
         Codec.INT);

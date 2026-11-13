@@ -108,6 +108,8 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
         GameRegistry.registerTileEntity(com.futureold.block.BlockCreakingHeart.Tile.class, MOD_ID + ":creaking_heart");
         GameRegistry.registerTileEntity(com.futureold.block.BlockConduit.Tile.class, MOD_ID + ":conduit");
+        GameRegistry
+            .registerTileEntity(com.futureold.block.BlockCopperGolemStatue.Tile.class, MOD_ID + ":copper_golem_statue");
         com.futureold.entity.EntityCat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityCat.CreeperFear());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());
@@ -185,6 +187,7 @@ public class FutureOld {
         com.futureold.entity.EntityEvokerFangs.register(this);
         com.futureold.entity.EntityVex.register(this);
         com.futureold.entity.EntityRavager.register(this);
+        com.futureold.entity.EntityCopperGolem.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
