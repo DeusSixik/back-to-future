@@ -44,7 +44,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * A golden dandelion stops or starts again its growing up (entity/AgeLock). 1.7.10's ways: its sensor of the nearest
  * players is left out, as nothing of its brain reads it.
  */
-public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, BucketMob {
+public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, BucketMob, AgeLock.Grows {
 
     public static final int TICKS_TO_BE_FROG = 24000;
     private static final int DATA_AGE_LOCKED = 16;
@@ -378,8 +378,25 @@ public class EntityTadpole extends EntityCreature implements AiMob, BrainMob, Bu
         return this.age;
     }
 
+    @Override
+    public boolean futureold$isAgeLocked() {
+        return isAgeLocked();
+    }
+
+    @Override
+    public void futureold$setAgeLocked(boolean locked) {
+        setAgeLocked(locked);
+    }
+
+    /** A tadpole always takes a golden dandelion. */
+    @Override
+    public boolean futureold$lockable() {
+        return true;
+    }
+
     /** setAgeLockedData of a golden dandelion: locked or not, it starts growing up from the start. */
-    public void lockAge(boolean locked) {
+    @Override
+    public void futureold$lockAge(boolean locked) {
         setAgeLocked(locked);
         setAge(0);
     }

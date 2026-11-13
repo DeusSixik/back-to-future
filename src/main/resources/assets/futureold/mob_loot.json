@@ -163,6 +163,15 @@
     "chance": 0.2
    }
   ],
+  "futureold.glow_squid": [
+   {
+    "item": "futureold:material:13",
+    "min": 1,
+    "max": 3,
+    "chance": 1.0,
+    "looting": true
+   }
+  ],
   "futureold.guardian": [
    {
     "item": "futureold:material:11",

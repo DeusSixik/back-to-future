@@ -161,6 +161,9 @@ public class CommonProxy {
     /** 26.3's dolphin particle (SuspendedTownParticle's DolphinSpeedProvider; client). */
     public void dolphinSpeed(World world, double x, double y, double z) {}
 
+    /** A glow squid's glow particle (GlowSquid.aiStep's ParticleTypes.GLOW; client). */
+    public void glowSquidGlow(World world, double x, double y, double z) {}
+
     /** 26.3's spit particle (client). */
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {}
 }

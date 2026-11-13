@@ -851,6 +851,16 @@
    ]
   },
   {
+   "name": "glow_squid_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "glow_squid_spawn_egg",
+     "tex": "glow_squid_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

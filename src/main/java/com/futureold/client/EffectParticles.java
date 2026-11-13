@@ -37,6 +37,7 @@ public final class EffectParticles {
         FutureOld.MOD_ID,
         "textures/particle/nautilus.png");
     private static final ResourceLocation[] BREATH = new ResourceLocation[3];
+    private static final ResourceLocation GLOW = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glow.png");
     /** The end rod's sprites, as particles/end_rod.json lists them (glitter_7 to glitter_0). */
     private static final ResourceLocation[] GLITTER = new ResourceLocation[8];
 
@@ -54,6 +55,10 @@ public final class EffectParticles {
 
     static void ageLock(int entity, boolean locked) {
         LOCKS.put(entity, locked ? -40 : 40);
+    }
+
+    static void glowSquidGlow(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new GlowSquidGlow(world, x, y, z));
     }
 
     static void dragonBreath(World world, double x, double y, double z, double vx, double vy, double vz, float power) {
@@ -279,6 +284,17 @@ public final class EffectParticles {
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
                 world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);
                 return true;
+            case com.futureold.entity.Squids.INK: {
+                net.minecraft.entity.Entity e = world.getEntityByID(data);
+                if (e instanceof net.minecraft.entity.passive.EntitySquid) {
+                    boolean glow = e instanceof com.futureold.entity.EntityGlowSquid;
+                    com.futureold.entity.Squids.inkParticles(
+                        (net.minecraft.entity.passive.EntitySquid) e,
+                        (px, py, pz, vx, vy, vz) -> Minecraft.getMinecraft().effectRenderer
+                            .addEffect(new SquidInk(world, px, py, pz, vx, vy, vz, glow)));
+                }
+                return true;
+            }
             case com.futureold.entity.WardenAi.SONIC_BOOM_RING:
                 Minecraft.getMinecraft().effectRenderer.addEffect(
                     new SonicBoom(
@@ -1073,4 +1089,137 @@ public final class EffectParticles {
         }
     }
 
+    /**
+     * SquidInkParticle (a SimpleAnimatedParticle without gravity): black (glow ink: 0.2, 0.8, 0.6), half a block across,
+     * 6 to 30 ticks, its speed as sent (Squids.inkParticles), slowing by 0.92 a tick, through blocks, fully lit; its
+     * sprite by age (generic_7 to _0: 1.7.10's sheet), fading out past half its life; in air it sinks.
+     */
+    private static final class SquidInk extends net.minecraft.client.particle.EntityFX {
+
+        SquidInk(World world, double x, double y, double z, double vx, double vy, double vz, boolean glow) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.particleScale = 5.0F;
+            this.particleAlpha = 1.0F;
+            if (glow) {
+                this.particleRed = 0.2F;
+                this.particleGreen = 0.8F;
+                this.particleBlue = 0.6F;
+            } else {
+                this.particleRed = this.particleGreen = this.particleBlue = 0.0F;
+            }
+            this.particleMaxAge = (int) (0.5F * 12.0F / (this.rand.nextFloat() * 0.8F + 0.2F));
+            this.noClip = true;
+            this.motionX = vx;
+            this.motionY = vy;
+            this.motionZ = vz;
+            sprite();
+        }
+
+        /** SpriteSet.get(age, lifetime) of the 8 sprites listed from generic_7. */
+        private void sprite() {
+            setParticleTextureIndex(7 - this.particleAge * 7 / Math.max(1, this.particleMaxAge));
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return 0xF000F0;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.92D;
+            this.motionY *= 0.92D;
+            this.motionZ *= 0.92D;
+            sprite();
+            if (this.particleAge > this.particleMaxAge / 2) {
+                this.particleAlpha = 1.0F - ((float) this.particleAge - this.particleMaxAge / 2) / this.particleMaxAge;
+            }
+            if (this.worldObj.isAirBlock(
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ))) {
+                this.motionY -= 0.0074F;
+            }
+        }
+    }
+
+    /**
+     * GlowParticle of GlowSquidProvider: a pale green or a dark teal glint, three quarters the size, 8 to 40 ticks,
+     * drifting a little (Particle's random speed from (0.5 - r, 0, 0.5 - r), a fifth of it up, a tenth across), slowing
+     * by 0.96 a tick (faster across when it stops rising), through blocks; it lights itself up as it ages
+     * (addSmoothBlockEmission).
+     */
+    private static final class GlowSquidGlow extends Own {
+
+        GlowSquidGlow(World world, double x, double y, double z) {
+            super(world, x, y, z);
+            // Particle(level, x, y, z, xa, ya, za)
+            double xd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double yd = (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double zd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double speed = (this.rand.nextFloat() + this.rand.nextFloat() + 1.0F) * 0.15F;
+            double dd = Math.sqrt(xd * xd + yd * yd + zd * zd);
+            this.motionX = xd / dd * speed * 0.4F;
+            this.motionY = yd / dd * speed * 0.4F + 0.1F;
+            this.motionZ = zd / dd * speed * 0.4F;
+            this.particleScale *= 0.75F;
+            this.noClip = true;
+            if (this.rand.nextBoolean()) {
+                this.particleRed = 0.6F;
+                this.particleGreen = 1.0F;
+                this.particleBlue = 0.8F;
+            } else {
+                this.particleRed = 0.08F;
+                this.particleGreen = 0.4F;
+                this.particleBlue = 0.4F;
+            }
+            this.particleAlpha = 1.0F;
+            this.motionY *= 0.2F;
+            this.motionX *= 0.1F;
+            this.motionZ *= 0.1F;
+            this.particleMaxAge = (int) (8.0D / (this.rand.nextDouble() * 0.8D + 0.2D));
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return GLOW;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            int light = super.getBrightnessForRender(partial);
+            float b = Math.max(0.0F, Math.min(1.0F, (this.particleAge + partial) / this.particleMaxAge));
+            int block = Math.min((light & 0xFFFF) + (int) (b * 240.0F), 240);
+            return light & 0xFFFF0000 | block;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            double y0 = this.posY;
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            if (this.posY == y0) {
+                // speedUpWhenYMotionIsBlocked
+                this.motionX *= 1.1D;
+                this.motionZ *= 1.1D;
+            }
+            this.motionX *= 0.96D;
+            this.motionY *= 0.96D;
+            this.motionZ *= 0.96D;
+        }
+    }
 }

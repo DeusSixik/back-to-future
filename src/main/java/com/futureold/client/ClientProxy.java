@@ -205,6 +205,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void glowSquidGlow(World world, double x, double y, double z) {
+        EffectParticles.glowSquidGlow(world, x, y, z);
+    }
+
+    @Override
     public void dolphinSpeed(World world, double x, double y, double z) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
             .addEffect(new DolphinSpeedParticle(world, x, y, z));
@@ -634,6 +639,10 @@ public class ClientProxy extends CommonProxy {
             });
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.item.EntityEnderCrystal.class, new RenderEndCrystal());
+        // 1.7.10's squid with 26.3's models and textures, and the glow squid (entity/Squids)
+        RenderSquid squid = new RenderSquid();
+        RenderingRegistry.registerEntityRenderingHandler(net.minecraft.entity.passive.EntitySquid.class, squid);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGlowSquid.class, squid);
         // 1.7.10's chicken with 26.3's variants and models, its egg of the variant's sprite (entity/Chickens)
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityChicken.class, new RenderChicken());

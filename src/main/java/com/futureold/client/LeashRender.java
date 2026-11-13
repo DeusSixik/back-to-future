@@ -57,7 +57,8 @@ public final class LeashRender {
         } else if (e instanceof EntitySnowman) {
             s = new float[] { 1.7F, 0.7F };
         } else if (e instanceof EntitySquid) {
-            s = new float[] { 0.4F, 0.8F };
+            // Squid.BABY_DIMENSIONS: not half the adult's (entity/Squids)
+            return new float[] { com.futureold.entity.Squids.eyeHeight((EntitySquid) e), e.width };
         } else {
             return new float[] { e.getEyeHeight(), e.width };
         }

@@ -27,6 +27,7 @@
   "futureold.creaking",
   "futureold.dolphin",
   "futureold.elder_guardian",
+  "futureold.glow_squid",
   "futureold.nautilus",
   "futureold.pufferfish",
   "futureold.salmon",
@@ -37,6 +38,7 @@
  "axolotl_hunt_targets": [
   "Squid",
   "futureold.cod",
+  "futureold.glow_squid",
   "futureold.pufferfish",
   "futureold.salmon",
   "futureold.tadpole",
@@ -70,6 +72,7 @@
   "futureold.cod",
   "futureold.dolphin",
   "futureold.elder_guardian",
+  "futureold.glow_squid",
   "futureold.guardian",
   "futureold.nautilus",
   "futureold.pufferfish",

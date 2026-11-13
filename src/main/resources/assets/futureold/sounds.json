@@ -10891,6 +10891,41 @@
    "mob/chicken/plop"
   ]
  },
+ "entity.squid.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/squid/ambient1",
+   "mob/squid/ambient2",
+   "mob/squid/ambient3",
+   "mob/squid/ambient4",
+   "mob/squid/ambient5"
+  ]
+ },
+ "entity.squid.death": {
+  "category": "player",
+  "sounds": [
+   "mob/squid/death1",
+   "mob/squid/death2",
+   "mob/squid/death3"
+  ]
+ },
+ "entity.squid.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/squid/hurt1",
+   "mob/squid/hurt2",
+   "mob/squid/hurt3",
+   "mob/squid/hurt4"
+  ]
+ },
+ "entity.squid.squirt": {
+  "category": "player",
+  "sounds": [
+   "mob/squid/squirt1",
+   "mob/squid/squirt2",
+   "mob/squid/squirt3"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [
@@ -15587,6 +15622,41 @@
     "name": "mob/chicken/plop",
     "pitch": 0.8
    }
+  ]
+ },
+ "entity.glow_squid.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/glow_squid/ambient1",
+   "mob/glow_squid/ambient2",
+   "mob/glow_squid/ambient3",
+   "mob/glow_squid/ambient4",
+   "mob/glow_squid/ambient5"
+  ]
+ },
+ "entity.glow_squid.death": {
+  "category": "player",
+  "sounds": [
+   "mob/glow_squid/death1",
+   "mob/glow_squid/death2",
+   "mob/glow_squid/death3"
+  ]
+ },
+ "entity.glow_squid.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/glow_squid/hurt1",
+   "mob/glow_squid/hurt2",
+   "mob/glow_squid/hurt3",
+   "mob/glow_squid/hurt4"
+  ]
+ },
+ "entity.glow_squid.squirt": {
+  "category": "player",
+  "sounds": [
+   "mob/glow_squid/squirt1",
+   "mob/glow_squid/squirt2",
+   "mob/glow_squid/squirt3"
   ]
  },
  "block.beehive.drip": {

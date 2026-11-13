@@ -88,6 +88,7 @@ public class ItemModSpawnEgg extends Item {
             case "goat":
             case "armadillo":
             case "sniffer":
+            case "glow_squid":
                 this.entity = com.futureold.FutureOld.MOD_ID + "." + m;
                 this.type = 0;
                 break;
@@ -276,6 +277,10 @@ public class ItemModSpawnEgg extends Item {
                     offspring instanceof com.futureold.entity.EntitySniffer
                         ? com.futureold.entity.EntitySniffer.BABY_START_AGE
                         : -24000);
+            } else if (offspring instanceof com.futureold.entity.Squids.Squid) {
+                // Squid's getBreedOffspring of its kind, AgeableMob.setBaby
+                ((com.futureold.entity.Squids.Squid) offspring)
+                    .futureold$setAge(com.futureold.entity.Squids.BABY_START_AGE);
             } else if (offspring instanceof EntityZombie) {
                 ((EntityZombie) offspring).setChild(true);
             } else if (offspring instanceof com.futureold.entity.EntityPiglin) {
