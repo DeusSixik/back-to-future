@@ -191,6 +191,10 @@ public class FutureOld {
         com.futureold.entity.EntityCopperGolem.register(this);
         com.futureold.entity.EntityAllay.register(this);
         com.futureold.entity.EntityTurtle.register(this);
+        com.futureold.entity.EntityStrider.register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.PortalPassengers());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.TurtlePredators());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
@@ -305,6 +309,7 @@ public class FutureOld {
         com.futureold.entity.EntityLlama.registerDispensing();
         com.futureold.entity.EntityModNautilus.registerDispensing();
         com.futureold.entity.EntityCamel.registerDispensing();
+        com.futureold.entity.EntityStrider.registerDispensing();
         com.futureold.entity.EntityArmadillo.registerDispensing(com.futureold.item.ModItems.stack("brush", 1).getItem());
         com.futureold.entity.EntityHappyGhast.registerDispensing();
         com.futureold.block.RespawnAnchors.registerDispensing();

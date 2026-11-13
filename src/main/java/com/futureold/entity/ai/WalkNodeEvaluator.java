@@ -50,7 +50,13 @@ public class WalkNodeEvaluator extends NodeEvaluator {
         int x = MathHelper.floor_double(this.mob.posX);
         int z = MathHelper.floor_double(this.mob.posZ);
         int startY = MathHelper.floor_double(this.mob.posY);
-        if (this.canFloat && this.mob.isInWater()) {
+        if (this.owner.standsOnLava() && isLava(this.world, x, startY, z)) {
+            // canStandOnFluid: up through the lava, from its top
+            while (isLava(this.world, x, startY, z)) {
+                startY++;
+            }
+            startY--;
+        } else if (this.canFloat && this.mob.isInWater()) {
             while (RandomPos.isWater(this.world, x, startY, z)) {
                 startY++;
             }
@@ -87,6 +93,12 @@ public class WalkNodeEvaluator extends NodeEvaluator {
             }
         }
         return getStartNode(x, startY, z);
+    }
+
+    /** Lava there (FluidTags.LAVA: still or flowing). */
+    public static boolean isLava(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z)
+            .getMaterial() == net.minecraft.block.material.Material.lava;
     }
 
     protected Node getStartNode(int x, int y, int z) {

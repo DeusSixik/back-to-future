@@ -458,6 +458,9 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(probe);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new RiddenPortalEffect());
         ElytraEvents elytra = new ElytraEvents();
         MinecraftForge.EVENT_BUS.register(elytra);
         cpw.mods.fml.common.FMLCommonHandler.instance()
@@ -633,6 +636,7 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(com.futureold.entity.EntityCopperGolem.class, new RenderCopperGolem());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityAllay.class, new RenderAllay());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityTurtle.class, new RenderTurtle());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityStrider.class, new RenderStrider());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry

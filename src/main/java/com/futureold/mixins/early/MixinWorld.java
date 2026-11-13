@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Blocks a piston moves collide where they are drawn: their box lies back toward where they came from, a block out of
  * their own place, which 1.7.10 does not look at (26.3 looks a block beyond the entity's box). So what stands on a
- * moving flying machine does not fall through it.
+ * moving flying machine does not fall through it. Boats and a happy ghast are stood on, and lava by a strider
+ * (EntityStrider.addCollision: LiquidBlock.getCollisionShape of canStandOnFluid).
  */
 @Mixin(World.class)
 public abstract class MixinWorld {
@@ -27,6 +28,7 @@ public abstract class MixinWorld {
         List<AxisAlignedBB> list = cir.getReturnValue();
         com.futureold.entity.EntityModBoat.addCollision(world, entity, box, list);
         com.futureold.entity.EntityHappyGhast.addCollision(world, entity, box, list);
+        com.futureold.entity.EntityStrider.addCollision(world, entity, box, list);
         int x0 = MathHelper.floor_double(box.minX);
         int x1 = MathHelper.floor_double(box.maxX + 1.0D);
         int y0 = MathHelper.floor_double(box.minY);

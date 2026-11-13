@@ -10,6 +10,14 @@ public interface AiMob {
         return 0.0F;
     }
 
+    /**
+     * LivingEntity.canStandOnFluid of lava (the strider's): its paths start on the lava's top, and a source's top half
+     * holds it (MixinWorld.getCollidingBoundingBoxes).
+     */
+    default boolean standsOnLava() {
+        return false;
+    }
+
     /** Mob.getMaxHeadXRot. */
     default int getMaxHeadXRot() {
         return 40;

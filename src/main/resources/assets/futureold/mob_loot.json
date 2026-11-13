@@ -475,6 +475,15 @@
     "potion": "slowness"
    }
   ],
+  "futureold.strider": [
+   {
+    "item": "minecraft:string:0",
+    "min": 2,
+    "max": 5,
+    "chance": 1.0,
+    "looting": true
+   }
+  ],
   "futureold.trader_llama": [
    {
     "item": "minecraft:leather:0",

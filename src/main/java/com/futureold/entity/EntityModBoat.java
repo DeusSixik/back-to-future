@@ -615,7 +615,21 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         return (this.riddenByEntity != null ? 1 : 0) + (backRider() != null ? 1 : 0);
     }
 
+    /** The passengers: the front one, then the back one. */
+    @Override
+    public java.util.List<Entity> passengers() {
+        java.util.List<Entity> out = new java.util.ArrayList<>(2);
+        if (this.riddenByEntity != null) {
+            out.add(this.riddenByEntity);
+        }
+        if (backRider() != null) {
+            out.add(backRider());
+        }
+        return out;
+    }
+
     /** startRiding: the front place first (its rider controls the boat if a player), then the back one. */
+    @Override
     public void addPassenger(Entity e) {
         if (e instanceof EntityPlayer && this.riddenByEntity != null && !(this.riddenByEntity instanceof EntityPlayer)
             && maxPassengers() > 1 && backRider() == null) {

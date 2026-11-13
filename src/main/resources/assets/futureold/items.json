@@ -941,6 +941,16 @@
    ]
   },
   {
+   "name": "strider_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "strider_spawn_egg",
+     "tex": "strider_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1637,6 +1647,16 @@
      "meta": 0,
      "id": "ominous_bottle",
      "tex": "ominous_bottle"
+    }
+   ]
+  },
+  {
+   "name": "warped_fungus_on_a_stick",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "warped_fungus_on_a_stick",
+     "tex": "warped_fungus_on_a_stick"
     }
    ]
   },

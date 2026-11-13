@@ -25,7 +25,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * taken (PersistentEntitySectionManager.addEntityUuid), 1.7.10 lets both live. Such copies came from a chunk loaded
  * again while it was being loaded (an entity that looked at blocks while read: each nested load made every entity of
  * the chunk anew) and were saved; on loading they are dropped, so the next save keeps one. Mobs, frames, paintings,
- * boats and minecarts only (what lives in chunks for long); one still being unloaded does not count.
+ * boats and minecarts only (what lives in chunks for long); one still being unloaded does not count, nor one changing
+ * dimension (its old self is put in the new world before its copy: PortalPassengers.isTravelling).
  */
 public final class DuplicateGuard {
 
@@ -48,6 +49,7 @@ public final class DuplicateGuard {
         if (old != null && old != e
             && !old.isDead
             && old.worldObj == world
+            && !PortalPassengers.isTravelling(old)
             && world.loadedEntityList.contains(old)
             && !((AccessorWorld) world).futureold$unloadedEntityList()
                 .contains(old)) {

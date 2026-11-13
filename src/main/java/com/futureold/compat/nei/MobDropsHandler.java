@@ -572,7 +572,7 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         if (e instanceof EntityWolf) {
             m.special(new Drop(mod("wolf_armor")).when("worn"));
         }
-        if (e instanceof EntityCamel) {
+        if (e instanceof EntityCamel || e instanceof com.futureold.entity.EntityStrider) {
             m.special(new Drop(new ItemStack(Items.saddle)).when("worn"));
         }
         if (e instanceof EntityModNautilus) {

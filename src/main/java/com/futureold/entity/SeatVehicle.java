@@ -1,5 +1,7 @@
 package com.futureold.entity;
 
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 
 /**
@@ -26,4 +28,10 @@ public interface SeatVehicle {
 
     /** The mounted y offset a seat's rider sits at. */
     double seatMountedYOffset(EntityBoatSeat seat);
+
+    /** getPassengers: the first, then those on its seats (server). */
+    List<Entity> passengers();
+
+    /** startRiding: the entity gets on where there is room (server). */
+    void addPassenger(Entity rider);
 }

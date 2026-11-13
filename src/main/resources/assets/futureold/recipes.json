@@ -7713,6 +7713,18 @@
   },
   {
    "pattern": [
+    "# ",
+    " X"
+   ],
+   "key": {
+    "#": "minecraft:fishing_rod:*",
+    "X": "futureold:plant_1:1"
+   },
+   "result": "futureold:warped_fungus_on_a_stick:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "X X",
     "###",
     "###"

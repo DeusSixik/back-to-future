@@ -107,5 +107,10 @@
  "candidate_for_iron_golem_gift": [
   "Villager",
   "futureold.copper_golem"
+ ],
+ "freeze_hurts_extra_types": [
+  "Blaze",
+  "LavaSlime",
+  "futureold.strider"
  ]
 }

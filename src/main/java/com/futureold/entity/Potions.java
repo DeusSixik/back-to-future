@@ -53,9 +53,11 @@ public final class Potions {
         return (damage & ~SPLASH_BIT) == 0;
     }
 
-    /** LivingEntity.isSensitiveToWater: endermen, blazes, snow golems (striders: none in 1.7.10). */
+    /** LivingEntity.isSensitiveToWater: endermen, blazes, snow golems, striders. */
     public static boolean waterSensitive(EntityLivingBase e) {
-        return e instanceof EntityEnderman || e instanceof EntityBlaze || e instanceof EntitySnowman;
+        return e instanceof EntityEnderman || e instanceof EntityBlaze
+            || e instanceof EntitySnowman
+            || e instanceof EntityStrider;
     }
 
     /** isAffectedByPotions: alive, and not an armor stand. */

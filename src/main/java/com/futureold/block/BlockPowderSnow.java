@@ -17,8 +17,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityFallingBlock;
-import net.minecraft.entity.monster.EntityBlaze;
-import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -44,8 +42,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Powder snow, as 26.3's PowderSnowBlock: things sink into it and are held in it (movement 0.9, 1.5, 0.9 of a tick's,
  * see {@link Stuck}); who wears leather boots walks on it and climbs out of it, and so do silverfish; it takes falls
  * without damage; a burning thing puts itself out in it and melts it. Living things in it freeze: after 140 ticks
- * frozen they take 1 freeze damage every 2 seconds (5 for blazes and magma cubes), and slow down while they stand;
- * leather armor keeps the cold out. The client draws the frost over the screen and frozen hearts.
+ * frozen they take 1 freeze damage every 2 seconds (5 for freeze_hurts_extra_types: blazes, magma cubes, striders),
+ * and slow down while they stand; leather armor keeps the cold out. The client draws the frost over the screen and frozen hearts.
  */
 public class BlockPowderSnow extends Block {
 
@@ -306,7 +304,7 @@ public class BlockPowderSnow extends Block {
             }
         }
         if (!e.worldObj.isRemote && e.ticksExisted % 40 == 0 && now >= TICKS_TO_FREEZE && can) {
-            boolean extra = e instanceof EntityBlaze || e instanceof EntityMagmaCube;
+            boolean extra = com.futureold.entity.EntityTags.is(e, "freeze_hurts_extra_types");
             hurting = e;
             e.attackEntityFrom(FREEZE, extra ? 5.0F : 1.0F);
             hurting = null;

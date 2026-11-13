@@ -868,6 +868,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
     // ------------------------------------------------------------------ passengers
 
     /** The passengers in 26.3's order: the first, then those on its seats. */
+    @Override
     public List<Entity> passengers() {
         List<Entity> out = new ArrayList<>(MAX_PASSANGERS);
         if (this.riddenByEntity != null) {
@@ -890,7 +891,8 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
     }
 
     /** doPlayerRide (startRiding): in front if free, else on a new seat, up to four. */
-    private void addPassenger(EntityPlayer player) {
+    @Override
+    public void addPassenger(Entity player) {
         if (player.ridingEntity != null || passengerCount() >= MAX_PASSANGERS) {
             return;
         }

@@ -885,6 +885,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
     // ------------------------------------------------------------------ passengers
 
     /** The passengers in 26.3's order: the first, then the one on its seat (server). */
+    @Override
     public List<Entity> passengers() {
         List<Entity> out = new ArrayList<>(MAX_PASSENGERS);
         if (this.riddenByEntity != null) {
@@ -913,6 +914,7 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
     }
 
     /** startRiding (canAddPassenger: two at most): first if free, else on a seat. */
+    @Override
     public void addPassenger(Entity rider) {
         if (rider.ridingEntity != null || passengerCount() >= MAX_PASSENGERS) {
             return;

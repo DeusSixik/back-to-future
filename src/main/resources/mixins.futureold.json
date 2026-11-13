@@ -10,6 +10,9 @@
   },
   "mixins": [
     "early.MixinBlockFence",
+    "early.MixinBlockPortal",
+    "early.MixinBlockEndPortal",
+    "early.MixinEntityPortal",
     "early.MixinPathFinder",
     "early.MixinEntityAIDoorInteract",
     "early.MixinVillageDoors",

@@ -1666,11 +1666,17 @@ public final class Goals {
             return true;
         }
 
+        /** getMoveToTarget: over the block (the strider's: the block itself). */
+        protected int[] getMoveToTarget() {
+            return new int[] { this.blockPos[0], this.blockPos[1] + 1, this.blockPos[2] };
+        }
+
         @Override
         public void tick() {
-            int x = this.blockPos[0];
-            int y = this.blockPos[1] + 1;
-            int z = this.blockPos[2];
+            int[] target = getMoveToTarget();
+            int x = target[0];
+            int y = target[1];
+            int z = target[2];
             double dx = x + 0.5D - this.mob.posX;
             double dy = y + 0.5D - this.mob.posY;
             double dz = z + 0.5D - this.mob.posZ;

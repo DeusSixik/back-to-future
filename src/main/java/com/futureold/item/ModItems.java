@@ -157,6 +157,9 @@ public final class ModItems {
                 case "goat_horn":
                     item = new ItemGoatHorn();
                     break;
+                case "warped_fungus_on_a_stick":
+                    item = new ItemWarpedFungusOnAStick();
+                    break;
                 case "shield":
                     item = new ItemShield();
                     break;

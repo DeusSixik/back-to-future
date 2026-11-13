@@ -53,6 +53,10 @@ public abstract class MixinEntityLivingBase {
             double[] at = ((com.futureold.entity.EntityCamel) vehicle).dismountLocation(self);
             self.setPositionAndUpdate(at[0], at[1], at[2]);
             ci.cancel();
+        } else if (vehicle instanceof com.futureold.entity.EntityStrider) {
+            double[] at = ((com.futureold.entity.EntityStrider) vehicle).dismountLocation(self);
+            self.setPositionAndUpdate(at[0], at[1], at[2]);
+            ci.cancel();
         } else if (vehicle instanceof com.futureold.entity.EntityHappyGhast) {
             double[] at = ((com.futureold.entity.EntityHappyGhast) vehicle).dismountLocation();
             self.setPositionAndUpdate(at[0], at[1], at[2]);

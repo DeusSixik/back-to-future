@@ -15922,6 +15922,141 @@
    "mob/turtle/egg/jump_egg4"
   ]
  },
+ "entity.strider.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/strider/idle1",
+   "mob/strider/idle2",
+   "mob/strider/idle3",
+   "mob/strider/idle4",
+   "mob/strider/idle5",
+   "mob/strider/idle6"
+  ]
+ },
+ "entity.strider.death": {
+  "category": "player",
+  "sounds": [
+   "mob/strider/death1",
+   "mob/strider/death2",
+   "mob/strider/death3",
+   "mob/strider/death4"
+  ]
+ },
+ "entity.strider.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/strider/eat1",
+   "mob/strider/eat2",
+   "mob/strider/eat3"
+  ]
+ },
+ "entity.strider.happy": {
+  "category": "player",
+  "sounds": [
+   "mob/strider/happy1",
+   "mob/strider/happy2",
+   "mob/strider/happy3",
+   "mob/strider/happy4",
+   "mob/strider/happy5"
+  ]
+ },
+ "entity.strider.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/strider/hurt1",
+   "mob/strider/hurt2",
+   "mob/strider/hurt3",
+   "mob/strider/hurt4"
+  ]
+ },
+ "entity.strider.retreat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/strider/retreat1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/strider/retreat2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/strider/retreat3",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/strider/retreat4",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/strider/retreat5",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.strider.saddle": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/leather",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.strider.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/strider/step1",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/strider/step2",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/strider/step3",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/strider/step4",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/strider/step5",
+    "volume": 0.25
+   }
+  ]
+ },
+ "entity.strider.step_lava": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/strider/step_lava1",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/strider/step_lava2",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/strider/step_lava3",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/strider/step_lava4",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/strider/step_lava5",
+    "volume": 0.2
+   },
+   {
+    "name": "mob/strider/step_lava6",
+    "volume": 0.2
+   }
+  ]
+ },
  "entity.goat.ambient": {
   "category": "player",
   "sounds": [
