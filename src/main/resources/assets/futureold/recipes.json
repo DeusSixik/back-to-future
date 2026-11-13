@@ -2943,6 +2943,19 @@
   },
   {
    "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:material:60",
+    "X": "futureold:material:62"
+   },
+   "result": "futureold:conduit:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "XX",
     "X#",
     " #"

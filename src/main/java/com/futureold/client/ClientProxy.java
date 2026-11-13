@@ -341,6 +341,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void nautilus(World world, double x, double y, double z, double dx, double dy, double dz) {
+        EffectParticles.nautilus(world, x, y, z, dx, dy, dz);
+    }
+
+    @Override
     public void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
         EffectParticles.endRod(world, x, y, z, vx, vy, vz);
     }
@@ -631,6 +636,10 @@ public class ClientProxy extends CommonProxy {
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
             net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
             new ArchaeologyRender.PotItem());
+        ConduitRender conduit = new ConduitRender();
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockConduit.Tile.class, conduit);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("conduit")), new ConduitRender.ItemShell());
         com.grihail.modernposes.api.ModernHands.registerHeldModel(
             com.futureold.item.ModItems.stack("brush", 1)
                 .getItem(),

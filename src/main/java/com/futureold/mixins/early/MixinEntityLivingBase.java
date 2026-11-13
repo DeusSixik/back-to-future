@@ -99,12 +99,31 @@ public abstract class MixinEntityLivingBase {
     }
 
     /** 26.3's armor for mobs (entity/Armor); players' is Forge's ApplyArmor (MixinArmorProperties). */
-    /** Breath of the nautilus (MobEffectUtil.hasWaterBreathing): under water the air does not run out. */
+    /**
+     * Breath of the nautilus and conduit power (MobEffectUtil.hasWaterBreathing): under water the air does not run
+     * out; with conduit power it fills up by 4 a tick (shouldEffectsRefillAirsupply, increaseAirSupply).
+     */
     @Inject(method = "decreaseAirSupply", at = @At("HEAD"), cancellable = true)
     private void futureold$nautilusBreath(int air,
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
-        if (com.futureold.entity.BreathOfTheNautilus.has((EntityLivingBase) (Object) this)) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (com.futureold.entity.ConduitPower.has(self)) {
+            cir.setReturnValue(Math.min(air + 4, 300));
+        } else if (com.futureold.entity.BreathOfTheNautilus.has(self)) {
             cir.setReturnValue(air);
+        }
+    }
+
+    /**
+     * LivingEntity.getModifiedSwingDuration: conduit power swings as haste, by the greater level of the two
+     * (MobEffectUtil.hasDigSpeed, getDigSpeedAmplification).
+     */
+    @Inject(method = "getArmSwingAnimationEnd", at = @At("HEAD"), cancellable = true)
+    private void futureold$conduitSwing(
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (com.futureold.entity.ConduitPower.has(self)) {
+            cir.setReturnValue(6 - (1 + com.futureold.entity.ConduitPower.digSpeedAmplification(self)));
         }
     }
 

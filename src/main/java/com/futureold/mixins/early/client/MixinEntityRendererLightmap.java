@@ -19,7 +19,8 @@ import com.futureold.client.DarknessClient;
 /**
  * 26.3's darkness in the light (LightmapRenderStateExtractor and lightmap.fsh): while the own player's darkness
  * blends in, the lightmap is vanilla's with its colors made darker by the pulsing scale before the gamma, and the gamma
- * lowered by the blend. Without darkness vanilla's lightmap is left alone.
+ * lowered by the blend. Conduit power with no night vision brightens it as night vision would by the eyes' getting
+ * used to the water (getWaterVision: client/WaterView). Without either vanilla's lightmap is left alone.
  */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRendererLightmap {
@@ -51,11 +52,18 @@ public abstract class MixinEntityRendererLightmap {
     private void futureold$darkness(float partial, CallbackInfo ci) {
         WorldClient world = this.mc.theWorld;
         float blend = DarknessClient.blend(partial);
-        if (world == null || this.mc.thePlayer == null || blend <= 0.0F) {
+        if (world == null || this.mc.thePlayer == null) {
+            return;
+        }
+        boolean nightVision = this.mc.thePlayer.isPotionActive(Potion.nightVision);
+        float waterVision = !nightVision && com.futureold.entity.ConduitPower.has(this.mc.thePlayer)
+            ? com.futureold.client.WaterView.waterVision()
+            : 0.0F;
+        if (blend <= 0.0F && waterVision <= 0.0F) {
             return;
         }
         ci.cancel();
-        float darknessScale = DarknessClient.scale(this.mc.thePlayer, blend, partial);
+        float darknessScale = blend > 0.0F ? DarknessClient.scale(this.mc.thePlayer, blend, partial) : 0.0F;
         float gamma = Math.max(0.0F, this.mc.gameSettings.gammaSetting - blend);
         for (int i = 0; i < 256; ++i) {
             // EntityRenderer.updateLightmap's colors
@@ -86,8 +94,8 @@ public abstract class MixinEntityRendererLightmap {
                 g = 0.28F + blockG * 0.75F;
                 b = 0.25F + blockB * 0.75F;
             }
-            if (this.mc.thePlayer.isPotionActive(Potion.nightVision)) {
-                float nv = getNightVisionBrightness(this.mc.thePlayer, partial);
+            if (nightVision || waterVision > 0.0F) {
+                float nv = nightVision ? getNightVisionBrightness(this.mc.thePlayer, partial) : waterVision;
                 float m = Math.min(1.0F / r, Math.min(1.0F / g, 1.0F / b));
                 r = r * (1.0F - nv) + r * m * nv;
                 g = g * (1.0F - nv) + g * m * nv;

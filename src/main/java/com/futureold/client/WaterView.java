@@ -52,6 +52,19 @@ public final class WaterView {
         return mc.thePlayer != null && mc.thePlayer.isInsideOfMaterial(Material.water);
     }
 
+    /** The one the client listens with (its eyes' time). */
+    private static WaterView instance;
+
+    public WaterView() {
+        instance = this;
+    }
+
+    /** LocalPlayer.getWaterVision of the own player: 0 with its eyes out of water. */
+    public static float waterVision() {
+        WaterView v = instance;
+        return v != null && under(Minecraft.getMinecraft()) ? v.vision() : 0.0F;
+    }
+
     /** LocalPlayer.getWaterVision. */
     private float vision() {
         if (this.visionTime >= 600) {

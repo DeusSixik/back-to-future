@@ -62,6 +62,8 @@ public class FutureOld {
         com.futureold.entity.Darkness.register();
         com.futureold.entity.BreathOfTheNautilus.register();
         com.futureold.entity.DolphinsGrace.register();
+        com.futureold.entity.ConduitPower.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.ConduitPower.BreakSpeed());
         com.futureold.entity.Glowing.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
         FMLCommonHandler.instance()
@@ -100,6 +102,7 @@ public class FutureOld {
             .register(stingers);
         GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
         GameRegistry.registerTileEntity(com.futureold.block.BlockCreakingHeart.Tile.class, MOD_ID + ":creaking_heart");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockConduit.Tile.class, MOD_ID + ":conduit");
         com.futureold.entity.EntityCat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityCat.CreeperFear());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());

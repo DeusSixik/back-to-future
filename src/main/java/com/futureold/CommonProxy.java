@@ -127,6 +127,9 @@ public class CommonProxy {
     /** A firefly of the firefly bush. */
     public void firefly(World world, double x, double y, double z) {}
 
+    /** 26.3's nautilus particle (a conduit's): from (x, y, z) + d flying to (x, y, z) (client). */
+    public void nautilus(World world, double x, double y, double z, double dx, double dy, double dz) {}
+
     /** A golden dandelion's glints over a baby for 2 s, rising when its age was let go (client). */
     public void ageLockParticles(int entity, boolean locked) {}
 

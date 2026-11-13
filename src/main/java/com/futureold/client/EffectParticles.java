@@ -33,6 +33,9 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public final class EffectParticles {
 
     private static final ResourceLocation GLINT = new ResourceLocation(FutureOld.MOD_ID, "textures/particle/glint.png");
+    private static final ResourceLocation NAUTILUS = new ResourceLocation(
+        FutureOld.MOD_ID,
+        "textures/particle/nautilus.png");
     private static final ResourceLocation[] BREATH = new ResourceLocation[3];
     /** The end rod's sprites, as particles/end_rod.json lists them (glitter_7 to glitter_0). */
     private static final ResourceLocation[] GLITTER = new ResourceLocation[8];
@@ -59,6 +62,10 @@ public final class EffectParticles {
 
     static void firefly(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new Firefly(world, x, y, z));
+    }
+
+    static void nautilus(World world, double x, double y, double z, double dx, double dy, double dz) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new FlyTowardsPosition(world, x, y, z, dx, dy, dz));
     }
 
     /** GustSeedParticle.Provider: GUST_EMITTER_LARGE (3 across, 7 ticks, each tick) or SMALL (1, 3, each third). */
@@ -683,6 +690,76 @@ public final class EffectParticles {
      * slowing by 0.91 a tick, through blocks, fully lit; its sprite by age, and past half its life fading out toward
      * 0xF2DEC9.
      */
+    /**
+     * FlyTowardsPositionParticle of the nautilus sprite (ParticleTypes.NAUTILUS, a conduit's): from (x, y, z) + d to
+     * (x, y, z) over 30 to 39 ticks, dropping 1.2 at the end; grey-blue, lit up the more the older (its block light).
+     */
+    private static final class FlyTowardsPosition extends Own {
+
+        private final double xStart;
+        private final double yStart;
+        private final double zStart;
+        private final double xd;
+        private final double yd;
+        private final double zd;
+
+        FlyTowardsPosition(World world, double x, double y, double z, double xd, double yd, double zd) {
+            super(world, x, y, z);
+            this.xd = xd;
+            this.yd = yd;
+            this.zd = zd;
+            this.xStart = x;
+            this.yStart = y;
+            this.zStart = z;
+            this.prevPosX = this.posX = x + xd;
+            this.prevPosY = this.posY = y + yd;
+            this.prevPosZ = this.posZ = z + zd;
+            this.particleScale = this.rand.nextFloat() * 0.5F + 0.2F;
+            float br = this.rand.nextFloat() * 0.6F + 0.4F;
+            this.particleRed = 0.9F * br;
+            this.particleGreen = 0.9F * br;
+            this.particleBlue = br;
+            this.noClip = true;
+            this.particleMaxAge = (int) (this.rand.nextFloat() * 10.0F) + 30;
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return NAUTILUS;
+        }
+
+        /** LightCoordsUtil.addSmoothBlockEmission: the block light raised by (age / lifetime)^4. */
+        @Override
+        public int getBrightnessForRender(float partial) {
+            int light = super.getBrightnessForRender(partial);
+            float b = (float) this.particleAge / this.particleMaxAge;
+            b *= b;
+            b *= b;
+            int block = light & 0xFFFF;
+            block = Math.min(240, block + (int) (b * 15.0F * 16.0F));
+            return light & 0xFFFF0000 | block;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            float pos = (float) this.particleAge / this.particleMaxAge;
+            pos = 1.0F - pos;
+            float pp = 1.0F - pos;
+            pp *= pp;
+            pp *= pp;
+            this.posX = this.xStart + this.xd * pos;
+            this.posY = this.yStart + this.yd * pos - pp * 1.2F;
+            this.posZ = this.zStart + this.zd * pos;
+        }
+    }
+
     private static final class EndRod extends Own {
 
         private static final float FADE_R = 0xF2 / 255.0F;

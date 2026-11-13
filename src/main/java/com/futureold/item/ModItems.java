@@ -302,10 +302,11 @@ public final class ModItems {
             return "item." + FutureOld.MOD_ID + "." + get(stack.getItemDamage()).id;
         }
 
-        /** 26.3's rarity: the pottery sherds are uncommon. */
+        /** 26.3's rarity: the pottery sherds and the heart of the sea are uncommon. */
         @Override
         public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
-            return get(stack.getItemDamage()).id.endsWith("_pottery_sherd") ? net.minecraft.item.EnumRarity.uncommon
+            String id = get(stack.getItemDamage()).id;
+            return id.endsWith("_pottery_sherd") || id.equals("heart_of_the_sea") ? net.minecraft.item.EnumRarity.uncommon
                 : super.getRarity(stack);
         }
 

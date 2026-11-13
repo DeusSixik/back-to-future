@@ -154,6 +154,11 @@
      "tex": "nautilus_shell"
     },
     {
+     "meta": 62,
+     "id": "heart_of_the_sea",
+     "tex": "heart_of_the_sea"
+    },
+    {
      "meta": 31,
      "id": "shulker_shell",
      "tex": "shulker_shell"

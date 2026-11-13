@@ -10186,6 +10186,52 @@
    "mob/horse/saddle_unequip"
   ]
  },
+ "block.conduit.activate": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/conduit/activate",
+    "volume": 0.9
+   }
+  ]
+ },
+ "block.conduit.ambient": {
+  "category": "block",
+  "sounds": [
+   "block/conduit/ambient"
+  ]
+ },
+ "block.conduit.ambient.short": {
+  "category": "block",
+  "sounds": [
+   "block/conduit/short1",
+   "block/conduit/short2",
+   "block/conduit/short3",
+   "block/conduit/short4",
+   "block/conduit/short5",
+   "block/conduit/short6",
+   "block/conduit/short7",
+   "block/conduit/short8",
+   "block/conduit/short9"
+  ]
+ },
+ "block.conduit.attack.target": {
+  "category": "block",
+  "sounds": [
+   "block/conduit/attack1",
+   "block/conduit/attack2",
+   "block/conduit/attack3"
+  ]
+ },
+ "block.conduit.deactivate": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/conduit/deactivate",
+    "volume": 0.7
+   }
+  ]
+ },
  "block.dried_ghast.ambient": {
   "category": "block",
   "sounds": [

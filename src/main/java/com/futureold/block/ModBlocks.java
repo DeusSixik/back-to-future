@@ -178,6 +178,9 @@ public final class ModBlocks {
                 case "decorated_pot":
                     GameRegistry.registerBlock(block, BlockDecoratedPot.ItemDecoratedPot.class, spec.name);
                     break;
+                case "conduit":
+                    GameRegistry.registerBlock(block, BlockConduit.ItemConduit.class, spec.name);
+                    break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
                     ItemModDoor item = new ItemModDoor(block, spec.variants.get(0).item);
@@ -447,6 +450,8 @@ public final class ModBlocks {
                 return new BlockDriedGhast(spec, m);
             case "decorated_pot":
                 return new BlockDecoratedPot(spec, m);
+            case "conduit":
+                return new BlockConduit(spec, m);
             default:
                 return CaveBlocks.create(spec);
         }

@@ -2901,6 +2901,28 @@
    "model": true
   },
   {
+   "name": "conduit",
+   "kind": "conduit",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "conduit",
+     "tex": [
+      "conduit"
+     ],
+     "hardness": 3.0,
+     "resistance": 3.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 15
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "copper_bars",
    "kind": "pane",
    "material": "iron",
