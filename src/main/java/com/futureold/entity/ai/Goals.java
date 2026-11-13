@@ -51,6 +51,32 @@ public final class Goals {
         return !target.isEntityInvulnerable() && target.isEntityAlive();
     }
 
+    /**
+     * Heightmap.Types.MOTION_BLOCKING_NO_LEAVES: one above the highest block that blocks motion or holds a fluid,
+     * leaves left out (the world's bottom where there is none, or the column is not loaded).
+     */
+    public static int motionBlockingNoLeavesHeight(World level, int x, int z) {
+        int minY = com.futureold.compat.Height.minY(level);
+        if (!level.blockExists(x, minY, z)) {
+            return minY;
+        }
+        for (int y = com.futureold.compat.Height.maxY(level); y >= minY; y--) {
+            net.minecraft.block.Block b = level.getBlock(x, y, z);
+            if (b.getMaterial() == net.minecraft.block.material.Material.leaves
+                || b instanceof net.minecraft.block.BlockLeavesBase) {
+                continue;
+            }
+            if (b.getMaterial()
+                .blocksMovement()
+                || b.getMaterial()
+                    .isLiquid()
+                || com.futureold.compat.Waterlog.isWaterlogged(level, x, y, z)) {
+                return y + 1;
+            }
+        }
+        return minY;
+    }
+
     /** TargetingConditions.test (range 0: any distance). */
     public static boolean test(MobAi ai, EntityLivingBase target, boolean combat, double range,
         boolean checkLineOfSight, boolean testInvisible, Predicate<EntityLivingBase> selector) {
@@ -61,7 +87,9 @@ public final class Goals {
         if (selector != null && !selector.test(target)) {
             return false;
         }
-        if (combat && (!canAttack(target) || mob.isOnSameTeam(target))) {
+        if (combat && (!canAttack(target) || !ai.owner.canAttackTarget(target)
+            || mob.isOnSameTeam(target)
+            || AiMob.isAlliedTo(mob, target))) {
             return false;
         }
         if (range > 0.0D) {

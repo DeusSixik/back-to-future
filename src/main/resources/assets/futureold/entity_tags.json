@@ -85,5 +85,14 @@
   "SnowMan",
   "WitherBoss",
   "futureold.stray"
+ ],
+ "illager_friends": [
+  "futureold.pillager",
+  "futureold.vindicator"
+ ],
+ "raiders": [
+  "Witch",
+  "futureold.pillager",
+  "futureold.vindicator"
  ]
 }

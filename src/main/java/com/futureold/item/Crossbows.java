@@ -435,6 +435,25 @@ public final class Crossbows {
         }
     }
 
+    /**
+     * CrossbowAttackMob.performCrossbowAttack: the crossbow in its hand shoots at its target with the inaccuracy of
+     * RangedAttackMob (14 less 4 a level of difficulty). The mob's onCrossbowAttackPerformed (noActionTime 0: 1.7.10's
+     * entityAge) is the caller's.
+     */
+    public static void performMobAttack(net.minecraft.entity.EntityLiving mob, float power,
+        EntityLivingBase target) {
+        ItemStack held = mob.getHeldItem();
+        if (held != null && held.getItem() instanceof ItemCrossbow) {
+            performShooting(
+                mob.worldObj,
+                mob,
+                held,
+                power,
+                14 - mob.worldObj.difficultySetting.getDifficultyId() * 4,
+                target);
+        }
+    }
+
     /** getShootingPower: a rocket's 1.6, an arrow's 3.15. */
     static float shootingPower(ItemStack crossbow) {
         return chargedWithRocket(crossbow) ? FIREWORK_POWER : ARROW_POWER;

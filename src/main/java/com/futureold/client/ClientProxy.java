@@ -611,6 +611,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGoat.class, new RenderGoat());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityPillager.class,
+            new RenderIllager(new ModelIllager(), "textures/entity/illager/pillager.png"));
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityVindicator.class,
+            new RenderIllager(new ModelIllager(), "textures/entity/illager/vindicator.png").heldOnlyWhenAggressive());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry
@@ -674,6 +680,7 @@ public class ClientProxy extends CommonProxy {
             new ArchaeologyRender.Brushable());
         ClientRegistry
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockDecoratedPot.Tile.class, new ArchaeologyRender.Pot());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockBell.Tile.class, new BellRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
             net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
             new ArchaeologyRender.PotItem());

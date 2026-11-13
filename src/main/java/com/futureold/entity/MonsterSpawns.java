@@ -7,16 +7,12 @@ import java.util.Map;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.ai.EntityAIAvoidEntity;
-import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import com.futureold.FutureOld;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
 /**
@@ -58,19 +54,6 @@ public final class MonsterSpawns {
                 int[] s = e.getValue();
                 EntityRegistry.removeSpawn(type, EnumCreatureType.monster, biome);
                 EntityRegistry.addSpawn(type, s[0], s[1], s[2], EnumCreatureType.monster, biome);
-            }
-        }
-    }
-
-    /** VillagerHostilesSensor: villagers flee husks and drowned within 8 (as 1.7.10's villagers flee zombies). */
-    public static final class VillagerFear {
-
-        @SubscribeEvent
-        public void onJoin(EntityJoinWorldEvent event) {
-            if (event.entity instanceof EntityVillager && !event.world.isRemote) {
-                EntityVillager v = (EntityVillager) event.entity;
-                v.tasks.addTask(1, new EntityAIAvoidEntity(v, EntityHusk.class, 8.0F, 0.6D, 0.6D));
-                v.tasks.addTask(1, new EntityAIAvoidEntity(v, EntityDrowned.class, 8.0F, 0.6D, 0.6D));
             }
         }
     }

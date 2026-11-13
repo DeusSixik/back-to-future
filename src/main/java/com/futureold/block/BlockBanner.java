@@ -37,7 +37,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Banners of every color, as 26.3's: standing ({@code banner}, one id per color, meta the turn of 16) or on a wall
  * ({@code wall_banner}, 4 colors per id: variant << 2 | facing south, west, north, east). Drawn by the client
  * (ContainerRenders) from its tile, which holds its layers of patterns (BannerPatterns, made in the loom); the item
- * keeps them.
+ * keeps them, and the ominous banner's mark (OminousBanner: its name, rarity and hidden layers, which 26.3's banner
+ * keeps as components).
  */
 public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants {
 
@@ -178,7 +179,7 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
     ItemStack item(World world, int x, int y, int z) {
         ItemStack s = new ItemStack(ITEMS.get(color(world.getBlockMetadata(x, y, z))));
         TileEntity te = world.getTileEntity(x, y, z);
-        return te instanceof Tile ? BannerPatterns.with(s, ((Tile) te).layers) : s;
+        return te instanceof Tile ? ((Tile) te).item(s) : s;
     }
 
     /** Dropped by breakBlock (its tile is still there), unless a creative player broke it. */
@@ -199,8 +200,7 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
     public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (!world.isRemote && te instanceof Tile && !((Tile) te).noDrop) {
-            ItemStack s = BannerPatterns.with(new ItemStack(ITEMS.get(color(meta))), ((Tile) te).layers);
-            dropBlockAsItem(world, x, y, z, s);
+            dropBlockAsItem(world, x, y, z, ((Tile) te).item(new ItemStack(ITEMS.get(color(meta)))));
         }
         super.breakBlock(world, x, y, z, block, meta);
     }
@@ -225,7 +225,15 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
     public static class Tile extends TileEntity {
 
         public List<BannerPatterns.Layer> layers = new ArrayList<>();
+        /** The ominous banner's mark (OminousBanner). */
+        public boolean ominous;
         boolean noDrop;
+
+        /** The banner's item (of its color) with its layers and mark: what it drops and is picked as. */
+        ItemStack item(ItemStack plain) {
+            ItemStack s = BannerPatterns.with(plain, this.layers);
+            return this.ominous ? OminousBanner.mark(s) : s;
+        }
 
         @Override
         public boolean canUpdate() {
@@ -236,12 +244,16 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
         public void writeToNBT(NBTTagCompound tag) {
             super.writeToNBT(tag);
             BannerPatterns.write(tag, this.layers);
+            if (this.ominous) {
+                tag.setBoolean(OminousBanner.TAG, true);
+            }
         }
 
         @Override
         public void readFromNBT(NBTTagCompound tag) {
             super.readFromNBT(tag);
             this.layers = BannerPatterns.read(tag);
+            this.ominous = tag.getBoolean(OminousBanner.TAG);
         }
 
         @Override
@@ -279,6 +291,19 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
             return getUnlocalizedName();
         }
 
+        /** The ominous banner's item_name (block.minecraft.ominous_banner); a custom name still comes first. */
+        @Override
+        public String getItemStackDisplayName(ItemStack stack) {
+            return OminousBanner.isMarked(stack) ? StatCollector.translateToLocal(FutureOld.MOD_ID + ".ominous_banner")
+                : super.getItemStackDisplayName(stack);
+        }
+
+        /** The ominous banner is uncommon. */
+        @Override
+        public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
+            return OminousBanner.isMarked(stack) ? net.minecraft.item.EnumRarity.uncommon : super.getRarity(stack);
+        }
+
         @Override
         public String getUnlocalizedName() {
             return ModBlocks.get(this.color + "_banner")
@@ -290,6 +315,10 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
         @SideOnly(Side.CLIENT)
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+            // the ominous banner's tooltip_display hides its layers
+            if (OminousBanner.isMarked(stack)) {
+                return;
+            }
             for (BannerPatterns.Layer l : BannerPatterns.of(stack)) {
                 lines.add(
                     EnumChatFormatting.GRAY + StatCollector.translateToLocal(
@@ -338,6 +367,7 @@ public class BlockBanner extends BlockContainer implements ModBlocks.HasVariants
             TileEntity te = world.getTileEntity(x, y, z);
             if (te instanceof Tile) {
                 ((Tile) te).layers = new ArrayList<>(BannerPatterns.of(stack));
+                ((Tile) te).ominous = OminousBanner.isMarked(stack);
             }
             stack.stackSize--;
             if (world.isRemote) {

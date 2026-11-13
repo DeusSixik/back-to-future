@@ -84,6 +84,8 @@ public abstract class MixinEntityLivingBase {
     @Inject(method = "onNewPotionEffect", at = @At("TAIL"))
     private void futureold$levitationOn(PotionEffect effect, CallbackInfo ci) {
         Levitation.sync((EntityLivingBase) (Object) this, effect, true);
+        // MobEffect.onEffectAdded: the omens' sounds
+        com.futureold.entity.Omens.onAdded((EntityLivingBase) (Object) this, effect);
     }
 
     @Inject(method = "onChangedPotionEffect", at = @At("TAIL"))

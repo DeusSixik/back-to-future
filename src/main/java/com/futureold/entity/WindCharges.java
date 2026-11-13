@@ -57,13 +57,12 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * <p>
  * A burst finds its blocks as any explosion (the rays from the middle, each block's resistance, bedrock never: 26.3's
  * blocks_wind_charge_explosions, whose barrier 1.7.10 has not) but breaks none (TRIGGER_BLOCK): it toggles doors,
- * trapdoors (not iron ones) and fence gates that are not powered, presses buttons, pulls levers and puts out candles
- * (onExplosionHit); a breeze's only when mobs may grief. It pushes away the entities within twice its radius (not
+ * trapdoors (not iron ones) and fence gates that are not powered, presses buttons, pulls levers, rings bells and puts
+ * out candles (onExplosionHit); a breeze's only when mobs may grief. It pushes away the entities within twice its radius (not
  * items, armor stands, frames and paintings, nor boats and minecarts from a breeze's when mobs may not grief), as much
  * as they are seen from it, less their blast protection (explosion_knockback_resistance, 0.15 a level of each piece);
  * a fireball or wind charge in it becomes the charge's owner's. Each player within 64 blocks gets the burst (its gust
- * particles and sound) and the push it took (ClientboundExplodePacket: {@link SignNet}). The bell's ring is not here:
- * 1.7.10 and the mod have no bell.
+ * particles and sound) and the push it took (ClientboundExplodePacket: {@link SignNet}).
  * <p>
  * A player pushed by a player's wind charge takes fall damage only from below where the burst found it (26.3's
  * currentImpulseImpactPos), until it lands or lands in liquid or climbs, after 40 ticks of grace (the impulse context,
@@ -319,8 +318,8 @@ public final class WindCharges {
 
     /**
      * BlockState.onExplosionHit with TRIGGER_BLOCK (when the burst may trigger blocks): a lit candle put out, a
-     * button pressed, a lever pulled, a door (its lower half), trapdoor or fence gate that is not powered toggled
-     * (not iron ones: BlockSetType.canOpenByWindCharge). Nothing breaks.
+     * button pressed, a lever pulled, a bell rung, a door (its lower half), trapdoor or fence gate that is not powered
+     * toggled (not iron ones: BlockSetType.canOpenByWindCharge). Nothing breaks.
      */
     private static void onExplosionHit(World world, int x, int y, int z, boolean canTrigger) {
         if (!canTrigger) {
@@ -331,7 +330,9 @@ public final class WindCharges {
         if (BlockCandle.extinguishAt(world, x, y, z)) {
             return;
         }
-        if (block instanceof BlockButton) {
+        if (block instanceof com.futureold.block.BlockBell) {
+            com.futureold.block.BlockBell.explosionHit(world, x, y, z);
+        } else if (block instanceof BlockButton) {
             if ((meta & 8) == 0) {
                 block.onBlockActivated(world, x, y, z, null, 0, 0.0F, 0.0F, 0.0F);
             }

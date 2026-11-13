@@ -109,6 +109,21 @@ public abstract class EntityModMonster extends EntityMob
         this.dataWatcher.updateObject(USING, (byte) 0);
     }
 
+    /**
+     * LivingEntity.releaseUsingItem: an item used on release (the crossbow: useOnRelease) has one more tick of its use
+     * (updatingUsingItem: the crossbow loads at its full charge there), then the use stops.
+     */
+    public void releaseUsingItem() {
+        ItemStack held = getHeldItem();
+        if (!this.worldObj.isRemote && isUsingItem()
+            && held != null
+            && held.getItem() instanceof com.futureold.item.ItemCrossbow) {
+            tickUse(held, this.useTicks);
+            this.useTicks++;
+        }
+        stopUsingItem();
+    }
+
     @Override
     public int getTicksUsingItem() {
         return isUsingItem() ? this.useTicks : 0;

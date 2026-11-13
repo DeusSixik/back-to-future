@@ -806,6 +806,29 @@
    ]
   },
   {
+   "name": "bell",
+   "kind": "bell",
+   "material": "rock_soft",
+   "sound": "futureold:anvil",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "bell",
+     "tex": [
+      "bell_bottom"
+     ],
+     "hardness": 5.0,
+     "resistance": 5.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "item": "bell"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "big_dripleaf",
    "kind": "big_dripleaf",
    "material": "plants",

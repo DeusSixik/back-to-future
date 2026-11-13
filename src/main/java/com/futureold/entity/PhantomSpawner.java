@@ -133,7 +133,7 @@ public final class PhantomSpawner {
     }
 
     /** NaturalSpawner.isValidEmptySpawnBlock: not a full block, no power source, no liquid, no rail, not harmful. */
-    private static boolean isValidEmptySpawnBlock(World world, int x, int y, int z) {
+    static boolean isValidEmptySpawnBlock(World world, int x, int y, int z) {
         Block block = world.getBlock(x, y, z);
         if (block.isNormalCube() || block.canProvidePower() || block.getMaterial()
             .isLiquid()) {

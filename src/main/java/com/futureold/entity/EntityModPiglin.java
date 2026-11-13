@@ -239,24 +239,12 @@ public abstract class EntityModPiglin extends EntityModMonster implements BrainM
         return isUsingItem() ? getHeldItem() : null;
     }
 
-    @Override
-    public void releaseUsingItem() {
-        stopUsingItem();
-    }
 
     /** CrossbowAttackMob.performCrossbowAttack: its crossbow shoots at the target, then onCrossbowAttackPerformed. */
     protected void performCrossbowAttack(float power) {
-        ItemStack held = getHeldItem();
-        if (held != null && held.getItem() instanceof ItemCrossbow) {
-            Crossbows.performShooting(this.worldObj, this, held, power, rangedAttackUncertainty(), getAttackTarget());
-        }
+        Crossbows.performMobAttack(this, power, getAttackTarget());
         // onCrossbowAttackPerformed: noActionTime = 0
         this.entityAge = 0;
-    }
-
-    /** RangedAttackMob.rangedAttackUncertainty: 14 less 4 a level of difficulty. */
-    protected float rangedAttackUncertainty() {
-        return 14 - this.worldObj.difficultySetting.getDifficultyId() * 4;
     }
 
     @Override

@@ -175,6 +175,9 @@ public final class ModItems {
                 case "brown_egg":
                     item = new ItemModEgg(com.futureold.entity.TemperatureVariants.WARM);
                     break;
+                case "ominous_bottle":
+                    item = new ItemOminousBottle();
+                    break;
                 case "blue_egg":
                     item = new ItemModEgg(com.futureold.entity.TemperatureVariants.COLD);
                     break;

@@ -76,7 +76,7 @@ public class BlockTarget extends Block {
 
     /**
      * A projectile's hit (MixinEntityThrowable, MixinEntityFireball): on a target, it tells it; it breaks a chorus
-     * flower and shatters a decorated pot.
+     * flower, shatters a decorated pot and rings a bell.
      */
     public static void projectileHit(Entity projectile, MovingObjectPosition hit) {
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
@@ -91,6 +91,9 @@ public class BlockTarget extends Block {
         }
         if (b instanceof BlockDecoratedPot) {
             BlockDecoratedPot.projectileHit(projectile.worldObj, hit.blockX, hit.blockY, hit.blockZ, projectile);
+        }
+        if (b instanceof BlockBell && !projectile.worldObj.isRemote) {
+            BlockBell.projectileHit(projectile.worldObj, hit, projectile);
         }
     }
 

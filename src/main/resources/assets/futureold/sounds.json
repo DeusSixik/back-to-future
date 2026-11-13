@@ -1122,6 +1122,66 @@
    }
   ]
  },
+ "block.anvil.break": {
+  "category": "block",
+  "sounds": [
+   "dig/stone1",
+   "dig/stone2",
+   "dig/stone3",
+   "dig/stone4"
+  ]
+ },
+ "block.anvil.step": {
+  "category": "block",
+  "sounds": [
+   "step/stone1",
+   "step/stone2",
+   "step/stone3",
+   "step/stone4",
+   "step/stone5",
+   "step/stone6"
+  ]
+ },
+ "block.anvil.place": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "random/anvil_land",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.anvil.hit": {
+  "category": "block",
+  "sounds": [
+   "step/stone1",
+   "step/stone2",
+   "step/stone3",
+   "step/stone4",
+   "step/stone5",
+   "step/stone6"
+  ]
+ },
+ "block.anvil.fall": {
+  "category": "block",
+  "sounds": [
+   "step/stone1",
+   "step/stone2",
+   "step/stone3",
+   "step/stone4",
+   "step/stone5",
+   "step/stone6"
+  ]
+ },
+ "block.anvil.land": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "random/anvil_land",
+    "volume": 0.5
+   }
+  ]
+ },
  "block.big_dripleaf.break": {
   "category": "block",
   "sounds": [
@@ -10716,6 +10776,24 @@
    }
   ]
  },
+ "item.ominous_bottle.dispose": {
+  "category": "player",
+  "sounds": [
+   "item/ominous_bottle/dispose"
+  ]
+ },
+ "event.mob_effect.bad_omen": {
+  "category": "block",
+  "sounds": [
+   "event/mob_effects/bad_omen"
+  ]
+ },
+ "event.mob_effect.raid_omen": {
+  "category": "block",
+  "sounds": [
+   "event/mob_effects/raid_omen"
+  ]
+ },
  "item.goat_horn.sound.0": {
   "category": "record",
   "sounds": [
@@ -10889,6 +10967,55 @@
   "category": "player",
   "sounds": [
    "mob/chicken/plop"
+  ]
+ },
+ "block.bell.use": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/bell/bell_use01",
+    "volume": 12.0,
+    "pitch": 0.93
+   },
+   {
+    "name": "block/bell/bell_use01",
+    "volume": 12.0,
+    "pitch": 0.95
+   },
+   {
+    "name": "block/bell/bell_use01",
+    "volume": 12.0,
+    "pitch": 0.97
+   },
+   {
+    "name": "block/bell/bell_use02",
+    "volume": 12.0,
+    "pitch": 0.93
+   },
+   {
+    "name": "block/bell/bell_use02",
+    "volume": 12.0,
+    "pitch": 0.95
+   },
+   {
+    "name": "block/bell/bell_use02",
+    "volume": 12.0,
+    "pitch": 0.97
+   }
+  ]
+ },
+ "block.bell.resonate": {
+  "category": "block",
+  "sounds": [
+   "block/bell/resonate",
+   {
+    "name": "block/bell/resonate",
+    "pitch": 0.85
+   },
+   {
+    "name": "block/bell/resonate",
+    "pitch": 0.9
+   }
   ]
  },
  "entity.squid.ambient": {
@@ -14887,6 +15014,72 @@
     "name": "mob/piglin_brute/step5",
     "volume": 0.75
    }
+  ]
+ },
+ "entity.pillager.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/pillager/idle1",
+   "mob/pillager/idle2",
+   "mob/pillager/idle3",
+   "mob/pillager/idle4"
+  ]
+ },
+ "entity.pillager.celebrate": {
+  "category": "player",
+  "sounds": [
+   "mob/pillager/celebrate1",
+   "mob/pillager/celebrate2",
+   "mob/pillager/celebrate3",
+   "mob/pillager/celebrate4",
+   "mob/pillager/horn_celebrate"
+  ]
+ },
+ "entity.pillager.death": {
+  "category": "player",
+  "sounds": [
+   "mob/pillager/death1",
+   "mob/pillager/death2"
+  ]
+ },
+ "entity.pillager.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/pillager/hurt1",
+   "mob/pillager/hurt2",
+   "mob/pillager/hurt3"
+  ]
+ },
+ "entity.vindicator.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/vindication_illager/idle1",
+   "mob/vindication_illager/idle2",
+   "mob/vindication_illager/idle3",
+   "mob/vindication_illager/idle4",
+   "mob/vindication_illager/idle5"
+  ]
+ },
+ "entity.vindicator.celebrate": {
+  "category": "player",
+  "sounds": [
+   "mob/vindication_illager/celebrate1",
+   "mob/vindication_illager/celebrate2"
+  ]
+ },
+ "entity.vindicator.death": {
+  "category": "player",
+  "sounds": [
+   "mob/vindication_illager/death1",
+   "mob/vindication_illager/death2"
+  ]
+ },
+ "entity.vindicator.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/vindication_illager/hurt1",
+   "mob/vindication_illager/hurt2",
+   "mob/vindication_illager/hurt3"
   ]
  },
  "entity.goat.ambient": {

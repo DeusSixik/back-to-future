@@ -256,6 +256,156 @@ public final class MonsterGoals {
         }
     }
 
+    /** CrossbowAttackMob (and the item use its goal asks for): the pillager's. */
+    public interface CrossbowAttackMob extends Monster {
+
+        /** CrossbowAttackMob.setChargingCrossbow (the arms' pose). */
+        void setChargingCrossbow(boolean charging);
+
+        /** LivingEntity.getUseItem: the stack in use, or null. */
+        ItemStack getUseItem();
+
+        /** LivingEntity.releaseUsingItem (the crossbow's last tick of use loads it). */
+        void releaseUsingItem();
+    }
+
+    /**
+     * RangedCrossbowAttackGoal: with a living target and a crossbow in hand, it goes for the target (at half speed
+     * while its crossbow is charged, a new path every 1 to 2 s) until within the radius and seen 5 ticks; there it
+     * stops, charges the crossbow (its charge duration), waits 1 to 2 s and shoots when it sees the target. Stopped,
+     * it forgets the target and an unfinished charge.
+     */
+    public static class RangedCrossbowAttack extends Goal {
+
+        private enum CrossbowState {
+            UNCHARGED, CHARGING, CHARGED, READY_TO_ATTACK
+        }
+
+        private final MobAi ai;
+        private final CrossbowAttackMob mob;
+        private CrossbowState crossbowState = CrossbowState.UNCHARGED;
+        private final double speedModifier;
+        private final float attackRadiusSqr;
+        private int seeTime;
+        private int attackDelay;
+        private int updatePathDelay;
+
+        public RangedCrossbowAttack(MobAi ai, double speedModifier, float attackRadius) {
+            this.ai = ai;
+            this.mob = (CrossbowAttackMob) ai.owner;
+            this.speedModifier = speedModifier;
+            this.attackRadiusSqr = attackRadius * attackRadius;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            return isValidTarget() && isHoldingCrossbow();
+        }
+
+        private boolean isHoldingCrossbow() {
+            ItemStack held = this.ai.mob.getHeldItem();
+            return held != null && held.getItem() instanceof com.futureold.item.ItemCrossbow;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return isValidTarget() && (canUse() || !this.ai.navigation.isDone()) && isHoldingCrossbow();
+        }
+
+        private boolean isValidTarget() {
+            return this.ai.getTarget() != null && this.ai.getTarget()
+                .isEntityAlive();
+        }
+
+        @Override
+        public void stop() {
+            this.mob.setAggressive(false);
+            this.ai.setTarget(null);
+            this.seeTime = 0;
+            if (this.mob.isUsingItem()) {
+                ItemStack use = this.mob.getUseItem();
+                this.mob.stopUsingItem();
+                this.mob.setChargingCrossbow(false);
+                if (use != null) {
+                    com.futureold.item.Crossbows.setCharged(use, new ArrayList<>());
+                }
+            }
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            EntityLivingBase target = this.ai.getTarget();
+            if (target == null) {
+                return;
+            }
+            EntityCreature m = this.ai.mob;
+            boolean hasLineOfSight = m.getEntitySenses()
+                .canSee(target);
+            boolean hadLineOfSight = this.seeTime > 0;
+            if (hasLineOfSight != hadLineOfSight) {
+                this.seeTime = 0;
+            }
+            if (hasLineOfSight) {
+                this.seeTime++;
+            } else {
+                this.seeTime--;
+            }
+            double distanceToSqr = m.getDistanceSqToEntity(target);
+            boolean needsToMove = (distanceToSqr > this.attackRadiusSqr || this.seeTime < 5) && this.attackDelay == 0;
+            if (needsToMove) {
+                this.updatePathDelay--;
+                if (this.updatePathDelay <= 0) {
+                    this.ai.navigation.moveTo(target, canRun() ? this.speedModifier : this.speedModifier * 0.5D);
+                    // PATHFINDING_DELAY_RANGE: 1 to 2 seconds
+                    this.updatePathDelay = 20 + m.getRNG()
+                        .nextInt(21);
+                }
+            } else {
+                this.updatePathDelay = 0;
+                this.ai.navigation.stop();
+            }
+            this.ai.lookControl.setLookAt(target, 30.0F, 30.0F);
+            if (this.crossbowState == CrossbowState.UNCHARGED) {
+                if (!needsToMove) {
+                    this.mob.startUsingItem();
+                    this.crossbowState = CrossbowState.CHARGING;
+                    this.mob.setChargingCrossbow(true);
+                }
+            } else if (this.crossbowState == CrossbowState.CHARGING) {
+                if (!this.mob.isUsingItem()) {
+                    this.crossbowState = CrossbowState.UNCHARGED;
+                }
+                int pullTime = this.mob.getTicksUsingItem();
+                ItemStack useItem = this.mob.getUseItem();
+                if (useItem != null && pullTime >= com.futureold.item.Crossbows.chargeDuration(useItem)) {
+                    this.mob.releaseUsingItem();
+                    this.crossbowState = CrossbowState.CHARGED;
+                    this.attackDelay = 20 + m.getRNG()
+                        .nextInt(20);
+                    this.mob.setChargingCrossbow(false);
+                }
+            } else if (this.crossbowState == CrossbowState.CHARGED) {
+                this.attackDelay--;
+                if (this.attackDelay == 0) {
+                    this.crossbowState = CrossbowState.READY_TO_ATTACK;
+                }
+            } else if (this.crossbowState == CrossbowState.READY_TO_ATTACK && hasLineOfSight) {
+                this.mob.performRangedAttack(target, 1.0F);
+                this.crossbowState = CrossbowState.UNCHARGED;
+            }
+        }
+
+        private boolean canRun() {
+            return this.crossbowState == CrossbowState.UNCHARGED;
+        }
+    }
+
     /** RestrictSunGoal: by day, without a helmet, its paths keep out of the sun. */
     public static class RestrictSun extends Goal {
 

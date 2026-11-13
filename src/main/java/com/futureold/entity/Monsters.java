@@ -95,6 +95,23 @@ public final class Monsters {
         if (!isDarkEnoughToSpawn(w, x, y, z, mob.getRNG())) {
             return false;
         }
+        return mobSpawnRules(mob);
+    }
+
+    /**
+     * Monster.checkAnyLightMonsterSpawnRules (not in peaceful, a block below to spawn on: Mob.checkMobSpawnRules) and
+     * the spawn obstruction test, at any light.
+     */
+    public static boolean anyLightMonsterSpawnRules(EntityLiving mob) {
+        return mob.worldObj.difficultySetting != EnumDifficulty.PEACEFUL && mobSpawnRules(mob);
+    }
+
+    /** Mob.checkMobSpawnRules (a block below to spawn on) and the spawn obstruction test (no liquid, nothing in the way). */
+    private static boolean mobSpawnRules(EntityLiving mob) {
+        World w = mob.worldObj;
+        int x = MathHelper.floor_double(mob.posX);
+        int y = MathHelper.floor_double(mob.boundingBox.minY);
+        int z = MathHelper.floor_double(mob.posZ);
         Block below = w.getBlock(x, y - 1, z);
         if (!below.isSideSolid(w, x, y - 1, z, net.minecraftforge.common.util.ForgeDirection.UP)
             || below == Blocks.bedrock) {

@@ -66,6 +66,10 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.ConduitPower.BreakSpeed());
         com.futureold.entity.Glowing.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
+        com.futureold.entity.Omens.register();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.entity.Omens.Ticks());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.DolphinsGrace.Ticks());
@@ -91,6 +95,7 @@ public class FutureOld {
             .registerTileEntity(com.futureold.block.BlockChiseledBookshelf.Tile.class, MOD_ID + ":chiseled_bookshelf");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBrushable.Tile.class, MOD_ID + ":brushable_block");
         GameRegistry.registerTileEntity(com.futureold.block.BlockDecoratedPot.Tile.class, MOD_ID + ":decorated_pot");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockBell.Tile.class, MOD_ID + ":bell");
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
         com.futureold.network.SignNet.register();
         EntityFallingSpike.register(this);
@@ -174,6 +179,8 @@ public class FutureOld {
         com.futureold.entity.EntityArmadillo.register(this);
         com.futureold.entity.EntitySniffer.register(this);
         com.futureold.entity.EntityGlowSquid.register(this);
+        com.futureold.entity.EntityPillager.register(this);
+        com.futureold.entity.EntityVindicator.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
@@ -185,7 +192,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Leashes());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
-        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.MonsterSpawns.VillagerFear());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VillagerPanic.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());

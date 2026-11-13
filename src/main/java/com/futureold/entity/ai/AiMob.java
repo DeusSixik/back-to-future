@@ -38,4 +38,20 @@ public interface AiMob {
     default int getHeadRotSpeed() {
         return 10;
     }
+
+    /** The mob's own Mob.canAttack besides Goals.canAttack's (AbstractIllager: no baby villager). */
+    default boolean canAttackTarget(net.minecraft.entity.EntityLivingBase target) {
+        return true;
+    }
+
+    /** Entity.considersEntityAsAlly besides teams (AbstractIllager: illager_friends, when neither has a team). */
+    default boolean considersEntityAsAlly(net.minecraft.entity.Entity other) {
+        return false;
+    }
+
+    /** Entity.isAlliedTo: either takes the other for an ally (teams: 1.7.10's isOnSameTeam, the caller's). */
+    static boolean isAlliedTo(net.minecraft.entity.Entity a, net.minecraft.entity.Entity b) {
+        return a instanceof AiMob && ((AiMob) a).considersEntityAsAlly(b)
+            || b instanceof AiMob && ((AiMob) b).considersEntityAsAlly(a);
+    }
 }

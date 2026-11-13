@@ -138,6 +138,21 @@ public final class CreativeOrder {
                                 .getSubItems(horn.getItem(), CreativeTabs.tabTools, add);
                         }
                         break;
+                    case "@ominous_bottles":
+                        // 26.3's generateOminousBottles: a bottle of each level (ItemOminousBottle)
+                        ItemStack bottle = ModItems.stack("ominous_bottle", 1);
+                        if (bottle != null) {
+                            bottle.getItem()
+                                .getSubItems(bottle.getItem(), CreativeTabs.tabBrewing, add);
+                        }
+                        break;
+                    case "@ominous_banner":
+                        // Raid.getOminousBannerInstance after the banners
+                        ItemStack ominous = com.futureold.block.OminousBanner.create();
+                        if (ominous != null) {
+                            add.add(ominous);
+                        }
+                        break;
                     case "@fireworks":
                         add.addAll(Fireworks.allDurations());
                         // 26.3 lists no rocket without a flight

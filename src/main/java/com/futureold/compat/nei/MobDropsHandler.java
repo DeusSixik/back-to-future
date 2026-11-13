@@ -104,6 +104,10 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         int min = 1, max = 1;
         double chance;
         boolean looting, player;
+        /** Only a raid captain's (type_specific/raider is_captain). */
+        boolean captain;
+        /** The item's damages, the least and the most (set_ominous_bottle_amplifier: the bottle's level). */
+        int[] damage;
     }
 
     static final class LootFile {
@@ -300,7 +304,19 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             s.setItemDamage(splashDamage(l.potion));
         }
         Drop d = tableDrop(l, s);
-        if (l.vehicle != null) {
+        if (l.damage != null) {
+            s.setItemDamage(l.damage[0]);
+            for (int i = l.damage[0] + 1; i <= l.damage[1]; i++) {
+                ItemStack other = s.copy();
+                other.setItemDamage(i);
+                d.stacks.add(other);
+            }
+            d.when("one_of", d.stacks.size());
+        }
+        if (l.captain) {
+            d.when("captain");
+            m.special(d);
+        } else if (l.vehicle != null) {
             String key = "entity." + FutureOld.MOD_ID + "." + l.vehicle + ".name";
             d.when("vehicle", StatCollector.canTranslate(key) ? StatCollector.translateToLocal(key) : l.vehicle);
             m.special(d);
@@ -607,6 +623,20 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             Drop held = new Drop(new ItemStack(Items.golden_axe)).when("held");
             equipmentChance(held);
             m.special(held);
+        }
+        if (e instanceof com.futureold.entity.EntityPillager) {
+            // finalizeSpawn's crossbow, at 1.7.10's equipment drop chance; a captain's ominous banner always (2.0)
+            Drop held = new Drop(mod("crossbow")).when("held");
+            equipmentChance(held);
+            m.special(held);
+            m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
+        }
+        if (e instanceof com.futureold.entity.EntityVindicator) {
+            // finalizeSpawn's iron axe, at 1.7.10's equipment drop chance; a captain's ominous banner always (2.0)
+            Drop held = new Drop(new ItemStack(Items.iron_axe)).when("held");
+            equipmentChance(held);
+            m.special(held);
+            m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
         }
         if (e instanceof EntityHappyGhast) {
             String[] harnesses = new String[16];

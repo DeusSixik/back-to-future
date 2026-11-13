@@ -1064,6 +1064,7 @@
     "futureold:end_crystal:0",
     "minecraft:brewing_stand:0",
     "minecraft:cauldron:0",
+    "futureold:bell:0",
     "minecraft:beacon:0",
     "futureold:conduit:0",
     "minecraft:ladder:0",
@@ -1190,6 +1191,7 @@
     "futureold:purple_banner:0",
     "futureold:magenta_banner:0",
     "futureold:pink_banner:0",
+    "@ominous_banner",
     "minecraft:skull:0",
     "minecraft:skull:1",
     "minecraft:skull:3",
@@ -1268,6 +1270,7 @@
     "futureold:iron_trapdoor:0",
     "minecraft:tnt:0",
     "minecraft:redstone_lamp:0",
+    "futureold:bell:0",
     "futureold:big_dripleaf:0",
     "futureold:armor_stand:0",
     "minecraft:redstone_ore:0"
@@ -1556,6 +1559,7 @@
     "futureold:rabbit_stew:0",
     "minecraft:milk_bucket:0",
     "futureold:honey_bottle:0",
+    "@ominous_bottles",
     "@potions"
    ]
   },
@@ -1777,6 +1781,8 @@
     "minecraft:spawn_egg:55",
     "futureold:warden_spawn_egg:0",
     "minecraft:spawn_egg:66",
+    "futureold:pillager_spawn_egg:0",
+    "futureold:vindicator_spawn_egg:0",
     "minecraft:spawn_egg:61",
     "minecraft:spawn_egg:56",
     "futureold:happy_ghast_spawn_egg:0",

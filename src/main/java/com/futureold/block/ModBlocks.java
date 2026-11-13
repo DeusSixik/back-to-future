@@ -420,6 +420,8 @@ public final class ModBlocks {
                 return new BlockPitcherPlant(spec, m);
             case "sniffer_egg":
                 return new BlockSnifferEgg(spec, m);
+            case "bell":
+                return new BlockBell(spec, m);
             case "chorus_plant":
                 return new BlockChorusPlant(spec, m);
             case "chorus_flower":
