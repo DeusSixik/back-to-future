@@ -74,7 +74,7 @@ public final class Chickens {
     /** isFood as a test (TemptAny). */
     public static final java.util.function.Predicate<ItemStack> FOOD = Chickens::isFood;
 
-    /** chicken_food: the seeds (wheat, melon, pumpkin, beetroot; torchflower seeds and pitcher pods are not here). */
+    /** chicken_food: the seeds (wheat, melon, pumpkin, beetroot, torchflower), the pitcher pod. */
     public static boolean isFood(ItemStack stack) {
         return Refs.matchesAny(data().food, stack);
     }
