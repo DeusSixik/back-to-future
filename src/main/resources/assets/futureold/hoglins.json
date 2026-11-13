@@ -4,6 +4,7 @@
  ],
  "repellents": [
   "futureold:plant_1:1",
+  "futureold:respawn_anchor:0",
   "minecraft:portal:0"
  ],
  "potted_repellents": [

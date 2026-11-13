@@ -58,6 +58,17 @@ public abstract class MixinNetHandlerPlayServer {
         return server.isFlightAllowed() || Elytra.isFlying(this.playerEntity);
     }
 
+    /** The client's copy of the clicked stack, for a bundle's selection (item/Bundles.clientClicked). */
+    @Inject(method = "processClickWindow", at = @At("HEAD"))
+    private void futureold$clickStart(net.minecraft.network.play.client.C0EPacketClickWindow packet, CallbackInfo ci) {
+        com.futureold.item.Bundles.clientClicked = packet.func_149546_g();
+    }
+
+    @Inject(method = "processClickWindow", at = @At("RETURN"))
+    private void futureold$clickEnd(net.minecraft.network.play.client.C0EPacketClickWindow packet, CallbackInfo ci) {
+        com.futureold.item.Bundles.clientClicked = null;
+    }
+
     @Inject(method = "processEntityAction", at = @At("RETURN"))
     private void futureold$llamaInventory(net.minecraft.network.play.client.C0BPacketEntityAction packet,
         CallbackInfo ci) {

@@ -182,7 +182,7 @@ public class BlockShulkerBox extends BlockContainer implements ModBlocks.HasVari
         return Container.calcRedstoneFromInventory((IInventory) world.getTileEntity(x, y, z));
     }
 
-    static boolean isShulkerBox(ItemStack stack) {
+    public static boolean isShulkerBox(ItemStack stack) {
         return stack != null && Block.getBlockFromItem(stack.getItem()) instanceof BlockShulkerBox;
     }
 

@@ -59,6 +59,7 @@
     "early.MixinEntityDragon",
     "early.MixinEntityAgeable",
     "early.MixinEntityPlayerMP",
+    "early.MixinServerConfigurationManager",
     "early.MixinNetHandlerPlayServer",
     "early.MixinItemFirework",
     "early.MixinNetherBridgePiece",
@@ -68,7 +69,8 @@
     "early.MixinBlockCactus",
     "early.MixinEntityCreature",
     "early.MixinBlockSoulSand",
-    "early.MixinBlockEnderChest"
+    "early.MixinBlockEnderChest",
+    "early.MixinContainer"
   ],
   "client": [
     "early.client.MixinRenderBlocks",
@@ -93,7 +95,12 @@
     "early.client.AccessorModelWolf",
     "early.client.MixinItemRecord",
     "early.client.MixinChannelJavaSound",
-    "early.client.MixinPlayerControllerMP"
+    "early.client.MixinPlayerControllerMP",
+    "early.client.MixinGuiScreen",
+    "early.client.AccessorGuiContainer",
+    "early.client.MixinGuiContainer",
+    "early.client.MixinGuiContainerCreative",
+    "early.client.MixinRenderItem"
   ],
   "server": []
 }

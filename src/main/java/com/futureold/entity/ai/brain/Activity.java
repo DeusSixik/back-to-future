@@ -8,6 +8,7 @@ public enum Activity {
     LAY_SPAWN,
     TONGUE,
     LONG_JUMP,
+    RAM,
     FIGHT,
     AVOID,
     INVESTIGATE,

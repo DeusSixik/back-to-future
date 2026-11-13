@@ -1,0 +1,93 @@
+{
+ "food": [
+  "minecraft:wheat:0"
+ ],
+ "spawnable_on": [
+  "minecraft:grass:0",
+  "minecraft:gravel:0",
+  "minecraft:packed_ice:0",
+  "minecraft:snow:0",
+  "minecraft:snow_layer:0",
+  "minecraft:stone:0"
+ ],
+ "snaps_horn": [
+  "futureold:cube_18:0",
+  "futureold:pillar_12:1",
+  "futureold:pillar_4:0",
+  "futureold:pillar_9:0",
+  "futureold:pillar_9:3",
+  "minecraft:coal_ore:0",
+  "minecraft:emerald_ore:0",
+  "minecraft:iron_ore:0",
+  "minecraft:log2:0",
+  "minecraft:log2:1",
+  "minecraft:log:0",
+  "minecraft:log:1",
+  "minecraft:log:2",
+  "minecraft:log:3",
+  "minecraft:packed_ice:0",
+  "minecraft:stone:0"
+ ],
+ "instruments": [
+  {
+   "id": "ponder_goat_horn",
+   "sound": "item.goat_horn.sound.0",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "sing_goat_horn",
+   "sound": "item.goat_horn.sound.1",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "seek_goat_horn",
+   "sound": "item.goat_horn.sound.2",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "feel_goat_horn",
+   "sound": "item.goat_horn.sound.3",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "admire_goat_horn",
+   "sound": "item.goat_horn.sound.4",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "call_goat_horn",
+   "sound": "item.goat_horn.sound.5",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "yearn_goat_horn",
+   "sound": "item.goat_horn.sound.6",
+   "use_duration": 7.0,
+   "range": 256.0
+  },
+  {
+   "id": "dream_goat_horn",
+   "sound": "item.goat_horn.sound.7",
+   "use_duration": 7.0,
+   "range": 256.0
+  }
+ ],
+ "regular_horns": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "screaming_horns": [
+  4,
+  5,
+  6,
+  7
+ ]
+}

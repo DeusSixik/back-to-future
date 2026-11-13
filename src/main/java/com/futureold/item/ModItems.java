@@ -148,6 +148,9 @@ public final class ModItems {
                 case "wind_charge":
                     item = new ItemWindCharge();
                     break;
+                case "goat_horn":
+                    item = new ItemGoatHorn();
+                    break;
                 case "shield":
                     item = new ItemShield();
                     break;
@@ -195,6 +198,10 @@ public final class ModItems {
                     }
                     if (spec.name.endsWith("_nautilus_armor")) {
                         item = ItemNautilusArmor.of(spec.name);
+                        break;
+                    }
+                    if (spec.name.equals("bundle") || spec.name.endsWith("_bundle")) {
+                        item = ItemBundle.of(spec.name);
                         break;
                     }
                     if (spec.name.endsWith("_harness")) {

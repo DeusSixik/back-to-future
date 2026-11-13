@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 /**
- * EntityLivingBase's last hurt-by mob and its time (26.3's lastHurtByMob and lastHurtByMobTimestamp): a wind charge's
- * hit puts them back for the mobs that take no anger from it (entity/WindCharges, no_anger_from_wind_charge).
+ * EntityLivingBase's last hurt-by mob and its time (26.3's lastHurtByMob and lastHurtByMobTimestamp): damage that
+ * angers no one puts them back (entity/NoAnger: a goat's ram, a wind charge's for no_anger_from_wind_charge mobs).
  */
 @Mixin(EntityLivingBase.class)
 public interface AccessorEntityLivingBase {

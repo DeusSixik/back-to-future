@@ -70,7 +70,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 1.7.10's ways: its pose is synced data of the mod (26.3's Pose); its tongue's target is the server's own (26.3 syncs
  * it, but only the server reads it); its jump strength is 1.7.10's jump of 0.42 (26.3's attribute's default).
  */
-public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.LongJumper {
+public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.LongJumper, FallDamage {
 
     public static final String[] VARIANTS = { "temperate", "warm", "cold" };
     public static final int TEMPERATE = 0;
@@ -679,6 +679,11 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
     @Override
     protected void fall(float distance) {
         super.fall(distance - FROG_FALL_DAMAGE_REDUCTION);
+    }
+
+    @Override
+    public int fallDamageReduction() {
+        return FROG_FALL_DAMAGE_REDUCTION;
     }
 
     // ------------------------------------------------------------------ variants and spawning

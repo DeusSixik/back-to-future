@@ -31,6 +31,8 @@ public class NEIFutureOldConfig implements IConfigureNEI {
         // NEI has found vanilla's brewing before it loads plugins
         LingeringBrewingHandler.addRecipes();
         handler(new LingeringBrewingHandler());
+        // the bundle's tooltip with its items (client/BundleClient)
+        codechicken.nei.guihook.GuiContainerManager.addTooltipHandler(new BundleTooltipHandler());
     }
 
     private static void handler(TemplateRecipeHandler h, String... stations) {

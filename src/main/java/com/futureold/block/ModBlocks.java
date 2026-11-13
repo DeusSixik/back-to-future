@@ -448,6 +448,8 @@ public final class ModBlocks {
                 return new BlockCreakingHeart(spec, m);
             case "dried_ghast":
                 return new BlockDriedGhast(spec, m);
+            case "anchor":
+                return new BlockRespawnAnchor(spec, m);
             case "decorated_pot":
                 return new BlockDecoratedPot(spec, m);
             case "conduit":

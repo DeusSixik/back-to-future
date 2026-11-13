@@ -9516,6 +9516,37 @@
    }
   ]
  },
+ "block.respawn_anchor.ambient": {
+  "category": "block",
+  "sounds": [
+   "block/respawn_anchor/ambient1",
+   "block/respawn_anchor/ambient2",
+   "block/respawn_anchor/ambient3"
+  ]
+ },
+ "block.respawn_anchor.charge": {
+  "category": "block",
+  "sounds": [
+   "block/respawn_anchor/charge1",
+   "block/respawn_anchor/charge2",
+   "block/respawn_anchor/charge3"
+  ]
+ },
+ "block.respawn_anchor.deplete": {
+  "category": "block",
+  "sounds": [
+   "block/respawn_anchor/deplete1",
+   "block/respawn_anchor/deplete2"
+  ]
+ },
+ "block.respawn_anchor.set_spawn": {
+  "category": "block",
+  "sounds": [
+   "block/respawn_anchor/set_spawn1",
+   "block/respawn_anchor/set_spawn2",
+   "block/respawn_anchor/set_spawn3"
+  ]
+ },
  "block.cake.add_candle": {
   "category": "block",
   "sounds": [
@@ -10638,6 +10669,54 @@
     "name": "enchant/soulspeed/soulspeed13",
     "volume": 0.25
    }
+  ]
+ },
+ "item.goat_horn.sound.0": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call0"
+  ]
+ },
+ "item.goat_horn.sound.1": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call1"
+  ]
+ },
+ "item.goat_horn.sound.2": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call2"
+  ]
+ },
+ "item.goat_horn.sound.3": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call3"
+  ]
+ },
+ "item.goat_horn.sound.4": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call4"
+  ]
+ },
+ "item.goat_horn.sound.5": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call5"
+  ]
+ },
+ "item.goat_horn.sound.6": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call6"
+  ]
+ },
+ "item.goat_horn.sound.7": {
+  "category": "record",
+  "sounds": [
+   "item/goat_horn/call7"
   ]
  },
  "entity.bee.loop": {
@@ -14603,6 +14682,388 @@
    }
   ]
  },
+ "entity.goat.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/idle1",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/goat/idle2",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/goat/idle3",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle4",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle5",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle6",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle7",
+    "volume": 0.83
+   },
+   {
+    "name": "mob/goat/idle8",
+    "volume": 0.84
+   }
+  ]
+ },
+ "entity.goat.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/death1",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/death2",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/death3",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/death4",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/death5",
+    "volume": 0.65
+   }
+  ]
+ },
+ "entity.goat.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/goat/eat1",
+   "mob/goat/eat2",
+   "mob/goat/eat3"
+  ]
+ },
+ "entity.goat.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/hurt1",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/hurt2",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/hurt3",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/hurt4",
+    "volume": 0.65
+   }
+  ]
+ },
+ "entity.goat.long_jump": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/jump1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/jump1",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/goat/jump2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/jump2",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.goat.milk": {
+  "category": "player",
+  "sounds": [
+   "mob/mooshroom/milk1",
+   "mob/mooshroom/milk2",
+   "mob/mooshroom/milk3"
+  ]
+ },
+ "entity.goat.prepare_ram": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/pre_ram1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/pre_ram2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/pre_ram3",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/pre_ram4",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.goat.ram_impact": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/impact1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/impact2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/impact2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.goat.horn_break": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/horn_break1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/horn_break2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/horn_break3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/horn_break4",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.goat.step": {
+  "category": "player",
+  "sounds": [
+   "mob/goat/step1",
+   "mob/goat/step2",
+   "mob/goat/step3",
+   "mob/goat/step4",
+   "mob/goat/step5",
+   "mob/goat/step6"
+  ]
+ },
+ "entity.goat.screaming.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/idle1",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/goat/idle2",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/goat/idle3",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle4",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle5",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle6",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/idle7",
+    "volume": 0.83
+   },
+   {
+    "name": "mob/goat/idle8",
+    "volume": 0.84
+   },
+   {
+    "name": "mob/goat/scream1",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream2",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream3",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream4",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream5",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream6",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream7",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream8",
+    "volume": 0.9
+   },
+   {
+    "name": "mob/goat/scream9",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.goat.screaming.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/screaming_death1",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/screaming_death2",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/screaming_death3",
+    "volume": 0.65
+   }
+  ]
+ },
+ "entity.goat.screaming.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/goat/eat1",
+   "mob/goat/eat2",
+   "mob/goat/eat3"
+  ]
+ },
+ "entity.goat.screaming.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/screaming_hurt1",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/screaming_hurt2",
+    "volume": 0.65
+   },
+   {
+    "name": "mob/goat/screaming_hurt3",
+    "volume": 0.65
+   }
+  ]
+ },
+ "entity.goat.screaming.long_jump": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/jump1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/jump1",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/goat/jump2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/jump2",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.goat.screaming.milk": {
+  "category": "player",
+  "sounds": [
+   "mob/goat/screaming_milk1",
+   "mob/goat/screaming_milk2",
+   "mob/goat/screaming_milk3",
+   "mob/goat/screaming_milk4",
+   "mob/goat/screaming_milk5"
+  ]
+ },
+ "entity.goat.screaming.prepare_ram": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/screaming_pre_ram1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/screaming_pre_ram2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/screaming_pre_ram3",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/screaming_pre_ram4",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/screaming_pre_ram5",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.goat.screaming.ram_impact": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/goat/impact1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/impact2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/goat/impact2",
+    "volume": 0.8
+   }
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [
@@ -15246,6 +15707,96 @@
    "item/armor/repair_wolf2",
    "item/armor/repair_wolf3",
    "item/armor/repair_wolf4"
+  ]
+ },
+ "item.bundle.drop_contents": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/drop_contents1",
+   {
+    "name": "item/bundle/drop_contents1",
+    "pitch": 0.95
+   },
+   "item/bundle/drop_contents2",
+   {
+    "name": "item/bundle/drop_contents2",
+    "pitch": 0.95
+   },
+   "item/bundle/drop_contents3",
+   {
+    "name": "item/bundle/drop_contents3",
+    "pitch": 0.95
+   }
+  ]
+ },
+ "item.bundle.insert": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/insert1",
+   {
+    "name": "item/bundle/insert1",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert1",
+    "pitch": 1.05
+   },
+   "item/bundle/insert2",
+   {
+    "name": "item/bundle/insert2",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert2",
+    "pitch": 1.05
+   },
+   "item/bundle/insert3",
+   {
+    "name": "item/bundle/insert3",
+    "pitch": 0.95
+   },
+   {
+    "name": "item/bundle/insert3",
+    "pitch": 1.05
+   }
+  ]
+ },
+ "item.bundle.insert_fail": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/insert_fail"
+  ]
+ },
+ "item.bundle.remove_one": {
+  "category": "player",
+  "sounds": [
+   "item/bundle/remove_one1",
+   {
+    "name": "item/bundle/remove_one1",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one1",
+    "pitch": 1.1
+   },
+   "item/bundle/remove_one2",
+   {
+    "name": "item/bundle/remove_one2",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one2",
+    "pitch": 1.1
+   },
+   "item/bundle/remove_one3",
+   {
+    "name": "item/bundle/remove_one3",
+    "pitch": 1.05
+   },
+   {
+    "name": "item/bundle/remove_one3",
+    "pitch": 1.1
+   }
   ]
  },
  "item.brush.brushing.generic": {

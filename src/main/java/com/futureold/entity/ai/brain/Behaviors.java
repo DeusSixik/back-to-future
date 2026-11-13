@@ -12,10 +12,13 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.potion.Potion;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -24,8 +27,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.block.ModBlocks;
+import com.futureold.entity.Armor;
 import com.futureold.entity.ManhattanBox;
 import com.futureold.entity.Monsters;
+import com.futureold.entity.NoAnger;
+import com.futureold.entity.Shields;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.Goals;
 import com.futureold.entity.ai.MobAi;
@@ -1011,6 +1017,11 @@ public final class Behaviors {
 
         /** LivingEntity.getJumpBoostPower. */
         float getJumpBoostPower();
+
+        /** getDimensions(Pose.LONG_JUMPING) of its standing ones (a goat's: 0.7 of them; the frog's the same). */
+        default float longJumpScale() {
+            return 1.0F;
+        }
     }
 
     /**
@@ -1060,7 +1071,8 @@ public final class Behaviors {
      * LongJumpToRandomPos with LongJumpToPreferredBlock: on the ground, out of water and honey, it picks places
      * about it (by weight their squared distance; by the chance, those on a preferred block first) it may land on and
      * can't walk to within 8, works out a jump there (at 65 to 80 degrees, its jump strength times the multiplier at
-     * most, clear all the way), looks there for 40 ticks and jumps.
+     * most, clear all the way), looks there for 40 ticks and jumps. Without preferred blocks it is LongJumpToRandomPos
+     * itself (the goat's).
      */
     public static class LongJumpToPreferredBlock<E extends EntityCreature> extends Behavior<E> {
 
@@ -1074,7 +1086,7 @@ public final class Behaviors {
         private final int maxLongJumpHeight;
         private final int maxLongJumpWidth;
         private final float maxJumpVelocityMultiplier;
-        private final String jumpSound;
+        private final Function<E, String> jumpSound;
         private final Predicate<int[]> preferredBlock;
         private final float preferredBlocksChance;
         private final BiPredicate<E, int[]> acceptableLandingSpot;
@@ -1090,6 +1102,36 @@ public final class Behaviors {
         public LongJumpToPreferredBlock(int minCooldown, int maxCooldown, int maxLongJumpHeight, int maxLongJumpWidth,
             float maxJumpVelocityMultiplier, String jumpSound, Predicate<int[]> preferredBlock,
             float preferredBlocksChance, BiPredicate<E, int[]> acceptableLandingSpot) {
+            this(
+                minCooldown,
+                maxCooldown,
+                maxLongJumpHeight,
+                maxLongJumpWidth,
+                maxJumpVelocityMultiplier,
+                body -> jumpSound,
+                preferredBlock,
+                preferredBlocksChance,
+                acceptableLandingSpot);
+        }
+
+        /** LongJumpToRandomPos (defaultAcceptableLandingSpot): no preferred blocks, the jump's sound by the mob. */
+        public LongJumpToPreferredBlock(int minCooldown, int maxCooldown, int maxLongJumpHeight, int maxLongJumpWidth,
+            float maxJumpVelocityMultiplier, Function<E, String> jumpSound) {
+            this(
+                minCooldown,
+                maxCooldown,
+                maxLongJumpHeight,
+                maxLongJumpWidth,
+                maxJumpVelocityMultiplier,
+                jumpSound,
+                null,
+                0.0F,
+                LongJumpToPreferredBlock::defaultAcceptableLandingSpot);
+        }
+
+        private LongJumpToPreferredBlock(int minCooldown, int maxCooldown, int maxLongJumpHeight,
+            int maxLongJumpWidth, float maxJumpVelocityMultiplier, Function<E, String> jumpSound,
+            Predicate<int[]> preferredBlock, float preferredBlocksChance, BiPredicate<E, int[]> acceptableLandingSpot) {
             super(
                 mem(
                     Memory.LOOK_TARGET,
@@ -1174,6 +1216,9 @@ public final class Behaviors {
                 }
             }
             this.jumpCandidates = candidates;
+            if (this.preferredBlock == null) {
+                return;
+            }
             // LongJumpToPreferredBlock.start
             this.notPreferredJumpCandidates.clear();
             this.currentlyWantingPreferredOnes = body.getRNG()
@@ -1195,7 +1240,7 @@ public final class Behaviors {
                     body.isAirBorne = true;
                     Brain.of(body)
                         .setMemory(Memory.LONG_JUMP_MID_JUMP, Boolean.TRUE);
-                    level.playSoundAtEntity(body, this.jumpSound, 1.0F, 1.0F);
+                    level.playSoundAtEntity(body, this.jumpSound.apply(body), 1.0F, 1.0F);
                 }
             } else {
                 this.findJumpTries--;
@@ -1354,7 +1399,10 @@ public final class Behaviors {
         double ddy = p2[1] - p1[1];
         double ddz = p2[2] - p1[2];
         double length = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
-        double minDimension = Math.min(body.width, body.height);
+        float scale = body instanceof LongJumper ? ((LongJumper) body).longJumpScale() : 1.0F;
+        double width = body.width * scale;
+        double height = body.height * scale;
+        double minDimension = Math.min(width, height);
         int checks = MathHelper.ceiling_double_int(length / minDimension);
         double nx = length < 1.0E-4D ? 0.0D : ddx / length;
         double ny = length < 1.0E-4D ? 0.0D : ddy / length;
@@ -1367,15 +1415,368 @@ public final class Behaviors {
                 double step = minDimension * 0.9F;
                 next = new double[] { next[0] + nx * step, next[1] + ny * step, next[2] + nz * step };
             }
-            double hw = body.width / 2.0D;
+            double hw = width / 2.0D;
             AxisAlignedBB box = AxisAlignedBB
-                .getBoundingBox(next[0] - hw, next[1], next[2] - hw, next[0] + hw, next[1] + body.height, next[2] + hw);
+                .getBoundingBox(next[0] - hw, next[1], next[2] - hw, next[0] + hw, next[1] + height, next[2] + hw);
             if (!body.worldObj.getCollidingBoundingBoxes(body, box)
                 .isEmpty()) {
                 return false;
             }
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ the goat's ram
+
+    /** What a rammer does that RamTarget asks of it (26.3's Goat). */
+    public interface Rammer {
+
+        /** Goat.dropHorn: an adult with a horn loses one (as an item); whether it did. */
+        boolean dropHorn();
+
+        /** BlockTags.SNAPS_GOAT_HORN: a block there it breaks its horns on. */
+        boolean snapsHorn(World world, int x, int y, int z);
+    }
+
+    /**
+     * RamTarget: with a ram target, it runs there at the speed; the first one of the conditions its box touches is hit
+     * (its attack damage as a mob's, which angers no one — DamageTypeTags.NO_ANGER, the post attack enchantments) and
+     * thrown away along the ram (its speed times 1.65 within 0.2 and 3, a quarter more or less a level of speed or
+     * slowness, times its knockback force, half of it through a shield); with no one there, a block ahead (or over it)
+     * that snaps horns stops it with the impact's sound, and one of its horns breaks off; else it stops having lost or
+     * reached the target. Then its cooldown, the head up (entity event 59). At most 200 ticks.
+     */
+    public static class RamTarget<E extends EntityCreature> extends Behavior<E> {
+
+        private static final float RAM_SPEED_FORCE_FACTOR = 1.65F;
+
+        private final Function<E, int[]> getTimeBetweenRams;
+        private final Predicate<EntityLivingBase> ramTargeting;
+        private final float speed;
+        private final java.util.function.ToDoubleFunction<E> getKnockbackForce;
+        private final Function<E, String> getImpactSound;
+        private final Function<E, String> getHornBreakSound;
+        private double ramDirectionX;
+        private double ramDirectionZ;
+
+        /**
+         * @param getTimeBetweenRams its cooldown after a ram ({min, max} ticks)
+         * @param ramTargeting       TargetingConditions.forCombat's selector (line of sight checked too)
+         */
+        public RamTarget(Function<E, int[]> getTimeBetweenRams, Predicate<EntityLivingBase> ramTargeting, float speed,
+            java.util.function.ToDoubleFunction<E> getKnockbackForce, Function<E, String> getImpactSound,
+            Function<E, String> getHornBreakSound) {
+            super(mem(Memory.RAM_COOLDOWN_TICKS, ABSENT, Memory.RAM_TARGET, PRESENT), 200);
+            this.getTimeBetweenRams = getTimeBetweenRams;
+            this.ramTargeting = ramTargeting;
+            this.speed = speed;
+            this.getKnockbackForce = getKnockbackForce;
+            this.getImpactSound = getImpactSound;
+            this.getHornBreakSound = getHornBreakSound;
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            return Brain.of(body)
+                .hasMemoryValue(Memory.RAM_TARGET);
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return Brain.of(body)
+                .hasMemoryValue(Memory.RAM_TARGET);
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            int[] curPos = blockPos(body);
+            Brain<?> brain = Brain.of(body);
+            Vec3 ramTargetPos = brain.getMemory(Memory.RAM_TARGET)
+                .get();
+            double dx = curPos[0] - ramTargetPos.xCoord;
+            double dz = curPos[2] - ramTargetPos.zCoord;
+            double length = Math.sqrt(dx * dx + dz * dz);
+            // Vec3.normalize: none below 1.0E-5
+            this.ramDirectionX = length < 1.0E-5D ? 0.0D : dx / length;
+            this.ramDirectionZ = length < 1.0E-5D ? 0.0D : dz / length;
+            brain.setMemory(Memory.WALK_TARGET, new WalkTarget(ramTargetPos, this.speed, 0));
+        }
+
+        @Override
+        protected void tick(World level, E body, long timestamp) {
+            List<EntityLivingBase> nearbyEntities = nearbyEntities(level, body);
+            Brain<?> brain = Brain.of(body);
+            if (!nearbyEntities.isEmpty()) {
+                EntityLivingBase ramTarget = nearbyEntities.get(0);
+                // damageSources().noAggroMobAttack(body) and mobAttack(body): 1.7.10's mob damage, the anger undone
+                DamageSource damageSource = DamageSource.causeMobDamage(body);
+                float damage = (float) body.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+                    .getAttributeValue();
+                if (NoAnger.hurt(ramTarget, damageSource, damage)) {
+                    // EnchantmentHelper.doPostAttackEffects
+                    EnchantmentHelper.func_151384_a(ramTarget, body);
+                    EnchantmentHelper.func_151385_b(body, ramTarget);
+                }
+                int movementSpeedLevel = body.isPotionActive(Potion.moveSpeed)
+                    ? body.getActivePotionEffect(Potion.moveSpeed)
+                        .getAmplifier() + 1
+                    : 0;
+                int movementSlowdownLevel = body.isPotionActive(Potion.moveSlowdown)
+                    ? body.getActivePotionEffect(Potion.moveSlowdown)
+                        .getAmplifier() + 1
+                    : 0;
+                float speedBoostPower = 0.25F * (movementSpeedLevel - movementSlowdownLevel);
+                float speedFactor = MathHelper
+                    .clamp_float(ai(body).getSpeed() * RAM_SPEED_FORCE_FACTOR, 0.2F, 3.0F) + speedBoostPower;
+                float blockedDamage = Shields.applyItemBlocking(ramTarget, damageSource, damage);
+                float blockingFactor = blockedDamage > 0.0F ? 0.5F : 1.0F;
+                Armor.knockback(
+                    ramTarget,
+                    blockingFactor * speedFactor * this.getKnockbackForce.applyAsDouble(body),
+                    this.ramDirectionX,
+                    this.ramDirectionZ);
+                // LivingEntity.knockback's needsSync: a player's own client moves it
+                ramTarget.velocityChanged = true;
+                finishRam(level, body);
+                level.playSoundAtEntity(body, this.getImpactSound.apply(body), 1.0F, 1.0F);
+            } else if (hasRammedHornBreakingBlock(level, body)) {
+                level.playSoundAtEntity(body, this.getImpactSound.apply(body), 1.0F, 1.0F);
+                boolean dropped = ((Rammer) body).dropHorn();
+                if (dropped) {
+                    level.playSoundAtEntity(body, this.getHornBreakSound.apply(body), 1.0F, 1.0F);
+                }
+                finishRam(level, body);
+            } else {
+                Optional<WalkTarget> walkTarget = brain.getMemory(Memory.WALK_TARGET);
+                Optional<Vec3> ramTarget = brain.getMemory(Memory.RAM_TARGET);
+                boolean lostOrReachedTarget = !walkTarget.isPresent() || !ramTarget.isPresent()
+                    || walkTarget.get()
+                        .getTarget()
+                        .currentPosition()
+                        .squareDistanceTo(ramTarget.get()) < 0.25D * 0.25D;
+                if (lostOrReachedTarget) {
+                    finishRam(level, body);
+                }
+            }
+        }
+
+        /** level.getNearbyEntities(LivingEntity.class, ramTargeting, body, its box): those it touches it may ram. */
+        @SuppressWarnings("unchecked")
+        private List<EntityLivingBase> nearbyEntities(World level, E body) {
+            List<EntityLivingBase> out = new ArrayList<>();
+            for (EntityLivingBase e : (List<EntityLivingBase>) level
+                .getEntitiesWithinAABB(EntityLivingBase.class, body.boundingBox)) {
+                if (Goals.test(ai(body), e, true, 0.0D, true, true, this.ramTargeting)) {
+                    out.add(e);
+                }
+            }
+            return out;
+        }
+
+        /** The block a block ahead along its motion (sideways), or the one over it, snaps horns. */
+        private boolean hasRammedHornBreakingBlock(World level, E body) {
+            double mx = body.motionX;
+            double mz = body.motionZ;
+            double length = Math.sqrt(mx * mx + mz * mz);
+            double nx = length < 1.0E-5D ? 0.0D : mx / length;
+            double nz = length < 1.0E-5D ? 0.0D : mz / length;
+            int x = MathHelper.floor_double(body.posX + nx);
+            int y = MathHelper.floor_double(body.posY);
+            int z = MathHelper.floor_double(body.posZ + nz);
+            Rammer rammer = (Rammer) body;
+            return rammer.snapsHorn(level, x, y, z) || rammer.snapsHorn(level, x, y + 1, z);
+        }
+
+        protected void finishRam(World level, E body) {
+            level.setEntityState(body, (byte) 59);
+            int[] time = this.getTimeBetweenRams.apply(body);
+            Brain<?> brain = Brain.of(body);
+            brain.setMemory(Memory.RAM_COOLDOWN_TICKS, sample(level.rand, time[0], time[1]));
+            brain.eraseMemory(Memory.RAM_TARGET);
+        }
+    }
+
+    /**
+     * PrepareRamNearestTarget: the nearest visible one of the conditions is taken, and a place to ram it from: as far
+     * as it can walk from it each way (up to the most), at least the least away, the nearest of them it can reach.
+     * It walks there looking at the target; there, it lowers its head (entity event 58) and after the prepare time
+     * remembers the far edge of the target's block as its ram target, with the prepare sound. Should the target move
+     * to another block, its head goes up (59) and a new place is found. Without a ram target at its end (160 ticks at
+     * most, or the target gone), its head goes up and it waits the cooldown on failure.
+     */
+    public static class PrepareRamNearestTarget<E extends EntityCreature> extends Behavior<E> {
+
+        private final java.util.function.ToIntFunction<E> getCooldownOnFail;
+        private final int minRamDistance;
+        private final int maxRamDistance;
+        private final float walkSpeed;
+        private final Predicate<EntityLivingBase> ramTargeting;
+        private final int ramPrepareTime;
+        private final Function<E, String> getPrepareRamSound;
+        private long reachedRamPositionTimestamp = -1L;
+        /** RamCandidate: where to ram from, where the target was and the target. */
+        private int[] startPosition;
+        private int[] targetPosition;
+        private EntityLivingBase target;
+
+        public PrepareRamNearestTarget(java.util.function.ToIntFunction<E> getCooldownOnFail, int minRamDistance,
+            int maxRamDistance, float walkSpeed, Predicate<EntityLivingBase> ramTargeting, int ramPrepareTime,
+            Function<E, String> getPrepareRamSound) {
+            super(
+                mem(
+                    Memory.LOOK_TARGET,
+                    REGISTERED,
+                    Memory.RAM_COOLDOWN_TICKS,
+                    ABSENT,
+                    Memory.NEAREST_VISIBLE_LIVING_ENTITIES,
+                    PRESENT,
+                    Memory.RAM_TARGET,
+                    ABSENT),
+                160);
+            this.getCooldownOnFail = getCooldownOnFail;
+            this.minRamDistance = minRamDistance;
+            this.maxRamDistance = maxRamDistance;
+            this.walkSpeed = walkSpeed;
+            this.ramTargeting = ramTargeting;
+            this.ramPrepareTime = ramPrepareTime;
+            this.getPrepareRamSound = getPrepareRamSound;
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            Brain.of(body)
+                .getMemory(Memory.NEAREST_VISIBLE_LIVING_ENTITIES)
+                .flatMap(
+                    livingEntities -> livingEntities
+                        .findClosest(entity -> Goals.test(ai(body), entity, true, 0.0D, true, true, this.ramTargeting)))
+                .ifPresent(livingEntity -> chooseRamPosition(body, livingEntity));
+        }
+
+        @Override
+        protected void stop(World level, E body, long timestamp) {
+            Brain<?> brain = Brain.of(body);
+            if (!brain.hasMemoryValue(Memory.RAM_TARGET)) {
+                level.setEntityState(body, (byte) 59);
+                brain.setMemory(Memory.RAM_COOLDOWN_TICKS, this.getCooldownOnFail.applyAsInt(body));
+            }
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return this.target != null && this.target.isEntityAlive();
+        }
+
+        @Override
+        protected void tick(World level, E body, long timestamp) {
+            if (this.target == null) {
+                return;
+            }
+            Brain<?> brain = Brain.of(body);
+            brain.setMemory(
+                Memory.WALK_TARGET,
+                new WalkTarget(
+                    new PositionTracker.BlockPosTracker(
+                        this.startPosition[0],
+                        this.startPosition[1],
+                        this.startPosition[2]),
+                    this.walkSpeed,
+                    0));
+            brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(this.target, true));
+            int[] now = livingBlockPos(this.target);
+            boolean didTargetMove = !java.util.Arrays.equals(now, this.targetPosition);
+            if (didTargetMove) {
+                level.setEntityState(body, (byte) 59);
+                ai(body).navigation.stop();
+                chooseRamPosition(body, this.target);
+            } else {
+                int[] startRamPos = blockPos(body);
+                if (java.util.Arrays.equals(startRamPos, this.startPosition)) {
+                    level.setEntityState(body, (byte) 58);
+                    if (this.reachedRamPositionTimestamp < 0L) {
+                        this.reachedRamPositionTimestamp = timestamp;
+                    }
+                    if (timestamp - this.reachedRamPositionTimestamp >= this.ramPrepareTime) {
+                        brain.setMemory(Memory.RAM_TARGET, getEdgeOfBlock(startRamPos, this.targetPosition));
+                        // getVoicePitch: (r - r) * 0.2 + 1, a baby's 1.5
+                        float pitch = (body.getRNG()
+                            .nextFloat()
+                            - body.getRNG()
+                                .nextFloat())
+                            * 0.2F + (body.isChild() ? 1.5F : 1.0F);
+                        level.playSoundAtEntity(body, this.getPrepareRamSound.apply(body), 1.0F, pitch);
+                        this.target = null;
+                    }
+                }
+            }
+        }
+
+        /** Vec3.atBottomCenterOf the target's block, half a block on towards it from the start each way. */
+        private static Vec3 getEdgeOfBlock(int[] startRamPos, int[] targetPos) {
+            double xOffset = 0.5D * Math.signum(targetPos[0] - startRamPos[0]);
+            double zOffset = 0.5D * Math.signum(targetPos[2] - startRamPos[2]);
+            return Vec3.createVectorHelper(targetPos[0] + 0.5D + xOffset, targetPos[1], targetPos[2] + 0.5D + zOffset);
+        }
+
+        private int[] calculateRammingStartPosition(E body, EntityLivingBase ramableTarget) {
+            int[] targetPos = livingBlockPos(ramableTarget);
+            if (!isWalkableBlock(body, targetPos[0], targetPos[1], targetPos[2])) {
+                return null;
+            }
+            List<int[]> possibleRamPositions = new ArrayList<>();
+            for (int[] direction : HORIZONTAL) {
+                int x = targetPos[0];
+                int z = targetPos[2];
+                for (int distance = 0; distance < this.maxRamDistance; distance++) {
+                    x += direction[0];
+                    z += direction[1];
+                    if (!isWalkableBlock(body, x, targetPos[1], z)) {
+                        x -= direction[0];
+                        z -= direction[1];
+                        break;
+                    }
+                }
+                if (Math.abs(x - targetPos[0]) + Math.abs(z - targetPos[2]) >= this.minRamDistance) {
+                    possibleRamPositions.add(new int[] { x, targetPos[1], z });
+                }
+            }
+            int[] own = blockPos(body);
+            possibleRamPositions.sort(
+                java.util.Comparator.comparingDouble(
+                    p -> (double) (p[0] - own[0]) * (p[0] - own[0]) + (double) (p[1] - own[1]) * (p[1] - own[1])
+                        + (double) (p[2] - own[2]) * (p[2] - own[2])));
+            PathNavigation navigation = ai(body).navigation;
+            for (int[] pos : possibleRamPositions) {
+                Path path = navigation.createPath(pos[0], pos[1], pos[2], 0);
+                if (path != null && path.canReach()) {
+                    return pos;
+                }
+            }
+            return null;
+        }
+
+        /** A place to stand without a malus there. */
+        private static boolean isWalkableBlock(EntityCreature body, int x, int y, int z) {
+            return ai(body).navigation.isStableDestination(x, y, z) && ai(body)
+                .getPathfindingMalus(WalkNodeEvaluator.getPathTypeStatic(body.worldObj, x, y, z)) == 0.0F;
+        }
+
+        private void chooseRamPosition(E body, EntityLivingBase ramableTarget) {
+            this.reachedRamPositionTimestamp = -1L;
+            int[] start = calculateRammingStartPosition(body, ramableTarget);
+            if (start != null) {
+                this.startPosition = start;
+                this.targetPosition = livingBlockPos(ramableTarget);
+                this.target = ramableTarget;
+            } else {
+                this.target = null;
+            }
+        }
+
+        /** Entity.blockPosition of any living one (a player's posY is its eyes' on the client only). */
+        private static int[] livingBlockPos(EntityLivingBase e) {
+            return new int[] { MathHelper.floor_double(e.posX), MathHelper.floor_double(e.boundingBox.minY),
+                MathHelper.floor_double(e.posZ) };
+        }
     }
 
     /** A block is one of these (references of the mod's data). */

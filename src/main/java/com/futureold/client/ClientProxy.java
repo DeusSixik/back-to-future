@@ -351,6 +351,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void reversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {
+        EffectParticles.reversePortal(world, x, y, z, vx, vy, vz);
+    }
+
+    @Override
     public void ageLockParticles(int entity, boolean locked) {
         EffectParticles.ageLock(entity, locked);
     }
@@ -418,6 +423,18 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("crossbow", 1)
                 .getItem(),
             new CrossbowRender());
+        // the open bundle with its selected item (client/BundleClient)
+        BundleClient.OpenRender openBundle = new BundleClient.OpenRender();
+        for (String color : com.futureold.item.ItemBundle.COLORS) {
+            net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
+                com.futureold.item.ModItems.stack(color + "_bundle", 1)
+                    .getItem(),
+                openBundle);
+        }
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
+            com.futureold.item.ModItems.stack("bundle", 1)
+                .getItem(),
+            openBundle);
         TridentRender trident = new TridentRender();
         net.minecraft.item.Item tridentItem = com.futureold.item.ModItems.stack("trident", 1)
             .getItem();
@@ -583,6 +600,7 @@ public class ClientProxy extends CommonProxy {
                 1.0F));
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamel.class, camel);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityCamelHusk.class, camel);
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGoat.class, new RenderGoat());
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);
@@ -644,6 +662,10 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("brush", 1)
                 .getItem(),
             new ArchaeologyRender.Brush());
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("goat_horn", 1)
+                .getItem(),
+            new GoatHornRender());
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);

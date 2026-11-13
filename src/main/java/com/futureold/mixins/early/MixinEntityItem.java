@@ -59,4 +59,13 @@ public abstract class MixinEntityItem extends Entity {
         Material m = block.getMaterial();
         return m == Material.lava && futureold$fireproof() ? Material.air : m;
     }
+
+    /** ItemEntity.hurtServer's onDestroyed: a destroyed bundle's items fall out (item/Bundles). */
+    @Inject(
+        method = "attackEntityFrom",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/item/EntityItem;setDead()V"))
+    private void futureold$destroyed(net.minecraft.util.DamageSource source, float amount,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        com.futureold.item.Bundles.onDestroyed((EntityItem) (Object) this);
+    }
 }

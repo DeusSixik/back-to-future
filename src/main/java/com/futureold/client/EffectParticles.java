@@ -60,6 +60,78 @@ public final class EffectParticles {
         Minecraft.getMinecraft().effectRenderer.addEffect(new DragonBreath(world, x, y, z, vx, vy, vz, power));
     }
 
+    static void reversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new ReversePortal(world, x, y, z, vx, vy, vz));
+    }
+
+    /**
+     * ReversePortalParticle (a PortalParticle): purple, of the generic sprites (1.7.10's particle sheet, as its
+     * portal particle), 1.5 times a portal particle's size shrinking with age, moving by its speed times its age's part,
+     * 60-61 ticks; it lights itself up as it ages (getLightCoords).
+     */
+    private static final class ReversePortal extends net.minecraft.client.particle.EntityFX {
+
+        ReversePortal(World world, double x, double y, double z, double vx, double vy, double vz) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.motionX = vx;
+            this.motionY = vy;
+            this.motionZ = vz;
+            this.posX = this.prevPosX = x;
+            this.posY = this.prevPosY = y;
+            this.posZ = this.prevPosZ = z;
+            this.particleScale = (this.rand.nextFloat() * 0.2F + 0.5F) * 1.5F;
+            float br = this.rand.nextFloat() * 0.6F + 0.4F;
+            this.particleRed = br * 0.9F;
+            this.particleGreen = br * 0.3F;
+            this.particleBlue = br;
+            this.particleMaxAge = (int) (this.rand.nextFloat() * 2.0F) + 60;
+            this.noClip = true;
+            setParticleTextureIndex(this.rand.nextInt(8));
+        }
+
+        @Override
+        public void renderParticle(net.minecraft.client.renderer.Tessellator t, float partial, float rx, float rxz,
+            float rz, float ryz, float rxy) {
+            float scale = this.particleScale;
+            this.particleScale = scale * (1.0F - (this.particleAge + partial) / (this.particleMaxAge * 1.5F));
+            super.renderParticle(t, partial, rx, rxz, rz, ryz, rxy);
+            this.particleScale = scale;
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            int light = super.getBrightnessForRender(partial);
+            float f = (float) this.particleAge / this.particleMaxAge;
+            f *= f;
+            f *= f;
+            int block = Math.min(240, (light & 255) + (int) (f * 15.0F * 16.0F));
+            return light & 0xFFFF0000 | block;
+        }
+
+        @Override
+        public float getBrightness(float partial) {
+            float f = (float) this.particleAge / this.particleMaxAge;
+            f *= f;
+            f *= f;
+            return Math.min(1.0F, super.getBrightness(partial) * (1.0F - f) + f);
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            float part = (float) this.particleAge / this.particleMaxAge;
+            this.posX += this.motionX * part;
+            this.posY += this.motionY * part;
+            this.posZ += this.motionZ * part;
+        }
+    }
+
     static void firefly(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new Firefly(world, x, y, z));
     }
