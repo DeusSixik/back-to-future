@@ -181,6 +181,9 @@ public final class ModBlocks {
                 case "conduit":
                     GameRegistry.registerBlock(block, BlockConduit.ItemConduit.class, spec.name);
                     break;
+                case "heavy_core":
+                    GameRegistry.registerBlock(block, BlockHeavyCore.ItemHeavyCore.class, spec.name);
+                    break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
                     ItemModDoor item = new ItemModDoor(block, spec.variants.get(0).item);
@@ -454,6 +457,8 @@ public final class ModBlocks {
                 return new BlockDecoratedPot(spec, m);
             case "conduit":
                 return new BlockConduit(spec, m);
+            case "heavy_core":
+                return new BlockHeavyCore(spec, m);
             default:
                 return CaveBlocks.create(spec);
         }

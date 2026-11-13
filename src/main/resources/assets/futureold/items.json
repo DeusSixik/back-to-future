@@ -1761,6 +1761,16 @@
    ]
   },
   {
+   "name": "mace",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "mace",
+     "tex": "mace"
+    }
+   ]
+  },
+  {
    "name": "trident",
    "variants": [
     {

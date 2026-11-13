@@ -4105,6 +4105,51 @@
    "block/hanging_roots/step6"
   ]
  },
+ "block.heavy_core.break": {
+  "category": "block",
+  "sounds": [
+   "block/heavy_core/break1",
+   "block/heavy_core/break2",
+   "block/heavy_core/break3",
+   "block/heavy_core/break4"
+  ]
+ },
+ "block.heavy_core.step": {
+  "category": "block",
+  "sounds": [
+   "block/heavy_core/step1",
+   "block/heavy_core/step2",
+   "block/heavy_core/step3",
+   "block/heavy_core/step4"
+  ]
+ },
+ "block.heavy_core.place": {
+  "category": "block",
+  "sounds": [
+   "block/heavy_core/break1",
+   "block/heavy_core/break2",
+   "block/heavy_core/break3",
+   "block/heavy_core/break4"
+  ]
+ },
+ "block.heavy_core.hit": {
+  "category": "block",
+  "sounds": [
+   "block/heavy_core/step1",
+   "block/heavy_core/step2",
+   "block/heavy_core/step3",
+   "block/heavy_core/step4"
+  ]
+ },
+ "block.heavy_core.fall": {
+  "category": "block",
+  "sounds": [
+   "block/heavy_core/step1",
+   "block/heavy_core/step2",
+   "block/heavy_core/step3",
+   "block/heavy_core/step4"
+  ]
+ },
  "block.honey_block.break": {
   "category": "block",
   "sounds": [
@@ -15614,6 +15659,29 @@
     "volume": 0.5,
     "pitch": 0.9
    }
+  ]
+ },
+ "item.mace.smash_air": {
+  "category": "player",
+  "sounds": [
+   "item/mace/smash_air1",
+   "item/mace/smash_air2",
+   "item/mace/smash_air3"
+  ]
+ },
+ "item.mace.smash_ground": {
+  "category": "player",
+  "sounds": [
+   "item/mace/smash_ground1",
+   "item/mace/smash_ground2",
+   "item/mace/smash_ground3",
+   "item/mace/smash_ground4"
+  ]
+ },
+ "item.mace.smash_ground_heavy": {
+  "category": "player",
+  "sounds": [
+   "item/mace/smash_ground_heavy"
   ]
  },
  "item.trident.hit": {

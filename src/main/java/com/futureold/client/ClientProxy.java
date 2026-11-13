@@ -668,6 +668,10 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("goat_horn", 1)
                 .getItem(),
             new GoatHornRender());
+        com.grihail.modernposes.api.ModernHands.registerHeldModel(
+            com.futureold.item.ModItems.stack("mace", 1)
+                .getItem(),
+            new MaceRender());
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);

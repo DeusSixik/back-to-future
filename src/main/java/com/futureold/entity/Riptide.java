@@ -148,14 +148,16 @@ public final class Riptide {
         }
     }
 
-    /** canDestroyBlocksInCreative false: a creative player with a trident breaks nothing (the server's side). */
+    /** canDestroyBlocksInCreative false: a creative player with a trident or a mace breaks nothing (server's side). */
     @SubscribeEvent
     public void onBreak(BlockEvent.BreakEvent event) {
         EntityPlayer p = event.getPlayer();
         if (p != null && p.capabilities.isCreativeMode
             && p.getHeldItem() != null
-            && p.getHeldItem()
-                .getItem() instanceof ItemTrident) {
+            && (p.getHeldItem()
+                .getItem() instanceof ItemTrident
+                || p.getHeldItem()
+                    .getItem() instanceof com.futureold.item.ItemMace)) {
             event.setCanceled(true);
         }
     }

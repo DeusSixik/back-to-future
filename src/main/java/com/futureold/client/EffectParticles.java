@@ -269,6 +269,9 @@ public final class EffectParticles {
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.ender_dragon.growl", 64.0F,
                     0.8F + random.nextFloat() * 0.3F, false);
                 return true;
+            case com.futureold.item.Maces.SMASH_PARTICLES:
+                smashAttack(world, x, y, z, data, random);
+                return true;
             case com.futureold.block.Jukebox.NOTE:
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
                 world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);
@@ -368,6 +371,51 @@ public final class EffectParticles {
                 0.0F, 1.0F);
             super.renderParticle(t, partial, rx, rxz, rz, ryz, rxy);
             this.particleScale = base;
+        }
+    }
+
+    /**
+     * ParticleUtils.spawnSmashAttackParticles: dust pillars of the block over its middle, a third of the count around
+     * it and two thirds on a ring of 3.5.
+     */
+    private static void smashAttack(World world, int x, int y, int z, int count, Random random) {
+        net.minecraft.block.Block block = world.getBlock(x, y, z);
+        int meta = world.getBlockMetadata(x, y, z);
+        double cx = x + 0.5D, cy = y + 1.0D, cz = z + 0.5D;
+        for (int i = 0; i < count / 3.0F; i++) {
+            dustPillar(world, block, meta, x, y, z, cx + random.nextGaussian() / 2.0D, cy,
+                cz + random.nextGaussian() / 2.0D, random.nextGaussian() * 0.2F, random);
+        }
+        for (int i = 0; i < count / 1.5F; i++) {
+            dustPillar(world, block, meta, x, y, z, cx + 3.5D * Math.cos(i) + random.nextGaussian() / 2.0D, cy,
+                cz + 3.5D * Math.sin(i) + random.nextGaussian() / 2.0D, random.nextGaussian() * 0.05F, random);
+        }
+    }
+
+    /**
+     * TerrainParticle.DustPillarProvider: the block's terrain particle (none of air), its speed gaussian / 30 across
+     * and the given rise plus gaussian / 2 up, living 20 to 39 ticks.
+     */
+    private static void dustPillar(World world, net.minecraft.block.Block block, int meta, int bx, int by, int bz,
+        double x, double y, double z, double rise, Random random) {
+        if (block.getMaterial() == net.minecraft.block.material.Material.air
+            || block == net.minecraft.init.Blocks.piston_extension) {
+            return;
+        }
+        DustPillar p = new DustPillar(world, x, y, z, block, meta, random.nextInt(20) + 20);
+        p.applyColourMultiplier(bx, by, bz);
+        p.motionX = random.nextGaussian() / 30.0D;
+        p.motionY = rise + random.nextGaussian() / 2.0D;
+        p.motionZ = random.nextGaussian() / 30.0D;
+        Minecraft.getMinecraft().effectRenderer.addEffect(p);
+    }
+
+    /** A terrain particle of a block (1.7.10's digging one) living as long as told. */
+    private static final class DustPillar extends net.minecraft.client.particle.EntityDiggingFX {
+
+        DustPillar(World world, double x, double y, double z, net.minecraft.block.Block block, int meta, int life) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D, block, meta);
+            this.particleMaxAge = life;
         }
     }
 

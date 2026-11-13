@@ -11,6 +11,9 @@
   "mixins": [
     "early.MixinBlockFence",
     "early.MixinEnchantmentHelper",
+    "early.MixinEnchantment",
+    "early.MixinEnchantmentDamage",
+    "early.MixinEntityMob",
     "early.MixinEntityArrow",
     "early.MixinItemBow",
     "early.MixinBlockJukebox",

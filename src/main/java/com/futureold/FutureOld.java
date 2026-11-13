@@ -202,6 +202,8 @@ public class FutureOld {
         com.futureold.item.Crossbows.register();
         com.futureold.item.SoulSpeed.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.SoulSpeed.Events());
+        com.futureold.item.Maces.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.Maces.Events());
         com.futureold.entity.EntityThrownTrident.register(this);
         com.futureold.entity.Riptide riptide = new com.futureold.entity.Riptide();
         MinecraftForge.EVENT_BUS.register(riptide);

@@ -87,13 +87,26 @@ public final class WindCharges {
      */
     public static void burst(EntityAbstractWindCharge charge, double x, double y, double z, float radius,
         Float knockbackMultiplier, boolean breeze) {
-        World world = charge.worldObj;
+        burst(charge.worldObj, charge, charge.getOwner(), x, y, z, radius, knockbackMultiplier, breeze);
+    }
+
+    /**
+     * The same burst by no entity (the source and its owner null: an enchantment's explode effect, Wind Burst's,
+     * which does not attribute it to the user): it pushes everything in it, the user too.
+     */
+    public static void burst(World world, double x, double y, double z, float radius, Float knockbackMultiplier) {
+        burst(world, null, null, x, y, z, radius, knockbackMultiplier, false);
+    }
+
+    private static void burst(World world, EntityAbstractWindCharge charge, Entity owner, double x, double y,
+        double z, float radius, Float knockbackMultiplier, boolean breeze) {
         if (world.isRemote) {
             return;
         }
         Vibrations.emit(world, x, y, z, 15, charge);
         List<int[]> toBlow = calculateExplodedPositions(world, x, y, z, radius, charge);
-        Map<EntityPlayer, double[]> hitPlayers = hurtEntities(charge, x, y, z, radius, knockbackMultiplier, breeze);
+        Map<EntityPlayer, double[]> hitPlayers = hurtEntities(world, charge, owner, x, y, z, radius,
+            knockbackMultiplier, breeze);
         boolean canTrigger = !breeze || world.getGameRules()
             .getGameRuleBooleanValue("mobGriefing");
         Collections.shuffle(toBlow, new java.util.Random(world.rand.nextLong()));
@@ -163,13 +176,12 @@ public final class WindCharges {
     }
 
     /** ServerExplosion.hurtEntities without damage: the pushes, and the players' (for their clients). */
-    private static Map<EntityPlayer, double[]> hurtEntities(EntityAbstractWindCharge charge, double cx, double cy,
-        double cz, float radius, Float knockbackMultiplier, boolean breeze) {
+    private static Map<EntityPlayer, double[]> hurtEntities(World world, EntityAbstractWindCharge charge, Entity owner,
+        double cx, double cy, double cz, float radius, Float knockbackMultiplier, boolean breeze) {
         Map<EntityPlayer, double[]> hitPlayers = new HashMap<>();
         if (radius < 1.0E-5F) {
             return hitPlayers;
         }
-        World world = charge.worldObj;
         float doubleRadius = radius * 2.0F;
         int x0 = MathHelper.floor_double(cx - doubleRadius - 1.0D);
         int x1 = MathHelper.floor_double(cx + doubleRadius + 1.0D);
@@ -177,7 +189,6 @@ public final class WindCharges {
         int y1 = MathHelper.floor_double(cy + doubleRadius + 1.0D);
         int z0 = MathHelper.floor_double(cz - doubleRadius - 1.0D);
         int z1 = MathHelper.floor_double(cz + doubleRadius + 1.0D);
-        Entity owner = charge.getOwner();
         List<?> entities = world
             .getEntitiesWithinAABBExcludingEntity(charge, AxisAlignedBB.getBoundingBox(x0, y0, z0, x1, y1, z1));
         for (Object o : entities) {
@@ -447,20 +458,39 @@ public final class WindCharges {
 
     /**
      * ServerPlayer.onExplosionHit: a player's wind charge (WIND_CHARGE) sets the impulse context there, with 40
-     * ticks of grace; a breeze's ends the grace.
+     * ticks of grace; a breeze's, or a burst by no entity (Wind Burst), ends the grace and keeps the place.
      */
     private static void onExplosionHit(EntityPlayerMP player, EntityAbstractWindCharge charge) {
-        NBTTagCompound data = player.getEntityData();
         if (charge instanceof EntityWindCharge) {
-            data.setInteger(GRACE, Math.max(data.getInteger(GRACE), 40));
-            NBTTagCompound pos = new NBTTagCompound();
-            pos.setDouble("x", player.posX);
-            pos.setDouble("y", player.boundingBox.minY);
-            pos.setDouble("z", player.posZ);
-            data.setTag(IMPACT, pos);
+            ignoreFallFrom(player, player.posX, player.boundingBox.minY, player.posZ);
         } else {
-            data.setInteger(GRACE, 0);
+            player.getEntityData()
+                .setInteger(GRACE, 0);
         }
+    }
+
+    /**
+     * LivingEntity.setIgnoreFallDamageFromCurrentImpulse(true, pos): falls count only below the place, with 40 ticks of
+     * grace.
+     */
+    public static void ignoreFallFrom(EntityPlayer player, double x, double y, double z) {
+        NBTTagCompound data = player.getEntityData();
+        data.setInteger(GRACE, Math.max(data.getInteger(GRACE), 40));
+        NBTTagCompound pos = new NBTTagCompound();
+        pos.setDouble("x", x);
+        pos.setDouble("y", y);
+        pos.setDouble("z", z);
+        data.setTag(IMPACT, pos);
+    }
+
+    /** currentImpulseImpactPos: x, y, z, or null when the player's falls are not being ignored. */
+    public static double[] impactPos(EntityPlayer player) {
+        NBTTagCompound data = player.getEntityData();
+        if (!data.hasKey(IMPACT)) {
+            return null;
+        }
+        NBTTagCompound pos = data.getCompoundTag(IMPACT);
+        return new double[] { pos.getDouble("x"), pos.getDouble("y"), pos.getDouble("z") };
     }
 
     /** LivingEntity.resetCurrentImpulseContext. */

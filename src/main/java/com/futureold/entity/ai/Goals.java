@@ -1002,6 +1002,7 @@ public final class Goals {
             "magic",
             "mob",
             "player",
+            "mace_smash",
             "sting",
             "thrown",
             "wither"));

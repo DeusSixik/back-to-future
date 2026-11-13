@@ -9618,6 +9618,29 @@
    "water": true
   },
   {
+   "name": "heavy_core",
+   "kind": "heavy_core",
+   "material": "rock_soft",
+   "sound": "futureold:heavy_core",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "heavy_core",
+     "tex": [
+      "heavy_core"
+     ],
+     "hardness": 10.0,
+     "resistance": 10.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true,
+   "model": true
+  },
+  {
    "name": "honey_block",
    "kind": "sticky",
    "material": "clay",

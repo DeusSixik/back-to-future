@@ -4898,6 +4898,18 @@
   },
   {
    "pattern": [
+    " # ",
+    " I "
+   ],
+   "key": {
+    "#": "futureold:heavy_core:0",
+    "I": "futureold:material:55"
+   },
+   "result": "futureold:mace:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###",
     " | "

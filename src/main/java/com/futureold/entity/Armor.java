@@ -25,17 +25,31 @@ import com.futureold.item.ItemModHorseArmor;
  * <p>
  * Players' damage goes through Forge's ArmorProperties.ApplyArmor (MixinArmorProperties), mobs' through
  * applyArmorCalculations (MixinEntityLivingBase). Another mod's ISpecialArmor worn by a player keeps Forge's own way.
- * 26.3's enchantments (protection's points, armor effectiveness of weapons) are 1.7.10's.
+ * 26.3's enchantments of the armor (protection's points) are 1.7.10's; a weapon's armor effectiveness (Breach) is 26.3's.
  */
 public final class Armor {
 
     private Armor() {}
 
-    /** CombatRules.getDamageAfterAbsorb. */
-    public static float afterAbsorb(float damage, float armor, float toughness) {
+    /**
+     * CombatRules.getDamageAfterAbsorb: the armor's fraction changed by the weapon's armor_effectiveness (Breach:
+     * item/Maces), kept within 0..1.
+     */
+    public static float afterAbsorb(float damage, float armor, float toughness, DamageSource source) {
         float t = 2.0F + toughness / 4.0F;
         float real = MathHelper.clamp_float(armor - damage / t, armor * 0.2F, 20.0F);
-        return damage * (1.0F - real / 25.0F);
+        float fraction = real / 25.0F;
+        ItemStack weapon = weaponItem(source);
+        if (weapon != null) {
+            fraction = MathHelper.clamp_float(fraction + com.futureold.item.Maces.armorEffectiveness(weapon), 0.0F, 1.0F);
+        }
+        return damage * (1.0F - fraction);
+    }
+
+    /** DamageSource.getWeaponItem: the main hand of a living direct attacker (a projectile's is never a mace's). */
+    private static ItemStack weaponItem(DamageSource source) {
+        net.minecraft.entity.Entity direct = source.getSourceOfDamage();
+        return direct instanceof EntityLivingBase ? ((EntityLivingBase) direct).getHeldItem() : null;
     }
 
     /** ArmorMaterials' toughness of a piece (1.7.10's diamond armor included). */
@@ -147,7 +161,7 @@ public final class Armor {
             toughness += toughness(s);
         }
         hurt(e, armor, source, damage);
-        return afterAbsorb(damage, points, toughness);
+        return afterAbsorb(damage, points, toughness, source);
     }
 
     /** A mob's damage after its armor (applyArmorCalculations: its armor value, a zombie's natural one too). */
@@ -167,7 +181,7 @@ public final class Armor {
                 }
             }
         }
-        return afterAbsorb(damage, e.getTotalArmorValue(), toughness(e));
+        return afterAbsorb(damage, e.getTotalArmorValue(), toughness(e), source);
     }
 
     /** LivingEntity.doHurtEquipment: a broken piece leaves its slot (null in the array). */
