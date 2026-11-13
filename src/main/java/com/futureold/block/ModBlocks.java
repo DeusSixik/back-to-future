@@ -175,6 +175,9 @@ public final class ModBlocks {
                 case "sniffer_egg":
                     GameRegistry.registerBlock(block, BlockSnifferEgg.ItemSnifferEgg.class, spec.name);
                     break;
+                case "turtle_egg":
+                    GameRegistry.registerBlock(block, BlockTurtleEgg.ItemTurtleEgg.class, spec.name);
+                    break;
                 case "beehive":
                     GameRegistry.registerBlock(block, BlockBeehive.ItemBeehive.class, spec.name);
                     break;
@@ -423,6 +426,8 @@ public final class ModBlocks {
                 return new BlockPitcherPlant(spec, m);
             case "sniffer_egg":
                 return new BlockSnifferEgg(spec, m);
+            case "turtle_egg":
+                return new BlockTurtleEgg(spec, m);
             case "bell":
                 return new BlockBell(spec, m);
             case "chorus_plant":

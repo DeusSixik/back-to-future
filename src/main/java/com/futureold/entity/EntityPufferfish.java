@@ -24,7 +24,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 /**
  * 26.3's Pufferfish (an AbstractFish, not schooling): 0.7 across at its puff state's scale (0.5, 0.7, 1). Something
  * scary within 2 (any living thing but creative players and the not_scary_for_pufferfish kinds: the fish, squid,
- * tadpoles, dolphins, nautiluses, guardians) puffs it up (to half at once, full after 2 s); left alone it goes down
+ * tadpoles, dolphins, nautiluses, guardians, turtles) puffs it up (to half at once, full after 2 s); left alone it goes down
  * again (to half after 3 s, flat after 5 s more). Puffed, it stings the mobs and players that touch it: 1 more damage than its state and poison for
  * 3 s a state. Drops a pufferfish.
  */
@@ -84,7 +84,8 @@ public class EntityPufferfish extends EntityModFish {
             return false;
         }
         return !(e instanceof EntityModFish || e instanceof EntitySquid || e instanceof EntityTadpole
-            || e instanceof EntityDolphin || e instanceof EntityModNautilus || e instanceof EntityGuardian);
+            || e instanceof EntityDolphin || e instanceof EntityModNautilus || e instanceof EntityGuardian
+            || e instanceof EntityTurtle);
     }
 
     @SuppressWarnings("unchecked")

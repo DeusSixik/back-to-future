@@ -18105,6 +18105,31 @@
    "water": true
   },
   {
+   "name": "turtle_egg",
+   "kind": "turtle_egg",
+   "material": "rock_soft",
+   "sound": "futureold:metal",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "turtle_egg",
+     "tex": [
+      "turtle_egg"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "turtle_egg",
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "twisting_vines",
    "kind": "nether_vines",
    "material": "plants",

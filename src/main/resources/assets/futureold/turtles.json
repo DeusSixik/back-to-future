@@ -1,0 +1,14 @@
+{
+ "food": [
+  "futureold:seagrass:0"
+ ],
+ "sand": [
+  "futureold:suspicious_sand:0",
+  "minecraft:sand:0",
+  "minecraft:sand:1"
+ ],
+ "seagrass": "futureold:seagrass:0",
+ "grow": [
+  "futureold:material:56"
+ ]
+}

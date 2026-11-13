@@ -1019,4 +1019,37 @@ public final class MonsterGoals {
             }
         }
     }
+
+    /**
+     * Zombie's ZombieAttackTurtleEggGoal: RemoveBlockGoal of turtle eggs (3 up and down), at 1.14 from them, its
+     * stamping sounding entity.zombie.destroy_egg (0.5) and the egg's break at the end.
+     */
+    public static class ZombieAttackTurtleEgg extends Goals.RemoveBlock {
+
+        public ZombieAttackTurtleEgg(MobAi ai, double speedModifier, int verticalSearchRange) {
+            super(ai, com.futureold.block.ModBlocks.get("turtle_egg"), speedModifier, verticalSearchRange);
+        }
+
+        @Override
+        protected void playDestroyProgressSound(World world, int x, int y, int z) {
+            world.playSoundEffect(
+                x + 0.5D,
+                y + 0.5D,
+                z + 0.5D,
+                com.futureold.FutureOld.MOD_ID + ":entity.zombie.destroy_egg",
+                0.5F,
+                0.9F + this.mob.getRNG()
+                    .nextFloat() * 0.2F);
+        }
+
+        @Override
+        protected void playBreakSound(World world, int x, int y, int z) {
+            com.futureold.block.BlockTurtleEgg.playBreakSound(world, x, y, z);
+        }
+
+        @Override
+        public double acceptedDistance() {
+            return 1.14D;
+        }
+    }
 }

@@ -1,0 +1,43 @@
+package com.futureold.client;
+
+import net.minecraft.client.renderer.entity.RenderLiving;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.ResourceLocation;
+
+import com.futureold.FutureOld;
+import com.futureold.entity.EntityTurtle;
+
+/**
+ * 26.3's TurtleRenderer: the adult or the baby model (AgeableMobRenderer), turtle.png or turtle_baby.png; shadow 0.7
+ * times the age scale (MobRenderer: 0.3 a baby's), a baby's 0.83 of that besides.
+ */
+public class RenderTurtle extends RenderLiving {
+
+    private static final ResourceLocation TURTLE_LOCATION = new ResourceLocation(
+        FutureOld.MOD_ID,
+        "textures/entity/turtle/turtle.png");
+    private static final ResourceLocation BABY_TURTLE_LOCATION = new ResourceLocation(
+        FutureOld.MOD_ID,
+        "textures/entity/turtle/turtle_baby.png");
+
+    private final ModelTurtle adult = new ModelTurtle(false);
+    private final ModelTurtle baby = new ModelTurtle(true);
+
+    public RenderTurtle() {
+        super(new ModelTurtle(false), 0.7F);
+    }
+
+    @Override
+    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
+        this.mainModel = entity.isChild() ? this.baby : this.adult;
+        this.shadowSize = entity.isChild() ? 0.7F * EntityTurtle.BABY_SCALE * 0.83F : 0.7F;
+        super.doRender(entity, x, y, z, yaw, partial);
+    }
+
+    @Override
+    protected ResourceLocation getEntityTexture(Entity entity) {
+        return ((EntityLivingBase) entity).isChild() ? BABY_TURTLE_LOCATION : TURTLE_LOCATION;
+    }
+}

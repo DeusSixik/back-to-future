@@ -588,10 +588,10 @@ public final class Goals {
     /** 26.3's BreedGoal: an animal in love goes to another of its kind in love within 8 and, after 3 s, breeds. */
     public static class Breed extends Goal {
 
-        private final MobAi ai;
-        private final EntityAnimal animal;
+        protected final MobAi ai;
+        protected final EntityAnimal animal;
         private final double speedModifier;
-        private EntityAnimal partner;
+        protected EntityAnimal partner;
         private int loveTime;
 
         public Breed(MobAi ai, double speedModifier) {
@@ -627,8 +627,13 @@ public final class Goals {
             this.ai.navigation.moveTo(this.partner, this.speedModifier);
             this.loveTime++;
             if (this.loveTime >= adjustedTickDelay(60) && this.animal.getDistanceSqToEntity(this.partner) < 9.0D) {
-                spawnChildFromBreeding(this.animal, this.partner);
+                breed();
             }
+        }
+
+        /** breed: Animal.spawnChildFromBreeding (the turtle's gets an egg instead). */
+        protected void breed() {
+            spawnChildFromBreeding(this.animal, this.partner);
         }
 
         private EntityAnimal getFreePartner() {
@@ -1140,7 +1145,7 @@ public final class Goals {
         }
 
         /** Water nearest by Manhattan distance (1 up and down), if the mob's cell has no collision. */
-        private int[] lookForWater(int xzDist) {
+        protected int[] lookForWater(int xzDist) {
             EntityCreature mob = this.ai.mob;
             World world = mob.worldObj;
             int x = MathHelper.floor_double(mob.posX);
@@ -1713,6 +1718,142 @@ public final class Goals {
         }
 
         protected abstract boolean isValidTarget(World world, int x, int y, int z);
+    }
+
+    /**
+     * 26.3's RemoveBlockGoal: with mob griefing, to the block of its kind within 24 (its vertical range up and down)
+     * with air over it twice (in a loaded chunk); 20 ticks after finding one it looks again, else in 100 to 200. There,
+     * on the block or by it (under it, on a side, two under), it stamps: down at 0.3 every other tick (its progress
+     * sound every 6), up at 0.3 between, with 3 bits of an egg item a tick; after 60 ticks the block is gone, with 20
+     * puffs and its break sound. Stopping leaves it a fall of 1.
+     */
+    public abstract static class RemoveBlock extends MoveToBlock {
+
+        private final net.minecraft.block.Block blockToRemove;
+        private int ticksSinceReachedGoal;
+
+        protected RemoveBlock(MobAi ai, net.minecraft.block.Block blockToRemove, double speedModifier,
+            int verticalSearchRange) {
+            super(ai, speedModifier, 24, verticalSearchRange);
+            this.blockToRemove = blockToRemove;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!this.mob.worldObj.getGameRules()
+                .getGameRuleBooleanValue("mobGriefing")) {
+                return false;
+            }
+            if (this.nextStartTick > 0) {
+                this.nextStartTick--;
+                return false;
+            }
+            if (findNearestBlock()) {
+                this.nextStartTick = reducedTickDelay(20);
+                return true;
+            }
+            this.nextStartTick = nextStartTick();
+            return false;
+        }
+
+        @Override
+        public void stop() {
+            super.stop();
+            this.mob.fallDistance = 1.0F;
+        }
+
+        @Override
+        public void start() {
+            super.start();
+            this.ticksSinceReachedGoal = 0;
+        }
+
+        /** playDestroyProgressSound: none by default. */
+        protected void playDestroyProgressSound(World world, int x, int y, int z) {}
+
+        /** playBreakSound: none by default. */
+        protected void playBreakSound(World world, int x, int y, int z) {}
+
+        @Override
+        public void tick() {
+            super.tick();
+            World world = this.mob.worldObj;
+            int[] eatPos = getPosWithBlock(
+                world,
+                MathHelper.floor_double(this.mob.posX),
+                MathHelper.floor_double(this.mob.posY),
+                MathHelper.floor_double(this.mob.posZ));
+            java.util.Random random = this.mob.getRNG();
+            if (isReachedTarget() && eatPos != null) {
+                if (this.ticksSinceReachedGoal > 0) {
+                    this.mob.motionY = 0.3D;
+                    if (world instanceof net.minecraft.world.WorldServer) {
+                        // ItemParticleOption(ITEM, Items.EGG), 3 with that spread at speed 0.15
+                        ((net.minecraft.world.WorldServer) world).func_147487_a(
+                            "iconcrack_" + net.minecraft.item.Item.getIdFromItem(net.minecraft.init.Items.egg) + "_0",
+                            eatPos[0] + 0.5D,
+                            eatPos[1] + 0.7D,
+                            eatPos[2] + 0.5D,
+                            3,
+                            (random.nextFloat() - 0.5D) * 0.08D,
+                            (random.nextFloat() - 0.5D) * 0.08D,
+                            (random.nextFloat() - 0.5D) * 0.08D,
+                            0.15F);
+                    }
+                }
+                if (this.ticksSinceReachedGoal % 2 == 0) {
+                    this.mob.motionY = -0.3D;
+                    if (this.ticksSinceReachedGoal % 6 == 0) {
+                        playDestroyProgressSound(world, this.blockPos[0], this.blockPos[1], this.blockPos[2]);
+                    }
+                }
+                if (this.ticksSinceReachedGoal > 60) {
+                    world.setBlockToAir(eatPos[0], eatPos[1], eatPos[2]);
+                    if (!world.isRemote) {
+                        for (int i = 0; i < 20; i++) {
+                            double xa = random.nextGaussian() * 0.02D;
+                            double ya = random.nextGaussian() * 0.02D;
+                            double za = random.nextGaussian() * 0.02D;
+                            // POOF
+                            ((net.minecraft.world.WorldServer) world).func_147487_a(
+                                "explode",
+                                eatPos[0] + 0.5D,
+                                eatPos[1],
+                                eatPos[2] + 0.5D,
+                                1,
+                                xa,
+                                ya,
+                                za,
+                                0.15F);
+                        }
+                        playBreakSound(world, eatPos[0], eatPos[1], eatPos[2]);
+                    }
+                }
+                this.ticksSinceReachedGoal++;
+            }
+        }
+
+        /** The block there, else under it, west, east, north, south of it, or two under. */
+        private int[] getPosWithBlock(World world, int x, int y, int z) {
+            if (world.getBlock(x, y, z) == this.blockToRemove) {
+                return new int[] { x, y, z };
+            }
+            int[][] neighbours = { { x, y - 1, z }, { x - 1, y, z }, { x + 1, y, z }, { x, y, z - 1 },
+                { x, y, z + 1 }, { x, y - 2, z } };
+            for (int[] n : neighbours) {
+                if (world.getBlock(n[0], n[1], n[2]) == this.blockToRemove) {
+                    return n;
+                }
+            }
+            return null;
+        }
+
+        @Override
+        protected boolean isValidTarget(World world, int x, int y, int z) {
+            return world.blockExists(x, y, z) && world.getBlock(x, y, z) == this.blockToRemove
+                && world.isAirBlock(x, y + 1, z)
+                && world.isAirBlock(x, y + 2, z);
+        }
     }
 
     /** 26.3's LeapAtTargetGoal: on the ground, 2 to 4 from its target, now and then it leaps at it. */

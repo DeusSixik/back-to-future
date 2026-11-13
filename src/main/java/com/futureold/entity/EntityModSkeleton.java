@@ -36,8 +36,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * <p>
  * Its kind's hunters and prey: wolves (wild and tamed) attack it (Wolf's NearestAttackableTargetGoal of
  * AbstractSkeleton: MixinEntityWolf-free, through EntityJoinWorldEvent); a creeper it kills drops a music disc (the
- * skeletons tag, creeper_drop_music_discs: 1.7.10's twelve). 1.7.10 has no turtles (left out of its targets) and no
- * freezing (it never shakes).
+ * skeletons tag, creeper_drop_music_discs: 1.7.10's twelve); it hunts baby turtles on land. 1.7.10 has no freezing
+ * (it never shakes).
  */
 public abstract class EntityModSkeleton extends EntityModMonster {
 
@@ -63,6 +63,8 @@ public abstract class EntityModSkeleton extends EntityModMonster {
         this.ai.targetSelector.addGoal(1, new Goals.HurtByTarget(this.ai));
         this.ai.targetSelector.addGoal(2, new Goals.NearestAttackableTarget(this.ai, EntityPlayer.class, true));
         this.ai.targetSelector.addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityIronGolem.class, true));
+        this.ai.targetSelector
+            .addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityTurtle.class, 10, true, EntityTurtle.BABY_ON_LAND));
     }
 
     /** createAttributes: Monster's, speed 0.25. */

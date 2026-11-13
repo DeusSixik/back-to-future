@@ -43,7 +43,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * within 10, its arm raised: client/ModelHumanoid26) or else the zombie's attack, both only at night or at a target in
  * water (okTarget), to a beach at night near the surface (DrownedGoToBeachGoal), up toward the surface at night
  * (DrownedSwimUpGoal), strolling; avenging itself with the drowned about (not on other drowned), hunting players
- * (okTarget), villagers, iron golems and axolotls. 1.7.10 has no turtles nor wandering traders (left out).</li>
+ * (okTarget), villagers, iron golems, axolotls and baby turtles on land; stamping on turtle eggs (Zombie's). 1.7.10
+ * has no wandering traders (left out).</li>
  * <li>It swims (wants to: searching for land, or its target is in water) with its eyes under water: moveRelative 0.01,
  * slowed to 0.9 (travelInWater), not pushed by the water, drawn swimming (DrownedModel's arms over the head, tilted
  * along its look: client/RenderModMonster).</li>
@@ -108,6 +109,8 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
         this.ai.targetSelector.addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityVillager.class, false));
         this.ai.targetSelector.addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityIronGolem.class, true));
         this.ai.targetSelector.addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityAxolotl.class, true));
+        this.ai.targetSelector
+            .addGoal(5, new Goals.NearestAttackableTarget(this.ai, EntityTurtle.class, 10, true, EntityTurtle.BABY_ON_LAND));
     }
 
     /** Level.getSeaLevel of 1.7.10's worlds (the average ground level less 1: 63 on the surface). */

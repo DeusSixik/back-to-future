@@ -110,8 +110,9 @@ public class EntityCat extends EntityModTamable {
         this.ai.goalSelector.addGoal(10, new Goals.Breed(this.ai, 0.8D));
         this.ai.goalSelector.addGoal(11, new Goals.WaterAvoidingRandomStroll(this.ai, 0.8D, 1.0000001E-5F));
         this.ai.goalSelector.addGoal(12, new Goals.LookAtPlayer(this.ai, 10.0F));
-        // The targets: rabbits (turtles' babies on land too in 26.3, which the mod has not)
+        // The targets: rabbits, turtles' babies on land
         this.ai.targetSelector.addGoal(1, new NonTameRandomTargetGoal(EntityRabbit.class, false, null));
+        this.ai.targetSelector.addGoal(1, new NonTameRandomTargetGoal(EntityTurtle.class, false, EntityTurtle.BABY_ON_LAND));
         reassessTameGoals();
     }
 

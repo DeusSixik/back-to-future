@@ -190,6 +190,8 @@ public class FutureOld {
         com.futureold.entity.EntityRavager.register(this);
         com.futureold.entity.EntityCopperGolem.register(this);
         com.futureold.entity.EntityAllay.register(this);
+        com.futureold.entity.EntityTurtle.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.TurtlePredators());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();

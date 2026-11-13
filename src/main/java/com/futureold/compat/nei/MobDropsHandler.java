@@ -106,6 +106,8 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         boolean looting, player;
         /** Only a raid captain's (type_specific/raider is_captain). */
         boolean captain;
+        /** Only when lightning kills it (damage_source_properties is_lightning). */
+        boolean lightning;
         /** The item's damages, the least and the most (set_ominous_bottle_amplifier: the bottle's level). */
         int[] damage;
     }
@@ -315,6 +317,9 @@ public class MobDropsHandler extends TemplateRecipeHandler {
         }
         if (l.captain) {
             d.when("captain");
+            m.special(d);
+        } else if (l.lightning) {
+            d.when("lightning");
             m.special(d);
         } else if (l.vehicle != null) {
             String key = "entity." + FutureOld.MOD_ID + "." + l.vehicle + ".name";
@@ -706,6 +711,19 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             }
             m.special(new Drop(new ItemStack(ModBlocks.get("sniffer_egg"), 1, ModBlocks.metaOf("sniffer_egg")))
                 .when("sniffer_egg"));
+        }
+        if (e instanceof com.futureold.entity.EntityTurtle) {
+            // not of its death: a baby's scute when it grows up (gameplay/turtle_grow), the eggs a bred pair lays
+            for (String ref : com.futureold.entity.EntityTurtle.data().grow) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    m.special(new Drop(s).when("turtle_grow"));
+                }
+            }
+            Drop eggs = new Drop(new ItemStack(ModBlocks.get("turtle_egg"), 1, ModBlocks.metaOf("turtle_egg")));
+            eggs.min = 1;
+            eggs.max = com.futureold.block.BlockTurtleEgg.MAX_EGGS;
+            m.special(eggs.when("turtle_egg"));
         }
     }
 

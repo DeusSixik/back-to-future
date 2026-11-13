@@ -23,6 +23,7 @@
     "early.MixinBlockJukebox",
     "early.MixinEntityWolf",
     "early.MixinEntityChicken",
+    "early.AccessorEntityAnimal",
     "early.MixinEntitySquid",
     "early.MixinEntityEgg",
     "early.MixinEntityEnderPearl",

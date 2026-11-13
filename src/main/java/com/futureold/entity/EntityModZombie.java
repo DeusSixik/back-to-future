@@ -40,8 +40,8 @@ import com.futureold.item.ModItems;
  * DrownedConversionTime 300, shaking), its spawn equipment and attribute bonuses (leaders), picking up items.
  *
  * <p>
- * 1.7.10 has no turtles (its egg-stomping goal and baby-turtle target are left out), no points of interest (villages
- * are 1.7.10's: MonsterGoals.MoveThroughVillage), no left-handed mobs, and no silent flag.
+ * It stamps on turtle eggs (ZombieAttackTurtleEggGoal) and hunts baby turtles on land. 1.7.10 has no points of
+ * interest (villages are 1.7.10's: MonsterGoals.MoveThroughVillage), no left-handed mobs, and no silent flag.
  */
 public abstract class EntityModZombie extends EntityModMonster {
 
@@ -100,8 +100,9 @@ public abstract class EntityModZombie extends EntityModMonster {
         this.dataWatcher.addObject(CONVERTING, (byte) 0);
     }
 
-    /** registerGoals (the turtle egg goal left out: no turtles), then addBehaviourGoals. */
+    /** registerGoals (the turtle eggs stamped on), then addBehaviourGoals. */
     private void registerGoals() {
+        this.ai.goalSelector.addGoal(4, new MonsterGoals.ZombieAttackTurtleEgg(this.ai, 1.0D, 3));
         this.ai.goalSelector.addGoal(8, new Goals.LookAtPlayer(this.ai, 8.0F));
         this.ai.goalSelector.addGoal(8, new Goals.RandomLookAround(this.ai));
         addBehaviourGoals();
@@ -118,6 +119,8 @@ public abstract class EntityModZombie extends EntityModMonster {
         this.ai.targetSelector.addGoal(3, new Goals.NearestAttackableTarget(this.ai, EntityVillager.class, false));
         this.ai.targetSelector
             .addGoal(3, new Goals.NearestAttackableTarget(this.ai, net.minecraft.entity.monster.EntityIronGolem.class, true));
+        this.ai.targetSelector
+            .addGoal(5, new Goals.NearestAttackableTarget(this.ai, EntityTurtle.class, 10, true, EntityTurtle.BABY_ON_LAND));
     }
 
     /** createAttributes: Monster's, follow range 35, speed 0.23, attack 3 (armor 2: getTotalArmorValue). */
