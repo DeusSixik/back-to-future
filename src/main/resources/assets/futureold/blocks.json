@@ -12343,6 +12343,45 @@
    "model": true
   },
   {
+   "name": "piglin_head",
+   "kind": "dragon_head",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "piglin_head",
+     "tex": [],
+     "hardness": 1.0,
+     "resistance": 1.0,
+     "tool": null,
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
+   "name": "piglin_wall_head",
+   "kind": "dragon_head",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "piglin_wall_head",
+     "tex": [],
+     "hardness": 1.0,
+     "resistance": 1.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "item": "futureold:piglin_head:0"
+    }
+   ]
+  },
+  {
    "name": "pillar_0",
    "kind": "pillar",
    "material": "wood",

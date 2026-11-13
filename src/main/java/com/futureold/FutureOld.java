@@ -115,6 +115,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModSpawnEgg.OnMob());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityTags());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.DuplicateGuard());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.ChargedCreeperHeads());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.CatSpawner());
@@ -188,6 +189,7 @@ public class FutureOld {
         com.futureold.entity.EntityVex.register(this);
         com.futureold.entity.EntityRavager.register(this);
         com.futureold.entity.EntityCopperGolem.register(this);
+        com.futureold.entity.EntityAllay.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();

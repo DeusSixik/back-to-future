@@ -2396,10 +2396,19 @@ public final class Behaviors {
      * thrown by it, with the usual pickup delay.
      */
     public static void throwItem(EntityLivingBase thrower, net.minecraft.item.ItemStack item, Vec3 targetPos) {
+        throwItem(thrower, item, targetPos, 0.3F, 0.3F, 0.3F, 0.3F);
+    }
+
+    /**
+     * BehaviorUtils.throwItem with its velocity on each axis and the hand's distance under the eyes (the allay's 0.2,
+     * 0.3, 0.2 from 0.2 under).
+     */
+    public static void throwItem(EntityLivingBase thrower, net.minecraft.item.ItemStack item, Vec3 targetPos,
+        float velocityX, float velocityY, float velocityZ, float handYDistanceFromEye) {
         if (item == null || item.stackSize <= 0) {
             return;
         }
-        double yHandPos = thrower.boundingBox.minY + thrower.getEyeHeight() - 0.3F;
+        double yHandPos = thrower.boundingBox.minY + thrower.getEyeHeight() - handYDistanceFromEye;
         net.minecraft.entity.item.EntityItem itemEntity = new net.minecraft.entity.item.EntityItem(
             thrower.worldObj,
             thrower.posX,
@@ -2418,9 +2427,9 @@ public final class Behaviors {
             dy /= len;
             dz /= len;
         }
-        itemEntity.motionX = dx * 0.3F;
-        itemEntity.motionY = dy * 0.3F;
-        itemEntity.motionZ = dz * 0.3F;
+        itemEntity.motionX = dx * velocityX;
+        itemEntity.motionY = dy * velocityY;
+        itemEntity.motionZ = dz * velocityZ;
         itemEntity.delayBeforeCanPickup = 10;
         thrower.worldObj.spawnEntityInWorld(itemEntity);
     }
@@ -2652,6 +2661,122 @@ public final class Behaviors {
                     return true;
                 }
                 return false;
+            });
+    }
+
+    /** Entity.getEyePosition: its feet and eye height. */
+    static Vec3 eyePosition(EntityLivingBase e) {
+        return Vec3.createVectorHelper(e.posX, e.boundingBox.minY + e.getEyeHeight(), e.posZ);
+    }
+
+    /** GoAndGiveItemsToTarget.ItemThrower. */
+    public interface ItemThrower<E extends EntityCreature> {
+
+        void throwItem(World level, E thrower, Vec3 targetPos);
+    }
+
+    /**
+     * GoAndGiveItemsToTarget: while it has something to give and somewhere to give it, it goes there (within 3) looking
+     * at it; nearer than 3 from its eyes, it throws an item there and the cooldown starts. Runs at most the timeout.
+     */
+    public static class GoAndGiveItemsToTarget<E extends EntityCreature> extends Behavior<E> {
+
+        private static final int CLOSE_ENOUGH_DISTANCE_TO_TARGET = 3;
+        private final Function<EntityCreature, Optional<PositionTracker>> targetPositionGetter;
+        private final float speedModifier;
+        private final ItemThrower<E> itemThrower;
+        private final Memory<Integer> cooldownMemory;
+        private final int cooldownDuration;
+        private final Predicate<E> hasItemPredicate;
+
+        public GoAndGiveItemsToTarget(Function<EntityCreature, Optional<PositionTracker>> targetPositionGetter,
+            float speedModifier, int timeoutDuration, ItemThrower<E> itemThrower, Memory<Integer> cooldownMemory,
+            int cooldownDuration, Predicate<E> hasItemPredicate) {
+            super(
+                mem(
+                    Memory.LOOK_TARGET,
+                    REGISTERED,
+                    Memory.WALK_TARGET,
+                    REGISTERED,
+                    cooldownMemory,
+                    REGISTERED),
+                timeoutDuration);
+            this.targetPositionGetter = targetPositionGetter;
+            this.speedModifier = speedModifier;
+            this.itemThrower = itemThrower;
+            this.cooldownMemory = cooldownMemory;
+            this.cooldownDuration = cooldownDuration;
+            this.hasItemPredicate = hasItemPredicate;
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, E body) {
+            return canThrowItemToTarget(body);
+        }
+
+        @Override
+        protected boolean canStillUse(World level, E body, long timestamp) {
+            return canThrowItemToTarget(body);
+        }
+
+        @Override
+        protected void start(World level, E body, long timestamp) {
+            this.targetPositionGetter.apply(body)
+                .ifPresent(
+                    positionTracker -> setWalkAndLookTargetMemories(
+                        body,
+                        positionTracker,
+                        this.speedModifier,
+                        CLOSE_ENOUGH_DISTANCE_TO_TARGET));
+        }
+
+        @Override
+        protected void tick(World level, E body, long timestamp) {
+            Optional<PositionTracker> targetPosition = this.targetPositionGetter.apply(body);
+            if (targetPosition.isPresent()) {
+                PositionTracker depositTarget = targetPosition.get();
+                Vec3 depositPosition = depositTarget.currentPosition();
+                double distanceToTarget = depositPosition.distanceTo(eyePosition(body));
+                if (distanceToTarget < CLOSE_ENOUGH_DISTANCE_TO_TARGET) {
+                    this.itemThrower.throwItem(level, body, depositTarget.currentPosition());
+                    Brain.of(body)
+                        .setMemory(this.cooldownMemory, this.cooldownDuration);
+                }
+            }
+        }
+
+        private boolean canThrowItemToTarget(E body) {
+            return this.hasItemPredicate.test(body) && this.targetPositionGetter.apply(body)
+                .isPresent();
+        }
+    }
+
+    /**
+     * StayCloseToTarget: when it should and has a target no nearer than too far, it walks to it (within close enough),
+     * looking at it.
+     */
+    public static <E extends EntityCreature> OneShot<E> stayCloseToTarget(
+        Function<EntityCreature, Optional<PositionTracker>> targetPositionGetter, Predicate<EntityCreature> shouldRun,
+        int closeEnough, int tooFar, float speedModifier) {
+        return OneShot.create(
+            mem(Memory.LOOK_TARGET, REGISTERED, Memory.WALK_TARGET, REGISTERED),
+            (OneShot.Trigger<E>) (level, body, timestamp) -> {
+                Optional<PositionTracker> targetPosition = targetPositionGetter.apply(body);
+                if (!targetPosition.isPresent() || !shouldRun.test(body)) {
+                    return false;
+                }
+                PositionTracker target = targetPosition.get();
+                Vec3 p = target.currentPosition();
+                double dx = body.posX - p.xCoord;
+                double dy = body.boundingBox.minY - p.yCoord;
+                double dz = body.posZ - p.zCoord;
+                if (dx * dx + dy * dy + dz * dz < (double) tooFar * tooFar) {
+                    return false;
+                }
+                Brain<?> brain = Brain.of(body);
+                brain.setMemory(Memory.LOOK_TARGET, target);
+                brain.setMemory(Memory.WALK_TARGET, new WalkTarget(target, speedModifier, closeEnough));
+                return true;
             });
     }
 

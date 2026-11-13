@@ -503,6 +503,11 @@ public class MobDropsHandler extends TemplateRecipeHandler {
      */
     private static void specials(Mob m) {
         EntityLiving e = m.entity;
+        // a charged creeper's kill (entity/ChargedCreeperHeads): its head
+        ItemStack chargedHead = com.futureold.entity.ChargedCreeperHeads.head(e);
+        if (chargedHead != null) {
+            m.special(new Drop(chargedHead).when("charged_creeper"));
+        }
         if (e instanceof EntityDragon) {
             m.special(new Drop(new ItemStack(Blocks.dragon_egg)).when("dragon_egg"));
         }

@@ -93,7 +93,7 @@ public final class Goals {
             return false;
         }
         if (range > 0.0D) {
-            double modifier = testInvisible ? visibilityPercent(target) : 1.0D;
+            double modifier = testInvisible ? visibilityPercent(target, mob) : 1.0D;
             double visibilityDistance = Math.max(range * modifier, 2.0D);
             if (mob.getDistanceSq(target.posX, target.posY, target.posZ) > visibilityDistance * visibilityDistance) {
                 return false;
@@ -103,8 +103,12 @@ public final class Goals {
             .canSee(target);
     }
 
-    /** LivingEntity.getVisibilityPercent: less when sneaking, much less invisible with little armor. */
-    private static double visibilityPercent(EntityLivingBase target) {
+    /**
+     * LivingEntity.getVisibilityPercent: less when sneaking, much less invisible with little armor, half to a piglin or
+     * a piglin brute with a piglin head on (its MobVisibility; the skulls' of 1.7.10's skeletons, zombies and creepers
+     * are for 1.7.10's mobs, which do not see by this).
+     */
+    private static double visibilityPercent(EntityLivingBase target, net.minecraft.entity.Entity targeting) {
         double v = 1.0D;
         if (target.isSneaking()) {
             v *= 0.8D;
@@ -116,7 +120,11 @@ public final class Goals {
             }
             v *= 0.7D * cover;
         }
-        return v;
+        if (targeting instanceof com.futureold.entity.EntityModPiglin
+            && com.futureold.block.BlockDragonHead.ItemDragonHead.worn(target, "piglin_head")) {
+            v *= 0.5D;
+        }
+        return Math.min(Math.max(v, 0.0D), 10.0D);
     }
 
     /** The nearest player the conditions allow (from the mob's eyes). */

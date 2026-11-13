@@ -12,8 +12,8 @@ import com.futureold.item.ItemModRecord;
 /**
  * 26.3's jukebox (JukeboxBlockEntity, JukeboxSongPlayer), for every disc: a song lasts its length (discs.json, 26.4's
  * JukeboxSongs) and a second more; while it plays the jukebox gives a redstone signal of 15, puts out a note of a
- * random color over itself each second and is heard by sculk then (JUKEBOX_PLAY); when it ends the signal stops
- * (JUKEBOX_STOP_PLAY), the disc stays. Hoppers put a disc into an empty jukebox and take it out. The state lives in
+ * random color over itself each second and is heard by sculk then (JUKEBOX_PLAY; allays within 10 dance); when it
+ * ends the signal stops (JUKEBOX_STOP_PLAY), the disc stays. Hoppers put a disc into an empty jukebox and take it out. The state lives in
  * the tile (MixinTileEntityJukebox).
  */
 public final class Jukebox {
@@ -54,6 +54,7 @@ public final class Jukebox {
         if (state.futureold$ticks() >= 0L) {
             state.futureold$setTicks(-1L);
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, STOP, null);
+            com.futureold.entity.EntityAllay.jukebox(world, x, y, z, false);
             changed(world, x, y, z);
         }
     }
@@ -70,6 +71,7 @@ public final class Jukebox {
         }
         if (t % 20L == 0L) {
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, PLAY, null);
+            com.futureold.entity.EntityAllay.jukebox(world, x, y, z, true);
             world.playAuxSFX(NOTE, x, y, z, world.rand.nextInt(4));
         }
         state.futureold$setTicks(t + 1L);

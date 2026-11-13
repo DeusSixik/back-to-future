@@ -11068,6 +11068,190 @@
    }
   ]
  },
+ "block.note_block.harp": {
+  "category": "record",
+  "sounds": [
+   "note/harp2"
+  ]
+ },
+ "block.note_block.basedrum": {
+  "category": "record",
+  "sounds": [
+   "note/bd"
+  ]
+ },
+ "block.note_block.snare": {
+  "category": "record",
+  "sounds": [
+   "note/snare"
+  ]
+ },
+ "block.note_block.hat": {
+  "category": "record",
+  "sounds": [
+   "note/hat"
+  ]
+ },
+ "block.note_block.bass": {
+  "category": "record",
+  "sounds": [
+   "note/bassattack"
+  ]
+ },
+ "block.note_block.flute": {
+  "category": "record",
+  "sounds": [
+   "note/flute"
+  ]
+ },
+ "block.note_block.bell": {
+  "category": "record",
+  "sounds": [
+   "note/bell"
+  ]
+ },
+ "block.note_block.guitar": {
+  "category": "record",
+  "sounds": [
+   "note/guitar"
+  ]
+ },
+ "block.note_block.chime": {
+  "category": "record",
+  "sounds": [
+   "note/icechime"
+  ]
+ },
+ "block.note_block.xylophone": {
+  "category": "record",
+  "sounds": [
+   "note/xylobone"
+  ]
+ },
+ "block.note_block.iron_xylophone": {
+  "category": "record",
+  "sounds": [
+   "note/iron_xylophone"
+  ]
+ },
+ "block.note_block.cow_bell": {
+  "category": "record",
+  "sounds": [
+   "note/cow_bell"
+  ]
+ },
+ "block.note_block.didgeridoo": {
+  "category": "record",
+  "sounds": [
+   "note/didgeridoo"
+  ]
+ },
+ "block.note_block.bit": {
+  "category": "record",
+  "sounds": [
+   "note/bit"
+  ]
+ },
+ "block.note_block.banjo": {
+  "category": "record",
+  "sounds": [
+   "note/banjo"
+  ]
+ },
+ "block.note_block.pling": {
+  "category": "record",
+  "sounds": [
+   "note/pling"
+  ]
+ },
+ "block.note_block.trumpet": {
+  "category": "record",
+  "sounds": [
+   "note/trumpet"
+  ]
+ },
+ "block.note_block.trumpet_exposed": {
+  "category": "record",
+  "sounds": [
+   "note/trumpet_exposed"
+  ]
+ },
+ "block.note_block.trumpet_oxidized": {
+  "category": "record",
+  "sounds": [
+   "note/trumpet_oxidized"
+  ]
+ },
+ "block.note_block.trumpet_weathered": {
+  "category": "record",
+  "sounds": [
+   "note/trumpet_weathered"
+  ]
+ },
+ "block.note_block.imitate.zombie": {
+  "category": "record",
+  "sounds": [
+   "mob/zombie/say1",
+   "mob/zombie/say2",
+   "mob/zombie/say3"
+  ]
+ },
+ "block.note_block.imitate.skeleton": {
+  "category": "record",
+  "sounds": [
+   "mob/skeleton/say1",
+   "mob/skeleton/say2",
+   "mob/skeleton/say3"
+  ]
+ },
+ "block.note_block.imitate.creeper": {
+  "category": "record",
+  "sounds": [
+   "random/fuse"
+  ]
+ },
+ "block.note_block.imitate.ender_dragon": {
+  "category": "record",
+  "sounds": [
+   "mob/enderdragon/growl1",
+   "mob/enderdragon/growl2",
+   "mob/enderdragon/growl3",
+   "mob/enderdragon/growl4"
+  ]
+ },
+ "block.note_block.imitate.wither_skeleton": {
+  "category": "record",
+  "sounds": [
+   "mob/wither_skeleton/idle1",
+   "mob/wither_skeleton/idle2",
+   "mob/wither_skeleton/idle3"
+  ]
+ },
+ "block.note_block.imitate.piglin": {
+  "category": "record",
+  "sounds": [
+   {
+    "name": "mob/piglin/idle1",
+    "volume": 0.66
+   },
+   {
+    "name": "mob/piglin/idle2",
+    "volume": 0.66
+   },
+   {
+    "name": "mob/piglin/idle3",
+    "volume": 0.66
+   },
+   {
+    "name": "mob/piglin/idle4",
+    "volume": 0.66
+   },
+   {
+    "name": "mob/piglin/idle5",
+    "volume": 0.66
+   }
+  ]
+ },
  "entity.squid.ambient": {
   "category": "player",
   "sounds": [
@@ -15464,6 +15648,144 @@
    "block/copper_statue/become_statue2",
    "block/copper_statue/become_statue3",
    "block/copper_statue/become_statue4"
+  ]
+ },
+ "entity.allay.ambient_with_item": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/idle_with_item1",
+    "volume": 0.3,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/idle_with_item2",
+    "volume": 0.3,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/idle_with_item3",
+    "volume": 0.3,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/idle_with_item4",
+    "volume": 0.3,
+    "pitch": 1.25
+   }
+  ]
+ },
+ "entity.allay.ambient_without_item": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/idle_without_item1",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/allay/idle_without_item2",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/allay/idle_without_item3",
+    "volume": 0.25
+   },
+   {
+    "name": "mob/allay/idle_without_item4",
+    "volume": 0.25
+   }
+  ]
+ },
+ "entity.allay.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/death1",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/allay/death2",
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.allay.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/hurt1",
+    "volume": 0.8,
+    "pitch": 1.5
+   },
+   {
+    "name": "mob/allay/hurt2",
+    "volume": 0.8,
+    "pitch": 1.5
+   }
+  ]
+ },
+ "entity.allay.item_given": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/item_given1",
+    "volume": 0.1
+   },
+   {
+    "name": "mob/allay/item_given2",
+    "volume": 0.1
+   },
+   {
+    "name": "mob/allay/item_given3",
+    "volume": 0.1
+   },
+   {
+    "name": "mob/allay/item_given4",
+    "volume": 0.1
+   }
+  ]
+ },
+ "entity.allay.item_taken": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/item_taken1",
+    "volume": 0.1,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/item_taken2",
+    "volume": 0.1,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/item_taken3",
+    "volume": 0.1,
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/allay/item_taken4",
+    "volume": 0.1,
+    "pitch": 1.25
+   }
+  ]
+ },
+ "entity.allay.item_thrown": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/allay/item_thrown1",
+    "volume": 0.25
+   }
+  ]
+ },
+ "block.amethyst_block.chime": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/amethyst/shimmer",
+    "volume": 0.2
+   }
   ]
  },
  "entity.goat.ambient": {

@@ -30,7 +30,6 @@ import net.minecraftforge.event.entity.player.FillBucketEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -307,11 +306,6 @@ public final class Vibrations {
         if (event.target != null) {
             atBlock(event.world, event.target.blockX, event.target.blockY, event.target.blockZ, 12, event.entityPlayer);
         }
-    }
-
-    @SubscribeEvent
-    public void onNote(NoteBlockEvent.Play event) {
-        atBlock(event.world, event.x, event.y, event.z, 10, null);
     }
 
     /** Lightning (1.7.10 adds it as a weather effect, which no event tells): 14, once a bolt. */

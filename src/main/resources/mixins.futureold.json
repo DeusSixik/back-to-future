@@ -35,6 +35,8 @@
     "early.AccessorWorld",
     "early.AccessorEntityLivingBase",
     "early.MixinTileEntityJukebox",
+    "early.MixinTileEntityNote",
+    "early.MixinBlockNote",
     "early.MixinBlockFenceGate",
     "early.MixinBlockPane",
     "early.MixinBlockWall",

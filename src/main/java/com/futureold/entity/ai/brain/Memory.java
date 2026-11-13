@@ -210,6 +210,13 @@ public final class Memory<T> {
     public static final Memory<Integer> ITEM_PICKUP_COOLDOWN_TICKS = new Memory<>(
         "item_pickup_cooldown_ticks",
         Codec.INT);
+    /** The allay's player (the one who gave it its item). */
+    public static final Memory<UUID> LIKED_PLAYER = new Memory<>("liked_player", Codec.UUID);
+    /** The note block the allay heard last, as {dimension, x, y, z}. */
+    public static final Memory<int[]> LIKED_NOTEBLOCK_POSITION = new Memory<>("liked_noteblock", Codec.GLOBAL_POS);
+    public static final Memory<Integer> LIKED_NOTEBLOCK_COOLDOWN_TICKS = new Memory<>(
+        "liked_noteblock_cooldown_ticks",
+        Codec.INT);
 
     public final String name;
     final Codec codec;

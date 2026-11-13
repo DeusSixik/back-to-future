@@ -631,6 +631,7 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRavager.class, new RenderRavager());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityCopperGolem.class, new RenderCopperGolem());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityAllay.class, new RenderAllay());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry
@@ -727,6 +728,7 @@ public class ClientProxy extends CommonProxy {
         DragonHeadRender dragon = new DragonHeadRender();
         ClientRegistry.bindTileEntitySpecialRenderer(BlockDragonHead.Tile.class, dragon);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("dragon_head")), dragon);
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("piglin_head")), dragon);
         MinecraftForge.EVENT_BUS.register(dragon);
         MinecraftForge.EVENT_BUS.register(new FrostRender());
         MinecraftForge.EVENT_BUS.register(new BoatView());

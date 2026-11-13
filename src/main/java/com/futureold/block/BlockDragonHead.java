@@ -25,17 +25,21 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The ender dragon's head, as 26.3's skull of the dragon: on a floor in 16 turns (meta), on a wall (meta: facing
- * south, west, north, east); powered by redstone it opens and shuts its mouth (the {@link Tile} counts the ticks).
- * Drawn by the client's block entity renderer; worn on the head.
+ * The ender dragon's head and the piglin's, as 26.3's skulls of the dragon and the piglin (SkullBlock,
+ * PiglinWallSkullBlock): on a floor in 16 turns (meta), on a wall (meta: facing south, west, north, east); powered by
+ * redstone the dragon opens and shuts its mouth, the piglin flaps its ears (the {@link Tile} counts the ticks). The
+ * piglin's is wider (10 by 8, on a wall 10 wide). Drawn by the client's block entity renderer; worn on the head; over a
+ * note block it imitates its mob (block/NoteBlocks).
  */
 public class BlockDragonHead extends Block implements ITileEntityProvider {
 
     private final boolean wall;
+    private final boolean piglin;
 
     BlockDragonHead(Spec.BlockSpec spec, Material material) {
         super(material);
         this.wall = spec.name.contains("wall");
+        this.piglin = spec.name.startsWith("piglin");
         this.isBlockContainer = true;
     }
 
@@ -43,12 +47,18 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
         return this.wall;
     }
 
-    static Block floor() {
-        return ModBlocks.get("dragon_head");
+    /** The piglin's head (else the dragon's). */
+    public boolean isPiglin() {
+        return this.piglin;
     }
 
-    static Block wallBlock() {
-        return ModBlocks.get("dragon_wall_head");
+    /** Its head on a floor (the item's block). */
+    Block floor() {
+        return ModBlocks.get(this.piglin ? "piglin_head" : "dragon_head");
+    }
+
+    Block wallBlock() {
+        return ModBlocks.get(this.piglin ? "piglin_wall_head" : "dragon_wall_head");
     }
 
     @Override
@@ -80,22 +90,26 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
     @Override
     public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
         float p = 1.0F / 16;
+        // SkullBlock: 8 wide (the piglin's 10: SHAPE_PIGLIN), 8 high; on a wall 8 wide and high from its middle (the
+        // piglin's 10 wide), 8 out from the wall
+        float a = (this.piglin ? 3 : 4) * p;
+        float b = 1.0F - a;
         if (!this.wall) {
-            setBlockBounds(4 * p, 0, 4 * p, 12 * p, 8 * p, 12 * p);
+            setBlockBounds(a, 0, a, b, 8 * p, b);
             return;
         }
         switch (world.getBlockMetadata(x, y, z) & 3) {
             case 0:
-                setBlockBounds(4 * p, 4 * p, 0, 12 * p, 12 * p, 8 * p);
+                setBlockBounds(a, 4 * p, 0, b, 12 * p, 8 * p);
                 break;
             case 1:
-                setBlockBounds(8 * p, 4 * p, 4 * p, 1, 12 * p, 12 * p);
+                setBlockBounds(8 * p, 4 * p, a, 1, 12 * p, b);
                 break;
             case 2:
-                setBlockBounds(4 * p, 4 * p, 8 * p, 12 * p, 12 * p, 1);
+                setBlockBounds(a, 4 * p, 8 * p, b, 12 * p, 1);
                 break;
             default:
-                setBlockBounds(0, 4 * p, 4 * p, 8 * p, 12 * p, 12 * p);
+                setBlockBounds(0, 4 * p, a, 8 * p, 12 * p, b);
                 break;
         }
     }
@@ -103,7 +117,8 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
     @Override
     public void setBlockBoundsForItemRender() {
         float p = 1.0F / 16;
-        setBlockBounds(4 * p, 0, 4 * p, 12 * p, 8 * p, 12 * p);
+        float a = (this.piglin ? 3 : 4) * p;
+        setBlockBounds(a, 0, a, 1.0F - a, 8 * p, 1.0F - a);
     }
 
     @Override
@@ -162,8 +177,8 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
     }
 
     /**
-     * The item: on a floor it turns to face the player (16 turns), against a side it hangs on the wall; it is worn
-     * on the head.
+     * The item (of either head): on a floor it turns to face the player (16 turns), against a side it hangs on the
+     * wall; it is worn on the head.
      */
     public static class ItemDragonHead extends ItemBlock {
 
@@ -177,6 +192,13 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
         @Override
         public boolean isValidArmor(ItemStack stack, int armorType, Entity entity) {
             return armorType == 0;
+        }
+
+        /** Items: the dragon's head epic, the piglin's uncommon. */
+        @Override
+        public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
+            return ((BlockDragonHead) this.field_150939_a).isPiglin() ? net.minecraft.item.EnumRarity.uncommon
+                : net.minecraft.item.EnumRarity.epic;
         }
 
         @Override
@@ -197,13 +219,14 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
                 .isReplaceable(world, x, y, z)) {
                 return false;
             }
+            BlockDragonHead head = (BlockDragonHead) this.field_150939_a;
             Block block;
             int meta;
             if (side == 1) {
-                block = floor();
+                block = head.floor();
                 meta = MathHelper.floor_double(player.rotationYaw * 16.0F / 360.0F + 0.5D) & 15;
             } else {
-                block = wallBlock();
+                block = head.wallBlock();
                 meta = FACING_OF_SIDE[side];
             }
             if (!world.isRemote) {
@@ -220,9 +243,15 @@ public class BlockDragonHead extends Block implements ITileEntityProvider {
             return true;
         }
 
+        /** The dragon's head worn (on the head slot). */
         public static boolean worn(EntityLivingBase e) {
-            ItemStack head = e.getEquipmentInSlot(4);
-            return head != null && head.getItem() == Item.getItemFromBlock(floor());
+            return worn(e, "dragon_head");
+        }
+
+        /** That head (dragon_head, piglin_head) worn. */
+        public static boolean worn(EntityLivingBase e, String head) {
+            ItemStack worn = e.getEquipmentInSlot(4);
+            return worn != null && worn.getItem() == Item.getItemFromBlock(ModBlocks.get(head));
         }
     }
 

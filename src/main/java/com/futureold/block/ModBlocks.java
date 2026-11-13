@@ -535,6 +535,7 @@ public final class ModBlocks {
                 return true;
             default:
                 return spec.name.equals("kelp_plant") || spec.name.equals("dragon_wall_head")
+                    || spec.name.equals("piglin_wall_head")
                     || spec.name.equals("big_dripleaf_stem")
                     // Vanilla's items are theirs
                     || spec.name.equals("oak_button")

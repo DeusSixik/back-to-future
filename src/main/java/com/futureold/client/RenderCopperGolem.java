@@ -125,6 +125,17 @@ public class RenderCopperGolem extends RenderLiving {
         GL11.glRotatef(-90.0F, 1.0F, 0.0F, 0.0F);
         GL11.glRotatef(180.0F, 0.0F, 1.0F, 0.0F);
         GL11.glTranslatef(1.0F / 16.0F, 2.0F / 16.0F, -10.0F / 16.0F);
+        drawHeld(this.renderManager, golem, held);
+        GL11.glPopMatrix();
+    }
+
+    /**
+     * ItemInHandLayer's item, from the hand's space turned to the item's: its model's thirdperson_righthand as 26.3
+     * would pick it (block/block's for a block drawn in 3D, item/handheld's for a full 3D item, else
+     * item/generated's).
+     */
+    static void drawHeld(net.minecraft.client.renderer.entity.RenderManager renderManager, EntityLivingBase holder,
+        ItemStack held) {
         Block block = held.getItem() instanceof ItemBlock ? Block.getBlockFromItem(held.getItem()) : null;
         boolean custom = net.minecraftforge.client.MinecraftForgeClient
             .getItemRenderer(held, net.minecraftforge.client.IItemRenderer.ItemRenderType.EQUIPPED) != null;
@@ -133,7 +144,7 @@ public class RenderCopperGolem extends RenderLiving {
             // about its middle, with no transform of its own
             SpearRender.display(BLOCK, false);
             GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-            this.renderManager.itemRenderer.renderItem(golem, held, 0);
+            renderManager.itemRenderer.renderItem(holder, held, 0);
         } else {
             // A sprite (item/generated, item/handheld), drawn here: 1.7.10's renderItem turns a sprite to its own hand
             SpearRender.display(
@@ -150,7 +161,7 @@ public class RenderCopperGolem extends RenderLiving {
                     : 1;
             for (int pass = 0; pass < passes; pass++) {
                 SpearRender.sprite(
-                    golem.getItemIcon(held, pass),
+                    holder.getItemIcon(held, pass),
                     held.hasEffect(pass),
                     atlas,
                     held.getItem()
@@ -158,7 +169,6 @@ public class RenderCopperGolem extends RenderLiving {
             }
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         }
-        GL11.glPopMatrix();
     }
 
     /**
