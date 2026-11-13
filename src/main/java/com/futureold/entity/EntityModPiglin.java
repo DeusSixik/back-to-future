@@ -43,7 +43,7 @@ import com.futureold.item.ItemSpear;
  * (EntityType.passengerAttachments), it sits 0.7 into what it rides (ridingOffset).
  */
 public abstract class EntityModPiglin extends EntityModMonster implements BrainMob, Behaviors.MeleeMob,
-    Behaviors.NonMeleeWeaponUser, Behaviors.CrossbowMob, Sensor.ItemWanter, Behaviors.Rider {
+    Behaviors.NonMeleeWeaponUser, Behaviors.CrossbowMob, Sensor.ItemWanter, Behaviors.Rider, OffhandMob {
 
     private static final int DATA_IMMUNE_TO_ZOMBIFICATION = 20;
     protected static final int DATA_BABY = 21;
@@ -133,10 +133,12 @@ public abstract class EntityModPiglin extends EntityModMonster implements BrainM
 
     // ------------------------------------------------------------------ the off hand
 
+    @Override
     public ItemStack getOffhand() {
         return this.dataWatcher.getWatchableObjectItemStack(DATA_OFFHAND);
     }
 
+    @Override
     public void setOffhand(ItemStack stack) {
         this.dataWatcher.updateObject(DATA_OFFHAND, stack);
     }

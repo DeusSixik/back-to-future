@@ -87,12 +87,15 @@
   "futureold.stray"
  ],
  "illager_friends": [
+  "futureold.evoker",
   "futureold.pillager",
   "futureold.vindicator"
  ],
  "raiders": [
   "Witch",
+  "futureold.evoker",
   "futureold.pillager",
+  "futureold.ravager",
   "futureold.vindicator"
  ]
 }

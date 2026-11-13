@@ -28,6 +28,19 @@ public interface AiMob {
         return null;
     }
 
+    /**
+     * Mob.updateControlFlags' noController: no mob on it steers it, so its goals may move, jump and look (the ravager
+     * lets a raider on it leave them on).
+     */
+    default boolean noController() {
+        return !(((net.minecraft.entity.Entity) this).riddenByEntity instanceof net.minecraft.entity.EntityLiving);
+    }
+
+    /** Mob.getAttackBoundingBox's own change: how much less it reaches sideways (the ravager's 0.05). */
+    default double attackBoxDeflate() {
+        return 0.0D;
+    }
+
     /** Mob.onPathfindingStart: before a path is looked for on land or in the air (WalkNodeEvaluator.prepare). */
     default void onPathfindingStart() {}
 

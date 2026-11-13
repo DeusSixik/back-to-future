@@ -145,6 +145,9 @@ public final class Goals {
      */
     public static boolean isWithinMeleeAttackRange(EntityCreature mob, EntityLivingBase target) {
         double reach = Math.sqrt(2.04F) - 0.6F;
+        if (mob instanceof AiMob) {
+            reach -= ((AiMob) mob).attackBoxDeflate();
+        }
         return attackBoundingBox(mob).expand(reach, 0.0D, reach)
             .intersectsWith(target.boundingBox);
     }
@@ -785,6 +788,12 @@ public final class Goals {
         /** getFollowDistance: the follow range (some goals look less far). */
         protected double getFollowDistance() {
             return this.ai.followRange();
+        }
+
+        /** setUnseenMemoryTicks: how long a target out of sight is kept. */
+        public TargetGoal setUnseenMemoryTicks(int ticks) {
+            this.unseenMemoryTicks = ticks;
+            return this;
         }
 
         @Override

@@ -181,6 +181,10 @@ public class FutureOld {
         com.futureold.entity.EntityGlowSquid.register(this);
         com.futureold.entity.EntityPillager.register(this);
         com.futureold.entity.EntityVindicator.register(this);
+        com.futureold.entity.EntityEvoker.register(this);
+        com.futureold.entity.EntityEvokerFangs.register(this);
+        com.futureold.entity.EntityVex.register(this);
+        com.futureold.entity.EntityRavager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();

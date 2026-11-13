@@ -638,6 +638,10 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(held);
             m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
         }
+        if (e instanceof com.futureold.entity.EntityEvoker) {
+            // a captain's ominous banner always (2.0); it holds nothing of its own
+            m.special(new Drop(com.futureold.block.OminousBanner.create()).when("captain"));
+        }
         if (e instanceof EntityHappyGhast) {
             String[] harnesses = new String[16];
             for (int c = 0; c < 16; c++) {

@@ -155,7 +155,7 @@ public final class MobAi {
     /** Mob.serverAiStep, with the mob's customServerAiStep where 26.3 calls it. */
     public void serverAiStep(Runnable customServerAiStep) {
         updateControlledVehicle();
-        boolean noController = !(this.mob.riddenByEntity instanceof EntityLiving);
+        boolean noController = this.owner.noController();
         this.goalSelector.setControlFlag(Goal.MOVE, noController);
         this.goalSelector.setControlFlag(Goal.JUMP, noController);
         this.goalSelector.setControlFlag(Goal.LOOK, noController);

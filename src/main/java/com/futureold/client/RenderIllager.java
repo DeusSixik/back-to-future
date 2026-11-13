@@ -14,6 +14,7 @@ import com.futureold.block.BlockBanner;
 import com.futureold.entity.EntityModIllager;
 import com.futureold.entity.EntityModMonster;
 import com.futureold.entity.EntityPillager;
+import com.futureold.entity.EntitySpellcasterIllager;
 import com.futureold.item.ItemCrossbow;
 
 /**
@@ -21,13 +22,14 @@ import com.futureold.item.ItemCrossbow;
  * of 0.5, no armor layer (26.3 draws none on illagers), CustomHeadLayer - a banner worn on the head as its item
  * (template_banner's head display), the rest as 1.7.10 draws heads - and ItemInHandLayer: a crossbow as 26.3's item
  * model by its charge (client/CrossbowRender), other items where 1.7.10 puts them; the vindicator's only while it is
- * aggressive (VindicatorRenderer's layer).
+ * aggressive (VindicatorRenderer's layer), the evoker's only while it casts (EvokerRenderer's).
  */
 public class RenderIllager extends RenderBiped {
 
     private final ModelIllager model;
     private final ResourceLocation texture;
-    private boolean heldOnlyWhenAggressive;
+    /** Whether the held item is shown (ItemInHandLayer's own of a renderer), or null for always. */
+    private java.util.function.Predicate<EntityLiving> heldShown;
 
     public RenderIllager(ModelIllager model, String texture) {
         super(model, 0.5F);
@@ -37,7 +39,13 @@ public class RenderIllager extends RenderBiped {
 
     /** The held item shown only while aggressive (the vindicator's). */
     public RenderIllager heldOnlyWhenAggressive() {
-        this.heldOnlyWhenAggressive = true;
+        this.heldShown = e -> e instanceof EntityModMonster && ((EntityModMonster) e).isAggressive();
+        return this;
+    }
+
+    /** The held item shown only while casting (the evoker's). */
+    public RenderIllager heldOnlyWhenCasting() {
+        this.heldShown = e -> e instanceof EntitySpellcasterIllager && ((EntitySpellcasterIllager) e).isCastingSpell();
         return this;
     }
 
@@ -69,8 +77,7 @@ public class RenderIllager extends RenderBiped {
     @Override
     protected void renderEquippedItems(EntityLiving e, float partial) {
         ItemStack held = e.getHeldItem();
-        if (held != null && this.heldOnlyWhenAggressive
-            && !(e instanceof EntityModMonster && ((EntityModMonster) e).isAggressive())) {
+        if (held != null && this.heldShown != null && !this.heldShown.test(e)) {
             e.setCurrentItemOrArmor(0, null);
             try {
                 super.renderEquippedItems(e, partial);

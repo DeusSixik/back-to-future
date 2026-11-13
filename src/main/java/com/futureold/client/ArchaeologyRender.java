@@ -94,7 +94,7 @@ final class ArchaeologyRender {
     }
 
     /** An item in the FIXED context: a block as block.json shows it (half its size), else its sprite turned round. */
-    private static void fixed(ItemStack stack) {
+    static void fixed(ItemStack stack) {
         Minecraft mc = Minecraft.getMinecraft();
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         if (stack.getItem() instanceof ItemBlock && RenderBlocks.renderItemIn3d(

@@ -515,6 +515,11 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(curse);
+        TotemActivation.Events totem = new TotemActivation.Events();
+        MinecraftForge.EVENT_BUS.register(totem);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(totem);
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntitySpectralArrow.class,
             new net.minecraft.client.renderer.entity.RenderArrow() {
@@ -617,6 +622,13 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntityVindicator.class,
             new RenderIllager(new ModelIllager(), "textures/entity/illager/vindicator.png").heldOnlyWhenAggressive());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityEvoker.class,
+            new RenderIllager(new ModelIllager(), "textures/entity/illager/evoker.png").heldOnlyWhenCasting());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityEvokerFangs.class, new RenderEvokerFangs());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityVex.class, new RenderVex());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityRavager.class, new RenderRavager());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry

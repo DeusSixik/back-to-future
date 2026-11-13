@@ -163,6 +163,22 @@
     "chance": 0.2
    }
   ],
+  "futureold.evoker": [
+   {
+    "item": "futureold:totem_of_undying:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   },
+   {
+    "item": "minecraft:emerald:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.5,
+    "player": true,
+    "looting": true
+   }
+  ],
   "futureold.glow_squid": [
    {
     "item": "futureold:material:13",
@@ -391,6 +407,14 @@
     "chance": 0.1,
     "player": true,
     "looting": true
+   }
+  ],
+  "futureold.ravager": [
+   {
+    "item": "minecraft:saddle:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
    }
   ],
   "futureold.salmon": [

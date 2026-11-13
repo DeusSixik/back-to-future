@@ -178,6 +178,9 @@ public final class ModItems {
                 case "ominous_bottle":
                     item = new ItemOminousBottle();
                     break;
+                case "totem_of_undying":
+                    item = new ItemTotem();
+                    break;
                 case "blue_egg":
                     item = new ItemModEgg(com.futureold.entity.TemperatureVariants.COLD);
                     break;

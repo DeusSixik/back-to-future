@@ -881,6 +881,36 @@
    ]
   },
   {
+   "name": "evoker_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "evoker_spawn_egg",
+     "tex": "evoker_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "vex_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "vex_spawn_egg",
+     "tex": "vex_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "ravager_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ravager_spawn_egg",
+     "tex": "ravager_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1557,6 +1587,16 @@
      "meta": 0,
      "id": "crossbow",
      "tex": "crossbow"
+    }
+   ]
+  },
+  {
+   "name": "totem_of_undying",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "totem_of_undying",
+     "tex": "totem_of_undying"
     }
    ]
   },

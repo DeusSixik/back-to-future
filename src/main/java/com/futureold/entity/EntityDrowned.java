@@ -62,7 +62,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * player, by 11% (looting 13%, +2% a level) a copper ingot; its trident or fishing rod by 8.5% (looting +1% a level),
  * its nautilus shell always.
  */
-public class EntityDrowned extends EntityModZombie implements Goals.RangedAttacker {
+public class EntityDrowned extends EntityModZombie implements Goals.RangedAttacker, OffhandMob {
 
     private static final int DATA_SWIMMING = 20;
     private static final int DATA_OFFHAND = 21;
@@ -264,11 +264,13 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
     // ------------------------------------------------------------------ the off hand
 
     /** The off hand's item (a nautilus shell from its spawn), or null. */
+    @Override
     public ItemStack getOffhand() {
         return this.dataWatcher.getWatchableObjectItemStack(DATA_OFFHAND);
     }
 
-    private void setOffhand(ItemStack stack) {
+    @Override
+    public void setOffhand(ItemStack stack) {
         this.dataWatcher.updateObject(DATA_OFFHAND, stack);
     }
 

@@ -27,8 +27,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * fleeing from zombies:
  * <ul>
  * <li>VillagerHostilesSensor (every 20 ticks): the nearest visible mob (within 16, in sight) of the hostiles within
- * their distance - a drowned, a husk, a zombie or zombie villager 8, a vindicator or a zoglin 10, a pillager 15 (the
- * rest of its list are not in the mod);</li>
+ * their distance - a drowned, a husk, a vex, a zombie or zombie villager 8, a vindicator or a zoglin 10, an evoker or
+ * a ravager 12, a pillager 15 (the illusioner, 12, is not in the mod);</li>
  * <li>HurtBySensor: hurt in the last 40 ticks (getLastDamageSource), and by whom;</li>
  * <li>VillagerPanicTrigger: either one sets it panicking, its walk dropped;</li>
  * <li>the panic package at 1.5 times its speed modifier of 0.5: within 6 of the hostile (or of who hurt it) it walks
@@ -61,10 +61,13 @@ public class VillagerPanic extends EntityAIBase {
         if (e instanceof EntityPillager) {
             return 15.0F;
         }
+        if (e instanceof EntityEvoker || e instanceof EntityRavager) {
+            return 12.0F;
+        }
         if (e instanceof EntityZoglin || e instanceof EntityVindicator) {
             return 10.0F;
         }
-        if (e instanceof EntityDrowned || e instanceof EntityHusk
+        if (e instanceof EntityVex || e instanceof EntityDrowned || e instanceof EntityHusk
             || e instanceof EntityZombie && !(e instanceof EntityPigZombie)) {
             return 8.0F;
         }

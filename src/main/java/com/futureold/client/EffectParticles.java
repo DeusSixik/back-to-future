@@ -284,6 +284,28 @@ public final class EffectParticles {
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
                 world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);
                 return true;
+            case com.futureold.item.ItemTotem.TOTEM_EVENT: {
+                // ClientPacketListener's entity event 35: totem particles out of it for 30 ticks, its sound, and the
+                // totem before the eyes of its own player (findTotem: one in a hand, else a new one)
+                Entity e = world.getEntityByID(data);
+                if (e != null) {
+                    Minecraft mc = Minecraft.getMinecraft();
+                    mc.effectRenderer.addEffect(new TotemEmitter(world, e, 30));
+                    world.playSound(
+                        e.posX,
+                        e.boundingBox.minY,
+                        e.posZ,
+                        FutureOld.MOD_ID + ":item.totem.use",
+                        1.0F,
+                        1.0F,
+                        false);
+                    net.minecraft.item.ItemStack totem = e == mc.thePlayer ? findTotem(mc.thePlayer) : null;
+                    if (totem != null) {
+                        TotemActivation.display(totem);
+                    }
+                }
+                return true;
+            }
             case com.futureold.entity.Squids.INK: {
                 net.minecraft.entity.Entity e = world.getEntityByID(data);
                 if (e instanceof net.minecraft.entity.passive.EntitySquid) {
@@ -601,6 +623,167 @@ public final class EffectParticles {
             }
             if (!blend) {
                 GL11.glDisable(GL11.GL_BLEND);
+            }
+        }
+    }
+
+    /** ClientPacketListener.findTotem: a totem in a hand (the main one first), else a new one. */
+    private static net.minecraft.item.ItemStack findTotem(net.minecraft.entity.player.EntityPlayer p) {
+        net.minecraft.item.ItemStack main = p.getHeldItem();
+        if (main != null && main.getItem() instanceof com.futureold.item.ItemTotem) {
+            return main;
+        }
+        net.minecraft.item.ItemStack off = com.grihail.modernposes.api.ModernHands.offhandEnabled()
+            ? com.grihail.modernposes.api.ModernHands.getOffhand(p)
+            : null;
+        if (off != null && off.getItem() instanceof com.futureold.item.ItemTotem) {
+            return off;
+        }
+        return com.futureold.item.ModItems.stack("totem_of_undying", 1);
+    }
+
+    /**
+     * TrackingEmitter: unseen, for its life each tick 16 tries of a point in a ball (those inside it), a quarter of
+     * the entity's size about its middle, a particle out along it (0.2 more up).
+     */
+    private static final class TotemEmitter extends EntityFX {
+
+        private final Entity entity;
+        private int life;
+        private final int lifeTime;
+
+        TotemEmitter(World world, Entity entity, int lifeTime) {
+            super(world, entity.posX, entity.boundingBox.minY + entity.height * 0.5D, entity.posZ, 0.0D, 0.0D, 0.0D);
+            this.entity = entity;
+            this.lifeTime = lifeTime;
+            onUpdate();
+        }
+
+        @Override
+        public void onUpdate() {
+            for (int i = 0; i < 16; i++) {
+                double xa = this.rand.nextFloat() * 2.0F - 1.0F;
+                double ya = this.rand.nextFloat() * 2.0F - 1.0F;
+                double za = this.rand.nextFloat() * 2.0F - 1.0F;
+                if (!(xa * xa + ya * ya + za * za > 1.0D)) {
+                    double x = this.entity.posX + this.entity.width * (xa / 4.0D);
+                    double y = this.entity.boundingBox.minY + this.entity.height * (0.5D + ya / 4.0D);
+                    double z = this.entity.posZ + this.entity.width * (za / 4.0D);
+                    Minecraft.getMinecraft().effectRenderer
+                        .addEffect(new Totem(this.worldObj, x, y, z, xa, ya + 0.2D, za));
+                }
+            }
+            this.life++;
+            if (this.life >= this.lifeTime) {
+                setDead();
+            }
+        }
+
+        @Override
+        public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {}
+    }
+
+    /**
+     * TotemParticle (a SimpleAnimatedParticle): green, one in 4 yellow, three quarters the size, 60-71 ticks, the
+     * glitter sprites by age, gravity 1.25, 0.6 of its speed kept, stopped by the first block it lands on (Particle's
+     * collisions); fading after half its life, full bright.
+     */
+    private static final class Totem extends Own {
+
+        private boolean stoppedByCollision;
+
+        Totem(World world, double x, double y, double z, double xa, double ya, double za) {
+            super(world, x, y, z);
+            this.motionX = xa;
+            this.motionY = ya;
+            this.motionZ = za;
+            this.particleGravity = 1.25F;
+            this.particleScale *= 0.75F;
+            this.particleMaxAge = 60 + this.rand.nextInt(12);
+            if (this.rand.nextInt(4) == 0) {
+                setRBGColorF(
+                    0.6F + this.rand.nextFloat() * 0.2F,
+                    0.6F + this.rand.nextFloat() * 0.3F,
+                    this.rand.nextFloat() * 0.2F);
+            } else {
+                setRBGColorF(
+                    0.1F + this.rand.nextFloat() * 0.2F,
+                    0.4F + this.rand.nextFloat() * 0.3F,
+                    this.rand.nextFloat() * 0.2F);
+            }
+        }
+
+        @Override
+        ResourceLocation texture() {
+            return GLITTER[Math.min(GLITTER.length - 1, this.particleAge * (GLITTER.length - 1) / this.particleMaxAge)];
+        }
+
+        @Override
+        public int getBrightnessForRender(float partial) {
+            return 15 << 20 | 15 << 4;
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            this.motionY -= 0.04D * this.particleGravity;
+            move(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.6D;
+            this.motionY *= 0.6D;
+            this.motionZ *= 0.6D;
+            if (this.onGround) {
+                this.motionX *= 0.7F;
+                this.motionZ *= 0.7F;
+            }
+            if (this.particleAge > this.particleMaxAge / 2) {
+                this.particleAlpha = 1.0F - ((float) this.particleAge - this.particleMaxAge / 2) / this.particleMaxAge;
+            }
+        }
+
+        /** Particle.move: the block boxes it meets (y, then x, then z); once stopped falling it moves no more. */
+        private void move(double xa, double ya, double za) {
+            if (this.stoppedByCollision) {
+                return;
+            }
+            double ox = xa;
+            double oy = ya;
+            double oz = za;
+            if ((xa != 0.0D || ya != 0.0D || za != 0.0D) && xa * xa + ya * ya + za * za < 10000.0D) {
+                java.util.List<?> boxes = this.worldObj
+                    .getCollidingBoundingBoxes(this, this.boundingBox.addCoord(xa, ya, za));
+                for (Object b : boxes) {
+                    ya = ((net.minecraft.util.AxisAlignedBB) b).calculateYOffset(this.boundingBox, ya);
+                }
+                this.boundingBox.offset(0.0D, ya, 0.0D);
+                for (Object b : boxes) {
+                    xa = ((net.minecraft.util.AxisAlignedBB) b).calculateXOffset(this.boundingBox, xa);
+                }
+                this.boundingBox.offset(xa, 0.0D, 0.0D);
+                for (Object b : boxes) {
+                    za = ((net.minecraft.util.AxisAlignedBB) b).calculateZOffset(this.boundingBox, za);
+                }
+                this.boundingBox.offset(0.0D, 0.0D, za);
+            } else {
+                this.boundingBox.offset(xa, ya, za);
+            }
+            this.posX = (this.boundingBox.minX + this.boundingBox.maxX) / 2.0D;
+            this.posY = this.boundingBox.minY;
+            this.posZ = (this.boundingBox.minZ + this.boundingBox.maxZ) / 2.0D;
+            if (Math.abs(oy) >= 1.0E-5F && Math.abs(ya) < 1.0E-5F) {
+                this.stoppedByCollision = true;
+            }
+            this.onGround = oy != ya && oy < 0.0D;
+            if (ox != xa) {
+                this.motionX = 0.0D;
+            }
+            if (oz != za) {
+                this.motionZ = 0.0D;
             }
         }
     }

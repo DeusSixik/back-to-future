@@ -146,6 +146,22 @@ public abstract class MixinEntityLivingBase {
     }
 
     /**
+     * LivingEntity.hurtServer's checkTotemDeathProtection: dying (the last getHealth, before the death or hurt sound),
+     * a totem in a hand saves it - no sound, no death (item/ItemTotem).
+     */
+    @Inject(
+        method = "attackEntityFrom",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;getHealth()F", ordinal = 2),
+        cancellable = true)
+    private void futureold$totem(net.minecraft.util.DamageSource source, float amount,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (self.getHealth() <= 0.0F && com.futureold.item.ItemTotem.checkDeathProtection(self, source)) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    /**
      * LivingEntity.knockback's resistance: it scales the push (1 - resistance, the worn armor's added; none at 1)
      * instead of 1.7.10's chance of none. The push is 1.7.10's.
      */
