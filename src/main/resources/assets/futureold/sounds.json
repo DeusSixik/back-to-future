@@ -10764,6 +10764,133 @@
    "item/goat_horn/call7"
   ]
  },
+ "entity.chicken.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/chicken/say1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/chicken/say2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/chicken/say3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.chicken.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/hurt1",
+   "mob/chicken/hurt2"
+  ]
+ },
+ "entity.chicken.death": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/hurt1",
+   "mob/chicken/hurt2"
+  ]
+ },
+ "entity.chicken_picky.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/picky/ambient1",
+   "mob/chicken/picky/ambient2",
+   "mob/chicken/picky/ambient3",
+   "mob/chicken/picky/ambient4",
+   "mob/chicken/picky/ambient5",
+   "mob/chicken/picky/ambient6",
+   "mob/chicken/picky/ambient7",
+   "mob/chicken/picky/ambient8"
+  ]
+ },
+ "entity.chicken_picky.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/picky/hurt1",
+   "mob/chicken/picky/hurt2",
+   "mob/chicken/picky/hurt3"
+  ]
+ },
+ "entity.chicken_picky.death": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/picky/death"
+  ]
+ },
+ "entity.baby_chicken.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/chicken/baby_chicken/ambient1",
+    "pitch": 0.75,
+    "weight": 3
+   },
+   {
+    "name": "mob/chicken/baby_chicken/ambient2",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_chicken.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/chicken/baby_chicken/hurt1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/chicken/baby_chicken/hurt2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/chicken/baby_chicken/hurt3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/chicken/baby_chicken/hurt4",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_chicken.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/chicken/baby_chicken/death",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.chicken.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/chicken/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "mob/chicken/step2",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.baby_chicken.step": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/baby_chicken/step"
+  ]
+ },
+ "entity.chicken.egg": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/plop"
+  ]
+ },
  "entity.bee.loop": {
   "category": "player",
   "sounds": [

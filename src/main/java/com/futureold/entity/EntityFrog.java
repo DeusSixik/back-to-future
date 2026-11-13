@@ -28,7 +28,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import com.futureold.FutureOld;
@@ -697,35 +696,9 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         this.dataWatcher.updateObject(DATA_VARIANT_ID, variant);
     }
 
-    /**
-     * The frog_variant spawn conditions: warm in spawns_warm_variant_frogs, cold in spawns_cold_variant_frogs
-     * (vanilla's
-     * biomes by id; other mods' by their type: snowy or the End cold; jungles, savannas, the Nether, mesas, deserts
-     * warm), else temperate.
-     */
+    /** The frog_variant spawn conditions: spawns_warm/cold_variant_frogs (TemperatureVariants). */
     private static int variantOf(BiomeGenBase biome) {
-        if (vanilla(biome)) {
-            if (data().warm.contains(biome.biomeID)) {
-                return WARM;
-            }
-            return data().cold.contains(biome.biomeID) ? COLD : TEMPERATE;
-        }
-        if (biome == null) {
-            return TEMPERATE;
-        }
-        if (BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.JUNGLE)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SAVANNA)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.NETHER)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.MESA)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.HOT)
-                && BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SANDY)) {
-            return WARM;
-        }
-        if (BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SNOWY)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.END)) {
-            return COLD;
-        }
-        return TEMPERATE;
+        return TemperatureVariants.of(biome, data().warm, data().cold);
     }
 
     /** AgeableMobGroupData: how many of the group spawned. */

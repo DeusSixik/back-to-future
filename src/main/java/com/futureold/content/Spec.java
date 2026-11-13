@@ -155,6 +155,8 @@ public final class Spec {
         public Map<String, String> key;
         public String result;
         public int count = 1;
+        /** In place of vanilla's recipe of the result (26.3's of it takes the mod's things too). */
+        public boolean replaces;
     }
 
     public static final class Shapeless {
@@ -162,6 +164,8 @@ public final class Spec {
         public List<String> ingredients;
         public String result;
         public int count = 1;
+        /** In place of vanilla's recipe of the result (26.3's of it takes the mod's things too). */
+        public boolean replaces;
         /** A suspicious stew's effects (26.3's suspicious_stew_effects component of the result). */
         public List<StewEffect> effects;
     }

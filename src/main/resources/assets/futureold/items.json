@@ -1531,6 +1531,26 @@
    ]
   },
   {
+   "name": "brown_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brown_egg",
+     "tex": "brown_egg"
+    }
+   ]
+  },
+  {
+   "name": "blue_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "blue_egg",
+     "tex": "blue_egg"
+    }
+   ]
+  },
+  {
    "name": "rabbit",
    "variants": [
     {

@@ -1,5 +1,6 @@
 package com.futureold.mixins.early;
 
+import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -18,6 +19,16 @@ import com.futureold.entity.AgeLock;
  */
 @Mixin(EntityAgeable.class)
 public abstract class MixinEntityAgeable implements AgeLock.Lockable {
+
+    /** A chicken's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens). */
+    @Inject(method = "setScaleForAge", at = @At("HEAD"), cancellable = true)
+    private void futureold$chickenSize(boolean child, CallbackInfo ci) {
+        if ((Object) this instanceof EntityChicken) {
+            com.futureold.entity.Chickens.resize((EntityChicken) (Object) this, child);
+            ci.cancel();
+        }
+    }
+
 
     @Unique
     private boolean futureold$ageLocked;

@@ -231,6 +231,11 @@
    "futureold:cube_9:1",
    "futureold:cube_9:10"
   ],
+  "futureold:eggs": [
+   "minecraft:egg:0",
+   "futureold:blue_egg:0",
+   "futureold:brown_egg:0"
+  ],
   "futureold:coals": [
    "minecraft:coal:0",
    "minecraft:coal:1"
@@ -2522,6 +2527,22 @@
    },
    "result": "futureold:bundle:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "AAA",
+    "BEB",
+    "CCC"
+   ],
+   "key": {
+    "A": "minecraft:milk_bucket:0",
+    "B": "minecraft:sugar:0",
+    "C": "minecraft:wheat:0",
+    "E": "ore:futureold:eggs"
+   },
+   "result": "minecraft:cake:0",
+   "count": 1,
+   "replaces": true
   },
   {
    "pattern": [
@@ -9769,6 +9790,16 @@
    ],
    "result": "futureold:cube_37:3",
    "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:pumpkin:0",
+    "minecraft:sugar:0",
+    "ore:futureold:eggs"
+   ],
+   "result": "minecraft:pumpkin_pie:0",
+   "count": 1,
+   "replaces": true
   },
   {
    "ingredients": [

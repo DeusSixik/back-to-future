@@ -18,6 +18,8 @@
     "early.MixinItemBow",
     "early.MixinBlockJukebox",
     "early.MixinEntityWolf",
+    "early.MixinEntityChicken",
+    "early.MixinEntityEgg",
     "early.MixinEntityEnderPearl",
     "early.MixinItemEnderPearl",
     "early.MixinEntityEnderCrystal",

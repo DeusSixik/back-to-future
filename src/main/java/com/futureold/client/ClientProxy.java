@@ -627,6 +627,11 @@ public class ClientProxy extends CommonProxy {
             });
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.item.EntityEnderCrystal.class, new RenderEndCrystal());
+        // 1.7.10's chicken with 26.3's variants and models, its egg of the variant's sprite (entity/Chickens)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityChicken.class, new RenderChicken());
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.projectile.EntityEgg.class, new RenderEgg());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityShulkerBullet.class, new RenderShulkerBullet());
         RenderingRegistry.registerEntityRenderingHandler(

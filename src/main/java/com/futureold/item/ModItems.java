@@ -166,6 +166,12 @@ public final class ModItems {
                 case "elytra":
                     item = new ItemElytra();
                     break;
+                case "brown_egg":
+                    item = new ItemModEgg(com.futureold.entity.TemperatureVariants.WARM);
+                    break;
+                case "blue_egg":
+                    item = new ItemModEgg(com.futureold.entity.TemperatureVariants.COLD);
+                    break;
                 case "dragon_breath":
                     item = new Item() {
 

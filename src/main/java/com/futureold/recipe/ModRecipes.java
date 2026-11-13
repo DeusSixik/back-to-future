@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.RecipeSorter.Category;
@@ -34,6 +38,16 @@ public final class ModRecipes {
                 if (stack != null) {
                     OreDictionary.registerOre(e.getKey(), stack);
                 }
+            }
+        }
+        for (Spec.Shaped r : spec.shaped) {
+            if (r.replaces) {
+                removeVanilla(Refs.stack(r.result, 1));
+            }
+        }
+        for (Spec.Shapeless r : spec.shapeless) {
+            if (r.replaces) {
+                removeVanilla(Refs.stack(r.result, 1));
             }
         }
         int skipped = 0;
@@ -117,6 +131,28 @@ public final class ModRecipes {
         }
         if (skipped > 0) {
             FutureOld.LOGGER.warn("{} recipes name items the game does not have", skipped);
+        }
+    }
+
+    /**
+     * Removes 1.7.10's own crafting recipes of a result that a recipe of recipes.json makes instead (the cake and the
+     * pumpkin pie of any egg, 26.3's #eggs); other mods' recipes of it stay.
+     */
+    @SuppressWarnings("unchecked")
+    private static void removeVanilla(ItemStack result) {
+        if (result == null) {
+            return;
+        }
+        for (java.util.Iterator<IRecipe> it = CraftingManager.getInstance()
+            .getRecipeList()
+            .iterator(); it.hasNext();) {
+            IRecipe r = it.next();
+            ItemStack out = r.getRecipeOutput();
+            if ((r.getClass() == ShapedRecipes.class || r.getClass() == ShapelessRecipes.class) && out != null
+                && out.getItem() == result.getItem()
+                && out.getItemDamage() == result.getItemDamage()) {
+                it.remove();
+            }
         }
     }
 

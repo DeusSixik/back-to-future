@@ -194,6 +194,16 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                 EntitySkeleton wither = (EntitySkeleton) create(name, world);
                 wither.setSkeletonType(1);
                 list.add(mob(name, wither, kindName("wither_skeleton"), ours, loot));
+            } else if (entity instanceof net.minecraft.entity.passive.EntityChicken) {
+                // 26.3's variants (entity/Chickens): the warm and the cold one, their looks and eggs
+                String[] kinds = { "warm_chicken", "cold_chicken" };
+                for (int v = 1; v <= kinds.length; v++) {
+                    net.minecraft.entity.passive.EntityChicken chicken = (net.minecraft.entity.passive.EntityChicken) create(
+                        name,
+                        world);
+                    com.futureold.entity.Chickens.setVariant(chicken, v);
+                    list.add(mob(name, chicken, kindName(kinds[v - 1]), ours, loot));
+                }
             } else if (entity instanceof EntityHorse) {
                 String[] kinds = { "donkey", "mule", "zombie_horse", "skeleton_horse" };
                 for (int t = 1; t <= kinds.length; t++) {
@@ -611,6 +621,14 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                 horns[i] = com.futureold.item.ItemGoatHorn.create(i);
             }
             m.special(oneOf(horns).when("goat_horn"));
+        }
+        if (e instanceof net.minecraft.entity.passive.EntityChicken) {
+            // not of its death: the egg of its variant an adult lays (gameplay/chicken_lay)
+            m.special(
+                new Drop(
+                    com.futureold.entity.Chickens
+                        .egg(com.futureold.entity.Chickens.variant((net.minecraft.entity.passive.EntityChicken) e)))
+                            .when("chicken_lay"));
         }
         if (e instanceof com.futureold.entity.EntityArmadillo) {
             // not of its death: an adult's shed scute (gameplay/armadillo_shed) and the one brushed off (brush/armadillo)

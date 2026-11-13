@@ -25,6 +25,16 @@ import com.futureold.entity.Levitation;
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
+    /** EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens). */
+    @Inject(method = "getEyeHeight", at = @At("HEAD"), cancellable = true)
+    private void futureold$eyeHeight(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
+        if ((Object) this instanceof net.minecraft.entity.passive.EntityChicken) {
+            cir.setReturnValue(
+                com.futureold.entity.Chickens.eyeHeight((net.minecraft.entity.passive.EntityChicken) (Object) this));
+        }
+    }
+
+
     /**
      * Getting off a boat: AbstractBoat.getDismountLocationForPassenger (beside it, not on it); off a happy ghast, on
      * its top (from any of its places); off a camel, beside it (AbstractHorse's).
