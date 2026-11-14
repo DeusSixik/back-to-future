@@ -981,6 +981,16 @@
    ]
   },
   {
+   "name": "polar_bear_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "polar_bear_spawn_egg",
+     "tex": "polar_bear_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

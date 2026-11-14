@@ -88,6 +88,7 @@
  "freeze_immune_entity_types": [
   "SnowMan",
   "WitherBoss",
+  "futureold.polar_bear",
   "futureold.stray"
  ],
  "illager_friends": [

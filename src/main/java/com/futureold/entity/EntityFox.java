@@ -60,8 +60,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * first's variant, the third on are babies; one in 5 spawns with something in its mouth (an emerald 5%, an egg 15%, a
  * rabbit's foot or hide 20%, wheat, leather 20% each, a feather the rest). Its goals: floating, climbing out of powder
  * snow (it walks on it), lying face down after a pounce into snow, panic at 2.2 (not defending), breeding (the babies
- * trust the players who bred their parents), fleeing players (not sneaking, not trusted) within 16 and wild wolves
- * within 8, stalking chickens and rabbits (crouching within 6 to pounce, its path clear), seeking shelter (by day under
+ * trust the players who bred their parents), fleeing players (not sneaking, not trusted) within 16, wild wolves and
+ * polar bears within 8, stalking chickens and rabbits (crouching within 6 to pounce, its path clear), seeking shelter (by day under
  * the sky, not in a village; at once in a thunderstorm), the bite at 1.2, sleeping by day under cover with no one about
  * (alertable: monsters, chickens, rabbits, untamed tamables, players not sneaking nor trusted within 12), following
  * adults, strolling through villages at night, eating sweet and glow berries (mob griefing), leaping, strolling,
@@ -179,7 +179,9 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
                 1.6D,
                 1.4D,
                 e -> !((EntityWolf) e).isTamed() && !isDefending()));
-        // the polar bear's AvoidEntityGoal: 1.7.10 has none
+        this.ai.goalSelector.addGoal(
+            4,
+            new Goals.AvoidEntity(this.ai, EntityPolarBear.class, 8.0F, 1.6D, 1.4D, e -> !isDefending()));
         this.ai.goalSelector.addGoal(5, new StalkPreyGoal());
         this.ai.goalSelector.addGoal(6, new FoxPounceGoal());
         this.ai.goalSelector.addGoal(6, new SeekShelterGoal(1.25D));

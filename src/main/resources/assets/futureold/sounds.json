@@ -16490,6 +16490,62 @@
    "mob/endermen/portal2"
   ]
  },
+ "entity.polar_bear.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear/idle1",
+   "mob/polarbear/idle2",
+   "mob/polarbear/idle3",
+   "mob/polarbear/idle4"
+  ]
+ },
+ "entity.polar_bear.ambient_baby": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear_baby/idle1",
+   "mob/polarbear_baby/idle2",
+   "mob/polarbear_baby/idle3",
+   "mob/polarbear_baby/idle4"
+  ]
+ },
+ "entity.polar_bear.death": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear/death1",
+   "mob/polarbear/death2",
+   "mob/polarbear/death3"
+  ]
+ },
+ "entity.polar_bear.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear/hurt1",
+   "mob/polarbear/hurt2",
+   "mob/polarbear/hurt3",
+   "mob/polarbear/hurt4"
+  ]
+ },
+ "entity.polar_bear.step": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear/step1",
+   "mob/polarbear/step2",
+   "mob/polarbear/step3",
+   "mob/polarbear/step4"
+  ]
+ },
+ "entity.polar_bear.warning": {
+  "category": "player",
+  "sounds": [
+   "mob/polarbear/warning1",
+   "mob/polarbear/warning2",
+   "mob/polarbear/warning3",
+   {
+    "name": "mob/polarbear/warning3",
+    "pitch": 0.9
+   }
+  ]
+ },
  "entity.goat.ambient": {
   "category": "player",
   "sounds": [

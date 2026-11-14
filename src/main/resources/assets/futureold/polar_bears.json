@@ -1,0 +1,12 @@
+{
+ "spawnable_on": [
+  "minecraft:grass:0"
+ ],
+ "spawnable_on_alternate": [
+  "minecraft:ice:0"
+ ],
+ "alternate_biomes": [
+  10,
+  138
+ ]
+}

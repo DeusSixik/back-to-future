@@ -309,9 +309,14 @@ public final class Goals {
             this.ticksUntilNextAttack = adjustedTickDelay(20);
         }
 
+        /** isTimeToAttack: the wait over. */
+        protected boolean isTimeToAttack() {
+            return this.ticksUntilNextAttack <= 0;
+        }
+
         /** canPerformAttack: its time come, in reach and in sight. */
         protected boolean canPerformAttack(EntityLivingBase target) {
-            return this.ticksUntilNextAttack <= 0 && isWithinMeleeAttackRange(this.mob, target)
+            return isTimeToAttack() && isWithinMeleeAttackRange(this.mob, target)
                 && this.mob.getEntitySenses()
                     .canSee(target);
         }

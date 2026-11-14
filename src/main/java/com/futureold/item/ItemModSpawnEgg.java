@@ -55,6 +55,10 @@ public class ItemModSpawnEgg extends Item {
                 this.entity = com.futureold.FutureOld.MOD_ID + ".fox";
                 this.type = 0;
                 break;
+            case "polar_bear":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".polar_bear";
+                this.type = 0;
+                break;
             case "frog":
                 this.entity = com.futureold.FutureOld.MOD_ID + ".frog";
                 this.type = 0;

@@ -196,10 +196,12 @@ public class FutureOld {
         com.futureold.entity.EntityTurtle.register(this);
         com.futureold.entity.EntityStrider.register(this);
         com.futureold.entity.EntityFox.register(this);
+        com.futureold.entity.EntityPolarBear.register(this);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.PortalPassengers());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.TurtlePredators());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.NeutralMob.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaConversions());
         com.futureold.entity.WindCharges windCharges = new com.futureold.entity.WindCharges();
