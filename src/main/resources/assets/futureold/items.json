@@ -1011,6 +1011,16 @@
    ]
   },
   {
+   "name": "sulfur_cube_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sulfur_cube_spawn_egg",
+     "tex": "sulfur_cube_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -1717,6 +1727,16 @@
      "meta": 0,
      "id": "warped_fungus_on_a_stick",
      "tex": "warped_fungus_on_a_stick"
+    }
+   ]
+  },
+  {
+   "name": "sulfur_cube_bucket",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "sulfur_cube_bucket",
+     "tex": "sulfur_cube_bucket"
     }
    ]
   },

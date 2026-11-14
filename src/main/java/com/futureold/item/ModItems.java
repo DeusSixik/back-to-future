@@ -240,6 +240,10 @@ public final class ModItems {
                     if (item != null) {
                         break;
                     }
+                    if (spec.name.equals("sulfur_cube_bucket")) {
+                        item = new ItemSulfurCubeBucket();
+                        break;
+                    }
                     if (spec.name.equals("suspicious_stew")) {
                         item = new ItemSuspiciousStew();
                         break;

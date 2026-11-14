@@ -699,7 +699,8 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         if (isSaddled() && first instanceof EntityPlayer) {
             return (EntityPlayer) first;
         }
-        if (first instanceof EntityLiving && !(first instanceof EntitySlime)) {
+        // non_controlling_rider: slimes, magma cubes, sulfur cubes
+        if (first instanceof EntityLiving && !(first instanceof EntitySlime) && !(first instanceof EntitySulfurCube)) {
             return (EntityLiving) first;
         }
         return null;

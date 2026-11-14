@@ -220,7 +220,9 @@ public class BlockPowderSnow extends Block {
      */
     static boolean canFreeze(EntityLivingBase e) {
         if (com.futureold.entity.EntityTags.is(e, "freeze_immune_entity_types")
-            || com.futureold.entity.VanillaConversions.cannotFreeze(e)) {
+            || com.futureold.entity.VanillaConversions.cannotFreeze(e)
+            || e instanceof com.futureold.entity.EntitySulfurCube
+                && ((com.futureold.entity.EntitySulfurCube) e).hasBodyItem()) {
             return false;
         }
         if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.disableDamage) {

@@ -60,7 +60,8 @@ public final class Shields {
             "lava",
             "lightningBolt",
             "sweetBerryBush",
-            "dryOut"));
+            "dryOut",
+            com.futureold.entity.SulfurCubes.HOT));
 
     /** Tick of the world the shield is down until, per player (each side its own). */
     private static final Map<EntityPlayer, Long> COOLDOWN = new WeakHashMap<>();

@@ -11,4 +11,7 @@ public interface Stuck {
 
     /** Sets the vertical motion once this move is done (it would zero it, having hit the block). */
     void futureold$bounce(double motionY);
+
+    /** Whether this move is scaled by a block holding it (its motion dropped at its start). */
+    boolean futureold$isStuck();
 }

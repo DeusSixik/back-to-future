@@ -74,6 +74,12 @@ public final class ShearsDispensing extends BehaviorDefaultDispenseItem {
             if (!e.isEntityAlive()) {
                 continue;
             }
+            if (e instanceof EntitySulfurCube && ((EntitySulfurCube) e).readyForShearing()) {
+                // SulfurCube.shear: its block out
+                ((EntitySulfurCube) e).shear();
+                Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 6, null);
+                return true;
+            }
             if (e instanceof EntityCopperGolem && ((EntityCopperGolem) e).readyForShearing()) {
                 ((EntityCopperGolem) e).shear();
                 Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 6, null);

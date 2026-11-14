@@ -85,7 +85,7 @@ public class EntityPufferfish extends EntityModFish {
         }
         return !(e instanceof EntityModFish || e instanceof EntitySquid || e instanceof EntityTadpole
             || e instanceof EntityDolphin || e instanceof EntityModNautilus || e instanceof EntityGuardian
-            || e instanceof EntityTurtle);
+            || e instanceof EntityTurtle || e instanceof EntitySulfurCube);
     }
 
     @SuppressWarnings("unchecked")

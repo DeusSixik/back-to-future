@@ -709,7 +709,7 @@ public class EntityStrider extends EntityModAnimal {
             return (EntityPlayer) first;
         }
         if (first instanceof EntityLiving && first instanceof com.futureold.entity.ai.AiMob
-            && !(first instanceof EntitySlime)) {
+            && !(first instanceof EntitySlime) && !(first instanceof EntitySulfurCube)) {
             return (EntityLiving) first;
         }
         return null;

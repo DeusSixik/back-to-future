@@ -748,6 +748,19 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             slime.chance = 1.0D / 700.0D;
             m.special(slime.when("panda_sneeze"));
         }
+        if (e instanceof com.futureold.entity.EntitySulfurCube) {
+            // the block an adult absorbed (sulfur_cube_swallowable), always dropped (setItemSlotAndDropWhenKilled)
+            List<ItemStack> blocks = new ArrayList<>();
+            for (String ref : com.futureold.entity.SulfurCubes.data().swallowable) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    blocks.add(s);
+                }
+            }
+            if (!blocks.isEmpty()) {
+                m.special(oneOf(blocks.toArray(new ItemStack[0])).when("sulfur_cube_block"));
+            }
+        }
         if (e instanceof com.futureold.entity.EntityTurtle) {
             // not of its death: a baby's scute when it grows up (gameplay/turtle_grow), the eggs a bred pair lays
             for (String ref : com.futureold.entity.EntityTurtle.data().grow) {

@@ -275,7 +275,7 @@ public final class Spears {
     // ------------------------------------------------------------------ shared
 
     /** Its movement of the last tick, blocks (Entity.getKnownMovement). */
-    private static Vec3 movement(Entity e) {
+    static Vec3 movement(Entity e) {
         Entity root = e;
         if (!(e instanceof EntityPlayer)) {
             while (root.ridingEntity != null) {

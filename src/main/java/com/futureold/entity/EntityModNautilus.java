@@ -555,6 +555,7 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         }
         return this.riddenByEntity instanceof net.minecraft.entity.EntityLiving
             && !(this.riddenByEntity instanceof net.minecraft.entity.monster.EntitySlime)
+            && !(this.riddenByEntity instanceof EntitySulfurCube)
                 ? (EntityLivingBase) this.riddenByEntity
                 : null;
     }

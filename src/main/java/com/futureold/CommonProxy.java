@@ -99,6 +99,9 @@ public class CommonProxy {
     /** A soul or copper torch's flame, of its sprite (client). */
     public void torchFlame(World world, double x, double y, double z, IIcon icon) {}
 
+    /** ParticleTypes.SULFUR_CUBE_GOO (client). */
+    public void sulfurCubeGoo(World world, double x, double y, double z) {}
+
     /** A vibration on its way from a place to a sculk sensor over some ticks: sent to the clients near (server). */
     public void vibrationTo(World world, double fx, double fy, double fz, double tx, double ty, double tz, int ticks) {
         com.futureold.network.SignNet.sendVibration(world, fx, fy, fz, tx, ty, tz, ticks);

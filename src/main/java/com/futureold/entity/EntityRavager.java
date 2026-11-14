@@ -117,10 +117,12 @@ public class EntityRavager extends EntityModRaider {
         return false;
     }
 
-    /** Mob.getControllingPassenger: a mob first on it. */
+    /** Mob.getControllingPassenger: a mob first on it, but of non_controlling_rider (slimes, sulfur cubes). */
     @Override
     public EntityLivingBase getControllingPassenger() {
-        return this.riddenByEntity instanceof EntityLiving ? (EntityLivingBase) this.riddenByEntity : null;
+        return this.riddenByEntity instanceof EntityLiving
+            && !(this.riddenByEntity instanceof net.minecraft.entity.monster.EntitySlime)
+            && !(this.riddenByEntity instanceof EntitySulfurCube) ? (EntityLivingBase) this.riddenByEntity : null;
     }
 
     /** updateControlFlags: its goals are free without a mob on it, or with a raider. */

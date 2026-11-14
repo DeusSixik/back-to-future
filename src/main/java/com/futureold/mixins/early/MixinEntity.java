@@ -98,6 +98,11 @@ public abstract class MixinEntity implements Stuck {
     }
 
     @Override
+    public boolean futureold$isStuck() {
+        return this.futureold$active;
+    }
+
+    @Override
     public void futureold$stick(double x, double y, double z) {
         this.futureold$pending = true;
         this.futureold$next[0] = x;

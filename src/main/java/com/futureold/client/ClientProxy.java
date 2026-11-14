@@ -419,6 +419,25 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
+    /**
+     * BreakingItemParticle.SulfurCubeProvider: an item particle (1.7.10's breaking one: gravity 1, half size, a bit of
+     * the sprite) of the sulfur_cube_goo sprite (an item icon, item/ItemSulfurCubeBucket's).
+     */
+    @Override
+    public void sulfurCubeGoo(World world, double x, double y, double z) {
+        if (com.futureold.item.ItemSulfurCubeBucket.goo == null) {
+            return;
+        }
+        net.minecraft.client.particle.EntityBreakingFX fx = new net.minecraft.client.particle.EntityBreakingFX(
+            world,
+            x,
+            y,
+            z,
+            net.minecraft.init.Items.slime_ball);
+        fx.setParticleIcon(com.futureold.item.ItemSulfurCubeBucket.goo);
+        Minecraft.getMinecraft().effectRenderer.addEffect(fx);
+    }
+
     @Override
     public void torchFlame(World world, double x, double y, double z, IIcon icon) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new TorchFlame(world, x, y, z, icon));
@@ -667,6 +686,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPolarBear.class, new RenderPolarBear());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityParrot.class, new RenderParrot());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPanda.class, new RenderPanda());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntitySulfurCube.class, new RenderSulfurCube());
         MinecraftForge.EVENT_BUS.register(new RenderParrot.Shoulders());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());

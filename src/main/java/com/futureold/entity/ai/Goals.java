@@ -1061,6 +1061,7 @@ public final class Goals {
             "cactus",
             "freeze",
             "hotFloor",
+            com.futureold.entity.SulfurCubes.HOT,
             "inFire",
             "lava",
             "onFire",
@@ -1086,7 +1087,8 @@ public final class Goals {
      * fire, lava, burning (1.7.10's lightning burns: inFire).
      */
     private static final java.util.Set<String> PANIC_ENVIRONMENTAL_CAUSES = new java.util.HashSet<>(
-        java.util.Arrays.asList("cactus", "freeze", "hotFloor", "inFire", "lava", "onFire"));
+        java.util.Arrays
+            .asList("cactus", "freeze", "hotFloor", com.futureold.entity.SulfurCubes.HOT, "inFire", "lava", "onFire"));
 
     public static boolean isPanicEnvironmentalCause(DamageSource source) {
         return PANIC_ENVIRONMENTAL_CAUSES.contains(source.getDamageType());
