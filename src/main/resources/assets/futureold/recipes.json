@@ -4619,6 +4619,19 @@
   },
   {
    "pattern": [
+    "SSS",
+    " B ",
+    " S "
+   ],
+   "key": {
+    "B": "minecraft:bookshelf:0",
+    "S": "ore:slabWood"
+   },
+   "result": "futureold:lectern:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "###",
     "###",
     " | "

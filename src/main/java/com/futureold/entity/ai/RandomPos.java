@@ -212,6 +212,35 @@ public final class RandomPos {
         });
     }
 
+    /** LandRandomPos.getPos(mob, h, v, positionWeight): the best of 10 such cells by the weight. */
+    public static Vec3 landPos(AiMob owner, int horizontalDist, int verticalDist,
+        java.util.function.ToDoubleFunction<int[]> weight) {
+        EntityCreature mob = owner.ai().mob;
+        boolean restrict = mobRestricted(mob, horizontalDist);
+        double bestWeight = Double.NEGATIVE_INFINITY;
+        int[] bestPos = null;
+        for (int i = 0; i < 10; i++) {
+            int[] pos = landTowardDirection(
+                owner,
+                horizontalDist,
+                restrict,
+                generateRandomDirection(mob.getRNG(), horizontalDist, verticalDist));
+            if (pos == null) {
+                continue;
+            }
+            pos = moveUpOutOfSolid(mob.worldObj, pos, Height.maxY(mob.worldObj));
+            if (isWater(mob.worldObj, pos) || hasMalus(owner, pos)) {
+                continue;
+            }
+            double w = weight.applyAsDouble(pos);
+            if (w > bestWeight) {
+                bestWeight = w;
+                bestPos = pos;
+            }
+        }
+        return bestPos == null ? null : Vec3.createVectorHelper(bestPos[0] + 0.5D, bestPos[1], bestPos[2] + 0.5D);
+    }
+
     /**
      * LandRandomPos.getPosAway: such a cell away from a place (within 90 degrees of straight away; a random way when
      * it stands right there).

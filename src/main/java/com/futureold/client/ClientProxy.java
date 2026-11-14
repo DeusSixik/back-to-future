@@ -167,6 +167,9 @@ public class ClientProxy extends CommonProxy {
                 player.inventory,
                 (com.futureold.block.BlockModFurnace.Tile) world.getTileEntity(x, y, z));
         }
+        if (id == com.futureold.block.BlockLectern.GUI) {
+            return new LecternGui(player);
+        }
         if (id == com.futureold.block.BlockStonecutter.GUI) {
             return new WorkstationGuis.Cutter(player.inventory, world, x, y, z);
         }
@@ -191,6 +194,17 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object llamaGui(net.minecraft.entity.player.EntityPlayer player, com.futureold.entity.EntityLlama llama) {
         return new LlamaGui(player.inventory, llama);
+    }
+
+    @Override
+    public Object merchantGui(net.minecraft.entity.player.EntityPlayer player, net.minecraft.entity.Entity merchant) {
+        return MerchantGui.open(player, merchant);
+    }
+
+    @Override
+    public void merchantOffers(com.futureold.network.SignNet.MerchantOffersMsg msg) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> MerchantGui.offers(msg));
     }
 
     @Override
@@ -635,6 +649,13 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityCopperGolem.class, new RenderCopperGolem());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityAllay.class, new RenderAllay());
+        RenderingRegistry.registerEntityRenderingHandler(
+            net.minecraft.entity.passive.EntityVillager.class,
+            new RenderVillager26());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityWanderingTrader.class, new RenderVillager26());
+        RenderingRegistry
+            .registerEntityRenderingHandler(com.futureold.entity.EntityZombieVillager.class, new RenderZombieVillager());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityTurtle.class, new RenderTurtle());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityStrider.class, new RenderStrider());
         RenderingRegistry
@@ -701,6 +722,7 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockDecoratedPot.Tile.class, new ArchaeologyRender.Pot());
         ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockBell.Tile.class, new BellRender());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockLectern.Tile.class, new LecternRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
             net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
             new ArchaeologyRender.PotItem());

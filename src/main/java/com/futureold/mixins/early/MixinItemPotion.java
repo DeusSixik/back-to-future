@@ -14,7 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.FutureOld;
 import com.futureold.entity.Potions;
 
-/** SplashPotionItem.use: its throw sound, thrown as 26.3 throws it (Potions.shoot). */
+/**
+ * SplashPotionItem.use: its throw sound, thrown as 26.3 throws it (Potions.shoot). A potion 1.7.10's bits cannot hold is
+ * named by its potion (item/ModPotions).
+ */
 @Mixin(ItemPotion.class)
 public abstract class MixinItemPotion {
 
@@ -38,5 +41,13 @@ public abstract class MixinItemPotion {
             stack.stackSize--;
         }
         cir.setReturnValue(stack);
+    }
+
+    @Inject(method = "getItemStackDisplayName", at = @At("HEAD"), cancellable = true)
+    private void futureold$name(ItemStack stack, CallbackInfoReturnable<String> cir) {
+        String name = com.futureold.item.ModPotions.customName(stack);
+        if (name != null) {
+            cir.setReturnValue(name);
+        }
     }
 }

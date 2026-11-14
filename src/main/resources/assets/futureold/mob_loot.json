@@ -559,6 +559,40 @@
     "player": true,
     "looting": true
    }
+  ],
+  "futureold.zombie_villager": [
+   {
+    "item": "minecraft:rotten_flesh:0",
+    "min": 1,
+    "max": 2,
+    "chance": 0.666667,
+    "looting": true
+   },
+   {
+    "item": "minecraft:iron_ingot:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:carrot:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true
+   },
+   {
+    "item": "minecraft:potato:0",
+    "min": 1,
+    "max": 1,
+    "chance": 0.008333,
+    "player": true,
+    "looting": true,
+    "cooked": "minecraft:baked_potato:0"
+   }
   ]
  },
  "added": {

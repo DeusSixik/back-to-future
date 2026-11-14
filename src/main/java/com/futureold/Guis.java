@@ -16,7 +16,7 @@ import cpw.mods.fml.common.network.IGuiHandler;
 /**
  * The mod's containers with a GUI of their own: the shulker box, the smoker and blast furnace (vanilla's furnace
  * screen), the stonecutter, the grindstone, the loom and the smithing table (their screens are the client proxy's),
- * and a llama's and a nautilus's inventory (its entity id for x).
+ * a llama's and a nautilus's inventory, a merchant's trades (its entity id for x).
  */
 public final class Guis implements IGuiHandler {
 
@@ -42,12 +42,23 @@ public final class Guis implements IGuiHandler {
                 ? new com.futureold.entity.ContainerCamel(player.inventory, (com.futureold.entity.EntityCamel) e)
                 : null;
         }
+        if (id == com.futureold.entity.Villagers.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e instanceof com.futureold.trade.Merchant
+                ? new com.futureold.trade.ContainerMerchant(player.inventory, (com.futureold.trade.Merchant) e)
+                : null;
+        }
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {
             return new BlockShulkerBox.ContainerBox(player.inventory, (BlockShulkerBox.Tile) te);
         }
         if (id == BlockModFurnace.GUI && te instanceof BlockModFurnace.Tile) {
             return new ContainerFurnace(player.inventory, (BlockModFurnace.Tile) te);
+        }
+        if (id == com.futureold.block.BlockLectern.GUI && te instanceof com.futureold.block.BlockLectern.Tile) {
+            return new com.futureold.block.BlockLectern.ContainerLectern(
+                player.inventory,
+                (com.futureold.block.BlockLectern.Tile) te);
         }
         if (id == BlockStonecutter.GUI) {
             return new BlockStonecutter.ContainerCutter(player.inventory, world, x, y, z);
@@ -88,6 +99,10 @@ public final class Guis implements IGuiHandler {
             return e instanceof com.futureold.entity.EntityCamel
                 ? FutureOld.proxy.camelGui(player, (com.futureold.entity.EntityCamel) e)
                 : null;
+        }
+        if (id == com.futureold.entity.Villagers.GUI) {
+            net.minecraft.entity.Entity e = world.getEntityByID(x);
+            return e == null ? null : FutureOld.proxy.merchantGui(player, e);
         }
         TileEntity te = world.getTileEntity(x, y, z);
         if (id == BlockShulkerBox.GUI && te instanceof BlockShulkerBox.Tile) {

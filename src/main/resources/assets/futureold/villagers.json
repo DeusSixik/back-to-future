@@ -1,0 +1,514 @@
+{
+ "hats": {
+  "villager/type/desert": "full",
+  "villager/type/snow": "full",
+  "villager/profession/butcher": "partial",
+  "villager/profession/farmer": "full",
+  "villager/profession/fisherman": "full",
+  "villager/profession/fletcher": "full",
+  "villager/profession/librarian": "full",
+  "villager/profession/shepherd": "full",
+  "zombie_villager/profession/butcher": "partial",
+  "zombie_villager/profession/farmer": "full",
+  "zombie_villager/profession/fisherman": "full",
+  "zombie_villager/profession/fletcher": "full",
+  "zombie_villager/profession/librarian": "full",
+  "zombie_villager/profession/shepherd": "full"
+ },
+ "biomes": {
+  "2": "desert",
+  "3": "taiga",
+  "5": "taiga",
+  "6": "swamp",
+  "10": "snow",
+  "11": "snow",
+  "12": "snow",
+  "13": "snow",
+  "17": "desert",
+  "19": "taiga",
+  "20": "taiga",
+  "21": "jungle",
+  "22": "jungle",
+  "23": "jungle",
+  "26": "snow",
+  "30": "snow",
+  "31": "snow",
+  "32": "taiga",
+  "33": "taiga",
+  "34": "taiga",
+  "35": "savanna",
+  "36": "savanna",
+  "37": "desert",
+  "38": "desert",
+  "39": "desert",
+  "130": "desert",
+  "131": "taiga",
+  "133": "taiga",
+  "134": "swamp",
+  "138": "snow",
+  "139": "snow",
+  "140": "snow",
+  "141": "snow",
+  "145": "desert",
+  "147": "taiga",
+  "148": "taiga",
+  "149": "jungle",
+  "150": "jungle",
+  "151": "jungle",
+  "154": "snow",
+  "158": "snow",
+  "159": "snow",
+  "160": "taiga",
+  "161": "taiga",
+  "162": "taiga",
+  "163": "savanna",
+  "164": "savanna",
+  "165": "desert",
+  "166": "desert",
+  "167": "desert"
+ },
+ "picks_up": [
+  "futureold:beetroot:0",
+  "futureold:beetroot_seeds:0",
+  "futureold:pitcher_pod:0",
+  "futureold:torchflower_seeds:0",
+  "minecraft:bread:0",
+  "minecraft:carrot:0",
+  "minecraft:potato:0",
+  "minecraft:wheat:0",
+  "minecraft:wheat_seeds:0"
+ ],
+ "plantable": [
+  "futureold:beetroot_seeds:0",
+  "futureold:pitcher_pod:0",
+  "futureold:torchflower_seeds:0",
+  "minecraft:carrot:0",
+  "minecraft:potato:0",
+  "minecraft:wheat_seeds:0"
+ ],
+ "food": {
+  "minecraft:bread:0": 4,
+  "minecraft:carrot:0": 1,
+  "minecraft:potato:0": 1,
+  "futureold:beetroot:0": 1
+ },
+ "farmer_requested": [
+  "futureold:beetroot_seeds:0",
+  "minecraft:dye:15",
+  "minecraft:wheat:0",
+  "minecraft:wheat_seeds:0"
+ ],
+ "farmland": "minecraft:farmland:*",
+ "gifts": {
+  "armorer": [
+   {
+    "item": "minecraft:chainmail_helmet:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:chainmail_chestplate:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:chainmail_leggings:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:chainmail_boots:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "baby": [
+   {
+    "item": "minecraft:red_flower:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "butcher": [
+   {
+    "item": "futureold:cooked_rabbit:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:cooked_chicken:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:cooked_porkchop:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:cooked_beef:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "futureold:cooked_mutton:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "cartographer": [
+   {
+    "item": "minecraft:map:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:paper:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "cleric": [
+   {
+    "item": "minecraft:redstone:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:dye:4",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "farmer": [
+   {
+    "item": "minecraft:bread:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:pumpkin_pie:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:cookie:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "fisherman": [
+   {
+    "item": "minecraft:fish:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:fish:1",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "fletcher": [
+   {
+    "item": "minecraft:arrow:0",
+    "weight": 26,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16386",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16394",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16393",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16389",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16396",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16395",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16385",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16387",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16397",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16398",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16390",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16392",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "item": "futureold:tipped_arrow:16388",
+    "weight": 1,
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "leatherworker": [
+   {
+    "item": "minecraft:leather:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "librarian": [
+   {
+    "item": "minecraft:book:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "mason": [
+   {
+    "item": "minecraft:clay:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "shepherd": [
+   {
+    "item": "minecraft:wool:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:1",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:2",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:3",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:4",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:5",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:6",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:7",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:8",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:9",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:10",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:11",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:12",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:13",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:14",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:wool:15",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "toolsmith": [
+   {
+    "item": "minecraft:stone_pickaxe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:stone_axe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:stone_hoe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:stone_shovel:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "unemployed": [
+   {
+    "item": "minecraft:wheat_seeds:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "weaponsmith": [
+   {
+    "item": "minecraft:stone_axe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:golden_axe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "minecraft:iron_axe:0",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+   }
+  ]
+ },
+ "curing": [
+  "futureold:black_bed:0",
+  "futureold:blue_bed:0",
+  "futureold:brown_bed:0",
+  "futureold:cyan_bed:0",
+  "futureold:gray_bed:0",
+  "futureold:green_bed:0",
+  "futureold:light_blue_bed:0",
+  "futureold:light_gray_bed:0",
+  "futureold:lime_bed:0",
+  "futureold:magenta_bed:0",
+  "futureold:orange_bed:0",
+  "futureold:pink_bed:0",
+  "futureold:purple_bed:0",
+  "futureold:red_bed:0",
+  "futureold:white_bed:0",
+  "futureold:yellow_bed:0",
+  "minecraft:bed:0",
+  "minecraft:iron_bars:0"
+ ]
+}

@@ -1,5 +1,8 @@
 package com.futureold.compat.nei;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 
 import com.futureold.Tags;
@@ -26,10 +29,19 @@ public class NEIFutureOldConfig implements IConfigureNEI {
         handler(new GrindstoneHandler(), "futureold:grindstone:0");
         handler(new MobDropsHandler());
         handler(new BarteringHandler(), "futureold:piglin_spawn_egg:0");
+        // trading: the job sites, the villager's and the wandering trader's eggs
+        List<String> trading = new ArrayList<>();
+        for (com.futureold.trade.Trades.Profession p : com.futureold.trade.Trades.data().professions) {
+            trading.addAll(p.job_sites);
+        }
+        trading.add("minecraft:spawn_egg:120");
+        trading.add("futureold:wandering_trader_spawn_egg:0");
+        handler(new TradingHandler(), trading.toArray(new String[0]));
         // the crafting table's (handler "crafting", whose catalyst the crafter is too) and the brewing stand's
         handler(new CraftingExtrasHandler(), "futureold:crafter:0");
         // NEI has found vanilla's brewing before it loads plugins
         LingeringBrewingHandler.addRecipes();
+        LingeringBrewingHandler.addItems();
         handler(new LingeringBrewingHandler());
         // the bundle's tooltip with its items (client/BundleClient)
         codechicken.nei.guihook.GuiContainerManager.addTooltipHandler(new BundleTooltipHandler());

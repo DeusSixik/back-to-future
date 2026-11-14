@@ -59,7 +59,8 @@ public final class Levitation extends Potion {
     public static double gravity(EntityLivingBase e, double gravity) {
         PotionEffect levitation = of(e);
         if (levitation == null) {
-            return gravity;
+            // slow falling's (getEffectiveGravity), which levitation's lift goes before
+            return PotionEffects26.gravity(e, gravity);
         }
         return -(0.05D * (levitation.getAmplifier() + 1) - e.motionY) * 0.2D;
     }
@@ -70,8 +71,8 @@ public final class Levitation extends Potion {
      * when they start seeing them. A player knows its own.
      */
     public static void sync(EntityLivingBase e, PotionEffect effect, boolean on) {
-        if (LEVITATION == null || effect.getPotionID() != LEVITATION.id
-            || e.worldObj.isRemote
+        if ((LEVITATION == null || effect.getPotionID() != LEVITATION.id) && !PotionEffects26.moves(
+            effect.getPotionID()) || e.worldObj.isRemote
             || e instanceof net.minecraft.entity.player.EntityPlayer) {
             return;
         }

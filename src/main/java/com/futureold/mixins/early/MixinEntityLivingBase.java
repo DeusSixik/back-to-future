@@ -25,12 +25,18 @@ import com.futureold.entity.Levitation;
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
-    /** EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens). */
+    /** EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens), the villager's. */
     @Inject(method = "getEyeHeight", at = @At("HEAD"), cancellable = true)
     private void futureold$eyeHeight(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
         if ((Object) this instanceof net.minecraft.entity.passive.EntityChicken) {
             cir.setReturnValue(
                 com.futureold.entity.Chickens.eyeHeight((net.minecraft.entity.passive.EntityChicken) (Object) this));
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntityVillager) {
+            // the villager's 1.62, its baby's 0.63
+            // the sleeping pose's 0.2
+            cir.setReturnValue(
+                com.futureold.entity.Villagers.isSleeping((net.minecraft.entity.Entity) (Object) this) ? 0.2F
+                    : ((net.minecraft.entity.passive.EntityVillager) (Object) this).isChild() ? 0.63F : 1.62F);
         }
     }
 
@@ -67,9 +73,18 @@ public abstract class MixinEntityLivingBase {
     @Inject(method = "onLivingUpdate", at = @At("HEAD"))
     private void futureold$levitationFall(CallbackInfo ci) {
         EntityLivingBase self = (EntityLivingBase) (Object) this;
-        if (Levitation.of(self) != null) {
+        // LivingEntity.aiStep: slow falling's too
+        if (Levitation.of(self) != null || com.futureold.entity.PotionEffects26.slowFalling(self)) {
             self.fallDistance = 0.0F;
         }
+    }
+
+    /** triggerOnDeathMobEffects(KILLED): the dying is over (entity/PotionEffects26). */
+    @Inject(
+        method = "onDeathUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;setDead()V"))
+    private void futureold$killedEffects(CallbackInfo ci) {
+        com.futureold.entity.PotionEffects26.onKilled((EntityLivingBase) (Object) this);
     }
 
     /** The own player gliding on elytra moves by 26.3's travelFallFlying (entity/Elytra). */

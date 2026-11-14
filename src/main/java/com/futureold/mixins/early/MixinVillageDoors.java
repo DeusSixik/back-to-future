@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.Monsters;
 
-/** A village keeps the mod's wooden doors as its own (1.7.10's knows only the oak door). */
+/** A village keeps the mod's wooden doors as its own (1.7.10's knows only the oak door) and calls no iron golem itself. */
 @Mixin(Village.class)
 public abstract class MixinVillageDoors {
 
@@ -23,5 +23,16 @@ public abstract class MixinVillageDoors {
         if (Monsters.isWoodenDoor(this.worldObj, x, y, z)) {
             cir.setReturnValue(true);
         }
+    }
+
+    /**
+     * 26.3's villages call no iron golems themselves: villagers do, by panic or gossip (entity/Villagers
+     * spawnGolemIfNeeded); 1.7.10's village's own golem (a tenth of its villagers, over 20 doors) is not spawned.
+     */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "tick",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z"))
+    private boolean futureold$noVillageGolem(net.minecraft.world.World world, net.minecraft.entity.Entity e) {
+        return false;
     }
 }

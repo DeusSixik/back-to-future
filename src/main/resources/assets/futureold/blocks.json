@@ -10486,6 +10486,32 @@
    "model": true
   },
   {
+   "name": "lectern",
+   "kind": "lectern",
+   "material": "wood",
+   "sound": "futureold:wood",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lectern",
+     "tex": [
+      "lectern_sides"
+     ],
+     "hardness": 2.5,
+     "resistance": 2.5,
+     "tool": "axe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "fire": [
+    5,
+    20
+   ],
+   "model": true
+  },
+  {
    "name": "light_blue_banner",
    "kind": "banner",
    "material": "wood",

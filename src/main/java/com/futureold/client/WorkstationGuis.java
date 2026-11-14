@@ -33,7 +33,12 @@ final class WorkstationGuis {
     static void sprite(net.minecraft.client.Minecraft mc, ResourceLocation tex, int x, int y, int w, int h) {
         mc.getTextureManager()
             .bindTexture(tex);
+        // 26.3's GUI sprites are blended (their clear pixels are not black)
+        org.lwjgl.opengl.GL11.glPushAttrib(org.lwjgl.opengl.GL11.GL_ENABLE_BIT | org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT);
+        org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_BLEND);
+        org.lwjgl.opengl.GL11.glBlendFunc(org.lwjgl.opengl.GL11.GL_SRC_ALPHA, org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA);
         Gui.func_146110_a(x, y, 0, 0, w, h, w, h);
+        org.lwjgl.opengl.GL11.glPopAttrib();
     }
 
     static final class Cutter extends GuiContainer {

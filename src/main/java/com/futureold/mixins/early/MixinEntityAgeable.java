@@ -29,6 +29,15 @@ public abstract class MixinEntityAgeable implements AgeLock.Lockable {
         }
     }
 
+    /** A villager's size is 26.3's EntityTypes' (0.6 by 1.95) and BABY_DIMENSIONS (0.49 by 0.98) (entity/Villagers). */
+    @Inject(method = "setScale", at = @At("HEAD"), cancellable = true)
+    private void futureold$villagerSize(float scale, CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.entity.passive.EntityVillager) {
+            com.futureold.entity.Villagers.resize((net.minecraft.entity.passive.EntityVillager) (Object) this, scale < 1.0F);
+            ci.cancel();
+        }
+    }
+
 
     @Unique
     private boolean futureold$ageLocked;

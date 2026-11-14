@@ -2523,6 +2523,22 @@ public final class Behaviors {
         }
     }
 
+    /** SleepInBed's InteractWithDoor.closeDoorsThatIHaveOpenedOrPassedThrough: the doors it opened, closed. */
+    public static void closeDoorsOf(World level, EntityCreature body) {
+        Brain<?> brain = Brain.of(body);
+        Optional<java.util.Set<List<Integer>>> doors = brain.getMemory(Memory.DOORS_TO_CLOSE);
+        if (doors.isPresent()) {
+            closeDoorsThatIHaveOpenedOrPassedThrough(
+                level,
+                body,
+                null,
+                null,
+                doors.get(),
+                brain.hasMemoryValue(Memory.NEAREST_LIVING_ENTITIES) ? brain.getMemory(Memory.NEAREST_LIVING_ENTITIES)
+                    : Optional.<List<EntityLivingBase>>empty());
+        }
+    }
+
     private static boolean isNode(com.futureold.entity.ai.Node n, int x, int y, int z) {
         return n != null && n.x == x && n.y == y && n.z == z;
     }

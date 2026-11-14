@@ -1,0 +1,455 @@
+{
+ "custom": {
+  "strong_slowness": [
+   {
+    "effect": "slowness",
+    "duration": 400,
+    "amplifier": 3
+   }
+  ],
+  "turtle_master": [
+   {
+    "effect": "slowness",
+    "duration": 400,
+    "amplifier": 3
+   },
+   {
+    "effect": "resistance",
+    "duration": 400,
+    "amplifier": 2
+   }
+  ],
+  "long_turtle_master": [
+   {
+    "effect": "slowness",
+    "duration": 800,
+    "amplifier": 3
+   },
+   {
+    "effect": "resistance",
+    "duration": 800,
+    "amplifier": 2
+   }
+  ],
+  "strong_turtle_master": [
+   {
+    "effect": "slowness",
+    "duration": 400,
+    "amplifier": 5
+   },
+   {
+    "effect": "resistance",
+    "duration": 400,
+    "amplifier": 3
+   }
+  ],
+  "slow_falling": [
+   {
+    "effect": "slow_falling",
+    "duration": 1800,
+    "amplifier": 0
+   }
+  ],
+  "long_slow_falling": [
+   {
+    "effect": "slow_falling",
+    "duration": 4800,
+    "amplifier": 0
+   }
+  ],
+  "wind_charged": [
+   {
+    "effect": "wind_charged",
+    "duration": 3600,
+    "amplifier": 0
+   }
+  ],
+  "weaving": [
+   {
+    "effect": "weaving",
+    "duration": 3600,
+    "amplifier": 0
+   }
+  ],
+  "oozing": [
+   {
+    "effect": "oozing",
+    "duration": 3600,
+    "amplifier": 0
+   }
+  ],
+  "infested": [
+   {
+    "effect": "infested",
+    "duration": 3600,
+    "amplifier": 0
+   }
+  ]
+ },
+ "damage": {
+  "water": 0,
+  "night_vision": 8198,
+  "long_night_vision": 8262,
+  "invisibility": 8206,
+  "long_invisibility": 8270,
+  "fire_resistance": 8195,
+  "long_fire_resistance": 8259,
+  "leaping": 8203,
+  "long_leaping": 8267,
+  "strong_leaping": 8235,
+  "slowness": 8202,
+  "long_slowness": 8266,
+  "swiftness": 8194,
+  "long_swiftness": 8258,
+  "strong_swiftness": 8226,
+  "water_breathing": 8205,
+  "long_water_breathing": 8269,
+  "healing": 8197,
+  "strong_healing": 8229,
+  "harming": 8204,
+  "strong_harming": 8236,
+  "poison": 8196,
+  "long_poison": 8260,
+  "strong_poison": 8228,
+  "regeneration": 8193,
+  "long_regeneration": 8257,
+  "strong_regeneration": 8225,
+  "strength": 8201,
+  "long_strength": 8265,
+  "strong_strength": 8233,
+  "weakness": 8200,
+  "long_weakness": 8264,
+  "awkward": 16,
+  "thick": 32,
+  "mundane": 8192
+ },
+ "brewing": [
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:55",
+   "output": "lingering_potion",
+   "output_potion": "wind_charged"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:web:0",
+   "output": "lingering_potion",
+   "output_potion": "weaving"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:59",
+   "output": "lingering_potion",
+   "output_potion": "slow_falling"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:slime_block:0",
+   "output": "lingering_potion",
+   "output_potion": "oozing"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:stone:0",
+   "output": "lingering_potion",
+   "output_potion": "infested"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:turtle_helmet:0",
+   "output": "lingering_potion",
+   "output_potion": "turtle_master"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "slow_falling",
+   "reagent": "minecraft:redstone:0",
+   "output": "lingering_potion",
+   "output_potion": "long_slow_falling"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "slowness",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "lingering_potion",
+   "output_potion": "strong_slowness"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "lingering_potion",
+   "output_potion": "strong_turtle_master"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:redstone:0",
+   "output": "lingering_potion",
+   "output_potion": "long_turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:55",
+   "output": "potion",
+   "output_potion": "wind_charged"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:web:0",
+   "output": "potion",
+   "output_potion": "weaving"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:59",
+   "output": "potion",
+   "output_potion": "slow_falling"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:slime_block:0",
+   "output": "potion",
+   "output_potion": "oozing"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:stone:0",
+   "output": "potion",
+   "output_potion": "infested"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:turtle_helmet:0",
+   "output": "potion",
+   "output_potion": "turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "infested",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "infested"
+  },
+  {
+   "input": "potion",
+   "input_potion": "long_slow_falling",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "long_slow_falling"
+  },
+  {
+   "input": "potion",
+   "input_potion": "long_turtle_master",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "long_turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "oozing",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "oozing"
+  },
+  {
+   "input": "potion",
+   "input_potion": "slow_falling",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "slow_falling"
+  },
+  {
+   "input": "potion",
+   "input_potion": "slow_falling",
+   "reagent": "minecraft:redstone:0",
+   "output": "potion",
+   "output_potion": "long_slow_falling"
+  },
+  {
+   "input": "potion",
+   "input_potion": "slowness",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "potion",
+   "output_potion": "strong_slowness"
+  },
+  {
+   "input": "potion",
+   "input_potion": "strong_slowness",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "strong_slowness"
+  },
+  {
+   "input": "potion",
+   "input_potion": "strong_turtle_master",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "strong_turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "potion",
+   "output_potion": "strong_turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:redstone:0",
+   "output": "potion",
+   "output_potion": "long_turtle_master"
+  },
+  {
+   "input": "potion",
+   "input_potion": "weaving",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "weaving"
+  },
+  {
+   "input": "potion",
+   "input_potion": "wind_charged",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "wind_charged"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:55",
+   "output": "splash_potion",
+   "output_potion": "wind_charged"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:web:0",
+   "output": "splash_potion",
+   "output_potion": "weaving"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:material:59",
+   "output": "splash_potion",
+   "output_potion": "slow_falling"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:slime_block:0",
+   "output": "splash_potion",
+   "output_potion": "oozing"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "minecraft:stone:0",
+   "output": "splash_potion",
+   "output_potion": "infested"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
+   "reagent": "futureold:turtle_helmet:0",
+   "output": "splash_potion",
+   "output_potion": "turtle_master"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "slow_falling",
+   "reagent": "minecraft:redstone:0",
+   "output": "splash_potion",
+   "output_potion": "long_slow_falling"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "slowness",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "splash_potion",
+   "output_potion": "strong_slowness"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:glowstone_dust:0",
+   "output": "splash_potion",
+   "output_potion": "strong_turtle_master"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "turtle_master",
+   "reagent": "minecraft:redstone:0",
+   "output": "splash_potion",
+   "output_potion": "long_turtle_master"
+  }
+ ],
+ "order": [
+  "water",
+  "mundane",
+  "thick",
+  "awkward",
+  "night_vision",
+  "long_night_vision",
+  "invisibility",
+  "long_invisibility",
+  "leaping",
+  "long_leaping",
+  "strong_leaping",
+  "fire_resistance",
+  "long_fire_resistance",
+  "swiftness",
+  "long_swiftness",
+  "strong_swiftness",
+  "slowness",
+  "long_slowness",
+  "strong_slowness",
+  "turtle_master",
+  "long_turtle_master",
+  "strong_turtle_master",
+  "water_breathing",
+  "long_water_breathing",
+  "healing",
+  "strong_healing",
+  "harming",
+  "strong_harming",
+  "poison",
+  "long_poison",
+  "strong_poison",
+  "regeneration",
+  "long_regeneration",
+  "strong_regeneration",
+  "strength",
+  "long_strength",
+  "strong_strength",
+  "weakness",
+  "long_weakness",
+  "slow_falling",
+  "long_slow_falling",
+  "wind_charged",
+  "weaving",
+  "oozing",
+  "infested"
+ ]
+}

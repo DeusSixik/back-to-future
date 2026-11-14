@@ -10,7 +10,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
@@ -30,7 +29,6 @@ import com.futureold.FutureOld;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityTags;
 import com.futureold.entity.Glowing;
-import com.futureold.entity.VillagerHide;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -48,8 +46,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * <li>rung (attemptToRing: block.bell.use at 2, a block change vibration) by a hand or a projectile hitting its body
  * from a side it swings to (isProperHit: below 13/16 of the block, floor bells across their bar, wall bells along it,
  * hanging ones from any side), by a rising redstone signal and by a wind burst (TRIGGER_BLOCK);</li>
- * <li>ringing (BellBlockEntity): it swings 50 ticks; villagers within 32 hear it (HEARD_BELL_TIME: entity/
- * VillagerHide); with raiders within 32 it resonates (block.bell.resonate) and 40 ticks on the raiders within 48
+ * <li>ringing (BellBlockEntity): it swings 50 ticks; villagers within 32 hear it (HEARD_BELL_TIME of their
+ * brains: entity/VillagerAi); with raiders within 32 it resonates (block.bell.resonate) and 40 ticks on the raiders within 48
  * glow 3 s (the clients see particles toward them);</li>
  * <li>a piston breaks it (PushReaction.POPPED); mobs path round it.</li>
  * </ul>
@@ -524,7 +522,7 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
 
         /**
          * updateEntities: the living things within 48 (looked for again 60 ticks after the last time); on the server,
-         * those within 32 hear the bell (HEARD_BELL_TIME: villagers hide, entity/VillagerHide).
+         * those within 32 hear the bell (HEARD_BELL_TIME of their brains: villagers hide, entity/VillagerAi).
          */
         @SuppressWarnings("unchecked")
         private void updateEntities() {
@@ -538,8 +536,10 @@ public class BlockBell extends BlockContainer implements BakedModels.Holder {
             }
             if (!this.worldObj.isRemote) {
                 for (EntityLivingBase e : this.nearbyEntities) {
-                    if (e.isEntityAlive() && closer(e, HEAR_BELL_RADIUS) && e instanceof EntityVillager) {
-                        VillagerHide.heardBell((EntityVillager) e, now);
+                    if (e.isEntityAlive() && closer(e, HEAR_BELL_RADIUS)
+                        && e instanceof com.futureold.entity.ai.brain.BrainMob) {
+                        ((com.futureold.entity.ai.brain.BrainMob) e).getBrain()
+                            .setMemory(com.futureold.entity.ai.brain.Memory.HEARD_BELL_TIME, now);
                     }
                 }
             }

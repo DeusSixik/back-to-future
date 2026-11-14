@@ -252,6 +252,21 @@ public final class EffectParticles {
                     Minecraft.getMinecraft().effectRenderer.addEffect(new DustPlume(world, x + 0.5D, y + 1.2D, z + 0.5D));
                 }
                 return true;
+            case com.futureold.entity.PotionEffects26.ANIMATION_SPAWN_COBWEB:
+                // 10 poofs in the block and the cobweb's placing sound
+                for (int i = 0; i < 10; i++) {
+                    world.spawnParticle(
+                        "explode",
+                        x + random.nextDouble(),
+                        y + random.nextDouble(),
+                        z + random.nextDouble(),
+                        random.nextGaussian() * 0.02D,
+                        random.nextGaussian() * 0.02D,
+                        random.nextGaussian() * 0.02D);
+                }
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.cobweb.place", 1.0F,
+                    (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, true);
+                return true;
             case 2001:
                 return potShatters(world, x, y, z, data);
             case 1503:

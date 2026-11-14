@@ -466,6 +466,8 @@ public final class ModBlocks {
                 return new BlockComposter(spec, m);
             case "loom":
                 return new BlockLoom(spec, m);
+            case "lectern":
+                return new BlockLectern(spec, m);
             case "brushable":
                 return new BlockBrushable(spec, m);
             case "creaking_heart":

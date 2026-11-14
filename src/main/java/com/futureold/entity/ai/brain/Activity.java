@@ -20,5 +20,11 @@ public enum Activity {
     PANIC,
     ADMIRE_ITEM,
     CELEBRATE,
-    RIDE
+    RIDE,
+    // the villager's
+    WORK,
+    PLAY,
+    MEET,
+    REST,
+    HIDE
 }

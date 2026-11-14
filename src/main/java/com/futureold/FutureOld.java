@@ -67,6 +67,8 @@ public class FutureOld {
         com.futureold.entity.Glowing.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
         com.futureold.entity.Omens.register();
+        com.futureold.entity.HeroOfTheVillage.register();
+        com.futureold.entity.PotionEffects26.register();
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.Omens.Ticks());
@@ -96,6 +98,7 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockBrushable.Tile.class, MOD_ID + ":brushable_block");
         GameRegistry.registerTileEntity(com.futureold.block.BlockDecoratedPot.Tile.class, MOD_ID + ":decorated_pot");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBell.Tile.class, MOD_ID + ":bell");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockLectern.Tile.class, MOD_ID + ":lectern");
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
         com.futureold.network.SignNet.register();
         EntityFallingSpike.register(this);
@@ -207,7 +210,11 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Leashes());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
-        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VillagerPanic.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Pois.Events());
+        com.futureold.entity.EntityZombieVillager.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.IronGolems.Events());
+        com.futureold.entity.EntityWanderingTrader.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityLlama.WolfFear());
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
@@ -217,6 +224,11 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(phantoms);
+        com.futureold.entity.WanderingTraderSpawner traders = new com.futureold.entity.WanderingTraderSpawner();
+        MinecraftForge.EVENT_BUS.register(traders);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(traders);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.DragonFight.Ticker());
@@ -321,9 +333,11 @@ public class FutureOld {
         net.minecraftforge.common.FishingHooks.addTreasure(
             new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));
         com.futureold.item.ArmorTrims.register();
+        com.futureold.trade.TradeStats.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModRecord.Drops());
         com.futureold.item.ItemModRecord.addLoot();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.WolfArmor.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PotionEffects26.Hurt());
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
         Waterlog.register();
         com.futureold.compat.Poses.register();

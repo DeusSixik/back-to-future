@@ -383,32 +383,14 @@ public abstract class EntityModZombie extends EntityModMonster {
     }
 
     /**
-     * killedEntity: on normal (half the time) and hard, a villager it kills becomes a zombie villager (1.7.10's
-     * zombie villager: entity/Conversion with its equipment, its doors and attributes as 26.3's finalizeSpawn by
-     * conversion gives them), with the infection's event (1.7.10's 1016).
+     * killedEntity: on normal (half the time) and hard, a villager it kills becomes a zombie villager
+     * (EntityZombieVillager.convertVillager).
      */
     @Override
     public void onKillEntity(EntityLivingBase entity) {
         super.onKillEntity(entity);
-        EnumDifficulty d = this.worldObj.difficultySetting;
-        if ((d == EnumDifficulty.NORMAL || d == EnumDifficulty.HARD) && entity instanceof EntityVillager) {
-            if (d != EnumDifficulty.HARD && this.rand.nextBoolean()) {
-                return;
-            }
-            EntityZombie zombie = new EntityZombie(this.worldObj);
-            Conversion.single((EntityLiving) entity, zombie, true);
-            zombie.setVillager(true);
-            float special = Monsters.specialMultiplier(this.worldObj, zombie.posX, zombie.posZ);
-            zombie.func_146070_a(this.rand.nextFloat() < special * 0.1F);
-            Monsters.halloween(zombie);
-            handleAttributes(zombie, special, SpawnReason.CONVERSION);
-            this.worldObj.playAuxSFXAtEntity(
-                null,
-                1016,
-                MathHelper.floor_double(this.posX),
-                MathHelper.floor_double(this.posY),
-                MathHelper.floor_double(this.posZ),
-                0);
+        if (entity instanceof EntityVillager) {
+            EntityZombieVillager.convertVillager(this, (EntityVillager) entity);
         }
     }
 

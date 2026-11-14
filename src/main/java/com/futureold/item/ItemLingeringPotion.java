@@ -95,6 +95,10 @@ public class ItemLingeringPotion extends ItemPotion {
 
     @Override
     public String getItemStackDisplayName(ItemStack stack) {
+        String custom = ModPotions.customName(stack);
+        if (custom != null) {
+            return custom;
+        }
         int damage = stack.getItemDamage();
         List<?> effects = getEffects(damage);
         String potion;

@@ -102,33 +102,15 @@ public final class CreativeOrder {
                 List<ItemStack> add = new ArrayList<>();
                 switch (ref) {
                     case "@potions":
-                        // 26.3's: the potions, then the splash ones (water's too), then the lingering ones
-                        List<ItemStack> potions = new ArrayList<>();
-                        Items.potionitem.getSubItems(Items.potionitem, CreativeTabs.tabBrewing, potions);
-                        for (ItemStack p : potions) {
-                            if (!net.minecraft.item.ItemPotion.isSplash(p.getItemDamage())) {
-                                add.add(p);
-                            }
-                        }
-                        add.add(new ItemStack(Items.potionitem, 1, 16384));
-                        for (ItemStack p : potions) {
-                            if (net.minecraft.item.ItemPotion.isSplash(p.getItemDamage())) {
-                                add.add(p);
-                            }
-                        }
-                        ItemStack lingering = ModItems.stack("lingering_potion", 1);
-                        if (lingering != null) {
-                            lingering.getItem()
-                                .getSubItems(lingering.getItem(), CreativeTabs.tabBrewing, add);
+                        // 26.3's generatePotionEffectTypes: each potion of its registry (item/ModPotions), then the
+                        // splash ones, then the lingering ones
+                        for (String container : new String[] { "potion", "splash_potion", "lingering_potion" }) {
+                            ModPotions.addAll(container, add);
                         }
                         break;
                     case "@tipped_arrows":
-                        // 26.3's: a tipped arrow of each potion (ItemTippedArrow: as the lingering potions)
-                        ItemStack tipped = ModItems.stack("tipped_arrow", 1);
-                        if (tipped != null) {
-                            tipped.getItem()
-                                .getSubItems(tipped.getItem(), CreativeTabs.tabCombat, add);
-                        }
+                        // 26.3's: a tipped arrow of each potion (as the potions)
+                        ModPotions.addAll("tipped_arrow", add);
                         break;
                     case "@goat_horns":
                         // 26.3's generateInstrumentTypes: a goat horn of each instrument (ItemGoatHorn)

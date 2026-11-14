@@ -34,7 +34,8 @@ public final class Memory<T> {
         /** GlobalPos.CODEC: {"dimension": its key, "pos": three ints}; an int[] {dimension id, x, y, z} here. */
         GLOBAL_POS,
         /** Codec.list(GlobalPos.CODEC): a list of them (a List of int[] here). */
-        GLOBAL_POS_LIST
+        GLOBAL_POS_LIST,
+        LONG
     }
 
     public static final Memory<List<EntityLivingBase>> NEAREST_LIVING_ENTITIES = new Memory<>("mobs", Codec.NONE);
@@ -217,6 +218,24 @@ public final class Memory<T> {
     public static final Memory<Integer> LIKED_NOTEBLOCK_COOLDOWN_TICKS = new Memory<>(
         "liked_noteblock_cooldown_ticks",
         Codec.INT);
+
+    // the villager's (entity/VillagerAi): places as {dimension, x, y, z}
+    public static final Memory<int[]> JOB_SITE = new Memory<>("job_site", Codec.GLOBAL_POS);
+    public static final Memory<int[]> POTENTIAL_JOB_SITE = new Memory<>("potential_job_site", Codec.GLOBAL_POS);
+    public static final Memory<int[]> MEETING_POINT = new Memory<>("meeting_point", Codec.GLOBAL_POS);
+    public static final Memory<List<int[]>> SECONDARY_JOB_SITE = new Memory<>("secondary_job_site", Codec.NONE);
+    public static final Memory<List<EntityLivingBase>> VISIBLE_VILLAGER_BABIES = new Memory<>(
+        "visible_villager_babies",
+        Codec.NONE);
+    /** A block (x, y, z). */
+    public static final Memory<int[]> NEAREST_BED = new Memory<>("nearest_bed", Codec.NONE);
+    public static final Memory<EntityLivingBase> NEAREST_HOSTILE = new Memory<>("nearest_hostile", Codec.NONE);
+    public static final Memory<int[]> HIDING_PLACE = new Memory<>("hiding_place", Codec.NONE);
+    public static final Memory<Long> HEARD_BELL_TIME = new Memory<>("heard_bell_time", Codec.NONE);
+    public static final Memory<Boolean> GOLEM_DETECTED_RECENTLY = new Memory<>("golem_detected_recently", Codec.BOOL);
+    public static final Memory<Long> LAST_SLEPT = new Memory<>("last_slept", Codec.LONG);
+    public static final Memory<Long> LAST_WOKEN = new Memory<>("last_woken", Codec.LONG);
+    public static final Memory<Long> LAST_WORKED_AT_POI = new Memory<>("last_worked_at_poi", Codec.LONG);
 
     public final String name;
     final Codec codec;

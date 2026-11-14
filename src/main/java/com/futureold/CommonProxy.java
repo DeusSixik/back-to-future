@@ -147,6 +147,14 @@ public class CommonProxy {
         return null;
     }
 
+    /** A merchant's trading screen (client; x of Guis: its entity). */
+    public Object merchantGui(net.minecraft.entity.player.EntityPlayer player, net.minecraft.entity.Entity merchant) {
+        return null;
+    }
+
+    /** A trading screen's offers from the server (client). */
+    public void merchantOffers(com.futureold.network.SignNet.MerchantOffersMsg msg) {}
+
     /** A nautilus's inventory screen (client). */
     public Object nautilusGui(net.minecraft.entity.player.EntityPlayer player,
         com.futureold.entity.EntityModNautilus nautilus) {

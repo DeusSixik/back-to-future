@@ -13,11 +13,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.item.ModItems;
+import com.futureold.item.ModPotions;
 
 /**
  * 26.3's brewing of dragon's breath (its recipe/brewing/*_dragon_breath): a splash potion becomes the lingering potion
  * of its potion; the breath's bottle (craftRemainder) is left in the stand, or dropped when more breath is left. The
  * lingering potion is a vanilla potion to the stand, so the other ingredients brew it as vanilla's.
+ * <p>
+ * 26.3's brewing of the potions 1.7.10's bits cannot hold (item/ModPotions, potions.json): a slot whose potion and
+ * reagent are one of their recipes brews by it, before vanilla's bits (slowness and glowstone are strong slowness); a
+ * slot of one of those potions brews only by them (vanilla's bits would change its damage under its effects); the
+ * other slots as vanilla's. Their reagents go into the stand (isItemValidForSlot, ContainerBrewingStand.Ingredient).
  */
 @Mixin(TileEntityBrewingStand.class)
 public abstract class MixinTileEntityBrewingStand {
@@ -88,5 +94,104 @@ public abstract class MixinTileEntityBrewingStand {
                 .spawnEntityInWorld(drop);
         }
         net.minecraftforge.event.ForgeEventFactory.onPotionBrewed(this.brewingItemStacks);
+    }
+
+    @Shadow
+    private int func_145936_c(int damage, ItemStack ingredient) {
+        return damage;
+    }
+
+    /** The custom recipe of a slot with the reagent, or null. */
+    private ModPotions.Brew futureold$recipe(int slot) {
+        return ModPotions.recipe(this.brewingItemStacks[slot], this.brewingItemStacks[3]);
+    }
+
+    /** Whether the stand has a slot of the mod's recipes or potions (else it is all vanilla's). */
+    private boolean futureold$custom() {
+        if (this.brewingItemStacks[3] == null || this.brewingItemStacks[3].stackSize <= 0 || futureold$breath()) {
+            return false;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (futureold$recipe(i) != null || ModPotions.customPotion(this.brewingItemStacks[i]) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Vanilla's new damage of a slot (canBrew's and brewPotions' tests), or -1 for none. */
+    private int futureold$vanilla(int slot, boolean canBrew) {
+        ItemStack s = this.brewingItemStacks[slot];
+        ItemStack reagent = this.brewingItemStacks[3];
+        if (s == null || !(s.getItem() instanceof ItemPotion) || ModPotions.customPotion(s) != null
+            || !reagent.getItem()
+                .isPotionIngredient(reagent)) {
+            return -1;
+        }
+        int j = s.getItemDamage();
+        int k = func_145936_c(j, reagent);
+        java.util.List<?> list = Items.potionitem.getEffects(j);
+        java.util.List<?> list1 = Items.potionitem.getEffects(k);
+        if ((j <= 0 || list != list1) && (list == null || !list.equals(list1) && list1 != null)) {
+            return j != k ? k : -1;
+        }
+        return !ItemPotion.isSplash(j) && ItemPotion.isSplash(k) ? k : -1;
+    }
+
+    @Inject(method = "canBrew", at = @At("HEAD"), cancellable = true)
+    private void futureold$canBrewCustom(CallbackInfoReturnable<Boolean> cir) {
+        if (!futureold$custom()) {
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (futureold$recipe(i) != null || futureold$vanilla(i, true) >= 0) {
+                cir.setReturnValue(true);
+                return;
+            }
+        }
+        cir.setReturnValue(false);
+    }
+
+    @Inject(method = "brewPotions", at = @At("HEAD"), cancellable = true)
+    private void futureold$brewCustom(CallbackInfo ci) {
+        if (!futureold$custom()) {
+            return;
+        }
+        ci.cancel();
+        if (net.minecraftforge.event.ForgeEventFactory.onPotionAttemptBreaw(this.brewingItemStacks)) {
+            return;
+        }
+        ItemStack reagent = this.brewingItemStacks[3];
+        boolean any = false;
+        for (int i = 0; i < 3; i++) {
+            ModPotions.Brew b = futureold$recipe(i);
+            int k = b == null ? futureold$vanilla(i, false) : -1;
+            if (b != null) {
+                this.brewingItemStacks[i] = ModPotions.brew(b, this.brewingItemStacks[i]);
+                any = true;
+            } else if (k >= 0) {
+                this.brewingItemStacks[i].setItemDamage(k);
+                any = true;
+            }
+        }
+        if (!any) {
+            return;
+        }
+        if (reagent.getItem()
+            .hasContainerItem(reagent)) {
+            this.brewingItemStacks[3] = reagent.getItem()
+                .getContainerItem(reagent);
+        } else if (--this.brewingItemStacks[3].stackSize <= 0) {
+            this.brewingItemStacks[3] = null;
+        }
+        net.minecraftforge.event.ForgeEventFactory.onPotionBrewed(this.brewingItemStacks);
+    }
+
+    /** The mod's reagents go into the reagent slot (hoppers too). */
+    @Inject(method = "isItemValidForSlot", at = @At("RETURN"), cancellable = true)
+    private void futureold$reagent(int index, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (index == 3 && !cir.getReturnValueZ() && ModPotions.isReagent(stack)) {
+            cir.setReturnValue(true);
+        }
     }
 }

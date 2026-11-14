@@ -35,8 +35,8 @@ public class RenderModMonster extends RenderBiped {
 
     private final ModelHumanoid26 adult;
     private final ModelHumanoid26 baby;
-    private final ModelHumanoid26 outer;
-    private final ModelHumanoid26 inner;
+    private ModelHumanoid26 outer;
+    private ModelHumanoid26 inner;
     private final ModelHumanoid26[] babyArmor = new ModelHumanoid26[4];
     private final ResourceLocation texture;
     private final ResourceLocation babyTexture;
@@ -77,7 +77,16 @@ public class RenderModMonster extends RenderBiped {
         return this;
     }
 
-    private static boolean isBaby(Entity e) {
+    /** The armor's models (outer and inner) of the kind's own (the zombie villager's). */
+    public RenderModMonster withArmor(ModelHumanoid26 outer, ModelHumanoid26 inner) {
+        this.outer = outer;
+        this.inner = inner;
+        this.field_82423_g = outer;
+        this.field_82425_h = inner;
+        return this;
+    }
+
+    protected static boolean isBaby(Entity e) {
         return e instanceof EntityModZombie && ((EntityModZombie) e).isBaby()
             || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isBaby();
     }
@@ -120,13 +129,15 @@ public class RenderModMonster extends RenderBiped {
     }
 
     /**
-     * LivingEntityRenderer.setupRotations: a zombie converting shakes (AbstractZombieRenderer.isShaking); a swimming
+     * LivingEntityRenderer.setupRotations: a zombie converting (a zombie villager curing) shakes (isShaking); a swimming
      * drowned tilts along its look (by swimAmount, -10 less its pitch, about its middle).
      */
     @Override
     protected void rotateCorpse(EntityLivingBase e, float age, float yaw, float partial) {
         if (e instanceof EntityModZombie && ((EntityModZombie) e).isUnderWaterConverting()
-            || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isConverting()) {
+            || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isConverting()
+            || e instanceof com.futureold.entity.EntityZombieVillager
+                && ((com.futureold.entity.EntityZombieVillager) e).isConverting()) {
             yaw += (float) (Math.cos(MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F);
         }
         super.rotateCorpse(e, age, yaw, partial);

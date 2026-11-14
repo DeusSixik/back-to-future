@@ -56,9 +56,117 @@ public final class SignNet {
         net.registerMessage(CreakingFxHandler.class, CreakingFx.class, 12, Side.CLIENT);
         net.registerMessage(ElderCurseHandler.class, ElderCurse.class, 13, Side.CLIENT);
         net.registerMessage(WindBurstHandler.class, WindBurst.class, 14, Side.CLIENT);
+        net.registerMessage(MerchantOffersHandler.class, MerchantOffersMsg.class, 15, Side.CLIENT);
+        net.registerMessage(SelectTradeHandler.class, SelectTrade.class, 16, Side.SERVER);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ trading (26.3's ClientboundMerchantOffersPacket,
+    // ServerboundSelectTradePacket)
+
+    /** sendMerchantOffers: a trading screen's offers, the merchant's level and experience (server). */
+    public static void sendMerchantOffers(EntityPlayerMP player, int windowId, com.futureold.trade.MerchantOffers offers,
+        int level, int xp, boolean showProgress, boolean canRestock) {
+        net.sendTo(new MerchantOffersMsg(windowId, offers, level, xp, showProgress, canRestock), player);
+    }
+
+    /** The trade the player selected (client). */
+    public static void selectTrade(int index) {
+        net.sendToServer(new SelectTrade(index));
+    }
+
+    public static final class MerchantOffersMsg implements IMessage {
+
+        public int windowId;
+        public com.futureold.trade.MerchantOffers offers;
+        public int level;
+        public int xp;
+        public boolean showProgress;
+        public boolean canRestock;
+
+        public MerchantOffersMsg() {}
+
+        MerchantOffersMsg(int windowId, com.futureold.trade.MerchantOffers offers, int level, int xp,
+            boolean showProgress, boolean canRestock) {
+            this.windowId = windowId;
+            this.offers = offers;
+            this.level = level;
+            this.xp = xp;
+            this.showProgress = showProgress;
+            this.canRestock = canRestock;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.windowId = buf.readInt();
+            this.offers = com.futureold.trade.MerchantOffers.read(buf);
+            this.level = buf.readInt();
+            this.xp = buf.readInt();
+            this.showProgress = buf.readBoolean();
+            this.canRestock = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.windowId);
+            this.offers.write(buf);
+            buf.writeInt(this.level);
+            buf.writeInt(this.xp);
+            buf.writeBoolean(this.showProgress);
+            buf.writeBoolean(this.canRestock);
+        }
+    }
+
+    public static final class MerchantOffersHandler implements IMessageHandler<MerchantOffersMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(MerchantOffersMsg m, MessageContext ctx) {
+            FutureOld.proxy.merchantOffers(m);
+            return null;
+        }
+    }
+
+    public static final class SelectTrade implements IMessage {
+
+        int index;
+
+        public SelectTrade() {}
+
+        SelectTrade(int index) {
+            this.index = index;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.index = buf.readInt();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.index);
+        }
+    }
+
+    /** handleSelectTrade: the screen's selection, its payment moved into the slots. */
+    public static final class SelectTradeHandler implements IMessageHandler<SelectTrade, IMessage> {
+
+        @Override
+        public IMessage onMessage(SelectTrade m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> {
+                if (player.openContainer instanceof com.futureold.trade.ContainerMerchant) {
+                    com.futureold.trade.ContainerMerchant menu = (com.futureold.trade.ContainerMerchant) player.openContainer;
+                    if (menu.canInteractWith(player)) {
+                        menu.setSelectionHint(m.index);
+                        menu.tryMoveItems(m.index);
+                        menu.detectAndSendChanges();
+                    }
+                }
+            });
+            return null;
+        }
     }
 
     /** Opens the editor of a sign's side on the player's client (server). */

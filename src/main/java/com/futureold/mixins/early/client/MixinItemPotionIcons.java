@@ -16,7 +16,8 @@ import com.futureold.FutureOld;
 
 /**
  * Potions look as 26.3's: its bottles (potion, splash_potion) and their overlay, which the splash potion needs (both
- * bottles share the overlay); no glint.
+ * bottles share the overlay); no glint. A potion 1.7.10's bits cannot hold is colored by its effects (item/ModPotions;
+ * PotionContents.getColor).
  */
 @Mixin(ItemPotion.class)
 public abstract class MixinItemPotionIcons {
@@ -42,5 +43,14 @@ public abstract class MixinItemPotionIcons {
     @Inject(method = "hasEffect", at = @At("HEAD"), cancellable = true)
     private void futureold$noGlint(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(false);
+    }
+
+    @Inject(method = "getColorFromItemStack", at = @At("HEAD"), cancellable = true)
+    private void futureold$color(ItemStack stack, int pass, CallbackInfoReturnable<Integer> cir) {
+        java.util.List<net.minecraft.potion.PotionEffect> effects = com.futureold.item.ModPotions.customEffects(stack);
+        if (effects != null) {
+            cir.setReturnValue(pass > 0 ? 0xFFFFFF : com.futureold.entity.Arrows.mixedColor(effects,
+                com.futureold.entity.Potions.WATER_COLOR) & 0xFFFFFF);
+        }
     }
 }

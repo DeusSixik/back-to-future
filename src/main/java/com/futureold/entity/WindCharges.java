@@ -94,20 +94,33 @@ public final class WindCharges {
      * which does not attribute it to the user): it pushes everything in it, the user too.
      */
     public static void burst(World world, double x, double y, double z, float radius, Float knockbackMultiplier) {
-        burst(world, null, null, x, y, z, radius, knockbackMultiplier, false);
+        burst(world, null, null, null, x, y, z, radius, knockbackMultiplier, false, true);
+    }
+
+    /**
+     * WindChargedMobEffect.onMobRemoved's burst (ExplosionInteraction.TRIGGER, a mob's: it works on blocks whatever
+     * mobGriefing, the mob its source and so not pushed; the breeze's sound and particles).
+     */
+    public static void burstOfMob(EntityLivingBase mob, double x, double y, double z, float radius) {
+        burst(mob.worldObj, null, mob, mob, x, y, z, radius, null, true, true);
     }
 
     private static void burst(World world, EntityAbstractWindCharge charge, Entity owner, double x, double y,
         double z, float radius, Float knockbackMultiplier, boolean breeze) {
+        burst(world, charge, charge, owner, x, y, z, radius, knockbackMultiplier, breeze, !breeze || world
+            .getGameRules()
+            .getGameRuleBooleanValue("mobGriefing"));
+    }
+
+    private static void burst(World world, EntityAbstractWindCharge charge, Entity source, Entity owner, double x,
+        double y, double z, float radius, Float knockbackMultiplier, boolean breeze, boolean canTrigger) {
         if (world.isRemote) {
             return;
         }
-        Vibrations.emit(world, x, y, z, 15, charge);
-        List<int[]> toBlow = calculateExplodedPositions(world, x, y, z, radius, charge);
-        Map<EntityPlayer, double[]> hitPlayers = hurtEntities(world, charge, owner, x, y, z, radius,
+        Vibrations.emit(world, x, y, z, 15, source);
+        List<int[]> toBlow = calculateExplodedPositions(world, x, y, z, radius, source);
+        Map<EntityPlayer, double[]> hitPlayers = hurtEntities(world, charge, source, owner, x, y, z, radius,
             knockbackMultiplier, breeze);
-        boolean canTrigger = !breeze || world.getGameRules()
-            .getGameRuleBooleanValue("mobGriefing");
         Collections.shuffle(toBlow, new java.util.Random(world.rand.nextLong()));
         for (int[] p : toBlow) {
             onExplosionHit(world, p[0], p[1], p[2], canTrigger);
@@ -175,8 +188,8 @@ public final class WindCharges {
     }
 
     /** ServerExplosion.hurtEntities without damage: the pushes, and the players' (for their clients). */
-    private static Map<EntityPlayer, double[]> hurtEntities(World world, EntityAbstractWindCharge charge, Entity owner,
-        double cx, double cy, double cz, float radius, Float knockbackMultiplier, boolean breeze) {
+    private static Map<EntityPlayer, double[]> hurtEntities(World world, EntityAbstractWindCharge charge, Entity source,
+        Entity owner, double cx, double cy, double cz, float radius, Float knockbackMultiplier, boolean breeze) {
         Map<EntityPlayer, double[]> hitPlayers = new HashMap<>();
         if (radius < 1.0E-5F) {
             return hitPlayers;
@@ -189,7 +202,7 @@ public final class WindCharges {
         int z0 = MathHelper.floor_double(cz - doubleRadius - 1.0D);
         int z1 = MathHelper.floor_double(cz + doubleRadius + 1.0D);
         List<?> entities = world
-            .getEntitiesWithinAABBExcludingEntity(charge, AxisAlignedBB.getBoundingBox(x0, y0, z0, x1, y1, z1));
+            .getEntitiesWithinAABBExcludingEntity(source, AxisAlignedBB.getBoundingBox(x0, y0, z0, x1, y1, z1));
         for (Object o : entities) {
             Entity entity = (Entity) o;
             if (ignoreExplosion(entity, owner, breeze)) {

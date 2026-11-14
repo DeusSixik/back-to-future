@@ -217,6 +217,15 @@ public final class Brain<E extends EntityCreature> {
         }
     }
 
+    /** setActiveActivityIfPossible: the activity if its memories are as it needs, else the default one. */
+    public void setActiveActivityIfPossible(Activity activity) {
+        if (activityRequirementsAreMet(activity)) {
+            setActiveActivity(activity);
+        } else {
+            useDefaultActivity();
+        }
+    }
+
     public void setActiveActivityToFirstValid(List<Activity> activities) {
         for (Activity activity : activities) {
             if (activityRequirementsAreMet(activity)) {
@@ -350,6 +359,9 @@ public final class Brain<E extends EntityCreature> {
                 case BOOL:
                     m.setBoolean("value", (Boolean) s.value);
                     break;
+                case LONG:
+                    m.setLong("value", (Long) s.value);
+                    break;
                 case UUID:
                     m.setIntArray("value", com.futureold.entity.EntityLlama.uuidToInts((java.util.UUID) s.value));
                     break;
@@ -406,6 +418,10 @@ public final class Brain<E extends EntityCreature> {
                     break;
                 case BOOL:
                     value = v instanceof NBTTagByte ? ((NBTTagByte) v).func_150290_f() != 0 : null;
+                    break;
+                case LONG:
+                    value = v instanceof net.minecraft.nbt.NBTTagLong ? ((net.minecraft.nbt.NBTTagLong) v).func_150291_c()
+                        : null;
                     break;
                 case UUID:
                     value = v instanceof net.minecraft.nbt.NBTTagIntArray

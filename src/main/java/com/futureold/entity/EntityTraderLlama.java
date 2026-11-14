@@ -12,14 +12,13 @@ import com.futureold.entity.ai.Goals;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
 /**
- * 26.3's TraderLlama: a llama in the wandering trader's decor (unless it wears a carpet) that panics at 2, spits at
- * zombies (not zombified piglins), and is gone after 47999 ticks ("DespawnDelay") unless it is tamed, leashed, ridden
- * by a player, age locked or persistent; its babies are trader llamas that stay. Its finalizeSpawn's group data
- * without babies is replaced by Llama's (one in 20 a baby after the first), so a group of them is as llamas'.
- * <p>
- * 1.7.10 has no wandering trader nor illagers: what 26.3's trader llama does for its trader (keeping its despawn
- * time, not letting a player on while leashed to it, defending it) and its spitting at illagers never come about; it
- * comes only from its spawn egg.
+ * 26.3's TraderLlama: a llama in the wandering trader's decor (unless it wears a carpet) that panics at 2, defends
+ * the wandering trader it is leashed to (whoever hurt it last), spits at zombies (not zombified piglins) and illagers,
+ * and is gone after 47999 ticks ("DespawnDelay"; leashed to its trader, one less than the trader's) unless it is tamed,
+ * leashed to something else, ridden by a player, age locked or persistent; a player cannot get on it while its trader
+ * holds it. Its babies are trader llamas that stay. Its finalizeSpawn's group data without babies is replaced by
+ * Llama's (one in 20 a baby after the first), so a group of them is as llamas'; spawned by the trader's spawner it is
+ * an adult (entity/WanderingTraderSpawner).
  */
 public class EntityTraderLlama extends EntityLlama {
 
@@ -33,6 +32,7 @@ public class EntityTraderLlama extends EntityLlama {
         // registerGoals: Llama's, then these
         this.traderPanic = new Goals.Panic(this.ai, 2.0D);
         this.ai.goalSelector.addGoal(1, this.traderPanic);
+        this.ai.targetSelector.addGoal(1, new DefendWanderingTrader());
         this.ai.targetSelector.addGoal(
             2,
             new Goals.NearestAttackableTarget(
@@ -41,6 +41,49 @@ public class EntityTraderLlama extends EntityLlama {
                 10,
                 true,
                 (EntityLivingBase e) -> !(e instanceof EntityPigZombie)));
+        this.ai.targetSelector.addGoal(2, new Goals.NearestAttackableTarget(this.ai, EntityModZombie.class, true));
+        this.ai.targetSelector.addGoal(2, new Goals.NearestAttackableTarget(this.ai, EntityModIllager.class, true));
+    }
+
+    /** TraderLlamaDefendWanderingTraderGoal: the one that hurt its trader last. */
+    private final class DefendWanderingTrader extends Goals.TargetGoal {
+
+        private EntityLivingBase ownerLastHurtBy;
+        private int timestamp;
+
+        DefendWanderingTrader() {
+            super(EntityTraderLlama.this.ai, false);
+            setFlags(TARGET);
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!(getLeashedToEntity() instanceof EntityWanderingTrader)) {
+                return false;
+            }
+            EntityWanderingTrader owner = (EntityWanderingTrader) getLeashedToEntity();
+            this.ownerLastHurtBy = owner.getAITarget();
+            int stamp = owner.func_142015_aE();
+            return stamp != this.timestamp && this.ownerLastHurtBy != null
+                && Goals.test(this.ai, this.ownerLastHurtBy, true, this.ai.followRange(), true, true, null);
+        }
+
+        @Override
+        public void start() {
+            this.ai.setTarget(this.ownerLastHurtBy);
+            if (getLeashedToEntity() instanceof EntityWanderingTrader) {
+                this.timestamp = ((EntityWanderingTrader) getLeashedToEntity()).func_142015_aE();
+            }
+            super.start();
+        }
+    }
+
+    /** doPlayerRide: not while its trader holds it. */
+    @Override
+    protected void doPlayerRide(EntityPlayer player) {
+        if (!(getLeashedToEntity() instanceof EntityWanderingTrader)) {
+            super.doPlayerRide(player);
+        }
     }
 
     /** 26.3's client tracking range: 10 chunks. */
@@ -75,7 +118,9 @@ public class EntityTraderLlama extends EntityLlama {
 
     private void maybeDespawn() {
         if (canDespawnNow()) {
-            this.despawnDelay--;
+            this.despawnDelay = getLeashedToEntity() instanceof EntityWanderingTrader
+                ? ((EntityWanderingTrader) getLeashedToEntity()).getDespawnDelay() - 1
+                : this.despawnDelay - 1;
             if (this.despawnDelay <= 0) {
                 clearLeashed(true, false);
                 setDead();
@@ -84,7 +129,7 @@ public class EntityTraderLlama extends EntityLlama {
     }
 
     private boolean canDespawnNow() {
-        return !isTamed() && !getLeashed()
+        return !isTamed() && !(getLeashed() && !(getLeashedToEntity() instanceof EntityWanderingTrader))
             && !(this.riddenByEntity instanceof EntityPlayer)
             && !AgeLock.isLocked(this)
             && !isNoDespawnRequired();

@@ -11019,6 +11019,30 @@
    "mob/chicken/plop"
   ]
  },
+ "item.book.page_turn": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/book/open_flip1",
+    "volume": 2.0
+   },
+   {
+    "name": "item/book/open_flip2",
+    "volume": 2.0
+   },
+   {
+    "name": "item/book/open_flip3",
+    "volume": 2.0
+   }
+  ]
+ },
+ "item.book.put": {
+  "category": "player",
+  "sounds": [
+   "item/book/close_put1",
+   "item/book/close_put2"
+  ]
+ },
  "block.bell.use": {
   "category": "block",
   "sounds": [
@@ -11285,6 +11309,206 @@
    "mob/squid/squirt1",
    "mob/squid/squirt2",
    "mob/squid/squirt3"
+  ]
+ },
+ "entity.villager.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/idle1",
+   "mob/villager/idle2",
+   "mob/villager/idle3"
+  ]
+ },
+ "entity.villager.celebrate": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/yes1",
+   "mob/villager/yes2",
+   "mob/villager/yes3"
+  ]
+ },
+ "entity.villager.death": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/death"
+  ]
+ },
+ "entity.villager.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/hit1",
+   "mob/villager/hit2",
+   "mob/villager/hit3",
+   "mob/villager/hit4"
+  ]
+ },
+ "entity.villager.no": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/no1",
+   "mob/villager/no2",
+   "mob/villager/no3"
+  ]
+ },
+ "entity.villager.trade": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/haggle1",
+   "mob/villager/haggle2",
+   "mob/villager/haggle3"
+  ]
+ },
+ "entity.villager.yes": {
+  "category": "player",
+  "sounds": [
+   "mob/villager/yes1",
+   "mob/villager/yes2",
+   "mob/villager/yes3"
+  ]
+ },
+ "entity.villager.work_armorer": {
+  "category": "player",
+  "sounds": [
+   "block/blastfurnace/blastfurnace1",
+   "block/blastfurnace/blastfurnace2",
+   "block/blastfurnace/blastfurnace3",
+   "block/blastfurnace/blastfurnace4",
+   "block/blastfurnace/blastfurnace5"
+  ]
+ },
+ "entity.villager.work_butcher": {
+  "category": "player",
+  "sounds": [
+   "block/smoker/smoker1",
+   "block/smoker/smoker2",
+   "block/smoker/smoker3",
+   "block/smoker/smoker4",
+   "block/smoker/smoker5"
+  ]
+ },
+ "entity.villager.work_cartographer": {
+  "category": "player",
+  "sounds": [
+   "ui/cartography_table/drawmap1",
+   "ui/cartography_table/drawmap2",
+   "ui/cartography_table/drawmap3"
+  ]
+ },
+ "entity.villager.work_cleric": {
+  "category": "player",
+  "sounds": [
+   "block/brewing_stand/brew1",
+   "block/brewing_stand/brew2"
+  ]
+ },
+ "entity.villager.work_farmer": {
+  "category": "player",
+  "sounds": [
+   "block/composter/fill_success1",
+   "block/composter/fill_success2",
+   "block/composter/fill_success3",
+   "block/composter/fill_success4"
+  ]
+ },
+ "entity.villager.work_fisherman": {
+  "category": "player",
+  "sounds": [
+   "block/barrel/open1",
+   "block/barrel/open2"
+  ]
+ },
+ "entity.villager.work_fletcher": {
+  "category": "player",
+  "sounds": [
+   "block/fletching_table/fletching_table1",
+   "block/fletching_table/fletching_table2"
+  ]
+ },
+ "entity.villager.work_leatherworker": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "block/cauldron/dye1",
+    "volume": 0.9
+   },
+   {
+    "name": "block/cauldron/dye2",
+    "volume": 0.9
+   },
+   {
+    "name": "block/cauldron/dye3",
+    "volume": 0.9
+   }
+  ]
+ },
+ "entity.villager.work_librarian": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/book/open_flip1",
+    "volume": 2.0
+   },
+   {
+    "name": "item/book/open_flip2",
+    "volume": 2.0
+   },
+   {
+    "name": "item/book/open_flip3",
+    "volume": 2.0
+   }
+  ]
+ },
+ "entity.villager.work_mason": {
+  "category": "player",
+  "sounds": [
+   "ui/stonecutter/cut1",
+   {
+    "name": "ui/stonecutter/cut1",
+    "pitch": 0.92
+   },
+   "ui/stonecutter/cut2",
+   {
+    "name": "ui/stonecutter/cut2",
+    "pitch": 0.92
+   }
+  ]
+ },
+ "entity.villager.work_shepherd": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "ui/loom/take_result1",
+    "volume": 0.5
+   },
+   {
+    "name": "ui/loom/take_result2",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.villager.work_toolsmith": {
+  "category": "player",
+  "sounds": [
+   "block/smithing_table/smithing_table1",
+   "block/smithing_table/smithing_table2",
+   "block/smithing_table/smithing_table3"
+  ]
+ },
+ "entity.villager.work_weaponsmith": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "block/grindstone/grindstone1",
+    "volume": 0.5
+   },
+   {
+    "name": "block/grindstone/grindstone2",
+    "volume": 0.5
+   },
+   {
+    "name": "block/grindstone/grindstone3",
+    "volume": 0.5
+   }
   ]
  },
  "entity.bee.loop": {
@@ -16827,6 +17051,156 @@
    "mob/glow_squid/squirt3"
   ]
  },
+ "entity.wandering_trader.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/idle1",
+   "mob/wandering_trader/idle2",
+   "mob/wandering_trader/idle3",
+   "mob/wandering_trader/idle4",
+   "mob/wandering_trader/idle5"
+  ]
+ },
+ "entity.wandering_trader.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/death"
+  ]
+ },
+ "entity.wandering_trader.disappeared": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wandering_trader/disappeared1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/wandering_trader/disappeared2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.wandering_trader.drink_milk": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/drink_milk1",
+   "mob/wandering_trader/drink_milk2",
+   "mob/wandering_trader/drink_milk3",
+   "mob/wandering_trader/drink_milk4",
+   "mob/wandering_trader/drink_milk5"
+  ]
+ },
+ "entity.wandering_trader.drink_potion": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wandering_trader/drink_potion",
+    "volume": 0.7
+   },
+   {
+    "name": "random/drink",
+    "volume": 0.65
+   }
+  ]
+ },
+ "entity.wandering_trader.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/hurt1",
+   "mob/wandering_trader/hurt2",
+   "mob/wandering_trader/hurt3",
+   "mob/wandering_trader/hurt4"
+  ]
+ },
+ "entity.wandering_trader.no": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/no1",
+   "mob/wandering_trader/no2",
+   "mob/wandering_trader/no3",
+   "mob/wandering_trader/no4",
+   "mob/wandering_trader/no5"
+  ]
+ },
+ "entity.wandering_trader.reappeared": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wandering_trader/reappeared1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/wandering_trader/reappeared2",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.wandering_trader.trade": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/haggle1",
+   "mob/wandering_trader/haggle2",
+   "mob/wandering_trader/haggle3"
+  ]
+ },
+ "entity.wandering_trader.yes": {
+  "category": "player",
+  "sounds": [
+   "mob/wandering_trader/yes1",
+   "mob/wandering_trader/yes2",
+   "mob/wandering_trader/yes3",
+   "mob/wandering_trader/yes4"
+  ]
+ },
+ "entity.zombie_villager.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_villager/say1",
+   "mob/zombie_villager/say2",
+   "mob/zombie_villager/say3"
+  ]
+ },
+ "entity.zombie_villager.converted": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie/unfect"
+  ]
+ },
+ "entity.zombie_villager.cure": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie/remedy"
+  ]
+ },
+ "entity.zombie_villager.death": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_villager/death"
+  ]
+ },
+ "entity.zombie_villager.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie_villager/hurt1",
+   "mob/zombie_villager/hurt2"
+  ]
+ },
+ "entity.zombie_villager.step": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie/step1",
+   "mob/zombie/step2",
+   "mob/zombie/step3",
+   "mob/zombie/step4",
+   "mob/zombie/step5"
+  ]
+ },
+ "entity.zombie.infect": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie/infect"
+  ]
+ },
  "block.beehive.drip": {
   "category": "block",
   "sounds": [
@@ -17111,6 +17485,76 @@
    "entity/leashknot/unleash1",
    "entity/leashknot/unleash2",
    "entity/leashknot/unleash3"
+  ]
+ },
+ "item.crop.plant": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "item/plant/crop1",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop1",
+    "volume": 0.45,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/plant/crop2",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop2",
+    "volume": 0.45,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/plant/crop3",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop3",
+    "volume": 0.45,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/plant/crop4",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop4",
+    "volume": 0.45,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/plant/crop5",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop5",
+    "volume": 0.45,
+    "pitch": 1.2
+   },
+   {
+    "name": "item/plant/crop6",
+    "volume": 0.45
+   },
+   {
+    "name": "item/plant/crop6",
+    "volume": 0.45,
+    "pitch": 1.2
+   }
+  ]
+ },
+ "block.cobweb.place": {
+  "category": "block",
+  "sounds": [
+   "block/cobweb/break1",
+   "block/cobweb/break2",
+   "block/cobweb/break3",
+   "block/cobweb/break4",
+   "block/cobweb/break5",
+   "block/cobweb/break6"
   ]
  },
  "item.shield.block": {

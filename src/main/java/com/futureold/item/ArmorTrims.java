@@ -328,6 +328,24 @@ public final class ArmorTrims {
             .setInteger("color", color);
     }
 
+    /**
+     * DyedItemColor.applyDyes of a stack: a dyeable item (one of it) dyed the colors of the dyes (DyeColor's order,
+     * 0 white to 15 black), with its own; another item unchanged.
+     */
+    public static ItemStack applyDyes(ItemStack stack, List<Integer> dyeColors) {
+        if (!isDyeable(stack)) {
+            return stack;
+        }
+        List<Integer> colors = new ArrayList<>();
+        for (int d : dyeColors) {
+            colors.add(DYE_TEXTURE[d]);
+        }
+        ItemStack out = stack.copy();
+        out.stackSize = 1;
+        setColor(out, applyDyes(color(stack), colors));
+        return out;
+    }
+
     /** DyedItemColor.applyDyes. */
     static int applyDyes(int current, List<Integer> dyes) {
         int r = 0, g = 0, b = 0, intensity = 0, count = 0;

@@ -228,6 +228,7 @@ public final class Vibrations {
             BlockObserver.changed(this.world, x, y, z);
             com.futureold.entity.ai.PathTypes.invalidate(this.world, x, y, z);
             com.futureold.entity.ai.PathNavigation.blockChanged(this.world, x, y, z);
+            com.futureold.entity.Pois.blockChanged(this.world, x, y, z);
         }
 
         @Override

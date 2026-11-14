@@ -629,6 +629,12 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             loved.add(0, new ItemStack(Items.gold_nugget));
             m.special(oneOf(loved.toArray(new ItemStack[0])).when("inventory"));
         }
+        if (e instanceof com.futureold.entity.EntityWanderingTrader) {
+            // what it drinks (UseItemGoal: invisibility at dusk, milk at dawn), at 1.7.10's equipment drop chance
+            Drop held = oneOf(new ItemStack(Items.potionitem, 1, 8206), new ItemStack(Items.milk_bucket)).when("held");
+            equipmentChance(held);
+            m.special(held);
+        }
         if (e instanceof com.futureold.entity.EntityPiglinBrute) {
             Drop held = new Drop(new ItemStack(Items.golden_axe)).when("held");
             equipmentChance(held);

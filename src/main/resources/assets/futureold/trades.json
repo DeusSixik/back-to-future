@@ -1,0 +1,7496 @@
+{
+ "types": [
+  "desert",
+  "jungle",
+  "plains",
+  "savanna",
+  "snow",
+  "swamp",
+  "taiga"
+ ],
+ "professions": [
+  {
+   "id": "none",
+   "job_sites": [],
+   "trades": {}
+  },
+  {
+   "id": "armorer",
+   "job_sites": [
+    "futureold:blast_furnace:0"
+   ],
+   "trades": {
+    "1": "armorer/level_1",
+    "2": "armorer/level_2",
+    "3": "armorer/level_3",
+    "4": "armorer/level_4",
+    "5": "armorer/level_5"
+   }
+  },
+  {
+   "id": "butcher",
+   "job_sites": [
+    "futureold:smoker:0"
+   ],
+   "trades": {
+    "1": "butcher/level_1",
+    "2": "butcher/level_2",
+    "3": "butcher/level_3",
+    "4": "butcher/level_4",
+    "5": "butcher/level_5"
+   }
+  },
+  {
+   "id": "cartographer",
+   "job_sites": [
+    "futureold:cube_28:3"
+   ],
+   "trades": {
+    "1": "cartographer/level_1",
+    "2": "cartographer/level_2",
+    "3": "cartographer/level_3",
+    "4": "cartographer/level_4",
+    "5": "cartographer/level_5"
+   }
+  },
+  {
+   "id": "cleric",
+   "job_sites": [
+    "minecraft:brewing_stand:0"
+   ],
+   "trades": {
+    "1": "cleric/level_1",
+    "2": "cleric/level_2",
+    "3": "cleric/level_3",
+    "4": "cleric/level_4",
+    "5": "cleric/level_5"
+   }
+  },
+  {
+   "id": "farmer",
+   "job_sites": [
+    "futureold:composter:0"
+   ],
+   "trades": {
+    "1": "farmer/level_1",
+    "2": "farmer/level_2",
+    "3": "farmer/level_3",
+    "4": "farmer/level_4",
+    "5": "farmer/level_5"
+   }
+  },
+  {
+   "id": "fisherman",
+   "job_sites": [
+    "futureold:barrel:0"
+   ],
+   "trades": {
+    "1": "fisherman/level_1",
+    "2": "fisherman/level_2",
+    "3": "fisherman/level_3",
+    "4": "fisherman/level_4",
+    "5": "fisherman/level_5"
+   }
+  },
+  {
+   "id": "fletcher",
+   "job_sites": [
+    "futureold:cube_28:4"
+   ],
+   "trades": {
+    "1": "fletcher/level_1",
+    "2": "fletcher/level_2",
+    "3": "fletcher/level_3",
+    "4": "fletcher/level_4",
+    "5": "fletcher/level_5"
+   }
+  },
+  {
+   "id": "leatherworker",
+   "job_sites": [
+    "futureold:lava_cauldron:0",
+    "minecraft:cauldron:0"
+   ],
+   "trades": {
+    "1": "leatherworker/level_1",
+    "2": "leatherworker/level_2",
+    "3": "leatherworker/level_3",
+    "4": "leatherworker/level_4",
+    "5": "leatherworker/level_5"
+   }
+  },
+  {
+   "id": "librarian",
+   "job_sites": [
+    "futureold:lectern:0"
+   ],
+   "trades": {
+    "1": "librarian/level_1",
+    "2": "librarian/level_2",
+    "3": "librarian/level_3",
+    "4": "librarian/level_4",
+    "5": "librarian/level_5"
+   }
+  },
+  {
+   "id": "mason",
+   "job_sites": [
+    "futureold:stonecutter:0"
+   ],
+   "trades": {
+    "1": "mason/level_1",
+    "2": "mason/level_2",
+    "3": "mason/level_3",
+    "4": "mason/level_4",
+    "5": "mason/level_5"
+   }
+  },
+  {
+   "id": "nitwit",
+   "job_sites": [],
+   "trades": {}
+  },
+  {
+   "id": "shepherd",
+   "job_sites": [
+    "futureold:loom:0"
+   ],
+   "trades": {
+    "1": "shepherd/level_1",
+    "2": "shepherd/level_2",
+    "3": "shepherd/level_3",
+    "4": "shepherd/level_4",
+    "5": "shepherd/level_5"
+   }
+  },
+  {
+   "id": "toolsmith",
+   "job_sites": [
+    "futureold:cube_28:5"
+   ],
+   "trades": {
+    "1": "toolsmith/level_1",
+    "2": "toolsmith/level_2",
+    "3": "toolsmith/level_3",
+    "4": "toolsmith/level_4",
+    "5": "toolsmith/level_5"
+   }
+  },
+  {
+   "id": "weaponsmith",
+   "job_sites": [
+    "futureold:grindstone:0"
+   ],
+   "trades": {
+    "1": "weaponsmith/level_1",
+    "2": "weaponsmith/level_2",
+    "3": "weaponsmith/level_3",
+    "4": "weaponsmith/level_4",
+    "5": "weaponsmith/level_5"
+   }
+  }
+ ],
+ "sets": {
+  "armorer/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:coal:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "smith/1/coal_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:iron_leggings:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "armorer/1/emerald_iron_leggings"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:iron_boots:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "armorer/1/emerald_iron_boots"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:iron_helmet:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "armorer/1/emerald_iron_helmet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 9
+     },
+     "gives": {
+      "item": "minecraft:iron_chestplate:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "armorer/1/emerald_iron_chestplate"
+    }
+   ]
+  },
+  "armorer/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:iron_ingot:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "smith/2/iron_ingot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 36
+     },
+     "gives": {
+      "item": "futureold:bell:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "smith/2/emerald_bell"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:chainmail_boots:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "armorer/2/emerald_chainmail_boots"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:chainmail_leggings:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "armorer/2/emerald_chainmail_leggings"
+    }
+   ]
+  },
+  "armorer/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:lava_bucket:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "armorer/3/lava_bucket_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:chainmail_helmet:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "armorer/3/emerald_chainmail_helmet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:chainmail_chestplate:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "armorer/3/emerald_chainmail_chestplate"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:shield:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "armorer/3/emerald_shield"
+    },
+    {
+     "wants": {
+      "item": "minecraft:diamond:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "armorer/3/diamond_emerald"
+    }
+   ]
+  },
+  "armorer/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 14
+     },
+     "gives": {
+      "item": "minecraft:diamond_leggings:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "armorer/4/emerald_enchanted_diamond_leggings"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "gives": {
+      "item": "minecraft:diamond_boots:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "armorer/4/emerald_enchanted_diamond_boots"
+    }
+   ]
+  },
+  "armorer/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "gives": {
+      "item": "minecraft:diamond_helmet:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "armorer/5/emerald_enchanted_diamond_helmet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 16
+     },
+     "gives": {
+      "item": "minecraft:diamond_chestplate:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "armorer/5/emerald_enchanted_diamond_chestplate"
+    }
+   ]
+  },
+  "butcher/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:chicken:0",
+      "count": 14
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "butcher/1/chicken_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:porkchop:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "butcher/1/porkchop_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:rabbit:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "butcher/1/rabbit_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:rabbit_stew:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "butcher/1/emerald_rabbit_stew"
+    }
+   ]
+  },
+  "butcher/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:coal:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "butcher/2/coal_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:cooked_porkchop:0",
+      "count": 5
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "butcher/2/emerald_cooked_porkchop"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:cooked_chicken:0",
+      "count": 8
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "butcher/2/emerald_cooked_chicken"
+    }
+   ]
+  },
+  "butcher/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:mutton:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "butcher/3/mutton_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:beef:0",
+      "count": 10
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "butcher/3/beef_emerald"
+    }
+   ]
+  },
+  "butcher/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:cube_24:0",
+      "count": 10
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "butcher/4/dried_kelp_block_emerald"
+    }
+   ]
+  },
+  "butcher/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:sweet_berries:0",
+      "count": 10
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "butcher/5/sweet_berries_emerald"
+    }
+   ]
+  },
+  "cartographer/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:paper:0",
+      "count": 24
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "cartographer/1/paper_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:map:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "cartographer/1/emerald_map"
+    }
+   ]
+  },
+  "cartographer/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:glass_pane:0",
+      "count": 11
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "cartographer/2/glass_pane_emerald"
+    }
+   ]
+  },
+  "cartographer/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "cartographer/3/compass_emerald"
+    }
+   ]
+  },
+  "cartographer/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:item_frame:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "cartographer/4/emerald_item_frame"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:white_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "snow",
+      "plains"
+     ],
+     "id": "cartographer/4/emerald_white_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:orange_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "savanna",
+      "desert"
+     ],
+     "id": "cartographer/4/emerald_orange_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:magenta_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "savanna"
+     ],
+     "id": "cartographer/4/emerald_magenta_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:blue_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "snow",
+      "taiga"
+     ],
+     "id": "cartographer/4/emerald_blue_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:light_blue_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "snow",
+      "swamp"
+     ],
+     "id": "cartographer/4/emerald_light_blue_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:yellow_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "plains",
+      "jungle"
+     ],
+     "id": "cartographer/4/emerald_yellow_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:lime_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "desert",
+      "taiga"
+     ],
+     "id": "cartographer/4/emerald_lime_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:pink_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "taiga",
+      "plains"
+     ],
+     "id": "cartographer/4/emerald_pink_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:gray_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "desert"
+     ],
+     "id": "cartographer/4/emerald_gray_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:cyan_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "desert",
+      "snow"
+     ],
+     "id": "cartographer/4/emerald_cyan_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:purple_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "taiga",
+      "swamp"
+     ],
+     "id": "cartographer/4/emerald_purple_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:brown_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "plains",
+      "jungle"
+     ],
+     "id": "cartographer/4/emerald_brown_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:green_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "desert",
+      "savanna",
+      "jungle"
+     ],
+     "id": "cartographer/4/emerald_green_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:red_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "snow",
+      "savanna"
+     ],
+     "id": "cartographer/4/emerald_red_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:black_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "types": [
+      "swamp"
+     ],
+     "id": "cartographer/4/emerald_black_banner"
+    }
+   ]
+  },
+  "cartographer/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "gives": {
+      "item": "futureold:material:19",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "cartographer/5/emerald_globe_banner_pattern"
+    }
+   ]
+  },
+  "cleric/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:rotten_flesh:0",
+      "count": 32
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "cleric/1/rotten_flesh_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:redstone:0",
+      "count": 2
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "cleric/1/emerald_redstone"
+    }
+   ]
+  },
+  "cleric/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:gold_ingot:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "cleric/2/gold_ingot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:4",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "cleric/2/emerald_lapis_lazuli"
+    }
+   ]
+  },
+  "cleric/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:29",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "cleric/3/rabbit_foot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:glowstone:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "cleric/3/emerald_glowstone"
+    }
+   ]
+  },
+  "cleric/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:56",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "cleric/4/turtle_scute_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:glass_bottle:0",
+      "count": 9
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "cleric/4/glass_bottle_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:ender_pearl:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "cleric/4/emerald_ender_pearl"
+    }
+   ]
+  },
+  "cleric/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:nether_wart:0",
+      "count": 22
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "cleric/5/nether_wart_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:experience_bottle:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "cleric/5/emerald_experience_bottle"
+    }
+   ]
+  },
+  "farmer/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:wheat:0",
+      "count": 20
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "farmer/1/wheat_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:potato:0",
+      "count": 26
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "farmer/1/potato_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:carrot:0",
+      "count": 22
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "farmer/1/carrot_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:beetroot:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "farmer/1/beetroot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:bread:0",
+      "count": 6
+     },
+     "max_uses": 16,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "farmer/1/emerald_bread"
+    }
+   ]
+  },
+  "farmer/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:pumpkin:0",
+      "count": 6
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "farmer/2/pumpkin_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:pumpkin_pie:0",
+      "count": 4
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "farmer/2/emerald_pumpkin_pie"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:apple:0",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "farmer/2/emerald_apple"
+    }
+   ]
+  },
+  "farmer/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:cookie:0",
+      "count": 18
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "farmer/3/emerald_cookie"
+    },
+    {
+     "wants": {
+      "item": "minecraft:melon_block:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "farmer/3/melon_emerald"
+    }
+   ]
+  },
+  "farmer/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:cake:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "farmer/4/emerald_cake"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:suspicious_stew:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_stew_effect",
+       "effects": [
+        {
+         "id": "night_vision",
+         "duration": 5
+        },
+        {
+         "id": "jump_boost",
+         "duration": 8
+        },
+        {
+         "id": "weakness",
+         "duration": 7
+        },
+        {
+         "id": "blindness",
+         "duration": 6
+        },
+        {
+         "id": "poison",
+         "duration": 14
+        },
+        {
+         "id": "saturation",
+         "duration": 7
+        }
+       ]
+      }
+     ],
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "farmer/4/emerald_suspicious_stew"
+    }
+   ]
+  },
+  "farmer/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:golden_carrot:0",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "farmer/5/emerald_golden_carrot"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:speckled_melon:0",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "farmer/5/emerald_glistening_melon_slice"
+    }
+   ]
+  },
+  "fisherman/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:string:0",
+      "count": 20
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "fisherman/1/string_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:coal:0",
+      "count": 10
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "fisherman/1/coal_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:fish:0",
+      "count": 6
+     },
+     "additional_wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:cooked_fished:0",
+      "count": 6
+     },
+     "max_uses": 16,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "fisherman/1/raw_cod_and_emerald_cooked_cod"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cod_bucket:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "fisherman/1/emerald_cod_bucket"
+    }
+   ]
+  },
+  "fisherman/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:fish:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "fisherman/2/cod_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:fish:1",
+      "count": 6
+     },
+     "additional_wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:cooked_fished:1",
+      "count": 6
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "fisherman/2/salmon_and_emerald_cooked_salmon"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:campfire:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "fisherman/2/emerald_campfire"
+    }
+   ]
+  },
+  "fisherman/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:fish:1",
+      "count": 13
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "fisherman/3/salmon_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:fishing_rod:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "fisherman/3/emerald_enchanted_fishing_rod"
+    }
+   ]
+  },
+  "fisherman/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:fish:2",
+      "count": 6
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "fisherman/4/tropical_fish_emerald"
+    }
+   ]
+  },
+  "fisherman/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:fish:3",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "fisherman/5/pufferfish_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:boat:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "types": [
+      "plains"
+     ],
+     "id": "fisherman/5/oak_boat_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:spruce_boat:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "types": [
+      "taiga",
+      "snow"
+     ],
+     "id": "fisherman/5/spruce_boat_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:jungle_boat:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "types": [
+      "desert",
+      "jungle"
+     ],
+     "id": "fisherman/5/jungle_boat_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:acacia_boat:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "types": [
+      "savanna"
+     ],
+     "id": "fisherman/5/acacia_boat_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:dark_oak_boat:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "types": [
+      "swamp"
+     ],
+     "id": "fisherman/5/dark_oak_boat_emerald"
+    }
+   ]
+  },
+  "fletcher/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:stick:0",
+      "count": 32
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "fletcher/1/stick_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:arrow:0",
+      "count": 16
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "fletcher/1/emerald_arrow"
+    },
+    {
+     "wants": {
+      "item": "minecraft:gravel:0",
+      "count": 10
+     },
+     "additional_wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:flint:0",
+      "count": 10
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "fletcher/1/gravel_and_emerald_flint"
+    }
+   ]
+  },
+  "fletcher/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:flint:0",
+      "count": 26
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "fletcher/2/flint_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:bow:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "fletcher/2/emerald_bow"
+    }
+   ]
+  },
+  "fletcher/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:string:0",
+      "count": 14
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "fletcher/3/string_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:crossbow:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "fletcher/3/emerald_crossbow"
+    }
+   ]
+  },
+  "fletcher/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:feather:0",
+      "count": 24
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "fletcher/4/feather_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:bow:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "fletcher/4/emerald_enchanted_bow"
+    }
+   ]
+  },
+  "fletcher/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:tripwire_hook:0",
+      "count": 8
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "fletcher/5/tripwire_hook_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:crossbow:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "fletcher/5/emerald_enchanted_crossbow"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "additional_wants": {
+      "item": "minecraft:arrow:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:tipped_arrow:0",
+      "count": 5
+     },
+     "modifiers": [
+      {
+       "type": "set_random_potion",
+       "potions": [
+        "wind_charged",
+        "oozing",
+        "infested",
+        "weaving",
+        "night_vision",
+        "long_night_vision",
+        "invisibility",
+        "long_invisibility",
+        "fire_resistance",
+        "long_fire_resistance",
+        "leaping",
+        "long_leaping",
+        "strong_leaping",
+        "slowness",
+        "long_slowness",
+        "strong_slowness",
+        "turtle_master",
+        "long_turtle_master",
+        "strong_turtle_master",
+        "swiftness",
+        "long_swiftness",
+        "strong_swiftness",
+        "water_breathing",
+        "long_water_breathing",
+        "healing",
+        "strong_healing",
+        "harming",
+        "strong_harming",
+        "poison",
+        "long_poison",
+        "strong_poison",
+        "regeneration",
+        "long_regeneration",
+        "strong_regeneration",
+        "strength",
+        "long_strength",
+        "strong_strength",
+        "weakness",
+        "long_weakness",
+        "slow_falling",
+        "long_slow_falling"
+       ]
+      }
+     ],
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "fletcher/5/arrow_and_emerald_tipped_arrow"
+    }
+   ]
+  },
+  "leatherworker/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:leather:0",
+      "count": 6
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "leatherworker/1/leather_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:leather_leggings:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/1/emerald_dyed_leather_leggings"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:leather_chestplate:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/1/emerald_dyed_leather_chestplate"
+    }
+   ]
+  },
+  "leatherworker/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:flint:0",
+      "count": 26
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "leatherworker/2/flint_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:leather_helmet:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/2/emerald_dyed_leather_helmet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:leather_boots:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/2/emerald_dyed_leather_boots"
+    }
+   ]
+  },
+  "leatherworker/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:28",
+      "count": 9
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "leatherworker/3/rabbit_hide_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 7
+     },
+     "gives": {
+      "item": "minecraft:leather_chestplate:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/3/emerald_dyed_leather_chestplate"
+    }
+   ]
+  },
+  "leatherworker/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:56",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "leatherworker/4/turtle_scute_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 6
+     },
+     "gives": {
+      "item": "futureold:leather_horse_armor:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/4/emerald_dyed_leather_horse_armor"
+    }
+   ]
+  },
+  "leatherworker/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 6
+     },
+     "gives": {
+      "item": "minecraft:saddle:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/5/emerald_saddle"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:leather_helmet:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "set_random_dyes",
+       "count": {
+        "type": "minecraft:add",
+        "inputs": [
+         1,
+         {
+          "type": "minecraft:binomial",
+          "n": 2,
+          "p": 0.75
+         }
+        ]
+       }
+      },
+      {
+       "type": "require",
+       "component": "dyed_color"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "leatherworker/5/emerald_dyed_leather_helmet"
+    }
+   ]
+  },
+  "librarian/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:paper:0",
+      "count": 24
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "librarian/1/paper_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 0
+     },
+     "additional_wants": {
+      "item": "minecraft:book:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:enchanted_book:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_randomly",
+       "cost": true,
+       "only_compatible": false,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge",
+        "binding_curse",
+        "vanishing_curse",
+        "frost_walker",
+        "mending"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "stored_enchantments"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "double_price": [
+      "binding_curse",
+      "vanishing_curse",
+      "swift_sneak",
+      "soul_speed",
+      "frost_walker",
+      "mending",
+      "wind_burst"
+     ],
+     "id": "librarian/1/emerald_and_book_enchanted_book"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 9
+     },
+     "gives": {
+      "item": "minecraft:bookshelf:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "librarian/1/emerald_bookshelf"
+    }
+   ]
+  },
+  "librarian/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:book:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "librarian/2/book_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 0
+     },
+     "additional_wants": {
+      "item": "minecraft:book:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:enchanted_book:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_randomly",
+       "cost": true,
+       "only_compatible": false,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge",
+        "binding_curse",
+        "vanishing_curse",
+        "frost_walker",
+        "mending"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "stored_enchantments"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "double_price": [
+      "binding_curse",
+      "vanishing_curse",
+      "swift_sneak",
+      "soul_speed",
+      "frost_walker",
+      "mending",
+      "wind_burst"
+     ],
+     "id": "librarian/2/emerald_and_book_enchanted_book"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:lantern_1:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "librarian/2/emerald_lantern"
+    }
+   ]
+  },
+  "librarian/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:dye:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "librarian/3/ink_sac_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 0
+     },
+     "additional_wants": {
+      "item": "minecraft:book:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:enchanted_book:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_randomly",
+       "cost": true,
+       "only_compatible": false,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge",
+        "binding_curse",
+        "vanishing_curse",
+        "frost_walker",
+        "mending"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "stored_enchantments"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "double_price": [
+      "binding_curse",
+      "vanishing_curse",
+      "swift_sneak",
+      "soul_speed",
+      "frost_walker",
+      "mending",
+      "wind_burst"
+     ],
+     "id": "librarian/3/emerald_and_book_enchanted_book"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:glass:0",
+      "count": 4
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "librarian/3/emerald_glass"
+    }
+   ]
+  },
+  "librarian/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:writable_book:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "librarian/4/writable_book_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 0
+     },
+     "additional_wants": {
+      "item": "minecraft:book:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:enchanted_book:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_randomly",
+       "cost": true,
+       "only_compatible": false,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge",
+        "binding_curse",
+        "vanishing_curse",
+        "frost_walker",
+        "mending"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "stored_enchantments"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "double_price": [
+      "binding_curse",
+      "vanishing_curse",
+      "swift_sneak",
+      "soul_speed",
+      "frost_walker",
+      "mending",
+      "wind_burst"
+     ],
+     "id": "librarian/4/emerald_book_and_enchanted_book"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:clock:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "librarian/4/emerald_clock"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "librarian/4/emerald_compass"
+    }
+   ]
+  },
+  "librarian/level_5": {
+   "amount": 3,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:candle_8:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "librarian/5/emerald_yellow_candle"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:candle_7:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "librarian/5/emerald_red_candle"
+    }
+   ]
+  },
+  "mason/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:clay_ball:0",
+      "count": 10
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "mason/1/clay_ball_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:brick:0",
+      "count": 10
+     },
+     "max_uses": 16,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "mason/1/emerald_brick"
+    }
+   ]
+  },
+  "mason/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:stone:0",
+      "count": 20
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "mason/2/stone_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stonebrick:3",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "mason/2/emerald_chiseled_stone_bricks"
+    }
+   ]
+  },
+  "mason/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:cube_22:3",
+      "count": 16
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "mason/3/granite_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:cube_2:0",
+      "count": 16
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "mason/3/andesite_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:cube_22:1",
+      "count": 16
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "mason/3/diorite_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_25:0",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "mason/3/emerald_dripstone_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_22:13",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "mason/3/emerald_polished_andesite"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_37:0",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "mason/3/emerald_polished_diorite"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_37:1",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "mason/3/emerald_polished_granite"
+    }
+   ]
+  },
+  "mason/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:quartz:0",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "mason/4/quartz_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_white_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:1",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_orange_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_magenta_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_light_blue_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:4",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_yellow_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:5",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_lime_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:6",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_pink_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:7",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_gray_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:8",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_light_gray_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:9",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_cyan_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:10",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_purple_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:11",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_blue_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:12",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_brown_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:13",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_green_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:14",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_red_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stained_hardened_clay:15",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_black_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_3:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_white_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_2:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_orange_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_2:1",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_magenta_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_1:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_light_blue_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_3:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_yellow_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_2:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_lime_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_2:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_pink_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_1:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_gray_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_1:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_light_gray_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_0:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_cyan_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_3:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_purple_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_0:1",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_blue_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_0:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_brown_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_1:1",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_green_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_3:1",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_red_glazed_terracotta"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:glazed_0:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "mason/4/emerald_black_glazed_terracotta"
+    }
+   ]
+  },
+  "mason/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:quartz_block:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "mason/5/emerald_quartz_pillar"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:quartz_block:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "mason/5/emerald_quartz_block"
+    }
+   ]
+  },
+  "shepherd/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:wool:0",
+      "count": 18
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "shepherd/1/white_wool_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:wool:12",
+      "count": 18
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "shepherd/1/brown_wool_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:wool:7",
+      "count": 18
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "shepherd/1/gray_wool_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:wool:15",
+      "count": 18
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "shepherd/1/black_wool_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:shears:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "shepherd/1/emerald_shears"
+    }
+   ]
+  },
+  "shepherd/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:14",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/white_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:8",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/gray_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:material:26",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/black_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:12",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/light_blue_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:10",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/lime_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_white_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:1",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_orange_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:2",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_magenta_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:3",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_light_blue_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:4",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_yellow_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:5",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_lime_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:6",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_pink_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:7",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_gray_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:8",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_light_gray_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:9",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_cyan_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:10",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_purple_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:11",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_blue_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:12",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_brown_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:13",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_green_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:14",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_red_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wool:15",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_black_wool"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:0",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_white_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:1",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_orange_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:2",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_magenta_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:3",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_light_blue_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:4",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_yellow_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:5",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_lime_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:6",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_pink_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:7",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_gray_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:8",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_light_gray_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:9",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_cyan_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:10",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_purple_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:11",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_blue_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:12",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_brown_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:13",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_green_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:14",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_red_carpet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:carpet:15",
+      "count": 4
+     },
+     "max_uses": 16,
+     "xp": 5,
+     "reputation_discount": 0.05,
+     "id": "shepherd/2/emerald_black_carpet"
+    }
+   ]
+  },
+  "shepherd/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:dye:11",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/yellow_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:7",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/light_gray_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:14",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/orange_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:1",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/red_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:9",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/pink_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:white_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_white_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:orange_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_orange_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:magenta_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_magenta_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:light_blue_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_light_blue_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:yellow_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_yellow_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:lime_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_lime_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:pink_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_pink_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:gray_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_gray_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:light_gray_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_light_gray_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cyan_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_cyan_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:purple_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_purple_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:blue_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_blue_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:brown_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_brown_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:green_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_green_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:red_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_red_bed"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:black_bed:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "shepherd/3/emerald_black_bed"
+    }
+   ]
+  },
+  "shepherd/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "futureold:material:27",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/brown_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:5",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/purple_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "futureold:material:25",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/blue_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:2",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/green_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:13",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/magenta_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:dye:6",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/cyan_dye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:white_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_white_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:orange_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_orange_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:magenta_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_magenta_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:light_blue_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_light_blue_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:yellow_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_yellow_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:lime_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_lime_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:pink_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_pink_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:gray_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_gray_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:light_gray_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_light_gray_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cyan_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_cyan_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:purple_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_purple_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:blue_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_blue_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:brown_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_brown_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:green_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_green_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:red_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_red_banner"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:black_banner:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 15,
+     "reputation_discount": 0.05,
+     "id": "shepherd/4/emerald_black_banner"
+    }
+   ]
+  },
+  "shepherd/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:painting:0",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "shepherd/5/emerald_painting"
+    }
+   ]
+  },
+  "toolsmith/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:coal:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "smith/1/coal_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stone_axe:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/1/emerald_stone_axe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stone_shovel:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/1/emerald_stone_shovel"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stone_pickaxe:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/1/emerald_stone_pickaxe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:stone_hoe:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/1/emerald_stone_hoe"
+    }
+   ]
+  },
+  "toolsmith/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:iron_ingot:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "smith/2/iron_ingot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 36
+     },
+     "gives": {
+      "item": "futureold:bell:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "smith/2/emerald_bell"
+    }
+   ]
+  },
+  "toolsmith/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:flint:0",
+      "count": 30
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "toolsmith/3/flint_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:iron_axe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/3/emerald_enchanted_iron_axe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:iron_shovel:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/3/emerald_enchanted_iron_shovel"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:iron_pickaxe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/3/emerald_enchanted_iron_pickaxe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:diamond_hoe:0",
+      "count": 1
+     },
+     "max_uses": 3,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/3/emerald_diamond_hoe"
+    }
+   ]
+  },
+  "toolsmith/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:diamond_axe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/4/emerald_enchanted_diamond_axe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:diamond_shovel:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/4/emerald_enchanted_diamond_shovel"
+    },
+    {
+     "wants": {
+      "item": "minecraft:diamond:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "toolsmith/4/diamond_emerald"
+    }
+   ]
+  },
+  "toolsmith/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 13
+     },
+     "gives": {
+      "item": "minecraft:diamond_pickaxe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "toolsmith/5/emerald_enchanted_diamond_pickaxe"
+    }
+   ]
+  },
+  "wandering_trader/buying": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:potion:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/water_bottle_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:water_bucket:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/water_bucket_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:milk_bucket:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/milk_bucket_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:fermented_spider_eye:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/fermented_spider_eye_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:baked_potato:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/baked_potato_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:hay_block:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/hay_block_emerald"
+    }
+   ]
+  },
+  "wandering_trader/common": {
+   "amount": 5,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:material:14",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_white_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:14",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_orange_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:13",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_magenta_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:12",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_light_blue_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:11",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_yellow_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:10",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_lime_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:9",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pink_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:8",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_gray_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:7",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_light_gray_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:6",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_cyan_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:5",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_purple_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:material:25",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_blue_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:material:27",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_brown_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:2",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_green_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:dye:1",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_red_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:material:26",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_black_dye"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:tropical_fish_bucket:0",
+      "count": 1
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_fish_bucket"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:pufferfish_bucket:0",
+      "count": 1
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pufferfish_bucket"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:sea_pickle:0",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_sea_pickle"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:slime_ball:0",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_slime_ball"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:glowstone:0",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_glowstone"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:material:60",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_nautilus_shell"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:tallgrass:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_fern"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:reeds:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_sugar_cane"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:pumpkin:0",
+      "count": 1
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pumpkin"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:kelp:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_kelp"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:cactus:*",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_cactus"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:yellow_flower:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_dandelion"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_poppy"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:1",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_blue_orchid"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:2",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_allium"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:3",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_azure_bluet"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:4",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_red_tulip"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:5",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_orange_tulip"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:6",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_white_tulip"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:7",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pink_tulip"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_flower:8",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_oxeye_daisy"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:plant_0:7",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_cornflower"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:plant_0:8",
+      "count": 1
+     },
+     "max_uses": 7,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_lily_of_the_valley"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:plant_0:2",
+      "count": 1
+     },
+     "max_uses": 7,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_open_eyeblossom"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:wheat_seeds:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_wheat_seeds"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:beetroot_seeds:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_beetroot_seeds"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:pumpkin_seeds:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pumpkin_seeds"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:melon_seeds:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_melon_seeds"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:4",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_acacia_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:2",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_birch_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:5",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_dark_oak_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:3",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_jungle_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_oak_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:sapling:1",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_spruce_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:cherry_sapling:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_cherry_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:pale_oak_sapling:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pale_oak_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:mangrove_propagule:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_mangrove_propagule"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "futureold:poplar_sapling:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_poplar_sapling"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cube_5:0",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_brain_coral_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cube_5:1",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_bubble_coral_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cube_5:2",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_fire_coral_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cube_5:3",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_horn_coral_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:cube_5:4",
+      "count": 1
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_tube_coral_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:vine:0",
+      "count": 3
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_vine"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pale_hanging_moss:0",
+      "count": 3
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pale_hanging_moss"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:brown_mushroom:0",
+      "count": 3
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_brown_mushroom"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:red_mushroom:0",
+      "count": 3
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_red_mushroom"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:waterlily:0",
+      "count": 5
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_lily_pad"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:small_dripleaf:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_small_dripleaf"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:sand:0",
+      "count": 8
+     },
+     "max_uses": 8,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_sand"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:sand:1",
+      "count": 4
+     },
+     "max_uses": 6,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_red_sand"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pointed_dripstone:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pointed_dripstone"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:sulfur_spike:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_sulfur_spike"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_42:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_rooted_dirt"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_29:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_moss_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:cube_29:1",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pale_moss_block"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:wildflowers:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_wildflowers"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:plant_0:4",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_dry_tall_grass"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "futureold:plant_6:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_firefly_bush"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:plant_0:6",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_golden_dandelion"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:name_tag:0",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_name_tag"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:shelf_mushroom:0",
+      "count": 3
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_shelf_mushroom"
+    }
+   ]
+  },
+  "wandering_trader/uncommon": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:packed_ice:0",
+      "count": 1
+     },
+     "max_uses": 6,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_packed_ice"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 6
+     },
+     "gives": {
+      "item": "futureold:cube_4:0",
+      "count": 1
+     },
+     "max_uses": 6,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_blue_ice"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:gunpowder:0",
+      "count": 4
+     },
+     "max_uses": 2,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_gunpowder"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:dirt:2",
+      "count": 3
+     },
+     "max_uses": 6,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_podzol"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log2:0",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_acacia_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log:2",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_birch_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log2:1",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_dark_oak_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log:3",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_jungle_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log:0",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_oak_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:log:1",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_spruce_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pillar_4:0",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_cherry_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pillar_9:0",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_mangrove_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pillar_9:3",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_pale_oak_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:pillar_12:1",
+      "count": 8
+     },
+     "max_uses": 4,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_poplar_log"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:iron_pickaxe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 1,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "wandering_trader/emerald_enchanted_iron_pickaxe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 5
+     },
+     "gives": {
+      "item": "minecraft:potionitem:8270",
+      "count": 1
+     },
+     "max_uses": 1,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_long_invisibility_potion"
+    }
+   ]
+  },
+  "weaponsmith/level_1": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:coal:0",
+      "count": 15
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 16,
+     "xp": 2,
+     "reputation_discount": 0.05,
+     "id": "smith/1/coal_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 3
+     },
+     "gives": {
+      "item": "minecraft:iron_axe:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "weaponsmith/1/emerald_iron_axe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "minecraft:iron_sword:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 1,
+     "reputation_discount": 0.2,
+     "id": "weaponsmith/1/emerald_enchanted_iron_sword"
+    }
+   ]
+  },
+  "weaponsmith/level_2": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:iron_ingot:0",
+      "count": 4
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.05,
+     "id": "smith/2/iron_ingot_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 36
+     },
+     "gives": {
+      "item": "futureold:bell:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "id": "smith/2/emerald_bell"
+    }
+   ]
+  },
+  "weaponsmith/level_3": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:flint:0",
+      "count": 24
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 20,
+     "reputation_discount": 0.05,
+     "id": "weaponsmith/3/flint_emerald"
+    }
+   ]
+  },
+  "weaponsmith/level_4": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 12
+     },
+     "gives": {
+      "item": "minecraft:diamond_axe:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 15,
+     "reputation_discount": 0.2,
+     "id": "weaponsmith/4/emerald_enchanted_diamond_axe"
+    },
+    {
+     "wants": {
+      "item": "minecraft:diamond:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.05,
+     "id": "weaponsmith/4/diamond_emerald"
+    }
+   ]
+  },
+  "weaponsmith/level_5": {
+   "amount": 2,
+   "allow_duplicates": false,
+   "trades": [
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "gives": {
+      "item": "minecraft:diamond_sword:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "max": 19,
+        "min": 5
+       },
+       "cost": true,
+       "options": [
+        "protection",
+        "fire_protection",
+        "feather_falling",
+        "blast_protection",
+        "projectile_protection",
+        "respiration",
+        "aqua_affinity",
+        "thorns",
+        "depth_strider",
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "knockback",
+        "fire_aspect",
+        "looting",
+        "sweeping_edge",
+        "efficiency",
+        "silk_touch",
+        "unbreaking",
+        "fortune",
+        "power",
+        "punch",
+        "flame",
+        "infinity",
+        "luck_of_the_sea",
+        "lure",
+        "loyalty",
+        "impaling",
+        "riptide",
+        "channeling",
+        "multishot",
+        "quick_charge",
+        "piercing",
+        "density",
+        "breach",
+        "lunge"
+       ]
+      },
+      {
+       "type": "require",
+       "component": "enchantments"
+      }
+     ],
+     "max_uses": 3,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "weaponsmith/5/emerald_enchanted_diamond_sword"
+    }
+   ]
+  }
+ }
+}

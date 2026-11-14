@@ -164,6 +164,12 @@ public final class LeashRender {
             return new double[] { x + xOff * Math.cos(a) - zOff * Math.sin(a), y + yOff,
                 z + zOff * Math.cos(a) + xOff * Math.sin(a) };
         }
+        if (holder instanceof com.futureold.entity.EntityWanderingTrader) {
+            // AbstractVillager: its box's height less 1, 0.2 forward, turned with its body
+            double a = lerp(partial, ((EntityLiving) holder).prevRenderYawOffset, ((EntityLiving) holder).renderYawOffset)
+                * Math.PI / 180.0D;
+            return new double[] { x - 0.2D * Math.sin(a), y + holder.height - 1.0D, z + 0.2D * Math.cos(a) };
+        }
         if (holder instanceof EntityLeashKnot) {
             EntityLeashKnot k = (EntityLeashKnot) holder;
             return new double[] { k.field_146063_b + 0.5D, k.field_146064_c + 0.375D + 0.2D, k.field_146062_d + 0.5D };

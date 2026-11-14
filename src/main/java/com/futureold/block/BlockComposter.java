@@ -173,7 +173,35 @@ public class BlockComposter extends BlockContainer implements BakedModels.Holder
         return layer;
     }
 
-    static void empty(World world, int x, int y, int z) {
+    /** ComposterBlock.insertItem of a villager: a layer by the item's chance, its sound and particles left out. */
+    public static boolean addQuietly(World world, int x, int y, int z, ItemStack item) {
+        int level = world.getBlockMetadata(x, y, z);
+        if (level >= 7 || chance(item) <= 0) {
+            return false;
+        }
+        boolean layer = level == 0 || world.rand.nextInt(100) < chance(item);
+        if (layer) {
+            world.setBlockMetadataWithNotify(x, y, z, level + 1, 3);
+            if (level + 1 == 7) {
+                world.scheduleBlockUpdate(x, y, z, world.getBlock(x, y, z), 20);
+            }
+        }
+        return layer;
+    }
+
+    /** Level event 1500: the fill's sound (success if a layer was added) and particles. */
+    public static void fillEffects(World world, int x, int y, int z, boolean success) {
+        world.playSoundEffect(
+            x + 0.5D,
+            y + 0.5D,
+            z + 0.5D,
+            FutureOld.MOD_ID + (success ? ":block.composter.fill_success" : ":block.composter.fill"),
+            1.0F,
+            1.0F);
+        world.playAuxSFX(2005, x, y, z, 0);
+    }
+
+    public static void empty(World world, int x, int y, int z) {
         world.setBlockMetadataWithNotify(x, y, z, 0, 3);
         world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.composter.empty", 1.0F, 1.0F);
     }

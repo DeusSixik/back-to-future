@@ -169,6 +169,11 @@ public abstract class PathNavigation {
         return createPath(targets, reachRange, getMaxPathLength());
     }
 
+    /** createPath(Set, reachRange): to the nearest it reaches of several cells (AcquirePoi.findPathToPois). */
+    public Path createPathToAny(Set<ChunkCoordinates> targets, int reachRange) {
+        return createPath(targets, reachRange);
+    }
+
     protected Path createPath(Set<ChunkCoordinates> targets, int reachRange, float maxPathLength) {
         if (targets.isEmpty()) {
             return null;

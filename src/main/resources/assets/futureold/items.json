@@ -951,6 +951,26 @@
    ]
   },
   {
+   "name": "wandering_trader_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "wandering_trader_spawn_egg",
+     "tex": "wandering_trader_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "zombie_villager_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "zombie_villager_spawn_egg",
+     "tex": "zombie_villager_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

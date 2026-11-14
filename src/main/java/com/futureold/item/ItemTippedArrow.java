@@ -53,6 +53,10 @@ public class ItemTippedArrow extends Item {
 
     @Override
     public String getItemStackDisplayName(ItemStack stack) {
+        String custom = ModPotions.customName(stack);
+        if (custom != null) {
+            return custom;
+        }
         int damage = stack.getItemDamage();
         List<PotionEffect> effects = Arrows.effects(stack);
         String potion;
