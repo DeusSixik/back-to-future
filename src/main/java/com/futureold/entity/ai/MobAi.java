@@ -191,6 +191,52 @@ public final class MobAi {
         return wasHurt;
     }
 
+    /**
+     * Mob.doHurtTarget with what it holds, as 1.7.10's EntityMob.attackEntityAsMob does it (its attack damage with the
+     * held item's, the weapon's enchantments' damage, knockback and fire, thorns' and the like's after-effects), with
+     * 26.3's hurtEnemy (the weapon is worn; one that breaks is gone) and the target its last hurt mob.
+     */
+    public boolean doHurtTargetWithWeapon(net.minecraft.entity.Entity target) {
+        float dmg = (float) this.mob.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+            .getAttributeValue();
+        int knockback = 0;
+        if (target instanceof net.minecraft.entity.EntityLivingBase) {
+            net.minecraft.entity.EntityLivingBase living = (net.minecraft.entity.EntityLivingBase) target;
+            dmg += net.minecraft.enchantment.EnchantmentHelper.getEnchantmentModifierLiving(this.mob, living);
+            knockback += net.minecraft.enchantment.EnchantmentHelper.getKnockbackModifier(this.mob, living);
+        }
+        boolean wasHurt = target.attackEntityFrom(DamageSource.causeMobDamage(this.mob), dmg);
+        if (wasHurt) {
+            if (knockback > 0) {
+                target.addVelocity(
+                    -MathHelper.sin(this.mob.rotationYaw * (float) Math.PI / 180.0F) * knockback * 0.5F,
+                    0.1D,
+                    MathHelper.cos(this.mob.rotationYaw * (float) Math.PI / 180.0F) * knockback * 0.5F);
+                this.mob.motionX *= 0.6D;
+                this.mob.motionZ *= 0.6D;
+            }
+            int fire = net.minecraft.enchantment.EnchantmentHelper.getFireAspectModifier(this.mob);
+            if (fire > 0) {
+                target.setFire(fire * 4);
+            }
+            net.minecraft.item.ItemStack weapon = this.mob.getHeldItem();
+            if (weapon != null && target instanceof net.minecraft.entity.EntityLivingBase) {
+                weapon.getItem()
+                    .hitEntity(weapon, (net.minecraft.entity.EntityLivingBase) target, this.mob);
+                if (weapon.stackSize <= 0) {
+                    this.mob.setCurrentItemOrArmor(0, null);
+                }
+            }
+            if (target instanceof net.minecraft.entity.EntityLivingBase) {
+                net.minecraft.enchantment.EnchantmentHelper
+                    .func_151384_a((net.minecraft.entity.EntityLivingBase) target, this.mob);
+            }
+            net.minecraft.enchantment.EnchantmentHelper.func_151385_b(this.mob, target);
+            this.mob.setLastAttacker(target);
+        }
+        return wasHurt;
+    }
+
     /** Entity.setXRot: kept within -90 and 90 (a turn past 0 comes as 360 less, so it ends at 90). */
     public void setXRot(float xRot) {
         this.mob.rotationPitch = MathHelper.clamp_float(xRot % 360.0F, -90.0F, 90.0F);

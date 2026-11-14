@@ -98,6 +98,9 @@ public final class LeashRender {
             // Allay.getLeashOffset: (0, 0.6 of its eye height, 0.1 of its width)
             y = 0.6F;
             z = 0.1F;
+        } else if (e instanceof com.futureold.entity.EntityFox) {
+            // Fox.getLeashOffset: (0, 0.55 of its eye height, 0.4 of its width)
+            y = 0.55F;
         } else if (e instanceof com.futureold.entity.EntityStrider) {
             // Strider.getLeashOffset: (0, 0.6 of its eye height, 0.4 of its width)
             y = 0.6F;

@@ -292,13 +292,28 @@ public final class Goals {
                 this.ticksUntilNextPathRecalculation = adjustedTickDelay(this.ticksUntilNextPathRecalculation);
             }
             this.ticksUntilNextAttack = Math.max(this.ticksUntilNextAttack - 1, 0);
-            if (this.ticksUntilNextAttack <= 0 && isWithinMeleeAttackRange(this.mob, target)
-                && this.mob.getEntitySenses()
-                    .canSee(target)) {
-                this.ticksUntilNextAttack = adjustedTickDelay(20);
+            checkAndPerformAttack(target);
+        }
+
+        /** checkAndPerformAttack: when it may, a swing and a hit. */
+        protected void checkAndPerformAttack(EntityLivingBase target) {
+            if (canPerformAttack(target)) {
+                resetAttackCooldown();
                 this.mob.swingItem();
                 this.mob.attackEntityAsMob(target);
             }
+        }
+
+        /** resetAttackCooldown: a second until the next. */
+        protected void resetAttackCooldown() {
+            this.ticksUntilNextAttack = adjustedTickDelay(20);
+        }
+
+        /** canPerformAttack: its time come, in reach and in sight. */
+        protected boolean canPerformAttack(EntityLivingBase target) {
+            return this.ticksUntilNextAttack <= 0 && isWithinMeleeAttackRange(this.mob, target)
+                && this.mob.getEntitySenses()
+                    .canSee(target);
         }
 
         /** MeleeAttackGoal.getTicksUntilNextAttack. */
@@ -1859,6 +1874,115 @@ public final class Goals {
             return world.blockExists(x, y, z) && world.getBlock(x, y, z) == this.blockToRemove
                 && world.isAirBlock(x, y + 1, z)
                 && world.isAirBlock(x, y + 2, z);
+        }
+    }
+
+    /**
+     * 26.3's StrollThroughVillageGoal: at night, one time in (interval / 2), within 6 sections of a village (its POIs,
+     * entity/Pois), the best of 10 land places within 15 (7 up and down) by nearness to the village; it walks there
+     * 10 at a time (four tenths of the way toward it, on the ground's top), at random about it if that fails. As 26.3's,
+     * it goes on only while the navigation's target is that place, so it hands each step to the navigation and stops.
+     */
+    public static class StrollThroughVillage extends Goal {
+
+        private static final int DISTANCE_THRESHOLD = 10;
+        protected final MobAi ai;
+        private final int interval;
+        private int[] wantedPos;
+
+        public StrollThroughVillage(MobAi ai, int interval) {
+            this.ai = ai;
+            this.interval = reducedTickDelay(interval);
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            if (hasControllingPassenger(mob)) {
+                return false;
+            }
+            if (MonsterGoals.isBrightOutside(mob.worldObj)) {
+                return false;
+            }
+            if (mob.getRNG()
+                .nextInt(this.interval) != 0) {
+                return false;
+            }
+            World level = mob.worldObj;
+            int x = MathHelper.floor_double(mob.posX);
+            int y = MathHelper.floor_double(mob.posY);
+            int z = MathHelper.floor_double(mob.posZ);
+            // isCloseToVillage(pos, 6)
+            if (com.futureold.entity.Pois.sectionsToVillage(level, x >> 4, y >> 4, z >> 4) > 6) {
+                return false;
+            }
+            Vec3 landPos = RandomPos.landPos(
+                this.ai.owner,
+                15,
+                7,
+                p -> -com.futureold.entity.Pois.sectionsToVillage(level, p[0] >> 4, p[1] >> 4, p[2] >> 4));
+            this.wantedPos = landPos == null ? null
+                : new int[] { MathHelper.floor_double(landPos.xCoord), MathHelper.floor_double(landPos.yCoord),
+                    MathHelper.floor_double(landPos.zCoord) };
+            return this.wantedPos != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            net.minecraft.util.ChunkCoordinates target = this.ai.navigation.getTargetPos();
+            return this.wantedPos != null && !this.ai.navigation.isDone()
+                && target != null
+                && target.posX == this.wantedPos[0]
+                && target.posY == this.wantedPos[1]
+                && target.posZ == this.wantedPos[2];
+        }
+
+        @Override
+        public void tick() {
+            if (this.wantedPos == null) {
+                return;
+            }
+            EntityCreature mob = this.ai.mob;
+            PathNavigation navigation = this.ai.navigation;
+            double cx = this.wantedPos[0] + 0.5D;
+            double cy = this.wantedPos[1] + 0.5D;
+            double cz = this.wantedPos[2] + 0.5D;
+            if (navigation.isDone() && !(mob.getDistanceSq(cx, cy, cz) < DISTANCE_THRESHOLD * DISTANCE_THRESHOLD)) {
+                // longDistanceTarget: the bottom middle of the place, four tenths of the way back toward the mob
+                double lx = this.wantedPos[0] + 0.5D;
+                double ly = this.wantedPos[1];
+                double lz = this.wantedPos[2] + 0.5D;
+                lx += (mob.posX - lx) * 0.4D;
+                ly += (mob.posY - ly) * 0.4D;
+                lz += (mob.posZ - lz) * 0.4D;
+                double dx = lx - mob.posX;
+                double dy = ly - mob.posY;
+                double dz = lz - mob.posZ;
+                double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (len < 1.0E-5D) {
+                    dx = dy = dz = 0.0D;
+                } else {
+                    dx /= len;
+                    dy /= len;
+                    dz /= len;
+                }
+                int px = MathHelper.floor_double(dx * 10.0D + mob.posX);
+                int pz = MathHelper.floor_double(dz * 10.0D + mob.posZ);
+                int py = motionBlockingNoLeavesHeight(mob.worldObj, px, pz);
+                if (!navigation.moveTo(px, py, pz, 1.0D)) {
+                    moveRandomly();
+                }
+            }
+        }
+
+        private void moveRandomly() {
+            EntityCreature mob = this.ai.mob;
+            java.util.Random random = mob.getRNG();
+            int px = MathHelper.floor_double(mob.posX) - 8 + random.nextInt(16);
+            int pz = MathHelper.floor_double(mob.posZ) - 8 + random.nextInt(16);
+            int py = motionBlockingNoLeavesHeight(mob.worldObj, px, pz);
+            this.ai.navigation.moveTo(px, py, pz, 1.0D);
         }
     }
 

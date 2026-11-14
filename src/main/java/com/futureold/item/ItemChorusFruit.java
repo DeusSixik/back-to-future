@@ -2,6 +2,7 @@ package com.futureold.item;
 
 import java.util.List;
 
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemFood;
@@ -18,7 +19,7 @@ import com.futureold.compat.Height;
  * (TeleportRandomlyConsumeEffect: up to 16 tries within 8 blocks each way, LivingEntity.randomTeleport: down to the
  * first block that stops movement, where it fits out of liquids), with its sound and particles, and is cooled down
  * for a second (useCooldown). 1.7.10 has no cooldowns: the time is kept in the player's data, both sides (the client
- * so as not to start eating), and not drawn over the item.
+ * so as not to start eating), and not drawn over the item. A fox eats it too (entity/MobFood), with its own sound.
  */
 public class ItemChorusFruit extends ItemFood {
 
@@ -50,31 +51,41 @@ public class ItemChorusFruit extends ItemFood {
 
     @Override
     protected void onFoodEaten(ItemStack stack, World world, EntityPlayer player) {
+        teleportRandomly(player);
+    }
+
+    /**
+     * TeleportRandomlyConsumeEffect.apply: up to 16 tries, getting off what it rides; once teleported, the sound
+     * (a fox's own, entity.fox.teleport), the particles from the old place and no fall.
+     */
+    public static void teleportRandomly(EntityLivingBase user) {
+        World world = user.worldObj;
         if (world.isRemote) {
             return;
         }
         for (int attempt = 0; attempt < 16; attempt++) {
-            double x = player.posX + (player.getRNG()
+            double x = user.posX + (user.getRNG()
                 .nextDouble() - 0.5D) * DIAMETER;
             double y = MathHelper.clamp_double(
-                player.posY + (player.getRNG()
+                user.posY + (user.getRNG()
                     .nextDouble() - 0.5D) * DIAMETER,
                 Height.minY(world),
                 world.getActualHeight() - 1);
-            double z = player.posZ + (player.getRNG()
+            double z = user.posZ + (user.getRNG()
                 .nextDouble() - 0.5D) * DIAMETER;
-            if (player.ridingEntity != null) {
-                player.mountEntity(null);
+            if (user.ridingEntity != null) {
+                user.mountEntity(null);
             }
-            int fx = MathHelper.floor_double(player.posX);
-            int fy = MathHelper.floor_double(player.posY);
-            int fz = MathHelper.floor_double(player.posZ);
-            if (player instanceof EntityPlayerMP && randomTeleport(player, x, y, z)) {
+            int fx = MathHelper.floor_double(user.posX);
+            int fy = MathHelper.floor_double(user.posY);
+            int fz = MathHelper.floor_double(user.posZ);
+            if (randomTeleport(user, x, y, z)) {
                 world.playSoundEffect(
-                    player.posX,
-                    player.posY,
-                    player.posZ,
-                    FutureOld.MOD_ID + ":item.chorus_fruit.teleport",
+                    user.posX,
+                    user.posY,
+                    user.posZ,
+                    FutureOld.MOD_ID + (user instanceof com.futureold.entity.EntityFox ? ":entity.fox.teleport"
+                        : ":item.chorus_fruit.teleport"),
                     1.0F,
                     1.0F);
                 // Its directional particles from the old place to the new (26.3's level event 2017)
@@ -84,10 +95,10 @@ public class ItemChorusFruit extends ItemFood {
                     fy,
                     fz,
                     pack(
-                        MathHelper.floor_double(player.posX) - fx,
-                        MathHelper.floor_double(player.posY) - fy,
-                        MathHelper.floor_double(player.posZ) - fz));
-                player.fallDistance = 0.0F;
+                        MathHelper.floor_double(user.posX) - fx,
+                        MathHelper.floor_double(user.posY) - fy,
+                        MathHelper.floor_double(user.posZ) - fz));
+                user.fallDistance = 0.0F;
                 return;
             }
         }
@@ -103,7 +114,7 @@ public class ItemChorusFruit extends ItemFood {
 
     /** LivingEntity.randomTeleport: down to a block that stops movement, there if it fits out of liquids. */
     @SuppressWarnings("rawtypes")
-    static boolean randomTeleport(EntityPlayer player, double x, double yy, double z) {
+    static boolean randomTeleport(EntityLivingBase player, double x, double yy, double z) {
         World world = player.worldObj;
         double y = yy;
         int bx = MathHelper.floor_double(x);
@@ -124,8 +135,16 @@ public class ItemChorusFruit extends ItemFood {
                 if (!cols.isEmpty() || world.isAnyLiquid(box)) {
                     return false;
                 }
-                ((EntityPlayerMP) player).playerNetServerHandler
-                    .setPlayerLocation(x, y, z, player.rotationYaw, player.rotationPitch);
+                if (player instanceof EntityPlayerMP) {
+                    ((EntityPlayerMP) player).playerNetServerHandler
+                        .setPlayerLocation(x, y, z, player.rotationYaw, player.rotationPitch);
+                } else {
+                    player.setPositionAndUpdate(x, y, z);
+                    // a pathfinding mob's navigation stops
+                    if (player instanceof com.futureold.entity.ai.AiMob) {
+                        ((com.futureold.entity.ai.AiMob) player).ai().navigation.stop();
+                    }
+                }
                 return true;
             }
             y--;

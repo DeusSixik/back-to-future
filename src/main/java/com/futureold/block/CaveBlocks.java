@@ -591,6 +591,35 @@ public final class CaveBlocks {
      * {@link TileAge}, reaches 25), the new head bearing berries at 0.11; bone meal brings berries; using
      * berries picks them; shears stop the growth. They are climbed like ladders and drop only their berries.
      */
+    /** CaveVines.hasGlowBerries: a cave vine there with glow berries. */
+    public static boolean hasGlowBerries(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z) instanceof Vines && (world.getBlockMetadata(x, y, z) & 1) != 0;
+    }
+
+    /**
+     * CaveVines.use: with berries, they are picked (harvest/cave_vine: one, dropped there) with their sound (pitch 0.8
+     * to 1.2), the vine left without (flags 2, then its light: 1.7.10 lights by the meta) and a vibration; true if
+     * there were berries.
+     */
+    public static boolean use(Entity source, World world, int x, int y, int z) {
+        if (!hasGlowBerries(world, x, y, z)) {
+            return false;
+        }
+        if (!world.isRemote) {
+            ((Vines) world.getBlock(x, y, z)).dropBerries(world, x, y, z);
+            world.playSoundEffect(
+                x + 0.5D,
+                y + 0.5D,
+                z + 0.5D,
+                FutureOld.MOD_ID + ":block.cave_vines.pick_berries",
+                1.0F,
+                0.8F + world.rand.nextFloat() * 0.4F);
+            world.setBlockMetadataWithNotify(x, y, z, world.getBlockMetadata(x, y, z) & ~1, 3);
+            Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 11, source);
+        }
+        return true;
+    }
+
     private static final class Vines extends Block implements Supported, IGrowable {
 
         static final int MAX_AGE = 25;
@@ -610,6 +639,11 @@ public final class CaveBlocks {
 
         private static Block headBlock() {
             return ModBlocks.get("cave_vines");
+        }
+
+        /** harvest/cave_vine: a glow berry dropped there. */
+        void dropBerries(World world, int x, int y, int z) {
+            dropBlockAsItem(world, x, y, z, ModItems.stack("glow_berries", 1));
         }
 
         private static Block bodyBlock() {
@@ -755,21 +789,7 @@ public final class CaveBlocks {
                 }
                 return true;
             }
-            if ((meta & 1) == 0) {
-                return false;
-            }
-            if (!world.isRemote) {
-                dropBlockAsItem(world, x, y, z, ModItems.stack("glow_berries", 1));
-                world.playSoundEffect(
-                    x + 0.5D,
-                    y + 0.5D,
-                    z + 0.5D,
-                    FutureOld.MOD_ID + ":block.cave_vines.pick_berries",
-                    1.0F,
-                    0.8F + world.rand.nextFloat() * 0.4F);
-                world.setBlockMetadataWithNotify(x, y, z, meta & ~1, 3);
-            }
-            return true;
+            return use(player, world, x, y, z);
         }
 
         /** Bone meal: berries where there are none. */

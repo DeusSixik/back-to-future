@@ -51,6 +51,10 @@ public class ItemModSpawnEgg extends Item {
                 this.entity = com.futureold.FutureOld.MOD_ID + ".rabbit";
                 this.type = 0;
                 break;
+            case "fox":
+                this.entity = com.futureold.FutureOld.MOD_ID + ".fox";
+                this.type = 0;
+                break;
             case "frog":
                 this.entity = com.futureold.FutureOld.MOD_ID + ".frog";
                 this.type = 0;
@@ -307,6 +311,10 @@ public class ItemModSpawnEgg extends Item {
             }
             if (!offspring.isChild()) {
                 return;
+            }
+            if (offspring instanceof com.futureold.entity.EntityFox) {
+                // Fox.onOffspringSpawnedFromEgg: it trusts the player
+                ((com.futureold.entity.EntityFox) offspring).addTrustedEntity(event.entityPlayer);
             }
             offspring.setLocationAndAngles(parent.posX, parent.posY, parent.posZ, 0.0F, 0.0F);
             if (stack.hasDisplayName()) {

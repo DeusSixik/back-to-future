@@ -30,6 +30,11 @@ public final class EntityReference {
         return entity == null ? null : new EntityReference(entity.getUniqueID(), entity);
     }
 
+    /** EntityReference.of(UUID): one by its UUID alone (found when asked for). */
+    public static EntityReference of(UUID id) {
+        return id == null ? null : new EntityReference(id, null);
+    }
+
     public UUID id() {
         return this.id;
     }

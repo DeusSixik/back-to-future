@@ -145,8 +145,8 @@ public class EntityRabbit extends EntityModAnimal {
     }
 
     /**
-     * Wolf's NonTameRandomTargetGoal of its prey (sheep, rabbits, foxes): untamed wolves hunt rabbits as 1.7.10's do
-     * sheep (the same goal and chance).
+     * Wolf's NonTameRandomTargetGoal of its prey (sheep, rabbits, foxes): untamed wolves hunt rabbits and foxes as
+     * 1.7.10's do sheep (the same goal and chance).
      */
     public static final class WolfPrey {
 
@@ -155,6 +155,7 @@ public class EntityRabbit extends EntityModAnimal {
             if (!event.world.isRemote && event.entity instanceof EntityWolf) {
                 EntityWolf wolf = (EntityWolf) event.entity;
                 wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
+                wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityFox.class, 200, false));
             }
         }
     }

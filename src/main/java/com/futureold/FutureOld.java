@@ -195,6 +195,7 @@ public class FutureOld {
         com.futureold.entity.EntityAllay.register(this);
         com.futureold.entity.EntityTurtle.register(this);
         com.futureold.entity.EntityStrider.register(this);
+        com.futureold.entity.EntityFox.register(this);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.PortalPassengers());

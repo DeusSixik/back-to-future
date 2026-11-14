@@ -239,6 +239,11 @@ public abstract class PathNavigation {
         return this.path;
     }
 
+    /** getTargetPos: the cell of the last path found, or none. */
+    public ChunkCoordinates getTargetPos() {
+        return this.targetPos;
+    }
+
     public void tick() {
         this.tick++;
         if (this.hasDelayedRecomputation) {

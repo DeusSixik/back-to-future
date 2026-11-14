@@ -44,8 +44,13 @@ public class BlockSweetBerryBush extends Block implements IGrowable {
         setTickRandomly(true);
     }
 
-    static int age(int meta) {
+    public static int age(int meta) {
         return meta & 3;
+    }
+
+    /** Block.popResource of the bush: a stack dropped there (a fox's picking). */
+    public void popResource(World world, int x, int y, int z, ItemStack stack) {
+        dropBlockAsItem(world, x, y, z, stack);
     }
 
     @Override
@@ -127,7 +132,9 @@ public class BlockSweetBerryBush extends Block implements IGrowable {
 
     @Override
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity e) {
-        if (!(e instanceof EntityLivingBase)) {
+        // entityInside: not foxes nor bees (26.3's FOX_IMMUNE_TO is this bush too)
+        if (!(e instanceof EntityLivingBase) || e instanceof com.futureold.entity.EntityFox
+            || e instanceof com.futureold.entity.EntityBee) {
             return;
         }
         ((Stuck) e).futureold$stick(0.8D, 0.75D, 0.8D);

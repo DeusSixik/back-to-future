@@ -21,6 +21,7 @@
  "powder_snow_walkable_mobs": [
   "Silverfish",
   "futureold.endermite",
+  "futureold.fox",
   "futureold.rabbit"
  ],
  "cannot_be_pushed_onto_boats": [

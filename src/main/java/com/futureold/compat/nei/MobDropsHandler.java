@@ -718,6 +718,19 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(new Drop(new ItemStack(ModBlocks.get("sniffer_egg"), 1, ModBlocks.metaOf("sniffer_egg")))
                 .when("sniffer_egg"));
         }
+        if (e instanceof com.futureold.entity.EntityFox) {
+            // what is in its mouth, always dropped: populateDefaultEquipmentSlots' (one time in 5 at its spawn), or
+            // what it picked up
+            m.special(
+                oneOf(
+                    new ItemStack(Items.emerald),
+                    new ItemStack(Items.egg),
+                    mod("rabbit_foot"),
+                    mod("rabbit_hide"),
+                    new ItemStack(Items.wheat),
+                    new ItemStack(Items.leather),
+                    new ItemStack(Items.feather)).when("fox_mouth"));
+        }
         if (e instanceof com.futureold.entity.EntityTurtle) {
             // not of its death: a baby's scute when it grows up (gameplay/turtle_grow), the eggs a bred pair lays
             for (String ref : com.futureold.entity.EntityTurtle.data().grow) {
