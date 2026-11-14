@@ -58,6 +58,7 @@ public final class SignNet {
         net.registerMessage(WindBurstHandler.class, WindBurst.class, 14, Side.CLIENT);
         net.registerMessage(MerchantOffersHandler.class, MerchantOffersMsg.class, 15, Side.CLIENT);
         net.registerMessage(SelectTradeHandler.class, SelectTrade.class, 16, Side.SERVER);
+        net.registerMessage(ShouldersHandler.class, Shoulders.class, 17, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -202,6 +203,67 @@ public final class SignNet {
         for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
             .getTrackingPlayers(player)) {
             net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    /**
+     * The parrots on a player's shoulders (26.3's DATA_SHOULDER_PARROT_LEFT/RIGHT), for the clients that see it and its
+     * own, or only one (server): their variants, -1 for none.
+     */
+    public static void sendShoulders(EntityPlayer player, int left, int right, EntityPlayerMP only) {
+        Shoulders m = new Shoulders(player.getEntityId(), left, right);
+        if (only != null) {
+            net.sendTo(m, only);
+            return;
+        }
+        if (player instanceof EntityPlayerMP) {
+            net.sendTo(m, (EntityPlayerMP) player);
+        }
+        for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
+            .getTrackingPlayers(player)) {
+            net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    public static final class Shoulders implements IMessage {
+
+        int entity;
+        int left;
+        int right;
+
+        public Shoulders() {}
+
+        Shoulders(int entity, int left, int right) {
+            this.entity = entity;
+            this.left = left;
+            this.right = right;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+            this.left = buf.readByte();
+            this.right = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+            buf.writeByte(this.left);
+            buf.writeByte(this.right);
+        }
+    }
+
+    public static final class ShouldersHandler implements IMessageHandler<Shoulders, IMessage> {
+
+        @Override
+        public IMessage onMessage(Shoulders m, MessageContext ctx) {
+            if (m.left < 0 && m.right < 0) {
+                com.futureold.entity.ShoulderParrots.CLIENT.remove(m.entity);
+            } else {
+                com.futureold.entity.ShoulderParrots.CLIENT.put(m.entity, new int[] { m.left, m.right });
+            }
+            return null;
         }
     }
 

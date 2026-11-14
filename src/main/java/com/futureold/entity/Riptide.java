@@ -66,6 +66,9 @@ public final class Riptide {
 
     /** Player.startAutoSpinAttack. */
     public static void start(EntityPlayer p, int ticks, float damage, ItemStack item) {
+        if (!p.worldObj.isRemote) {
+            ShoulderParrots.removeEntitiesOnShoulder(p);
+        }
         Spin s = of(p);
         s.ticks = ticks;
         s.damage = damage;

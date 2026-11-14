@@ -151,6 +151,73 @@ public final class EffectParticles {
             .addEffect(large ? new GustSeed(world, x, y, z, 3.0D, 7, 0) : new GustSeed(world, x, y, z, 1.0D, 3, 2));
     }
 
+    static void sneeze(World world, double x, double y, double z, double vx, double vy, double vz) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new Sneeze(world, x, y, z, vx, vy, vz));
+    }
+
+    /**
+     * PlayerCloudParticle of the SneezeProvider: green (0.22, 1, 0.53), 0.4 opaque, 1.875 of a particle's size growing
+     * in, a tenth of a random push and the sneeze's speed, 2.5 times 8 / (0.3..1.1) ticks, through blocks, slowed to
+     * 0.96, its sprite by age (generic_7 to _0); over a player within 2 it sinks toward their feet.
+     */
+    private static final class Sneeze extends net.minecraft.client.particle.EntityFX {
+
+        Sneeze(World world, double x, double y, double z, double xa, double ya, double za) {
+            super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+            this.motionX = this.motionX * 0.1D + xa;
+            this.motionY = this.motionY * 0.1D + ya;
+            this.motionZ = this.motionZ * 0.1D + za;
+            this.particleRed = 0.22F;
+            this.particleGreen = 1.0F;
+            this.particleBlue = 0.53F;
+            this.particleAlpha = 0.4F;
+            this.particleScale *= 1.875F;
+            int baseLifetime = (int) (8.0D / (this.rand.nextFloat() * 0.8D + 0.3D));
+            this.particleMaxAge = (int) Math.max(baseLifetime * 2.5F, 1.0F);
+            this.noClip = true;
+            sprite();
+        }
+
+        private void sprite() {
+            setParticleTextureIndex(7 - this.particleAge * 7 / Math.max(1, this.particleMaxAge));
+        }
+
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.96D;
+            this.motionY *= 0.96D;
+            this.motionZ *= 0.96D;
+            sprite();
+            net.minecraft.entity.player.EntityPlayer player = this.worldObj
+                .getClosestPlayer(this.posX, this.posY, this.posZ, 2.0D);
+            if (player != null) {
+                double playerY = player.boundingBox.minY;
+                if (this.posY > playerY) {
+                    this.posY = this.posY + (playerY - this.posY) * 0.2D;
+                    this.motionY = this.motionY + (player.motionY - this.motionY) * 0.2D;
+                    setPosition(this.posX, this.posY, this.posZ);
+                }
+            }
+        }
+
+        @Override
+        public void renderParticle(Tessellator t, float partial, float rx, float rxz, float rz, float ryz, float rxy) {
+            float base = this.particleScale;
+            this.particleScale = base * MathHelper.clamp_float((this.particleAge + partial) / this.particleMaxAge * 32.0F,
+                0.0F, 1.0F);
+            super.renderParticle(t, partial, rx, rxz, rz, ryz, rxy);
+            this.particleScale = base;
+        }
+    }
+
     static void endRod(World world, double x, double y, double z, double vx, double vy, double vz) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new EndRod(world, x, y, z, vx, vy, vz));
     }
@@ -294,6 +361,14 @@ public final class EffectParticles {
                 return true;
             case com.futureold.item.Maces.SMASH_PARTICLES:
                 smashAttack(world, x, y, z, data, random);
+                return true;
+            case 1005:
+                // LevelEventHandler's JUKEBOX_START_PLAY (1.7.10's record event; 0 the disc taken out): the parrots
+                // within 3 hear it; 1.7.10 plays the record after
+                com.futureold.entity.EntityParrot.recordPlayingNearby(world, x, y, z, data != 0);
+                return false;
+            case com.futureold.block.Jukebox.STOP_PLAY:
+                com.futureold.entity.EntityParrot.recordPlayingNearby(world, x, y, z, false);
                 return true;
             case com.futureold.block.Jukebox.NOTE:
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random

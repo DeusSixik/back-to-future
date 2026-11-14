@@ -1,0 +1,10 @@
+{
+ "food": [
+  "futureold:bamboo:0"
+ ],
+ "eats_from_ground": [
+  "futureold:bamboo:0",
+  "minecraft:cake:0"
+ ],
+ "bamboo": "futureold:bamboo:0"
+}

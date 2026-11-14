@@ -197,6 +197,13 @@ public class FutureOld {
         com.futureold.entity.EntityStrider.register(this);
         com.futureold.entity.EntityFox.register(this);
         com.futureold.entity.EntityPolarBear.register(this);
+        com.futureold.entity.EntityParrot.register(this);
+        com.futureold.entity.EntityPanda.register(this);
+        com.futureold.entity.ShoulderParrots shoulders = new com.futureold.entity.ShoulderParrots();
+        MinecraftForge.EVENT_BUS.register(shoulders);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(shoulders);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.PortalPassengers());

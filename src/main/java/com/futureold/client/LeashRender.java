@@ -104,6 +104,9 @@ public final class LeashRender {
         } else if (e instanceof com.futureold.entity.EntityStrider) {
             // Strider.getLeashOffset: (0, 0.6 of its eye height, 0.4 of its width)
             y = 0.6F;
+        } else if (e instanceof com.futureold.entity.EntityParrot) {
+            // Parrot.getLeashOffset: (0, 0.5 of its eye height, 0.4 of its width)
+            y = 0.5F;
         } else if (e instanceof com.futureold.entity.EntityHappyGhast) {
             // HappyGhast.getLeashOffset: Vec3.ZERO
             return new double[] { 0.0D, 0.0D };

@@ -174,4 +174,7 @@ public class CommonProxy {
 
     /** 26.3's spit particle (client). */
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {}
+
+    /** 26.3's sneeze particle (PlayerCloudParticle's SneezeProvider; client). */
+    public void pandaSneeze(World world, double x, double y, double z, double vx, double vy, double vz) {}
 }

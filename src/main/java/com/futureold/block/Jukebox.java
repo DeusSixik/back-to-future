@@ -20,6 +20,8 @@ public final class Jukebox {
 
     /** Level event: a note over a playing jukebox (its color 0 to 3). */
     public static final int NOTE = 3103;
+    /** Level event: the song stopped (26.3's JUKEBOX_STOP_PLAY; its end, or the disc out). */
+    public static final int STOP_PLAY = 3106;
     /** VibrationSystem's frequencies of JUKEBOX_PLAY and JUKEBOX_STOP_PLAY. */
     private static final int PLAY = 10, STOP = 11;
 
@@ -54,6 +56,8 @@ public final class Jukebox {
         if (state.futureold$ticks() >= 0L) {
             state.futureold$setTicks(-1L);
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, STOP, null);
+            // JUKEBOX_STOP_PLAY: the clients' parrots stop dancing (its start is 1.7.10's record event 1005)
+            world.playAuxSFX(STOP_PLAY, x, y, z, 0);
             com.futureold.entity.EntityAllay.jukebox(world, x, y, z, false);
             changed(world, x, y, z);
         }

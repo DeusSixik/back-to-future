@@ -14,10 +14,8 @@ import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
-import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -165,44 +163,9 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         return Refs.matchesAny(data().food, stack);
     }
 
-    /** 26.3's id of a mob, for the tags of entity types (1.7.10's own by their names, the mod's by theirs). */
-    static String typeId(Entity e) {
-        if (e instanceof EntityHorse) {
-            return new String[] { "horse", "donkey", "mule", "zombie_horse", "skeleton_horse" }[Math
-                .min(((EntityHorse) e).getHorseType(), 4)];
-        }
-        String name = EntityList.getEntityString(e);
-        if (name == null) {
-            return null;
-        }
-        if (name.startsWith(FutureOld.MOD_ID + ".")) {
-            return name.substring(FutureOld.MOD_ID.length() + 1);
-        }
-        switch (name) {
-            case "Cow":
-                return "cow";
-            case "MushroomCow":
-                return "mooshroom";
-            case "Chicken":
-                return "chicken";
-            case "Pig":
-                return "pig";
-            case "Sheep":
-                return "sheep";
-            case "Wolf":
-                return "wolf";
-            case "Ozelot":
-                return "ocelot";
-            case "Villager":
-                return "villager";
-            default:
-                return null;
-        }
-    }
-
     /** followable_friendly_mobs. */
     static boolean isFollowable(EntityLivingBase e) {
-        String id = typeId(e);
+        String id = EntityTags.typeId(e);
         return id != null && data().followable.contains(id);
     }
 

@@ -331,6 +331,14 @@
     "looting": true
    }
   ],
+  "futureold.panda": [
+   {
+    "item": "futureold:bamboo:0",
+    "min": 1,
+    "max": 1,
+    "chance": 1.0
+   }
+  ],
   "futureold.parched": [
    {
     "item": "minecraft:arrow:0",
@@ -354,6 +362,15 @@
     "player": true,
     "looting": true,
     "potion": "weakness"
+   }
+  ],
+  "futureold.parrot": [
+   {
+    "item": "minecraft:feather:0",
+    "min": 1,
+    "max": 2,
+    "chance": 1.0,
+    "looting": true
    }
   ],
   "futureold.phantom": [

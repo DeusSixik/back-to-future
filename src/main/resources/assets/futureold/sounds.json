@@ -11231,7 +11231,11 @@
  "block.note_block.imitate.creeper": {
   "category": "record",
   "sounds": [
-   "random/fuse"
+   {
+    "name": "random/fuse",
+    "volume": 1.0,
+    "pitch": 0.5
+   }
   ]
  },
  "block.note_block.imitate.ender_dragon": {
@@ -14881,7 +14885,8 @@
   "sounds": [
    {
     "name": "mob/horse/leather",
-    "volume": 0.5
+    "volume": 0.25,
+    "pitch": 0.8
    }
   ]
  },
@@ -16544,6 +16549,1373 @@
     "name": "mob/polarbear/warning3",
     "pitch": 0.9
    }
+  ]
+ },
+ "entity.parrot.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/parrot/idle1",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/parrot/idle2",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/parrot/idle3",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/parrot/idle4",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/parrot/idle5",
+    "volume": 0.7
+   },
+   {
+    "name": "mob/parrot/idle6",
+    "volume": 0.7
+   }
+  ]
+ },
+ "entity.parrot.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/parrot/death1",
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/parrot/death2",
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/parrot/death3",
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/parrot/death4",
+    "pitch": 0.7
+   }
+  ]
+ },
+ "entity.parrot.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/parrot/eat1",
+   "mob/parrot/eat2",
+   "mob/parrot/eat3"
+  ]
+ },
+ "entity.parrot.fly": {
+  "category": "player",
+  "sounds": [
+   "mob/parrot/fly1",
+   "mob/parrot/fly2",
+   "mob/parrot/fly3",
+   "mob/parrot/fly4",
+   "mob/parrot/fly5",
+   "mob/parrot/fly6",
+   "mob/parrot/fly7",
+   "mob/parrot/fly8"
+  ]
+ },
+ "entity.parrot.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/parrot/hurt1",
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/parrot/hurt1",
+    "pitch": 0.9
+   },
+   {
+    "name": "mob/parrot/hurt2",
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.parrot.step": {
+  "category": "player",
+  "sounds": [
+   "mob/parrot/step1",
+   "mob/parrot/step2",
+   "mob/parrot/step3",
+   "mob/parrot/step4",
+   "mob/parrot/step5"
+  ]
+ },
+ "entity.parrot.imitate.blaze": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/blaze/breathe1",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/blaze/breathe2",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/blaze/breathe3",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/blaze/breathe4",
+    "volume": 0.4,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.bogged": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/bogged/ambient1",
+    "volume": 1.0,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/bogged/ambient2",
+    "volume": 1.0,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/bogged/ambient3",
+    "volume": 1.0,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/bogged/ambient4",
+    "volume": 1.0,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.breeze": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/breeze/idle1",
+    "volume": 0.7,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/breeze/idle2",
+    "volume": 0.7,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/breeze/idle3",
+    "volume": 0.7,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/breeze/idle4",
+    "volume": 0.7,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.camel_husk": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/camel_husk/ambient1",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient2",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient3",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient4",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient5",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient6",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient7",
+    "volume": 0.7,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/camel_husk/ambient8",
+    "volume": 0.7,
+    "pitch": 2.0
+   }
+  ]
+ },
+ "entity.parrot.imitate.creaking": {
+  "category": "player",
+  "sounds": [
+   "mob/creaking/parrot_imitate_creaking"
+  ]
+ },
+ "entity.parrot.imitate.creeper": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "random/fuse",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.drowned": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/drowned/idle1",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/drowned/idle2",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/drowned/idle3",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/drowned/idle4",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/drowned/idle5",
+    "volume": 0.54,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.elder_guardian": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/guardian/land_idle1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/land_idle2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/land_idle3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/land_idle4",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.ender_dragon": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/enderdragon/growl1",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/enderdragon/growl2",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/enderdragon/growl3",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/enderdragon/growl4",
+    "volume": 0.2,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.endermite": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/silverfish/say1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say4",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.evoker": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/evocation_illager/cast1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/evocation_illager/cast2",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.ghast": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/ghast/moan1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan4",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan5",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan6",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ghast/moan7",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.guardian": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/guardian/guardian_idle1",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/guardian_idle2",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/guardian_idle3",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/guardian/guardian_idle4",
+    "volume": 0.4,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.hoglin": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/hoglin/idle1",
+    "volume": 0.39,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle2",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle3",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle4",
+    "volume": 0.42,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle5",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle6",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle7",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle8",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle9",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle10",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/hoglin/idle11",
+    "volume": 0.54,
+    "pitch": 1.9
+   }
+  ]
+ },
+ "entity.parrot.imitate.husk": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/husk/idle1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/husk/idle2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/husk/idle3",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.illusioner": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/illusion_illager/idle1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/illusion_illager/idle2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/illusion_illager/idle3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/illusion_illager/idle4",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.magma_cube": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/magmacube/big1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/magmacube/big2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/magmacube/big3",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/magmacube/big4",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.parched": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/parched/ambient1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/parched/ambient2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/parched/ambient3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/parched/ambient4",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.phantom": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/phantom/idle1",
+    "volume": 0.48,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/phantom/idle2",
+    "volume": 0.48,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/phantom/idle3",
+    "volume": 0.48,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/phantom/idle4",
+    "volume": 0.48,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/phantom/idle5",
+    "volume": 0.48,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.piglin": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/piglin/idle1",
+    "volume": 0.396,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin/idle2",
+    "volume": 0.396,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin/idle3",
+    "volume": 0.396,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin/idle4",
+    "volume": 0.396,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin/idle5",
+    "volume": 0.396,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.piglin_brute": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/piglin_brute/idle1",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle2",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle3",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle4",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle5",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle6",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle7",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle8",
+    "volume": 0.54,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/piglin_brute/idle9",
+    "volume": 0.54,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.pillager": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pillager/idle1",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/pillager/idle2",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/pillager/idle3",
+    "volume": 0.4,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/pillager/idle4",
+    "volume": 0.4,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.ravager": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/ravager/idle1",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle2",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle3",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle4",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle5",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle6",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle7",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/ravager/idle8",
+    "volume": 0.2,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.shulker": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/shulker/ambient1",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient2",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient3",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient4",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient5",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient6",
+    "volume": 0.4,
+    "pitch": 1.7
+   },
+   {
+    "name": "entity/shulker/ambient7",
+    "volume": 0.4,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.silverfish": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/silverfish/say1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/silverfish/say4",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.skeleton": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/skeleton/say1",
+    "volume": 1.0,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/skeleton/say2",
+    "volume": 1.0,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/skeleton/say3",
+    "volume": 1.0,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.slime": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/slime/big1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/slime/big2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/slime/big3",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/slime/big4",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.spider": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/spider/say1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/spider/say2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/spider/say3",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/spider/say4",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.stray": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/stray/idle1",
+    "volume": 0.6,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/stray/idle2",
+    "volume": 0.6,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/stray/idle3",
+    "volume": 0.6,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/stray/idle4",
+    "volume": 0.6,
+    "pitch": 1.6
+   }
+  ]
+ },
+ "entity.parrot.imitate.vex": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/vex/idle1",
+    "volume": 0.8,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/vex/idle2",
+    "volume": 0.8,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/vex/idle3",
+    "volume": 0.8,
+    "pitch": 1.6
+   },
+   {
+    "name": "mob/vex/idle4",
+    "volume": 0.8,
+    "pitch": 1.6
+   }
+  ]
+ },
+ "entity.parrot.imitate.vindicator": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/vindication_illager/idle1",
+    "volume": 0.6,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/vindication_illager/idle2",
+    "volume": 0.6,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/vindication_illager/idle3",
+    "volume": 0.6,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/vindication_illager/idle4",
+    "volume": 0.6,
+    "pitch": 1.7
+   },
+   {
+    "name": "mob/vindication_illager/idle5",
+    "volume": 0.6,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "entity.parrot.imitate.warden": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/warden/tendril_clicks_1",
+    "volume": 0.8,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/warden/tendril_clicks_2",
+    "volume": 0.8,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/warden/tendril_clicks_3",
+    "volume": 0.8,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/warden/tendril_clicks_4",
+    "volume": 0.8,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/warden/tendril_clicks_5",
+    "volume": 0.8,
+    "pitch": 2.0
+   },
+   {
+    "name": "mob/warden/tendril_clicks_6",
+    "volume": 0.8,
+    "pitch": 2.0
+   }
+  ]
+ },
+ "entity.parrot.imitate.witch": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/witch/ambient1",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "name": "entity/witch/ambient2",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "name": "entity/witch/ambient3",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "name": "entity/witch/ambient4",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "name": "entity/witch/ambient5",
+    "volume": 0.5,
+    "pitch": 1.8
+   },
+   {
+    "name": "entity/witch/ambient5",
+    "volume": 0.5,
+    "pitch": 1.62
+   }
+  ]
+ },
+ "entity.parrot.imitate.wither": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wither/idle1",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/wither/idle2",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/wither/idle3",
+    "volume": 0.2,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/wither/idle4",
+    "volume": 0.2,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.wither_skeleton": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wither_skeleton/idle1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/wither_skeleton/idle2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/wither_skeleton/idle3",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.zoglin": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zoglin/idle1",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/zoglin/idle1",
+    "volume": 0.54,
+    "pitch": 1.52
+   },
+   {
+    "name": "mob/zoglin/idle2",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/zoglin/idle3",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/zoglin/idle4",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/zoglin/idle5",
+    "volume": 0.54,
+    "pitch": 1.9
+   },
+   {
+    "name": "mob/zoglin/idle6",
+    "volume": 0.54,
+    "pitch": 1.9
+   }
+  ]
+ },
+ "entity.parrot.imitate.zombie": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zombie/say1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie/say2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie/say3",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.zombie_horse": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/zombie/idle1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/horse/zombie/idle2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/horse/zombie/idle3",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.zombie_nautilus": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zombie_nautilus/ambient1",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_nautilus/ambient2",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_nautilus/ambient3",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_nautilus/ambient4",
+    "volume": 0.7,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_nautilus/ambient5",
+    "volume": 0.7,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.parrot.imitate.zombie_villager": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/zombie_villager/say1",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_villager/say2",
+    "volume": 0.6,
+    "pitch": 1.8
+   },
+   {
+    "name": "mob/zombie_villager/say3",
+    "volume": 0.6,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "entity.panda.aggressive_ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/aggressive/aggressive1",
+   "mob/panda/aggressive/aggressive2",
+   "mob/panda/aggressive/aggressive3",
+   {
+    "name": "mob/panda/aggressive/aggressive4",
+    "volume": 0.8
+   },
+   "mob/panda/nosebreath2",
+   "mob/panda/nosebreath3",
+   "mob/panda/pant1",
+   "mob/panda/pant2"
+  ]
+ },
+ "entity.panda.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/idle1",
+   "mob/panda/idle2",
+   "mob/panda/idle3",
+   "mob/panda/idle4",
+   "mob/panda/nosebreath1",
+   "mob/panda/nosebreath2",
+   "mob/panda/nosebreath3",
+   "mob/panda/pant1",
+   "mob/panda/pant2"
+  ]
+ },
+ "entity.panda.bite": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/bite1",
+   "mob/panda/bite2",
+   "mob/panda/bite3"
+  ]
+ },
+ "entity.panda.cant_breed": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/cant_breed1",
+   "mob/panda/cant_breed2",
+   "mob/panda/cant_breed3",
+   "mob/panda/cant_breed4",
+   "mob/panda/cant_breed5"
+  ]
+ },
+ "entity.panda.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/panda/death1",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/death2",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/death3",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/death4",
+    "volume": 0.82
+   }
+  ]
+ },
+ "entity.panda.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/eat1",
+   "mob/panda/eat2",
+   "mob/panda/eat3",
+   "mob/panda/eat4",
+   {
+    "name": "mob/panda/eat5",
+    "volume": 0.85
+   },
+   "mob/panda/eat6",
+   "mob/panda/eat7",
+   "mob/panda/eat8",
+   "mob/panda/eat9",
+   "mob/panda/eat10",
+   "mob/panda/eat11",
+   "mob/panda/eat12"
+  ]
+ },
+ "entity.panda.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/panda/hurt1",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/hurt2",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/hurt3",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/hurt4",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/hurt5",
+    "volume": 0.82
+   },
+   {
+    "name": "mob/panda/hurt6",
+    "volume": 0.82
+   }
+  ]
+ },
+ "entity.panda.pre_sneeze": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/pre_sneeze"
+  ]
+ },
+ "entity.panda.sneeze": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/sneeze1",
+   "mob/panda/sneeze2",
+   "mob/panda/sneeze3"
+  ]
+ },
+ "entity.panda.step": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/step1",
+   "mob/panda/step2",
+   "mob/panda/step3",
+   "mob/panda/step4",
+   "mob/panda/step5"
+  ]
+ },
+ "entity.panda.worried_ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/panda/pant2",
+   "mob/panda/worried/worried2",
+   "mob/panda/worried/worried3",
+   "mob/panda/worried/worried4",
+   "mob/panda/worried/worried5",
+   "mob/panda/worried/worried6"
   ]
  },
  "entity.goat.ambient": {

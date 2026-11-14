@@ -1347,8 +1347,127 @@ public final class Goals {
         }
     }
 
+    /**
+     * 26.3's WaterAvoidingRandomFlyingGoal (WaterAvoidingRandomStrollGoal's probability 0.001): a place up to 8 the way
+     * it looks (within a quarter turn), 1 to 3 over the ground (HoverRandomPos), else one in the air or water up to 8
+     * away and 4 up or down, at least 2 under the ground's top (AirAndWaterRandomPos).
+     */
+    public static class WaterAvoidingRandomFlying extends WaterAvoidingRandomStroll {
+
+        public WaterAvoidingRandomFlying(MobAi ai, double speedModifier) {
+            super(ai, speedModifier, 0.001F);
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            // getViewVector(0): its look by its rotations
+            EntityCreature mob = this.ai.mob;
+            float yaw = mob.rotationYaw * (float) (Math.PI / 180.0D);
+            float pitch = mob.rotationPitch * (float) (Math.PI / 180.0D);
+            double xDir = -MathHelper.sin(yaw) * MathHelper.cos(pitch);
+            double zDir = MathHelper.cos(yaw) * MathHelper.cos(pitch);
+            Vec3 ground = RandomPos.hover(this.ai.owner, 8, 7, xDir, zDir, (float) (Math.PI / 2), 3, 1);
+            return ground != null ? ground
+                : RandomPos.airAndWater(this.ai.owner, 8, 4, -2, xDir, zDir, (float) (Math.PI / 2));
+        }
+    }
+
+    /**
+     * 26.3's FollowMobGoal: a mob of another class within the area (the first visible one found) followed until it is
+     * as near as the stop distance; there it stops, and steps back through itself from one that is very near or looks
+     * at it. Water is no cost to it meanwhile. Not while leashed. (A mob of 1.7.10's own, with no look control of the
+     * port, is only stepped back from when very near.)
+     */
+    public static class FollowMob extends Goal {
+
+        private final MobAi ai;
+        private final double speedModifier;
+        private final float stopDistance;
+        private final float areaSize;
+        private net.minecraft.entity.EntityLiving followingMob;
+        private int timeToRecalcPath;
+        private float oldWaterCost;
+
+        public FollowMob(MobAi ai, double speedModifier, float stopDistance, float areaSize) {
+            this.ai = ai;
+            this.speedModifier = speedModifier;
+            this.stopDistance = stopDistance;
+            this.areaSize = areaSize;
+            setFlags(MOVE | LOOK);
+        }
+
+        @Override
+        public boolean canUse() {
+            EntityCreature mob = this.ai.mob;
+            for (Object o : mob.worldObj.getEntitiesWithinAABB(
+                net.minecraft.entity.EntityLiving.class,
+                mob.boundingBox.expand(this.areaSize, this.areaSize, this.areaSize))) {
+                net.minecraft.entity.EntityLiving other = (net.minecraft.entity.EntityLiving) o;
+                if (other.getClass() != mob.getClass() && !other.isInvisible()) {
+                    this.followingMob = other;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.followingMob != null && !this.ai.navigation.isDone()
+                && this.ai.mob.getDistanceSqToEntity(this.followingMob) > this.stopDistance * this.stopDistance;
+        }
+
+        @Override
+        public void start() {
+            this.timeToRecalcPath = 0;
+            this.oldWaterCost = this.ai.getPathfindingMalus(PathType.WATER);
+            this.ai.setPathfindingMalus(PathType.WATER, 0.0F);
+        }
+
+        @Override
+        public void stop() {
+            this.followingMob = null;
+            this.ai.navigation.stop();
+            this.ai.setPathfindingMalus(PathType.WATER, this.oldWaterCost);
+        }
+
+        @Override
+        public void tick() {
+            EntityCreature mob = this.ai.mob;
+            if (this.followingMob == null || mob.getLeashed()) {
+                return;
+            }
+            this.ai.lookControl.setLookAt(this.followingMob, 10.0F, this.ai.owner.getMaxHeadXRot());
+            if (--this.timeToRecalcPath > 0) {
+                return;
+            }
+            this.timeToRecalcPath = adjustedTickDelay(10);
+            double xxd = mob.posX - this.followingMob.posX;
+            double yyd = mob.posY - this.followingMob.posY;
+            double zzd = mob.posZ - this.followingMob.posZ;
+            double distSqr = xxd * xxd + yyd * yyd + zzd * zzd;
+            if (!(distSqr <= this.stopDistance * this.stopDistance)) {
+                this.ai.navigation.moveTo(this.followingMob, this.speedModifier);
+                return;
+            }
+            this.ai.navigation.stop();
+            // its distance squared to the stop distance itself (26.3's), or the other looking at its feet
+            boolean looksAtIt = false;
+            if (this.followingMob instanceof AiMob) {
+                LookControl look = ((AiMob) this.followingMob).ai().lookControl;
+                looksAtIt = look.getWantedX() == mob.posX && look.getWantedY() == mob.posY
+                    && look.getWantedZ() == mob.posZ;
+            }
+            if (distSqr <= this.stopDistance || looksAtIt) {
+                double deltaX = this.followingMob.posX - mob.posX;
+                double deltaZ = this.followingMob.posZ - mob.posZ;
+                this.ai.navigation.moveTo(mob.posX - deltaX, mob.posY, mob.posZ - deltaZ, this.speedModifier);
+            }
+        }
+    }
+
     /** EntitySelector.notRiding: an entity that is not riding (on anything that rides) the mob. */
-    private static boolean notRiding(Entity mob, Entity target) {
+    public static boolean notRiding(Entity mob, Entity target) {
         while (target.ridingEntity != null) {
             target = target.ridingEntity;
             if (target == mob) {
@@ -1364,14 +1483,14 @@ public final class Goals {
      */
     public static class LookAtPlayer extends Goal {
 
-        private final MobAi ai;
-        private Entity lookAt;
-        private final float lookDistance;
+        protected final MobAi ai;
+        protected Entity lookAt;
+        protected final float lookDistance;
         private int lookTime;
-        private final float probability;
+        protected final float probability;
         private final boolean onlyHorizontal;
         /** lookAtType: players (EntityPlayer), or the living things of a class. */
-        private final Class<? extends EntityLivingBase> lookAtType;
+        protected final Class<? extends EntityLivingBase> lookAtType;
 
         public LookAtPlayer(MobAi ai, float lookDistance) {
             this(ai, lookDistance, 0.02F);

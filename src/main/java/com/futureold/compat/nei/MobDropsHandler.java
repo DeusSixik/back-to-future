@@ -731,6 +731,23 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                     new ItemStack(Items.leather),
                     new ItemStack(Items.feather)).when("fox_mouth"));
         }
+        if (e instanceof com.futureold.entity.EntityPanda) {
+            // what it holds, always dropped (bamboo or cake it picked up or was fed); not of its death: a baby's
+            // sneeze (gameplay/panda_sneeze: a slime ball, 1 in 700)
+            List<ItemStack> held = new ArrayList<>();
+            for (String ref : com.futureold.entity.EntityPanda.data().eats_from_ground) {
+                ItemStack s = Refs.stack(ref, 1);
+                if (s != null) {
+                    held.add(s);
+                }
+            }
+            if (!held.isEmpty()) {
+                m.special(oneOf(held.toArray(new ItemStack[0])).when("held"));
+            }
+            Drop slime = new Drop(new ItemStack(Items.slime_ball));
+            slime.chance = 1.0D / 700.0D;
+            m.special(slime.when("panda_sneeze"));
+        }
         if (e instanceof com.futureold.entity.EntityTurtle) {
             // not of its death: a baby's scute when it grows up (gameplay/turtle_grow), the eggs a bred pair lays
             for (String ref : com.futureold.entity.EntityTurtle.data().grow) {

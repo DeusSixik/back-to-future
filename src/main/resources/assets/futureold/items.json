@@ -991,6 +991,26 @@
    ]
   },
   {
+   "name": "parrot_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "parrot_spawn_egg",
+     "tex": "parrot_spawn_egg"
+    }
+   ]
+  },
+  {
+   "name": "panda_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "panda_spawn_egg",
+     "tex": "panda_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {

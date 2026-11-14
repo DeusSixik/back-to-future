@@ -230,6 +230,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void pandaSneeze(World world, double x, double y, double z, double vx, double vy, double vz) {
+        EffectParticles.sneeze(world, x, y, z, vx, vy, vz);
+    }
+
+    @Override
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
             .addEffect(new SpitParticle(world, x, y, z, vx, vy, vz));
@@ -660,6 +665,9 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityStrider.class, new RenderStrider());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFox.class, new RenderFox());
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPolarBear.class, new RenderPolarBear());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityParrot.class, new RenderParrot());
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityPanda.class, new RenderPanda());
+        MinecraftForge.EVENT_BUS.register(new RenderParrot.Shoulders());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityArmadillo.class, new RenderArmadillo());
         RenderingRegistry
