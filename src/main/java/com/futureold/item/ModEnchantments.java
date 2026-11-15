@@ -12,6 +12,7 @@ import java.util.Set;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSkull;
 import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentDamage;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
@@ -216,7 +217,14 @@ public final class ModEnchantments {
         return a != null && b != null
             && (a == FROST_WALKER && b == DEPTH_STRIDER || a == DEPTH_STRIDER && b == FROST_WALKER
                 || a == MENDING && b == Enchantment.infinity
-                || a == Enchantment.infinity && b == MENDING);
+                || a == Enchantment.infinity && b == MENDING
+                || a instanceof EnchantmentDamage && isModDamage(b)
+                || isModDamage(a) && b instanceof EnchantmentDamage);
+    }
+
+    /** exclusive_set/damage's of the mod (Impaling, Density, Breach), which 1.7.10's damage enchantments do not know. */
+    private static boolean isModDamage(Enchantment e) {
+        return e == Tridents.IMPALING || e == Maces.DENSITY || e == Maces.BREACH;
     }
 
     private static boolean armor(ItemStack stack, int type) {

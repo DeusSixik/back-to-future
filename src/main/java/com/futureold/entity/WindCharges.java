@@ -15,8 +15,6 @@ import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockLever;
 import net.minecraft.block.BlockTrapDoor;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.EntityLivingBase;
@@ -28,7 +26,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
@@ -45,6 +42,7 @@ import com.futureold.block.BlockCandle;
 import com.futureold.block.BlockModButton;
 import com.futureold.block.Vibrations;
 import com.futureold.compat.Height;
+import com.futureold.item.VanillaEnchantments;
 import com.futureold.network.SignNet;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -227,7 +225,8 @@ public final class WindCharges {
             }
             float multiplier = knockbackMultiplier(entity, knockbackMultiplier);
             float exposure = multiplier == 0.0F ? 0.0F : getSeenPercent(world, cx, cy, cz, entity);
-            double resistance = entity instanceof EntityLivingBase ? explosionKnockbackResistance((EntityLivingBase) entity)
+            double resistance = entity instanceof EntityLivingBase
+                ? VanillaEnchantments.explosionKnockbackResistance((EntityLivingBase) entity)
                 : 0.0D;
             double power = (1.0D - dist) * exposure * multiplier * (1.0D - resistance);
             double kx = dx * power, ky = dy * power, kz = dz * power;
@@ -281,18 +280,6 @@ public final class WindCharges {
             return 0.0F;
         }
         return multiplier != null ? multiplier : 1.0F;
-    }
-
-    /** explosion_knockback_resistance: 0.15 a level of blast protection of each piece worn, 1 at most. */
-    private static double explosionKnockbackResistance(EntityLivingBase e) {
-        double r = 0.0D;
-        for (int slot = 1; slot <= 4; slot++) {
-            ItemStack armor = e.getEquipmentInSlot(slot);
-            if (armor != null) {
-                r += 0.15D * EnchantmentHelper.getEnchantmentLevel(Enchantment.blastProtection.effectId, armor);
-            }
-        }
-        return Math.min(1.0D, r);
     }
 
     /** ServerExplosion.getSeenPercent: of points across its box, those from which the middle is not hidden by blocks. */

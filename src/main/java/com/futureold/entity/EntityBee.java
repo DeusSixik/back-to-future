@@ -165,6 +165,12 @@ public class EntityBee extends EntityAnimal implements AiMob {
         return true;
     }
 
+    /** EntityTypeTags.ARTHROPOD (Bane of Arthropods: sensitive_to_bane_of_arthropods). */
+    @Override
+    public net.minecraft.entity.EnumCreatureAttribute getCreatureAttribute() {
+        return net.minecraft.entity.EnumCreatureAttribute.ARTHROPOD;
+    }
+
     /** Air is worth 10 to a random position, anything else 0. */
     @Override
     public float getWalkTargetValue(int x, int y, int z) {

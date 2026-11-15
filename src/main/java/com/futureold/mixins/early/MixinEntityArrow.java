@@ -165,6 +165,22 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
             pitch);
     }
 
+    /**
+     * AbstractArrow.doKnockback: Punch's push across scaled by 1 - the knockback resistance (netherite's too:
+     * entity/Armor), none at all when nothing is left of it.
+     */
+    @Redirect(
+        method = "onUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;addVelocity(DDD)V"))
+    private void futureold$punch(Entity hit, double x, double y, double z) {
+        double keep = hit instanceof EntityLivingBase
+            ? Math.max(0.0D, 1.0D - com.futureold.entity.Armor.knockbackResistance((EntityLivingBase) hit))
+            : 1.0D;
+        if ((x * x + z * z) * keep * keep > 0.0D) {
+            hit.addVelocity(x * keep, y, z * keep);
+        }
+    }
+
     @Inject(method = "onUpdate", at = @At("TAIL"))
     private void futureold$tick(CallbackInfo ci) {
         if (this.worldObj.isRemote) {

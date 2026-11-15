@@ -539,6 +539,11 @@ public final class ModBlocks {
                 for (int meta : variants.metas(v)) {
                     block.setHarvestLevel(v.tool, v.level, meta);
                 }
+            } else if ("hoe".equals(v.tool)) {
+                // 1.7.10's hoes have no tool class: what they mine fast is item/Hoes'
+                for (int meta : variants.metas(v)) {
+                    com.futureold.item.Hoes.addMineable(block, meta);
+                }
             }
         }
     }

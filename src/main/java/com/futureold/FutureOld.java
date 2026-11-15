@@ -69,6 +69,8 @@ public class FutureOld {
         com.futureold.entity.Omens.register();
         com.futureold.entity.HeroOfTheVillage.register();
         com.futureold.entity.PotionEffects26.register();
+        // 26.3's colors of 1.7.10's effects, before any potion's color is cached
+        com.futureold.entity.VanillaEffects.colors();
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.Omens.Ticks());
@@ -263,6 +265,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.Maces.Events());
         com.futureold.item.ModEnchantments.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ModEnchantments.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaEffects.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.FrostWalker());
         com.futureold.entity.EntityThrownTrident.register(this);
         com.futureold.entity.Riptide riptide = new com.futureold.entity.Riptide();

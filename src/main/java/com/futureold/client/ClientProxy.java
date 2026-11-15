@@ -813,6 +813,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("piglin_head")), dragon);
         MinecraftForge.EVENT_BUS.register(dragon);
         MinecraftForge.EVENT_BUS.register(new FrostRender());
+        MinecraftForge.EVENT_BUS.register(new LavaFog());
         MinecraftForge.EVENT_BUS.register(new BoatView());
         WaterView water = new WaterView();
         MinecraftForge.EVENT_BUS.register(water);

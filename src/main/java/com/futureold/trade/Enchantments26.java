@@ -15,6 +15,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.WeightedRandom;
 
 import com.futureold.FutureOld;
+import com.futureold.item.VanillaEnchantments;
 
 /**
  * 26.3's enchantments by name as 1.7.10's (vanilla's by their ids, the mod's by their names "futureold.<name>"; one
@@ -159,7 +160,7 @@ public final class Enchantments26 {
         for (Enchantment e : source) {
             if (book || e.canApplyAtEnchantingTable(stack) || !e.isAllowedOnBooks() && e.canApply(stack)) {
                 for (int level = e.getMaxLevel(); level >= e.getMinLevel(); level--) {
-                    if (cost >= e.getMinEnchantability(level) && cost <= e.getMaxEnchantability(level)) {
+                    if (cost >= e.getMinEnchantability(level) && cost <= VanillaEnchantments.maxCost(e, level)) {
                         out.add(new EnchantmentData(e, level));
                         break;
                     }

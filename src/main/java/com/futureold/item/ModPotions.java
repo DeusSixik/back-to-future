@@ -37,6 +37,8 @@ public final class ModPotions {
 
         public Map<String, List<Effect>> custom = Collections.emptyMap();
         public Map<String, Integer> damage = Collections.emptyMap();
+        /** 26.3's durations of the potions 1.7.10's bits hold, by their damage (drinkable). */
+        public Map<String, Integer> durations = Collections.emptyMap();
         public List<Brew> brewing = Collections.emptyList();
         /** 26.3's Potions in their registry order (those the mod has). */
         public List<String> order = Collections.emptyList();
@@ -74,6 +76,25 @@ public final class ModPotions {
             }
         }
         return data;
+    }
+
+    /**
+     * Potions' durations: 26.3's of a potion 1.7.10's bits hold (PotionHelper.getPotionEffects, its one effect), the
+     * same for a splash one (1.7.10's: 3/4, and long poison and regeneration 2:00, strong poison 0:22.5).
+     */
+    public static void durations(int damage, List<PotionEffect> effects) {
+        if (effects == null || effects.size() != 1) {
+            return;
+        }
+        boolean splash = (damage & 16384) != 0;
+        Integer ticks = data().durations.get(String.valueOf(splash ? damage & ~16384 | 8192 : damage));
+        PotionEffect e = effects.get(0);
+        if (ticks == null || Potion.potionTypes[e.getPotionID()].isInstant()) {
+            return;
+        }
+        PotionEffect made = new PotionEffect(e.getPotionID(), ticks, e.getAmplifier(), e.getIsAmbient());
+        made.setSplashPotion(splash);
+        effects.set(0, made);
     }
 
     /** 26.3's effect by name of these potions (1.7.10's or the mod's), or null. */

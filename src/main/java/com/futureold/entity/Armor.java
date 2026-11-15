@@ -25,7 +25,8 @@ import com.futureold.item.ItemModHorseArmor;
  * <p>
  * Players' damage goes through Forge's ArmorProperties.ApplyArmor (MixinArmorProperties), mobs' through
  * applyArmorCalculations (MixinEntityLivingBase). Another mod's ISpecialArmor worn by a player keeps Forge's own way.
- * 26.3's enchantments of the armor (protection's points) are 1.7.10's; a weapon's armor effectiveness (Breach) is 26.3's.
+ * Protection's points are Modern Poses' (combat.armor), the other effects of the protections item/VanillaEnchantments';
+ * a weapon's armor effectiveness (Breach) is 26.3's.
  */
 public final class Armor {
 

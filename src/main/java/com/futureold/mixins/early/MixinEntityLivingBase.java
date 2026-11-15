@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.block.BlockMilk;
 import com.futureold.block.BlockScaffolding;
@@ -24,13 +25,22 @@ import com.futureold.entity.Levitation;
  * 0 (LivingEntity.aiStep and travelInAir; where the client has no chunk under it, 1.7.10's fall is kept); a mob's
  * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too. Climbing as
  * 26.3: up while jumping too (handleRelativeFrictionAndCalculateMovement: horizontalCollision or jumping), and a
- * sneaking player goes on down in scaffolding (handleOnClimbable; block/BlockScaffolding).
+ * sneaking player goes on down in scaffolding (handleOnClimbable; block/BlockScaffolding). A wither skeleton takes no
+ * Wither.
  */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
 
     @Shadow
     protected boolean isJumping;
+
+    /** WitherSkeleton.canBeAffected: no Wither (entity/VanillaEffects). */
+    @Inject(method = "isPotionApplicable", at = @At("HEAD"), cancellable = true)
+    private void futureold$immune(PotionEffect effect, CallbackInfoReturnable<Boolean> cir) {
+        if (com.futureold.entity.VanillaEffects.immune((EntityLivingBase) (Object) this, effect)) {
+            cir.setReturnValue(false);
+        }
+    }
 
     @Redirect(
         method = "moveEntityWithHeading",
