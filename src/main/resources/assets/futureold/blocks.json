@@ -18083,6 +18083,29 @@
    ]
   },
   {
+   "name": "trial_spawner",
+   "kind": "trial_spawner",
+   "material": "rock_soft",
+   "sound": "futureold:trial_spawner",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "trial_spawner",
+     "tex": [
+      "trial_spawner_side_active"
+     ],
+     "hardness": 50.0,
+     "resistance": 50.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ],
+   "model": true
+  },
+  {
    "name": "tuff_brick_stairs",
    "kind": "stairs",
    "material": "rock",
@@ -18203,6 +18226,29 @@
      "silk": true
     }
    ]
+  },
+  {
+   "name": "vault",
+   "kind": "vault",
+   "material": "rock_soft",
+   "sound": "futureold:vault",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "vault",
+     "tex": [
+      "vault_side_on"
+     ],
+     "hardness": 50.0,
+     "resistance": 50.0,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ],
+   "model": true
   },
   {
    "name": "wall_0",

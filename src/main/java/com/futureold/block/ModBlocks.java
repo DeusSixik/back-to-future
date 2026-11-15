@@ -190,6 +190,9 @@ public final class ModBlocks {
                 case "heavy_core":
                     GameRegistry.registerBlock(block, BlockHeavyCore.ItemHeavyCore.class, spec.name);
                     break;
+                case "vault":
+                    GameRegistry.registerBlock(block, BlockVault.ItemVault.class, spec.name);
+                    break;
                 case "copper_golem_statue":
                     GameRegistry.registerBlock(block, BlockCopperGolemStatue.ItemStatue.class, spec.name);
                     break;
@@ -482,6 +485,10 @@ public final class ModBlocks {
                 return new BlockConduit(spec, m);
             case "heavy_core":
                 return new BlockHeavyCore(spec, m);
+            case "trial_spawner":
+                return new BlockTrialSpawner(spec, m);
+            case "vault":
+                return new BlockVault(spec, m);
             case "copper_golem_statue":
                 return new BlockCopperGolemStatue(spec, m);
             default:

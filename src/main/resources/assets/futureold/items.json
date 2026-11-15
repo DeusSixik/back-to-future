@@ -184,6 +184,16 @@
      "tex": "spectral_arrow"
     },
     {
+     "meta": 63,
+     "id": "trial_key",
+     "tex": "trial_key"
+    },
+    {
+     "meta": 64,
+     "id": "ominous_trial_key",
+     "tex": "ominous_trial_key"
+    },
+    {
      "meta": 55,
      "id": "breeze_rod",
      "tex": "breeze_rod"

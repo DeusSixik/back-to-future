@@ -91,6 +91,8 @@
     "early.MixinEntityItem",
     "early.MixinBlockFire",
     "early.MixinBlockCactus",
+    "early.MixinMobSpawnerBaseLogic",
+    "early.MixinBlockMobSpawner",
     "early.MixinEntityCreature",
     "early.MixinBlockSoulSand",
     "early.MixinBlockEnderChest",
@@ -101,6 +103,7 @@
   ],
   "client": [
     "early.client.MixinRenderBlocks",
+    "early.client.MixinMobSpawnerDisplay",
     "early.client.MixinItemRenderer",
     "early.client.MixinRenderManager",
     "early.client.MixinItemMonsterPlacer",

@@ -32,12 +32,15 @@ public class ItemModSpawnEgg extends Item {
     /** 1.7.10's entity name, and the kind of horse (1 donkey, 2 mule, 3 zombie, 4 skeleton) or skeleton (1 wither). */
     private final String entity;
     private final int type;
+    /** 26.3's entity id's path of its mob. */
+    private final String mob;
     /** All of the mod's eggs, for picking a mob (forEntity). */
     private static final java.util.List<ItemModSpawnEgg> ALL = new java.util.ArrayList<>();
 
     public ItemModSpawnEgg(String id26) {
         ALL.add(this);
         String m = id26.substring(0, id26.length() - "_spawn_egg".length());
+        this.mob = m;
         switch (m) {
             case "bee":
                 this.entity = com.futureold.FutureOld.MOD_ID + ".bee";
@@ -212,13 +215,7 @@ public class ItemModSpawnEgg extends Item {
         living.rotationYawHead = living.rotationYaw;
         living.renderYawOffset = living.rotationYaw;
         living.onSpawnWithEgg(null);
-        if (e instanceof EntityHorse && this.type > 0) {
-            ((EntityHorse) e).setHorseType(this.type);
-        } else if (e instanceof EntitySkeleton && this.type == 1) {
-            EntitySkeleton s = (EntitySkeleton) e;
-            s.setSkeletonType(1);
-            s.setCurrentItemOrArmor(0, new ItemStack(Items.stone_sword));
-        }
+        finishSpawn(e);
         world.spawnEntityInWorld(e);
         living.playLivingSound();
         if (stack.hasDisplayName()) {
@@ -226,6 +223,46 @@ public class ItemModSpawnEgg extends Item {
         }
         if (!player.capabilities.isCreativeMode) {
             stack.stackSize--;
+        }
+    }
+
+    /** 26.3's entity id's path of the mob it makes. */
+    public String mob() {
+        return this.mob;
+    }
+
+    /** The mod's egg of a mob by 26.3's entity id's path, or null. */
+    public static ItemModSpawnEgg ofMob(String path) {
+        for (ItemModSpawnEgg egg : ALL) {
+            if (egg.mob.equals(path)) {
+                return egg;
+            }
+        }
+        return null;
+    }
+
+    /** A new creature of the egg's very kind (a horse's or skeleton's kind set), not yet in the world; or null. */
+    public Entity create(World world) {
+        Entity e = EntityList.createEntityByName(this.entity, world);
+        if (e instanceof EntityHorse && this.type > 0) {
+            ((EntityHorse) e).setHorseType(this.type);
+        } else if (e instanceof EntitySkeleton && this.type == 1) {
+            ((EntitySkeleton) e).setSkeletonType(1);
+        }
+        return e;
+    }
+
+    /**
+     * After its onSpawnWithEgg (which makes a horse and skeleton vanilla's own): the egg's kind again, a wither
+     * skeleton with its stone sword (WitherSkeleton.populateDefaultEquipmentSlots).
+     */
+    public void finishSpawn(Entity e) {
+        if (e instanceof EntityHorse && this.type > 0) {
+            ((EntityHorse) e).setHorseType(this.type);
+        } else if (e instanceof EntitySkeleton && this.type == 1) {
+            EntitySkeleton s = (EntitySkeleton) e;
+            s.setSkeletonType(1);
+            s.setCurrentItemOrArmor(0, new ItemStack(Items.stone_sword));
         }
     }
 

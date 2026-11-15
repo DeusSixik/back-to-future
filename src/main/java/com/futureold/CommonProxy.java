@@ -90,6 +90,9 @@ public class CommonProxy {
         return null;
     }
 
+    /** One of 26.3's particles of the trial spawner (block/TrialSpawner's kinds; client). */
+    public void trialParticle(World world, int kind, double x, double y, double z, double vx, double vy, double vz) {}
+
     /** A candle's small flame (client). */
     public void smallFlame(World world, double x, double y, double z) {}
 

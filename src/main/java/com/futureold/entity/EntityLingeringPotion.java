@@ -31,6 +31,12 @@ public class EntityLingeringPotion extends EntityPotion implements IEntityAdditi
         Potions.shoot(this, thrower);
     }
 
+    /** A lingering potion where it is, not thrown by anyone (an ominous item spawner's). */
+    public EntityLingeringPotion(World world, double x, double y, double z, ItemStack stack) {
+        super(world, x, y, z, stack);
+        this.stack = stack;
+    }
+
     public static void register(Object mod) {
         EntityRegistry.registerModEntity(EntityLingeringPotion.class, "lingering_potion", 10, mod, 64, 10, true);
     }

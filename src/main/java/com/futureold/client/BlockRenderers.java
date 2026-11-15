@@ -48,6 +48,128 @@ public final class BlockRenderers {
         RenderingRegistry.registerBlockHandler(new Inside(BlockPowderSnow.renderType));
         BlockModStairs.renderType = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new Stairs(BlockModStairs.renderType));
+        com.futureold.block.TrialSpawners.spawnerRenderType = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new Cage(com.futureold.block.TrialSpawners.spawnerRenderType));
+    }
+
+    /**
+     * Vanilla's spawner as 26.3's (cube_all_inner_faces): its cube as vanilla draws it, and its faces again facing in
+     * (renderFromInside), so that the far side of the cage shows through the near one. An inner face goes as the model's
+     * does, by the side opposite it (seen through that one), lit flat by the block's own light and shaded by the side it
+     * is named after. The item is the plain cube.
+     */
+    @ThreadSafeISBRH(perThread = false)
+    private static final class Cage implements ISimpleBlockRenderingHandler {
+
+        /** The model's shades: down, up, north, south, west, east. */
+        private static final float[] FACE_SHADE = { 0.5F, 1.0F, 0.8F, 0.8F, 0.6F, 0.6F };
+
+        private final int id;
+
+        Cage(int id) {
+            this.id = id;
+        }
+
+        @Override
+        public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
+            RenderBlocks renderer) {
+            renderer.setRenderBoundsFromBlock(block);
+            boolean drawn = renderer.renderStandardBlock(block, x, y, z);
+            Tessellator t = Tessellator.instance;
+            int light = block.getMixedBrightnessForBlock(world, x, y, z);
+            int color = block.colorMultiplier(world, x, y, z);
+            float r = (color >> 16 & 255) / 255.0F;
+            float g = (color >> 8 & 255) / 255.0F;
+            float b = (color & 255) / 255.0F;
+            boolean inside = renderer.renderFromInside;
+            renderer.renderFromInside = true;
+            for (int side = 0; side < 6; side++) {
+                // cube_all_inner_faces: each inner face's cullface is the side opposite it
+                int opposite = side ^ 1;
+                if (!renderer.renderAllFaces && !block.shouldSideBeRendered(
+                    world,
+                    x + Facing.offsetsXForSide[opposite],
+                    y + Facing.offsetsYForSide[opposite],
+                    z + Facing.offsetsZForSide[opposite],
+                    opposite)) {
+                    continue;
+                }
+                float c = FACE_SHADE[side];
+                t.setBrightness(light);
+                t.setColorOpaque_F(r * c, g * c, b * c);
+                IIcon icon = renderer.getBlockIcon(block, world, x, y, z, side);
+                switch (side) {
+                    case 0:
+                        renderer.renderFaceYNeg(block, x, y, z, icon);
+                        break;
+                    case 1:
+                        renderer.renderFaceYPos(block, x, y, z, icon);
+                        break;
+                    case 2:
+                        renderer.renderFaceZNeg(block, x, y, z, icon);
+                        break;
+                    case 3:
+                        renderer.renderFaceZPos(block, x, y, z, icon);
+                        break;
+                    case 4:
+                        renderer.renderFaceXNeg(block, x, y, z, icon);
+                        break;
+                    default:
+                        renderer.renderFaceXPos(block, x, y, z, icon);
+                        break;
+                }
+                drawn = true;
+            }
+            renderer.renderFromInside = inside;
+            return drawn;
+        }
+
+        /** The plain cube, as vanilla draws a block's item. */
+        @Override
+        public void renderInventoryBlock(Block block, int meta, int modelId, RenderBlocks renderer) {
+            Tessellator t = Tessellator.instance;
+            block.setBlockBoundsForItemRender();
+            renderer.setRenderBoundsFromBlock(block);
+            org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+            float[][] normals = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
+            for (int side = 0; side < 6; side++) {
+                t.startDrawingQuads();
+                t.setNormal(normals[side][0], normals[side][1], normals[side][2]);
+                IIcon icon = renderer.getBlockIconFromSideAndMetadata(block, side, meta);
+                switch (side) {
+                    case 0:
+                        renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                    case 1:
+                        renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                    case 2:
+                        renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                    case 3:
+                        renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                    case 4:
+                        renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                    default:
+                        renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, icon);
+                        break;
+                }
+                t.draw();
+            }
+            org.lwjgl.opengl.GL11.glTranslatef(0.5F, 0.5F, 0.5F);
+        }
+
+        @Override
+        public boolean shouldRender3DInInventory(int modelId) {
+            return true;
+        }
+
+        @Override
+        public int getRenderId() {
+            return this.id;
+        }
     }
 
     /**
@@ -620,8 +742,12 @@ public final class BlockRenderers {
             String name = ((BakedModels.Holder) block).modelName();
             org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
             t.startDrawingQuads();
-            // An item model of its own (a button's), or the block's at the item's meta
-            float[][] item = BakedModels.quads(name, "item");
+            // An item model of its own by the item's damage (the vault's), or one for all (a button's), or the block's
+            // at the item's meta
+            float[][] item = BakedModels.quads(name, "item/" + metadata);
+            if (item.length == 0) {
+                item = BakedModels.quads(name, "item");
+            }
             for (float[] q : item.length > 0 ? item : BakedModels.quads(name, metadata)) {
                 // The item is lit by GL from the normals
                 int shade = q[2] < 0 ? 1 : (int) q[2];

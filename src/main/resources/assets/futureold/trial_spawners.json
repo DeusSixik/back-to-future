@@ -1,0 +1,1852 @@
+{
+ "configs": {
+  "minecraft:trial_chamber/breeze/normal": {
+   "simultaneous_mobs": 1.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:breeze"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 2.0,
+   "total_mobs_added_per_player": 1.0
+  },
+  "minecraft:trial_chamber/breeze/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:breeze"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 4.0,
+   "total_mobs_added_per_player": 1.0
+  },
+  "minecraft:trial_chamber/melee/husk/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:husk"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/melee/husk/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:husk"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_melee",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/melee/spider/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:spider"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/melee/spider/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:spider"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 12.0
+  },
+  "minecraft:trial_chamber/melee/zombie/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:zombie"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/melee/zombie/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:zombie"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_melee",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/poison_skeleton/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:bogged"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/poison_skeleton/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:bogged"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/skeleton/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:skeleton"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/skeleton/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:skeleton"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/stray/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:stray"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/ranged/stray/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:stray"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/slow_ranged/poison_skeleton/normal": {
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:bogged"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/slow_ranged/poison_skeleton/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:bogged"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/slow_ranged/skeleton/normal": {
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:skeleton"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/slow_ranged/skeleton/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:skeleton"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/slow_ranged/stray/normal": {
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:stray"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/slow_ranged/stray/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 2.0,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:stray"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_ranged",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 160
+  },
+  "minecraft:trial_chamber/small_melee/baby_zombie/normal": {
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "IsBaby": 1,
+       "id": "minecraft:zombie"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/small_melee/baby_zombie/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "IsBaby": 1,
+       "id": "minecraft:zombie"
+      },
+      "equipment": {
+       "loot_table": "minecraft:equipment/trial_chamber_melee",
+       "slot_drop_chances": 0.0
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/small_melee/cave_spider/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:cave_spider"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/small_melee/cave_spider/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:cave_spider"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 12.0
+  },
+  "minecraft:trial_chamber/small_melee/silverfish/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:silverfish"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/small_melee/silverfish/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "id": "minecraft:silverfish"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 12.0
+  },
+  "minecraft:trial_chamber/small_melee/slime/normal": {
+   "simultaneous_mobs": 3.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "Size": 1,
+       "id": "minecraft:slime"
+      }
+     },
+     "weight": 3
+    },
+    {
+     "data": {
+      "entity": {
+       "Size": 2,
+       "id": "minecraft:slime"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20
+  },
+  "minecraft:trial_chamber/small_melee/slime/ominous": {
+   "loot_tables_to_eject": [
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/key",
+     "weight": 3
+    },
+    {
+     "data": "minecraft:spawners/ominous/trial_chamber/consumables",
+     "weight": 7
+    }
+   ],
+   "simultaneous_mobs": 4.0,
+   "simultaneous_mobs_added_per_player": 0.5,
+   "spawn_potentials": [
+    {
+     "data": {
+      "entity": {
+       "Size": 1,
+       "id": "minecraft:slime"
+      }
+     },
+     "weight": 3
+    },
+    {
+     "data": {
+      "entity": {
+       "Size": 2,
+       "id": "minecraft:slime"
+      }
+     },
+     "weight": 1
+    }
+   ],
+   "ticks_between_spawn": 20,
+   "total_mobs": 12.0
+  }
+ },
+ "loot": {
+  "minecraft:spawners/trial_chamber/consumables": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 3,
+      "item": "minecraft:cooked_chicken:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:baked_potato:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "regeneration"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "swiftness"
+     }
+    ]
+   }
+  ],
+  "minecraft:spawners/trial_chamber/key": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:material:63"
+     }
+    ]
+   }
+  ],
+  "minecraft:spawners/trial_chamber/items_to_drop_when_ominous": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "wind_charged"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "oozing"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "weaving"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "infested"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "strength"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "swiftness"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:lingering_potion:0",
+      "min": 1,
+      "max": 1,
+      "container": "lingering_potion",
+      "potion": "slow_falling"
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:arrow:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:arrow:0",
+      "min": 1,
+      "max": 1,
+      "container": "tipped_arrow",
+      "potion": "poison"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:arrow:0",
+      "min": 1,
+      "max": 1,
+      "container": "tipped_arrow",
+      "potion": "strong_slowness"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:fire_charge:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:wind_charge:0",
+      "min": 1,
+      "max": 3
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 8,
+      "table": "minecraft:chests/trial_chambers/reward_rare"
+     },
+     {
+      "weight": 2,
+      "table": "minecraft:chests/trial_chambers/reward_common"
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:chests/trial_chambers/reward_common"
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:chests/trial_chambers/reward_unique"
+     }
+    ],
+    "chance": 0.25
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_rare": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 3,
+      "item": "minecraft:emerald:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 3,
+      "item": "futureold:shield:0",
+      "damage": [
+       0.5,
+       1.0
+      ]
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:bow:0",
+      "levels": [
+       5,
+       15
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "futureold:crossbow:0",
+      "levels": [
+       5,
+       20
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:iron_axe:0",
+      "levels": [
+       0,
+       10
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:iron_chestplate:0",
+      "levels": [
+       0,
+       10
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:golden_carrot:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "sharpness",
+       "bane_of_arthropods",
+       "efficiency",
+       "fortune",
+       "silk_touch",
+       "feather_falling"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "riptide",
+       "loyalty",
+       "channeling",
+       "impaling",
+       "mending"
+      ]
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_chestplate:0",
+      "levels": [
+       5,
+       15
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_axe:0",
+      "levels": [
+       5,
+       15
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_common": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 4,
+      "item": "minecraft:arrow:0",
+      "min": 2,
+      "max": 8
+     },
+     {
+      "weight": 4,
+      "item": "futureold:tipped_arrow:0",
+      "min": 2,
+      "max": 8,
+      "container": "tipped_arrow",
+      "potion": "poison"
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:emerald:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 3,
+      "item": "futureold:wind_charge:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 3,
+      "item": "futureold:honey_bottle:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 2,
+      "item": "futureold:ominous_bottle:0",
+      "min": 1,
+      "max": 1,
+      "amplifier": [
+       0,
+       1
+      ]
+     },
+     {
+      "weight": 1,
+      "item": "futureold:wind_charge:0",
+      "min": 4,
+      "max": 12
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_unique": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 4,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 3,
+      "item": "futureold:bolt_armor_trim_smithing_template:0"
+     },
+     {
+      "weight": 2,
+      "item": "futureold:material:22"
+     },
+     {
+      "weight": 2,
+      "item": "futureold:music_disc_precipice:0"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:trident:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_ominous": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 8,
+      "table": "minecraft:chests/trial_chambers/reward_ominous_rare"
+     },
+     {
+      "weight": 2,
+      "table": "minecraft:chests/trial_chambers/reward_ominous_common"
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:chests/trial_chambers/reward_ominous_common"
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:chests/trial_chambers/reward_ominous_unique"
+     }
+    ],
+    "chance": 0.75
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_ominous_rare": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 5,
+      "item": "minecraft:emerald_block:0"
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:iron_block:0"
+     },
+     {
+      "weight": 4,
+      "item": "futureold:crossbow:0",
+      "levels": [
+       5,
+       20
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:diamond_axe:0",
+      "levels": [
+       10,
+       20
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:diamond_chestplate:0",
+      "levels": [
+       10,
+       20
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "knockback",
+       "punch",
+       "smite",
+       "looting",
+       "multishot"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "breach",
+       "density"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:book:0",
+      "enchantments": {
+       "wind_burst": 1
+      }
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_block:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_ominous_common": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 5,
+      "item": "minecraft:emerald:0",
+      "min": 4,
+      "max": 10
+     },
+     {
+      "weight": 4,
+      "item": "futureold:wind_charge:0",
+      "min": 8,
+      "max": 12
+     },
+     {
+      "weight": 3,
+      "item": "futureold:tipped_arrow:0",
+      "min": 4,
+      "max": 12,
+      "container": "tipped_arrow",
+      "potion": "strong_slowness"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:diamond:0",
+      "min": 2,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:ominous_bottle:0",
+      "min": 1,
+      "max": 1,
+      "amplifier": [
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/trial_chambers/reward_ominous_unique": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 3,
+      "item": "minecraft:golden_apple:1"
+     },
+     {
+      "weight": 3,
+      "item": "futureold:flow_armor_trim_smithing_template:0"
+     },
+     {
+      "weight": 2,
+      "item": "futureold:material:21"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:music_disc_creator:0"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:heavy_core:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:spawners/ominous/trial_chamber/key": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:material:64"
+     }
+    ]
+   }
+  ],
+  "minecraft:spawners/ominous/trial_chamber/consumables": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 3,
+      "item": "minecraft:cooked_beef:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:baked_potato:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:golden_carrot:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "regeneration"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "strength"
+     }
+    ]
+   }
+  ],
+  "minecraft:equipment/trial_chamber_melee": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:equipment/trial_chamber"
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 4,
+      "item": "minecraft:iron_sword:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_sword:0",
+      "enchantments": {
+       "sharpness": 1
+      }
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_sword:0",
+      "enchantments": {
+       "knockback": 1
+      }
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_sword:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:equipment/trial_chamber": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 4,
+      "pools": [
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:chainmail_helmet:0",
+          "trim": [
+           "bolt",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       },
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:chainmail_chestplate:0",
+          "trim": [
+           "bolt",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       }
+      ]
+     },
+     {
+      "weight": 2,
+      "pools": [
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:iron_helmet:0",
+          "trim": [
+           "flow",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       },
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:iron_chestplate:0",
+          "trim": [
+           "flow",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       }
+      ]
+     },
+     {
+      "weight": 1,
+      "pools": [
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:diamond_helmet:0",
+          "trim": [
+           "flow",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       },
+       {
+        "rolls": 1,
+        "entries": [
+         {
+          "weight": 1,
+          "item": "minecraft:diamond_chestplate:0",
+          "trim": [
+           "flow",
+           "copper"
+          ],
+          "enchantments": {
+           "fire_protection": 4,
+           "projectile_protection": 4,
+           "protection": 4
+          }
+         }
+        ],
+        "chance": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:equipment/trial_chamber_ranged": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "table": "minecraft:equipment/trial_chamber"
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 2,
+      "item": "minecraft:bow:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bow:0",
+      "enchantments": {
+       "power": 1
+      }
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bow:0",
+      "enchantments": {
+       "punch": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "entities": {
+  "minecraft:creeper": "Creeper",
+  "minecraft:skeleton": "Skeleton",
+  "minecraft:spider": "Spider",
+  "minecraft:zombie": "Zombie",
+  "minecraft:slime": "Slime",
+  "minecraft:ghast": "Ghast",
+  "minecraft:zombified_piglin": "PigZombie",
+  "minecraft:enderman": "Enderman",
+  "minecraft:cave_spider": "CaveSpider",
+  "minecraft:silverfish": "Silverfish",
+  "minecraft:blaze": "Blaze",
+  "minecraft:magma_cube": "LavaSlime",
+  "minecraft:bat": "Bat",
+  "minecraft:witch": "Witch",
+  "minecraft:pig": "Pig",
+  "minecraft:sheep": "Sheep",
+  "minecraft:cow": "Cow",
+  "minecraft:chicken": "Chicken",
+  "minecraft:squid": "Squid",
+  "minecraft:wolf": "Wolf",
+  "minecraft:mooshroom": "MushroomCow",
+  "minecraft:ocelot": "Ozelot",
+  "minecraft:horse": "EntityHorse",
+  "minecraft:villager": "Villager"
+ }
+}

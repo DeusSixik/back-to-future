@@ -149,6 +149,13 @@ public final class CreativeOrder {
                             }
                         }
                         break;
+                    case "@ominous_vault":
+                        // The vault's item of damage 1 (block/BlockVault)
+                        net.minecraft.block.Block vault = com.futureold.block.ModBlocks.get("vault");
+                        if (vault != null) {
+                            add.add(new ItemStack(Item.getItemFromBlock(vault), 1, 1));
+                        }
+                        break;
                     case "@spawn_eggs":
                         // The eggs not listed by name (other mods' creatures)
                         List<ItemStack> eggs = new ArrayList<>();

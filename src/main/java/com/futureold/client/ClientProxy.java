@@ -390,6 +390,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void trialParticle(World world, int kind, double x, double y, double z, double vx, double vy, double vz) {
+        TrialSpawnerParticles.particle(world, kind, x, y, z, vx, vy, vz);
+    }
+
+    @Override
     public void smallFlame(World world, double x, double y, double z) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new SmallFlame(world, x, y, z));
     }
@@ -754,6 +759,11 @@ public class ClientProxy extends CommonProxy {
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockDecoratedPot.Tile.class, new ArchaeologyRender.Pot());
         ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockBell.Tile.class, new BellRender());
         ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockLectern.Tile.class, new LecternRender());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.TrialSpawner.class, new TrialSpawnerRender());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.Vault.class, new VaultRender());
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityOminousItemSpawner.class,
+            new RenderOminousItemSpawner());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(
             net.minecraft.item.Item.getItemFromBlock(com.futureold.block.ModBlocks.get("decorated_pot")),
             new ArchaeologyRender.PotItem());

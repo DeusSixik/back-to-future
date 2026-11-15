@@ -18,8 +18,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 26.3's bad omen and raid omen (MobEffects.BAD_OMEN, RAID_OMEN: neutral, colors 0x0B6138 and 0xDE4058, each with its
- * sound when added - event.mob_effect.*), which 1.7.10 lacks; the ominous bottle gives bad omen (item/
+ * 26.3's bad omen, raid omen and trial omen (MobEffects.BAD_OMEN, RAID_OMEN, TRIAL_OMEN: neutral, colors 0x0B6138,
+ * 0xDE4058 and 0x16A6A6, each with its sound when added - event.mob_effect.*), which 1.7.10 lacks; a trial spawner
+ * turns bad omen into trial omen (block/TrialSpawner); the ominous bottle gives bad omen (item/
  * ItemOminousBottle). BadOmenMobEffect: a player (not in peaceful) with it in a village - 1.7.10's village, within
  * its radius (26.3's isVillage: within a section of the village's points of interest) - has it turned into 30 s of raid
  * omen of its level, the place kept ("raid_omen_position" in the player's data). RaidOmenMobEffect: at its last tick
@@ -27,7 +28,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * yet (entity/EntityModRaider), so it ends as with 26.3's raids disabled.
  * <p>
  * Their ids are the first free ones after the glowing's; their icons 26.3's sprites. 1.7.10 has no effects without
- * particles (26.3's bottle hides bad omen's) nor raid omen's own sprite: both show the effect's colored swirls.
+ * particles (26.3's bottle hides bad omen's) nor raid and trial omens' own sprites: all show the effect's colored
+ * swirls.
  */
 public final class Omens {
 
@@ -35,6 +37,8 @@ public final class Omens {
 
     public static Potion BAD_OMEN;
     public static Potion RAID_OMEN;
+    /** 26.3's trial omen (MobEffects.TRIAL_OMEN: neutral, 0x16A6A6): a trial spawner in its sight turns ominous. */
+    public static Potion TRIAL_OMEN;
 
     private Omens() {}
 
@@ -114,6 +118,12 @@ public final class Omens {
             return;
         }
         RAID_OMEN = new RaidOmen(id);
+        id = freeId();
+        if (id < 0) {
+            FutureOld.LOGGER.error("No free potion id for trial omen (trial spawners will not turn ominous)");
+            return;
+        }
+        TRIAL_OMEN = new Effect(id, 1484454, "trial_omen");
     }
 
     /** OminousBottleAmplifier.onConsume: bad omen of this level for 100 minutes. */
@@ -129,7 +139,8 @@ public final class Omens {
             return;
         }
         String sound = BAD_OMEN != null && effect.getPotionID() == BAD_OMEN.id ? "bad_omen"
-            : RAID_OMEN != null && effect.getPotionID() == RAID_OMEN.id ? "raid_omen" : null;
+            : RAID_OMEN != null && effect.getPotionID() == RAID_OMEN.id ? "raid_omen"
+                : TRIAL_OMEN != null && effect.getPotionID() == TRIAL_OMEN.id ? "trial_omen" : null;
         if (sound != null) {
             e.worldObj
                 .playSoundEffect(e.posX, e.posY, e.posZ, FutureOld.MOD_ID + ":event.mob_effect." + sound, 1.0F, 1.0F);

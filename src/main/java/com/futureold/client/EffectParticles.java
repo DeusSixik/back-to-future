@@ -416,7 +416,7 @@ public final class EffectParticles {
                         z + (data & 1023) / 1023.0D));
                 return true;
             default:
-                return false;
+                return TrialSpawnerParticles.levelEvent(world, type, x, y, z, data);
         }
     }
 

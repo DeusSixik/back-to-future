@@ -1203,6 +1203,8 @@
     "futureold:dragon_head:0",
     "minecraft:dragon_egg:0",
     "minecraft:end_portal_frame:0",
+    "futureold:vault:0",
+    "@ominous_vault",
     "minecraft:ender_eye:0",
     "futureold:copper_golem_statue:0",
     "futureold:pillar_8:0"
@@ -1723,14 +1725,17 @@
     "futureold:spire_armor_trim_smithing_template:0",
     "futureold:flow_armor_trim_smithing_template:0",
     "futureold:bolt_armor_trim_smithing_template:0",
-    "minecraft:experience_bottle:0"
+    "minecraft:experience_bottle:0",
+    "futureold:material:63",
+    "futureold:material:64"
    ]
   },
   {
    "name": "spawnEggs",
-   "icon": "minecraft:mob_spawner:0",
+   "icon": "minecraft:spawn_egg:50",
    "items": [
     "minecraft:mob_spawner:0",
+    "futureold:trial_spawner:0",
     "futureold:creaking_heart:0",
     "minecraft:spawn_egg:93",
     "minecraft:spawn_egg:92",

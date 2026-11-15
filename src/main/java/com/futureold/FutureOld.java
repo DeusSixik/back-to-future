@@ -200,6 +200,10 @@ public class FutureOld {
         com.futureold.entity.EntityParrot.register(this);
         com.futureold.entity.EntityPanda.register(this);
         com.futureold.entity.EntitySulfurCube.register(this);
+        GameRegistry.registerTileEntity(com.futureold.block.TrialSpawner.class, MOD_ID + ":trial_spawner");
+        GameRegistry.registerTileEntity(com.futureold.block.Vault.class, MOD_ID + ":vault");
+        com.futureold.entity.EntityOminousItemSpawner.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.TrialSpawners.Eggs());
         com.futureold.entity.ShoulderParrots shoulders = new com.futureold.entity.ShoulderParrots();
         MinecraftForge.EVENT_BUS.register(shoulders);
         FMLCommonHandler.instance()
