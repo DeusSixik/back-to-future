@@ -618,6 +618,13 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
         this.wasOnGround = ground;
         this.targetSquish *= 0.6F;
+        if (this.worldObj.isRemote && hasBodyItem()) {
+            // the server keeps it facing one of the four ways (SulfurCubeLookControl), but 1.7.10's clients take a
+            // move without a turn (S15PacketEntityRelMove, sent every tick it flies) for their current turn as the one
+            // to go to, so the turn to the grid of one given a block in a jump stopped half way and was not sent again;
+            // the nearest way of where it is between the old turn and the new one is the server's
+            snapToGrid();
+        }
         // the cube mob's move control turns its body with it
         this.renderYawOffset = this.rotationYaw;
         this.prevRenderYawOffset = this.prevRotationYaw;
