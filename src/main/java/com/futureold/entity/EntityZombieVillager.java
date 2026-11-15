@@ -265,11 +265,13 @@ public class EntityZombieVillager extends EntityModZombie {
     /** finishConversion. */
     private void finishConversion() {
         EntityVillager villager = new EntityVillager(this.worldObj);
-        // dropPreservedEquipment: what it picked up (1.7.10 has no Curse of Binding to keep it on)
+        // dropPreservedEquipment: what it picked up; what wears Curse of Binding goes on to the villager instead
         for (int slot = 0; slot < 5; slot++) {
             ItemStack s = getEquipmentInSlot(slot);
             if (s != null) {
-                if (this.equipmentDropChances[slot] > 1.0F) {
+                if (com.futureold.item.ModEnchantments.level(com.futureold.item.ModEnchantments.BINDING_CURSE, s) > 0) {
+                    villager.setCurrentItemOrArmor(slot, s);
+                } else if (this.equipmentDropChances[slot] > 1.0F) {
                     entityDropItem(s, 0.0F);
                 }
                 setCurrentItemOrArmor(slot, null);

@@ -126,4 +126,15 @@ public abstract class MixinEntityHorse {
         }
         cir.setReturnValue(true);
     }
+
+    /** AbstractHorse.dropEquipment: the chest's items with Curse of Vanishing are not dropped (item/ModEnchantments). */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "dropItemsInChest",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/inventory/AnimalChest;getStackInSlot(I)Lnet/minecraft/item/ItemStack;"))
+    private ItemStack futureold$noVanishingDrop(net.minecraft.inventory.AnimalChest chest, int i) {
+        ItemStack s = chest.getStackInSlot(i);
+        return com.futureold.item.ModEnchantments.vanishes(s) ? null : s;
+    }
 }

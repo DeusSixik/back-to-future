@@ -167,7 +167,7 @@ public abstract class EntityModPiglin extends EntityModMonster implements BrainM
     protected void dropEquipment(boolean recentlyHit, int looting) {
         super.dropEquipment(recentlyHit, looting);
         ItemStack off = getOffhand();
-        if (off == null) {
+        if (off == null || com.futureold.item.ModEnchantments.vanishes(off)) {
             return;
         }
         boolean whole = this.offhandDropChance > 1.0F;

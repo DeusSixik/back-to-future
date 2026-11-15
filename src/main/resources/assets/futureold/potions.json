@@ -84,6 +84,13 @@
     "duration": 3600,
     "amplifier": 0
    }
+  ],
+  "luck": [
+   {
+    "effect": "luck",
+    "duration": 6000,
+    "amplifier": 0
+   }
   ]
  },
  "damage": {
@@ -445,6 +452,7 @@
   "strong_strength",
   "weakness",
   "long_weakness",
+  "luck",
   "slow_falling",
   "long_slow_falling",
   "wind_charged",

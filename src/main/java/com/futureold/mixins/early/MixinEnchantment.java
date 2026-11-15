@@ -33,4 +33,15 @@ public abstract class MixinEnchantment {
             cir.setReturnValue(false);
         }
     }
+
+    /**
+     * 26.3's exclusive sets hold both ways: 1.7.10's Infinity does not know Mending (exclusive_set/bow,
+     * item/ModEnchantments), and the anvil asks the added enchantment only.
+     */
+    @Inject(method = "canApplyTogether", at = @At("HEAD"), cancellable = true)
+    private void futureold$exclusiveSets(Enchantment other, CallbackInfoReturnable<Boolean> cir) {
+        if (com.futureold.item.ModEnchantments.excludes((Enchantment) (Object) this, other)) {
+            cir.setReturnValue(false);
+        }
+    }
 }

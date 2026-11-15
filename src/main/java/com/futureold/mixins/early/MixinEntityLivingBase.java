@@ -123,6 +123,26 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
+    /** travelInWater's push of the input: Depth Strider (entity/WaterMovement). */
+    @org.spongepowered.asm.mixin.injection.ModifyArg(
+        method = "moveEntityWithHeading",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;moveFlying(FFF)V", ordinal = 0),
+        index = 2)
+    private float futureold$waterSpeed(float speed) {
+        return com.futureold.entity.WaterMovement.speed((EntityLivingBase) (Object) this, speed);
+    }
+
+    /** travelInWater's sideways drag: Depth Strider, dolphin's grace (entity/WaterMovement); x, then z. */
+    @ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(doubleValue = 0.800000011920929D, ordinal = 0))
+    private double futureold$waterDragX(double drag) {
+        return com.futureold.entity.WaterMovement.slowDown((EntityLivingBase) (Object) this, drag);
+    }
+
+    @ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(doubleValue = 0.800000011920929D, ordinal = 2))
+    private double futureold$waterDragZ(double drag) {
+        return com.futureold.entity.WaterMovement.slowDown((EntityLivingBase) (Object) this, drag);
+    }
+
     @ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(doubleValue = 0.08D))
     private double futureold$levitation(double gravity) {
         return Levitation.gravity((EntityLivingBase) (Object) this, gravity);

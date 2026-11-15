@@ -1010,7 +1010,8 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         }
         for (int i = 0; i < this.inventory.getSizeInventory(); i++) {
             ItemStack stack = this.inventory.getStackInSlot(i);
-            if (stack != null) {
+            // AbstractHorse.dropEquipment: not what Curse of Vanishing carries
+            if (stack != null && !com.futureold.item.ModEnchantments.vanishes(stack)) {
                 entityDropItem(stack, 0.0F);
             }
         }

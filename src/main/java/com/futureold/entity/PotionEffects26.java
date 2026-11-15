@@ -44,6 +44,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * there would be over 24 (1.7.10 has no maxEntityCramming: 26.3's default) (OozingMobEffect);</li>
  * <li>infested (harmful, 9214860): hurt, one in 10 it lets out 1 to 2 silverfish at half its height, thrown its way
  * of looking (InfestedMobEffect).</li>
+ * <li>luck (beneficial, 5882118) and bad luck (harmful, 12624973): the luck attribute 1 up or down a level, which only
+ * fishing's loot asks ({@link #luck}); the potion of luck has no brewing (as in 26.3).</li>
  * </ul>
  * 26.3 runs onMobRemoved when the killed mob is removed: in 1.7.10 that is the end of its dying (onDeathUpdate's
  * setDead, MixinEntityLivingBase). 26.3's particles of each effect (INFESTED, ITEM_SLIME, ITEM_COBWEB, SMALL_GUST) are
@@ -56,6 +58,8 @@ public final class PotionEffects26 extends Potion {
     public static Potion WEAVING;
     public static Potion OOZING;
     public static Potion INFESTED;
+    public static Potion LUCK;
+    public static Potion UNLUCK;
 
     /** OozingMobEffect: maxEntityCramming's default. */
     private static final int MAX_ENTITY_CRAMMING = 24;
@@ -88,6 +92,9 @@ public final class PotionEffects26 extends Potion {
         WEAVING = make(true, 7891290, "weaving");
         OOZING = make(true, 10092451, "oozing");
         INFESTED = make(true, 9214860, "infested");
+        // after the others: ids are saved with the effects
+        LUCK = make(false, 5882118, "luck");
+        UNLUCK = make(true, 12624973, "unluck");
     }
 
     /** One of these by 26.3's name (or the mod's other effects'), or null. */
@@ -103,6 +110,10 @@ public final class PotionEffects26 extends Potion {
                 return OOZING;
             case "infested":
                 return INFESTED;
+            case "luck":
+                return LUCK;
+            case "unluck":
+                return UNLUCK;
             case "levitation":
                 return Levitation.LEVITATION;
             case "hero_of_the_village":
@@ -110,6 +121,23 @@ public final class PotionEffects26 extends Potion {
             default:
                 return null;
         }
+    }
+
+    /**
+     * Player.getLuck: Attributes.LUCK, 1 a level of luck and -1 a level of bad luck (MobEffects' modifiers). Only
+     * fishing asks it (the one loot table of 26.3 with quality: MixinEntityFishHook).
+     */
+    public static int luck(net.minecraft.entity.EntityLivingBase e) {
+        int luck = 0;
+        if (LUCK != null && e.isPotionActive(LUCK)) {
+            luck += e.getActivePotionEffect(LUCK)
+                .getAmplifier() + 1;
+        }
+        if (UNLUCK != null && e.isPotionActive(UNLUCK)) {
+            luck -= e.getActivePotionEffect(UNLUCK)
+                .getAmplifier() + 1;
+        }
+        return luck;
     }
 
     /** A potion's name without long_ or strong_ (26.3's names of potions are by their base: Potion.name). */

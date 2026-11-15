@@ -74,7 +74,7 @@ public class FutureOld {
             .register(new com.futureold.entity.Omens.Ticks());
         FMLCommonHandler.instance()
             .bus()
-            .register(new com.futureold.entity.DolphinsGrace.Ticks());
+            .register(new com.futureold.entity.WaterMovement.Ticks());
         com.futureold.block.WaterLook.load();
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.WaterLook());
         GameRegistry.registerTileEntity(TileAge.class, MOD_ID + ":age");
@@ -261,6 +261,9 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.SoulSpeed.Events());
         com.futureold.item.Maces.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.Maces.Events());
+        com.futureold.item.ModEnchantments.register();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.ModEnchantments.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.FrostWalker());
         com.futureold.entity.EntityThrownTrident.register(this);
         com.futureold.entity.Riptide riptide = new com.futureold.entity.Riptide();
         MinecraftForge.EVENT_BUS.register(riptide);

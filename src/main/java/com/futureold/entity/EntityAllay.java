@@ -977,7 +977,7 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
             entityDropItem(stack, 0.0F);
         }
         ItemStack itemStack = getHeldItem();
-        if (itemStack != null) {
+        if (itemStack != null && !com.futureold.item.ModEnchantments.vanishes(itemStack)) {
             entityDropItem(itemStack, 0.0F);
             setCurrentItemOrArmor(0, null);
         }

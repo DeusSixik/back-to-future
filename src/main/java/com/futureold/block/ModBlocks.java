@@ -334,6 +334,8 @@ public final class ModBlocks {
                 return new BlockLodestone(spec, m);
             case "barrier":
                 return new BlockBarrier(spec, m);
+            case "frosted_ice":
+                return new BlockFrostedIce(spec);
             case "falling":
                 return new BlockFallingCube(spec);
             case "pillar":
@@ -565,6 +567,9 @@ public final class ModBlocks {
             case "torchflower_crop":
             case "pitcher_crop":
                 // Planted by its seeds
+                return true;
+            case "frosted_ice":
+                // Laid by Frost Walker (item/FrostWalker)
                 return true;
             default:
                 return spec.name.equals("kelp_plant") || spec.name.equals("dragon_wall_head")

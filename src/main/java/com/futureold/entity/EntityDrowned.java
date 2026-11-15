@@ -404,7 +404,7 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
     protected void dropEquipment(boolean recentlyHit, int looting) {
         super.dropEquipment(recentlyHit, looting);
         ItemStack off = getOffhand();
-        if (off != null) {
+        if (off != null && !com.futureold.item.ModEnchantments.vanishes(off)) {
             entityDropItem(off.copy(), 0.0F);
             setOffhand(null);
         }

@@ -57,7 +57,9 @@ public final class Enchantments26 {
         if (id != null) {
             return Enchantment.enchantmentsList[id];
         }
-        String key = "enchantment." + FutureOld.MOD_ID + "." + name;
+        // Sweeping Edge is Modern Poses' (combat/EnchantmentSweeping)
+        String key = "sweeping_edge".equals(name) ? "enchantment.modernposes.sweeping"
+            : "enchantment." + FutureOld.MOD_ID + "." + name;
         for (Enchantment e : Enchantment.enchantmentsList) {
             if (e != null && key.equals(e.getName())) {
                 return e;
@@ -147,14 +149,15 @@ public final class Enchantments26 {
 
     /**
      * getAvailableEnchantmentResults: each enchantment of the set that is for the item (its primary items: 1.7.10's
-     * enchanting table's; a book takes any) at its highest level the cost reaches.
+     * enchanting table's - a treasure's, kept off the table and its books, are its supported ones; a book takes any)
+     * at its highest level the cost reaches.
      */
     private static List<EnchantmentData> getAvailableEnchantmentResults(int cost, ItemStack stack,
         List<Enchantment> source) {
         List<EnchantmentData> out = new ArrayList<>();
         boolean book = stack.getItem() == Items.book;
         for (Enchantment e : source) {
-            if (book || e.canApplyAtEnchantingTable(stack)) {
+            if (book || e.canApplyAtEnchantingTable(stack) || !e.isAllowedOnBooks() && e.canApply(stack)) {
                 for (int level = e.getMaxLevel(); level >= e.getMinLevel(); level--) {
                     if (cost >= e.getMinEnchantability(level) && cost <= e.getMaxEnchantability(level)) {
                         out.add(new EnchantmentData(e, level));

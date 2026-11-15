@@ -292,6 +292,12 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
 
     // ------------------------------------------------------------------ burning
 
+    /**
+     * 26.3's campfire damage (damage_type/campfire: message inFire, fire, burn_from_stepping - Frost Walker keeps it
+     * off, item/FrostWalker), apart from 1.7.10's fire's.
+     */
+    public static final DamageSource CAMPFIRE = new DamageSource("inFire").setFireDamage();
+
     @Override
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity e) {
         int meta = world.getBlockMetadata(x, y, z);
@@ -303,7 +309,7 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
             return;
         }
         if (lit(meta) && e instanceof EntityLivingBase && !e.isImmuneToFire()) {
-            e.attackEntityFrom(DamageSource.inFire, this.soul ? 2.0F : 1.0F);
+            e.attackEntityFrom(CAMPFIRE, this.soul ? 2.0F : 1.0F);
         }
     }
 

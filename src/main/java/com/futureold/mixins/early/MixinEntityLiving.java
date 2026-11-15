@@ -120,4 +120,12 @@ public abstract class MixinEntityLiving {
         Item item = EntityLiving.getArmorItemForSlot(slot, tier == 0 ? 0 : tier - 1);
         return item == null ? null : new ItemStack(item);
     }
+
+    /** Mob.dropCustomDeathLoot: equipment with Curse of Vanishing is never dropped (item/ModEnchantments). */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "dropEquipment",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLiving;getEquipmentInSlot(I)Lnet/minecraft/item/ItemStack;"))
+    private ItemStack futureold$noVanishingDrop(EntityLiving self, int slot) {
+        return com.futureold.item.ModEnchantments.droppedEquipment(self, slot);
+    }
 }

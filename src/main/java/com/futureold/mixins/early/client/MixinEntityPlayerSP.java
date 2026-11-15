@@ -33,6 +33,21 @@ public abstract class MixinEntityPlayerSP {
     }
 
     /**
+     * Swift Sneak (LocalPlayer.modifyInput: the sneaking speed while moving slowly), once the movement input is read
+     * (item/ModEnchantments.scaleSneakInput).
+     */
+    @Inject(
+        method = "onLivingUpdate",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V",
+            shift = At.Shift.AFTER))
+    private void futureold$swiftSneak(CallbackInfo ci) {
+        EntityPlayerSP self = (EntityPlayerSP) (Object) this;
+        com.futureold.item.ModEnchantments.scaleSneakInput(self, self.movementInput);
+    }
+
+    /**
      * A spear's charge neither slows its holder nor stops the sprint (26.3's spears: UseEffects(canSprint true, speed
      * multiplier 1)): onLivingUpdate's checks of the item in use (the slowdown to 0.2, the sprint's start) do not see
      * it. The charge's damage comes from the speed, which 1.7.10's slowdown kept under every threshold.

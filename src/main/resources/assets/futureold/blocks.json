@@ -8414,6 +8414,34 @@
    "model": true
   },
   {
+   "name": "frosted_ice",
+   "kind": "frosted_ice",
+   "material": "packed_ice",
+   "sound": "futureold:glass",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "frosted_ice",
+     "tex": [
+      "frosted_ice_0",
+      "frosted_ice_1",
+      "frosted_ice_2",
+      "frosted_ice_3"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ],
+   "slip": 0.98,
+   "pass": 1,
+   "opacity": 1
+  },
+  {
    "name": "glazed_0",
    "kind": "glazed",
    "material": "rock",

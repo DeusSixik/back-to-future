@@ -284,6 +284,11 @@ public final class Monsters {
         if (current == null) {
             return true;
         }
+        // compareArmor (and the piglin's own check first): what wears Curse of Binding stays on
+        if (slot > 0
+            && com.futureold.item.ModEnchantments.level(com.futureold.item.ModEnchantments.BINDING_CURSE, current) > 0) {
+            return false;
+        }
         int own = picker.prefers(stack, current);
         if (own != 0) {
             return own > 0;

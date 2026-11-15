@@ -18,6 +18,7 @@ import com.futureold.item.Compasses;
 /**
  * 1.7.10's compass is a plain Item: 26.3's CompassItem (item/Compasses) is hooked here. Used on a lodestone it locks
  * on it (useOn), in an inventory it drops a lost lodestone (inventoryTick), its name is the lodestone compass's.
+ * Chests' enchanted books are 26.3's.
  */
 @Mixin(Item.class)
 public abstract class MixinItem {
@@ -45,6 +46,19 @@ public abstract class MixinItem {
             if (name != null) {
                 cir.setReturnValue(name);
             }
+        }
+    }
+
+    /**
+     * Chests' enchanted books (Forge's getChestGenBase of 1.7.10's book): enchanted from on_random_loot as 26.3's
+     * chests do, its treasures too (item/ModEnchantments.chestBook).
+     */
+    @Inject(method = "getChestGenBase", at = @At("HEAD"), cancellable = true, remap = false)
+    private void futureold$chestBook(net.minecraftforge.common.ChestGenHooks chest, java.util.Random random,
+        net.minecraft.util.WeightedRandomChestContent original,
+        CallbackInfoReturnable<net.minecraft.util.WeightedRandomChestContent> cir) {
+        if ((Object) this instanceof net.minecraft.item.ItemEnchantedBook) {
+            cir.setReturnValue(com.futureold.item.ModEnchantments.chestBook(chest, random, original));
         }
     }
 }
