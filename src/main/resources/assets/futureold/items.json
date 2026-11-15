@@ -194,6 +194,11 @@
      "tex": "ominous_trial_key"
     },
     {
+     "meta": 65,
+     "id": "echo_shard",
+     "tex": "echo_shard"
+    },
+    {
      "meta": 55,
      "id": "breeze_rod",
      "tex": "breeze_rod"
@@ -2047,6 +2052,16 @@
      "meta": 0,
      "id": "trident",
      "tex": "trident"
+    }
+   ]
+  },
+  {
+   "name": "recovery_compass",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "recovery_compass",
+     "tex": "recovery_compass"
     }
    ]
   },

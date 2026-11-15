@@ -4920,6 +4920,19 @@
   },
   {
    "pattern": [
+    "SSS",
+    "S#S",
+    "SSS"
+   ],
+   "key": {
+    "#": "minecraft:iron_ingot:0",
+    "S": "minecraft:stonebrick:3"
+   },
+   "result": "futureold:lodestone:0",
+   "count": 1
+  },
+  {
+   "pattern": [
     "@@",
     "##"
    ],
@@ -6580,6 +6593,19 @@
     "#": "futureold:material:0"
    },
    "result": "futureold:cube_18:2",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+   ],
+   "key": {
+    "C": "minecraft:compass:0",
+    "S": "futureold:material:65"
+   },
+   "result": "futureold:recovery_compass:0",
    "count": 1
   },
   {

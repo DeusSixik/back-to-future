@@ -212,6 +212,11 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.PortalPassengers());
+        com.futureold.entity.DeathLocations deaths = new com.futureold.entity.DeathLocations();
+        MinecraftForge.EVENT_BUS.register(deaths);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(deaths);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.TurtlePredators());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.NeutralMob.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());

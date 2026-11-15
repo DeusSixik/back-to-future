@@ -461,6 +461,7 @@ public class ClientProxy extends CommonProxy {
                     .getItem(),
                 spear);
         }
+        MinecraftForge.EVENT_BUS.register(new CompassNeedles.Sprites());
         SpyglassClient spyglass = new SpyglassClient();
         MinecraftForge.EVENT_BUS.register(spyglass);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(

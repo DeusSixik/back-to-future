@@ -59,6 +59,7 @@ public final class SignNet {
         net.registerMessage(MerchantOffersHandler.class, MerchantOffersMsg.class, 15, Side.CLIENT);
         net.registerMessage(SelectTradeHandler.class, SelectTrade.class, 16, Side.SERVER);
         net.registerMessage(ShouldersHandler.class, Shoulders.class, 17, Side.CLIENT);
+        net.registerMessage(DeathLocationHandler.class, DeathLocation.class, 18, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -263,6 +264,48 @@ public final class SignNet {
             } else {
                 com.futureold.entity.ShoulderParrots.CLIENT.put(m.entity, new int[] { m.left, m.right });
             }
+            return null;
+        }
+    }
+
+    /** The player's last death location {dimension, x, y, z} or null, for its own client (server). */
+    public static void sendDeathLocation(EntityPlayerMP player, int[] location) {
+        net.sendTo(new DeathLocation(location), player);
+    }
+
+    public static final class DeathLocation implements IMessage {
+
+        int[] location;
+
+        public DeathLocation() {}
+
+        DeathLocation(int[] location) {
+            this.location = location;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.location = buf.readBoolean()
+                ? new int[] { buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt() }
+                : null;
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeBoolean(this.location != null);
+            if (this.location != null) {
+                for (int v : this.location) {
+                    buf.writeInt(v);
+                }
+            }
+        }
+    }
+
+    public static final class DeathLocationHandler implements IMessageHandler<DeathLocation, IMessage> {
+
+        @Override
+        public IMessage onMessage(DeathLocation m, MessageContext ctx) {
+            com.futureold.entity.DeathLocations.client = m.location;
             return null;
         }
     }

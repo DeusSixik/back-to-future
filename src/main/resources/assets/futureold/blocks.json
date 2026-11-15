@@ -10838,6 +10838,32 @@
    "water": true
   },
   {
+   "name": "lodestone",
+   "kind": "lodestone",
+   "material": "rock",
+   "sound": "futureold:lodestone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "lodestone",
+     "tex": [
+      "lodestone_top",
+      "lodestone_top",
+      "lodestone_side",
+      "lodestone_side",
+      "lodestone_side",
+      "lodestone_side"
+     ],
+     "hardness": 3.5,
+     "resistance": 3.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
    "name": "loom",
    "kind": "loom",
    "material": "wood",

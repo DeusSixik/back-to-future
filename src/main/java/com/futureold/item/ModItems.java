@@ -148,6 +148,9 @@ public final class ModItems {
                 case "spyglass":
                     item = new ItemSpyglass();
                     break;
+                case "recovery_compass":
+                    item = new ItemRecoveryCompass();
+                    break;
                 case "end_crystal":
                     item = new ItemEndCrystal();
                     break;
@@ -337,11 +340,12 @@ public final class ModItems {
             return "item." + FutureOld.MOD_ID + "." + get(stack.getItemDamage()).id;
         }
 
-        /** 26.3's rarity: the pottery sherds and the heart of the sea are uncommon. */
+        /** 26.3's rarity: the pottery sherds, the heart of the sea and the echo shard are uncommon. */
         @Override
         public net.minecraft.item.EnumRarity getRarity(ItemStack stack) {
             String id = get(stack.getItemDamage()).id;
-            return id.endsWith("_pottery_sherd") || id.equals("heart_of_the_sea") ? net.minecraft.item.EnumRarity.uncommon
+            return id.endsWith("_pottery_sherd") || id.equals("heart_of_the_sea") || id.equals("echo_shard")
+                ? net.minecraft.item.EnumRarity.uncommon
                 : super.getRarity(stack);
         }
 

@@ -219,6 +219,7 @@ public final class ModBlocks {
                 case "glazed":
                 case "pillar":
                 case "wall":
+                case "lodestone":
                     GameRegistry.registerBlock(block, ItemBlockVariants.class, spec.name);
                     break;
                 default:
@@ -317,6 +318,8 @@ public final class ModBlocks {
             case "cube":
             case "glazed":
                 return new BlockCube(spec, m);
+            case "lodestone":
+                return new BlockLodestone(spec, m);
             case "falling":
                 return new BlockFallingCube(spec);
             case "pillar":

@@ -9,6 +9,7 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "early.MixinItem",
     "early.MixinBlockFence",
     "early.MixinExplosion",
     "early.MixinBlockPortal",
@@ -102,6 +103,8 @@
     "early.MixinTileEntityChest"
   ],
   "client": [
+    "early.client.MixinItemCompassIcons",
+    "early.client.MixinRenderItemFrame",
     "early.client.MixinRenderBlocks",
     "early.client.MixinMobSpawnerDisplay",
     "early.client.MixinItemRenderer",
