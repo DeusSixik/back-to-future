@@ -3,12 +3,11 @@ package com.futureold.client;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityAgeable;
 
 /**
  * 26.3's SulfurCubeModel and SmallSulfurCubeModel: one cube each, of the outer layer (an adult's 18 pixels a side on a
- * 128 texture, a small one's 10 on a 64 one) and of the inner one (16 at 0, 36; 8 at 0, 20). The main model is the
- * outer one of the entity's age; the renderer draws the inner one (client/RenderSulfurCube).
+ * 128 texture, a small one's 10 on a 64 one) and of the inner one (16 at 0, 36; 8 at 0, 20). The renderer draws
+ * both (client/RenderSulfurCube).
  */
 public class ModelSulfurCube extends ModelBase {
 
@@ -28,11 +27,13 @@ public class ModelSulfurCube extends ModelBase {
         this.innerSmall.addBox(-4.0F, -4.0F, -4.0F, 8, 8, 8);
     }
 
+    /**
+     * Nothing: the renderer draws the layers itself (client/RenderSulfurCube), its red overlay too; 1.7.10 calls this
+     * only for its own red pass, untextured, which would leave spots on the see-through cube.
+     */
     @Override
     public void render(Entity entity, float limbSwing, float limbAmount, float age, float headYaw, float headPitch,
-        float scale) {
-        renderOuter(entity instanceof EntityAgeable && ((EntityAgeable) entity).isChild(), scale);
-    }
+        float scale) {}
 
     public void renderOuter(boolean baby, float scale) {
         (baby ? this.outerSmall : this.outer).render(scale);

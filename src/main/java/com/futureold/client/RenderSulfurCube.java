@@ -14,6 +14,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL13;
 
 import com.futureold.FutureOld;
 import com.futureold.entity.EntitySulfurCube;
@@ -136,6 +137,11 @@ public class RenderSulfurCube extends RenderLiving {
                     GL11.glDisable(GL11.GL_BLEND);
                     GL11.glEnable(GL11.GL_LIGHTING);
                     GL11.glEnable(GL11.GL_TEXTURE_2D);
+                } else if (hurt(c)) {
+                    boolean tint = this.blocks.useInventoryTint;
+                    this.blocks.useInventoryTint = false;
+                    redOverlay(() -> this.blocks.renderBlockAsItem(block, meta, 1.0F));
+                    this.blocks.useInventoryTint = tint;
                 }
             }
             GL11.glPopMatrix();
@@ -151,10 +157,46 @@ public class RenderSulfurCube extends RenderLiving {
         if (block == null) {
             bindTexture(baby ? INNER_SMALL : INNER);
             this.cube.renderInner(baby, scale);
+            if (hurt(c)) {
+                redOverlay(() -> this.cube.renderInner(baby, scale));
+            }
         }
         bindEntityTexture(e);
         this.cube.renderOuter(baby, scale);
+        if (hurt(c)) {
+            redOverlay(() -> this.cube.renderOuter(baby, scale));
+        }
         GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
         GL11.glDisable(GL11.GL_BLEND);
+    }
+
+    /** LivingEntityRenderState.hasRedOverlay. */
+    private static boolean hurt(EntityLivingBase e) {
+        return e.hurtTime > 0 || e.deathTime > 0;
+    }
+
+    /**
+     * OverlayTexture's red (0xB2FF0000) over what was just drawn: its texels' color mixed 30% toward red, their alpha
+     * kept (the texture's alpha times 0.302 of red blended over them, only where they were drawn). 1.7.10's own red
+     * pass fills the whole untextured faces of the main model instead (ModelSulfurCube.render draws nothing for it),
+     * which on the see-through cube left spots where its texture is clear.
+     */
+    private static void redOverlay(Runnable draw) {
+        GL11.glDepthFunc(GL11.GL_EQUAL);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL11.GL_TEXTURE_ENV_MODE, GL13.GL_COMBINE);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL13.GL_COMBINE_RGB, GL11.GL_REPLACE);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL13.GL_SOURCE0_RGB, GL13.GL_PRIMARY_COLOR);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL13.GL_COMBINE_ALPHA, GL11.GL_MODULATE);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL13.GL_SOURCE0_ALPHA, GL11.GL_TEXTURE);
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL13.GL_SOURCE1_ALPHA, GL13.GL_PRIMARY_COLOR);
+        GL11.glColor4f(1.0F, 0.0F, 0.0F, 1.0F - 178.0F / 255.0F);
+        draw.run();
+        GL11.glTexEnvi(GL11.GL_TEXTURE_ENV, GL11.GL_TEXTURE_ENV_MODE, GL11.GL_MODULATE);
+        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glDepthFunc(GL11.GL_LEQUAL);
     }
 }

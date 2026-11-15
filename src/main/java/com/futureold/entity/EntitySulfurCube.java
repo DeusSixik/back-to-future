@@ -276,6 +276,12 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         this.dataWatcher.updateObject(DATA_BODY, stack == null ? null : stack.copy());
         if (!this.worldObj.isRemote && !ItemStack.areItemStacksEqual(previous, stack)) {
             bodyChanged(stack);
+            if (stack != null) {
+                // SulfurCubeLookControl's turn at once, not on its next tick: 1.7.10's tracker keeps a turn of an
+                // entity's first tick as sent without sending it, so one let out of a bucket would stay turned as it
+                // came out on clients
+                snapToGrid();
+            }
         }
         this.appliedBody = stack == null ? null : stack.copy();
     }
@@ -1671,17 +1677,22 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
                 super.tick();
                 return;
             }
-            float yaw = EntitySulfurCube.this.rotationYaw;
-            float closeAngle = yaw % 90.0F;
-            if (closeAngle >= 45.0F) {
-                closeAngle -= 90.0F;
-            }
-            if (closeAngle < -45.0F) {
-                closeAngle += 90.0F;
-            }
-            EntitySulfurCube.this.rotationYaw = yaw - closeAngle;
-            EntitySulfurCube.this.rotationYawHead = EntitySulfurCube.this.rotationYaw;
+            snapToGrid();
         }
+    }
+
+    /** SulfurCubeLookControl's turn: to the nearest of the four ways (Mth.wrapDegrees90), the head with it. */
+    private void snapToGrid() {
+        float closeAngle = this.rotationYaw % 90.0F;
+        if (closeAngle >= 45.0F) {
+            closeAngle -= 90.0F;
+        }
+        if (closeAngle < -45.0F) {
+            closeAngle += 90.0F;
+        }
+        this.rotationYaw -= closeAngle;
+        this.rotationYawHead = this.rotationYaw;
+        this.renderYawOffset = this.rotationYaw;
     }
 
     /** CubeMobFloatGoal: in a liquid it jumps 4 times in 5 and moves on at 1.2. */
