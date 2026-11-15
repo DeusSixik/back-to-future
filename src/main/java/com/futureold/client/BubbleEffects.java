@@ -18,7 +18,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 /**
  * Bubble columns on the client: the player's own push (players move on their client), and 26.3's animateTick of the
  * columns around the player, taken at as many random places a tick as the game's random display ticks: bubbles going
- * up, a whirl going down, now and then their sound.
+ * up, a whirl going down, now and then their sound. Their splash over the top comes from the server (WaterEvents).
  */
 public final class BubbleEffects {
 
@@ -102,8 +102,9 @@ public final class BubbleEffects {
                 sound(world, x, y, z, "whirlpool_ambient");
             }
         } else {
-            world.spawnParticle("bubble", x + 0.5D, y, z + 0.5D, 0.0D, 0.04D, 0.0D);
-            world.spawnParticle("bubble", x + r.nextFloat(), y + r.nextFloat(), z + r.nextFloat(), 0.0D, 0.04D, 0.0D);
+            this.mc.effectRenderer.addEffect(new ColumnUp(world, x + 0.5D, y, z + 0.5D, 0.0D, 0.04D, 0.0D));
+            this.mc.effectRenderer.addEffect(
+                new ColumnUp(world, x + r.nextFloat(), y + r.nextFloat(), z + r.nextFloat(), 0.0D, 0.04D, 0.0D));
             if (r.nextInt(200) == 0) {
                 sound(world, x, y, z, "upwards_ambient");
             }
@@ -119,6 +120,53 @@ public final class BubbleEffects {
             0.2F + this.random.nextFloat() * 0.2F,
             0.9F + this.random.nextFloat() * 0.15F,
             false);
+    }
+
+    /**
+     * 26.3's BubbleColumnUpParticle (always visible, as addAlwaysVisibleParticle): the bubble sprite rising faster and
+     * longer than 1.7.10's bubble (gravity -0.125, friction 0.85, 40 ticks / (0.2..1)), gone out of water.
+     */
+    private static final class ColumnUp extends EntityFX {
+
+        ColumnUp(World world, double x, double y, double z, double xa, double ya, double za) {
+            super(world, x, y, z);
+            this.particleGravity = -0.125F;
+            setSize(0.02F, 0.02F);
+            this.particleScale *= this.rand.nextFloat() * 0.6F + 0.2F;
+            this.motionX = xa * 0.2F + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.02F;
+            this.motionY = ya * 0.2F + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.02F;
+            this.motionZ = za * 0.2F + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.02F;
+            this.particleMaxAge = (int) (40.0D / (this.rand.nextFloat() * 0.8D + 0.2D));
+            setParticleTextureIndex(32);
+        }
+
+        /** Particle.tick with friction 0.85, then the water check. */
+        @Override
+        public void onUpdate() {
+            this.prevPosX = this.posX;
+            this.prevPosY = this.posY;
+            this.prevPosZ = this.posZ;
+            if (this.particleAge++ >= this.particleMaxAge) {
+                setDead();
+                return;
+            }
+            this.motionY -= 0.04D * this.particleGravity;
+            moveEntity(this.motionX, this.motionY, this.motionZ);
+            this.motionX *= 0.85F;
+            this.motionY *= 0.85F;
+            this.motionZ *= 0.85F;
+            if (this.onGround) {
+                this.motionX *= 0.7F;
+                this.motionZ *= 0.7F;
+            }
+            if (!Water.has(
+                this.worldObj,
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ))) {
+                setDead();
+            }
+        }
     }
 
     /** 26.3's WaterCurrentDownParticle: a bubble whirling down, gone out of water. */

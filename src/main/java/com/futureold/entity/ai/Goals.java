@@ -2650,7 +2650,7 @@ public final class Goals {
 
     /**
      * 26.3's BreathAirGoal: under 140 air it swims up to the first place within 8 above that gives air (no fluid,
-     * passable; 26.3's bubble columns too, which the mod lacks), else 8 up, pushing itself (0.02) besides.
+     * passable; a bubble column too), else 8 up, pushing itself (0.02) besides.
      */
     public static class BreathAir extends Goal {
 
@@ -2691,9 +2691,12 @@ public final class Goals {
             int[] dest = null;
             for (int yy = y; yy <= y + 8 && dest == null; yy++) {
                 net.minecraft.block.Block b = world.getBlock(x, yy, z);
-                // givesAir: no fluid (the mod has no bubble columns), passable on land
-                if (!b.getMaterial()
-                    .isLiquid() && b.getBlocksMovement(world, x, yy, z)) {
+                // givesAir: no fluid or a bubble column, passable on land
+                boolean air = !b.getMaterial()
+                    .isLiquid()
+                    || com.futureold.block.Water.isSource(world, x, yy, z)
+                        && com.futureold.block.WaterEvents.column(world, x, yy, z) != 0;
+                if (air && b.getBlocksMovement(world, x, yy, z)) {
                     dest = new int[] { x, yy, z };
                 }
             }

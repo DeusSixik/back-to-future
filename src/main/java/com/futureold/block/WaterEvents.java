@@ -6,16 +6,24 @@ import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.item.EntityBoat;
+import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.item.EntityFireworkRocket;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
@@ -23,6 +31,11 @@ import net.minecraftforge.event.entity.player.UseHoeEvent;
 import com.futureold.FutureOld;
 import com.futureold.compat.Height;
 import com.futureold.content.Refs;
+import com.futureold.entity.Arrows;
+import com.futureold.entity.EntityLlamaSpit;
+import com.futureold.entity.EntityModBoat;
+import com.futureold.entity.EntityShulkerBullet;
+import com.futureold.entity.EntityThrownTrident;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -31,7 +44,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Water mechanics of 26.3 that need hooks: bubble columns (over soul sand they lift, over magma they pull down; air
- * does not run out in them), concrete powder falling into water, a water bottle turning dirt into mud, and buckets
+ * does not run out in them; 1.7.10 has no water states, so the column is no block of its own: water sources standing
+ * on soul sand or magma are it, at once, not after 26.3's scheduled ticks), concrete powder falling into water, a water bottle turning dirt into mud, and buckets
  * not taking the water out of kelp and seagrass.
  */
 public final class WaterEvents {
@@ -59,32 +73,121 @@ public final class WaterEvents {
     }
 
     /**
-     * 26.3's onInsideBubbleColumn and onAboveBubbleColumn: pushed up or down, harder in the top block under air;
-     * falls are forgiven.
+     * 26.3's BubbleColumnBlock.entityInside, for every column cell the entity's box is in: onAboveBubbleColumn when
+     * nothing is above the cell (no collision, no fluid), else onInsideBubbleColumn. {@code move}: whether this side
+     * moves the entity (a player moves on its client, 26.3's canSimulateMovement); the rest is done on both.
      */
-    public static void push(Entity e) {
-        World world = e.worldObj;
-        int x = MathHelper.floor_double(e.posX);
-        int z = MathHelper.floor_double(e.posZ);
-        int y0 = MathHelper.floor_double(e.boundingBox.minY);
-        int y1 = MathHelper.floor_double(e.boundingBox.maxY);
-        for (int y = y0; y <= y1; y++) {
-            if (!Water.isSource(world, x, y, z)) {
-                continue;
-            }
-            int c = column(world, x, y, z);
-            if (c == 0) {
-                continue;
-            }
-            boolean top = world.isAirBlock(x, y + 1, z);
-            if (c < 0) {
-                e.motionY = Math.max(top ? -0.9D : -0.3D, e.motionY - 0.03D);
-            } else {
-                e.motionY = top ? Math.min(1.8D, e.motionY + 0.1D) : Math.min(0.7D, e.motionY + 0.06D);
-            }
-            e.fallDistance = 0.0F;
+    public static void push(Entity e, boolean move) {
+        // Player: not while flying
+        if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isFlying) {
             return;
         }
+        boolean projectile = isProjectile(e);
+        // AbstractArrow: not while in the ground
+        if (projectile && inGround(e)) {
+            return;
+        }
+        World world = e.worldObj;
+        AxisAlignedBB bb = e.boundingBox;
+        int x0 = MathHelper.floor_double(bb.minX), x1 = MathHelper.floor_double(bb.maxX - 1.0E-7D);
+        int y0 = MathHelper.floor_double(bb.minY), y1 = MathHelper.floor_double(bb.maxY - 1.0E-7D);
+        int z0 = MathHelper.floor_double(bb.minZ), z1 = MathHelper.floor_double(bb.maxZ - 1.0E-7D);
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                for (int y = y0; y <= y1; y++) {
+                    if (!Water.isSource(world, x, y, z)) {
+                        continue;
+                    }
+                    int c = column(world, x, y, z);
+                    if (c == 0) {
+                        continue;
+                    }
+                    Block above = world.getBlock(x, y + 1, z);
+                    boolean nothingAbove = above.getCollisionBoundingBoxFromPool(world, x, y + 1, z) == null
+                        && !above.getMaterial()
+                            .isLiquid()
+                        && !Water.has(world, x, y + 1, z);
+                    if (nothingAbove) {
+                        onAbove(e, c < 0, projectile, move, x, y, z);
+                    } else {
+                        onInside(e, c < 0, projectile, move);
+                    }
+                }
+            }
+        }
+    }
+
+    /** A player's own push on its client. */
+    public static void push(Entity e) {
+        push(e, true);
+    }
+
+    /** Entity.onAboveBubbleColumn, Projectile's (added, no limit) and the boat's (its own, in EntityModBoat). */
+    private static void onAbove(Entity e, boolean down, boolean projectile, boolean move, int x, int y, int z) {
+        if (e instanceof EntityModBoat || e instanceof EntityBoat) {
+            return;
+        }
+        if (move) {
+            if (projectile) {
+                e.motionY += down ? -0.03D : 0.1D;
+            } else {
+                e.motionY = down ? Math.max(-0.9D, e.motionY - 0.03D) : Math.min(1.8D, e.motionY + 0.1D);
+            }
+        }
+        // sendBubbleColumnParticles
+        if (e.worldObj instanceof WorldServer) {
+            WorldServer ws = (WorldServer) e.worldObj;
+            for (int i = 0; i < 2; i++) {
+                ws.func_147487_a(
+                    "splash",
+                    x + ws.rand.nextDouble(),
+                    y + 1,
+                    z + ws.rand.nextDouble(),
+                    1,
+                    0.0D,
+                    0.0D,
+                    0.0D,
+                    1.0D);
+                ws.func_147487_a(
+                    "bubble",
+                    x + ws.rand.nextDouble(),
+                    y + 1,
+                    z + ws.rand.nextDouble(),
+                    1,
+                    0.0D,
+                    0.01D,
+                    0.0D,
+                    0.2D);
+            }
+        }
+    }
+
+    /** Entity.onInsideBubbleColumn and Projectile's (added, no limit); the fall is forgiven. */
+    private static void onInside(Entity e, boolean down, boolean projectile, boolean move) {
+        if (move) {
+            if (projectile) {
+                e.motionY += down ? -0.03D : 0.06D;
+            } else {
+                e.motionY = down ? Math.max(-0.3D, e.motionY - 0.03D) : Math.min(0.7D, e.motionY + 0.06D);
+            }
+        }
+        e.fallDistance = 0.0F;
+    }
+
+    /** 26.3's Projectile, but the ender pearl, which goes by Entity's rules. */
+    private static boolean isProjectile(Entity e) {
+        return (e instanceof IProjectile || e instanceof EntityFireball
+            || e instanceof EntityFishHook
+            || e instanceof EntityFireworkRocket
+            || e instanceof EntityLlamaSpit
+            || e instanceof EntityShulkerBullet) && !(e instanceof EntityEnderPearl);
+    }
+
+    private static boolean inGround(Entity e) {
+        if (e instanceof Arrows.Tippable) {
+            return ((Arrows.Tippable) e).futureold$inGround();
+        }
+        return e instanceof EntityThrownTrident && ((EntityThrownTrident) e).isInGround();
     }
 
     /** Whether the eyes of a living thing are in a bubble column: its air does not run out there. */
@@ -112,9 +215,7 @@ public final class WaterEvents {
                 continue;
             }
             // Players move on their client
-            if (!(e instanceof EntityPlayer)) {
-                push(e);
-            }
+            push(e, !(e instanceof EntityPlayer));
             // The tick takes 1 air away next: in a column it grows by 4 a tick, as 26.3
             if (e instanceof EntityLivingBase && breathes((EntityLivingBase) e)) {
                 e.setAir(Math.min(300, e.getAir() + 5));
