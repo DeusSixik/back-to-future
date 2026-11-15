@@ -212,6 +212,8 @@ public final class CaveBlocks {
         private final List<String> near;
         private final String propagule;
         private final String sapling;
+        /** 26.3's falling leaves of these (client/FallingLeaves), or null. */
+        private final String name;
 
         Leaves(Spec.BlockSpec spec) {
             super(Material.leaves);
@@ -223,6 +225,7 @@ public final class CaveBlocks {
             this.near = v.near;
             this.propagule = v.propagule;
             this.sapling = v.sapling;
+            this.name = spec.name;
             setLightOpacity(1);
             setTickRandomly(true);
         }
@@ -389,12 +392,31 @@ public final class CaveBlocks {
         }
 
         /**
-         * 26.3's playAmbientLeavesSounds: one time in 300, with exactly one log and three of these leaves beside it
-         * (counted along north, east, south, west and checked at each step, as 26.3 does).
+         * 26.3's LeavesBlock.animateTick: rain drips from under them (as vanilla's leaves), the poplar's rustle, and
+         * the falling leaves of FallingParticlesLeavesBlock (client/FallingLeaves).
          */
         @Override
         @SideOnly(Side.CLIENT)
         public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+            // makeDrippingWaterParticles
+            if (world.canLightningStrikeAt(x, y + 1, z) && random.nextInt(15) == 1
+                && !World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)) {
+                world.spawnParticle("dripWater", x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), 0, 0, 0);
+            }
+            ambientSound(world, x, y, z, random);
+            com.futureold.client.FallingLeaves.Spec falling = com.futureold.client.FallingLeaves.of(this.name);
+            if (falling != null) {
+                com.futureold.client.FallingLeaves
+                    .tick(world, x, y, z, random, falling.kind, falling.chance, falling.color);
+            }
+        }
+
+        /**
+         * 26.3's playAmbientLeavesSounds: one time in 300, with exactly one log and three of these leaves beside it
+         * (counted along north, east, south, west and checked at each step, as 26.3 does).
+         */
+        @SideOnly(Side.CLIENT)
+        private void ambientSound(World world, int x, int y, int z, Random random) {
             if (this.ambient == null || random.nextInt(300) != 0) {
                 return;
             }
