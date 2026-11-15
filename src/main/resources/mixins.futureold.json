@@ -117,6 +117,15 @@
     "early.MixinTileEntityChest"
   ],
   "client": [
+    "early.client.MixinWorldRendererFade",
+    "early.client.MixinRenderGlobalFade",
+    "early.client.MixinTileEntityRendererDispatcherFade",
+    "early.client.MixinGameSettingsChunkFade",
+    "early.client.MixinGuiVideoSettings",
+    "early.client.angelica.MixinCeleritasShaderLoader",
+    "early.client.angelica.MixinCeleritasShaderInterface",
+    "early.client.angelica.MixinCeleritasRenderRegion",
+    "early.client.angelica.MixinSodiumGameOptionPages",
     "early.client.MixinItemCompassIcons",
     "early.client.MixinRenderItemFrame",
     "early.client.MixinRenderBlocks",

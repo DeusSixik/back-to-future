@@ -1,0 +1,101 @@
+package com.futureold.compat.angelica;
+
+import org.embeddedt.embeddium.impl.render.shader.ShaderLoader;
+
+import com.futureold.FutureOld;
+
+/**
+ * 26.3's chunk fade and fog in Angelica's terrain program (Celeritas's blocks/block_layer_opaque, read through
+ * ShaderLoader.getShaderSource — MixinCeleritasShaderLoader). Celeritas has the fade already (its sections' load times,
+ * celeritas_ChunkAges), off until CHUNK_FADE_IN_DURATION_MS is defined: defined here, the fade time a uniform (the
+ * slider changes it with no new program) and 26.3's clear 16 blocks around the eye (terrain.vsh) added. The fog: in
+ * its linear branch, when the world's fog is 26.3's in the open (client/WorldFog), the larger of the environment's
+ * spherical and the render distance's cylindrical. The uniforms are set by MixinCeleritasShaderInterface. If a text
+ * the patch looks for is not there (another Angelica), the shader is left as it is. On old GL (GLSL 1.20, Celeritas's
+ * LEGACY) no fade: its 256 ages may not fit the uniforms there, and then no terrain is drawn at all.
+ */
+public final class CeleritasShaders {
+
+    private static final String VSH_AGE = "v_ChunkAgeMs = celeritas_ChunkAges[_draw_id];";
+    private static final String VSH_POSITION = "vec3 position = _vert_position + translation;";
+    private static final String MAIN = "void main() {";
+    private static final String FSH_FOG = "fragColor = _linearFog(diffuseColor, fragDistance, u_FogColor, u_FogStart, u_FogEnd);";
+
+    private static final String FADE_DEFINE = "#ifndef CHUNK_FADE_IN_DURATION_MS\n#define CHUNK_FADE_IN_DURATION_MS 1\n#endif\n";
+
+    private static boolean warned;
+
+    private CeleritasShaders() {}
+
+    public static String patch(String name, String src) {
+        if (src == null || name == null) {
+            return src;
+        }
+        if (name.endsWith("blocks/block_layer_opaque.vsh")) {
+            return vertex(name, src);
+        }
+        if (name.endsWith("blocks/block_layer_opaque.fsh")) {
+            return fragment(name, src);
+        }
+        return src;
+    }
+
+    private static String vertex(String name, String src) {
+        if (!src.startsWith("#version") || !src.contains(VSH_AGE) || !src.contains(VSH_POSITION)
+            || !src.contains(MAIN)) {
+            return unchanged(name, src);
+        }
+        String out = withFade(src);
+        out = out.replace(
+            MAIN,
+            "uniform float futureold_FadeMs;\nout float futureold_Sph;\nout float futureold_Cyl;\n" + MAIN);
+        out = out.replace(
+            VSH_POSITION,
+            VSH_POSITION + "\n    futureold_Sph = length(position);\n"
+                + "    futureold_Cyl = max(length(position.xz), abs(position.y));");
+        // The fragment shader mixes by age / duration: the age given as 26.3's visibility times the duration
+        out = out.replace(
+            VSH_AGE,
+            "v_ChunkAgeMs = mix(1.0, futureold_FadeMs > 0.0 ? clamp(celeritas_ChunkAges[_draw_id] / futureold_FadeMs, "
+                + "0.0, 1.0) : 1.0, clamp((length(position) - 16.0) / 16.0, 0.0, 1.0)) "
+                + "* float(CHUNK_FADE_IN_DURATION_MS);");
+        return out;
+    }
+
+    private static String fragment(String name, String src) {
+        if (!src.startsWith("#version") || !src.contains(FSH_FOG) || !src.contains(MAIN)) {
+            return unchanged(name, src);
+        }
+        String out = withFade(src).replace(
+            MAIN,
+            "uniform float futureold_Atmos;\nuniform vec4 futureold_Fog;\nin float futureold_Sph;\nin float futureold_Cyl;\n"
+                + "float futureoldLinear(float d, float s, float e) {\n"
+                + "    return d <= s ? 0.0 : (d >= e ? 1.0 : (d - s) / (e - s));\n}\n"
+                + MAIN);
+        out = out.replace(
+            FSH_FOG,
+            "if (futureold_Atmos > 0.5) {\n"
+                + "        float futureoldFog = max(futureoldLinear(futureold_Cyl, futureold_Fog.z, futureold_Fog.w), "
+                + "futureoldLinear(futureold_Sph, futureold_Fog.x, futureold_Fog.y));\n"
+                + "        fragColor = vec4(mix(diffuseColor.rgb, u_FogColor.rgb, futureoldFog * u_FogColor.a), diffuseColor.a);\n"
+                + "    } else {\n        " + FSH_FOG + "\n    }");
+        return out;
+    }
+
+    /** Celeritas's fade switched on (in both shaders: both ask for it), after #version. */
+    private static String withFade(String src) {
+        int version = src.indexOf('\n');
+        if (version < 0 || ShaderLoader.useLegacyGlsl()) {
+            return src;
+        }
+        return src.substring(0, version + 1) + FADE_DEFINE + src.substring(version + 1);
+    }
+
+    private static String unchanged(String name, String src) {
+        if (!warned) {
+            warned = true;
+            FutureOld.LOGGER.warn("Angelica's terrain shader {} is not the one the mod knows: no 26.3 fog and chunk fade", name);
+        }
+        return src;
+    }
+}

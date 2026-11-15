@@ -814,6 +814,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(dragon);
         MinecraftForge.EVENT_BUS.register(new FrostRender());
         MinecraftForge.EVENT_BUS.register(new LavaFog());
+        MinecraftForge.EVENT_BUS.register(new WorldFog());
         MinecraftForge.EVENT_BUS.register(new BoatView());
         WaterView water = new WaterView();
         MinecraftForge.EVENT_BUS.register(water);
