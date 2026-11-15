@@ -5,6 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.PotionEffect;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.BlockMilk;
+import com.futureold.block.BlockScaffolding;
 import com.futureold.entity.Elytra;
 import com.futureold.entity.Levitation;
 
@@ -20,10 +22,36 @@ import com.futureold.entity.Levitation;
  * Air runs out under milk as under water: only the air check of onEntityUpdate (not the water overlay or fog).
  * Levitation (entity/Levitation) in the air: the travel's gravity becomes its lift, and it keeps the fall distance at
  * 0 (LivingEntity.aiStep and travelInAir; where the client has no chunk under it, 1.7.10's fall is kept); a mob's
- * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too.
+ * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too. Climbing as
+ * 26.3: up while jumping too (handleRelativeFrictionAndCalculateMovement: horizontalCollision or jumping), and a
+ * sneaking player goes on down in scaffolding (handleOnClimbable; block/BlockScaffolding).
  */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
+
+    @Shadow
+    protected boolean isJumping;
+
+    @Redirect(
+        method = "moveEntityWithHeading",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;isSneaking()Z"))
+    private boolean futureold$sneakOnClimbable(EntityLivingBase self) {
+        return self.isSneaking() && !BlockScaffolding.isIn(self);
+    }
+
+    @Inject(
+        method = "moveEntityWithHeading",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/EntityLivingBase;moveEntity(DDD)V",
+            ordinal = 2,
+            shift = At.Shift.AFTER))
+    private void futureold$jumpClimb(float strafe, float forward, CallbackInfo ci) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (this.isJumping && !self.isCollidedHorizontally && self.isOnLadder()) {
+            self.motionY = 0.2D;
+        }
+    }
 
     /** EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens), the villager's. */
     @Inject(method = "getEyeHeight", at = @At("HEAD"), cancellable = true)

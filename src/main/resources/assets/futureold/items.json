@@ -2066,6 +2066,26 @@
    ]
   },
   {
+   "name": "glow_item_frame",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "glow_item_frame",
+     "tex": "glow_item_frame"
+    }
+   ]
+  },
+  {
+   "name": "debug_stick",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "debug_stick",
+     "tex": "debug_stick"
+    }
+   ]
+  },
+  {
    "name": "copper_sword",
    "variants": [
     {

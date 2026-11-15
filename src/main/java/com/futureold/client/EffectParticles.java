@@ -311,6 +311,15 @@ public final class EffectParticles {
                 Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(x, y, z, b, data >> 12 & 255);
                 return true;
             }
+            case com.futureold.block.BlockStrawBed.DESTROY_PARTICLES:
+                // Level.addDestroyBlockEffect without the breaking's sound
+                Minecraft.getMinecraft().effectRenderer.addBlockDestroyEffects(
+                    x,
+                    y,
+                    z,
+                    net.minecraft.block.Block.getBlockById(data & 4095),
+                    data >> 12 & 255);
+                return true;
             case com.futureold.block.BlockSnifferEgg.EGG_CRACK:
                 eggCrack(world, x, y, z, random);
                 return true;

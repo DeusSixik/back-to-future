@@ -151,7 +151,8 @@ public final class Pois {
                 m.put(bell, Boolean.TRUE);
             }
             for (Object o : Block.blockRegistry) {
-                if (o instanceof BlockBed) {
+                // PoiTypes.HOME: the tag beds, which the straw bed is not in
+                if (o instanceof BlockBed && !(o instanceof com.futureold.block.BlockStrawBed)) {
                     m.put((Block) o, Boolean.TRUE);
                 }
             }

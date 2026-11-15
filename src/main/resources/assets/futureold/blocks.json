@@ -722,6 +722,30 @@
    "model": true
   },
   {
+   "name": "barrier",
+   "kind": "barrier",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "barrier",
+     "tex": [
+      "barrier"
+     ],
+     "hardness": -1.0,
+     "resistance": 3600000.8,
+     "tool": null,
+     "level": 0,
+     "light": 0,
+     "drop": "none"
+    }
+   ],
+   "water": true,
+   "opacity": 0
+  },
+  {
    "name": "bee_nest",
    "kind": "beehive",
    "material": "wood",
@@ -15334,6 +15358,33 @@
    "model": true
   },
   {
+   "name": "scaffolding",
+   "kind": "scaffolding",
+   "material": "plants",
+   "sound": "futureold:scaffolding",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "scaffolding",
+     "tex": [
+      "scaffolding_top"
+     ],
+     "hardness": 0.0,
+     "resistance": 0.0,
+     "tool": null,
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true,
+   "fire": [
+    60,
+    60
+   ],
+   "model": true
+  },
+  {
    "name": "sculk_catalyst",
    "kind": "catalyst",
    "material": "grass",
@@ -17854,6 +17905,33 @@
      "level": 0,
      "light": 0
     }
+   ],
+   "model": true
+  },
+  {
+   "name": "straw_bed",
+   "kind": "bed",
+   "material": "cloth",
+   "sound": "futureold:straw_bed",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "straw_bed",
+     "tex": [
+      "straw_bed_particle"
+     ],
+     "hardness": 0.2,
+     "resistance": 0.2,
+     "tool": "hoe",
+     "level": 0,
+     "light": 0,
+     "special": "straw"
+    }
+   ],
+   "fire": [
+    30,
+    60
    ],
    "model": true
   },

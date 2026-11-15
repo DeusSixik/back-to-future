@@ -6885,6 +6885,19 @@
   },
   {
    "pattern": [
+    "I~I",
+    "I I",
+    "I I"
+   ],
+   "key": {
+    "I": "futureold:bamboo:0",
+    "~": "minecraft:string:0"
+   },
+   "result": "futureold:scaffolding:0",
+   "count": 6
+  },
+  {
+   "pattern": [
     "SCS",
     "CCC",
     "SCS"
@@ -7337,6 +7350,16 @@
    },
    "result": "futureold:stonecutter:0",
    "count": 1
+  },
+  {
+   "pattern": [
+    "XXX"
+   ],
+   "key": {
+    "X": "minecraft:hay_block:0"
+   },
+   "result": "futureold:straw_bed:0",
+   "count": 4
   },
   {
    "pattern": [
@@ -9429,6 +9452,14 @@
     "minecraft:red_flower:8"
    ],
    "result": "futureold:material:15",
+   "count": 1
+  },
+  {
+   "ingredients": [
+    "minecraft:item_frame:0",
+    "futureold:material:13"
+   ],
+   "result": "futureold:glow_item_frame:0",
    "count": 1
   },
   {

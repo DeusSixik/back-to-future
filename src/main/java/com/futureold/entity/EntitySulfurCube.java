@@ -983,12 +983,16 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return b instanceof BlockSticky && ((BlockSticky) b).isHoney();
     }
 
-    /** Block.getBounceRestitution: the slime block's 1, beds' and the shelf mushroom's 0.75; others none. */
+    /**
+     * Block.getBounceRestitution: the slime block's 1, beds' (not the straw bed's) and the shelf mushroom's 0.75;
+     * others none.
+     */
     private static double bounceRestitution(Block b) {
         if (b instanceof BlockSticky) {
             return ((BlockSticky) b).isHoney() ? 0.0D : 1.0D;
         }
-        if (b instanceof BlockBed || b instanceof BlockShelfMushroom) {
+        if (b instanceof BlockBed && !(b instanceof com.futureold.block.BlockStrawBed)
+            || b instanceof BlockShelfMushroom) {
             return 0.75D;
         }
         return 0.0D;

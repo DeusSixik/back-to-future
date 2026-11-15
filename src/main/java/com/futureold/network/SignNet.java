@@ -8,6 +8,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IChatComponent;
 
 import com.futureold.FutureOld;
 import com.futureold.block.TileModSign;
@@ -60,6 +61,7 @@ public final class SignNet {
         net.registerMessage(SelectTradeHandler.class, SelectTrade.class, 16, Side.SERVER);
         net.registerMessage(ShouldersHandler.class, Shoulders.class, 17, Side.CLIENT);
         net.registerMessage(DeathLocationHandler.class, DeathLocation.class, 18, Side.CLIENT);
+        net.registerMessage(OverlayHandler.class, Overlay.class, 19, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -264,6 +266,41 @@ public final class SignNet {
             } else {
                 com.futureold.entity.ShoulderParrots.CLIENT.put(m.entity, new int[] { m.left, m.right });
             }
+            return null;
+        }
+    }
+
+    /** ServerPlayer.sendOverlayMessage: a message above the player's hotbar (server). */
+    public static void overlay(EntityPlayerMP player, IChatComponent message) {
+        net.sendTo(new Overlay(IChatComponent.Serializer.func_150696_a(message)), player);
+    }
+
+    public static final class Overlay implements IMessage {
+
+        String json;
+
+        public Overlay() {}
+
+        Overlay(String json) {
+            this.json = json;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.json = ByteBufUtils.readUTF8String(buf);
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            ByteBufUtils.writeUTF8String(buf, this.json);
+        }
+    }
+
+    public static final class OverlayHandler implements IMessageHandler<Overlay, IMessage> {
+
+        @Override
+        public IMessage onMessage(Overlay m, MessageContext ctx) {
+            FutureOld.proxy.overlayMessage(IChatComponent.Serializer.func_150699_a(m.json));
             return null;
         }
     }

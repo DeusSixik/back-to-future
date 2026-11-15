@@ -54,10 +54,10 @@ public final class Fences {
         return sturdy(b, world, x, y, z, dir);
     }
 
-    /** 26.3's isExceptionForConnection: leaves, pumpkins and melons (1.7.10 has no barrier or shulker boxes). */
+    /** 26.3's isExceptionForConnection: leaves, pumpkins and melons, the barrier, shulker boxes. */
     static boolean exception(Block b) {
         Material m = b.getMaterial();
-        return m == Material.leaves || m == Material.gourd;
+        return m == Material.leaves || m == Material.gourd || b instanceof BlockBarrier || b instanceof BlockShulkerBox;
     }
 
     /** A full face of b, the one towards the asker that looks along dir (unknown: any full cube). */

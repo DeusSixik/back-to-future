@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -47,6 +48,17 @@ public abstract class MixinEntity implements Stuck {
      * In a boat the mouse turns the rider at most 105 degrees aside from the boat, every frame (26.3's
      * onPassengerTurned): clamped once a tick only, the view went past and jumped back.
      */
+    /** A sprinting entity's particles of the block under it: none of a block without terrain particles (the barrier). */
+    @Redirect(
+        method = "onEntityUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnParticle(Ljava/lang/String;DDDDDD)V"))
+    private void futureold$sprintParticles(World world, String particle, double x, double y, double z, double vx,
+        double vy, double vz) {
+        if (!com.futureold.block.BlockBarrier.noTerrainParticles(particle)) {
+            world.spawnParticle(particle, x, y, z, vx, vy, vz);
+        }
+    }
+
     @Inject(method = "setAngles", at = @At("TAIL"))
     private void futureold$boatTurn(float yaw, float pitch, CallbackInfo ci) {
         Entity self = (Entity) (Object) this;

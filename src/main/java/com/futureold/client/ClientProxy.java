@@ -234,6 +234,12 @@ public class ClientProxy extends CommonProxy {
         EffectParticles.sneeze(world, x, y, z, vx, vy, vz);
     }
 
+    /** Gui.setOverlayMessage: 1.7.10's line of the record playing, white (not animated). */
+    @Override
+    public void overlayMessage(net.minecraft.util.IChatComponent message) {
+        net.minecraft.client.Minecraft.getMinecraft().ingameGUI.func_110326_a(message.getFormattedText(), false);
+    }
+
     @Override
     public void llamaSpit(World world, double x, double y, double z, double vx, double vy, double vz) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer
@@ -462,6 +468,10 @@ public class ClientProxy extends CommonProxy {
                 spear);
         }
         MinecraftForge.EVENT_BUS.register(new CompassNeedles.Sprites());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBarrier.Overlay());
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new BlockMarkers());
         SpyglassClient spyglass = new SpyglassClient();
         MinecraftForge.EVENT_BUS.register(spyglass);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(
@@ -750,6 +760,9 @@ public class ClientProxy extends CommonProxy {
         RenderFlatFrame flatFrame = new RenderFlatFrame();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityFlatFrame.class, flatFrame);
         MinecraftForge.EVENT_BUS.register(flatFrame);
+        RenderGlowItemFrame glowFrame = new RenderGlowItemFrame();
+        RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGlowItemFrame.class, glowFrame);
+        MinecraftForge.EVENT_BUS.register(glowFrame);
         MinecraftForge.EVENT_BUS.register(new CandleCakeOutline());
         ClientRegistry
             .bindTileEntitySpecialRenderer(com.futureold.block.BlockCampfire.Tile.class, new CampfireRender());

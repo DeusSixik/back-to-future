@@ -474,10 +474,13 @@ final class ContainerRenders {
 
         /**
          * 26.3's bed item (a composite: the head of the north-facing bed, its foot a block south), in a slot with the
-         * gui transform of 26.3's template_bed: 2, 3 pixels over, turned 30 and 340 degrees, at 0.5325.
+         * gui transform of 26.3's template_bed: 2, 3 pixels over, turned 30 and 340 degrees, at 0.5325. Cut to the
+         * slot's square, as 26.3 draws a slot's item in its 16 by 16 cell of the gui item atlas (the straw bed's
+         * frills reach out of it).
          */
         private static void bedInSlot(ItemStack stack) {
-            GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_SCISSOR_BIT);
+            clipToSlot();
             // Shaded by face as blocks in the world are (GL's item lights do not suit this turned, flipped space)
             GL11.glDisable(GL11.GL_LIGHTING);
             GL11.glPushMatrix();
@@ -494,6 +497,38 @@ final class ContainerRenders {
             drawBedModel(stack, true);
             GL11.glPopMatrix();
             GL11.glPopAttrib();
+        }
+
+        /** Scissors to the 16 by 16 square at the origin (the slot, in gui units), within any scissors already set. */
+        private static void clipToSlot() {
+            java.nio.FloatBuffer modelview = org.lwjgl.BufferUtils.createFloatBuffer(16);
+            java.nio.FloatBuffer projection = org.lwjgl.BufferUtils.createFloatBuffer(16);
+            java.nio.IntBuffer viewport = org.lwjgl.BufferUtils.createIntBuffer(16);
+            GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, modelview);
+            GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX, projection);
+            GL11.glGetInteger(GL11.GL_VIEWPORT, viewport);
+            float x0 = Float.MAX_VALUE, y0 = Float.MAX_VALUE, x1 = -Float.MAX_VALUE, y1 = -Float.MAX_VALUE;
+            java.nio.FloatBuffer win = org.lwjgl.BufferUtils.createFloatBuffer(3);
+            for (int c = 0; c < 4; c++) {
+                win.clear();
+                org.lwjgl.util.glu.GLU
+                    .gluProject((c & 1) * 16.0F, (c >> 1) * 16.0F, 0.0F, modelview, projection, viewport, win);
+                x0 = Math.min(x0, win.get(0));
+                x1 = Math.max(x1, win.get(0));
+                y0 = Math.min(y0, win.get(1));
+                y1 = Math.max(y1, win.get(1));
+            }
+            int left = Math.round(x0), bottom = Math.round(y0), right = Math.round(x1), top = Math.round(y1);
+            if (GL11.glIsEnabled(GL11.GL_SCISSOR_TEST)) {
+                java.nio.IntBuffer box = org.lwjgl.BufferUtils.createIntBuffer(16);
+                GL11.glGetInteger(GL11.GL_SCISSOR_BOX, box);
+                left = Math.max(left, box.get(0));
+                bottom = Math.max(bottom, box.get(1));
+                right = Math.min(right, box.get(0) + box.get(2));
+                top = Math.min(top, box.get(1) + box.get(3));
+            }
+            GL11.glEnable(GL11.GL_SCISSOR_TEST);
+            GL11.glScissor(left, bottom, Math.max(0, right - left), Math.max(0, top - bottom));
         }
 
         /**

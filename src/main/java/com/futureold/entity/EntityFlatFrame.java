@@ -20,13 +20,16 @@ import io.netty.buffer.ByteBuf;
 /**
  * Vanilla's item frame lying on a floor or under a ceiling, as 26.3's frames may (1.7.10's hang on walls only). It is
  * vanilla's frame in all else (the item, its turns, the drops); its tile is the block it lies on, its turn the way the
- * placer looked (south, west, north, east), the top of the item pointing there.
+ * placer looked (south, west, north, east), the top of the item pointing there. A glow one (glow: the glow item
+ * frame's item, entity/EntityGlowItemFrame) is the glow item frame lying so.
  */
 public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditionalSpawnData {
 
     /** Under a ceiling (else on a floor). */
     public boolean ceiling;
     public int turn;
+    /** A glow item frame. */
+    public boolean glow;
 
     public EntityFlatFrame(World world) {
         super(world);
@@ -110,6 +113,7 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         super.writeEntityToNBT(tag);
         tag.setBoolean("Ceiling", this.ceiling);
         tag.setByte("Turn", (byte) this.turn);
+        tag.setBoolean("Glow", this.glow);
     }
 
     @Override
@@ -117,6 +121,7 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         // Before vanilla's, which places the frame
         this.ceiling = tag.getBoolean("Ceiling");
         this.turn = tag.getByte("Turn") & 3;
+        this.glow = tag.getBoolean("Glow");
         super.readEntityFromNBT(tag);
     }
 
@@ -127,6 +132,7 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         buf.writeInt(this.field_146062_d);
         buf.writeBoolean(this.ceiling);
         buf.writeByte(this.turn);
+        buf.writeBoolean(this.glow);
     }
 
     @Override
@@ -136,16 +142,29 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
         this.field_146062_d = buf.readInt();
         this.ceiling = buf.readBoolean();
         this.turn = buf.readByte() & 3;
+        this.glow = buf.readBoolean();
         setDirection(this.turn);
     }
 
-    /** 26.3's entity.item_frame.place, at the new frame. */
-    static void placeSound(World world, int x, int y, int z, int face) {
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public int getBrightnessForRender(float partial) {
+        int b = super.getBrightnessForRender(partial);
+        return this.glow ? EntityGlowItemFrame.glowBrightness(b) : b;
+    }
+
+    @Override
+    public ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {
+        return EntityGlowItemFrame.pickedResult(this);
+    }
+
+    /** 26.3's entity.item_frame.place (entity.glow_item_frame.place), at the new frame. */
+    public static void placeSound(World world, int x, int y, int z, int face, boolean glow) {
         world.playSoundEffect(
             x + 0.5D + net.minecraft.util.Facing.offsetsXForSide[face] * 0.5D,
             y + 0.5D + net.minecraft.util.Facing.offsetsYForSide[face] * 0.5D,
             z + 0.5D + net.minecraft.util.Facing.offsetsZForSide[face] * 0.5D,
-            "futureold:entity.item_frame.place",
+            glow ? "futureold:entity.glow_item_frame.place" : "futureold:entity.item_frame.place",
             1.0F,
             1.0F);
     }
@@ -167,27 +186,42 @@ public class EntityFlatFrame extends EntityItemFrame implements IEntityAdditiona
                 int dir = net.minecraft.util.Direction.facingToDirection[event.face];
                 if (!world.isRemote && player.canPlayerEdit(event.x, event.y, event.z, event.face, held)
                     && new EntityItemFrame(world, event.x, event.y, event.z, dir).onValidSurface()) {
-                    placeSound(world, event.x, event.y, event.z, event.face);
+                    placeSound(world, event.x, event.y, event.z, event.face, false);
                 }
                 return;
             }
-            int turn = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
-            EntityFlatFrame frame = new EntityFlatFrame(world, event.x, event.y, event.z, event.face == 0, turn);
-            if (!player.canPlayerEdit(event.x, event.y, event.z, event.face, held) || !frame.onValidSurface()) {
-                return;
-            }
-            if (world.isRemote) {
-                // The click still goes to the server, which places it
-                player.swingItem();
-                return;
-            }
-            event.setCanceled(true);
-            world.spawnEntityInWorld(frame);
-            placeSound(world, event.x, event.y, event.z, event.face);
-            if (!player.capabilities.isCreativeMode) {
-                held.stackSize--;
+            if (placeFlat(held, player, world, event.x, event.y, event.z, event.face, false)) {
+                if (world.isRemote) {
+                    // The click still goes to the server, which places it
+                    player.swingItem();
+                } else {
+                    event.setCanceled(true);
+                }
             }
         }
+    }
+
+    /**
+     * A frame put on the top (face 1) or the bottom (0) of a block, its turn the way the player looks; the server
+     * spawns it. Whether it can be.
+     */
+    public static boolean placeFlat(ItemStack held, EntityPlayer player, World world, int x, int y, int z, int face,
+        boolean glow) {
+        int turn = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
+        EntityFlatFrame frame = new EntityFlatFrame(world, x, y, z, face == 0, turn);
+        frame.glow = glow;
+        if (!player.canPlayerEdit(x, y, z, face, held) || !frame.onValidSurface()) {
+            return false;
+        }
+        if (world.isRemote) {
+            return true;
+        }
+        world.spawnEntityInWorld(frame);
+        placeSound(world, x, y, z, face, glow);
+        if (!player.capabilities.isCreativeMode) {
+            held.stackSize--;
+        }
+        return true;
     }
 
 }

@@ -183,4 +183,7 @@ public class CommonProxy {
 
     /** 26.3's sneeze particle (PlayerCloudParticle's SneezeProvider; client). */
     public void pandaSneeze(World world, double x, double y, double z, double vx, double vy, double vz) {}
+
+    /** A message above the hotbar (26.3's overlay message; the client's). */
+    public void overlayMessage(net.minecraft.util.IChatComponent message) {}
 }

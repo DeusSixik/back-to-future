@@ -190,11 +190,19 @@ public final class ModBlocks {
                 case "heavy_core":
                     GameRegistry.registerBlock(block, BlockHeavyCore.ItemHeavyCore.class, spec.name);
                     break;
+                case "scaffolding":
+                    GameRegistry.registerBlock(block, BlockScaffolding.ItemScaffolding.class, spec.name);
+                    break;
                 case "vault":
                     GameRegistry.registerBlock(block, BlockVault.ItemVault.class, spec.name);
                     break;
                 case "copper_golem_statue":
                     GameRegistry.registerBlock(block, BlockCopperGolemStatue.ItemStatue.class, spec.name);
+                    break;
+                case "barrier":
+                    // 26.3's operators' tab, which 1.7.10 has not
+                    block.setCreativeTab(null);
+                    GameRegistry.registerBlock(block, BlockBarrier.ItemBarrier.class, spec.name);
                     break;
                 case "door":
                     GameRegistry.registerBlock(block, null, spec.name);
@@ -267,6 +275,10 @@ public final class ModBlocks {
                     item = net.minecraft.init.Items.bed;
                 } else {
                     item = new BlockModBed.ItemModBed(first.special);
+                    if (spec.name.equals("straw_bed")) {
+                        // Items.STRAW_BED: stacksTo(16)
+                        item.setMaxStackSize(16);
+                    }
                     item.setCreativeTab(TAB);
                     GameRegistry.registerItem(item, first.id + "_item");
                 }
@@ -320,6 +332,8 @@ public final class ModBlocks {
                 return new BlockCube(spec, m);
             case "lodestone":
                 return new BlockLodestone(spec, m);
+            case "barrier":
+                return new BlockBarrier(spec, m);
             case "falling":
                 return new BlockFallingCube(spec);
             case "pillar":
@@ -400,7 +414,7 @@ public final class ModBlocks {
             case "barrel":
                 return new BlockBarrel(spec, m);
             case "bed":
-                return new BlockModBed(spec);
+                return spec.name.equals("straw_bed") ? new BlockStrawBed(spec) : new BlockModBed(spec);
             case "copper_chest":
                 return new BlockCopperChest(spec, m);
             case "shulker":
@@ -488,6 +502,8 @@ public final class ModBlocks {
                 return new BlockConduit(spec, m);
             case "heavy_core":
                 return new BlockHeavyCore(spec, m);
+            case "scaffolding":
+                return new BlockScaffolding(spec, m);
             case "trial_spawner":
                 return new BlockTrialSpawner(spec, m);
             case "vault":

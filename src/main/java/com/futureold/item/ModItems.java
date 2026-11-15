@@ -46,7 +46,9 @@ public final class ModItems {
 
     /** 26.3's fuels among the mod's things that 1.7.10 does not burn by their material. */
     public static int burnTime(ItemStack stack) {
-        if (is(stack, "bamboo") || stack.getItem() instanceof ItemCushion) {
+        if (is(stack, "bamboo") || stack.getItem() instanceof ItemCushion
+            || stack.getItem() instanceof com.futureold.block.BlockScaffolding.ItemScaffolding) {
+            // cooking/time_bamboo: 50 (scaffolding too)
             return 50;
         }
         Block b = Block.getBlockFromItem(stack.getItem());
@@ -148,8 +150,14 @@ public final class ModItems {
                 case "spyglass":
                     item = new ItemSpyglass();
                     break;
+                case "debug_stick":
+                    item = new ItemDebugStick();
+                    break;
                 case "recovery_compass":
                     item = new ItemRecoveryCompass();
+                    break;
+                case "glow_item_frame":
+                    item = new ItemGlowItemFrame();
                     break;
                 case "end_crystal":
                     item = new ItemEndCrystal();
@@ -289,6 +297,10 @@ public final class ModItems {
                 item.setUnlocalizedName(FutureOld.MOD_ID + "." + v.id)
                     .setTextureName(FutureOld.MOD_ID + ":" + v.tex)
                     .setCreativeTab(ModBlocks.TAB);
+            }
+            if (item instanceof ItemDebugStick) {
+                // 26.3's operators' tab, which 1.7.10 has not
+                item.setCreativeTab(null);
             }
             GameRegistry.registerItem(item, spec.name);
             for (Spec.ItemVariantSpec v : spec.variants) {

@@ -217,6 +217,7 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(deaths);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemDebugStick.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.TurtlePredators());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.NeutralMob.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PiglinAi.Events());
@@ -288,6 +289,7 @@ public class FutureOld {
         EntityRegistry.registerModEntity(EntityArmorStand.class, "armor_stand", 1, this, 160, 3, true);
         EntityRegistry.registerModEntity(EntityModBoat.class, "boat", 2, this, 80, 3, true);
         com.futureold.entity.EntityFlatFrame.register(this);
+        com.futureold.entity.EntityGlowItemFrame.register(this);
         EntityRegistry.registerModEntity(
             com.futureold.entity.EntityCushion.class,
             "cushion",

@@ -6746,6 +6746,88 @@
    "block/rooted_dirt/step6"
   ]
  },
+ "block.scaffolding.break": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/scaffold/place1",
+    "volume": 0.8,
+    "pitch": 1.4
+   },
+   {
+    "name": "block/scaffold/place2",
+    "volume": 0.8,
+    "pitch": 1.4
+   },
+   {
+    "name": "block/scaffold/place3",
+    "volume": 0.8,
+    "pitch": 1.4
+   },
+   {
+    "name": "block/scaffold/place4",
+    "volume": 0.8,
+    "pitch": 1.4
+   }
+  ]
+ },
+ "block.scaffolding.step": {
+  "category": "block",
+  "sounds": [
+   "step/scaffold1",
+   "step/scaffold2",
+   "step/scaffold3",
+   "step/scaffold4",
+   "step/scaffold5",
+   "step/scaffold6",
+   "step/scaffold7"
+  ]
+ },
+ "block.scaffolding.place": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/scaffold/place1",
+    "volume": 0.9
+   },
+   {
+    "name": "block/scaffold/place2",
+    "volume": 0.9
+   },
+   {
+    "name": "block/scaffold/place3",
+    "volume": 0.9
+   },
+   {
+    "name": "block/scaffold/place4",
+    "volume": 0.9
+   }
+  ]
+ },
+ "block.scaffolding.hit": {
+  "category": "block",
+  "sounds": [
+   "step/scaffold1",
+   "step/scaffold2",
+   "step/scaffold3",
+   "step/scaffold4",
+   "step/scaffold5",
+   "step/scaffold6",
+   "step/scaffold7"
+  ]
+ },
+ "block.scaffolding.fall": {
+  "category": "block",
+  "sounds": [
+   "step/scaffold1",
+   "step/scaffold2",
+   "step/scaffold3",
+   "step/scaffold4",
+   "step/scaffold5",
+   "step/scaffold6",
+   "step/scaffold7"
+  ]
+ },
  "block.sculk.break": {
   "category": "block",
   "sounds": [
@@ -7613,6 +7695,57 @@
    "block/spore_blossom/step4",
    "block/spore_blossom/step5",
    "block/spore_blossom/step6"
+  ]
+ },
+ "block.straw_bed.break": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/break1",
+   "block/straw_bed/break2",
+   "block/straw_bed/break3",
+   "block/straw_bed/break4"
+  ]
+ },
+ "block.straw_bed.step": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/step1",
+   "block/straw_bed/step2",
+   "block/straw_bed/step3",
+   "block/straw_bed/step4",
+   "block/straw_bed/step5",
+   "block/straw_bed/step6"
+  ]
+ },
+ "block.straw_bed.place": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/place1",
+   "block/straw_bed/place2",
+   "block/straw_bed/place3",
+   "block/straw_bed/place4"
+  ]
+ },
+ "block.straw_bed.hit": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/hit1",
+   "block/straw_bed/hit2",
+   "block/straw_bed/hit3",
+   "block/straw_bed/hit4",
+   "block/straw_bed/hit5",
+   "block/straw_bed/hit6"
+  ]
+ },
+ "block.straw_bed.fall": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/hit1",
+   "block/straw_bed/hit2",
+   "block/straw_bed/hit3",
+   "block/straw_bed/hit4",
+   "block/straw_bed/hit5",
+   "block/straw_bed/hit6"
   ]
  },
  "block.sulfur_spike.break": {
@@ -9865,6 +9998,12 @@
    "block/cake/add_candle1",
    "block/cake/add_candle2",
    "block/cake/add_candle3"
+  ]
+ },
+ "block.straw_bed.break_leave": {
+  "category": "block",
+  "sounds": [
+   "block/straw_bed/break_leave"
   ]
  },
  "block.barrel.open": {
@@ -20156,6 +20295,50 @@
     "name": "block/lodestone/lock2",
     "pitch": 0.95
    }
+  ]
+ },
+ "entity.glow_item_frame.place": {
+  "category": "player",
+  "sounds": [
+   "entity/itemframe/place1",
+   "entity/itemframe/place2",
+   "entity/itemframe/place3",
+   "entity/itemframe/place4"
+  ]
+ },
+ "entity.glow_item_frame.break": {
+  "category": "player",
+  "sounds": [
+   "entity/itemframe/break1",
+   "entity/itemframe/break2",
+   "entity/itemframe/break3"
+  ]
+ },
+ "entity.glow_item_frame.add_item": {
+  "category": "player",
+  "sounds": [
+   "entity/itemframe/add_item1",
+   "entity/itemframe/add_item2",
+   "entity/itemframe/add_item3",
+   "entity/itemframe/add_item4"
+  ]
+ },
+ "entity.glow_item_frame.remove_item": {
+  "category": "player",
+  "sounds": [
+   "entity/itemframe/remove_item1",
+   "entity/itemframe/remove_item2",
+   "entity/itemframe/remove_item3",
+   "entity/itemframe/remove_item4"
+  ]
+ },
+ "entity.glow_item_frame.rotate_item": {
+  "category": "player",
+  "sounds": [
+   "entity/itemframe/rotate_item1",
+   "entity/itemframe/rotate_item2",
+   "entity/itemframe/rotate_item3",
+   "entity/itemframe/rotate_item4"
   ]
  },
  "item.armor.equip_copper": {

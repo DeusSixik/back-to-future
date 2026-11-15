@@ -23,7 +23,9 @@ public final class RenderFlatFrame extends Render {
     @Override
     public void doRender(Entity entity, double x, double y, double z, float yaw, float partial) {
         EntityFlatFrame f = (EntityFlatFrame) entity;
-        Render vanilla = RenderManager.instance.getEntityClassRenderObject(EntityItemFrame.class);
+        // A glow one by the glow item frame's renderer (its back)
+        Render vanilla = RenderManager.instance.getEntityClassRenderObject(
+            f.glow ? com.futureold.entity.EntityGlowItemFrame.class : EntityItemFrame.class);
         GL11.glPushMatrix();
         GL11.glTranslated(
             x + f.field_146063_b + 0.5D - f.posX,

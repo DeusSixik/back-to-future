@@ -52,6 +52,7 @@
     "early.MixinBlockWall",
     "early.MixinEntity",
     "early.MixinEntityLivingBase",
+    "early.MixinCombatTracker",
     "early.MixinEntityCreeper",
     "early.MixinBrewingIngredientSlot",
     "early.MixinItemSign",
@@ -133,7 +134,8 @@
     "early.client.AccessorGuiContainer",
     "early.client.MixinGuiContainer",
     "early.client.MixinGuiContainerCreative",
-    "early.client.MixinRenderItem"
+    "early.client.MixinRenderItem",
+    "early.client.MixinBlockLiquid"
   ],
   "server": []
 }

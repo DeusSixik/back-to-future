@@ -55,8 +55,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * SimpleExplosionDamageCalculator, no damage, no fire), the wind charge's hit, the projectiles a breeze turns back
  * (deflects_projectiles, ProjectileDeflection.REVERSE) and the fall a player's own burst sends it on.
  * <p>
- * A burst finds its blocks as any explosion (the rays from the middle, each block's resistance, bedrock never: 26.3's
- * blocks_wind_charge_explosions, whose barrier 1.7.10 has not) but breaks none (TRIGGER_BLOCK): it toggles doors,
+ * A burst finds its blocks as any explosion (the rays from the middle, each block's resistance, bedrock and the barrier
+ * never: 26.3's blocks_wind_charge_explosions) but breaks none (TRIGGER_BLOCK): it toggles doors,
  * trapdoors (not iron ones) and fence gates that are not powered, presses buttons, pulls levers, rings bells and puts
  * out candles (onExplosionHit); a breeze's only when mobs may grief. It pushes away the entities within twice its radius (not
  * items, armor stands, frames and paintings, nor boats and minecarts from a breeze's when mobs may not grief), as much
@@ -166,7 +166,8 @@ public final class WindCharges {
                         }
                         Block block = world.getBlock(bx, by, bz);
                         if (block.getMaterial() != net.minecraft.block.material.Material.air) {
-                            float resistance = block == Blocks.bedrock ? IMMUNE_RESISTANCE
+                            float resistance = block == Blocks.bedrock
+                                || block instanceof com.futureold.block.BlockBarrier ? IMMUNE_RESISTANCE
                                 : block.getExplosionResistance(source, world, bx, by, bz, cx, cy, cz);
                             remainingPower -= (resistance + 0.3F) * 0.3F;
                         }
