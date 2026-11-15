@@ -1,0 +1,2463 @@
+{
+  "ambient.cave.cave": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "ambient/cave/cave1",
+      "ambient/cave/cave2",
+      "ambient/cave/cave3",
+      "ambient/cave/cave4",
+      "ambient/cave/cave5",
+      "ambient/cave/cave6",
+      "ambient/cave/cave7",
+      "ambient/cave/cave8",
+      "ambient/cave/cave9",
+      "ambient/cave/cave10",
+      "ambient/cave/cave11",
+      "ambient/cave/cave12",
+      "ambient/cave/cave13",
+      "ambient/cave/cave14",
+      "ambient/cave/cave15",
+      "ambient/cave/cave16",
+      "ambient/cave/cave17",
+      "ambient/cave/cave18",
+      "ambient/cave/cave19",
+      "ambient/cave/cave20",
+      "ambient/cave/cave21",
+      "ambient/cave/cave22",
+      "ambient/cave/cave23"
+    ]
+  },
+  "ambient.weather.rain": {
+    "category": "weather",
+    "replace": true,
+    "sounds": [
+      "ambient/weather/rain1",
+      "ambient/weather/rain2",
+      "ambient/weather/rain3",
+      "ambient/weather/rain4",
+      "ambient/weather/rain5",
+      "ambient/weather/rain6",
+      "ambient/weather/rain7",
+      "ambient/weather/rain8"
+    ]
+  },
+  "ambient.weather.thunder": {
+    "category": "weather",
+    "replace": true,
+    "sounds": [
+      "ambient/weather/thunder1",
+      "ambient/weather/thunder2",
+      "ambient/weather/thunder3"
+    ]
+  },
+  "game.player.hurt.fall.big": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "damage/fallbig"
+    ]
+  },
+  "game.player.hurt.fall.small": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "damage/fallsmall"
+    ]
+  },
+  "game.neutral.hurt.fall.big": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "damage/fallbig"
+    ]
+  },
+  "game.neutral.hurt.fall.small": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "damage/fallsmall"
+    ]
+  },
+  "game.hostile.hurt.fall.big": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "damage/fallbig"
+    ]
+  },
+  "game.hostile.hurt.fall.small": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "damage/fallsmall"
+    ]
+  },
+  "game.player.hurt": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "game.neutral.hurt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "game.hostile.hurt": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "game.player.die": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "game.neutral.die": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "game.hostile.die": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "damage/hit1",
+      "damage/hit2",
+      "damage/hit3"
+    ]
+  },
+  "dig.cloth": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:dig/cloth1",
+      "futureold:dig/cloth2",
+      "futureold:dig/cloth3",
+      "futureold:dig/cloth4"
+    ]
+  },
+  "dig.grass": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:dig/grass1",
+      "futureold:dig/grass2",
+      "futureold:dig/grass3",
+      "futureold:dig/grass4"
+    ]
+  },
+  "dig.gravel": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "dig/gravel1",
+      "dig/gravel2",
+      "dig/gravel3",
+      "dig/gravel4"
+    ]
+  },
+  "dig.sand": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:dig/sand1",
+      "futureold:dig/sand2",
+      "futureold:dig/sand3",
+      "futureold:dig/sand4"
+    ]
+  },
+  "dig.snow": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "dig/snow1",
+      "dig/snow2",
+      "dig/snow3",
+      "dig/snow4"
+    ]
+  },
+  "dig.stone": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:dig/stone1",
+      "futureold:dig/stone2",
+      "futureold:dig/stone3",
+      "futureold:dig/stone4"
+    ]
+  },
+  "dig.wood": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:dig/wood1",
+      "futureold:dig/wood2",
+      "futureold:dig/wood3",
+      "futureold:dig/wood4"
+    ]
+  },
+  "fire.fire": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "fire/fire"
+    ]
+  },
+  "fire.ignite": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "fire/ignite"
+    ]
+  },
+  "fireworks.blast": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/blast1"
+    ]
+  },
+  "fireworks.blast_far": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/blast_far1"
+    ]
+  },
+  "fireworks.largeBlast": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/largeblast1"
+    ]
+  },
+  "fireworks.largeBlast_far": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/largeblast_far1"
+    ]
+  },
+  "fireworks.launch": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/launch1"
+    ]
+  },
+  "fireworks.twinkle": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/twinkle1"
+    ]
+  },
+  "fireworks.twinkle_far": {
+    "category": "ambient",
+    "replace": true,
+    "sounds": [
+      "fireworks/twinkle_far1"
+    ]
+  },
+  "liquid.lava": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "liquid/lava"
+    ]
+  },
+  "liquid.lavapop": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "liquid/lavapop"
+    ]
+  },
+  "game.neutral.swim.splash": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/splash",
+      "futureold:liquid/splash2"
+    ]
+  },
+  "game.player.swim.splash": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/splash",
+      "futureold:liquid/splash2"
+    ]
+  },
+  "game.hostile.swim.splash": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/splash",
+      "futureold:liquid/splash2"
+    ]
+  },
+  "game.player.swim": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/swim5",
+      "futureold:liquid/swim6",
+      "futureold:liquid/swim7",
+      "futureold:liquid/swim8",
+      "futureold:liquid/swim9",
+      "futureold:liquid/swim10",
+      "futureold:liquid/swim11",
+      "futureold:liquid/swim12",
+      "futureold:liquid/swim13",
+      "futureold:liquid/swim14",
+      "futureold:liquid/swim15",
+      "futureold:liquid/swim16",
+      "futureold:liquid/swim17",
+      "futureold:liquid/swim18"
+    ]
+  },
+  "game.neutral.swim": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/swim1",
+      "futureold:liquid/swim2",
+      "futureold:liquid/swim3",
+      "futureold:liquid/swim4"
+    ]
+  },
+  "game.hostile.swim": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/swim1",
+      "futureold:liquid/swim2",
+      "futureold:liquid/swim3",
+      "futureold:liquid/swim4"
+    ]
+  },
+  "liquid.water": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:liquid/water"
+    ]
+  },
+  "minecart.base": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "minecart/base"
+    ]
+  },
+  "minecart.inside": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "minecart/inside"
+    ]
+  },
+  "mob.bat.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/bat/death"
+    ]
+  },
+  "mob.bat.hurt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/bat/hurt1",
+      "mob/bat/hurt2",
+      "mob/bat/hurt3",
+      "mob/bat/hurt4"
+    ]
+  },
+  "mob.bat.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/bat/idle1",
+      "mob/bat/idle2",
+      "mob/bat/idle3",
+      "mob/bat/idle4"
+    ]
+  },
+  "mob.bat.loop": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/bat/loop"
+    ]
+  },
+  "mob.bat.takeoff": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/bat/takeoff"
+    ]
+  },
+  "mob.blaze.breathe": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/blaze/breathe1",
+      "futureold:mob/blaze/breathe2",
+      "futureold:mob/blaze/breathe3",
+      "futureold:mob/blaze/breathe4"
+    ]
+  },
+  "mob.blaze.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/blaze/death"
+    ]
+  },
+  "mob.blaze.hit": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/blaze/hit1",
+      "mob/blaze/hit2",
+      "mob/blaze/hit3",
+      "mob/blaze/hit4"
+    ]
+  },
+  "mob.cat.hiss": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/cat/hiss1",
+        "volume": 0.4
+      },
+      {
+        "name": "futureold:mob/cat/hiss2",
+        "volume": 0.4
+      },
+      {
+        "name": "futureold:mob/cat/hiss3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "mob.cat.hitt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/cat/hitt1",
+        "volume": 0.65
+      },
+      {
+        "name": "futureold:mob/cat/hitt2",
+        "volume": 0.65
+      },
+      {
+        "name": "futureold:mob/cat/hitt3",
+        "volume": 0.65
+      }
+    ]
+  },
+  "mob.cat.meow": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/cat/meow1",
+        "volume": 0.6
+      },
+      {
+        "name": "futureold:mob/cat/meow2",
+        "volume": 0.5
+      },
+      {
+        "name": "futureold:mob/cat/meow3",
+        "volume": 0.6
+      },
+      {
+        "name": "futureold:mob/cat/meow4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mob.cat.purr": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/cat/purr1",
+        "volume": 0.7
+      },
+      {
+        "name": "futureold:mob/cat/purr2",
+        "volume": 0.7
+      },
+      {
+        "name": "futureold:mob/cat/purr3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "mob.cat.purreow": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/cat/purreow1",
+        "volume": 0.5
+      },
+      {
+        "name": "futureold:mob/cat/purreow2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mob.chicken.hurt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/chicken/hurt1",
+      "futureold:mob/chicken/hurt2"
+    ]
+  },
+  "mob.chicken.plop": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/chicken/plop"
+    ]
+  },
+  "mob.chicken.say": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/chicken/say1",
+        "volume": 0.8
+      },
+      {
+        "name": "futureold:mob/chicken/say2",
+        "volume": 0.8
+      },
+      {
+        "name": "futureold:mob/chicken/say3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "mob.chicken.step": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/chicken/step1",
+        "volume": 0.5
+      },
+      {
+        "name": "futureold:mob/chicken/step2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mob.cow.hurt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/cow/hurt1",
+      "mob/cow/hurt2",
+      "mob/cow/hurt3"
+    ]
+  },
+  "mob.cow.say": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/cow/say1",
+      "mob/cow/say2",
+      "mob/cow/say3",
+      "mob/cow/say4"
+    ]
+  },
+  "mob.cow.step": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/cow/step1",
+      "mob/cow/step2",
+      "mob/cow/step3",
+      "mob/cow/step4"
+    ]
+  },
+  "mob.creeper.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/creeper/death"
+    ]
+  },
+  "mob.creeper.say": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/creeper/say1",
+      "mob/creeper/say2",
+      "mob/creeper/say3",
+      "mob/creeper/say4"
+    ]
+  },
+  "mob.enderdragon.end": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/enderdragon/end"
+    ]
+  },
+  "mob.enderdragon.growl": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/enderdragon/growl1",
+      "futureold:mob/enderdragon/growl2",
+      "futureold:mob/enderdragon/growl3",
+      "futureold:mob/enderdragon/growl4"
+    ]
+  },
+  "mob.enderdragon.hit": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/enderdragon/hit1",
+      "mob/enderdragon/hit2",
+      "mob/enderdragon/hit3",
+      "mob/enderdragon/hit4"
+    ]
+  },
+  "mob.enderdragon.wings": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/enderdragon/wings1",
+      "mob/enderdragon/wings2",
+      "mob/enderdragon/wings3",
+      "mob/enderdragon/wings4",
+      "mob/enderdragon/wings5",
+      "mob/enderdragon/wings6"
+    ]
+  },
+  "mob.endermen.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/endermen/death"
+    ]
+  },
+  "mob.endermen.hit": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/endermen/hit1",
+      "mob/endermen/hit2",
+      "mob/endermen/hit3",
+      "mob/endermen/hit4"
+    ]
+  },
+  "mob.endermen.idle": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/endermen/idle1",
+      "mob/endermen/idle2",
+      "mob/endermen/idle3",
+      "mob/endermen/idle4",
+      "mob/endermen/idle5"
+    ]
+  },
+  "mob.endermen.portal": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/endermen/portal",
+      "futureold:mob/endermen/portal2"
+    ]
+  },
+  "mob.endermen.scream": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/endermen/scream1",
+      "mob/endermen/scream2",
+      "mob/endermen/scream3",
+      "mob/endermen/scream4"
+    ]
+  },
+  "mob.endermen.stare": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/endermen/stare"
+    ]
+  },
+  "mob.ghast.charge": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/ghast/charge"
+    ]
+  },
+  "mob.ghast.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/ghast/death"
+    ]
+  },
+  "mob.ghast.fireball": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/ghast/fireball4"
+    ]
+  },
+  "mob.ghast.moan": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/ghast/moan1",
+      "futureold:mob/ghast/moan2",
+      "futureold:mob/ghast/moan3",
+      "futureold:mob/ghast/moan4",
+      "futureold:mob/ghast/moan5",
+      "futureold:mob/ghast/moan6",
+      "futureold:mob/ghast/moan7"
+    ]
+  },
+  "mob.ghast.scream": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/ghast/scream1",
+      "mob/ghast/scream2",
+      "mob/ghast/scream3",
+      "mob/ghast/scream4",
+      "mob/ghast/scream5"
+    ]
+  },
+  "mob.horse.angry": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/angry1"
+    ]
+  },
+  "mob.horse.armor": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "mob/horse/armor",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mob.horse.breathe": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/breathe1",
+      "mob/horse/breathe2",
+      "mob/horse/breathe3"
+    ]
+  },
+  "mob.horse.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/death"
+    ]
+  },
+  "mob.horse.donkey.angry": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/donkey/angry1",
+      "mob/horse/donkey/angry2"
+    ]
+  },
+  "mob.horse.donkey.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/donkey/death"
+    ]
+  },
+  "mob.horse.donkey.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/donkey/hit1",
+      "mob/horse/donkey/hit2",
+      "mob/horse/donkey/hit3"
+    ]
+  },
+  "mob.horse.donkey.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/donkey/idle1",
+      "mob/horse/donkey/idle2",
+      "mob/horse/donkey/idle3"
+    ]
+  },
+  "mob.horse.gallop": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/gallop1",
+      "mob/horse/gallop2",
+      "mob/horse/gallop3",
+      "mob/horse/gallop4"
+    ]
+  },
+  "mob.horse.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/hit1",
+      "mob/horse/hit2",
+      "mob/horse/hit3",
+      "mob/horse/hit4"
+    ]
+  },
+  "mob.horse.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/idle1",
+      "mob/horse/idle2",
+      "mob/horse/idle3"
+    ]
+  },
+  "mob.horse.jump": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/jump"
+    ]
+  },
+  "mob.horse.land": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/horse/land"
+    ]
+  },
+  "mob.horse.leather": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:mob/horse/leather",
+        "volume": 0.5
+      }
+    ]
+  },
+  "mob.horse.skeleton.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/skeleton/death"
+    ]
+  },
+  "mob.horse.skeleton.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/skeleton/hit1",
+      "mob/horse/skeleton/hit2",
+      "mob/horse/skeleton/hit3",
+      "mob/horse/skeleton/hit4"
+    ]
+  },
+  "mob.horse.skeleton.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/skeleton/idle1",
+      "mob/horse/skeleton/idle2",
+      "mob/horse/skeleton/idle3"
+    ]
+  },
+  "mob.horse.soft": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/soft1",
+      "mob/horse/soft2",
+      "mob/horse/soft3",
+      "mob/horse/soft4",
+      "mob/horse/soft5",
+      "mob/horse/soft6"
+    ]
+  },
+  "mob.horse.wood": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/wood1",
+      "mob/horse/wood2",
+      "mob/horse/wood3",
+      "mob/horse/wood4",
+      "mob/horse/wood5",
+      "mob/horse/wood6"
+    ]
+  },
+  "mob.horse.zombie.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/zombie/death"
+    ]
+  },
+  "mob.horse.zombie.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/horse/zombie/hit1",
+      "mob/horse/zombie/hit2",
+      "mob/horse/zombie/hit3",
+      "mob/horse/zombie/hit4"
+    ]
+  },
+  "mob.horse.zombie.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/horse/zombie/idle1",
+      "futureold:mob/horse/zombie/idle2",
+      "futureold:mob/horse/zombie/idle3"
+    ]
+  },
+  "mob.irongolem.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/irongolem/death"
+    ]
+  },
+  "mob.irongolem.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/irongolem/hit1",
+      "mob/irongolem/hit2",
+      "mob/irongolem/hit3",
+      "mob/irongolem/hit4"
+    ]
+  },
+  "mob.irongolem.throw": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/irongolem/throw"
+    ]
+  },
+  "mob.irongolem.walk": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/irongolem/walk1",
+      "mob/irongolem/walk2",
+      "mob/irongolem/walk3",
+      "mob/irongolem/walk4"
+    ]
+  },
+  "mob.magmacube.big": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/magmacube/big1",
+      "futureold:mob/magmacube/big2",
+      "futureold:mob/magmacube/big3",
+      "futureold:mob/magmacube/big4"
+    ]
+  },
+  "mob.magmacube.jump": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/magmacube/jump1",
+      "mob/magmacube/jump2",
+      "mob/magmacube/jump3",
+      "mob/magmacube/jump4"
+    ]
+  },
+  "mob.magmacube.small": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/magmacube/small1",
+      "mob/magmacube/small2",
+      "mob/magmacube/small3",
+      "mob/magmacube/small4",
+      "mob/magmacube/small5"
+    ]
+  },
+  "mob.pig.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/pig/death"
+    ]
+  },
+  "mob.pig.say": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/pig/say1",
+      "mob/pig/say2",
+      "mob/pig/say3"
+    ]
+  },
+  "mob.pig.step": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/pig/step1",
+      "mob/pig/step2",
+      "mob/pig/step3",
+      "mob/pig/step4",
+      "mob/pig/step5"
+    ]
+  },
+  "mob.sheep.say": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/sheep/say1",
+      "mob/sheep/say2",
+      "mob/sheep/say3"
+    ]
+  },
+  "mob.sheep.shear": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/sheep/shear"
+    ]
+  },
+  "mob.sheep.step": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/sheep/step1",
+      "mob/sheep/step2",
+      "mob/sheep/step3",
+      "mob/sheep/step4",
+      "mob/sheep/step5"
+    ]
+  },
+  "mob.silverfish.hit": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/silverfish/hit1",
+      "futureold:mob/silverfish/hit2",
+      "futureold:mob/silverfish/hit3"
+    ]
+  },
+  "mob.silverfish.kill": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/silverfish/kill"
+    ]
+  },
+  "mob.silverfish.say": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/silverfish/say1",
+      "futureold:mob/silverfish/say2",
+      "futureold:mob/silverfish/say3",
+      "futureold:mob/silverfish/say4"
+    ]
+  },
+  "mob.silverfish.step": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/silverfish/step1",
+      "mob/silverfish/step2",
+      "mob/silverfish/step3",
+      "mob/silverfish/step4"
+    ]
+  },
+  "mob.skeleton.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/skeleton/death"
+    ]
+  },
+  "mob.skeleton.hurt": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/skeleton/hurt1",
+      "mob/skeleton/hurt2",
+      "mob/skeleton/hurt3",
+      "mob/skeleton/hurt4"
+    ]
+  },
+  "mob.skeleton.say": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/skeleton/say1",
+      "futureold:mob/skeleton/say2",
+      "futureold:mob/skeleton/say3"
+    ]
+  },
+  "mob.skeleton.step": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/skeleton/step1",
+      "mob/skeleton/step2",
+      "mob/skeleton/step3",
+      "mob/skeleton/step4"
+    ]
+  },
+  "mob.slime.attack": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/slime/attack1",
+      "mob/slime/attack2"
+    ]
+  },
+  "mob.slime.big": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/slime/big1",
+      "futureold:mob/slime/big2",
+      "futureold:mob/slime/big3",
+      "futureold:mob/slime/big4"
+    ]
+  },
+  "mob.slime.small": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/slime/small1",
+      "futureold:mob/slime/small2",
+      "futureold:mob/slime/small3",
+      "futureold:mob/slime/small4",
+      "futureold:mob/slime/small5"
+    ]
+  },
+  "mob.spider.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/spider/death"
+    ]
+  },
+  "mob.spider.say": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/spider/say1",
+      "futureold:mob/spider/say2",
+      "futureold:mob/spider/say3",
+      "futureold:mob/spider/say4"
+    ]
+  },
+  "mob.spider.step": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/spider/step1",
+      "mob/spider/step2",
+      "mob/spider/step3",
+      "mob/spider/step4"
+    ]
+  },
+  "mob.villager.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/death"
+    ]
+  },
+  "mob.villager.haggle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/haggle1",
+      "futureold:mob/villager/haggle2",
+      "futureold:mob/villager/haggle3"
+    ]
+  },
+  "mob.villager.hit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/hit1",
+      "futureold:mob/villager/hit2",
+      "futureold:mob/villager/hit3",
+      "futureold:mob/villager/hit4"
+    ]
+  },
+  "mob.villager.idle": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/idle1",
+      "futureold:mob/villager/idle2",
+      "futureold:mob/villager/idle3"
+    ]
+  },
+  "mob.villager.no": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/no1",
+      "futureold:mob/villager/no2",
+      "futureold:mob/villager/no3"
+    ]
+  },
+  "mob.villager.yes": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/villager/yes1",
+      "futureold:mob/villager/yes2",
+      "futureold:mob/villager/yes3"
+    ]
+  },
+  "mob.wither.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/wither/death"
+    ]
+  },
+  "mob.wither.hurt": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/wither/hurt1",
+      "mob/wither/hurt2",
+      "mob/wither/hurt3",
+      "mob/wither/hurt4"
+    ]
+  },
+  "mob.wither.idle": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/wither/idle1",
+      "futureold:mob/wither/idle2",
+      "futureold:mob/wither/idle3",
+      "futureold:mob/wither/idle4"
+    ]
+  },
+  "mob.wither.shoot": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/wither/shoot"
+    ]
+  },
+  "mob.wither.spawn": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/wither/spawn"
+    ]
+  },
+  "mob.wolf.bark": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/bark1",
+      "mob/wolf/classic/bark2",
+      "mob/wolf/classic/bark3"
+    ]
+  },
+  "mob.wolf.death": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/death"
+    ]
+  },
+  "mob.wolf.growl": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/growl1",
+      "mob/wolf/classic/growl2",
+      "mob/wolf/classic/growl3"
+    ]
+  },
+  "mob.wolf.hurt": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/hurt1",
+      "mob/wolf/classic/hurt2",
+      "mob/wolf/classic/hurt3"
+    ]
+  },
+  "mob.wolf.panting": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/panting"
+    ]
+  },
+  "mob.wolf.shake": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/shake"
+    ]
+  },
+  "mob.wolf.step": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/step1",
+      "mob/wolf/step2",
+      "mob/wolf/step3",
+      "mob/wolf/step4",
+      "mob/wolf/step5"
+    ]
+  },
+  "mob.wolf.whine": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "mob/wolf/classic/whine"
+    ]
+  },
+  "mob.zombie.death": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombie/death"
+    ]
+  },
+  "mob.zombie.hurt": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombie/hurt1",
+      "mob/zombie/hurt2"
+    ]
+  },
+  "mob.zombie.infect": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/zombie/infect"
+    ]
+  },
+  "mob.zombie.metal": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombie/metal1",
+      "mob/zombie/metal2",
+      "mob/zombie/metal3"
+    ]
+  },
+  "mob.zombie.remedy": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/zombie/remedy"
+    ]
+  },
+  "mob.zombie.say": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/zombie/say1",
+      "futureold:mob/zombie/say2",
+      "futureold:mob/zombie/say3"
+    ]
+  },
+  "mob.zombie.step": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/zombie/step1",
+      "futureold:mob/zombie/step2",
+      "futureold:mob/zombie/step3",
+      "futureold:mob/zombie/step4",
+      "futureold:mob/zombie/step5"
+    ]
+  },
+  "mob.zombie.unfect": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:mob/zombie/unfect"
+    ]
+  },
+  "mob.zombie.wood": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombie/wood1",
+      "mob/zombie/wood2",
+      "mob/zombie/wood3",
+      "mob/zombie/wood4"
+    ]
+  },
+  "mob.zombie.woodbreak": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombie/woodbreak"
+    ]
+  },
+  "mob.zombiepig.zpig": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombified_piglin/zpig1",
+      "mob/zombified_piglin/zpig2",
+      "mob/zombified_piglin/zpig3",
+      "mob/zombified_piglin/zpig4"
+    ]
+  },
+  "mob.zombiepig.zpigangry": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombified_piglin/zpigangry1",
+      "mob/zombified_piglin/zpigangry2",
+      "mob/zombified_piglin/zpigangry3",
+      "mob/zombified_piglin/zpigangry4"
+    ]
+  },
+  "mob.zombiepig.zpigdeath": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombified_piglin/zpigdeath"
+    ]
+  },
+  "mob.zombiepig.zpighurt": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "mob/zombified_piglin/zpighurt1",
+      "mob/zombified_piglin/zpighurt2"
+    ]
+  },
+  "note.bass": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/bassattack"
+    ]
+  },
+  "note.bassattack": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/bassattack"
+    ]
+  },
+  "note.bd": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/bd"
+    ]
+  },
+  "note.harp": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/harp2"
+    ]
+  },
+  "note.hat": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/hat"
+    ]
+  },
+  "note.pling": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/pling"
+    ]
+  },
+  "note.snare": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      "futureold:note/snare"
+    ]
+  },
+  "portal.portal": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "portal/portal"
+    ]
+  },
+  "portal.travel": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "portal/travel"
+    ]
+  },
+  "portal.trigger": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "portal/trigger"
+    ]
+  },
+  "random.anvil_break": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "random/anvil_break",
+        "volume": 0.5
+      }
+    ]
+  },
+  "random.anvil_land": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "futureold:random/anvil_land",
+        "volume": 0.5
+      }
+    ]
+  },
+  "random.anvil_use": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "random/anvil_use",
+        "volume": 0.5
+      }
+    ]
+  },
+  "random.bow": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:random/bow"
+    ]
+  },
+  "random.bowhit": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:random/bowhit1",
+      "futureold:random/bowhit2",
+      "futureold:random/bowhit3",
+      "futureold:random/bowhit4"
+    ]
+  },
+  "random.break": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "futureold:random/break"
+    ]
+  },
+  "random.burp": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/burp"
+    ]
+  },
+  "random.chestclosed": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "block/chest/close1",
+      "block/chest/close2",
+      "block/chest/close3"
+    ]
+  },
+  "random.chestopen": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "block/chest/open"
+    ]
+  },
+  "gui.button.press": {
+    "category": "master",
+    "replace": true,
+    "sounds": [
+      "random/click_stereo"
+    ]
+  },
+  "random.click": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/click"
+    ]
+  },
+  "random.door_close": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "block/wooden_door/close1",
+        "volume": 0.9
+      },
+      {
+        "name": "block/wooden_door/close2",
+        "volume": 0.9
+      },
+      {
+        "name": "block/wooden_door/close3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "random.door_open": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "block/wooden_door/open1",
+        "volume": 0.9
+      },
+      {
+        "name": "block/wooden_door/open2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "random.drink": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "futureold:random/drink"
+    ]
+  },
+  "random.eat": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/eat1",
+      "random/eat2",
+      "random/eat3"
+    ]
+  },
+  "random.explode": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/explode1",
+      "futureold:random/explode2",
+      "futureold:random/explode3",
+      "futureold:random/explode4"
+    ]
+  },
+  "random.fizz": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/fizz"
+    ]
+  },
+  "game.tnt.primed": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/fuse"
+    ]
+  },
+  "creeper.primed": {
+    "category": "hostile",
+    "replace": true,
+    "sounds": [
+      "futureold:random/fuse"
+    ]
+  },
+  "dig.glass": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/glass1",
+      "futureold:random/glass2",
+      "futureold:random/glass3"
+    ]
+  },
+  "game.potion.smash": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:random/glass1",
+      "futureold:random/glass2",
+      "futureold:random/glass3"
+    ]
+  },
+  "random.levelup": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/levelup"
+    ]
+  },
+  "random.orb": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/orb"
+    ]
+  },
+  "random.pop": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "futureold:random/pop"
+    ]
+  },
+  "random.splash": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/splash"
+    ]
+  },
+  "random.successful_hit": {
+    "category": "player",
+    "replace": true,
+    "sounds": [
+      "random/successful_hit"
+    ]
+  },
+  "random.wood_click": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "futureold:random/wood_click"
+    ]
+  },
+  "records.11": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/11",
+        "stream": true
+      }
+    ]
+  },
+  "records.13": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/13",
+        "stream": true
+      }
+    ]
+  },
+  "records.blocks": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/blocks",
+        "stream": true
+      }
+    ]
+  },
+  "records.cat": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/cat",
+        "stream": true
+      }
+    ]
+  },
+  "records.chirp": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/chirp",
+        "stream": true
+      }
+    ]
+  },
+  "records.far": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/far",
+        "stream": true
+      }
+    ]
+  },
+  "records.mall": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/mall",
+        "stream": true
+      }
+    ]
+  },
+  "records.mellohi": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/mellohi",
+        "stream": true
+      }
+    ]
+  },
+  "records.stal": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/stal",
+        "stream": true
+      }
+    ]
+  },
+  "records.strad": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/strad",
+        "stream": true
+      }
+    ]
+  },
+  "records.wait": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/wait",
+        "stream": true
+      }
+    ]
+  },
+  "records.ward": {
+    "category": "record",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "records/ward",
+        "stream": true
+      }
+    ]
+  },
+  "step.cloth": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:step/cloth1",
+      "futureold:step/cloth2",
+      "futureold:step/cloth3",
+      "futureold:step/cloth4"
+    ]
+  },
+  "step.grass": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:step/grass1",
+      "futureold:step/grass2",
+      "futureold:step/grass3",
+      "futureold:step/grass4",
+      "futureold:step/grass5",
+      "futureold:step/grass6"
+    ]
+  },
+  "step.gravel": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "step/gravel1",
+      "step/gravel2",
+      "step/gravel3",
+      "step/gravel4"
+    ]
+  },
+  "step.ladder": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "step/ladder1",
+      "step/ladder2",
+      "step/ladder3",
+      "step/ladder4",
+      "step/ladder5"
+    ]
+  },
+  "step.sand": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:step/sand1",
+      "futureold:step/sand2",
+      "futureold:step/sand3",
+      "futureold:step/sand4",
+      "futureold:step/sand5"
+    ]
+  },
+  "step.snow": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "step/snow1",
+      "step/snow2",
+      "step/snow3",
+      "step/snow4"
+    ]
+  },
+  "step.stone": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:step/stone1",
+      "futureold:step/stone2",
+      "futureold:step/stone3",
+      "futureold:step/stone4",
+      "futureold:step/stone5",
+      "futureold:step/stone6"
+    ]
+  },
+  "step.wood": {
+    "category": "neutral",
+    "replace": true,
+    "sounds": [
+      "futureold:step/wood1",
+      "futureold:step/wood2",
+      "futureold:step/wood3",
+      "futureold:step/wood4",
+      "futureold:step/wood5",
+      "futureold:step/wood6"
+    ]
+  },
+  "tile.piston.in": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "tile/piston/in"
+    ]
+  },
+  "tile.piston.out": {
+    "category": "block",
+    "replace": true,
+    "sounds": [
+      "tile/piston/out"
+    ]
+  },
+  "music.menu": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/ebb",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/home",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/memories",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/nightly",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/shores",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/menu/beginning_2",
+        "stream": true
+      },
+      {
+        "name": "music/menu/floating_trees",
+        "stream": true
+      },
+      {
+        "name": "music/menu/moog_city_2",
+        "stream": true
+      },
+      {
+        "name": "music/menu/mutation",
+        "stream": true
+      }
+    ]
+  },
+  "music.game": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/a_familiar_room",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/below_and_above",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/broken_clocks",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/clark",
+        "stream": true
+      },
+      {
+        "name": "music/game/comforting_memories",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/danny",
+        "stream": true
+      },
+      {
+        "name": "music/game/dry_hands",
+        "stream": true
+      },
+      {
+        "name": "music/game/ebb",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/featherfall",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/fireflies",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/floating_dream",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/haggstrom",
+        "stream": true
+      },
+      {
+        "name": "music/game/home",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/key",
+        "stream": true
+      },
+      {
+        "name": "music/game/komorebi",
+        "volume": 0.8,
+        "stream": true
+      },
+      {
+        "name": "music/game/left_to_bloom",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/lilypad",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/living_mice",
+        "stream": true
+      },
+      {
+        "name": "music/game/memories",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/mice_on_venus",
+        "stream": true
+      },
+      {
+        "name": "music/game/minecraft",
+        "stream": true
+      },
+      {
+        "name": "music/game/nightly",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/one_more_day",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/os_piano",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/oxygene",
+        "stream": true
+      },
+      {
+        "name": "music/game/puzzlebox",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/shores",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/subwoofer_lullaby",
+        "stream": true
+      },
+      {
+        "name": "music/game/sweden",
+        "stream": true
+      },
+      {
+        "name": "music/game/watcher",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/wet_hands",
+        "stream": true
+      },
+      {
+        "name": "music/game/yakusoku",
+        "volume": 0.8,
+        "stream": true
+      }
+    ]
+  },
+  "music.game.creative": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/a_familiar_room",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/below_and_above",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/broken_clocks",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/clark",
+        "stream": true
+      },
+      {
+        "name": "music/game/comforting_memories",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/danny",
+        "stream": true
+      },
+      {
+        "name": "music/game/dry_hands",
+        "stream": true
+      },
+      {
+        "name": "music/game/ebb",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/featherfall",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/fireflies",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/floating_dream",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/haggstrom",
+        "stream": true
+      },
+      {
+        "name": "music/game/home",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/key",
+        "stream": true
+      },
+      {
+        "name": "music/game/komorebi",
+        "volume": 0.8,
+        "stream": true
+      },
+      {
+        "name": "music/game/left_to_bloom",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/lilypad",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/living_mice",
+        "stream": true
+      },
+      {
+        "name": "music/game/memories",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/mice_on_venus",
+        "stream": true
+      },
+      {
+        "name": "music/game/minecraft",
+        "stream": true
+      },
+      {
+        "name": "music/game/nightly",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/one_more_day",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/os_piano",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/oxygene",
+        "stream": true
+      },
+      {
+        "name": "music/game/puzzlebox",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/shores",
+        "volume": 0.4,
+        "weight": 2,
+        "stream": true
+      },
+      {
+        "name": "music/game/subwoofer_lullaby",
+        "stream": true
+      },
+      {
+        "name": "music/game/sweden",
+        "stream": true
+      },
+      {
+        "name": "music/game/watcher",
+        "volume": 0.4,
+        "stream": true
+      },
+      {
+        "name": "music/game/wet_hands",
+        "stream": true
+      },
+      {
+        "name": "music/game/yakusoku",
+        "volume": 0.8,
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/aria_math",
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/biome_fest",
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/blind_spots",
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/dreiton",
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/haunt_muskie",
+        "stream": true
+      },
+      {
+        "name": "music/game/creative/taswell",
+        "stream": true
+      }
+    ]
+  },
+  "music.game.end": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/end/the_end",
+        "stream": true
+      }
+    ]
+  },
+  "music.game.end.dragon": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/end/boss",
+        "stream": true
+      }
+    ]
+  },
+  "music.game.end.credits": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/end/alpha",
+        "stream": true
+      }
+    ]
+  },
+  "music.game.nether": {
+    "category": "music",
+    "replace": true,
+    "sounds": [
+      {
+        "name": "music/game/nether/ballad_of_the_cats",
+        "stream": true
+      },
+      {
+        "name": "music/game/nether/concrete_halls",
+        "stream": true
+      },
+      {
+        "name": "music/game/nether/dead_voxel",
+        "stream": true
+      },
+      {
+        "name": "music/game/nether/nether_wastes/rubedo",
+        "volume": 0.5,
+        "weight": 6,
+        "stream": true
+      },
+      {
+        "name": "music/game/nether/warmth",
+        "stream": true
+      }
+    ]
+  }
+}
