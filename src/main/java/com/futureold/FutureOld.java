@@ -9,6 +9,7 @@ import org.apache.logging.log4j.Logger;
 import com.futureold.block.BlockDragonHead;
 import com.futureold.block.BlockEvents;
 import com.futureold.block.BlockMilk;
+import com.futureold.block.Cauldrons;
 import com.futureold.block.Copper;
 import com.futureold.block.Drips;
 import com.futureold.block.ModBlocks;
@@ -327,7 +328,7 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(drips);
-        MinecraftForge.EVENT_BUS.register(ModBlocks.get("lava_cauldron"));
+        MinecraftForge.EVENT_BUS.register(new Cauldrons());
         MinecraftForge.EVENT_BUS.register(new BlockEvents());
         Copper copper = new Copper();
         MinecraftForge.EVENT_BUS.register(copper);

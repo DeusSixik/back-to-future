@@ -14954,6 +14954,31 @@
    ]
   },
   {
+   "name": "powder_snow_cauldron",
+   "kind": "powder_snow_cauldron",
+   "material": "rock",
+   "sound": "futureold:stone",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "powder_snow_cauldron",
+     "tex": [],
+     "hardness": 2.0,
+     "resistance": 2.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "drop": {
+      "item": "minecraft:cauldron:0",
+      "min": 1,
+      "max": 1,
+      "fortune": null
+     }
+    }
+   ]
+  },
+  {
    "name": "prismarine_brick_stairs",
    "kind": "stairs",
    "material": "rock",

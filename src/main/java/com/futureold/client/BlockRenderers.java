@@ -17,7 +17,9 @@ import com.futureold.block.BlockLavaCauldron;
 import com.futureold.block.BlockModPlant;
 import com.futureold.block.BlockModStairs;
 import com.futureold.block.BlockPowderSnow;
+import com.futureold.block.BlockPowderSnowCauldron;
 import com.futureold.block.CaveBlocks;
+import com.futureold.block.ModBlocks;
 import com.gtnewhorizons.angelica.api.ThreadSafeISBRH;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
@@ -772,7 +774,10 @@ public final class BlockRenderers {
         }
     }
 
-    /** A cauldron of lava: vanilla's empty cauldron, and the lava 15 pixels up, at full light. */
+    /**
+     * A cauldron of lava, milk or powder snow: vanilla's empty cauldron, and the content's top 6 pixels and 3 more a
+     * level up (26.3's template_cauldron_level*: its top face only); the lava at full light.
+     */
     @ThreadSafeISBRH(perThread = false)
     private static final class LavaCauldron implements ISimpleBlockRenderingHandler {
 
@@ -805,16 +810,21 @@ public final class BlockRenderers {
             t.setBrightness(15 << 20 | 15 << 4);
             t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
             // As vanilla's water: 6 pixels up and 3 more a level
-            // Milk (its cauldron: full, in the light of the place) or lava (by its level, at full light)
+            // Milk (its cauldron: full) and powder snow (by its level) in the light of the place, or lava (by its
+            // level, at full light)
             boolean milk = block instanceof com.futureold.block.BlockMilkCauldron;
-            IIcon top = milk ? com.futureold.block.BlockMilk.instance.getIcon(1, 0) : Blocks.lava.getIcon(1, 0);
-            if (milk) {
+            boolean snow = block instanceof BlockPowderSnowCauldron;
+            IIcon top = milk ? com.futureold.block.BlockMilk.instance.getIcon(1, 0)
+                : snow ? ModBlocks.get("powder_snow")
+                    .getIcon(1, 0) : Blocks.lava.getIcon(1, 0);
+            if (milk || snow) {
                 t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
             } else {
                 t.setBrightness(15 << 20 | 15 << 4);
             }
             t.setColorOpaque_F(1.0F, 1.0F, 1.0F);
-            int level = milk ? 3 : BlockLavaCauldron.level(world.getBlockMetadata(x, y, z));
+            int meta = world.getBlockMetadata(x, y, z);
+            int level = milk ? 3 : snow ? BlockPowderSnowCauldron.level(meta) : BlockLavaCauldron.level(meta);
             double h = y + (6.0D + 3.0D * level) / 16;
             double a = 2.0D / 16;
             double b = 14.0D / 16;

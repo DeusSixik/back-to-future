@@ -109,6 +109,7 @@
    "id": "leatherworker",
    "job_sites": [
     "futureold:lava_cauldron:0",
+    "futureold:powder_snow_cauldron:0",
     "minecraft:cauldron:0"
    ],
    "trades": {

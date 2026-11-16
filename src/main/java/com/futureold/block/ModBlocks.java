@@ -379,6 +379,8 @@ public final class ModBlocks {
                 return new BlockDragonHead(spec, m);
             case "lava_cauldron":
                 return new BlockLavaCauldron();
+            case "powder_snow_cauldron":
+                return new BlockPowderSnowCauldron();
             case "sea_pickle":
                 return new BlockSeaPickle(spec, m);
             case "plant":
@@ -558,6 +560,7 @@ public final class ModBlocks {
             case "bamboo":
             case "bamboo_sapling":
             case "lava_cauldron":
+            case "powder_snow_cauldron":
             case "sign":
             case "wall_sign":
             case "hanging_sign":
