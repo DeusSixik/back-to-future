@@ -44,6 +44,9 @@ public abstract class MixinEntity implements Stuck {
     @Shadow
     public abstract void extinguish();
 
+    @Shadow
+    protected abstract void func_145780_a(int x, int y, int z, net.minecraft.block.Block block);
+
     /**
      * In a boat the mouse turns the rider at most 105 degrees aside from the boat, every frame (26.3's
      * onPassengerTurned): clamped once a tick only, the view went past and jumped back.
@@ -150,6 +153,21 @@ public abstract class MixinEntity implements Stuck {
     @Inject(method = "moveEntity", at = @At("RETURN"))
     private void futureold$sticky(double x, double y, double z, CallbackInfo ci) {
         com.futureold.block.BlockSticky.afterMove((Entity) (Object) this);
+    }
+
+    /**
+     * 26.3's Entity.vibrationAndSoundEffectsFromBlock: a step sounds only on the ground and not while swimming. 1.7.10
+     * sounds any block under the feet, so one swimming above the bottom or rubbing it walked; in water only the swim
+     * sound is left (1.7.10 plays it before this).
+     */
+    @Redirect(
+        method = "moveEntity",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;func_145780_a(IIILnet/minecraft/block/Block;)V"))
+    private void futureold$stepSound(Entity self, int x, int y, int z, net.minecraft.block.Block block) {
+        if (this.inWater && (!self.onGround || "swim".equals(com.grihail.modernposes.api.ModernPoses.poseName(self)))) {
+            return;
+        }
+        func_145780_a(x, y, z, block);
     }
 
     @Inject(method = "moveEntity", at = @At("RETURN"))

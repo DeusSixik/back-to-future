@@ -10,7 +10,10 @@ import com.futureold.FutureOld;
  * celeritas_ChunkAges), off until CHUNK_FADE_IN_DURATION_MS is defined: defined here, the fade time a uniform (the
  * slider changes it with no new program) and 26.3's clear 16 blocks around the eye (terrain.vsh) added. The fog: in
  * its linear branch, when the world's fog is 26.3's in the open (client/WorldFog), the larger of the environment's
- * spherical and the render distance's cylindrical. The uniforms are set by MixinCeleritasShaderInterface. If a text
+ * spherical and the render distance's cylindrical; any other linear fog (water, lava, blindness...) linear by the
+ * spherical distance, as GL's (and 26.3's) and as Angelica's emulated fixed pipeline draws the entities with: Celeritas's
+ * _linearFog is a smoothstep, near the eye far thinner, and under water the entities stood out in the fog's blue
+ * against the terrain. The uniforms are set by MixinCeleritasShaderInterface. If a text
  * the patch looks for is not there (another Angelica), the shader is left as it is. On old GL (GLSL 1.20, Celeritas's
  * LEGACY) no fade: its 256 ages may not fit the uniforms there, and then no terrain is drawn at all.
  */
@@ -78,7 +81,10 @@ public final class CeleritasShaders {
                 + "        float futureoldFog = max(futureoldLinear(futureold_Cyl, futureold_Fog.z, futureold_Fog.w), "
                 + "futureoldLinear(futureold_Sph, futureold_Fog.x, futureold_Fog.y));\n"
                 + "        fragColor = vec4(mix(diffuseColor.rgb, u_FogColor.rgb, futureoldFog * u_FogColor.a), diffuseColor.a);\n"
-                + "    } else {\n        " + FSH_FOG + "\n    }");
+                + "    } else {\n"
+                + "        fragColor = vec4(mix(diffuseColor.rgb, u_FogColor.rgb, "
+                + "futureoldLinear(futureold_Sph, u_FogStart, u_FogEnd) * u_FogColor.a), diffuseColor.a);\n"
+                + "    }");
         return out;
     }
 
