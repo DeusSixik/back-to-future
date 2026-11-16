@@ -23,8 +23,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 /**
  * 26.3's leads (Leashable, Entity.interact) beyond 1.7.10's, all entities':
  * <ul>
- * <li>a sneaking player's click on a mob that may be leashed (alive, not a baby) ties to it the mobs leashed to the
- * player within 32 that may be (within their snap distance), with the lead's tied sound;</li>
+ * <li>a sneaking player's click on a mob that may be leashed (alive, not a baby) ties to it the mobs and boats
+ * ({@link EntityModBoat}) leashed to the player within 32 that may be (within their snap distance), with the lead's
+ * tied sound;</li>
  * <li>shears on an entity cut every lead to and from it (dropping them, the shears' snip) before anything else;</li>
  * <li>the elastic lead ({@link Elastic}, the happy ghast's): pulled back by a spring past its elastic distance less both
  * widths, broken past its snap distance (MixinEntityCreature puts it in place of 1.7.10's pull).</li>
@@ -54,9 +55,15 @@ public final class Leashes {
         void setAngularMomentum(double m);
     }
 
-    /** supportQuadLeash: the horses and camels (AbstractHorse; not the llamas), the sniffer. */
+    /** supportQuadLeash: the horses and camels (AbstractHorse; not the llamas), the sniffer, the boats. */
     public static boolean supportQuadLeash(Entity e) {
-        return e instanceof EntityHorse || e instanceof EntityCamel || e instanceof EntitySniffer;
+        return e instanceof EntityHorse || e instanceof EntityCamel || e instanceof EntitySniffer
+            || e instanceof EntityModBoat;
+    }
+
+    /** supportQuadLeashAsHolder: the happy ghast. */
+    public static boolean supportQuadLeashAsHolder(Entity e) {
+        return e instanceof EntityHappyGhast;
     }
 
     /**
@@ -113,6 +120,13 @@ public final class Leashes {
                     anyLeashed = true;
                 }
             }
+            // AbstractBoat is Leashable: the player's boats as well
+            for (EntityModBoat boat : leashedBoats(target, player)) {
+                if (leashDistanceTo(boat, target) <= boat.leashSnapDistance()) {
+                    boat.setLeashHolder(target);
+                    anyLeashed = true;
+                }
+            }
             if (anyLeashed) {
                 Vibrations.emit(target.worldObj, target.posX, target.posY, target.posZ, 4, player);
                 target.playSound(FutureOld.MOD_ID + ":item.lead.tied", 1.0F, 1.0F);
@@ -137,20 +151,44 @@ public final class Leashes {
         }
     }
 
+    /** The boats in the 32 about the entity's center (leashableInArea) leashed to a holder. */
+    static List<EntityModBoat> leashedBoats(Entity e, Entity holder) {
+        double cx = (e.boundingBox.minX + e.boundingBox.maxX) / 2.0D;
+        double cy = (e.boundingBox.minY + e.boundingBox.maxY) / 2.0D;
+        double cz = (e.boundingBox.minZ + e.boundingBox.maxZ) / 2.0D;
+        AxisAlignedBB area = AxisAlignedBB.getBoundingBox(cx - 16.0D, cy - 16.0D, cz - 16.0D, cx + 16.0D, cy + 16.0D,
+            cz + 16.0D);
+        List<EntityModBoat> out = new ArrayList<>();
+        for (Object o : e.worldObj.getEntitiesWithinAABB(EntityModBoat.class, area)) {
+            EntityModBoat boat = (EntityModBoat) o;
+            if (boat != e && boat.leashHolder() == holder) {
+                out.add(boat);
+            }
+        }
+        return out;
+    }
+
     /** dropAllLeashConnections: the leads of what it holds and its own dropped (the server); whether there were. */
     static boolean dropAllLeashConnections(Entity e, EntityPlayer player) {
         List<EntityLiving> leashables = leashableInArea(e, l -> l.getLeashed() && l.getLeashedToEntity() == e);
-        boolean dropped = !leashables.isEmpty();
-        boolean own = e instanceof EntityLiving && ((EntityLiving) e).getLeashed();
+        List<EntityModBoat> boats = leashedBoats(e, e);
+        boolean dropped = !leashables.isEmpty() || !boats.isEmpty();
+        boolean own = e instanceof EntityLiving && ((EntityLiving) e).getLeashed()
+            || e instanceof EntityModBoat && ((EntityModBoat) e).leashHolder() != null;
         if (!dropped && !own) {
             return false;
         }
         if (!e.worldObj.isRemote) {
-            if (own) {
+            if (own && e instanceof EntityModBoat) {
+                ((EntityModBoat) e).dropLeash(true);
+            } else if (own) {
                 ((EntityLiving) e).clearLeashed(true, true);
             }
             for (EntityLiving l : leashables) {
                 l.clearLeashed(true, true);
+            }
+            for (EntityModBoat boat : boats) {
+                boat.dropLeash(true);
             }
             Vibrations.emit(e.worldObj, e.posX, e.posY, e.posZ, 6, player);
         }
@@ -192,7 +230,8 @@ public final class Leashes {
         elastic.setAngularMomentum(elastic.angularMomentum() * angularFriction(entity));
     }
 
-    private static float angularFriction(EntityLiving e) {
+    /** angularFriction. */
+    static float angularFriction(Entity e) {
         if (e.onGround) {
             net.minecraft.block.Block below = e.worldObj.getBlock(
                 MathHelper.floor_double(e.posX),
@@ -203,12 +242,15 @@ public final class Leashes {
         return e.isInWater() || e.handleLavaMovement() ? 0.8F : 0.91F;
     }
 
-    /** getKnownMovement: a player's by its moves (the client moves it), others' their motion; a knot none. */
+    /**
+     * getKnownMovement: a player's by its moves (the client moves it), others' their motion; a knot none. On a client
+     * (a boat its own player steers) another entity's by its moves too: the server sends where it is, not its motion.
+     */
     private static double[] knownMovement(Entity e) {
         if (e instanceof EntityLeashKnot) {
             return new double[3];
         }
-        if (e instanceof EntityPlayer) {
+        if (e instanceof EntityPlayer || e.worldObj.isRemote && !(e instanceof EntityModBoat)) {
             return new double[] { e.posX - e.prevPosX, e.posY - e.prevPosY, e.posZ - e.prevPosZ };
         }
         return new double[] { e.motionX, e.motionY, e.motionZ };
@@ -221,51 +263,68 @@ public final class Leashes {
         return new double[] { x * cos + z * sin, y, z * cos - x * sin };
     }
 
-    /** checkElasticInteractions of one connection: the damped spring's force and torque added to its motion and turn. */
-    private static boolean checkElasticInteractions(EntityLiving entity, Elastic elastic, Entity holder) {
+    /** Leashable's SHARED_QUAD_ATTACHMENT_POINTS, of the boxes' sizes. */
+    private static final double[][] SHARED_QUAD_ATTACHMENT_POINTS = { { -0.5D, 0.5D, 0.5D }, { -0.5D, 0.5D, -0.5D },
+        { 0.5D, 0.5D, -0.5D }, { 0.5D, 0.5D, 0.5D } };
+
+    /**
+     * checkElasticInteractions: the damped spring's force and torque of each connection (four between a quad leashed
+     * one and a quad holder, their sum then a quarter), added to its motion and turn.
+     */
+    static boolean checkElasticInteractions(Entity entity, Elastic elastic, Entity holder) {
+        boolean quad = supportQuadLeashAsHolder(holder) && supportQuadLeash(entity);
+        double[][] mine = quad ? SHARED_QUAD_ATTACHMENT_POINTS : new double[][] { ENTITY_ATTACHMENT_POINT };
+        double[][] its = quad ? SHARED_QUAD_ATTACHMENT_POINTS : new double[][] { LEASHER_ATTACHMENT_POINT };
         double slack = elastic.leashElasticDistance();
         double[] currentMovement = knownMovement(entity);
         double entityYRot = entity.rotationYaw * Math.PI / 180.0D;
         double leasherYRot = holder.rotationYaw * Math.PI / 180.0D;
-        double[] lever = yRot(
-            ENTITY_ATTACHMENT_POINT[0] * entity.width,
-            ENTITY_ATTACHMENT_POINT[1] * entity.height,
-            ENTITY_ATTACHMENT_POINT[2] * entity.width,
-            -entityYRot);
-        double ex = entity.posX + lever[0];
-        double ey = entity.boundingBox.minY + lever[1];
-        double ez = entity.posZ + lever[2];
-        double[] h = yRot(
-            LEASHER_ATTACHMENT_POINT[0] * holder.width,
-            LEASHER_ATTACHMENT_POINT[1] * holder.height,
-            LEASHER_ATTACHMENT_POINT[2] * holder.width,
-            -leasherYRot);
-        double hx = holder.posX + h[0];
-        double hy = holder.boundingBox.minY + h[1];
-        double hz = holder.posZ + h[2];
-        // computeDampenedSpringInteraction
-        double dx = hx - ex;
-        double dy = hy - ey;
-        double dz = hz - ez;
-        double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (distance < slack) {
+        double fx = 0.0D, fy = 0.0D, fz = 0.0D, torque = 0.0D;
+        boolean any = false;
+        for (int i = 0; i < mine.length; i++) {
+            double[] lever = yRot(mine[i][0] * entity.width, mine[i][1] * entity.height, mine[i][2] * entity.width,
+                -entityYRot);
+            double ex = entity.posX + lever[0];
+            double ey = entity.boundingBox.minY + lever[1];
+            double ez = entity.posZ + lever[2];
+            double[] h = yRot(its[i][0] * holder.width, its[i][1] * holder.height, its[i][2] * holder.width,
+                -leasherYRot);
+            double hx = holder.posX + h[0];
+            double hy = holder.boundingBox.minY + h[1];
+            double hz = holder.posZ + h[2];
+            // computeDampenedSpringInteraction
+            double dx = hx - ex;
+            double dy = hy - ey;
+            double dz = hz - ez;
+            double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (distance < slack) {
+                continue;
+            }
+            double k = distance < 1.0E-4D ? 0.0D : (distance - slack) / distance;
+            dx *= k;
+            dy *= k;
+            dz *= k;
+            torque += lever[2] * dx - lever[0] * dz;
+            if (currentMovement[0] * dx + currentMovement[1] * dy + currentMovement[2] * dz >= 0.0D) {
+                dx *= 0.3F;
+                dy *= 0.3F;
+                dz *= 0.3F;
+            }
+            fx += dx;
+            fy += dy;
+            fz += dz;
+            any = true;
+        }
+        if (!any) {
             return false;
         }
-        double k = distance < 1.0E-4D ? 0.0D : (distance - slack) / distance;
-        dx *= k;
-        dy *= k;
-        dz *= k;
-        double torque = lever[2] * dx - lever[0] * dz;
-        if (currentMovement[0] * dx + currentMovement[1] * dy + currentMovement[2] * dz >= 0.0D) {
-            dx *= 0.3F;
-            dy *= 0.3F;
-            dz *= 0.3F;
-        }
-        elastic.setAngularMomentum(elastic.angularMomentum() + 10.0D * torque);
+        // Wrench.accumulate(...).scale(quad ? 0.25 : 1)
+        double scale = quad ? 0.25D : 1.0D;
+        elastic.setAngularMomentum(elastic.angularMomentum() + 10.0D * torque * scale);
         double[] holderMovement = knownMovement(holder);
-        entity.motionX += dx * 0.8D + (holderMovement[0] - currentMovement[0]) * 0.11D;
-        entity.motionY += dy * 0.2D + (holderMovement[1] - currentMovement[1]) * 0.11D;
-        entity.motionZ += dz * 0.8D + (holderMovement[2] - currentMovement[2]) * 0.11D;
+        entity.motionX += fx * scale * 0.8D + (holderMovement[0] - currentMovement[0]) * 0.11D;
+        entity.motionY += fy * scale * 0.2D + (holderMovement[1] - currentMovement[1]) * 0.11D;
+        entity.motionZ += fz * scale * 0.8D + (holderMovement[2] - currentMovement[2]) * 0.11D;
         return true;
     }
 

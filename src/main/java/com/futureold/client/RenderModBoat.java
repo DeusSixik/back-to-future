@@ -114,6 +114,7 @@ public final class RenderModBoat extends Render {
     @Override
     public void doRender(Entity entity, double x, double y, double z, float yaw, float partial) {
         EntityModBoat boat = (EntityModBoat) entity;
+        LeashRender.renderBoat(boat, x, y, z, partial);
         GL11.glPushMatrix();
         GL11.glTranslated(x, y + 0.375D, z);
         GL11.glRotatef(180.0F - yaw, 0.0F, 1.0F, 0.0F);

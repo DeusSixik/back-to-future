@@ -34,8 +34,14 @@ import io.netty.buffer.ByteBuf;
  * on land by the slipperiness of the blocks under it (ice!), sinks under flowing water and throws off its rider after
  * 3 seconds under water. It does not break on what it hits or falls on: only blows (40 damage, in tens per point;
  * creative at once). The paddles row, with their sound. A chest boat opens its chest to a sneaking player.
+ * <p>
+ * Leashable as 26.3's boat: a lead ties it to the player, a sneaking player's click on a mob ties it there (to a happy
+ * ghast by four ropes), shears or the holder's click take the lead off; its elastic lead pulls it (a quad one to a
+ * happy ghast) and breaks past 12. Unlike 26.3's, the lead pulls where the boat moves, on its rider's client too: a
+ * player rides a boat its lead pulls, and the lead does not break while a player steers it.
  */
-public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData, IInventory, SeatVehicle {
+public class EntityModBoat extends Entity
+    implements IEntityAdditionalSpawnData, IInventory, SeatVehicle, Leashes.Elastic {
 
     public static final String[] TYPES = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
         "cherry", "pale_oak", "poplar", "bamboo" };
@@ -54,6 +60,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
     private static final int PADDLE_LEFT = 20;
     private static final int PADDLE_RIGHT = 21;
     private static final int BUBBLE_TIME = 22;
+    /** The entity id of what holds its lead (0: none). */
+    private static final int LEASH_HOLDER = 23;
 
     public int type;
     public boolean chest;
@@ -113,6 +121,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         this.dataWatcher.addObject(PADDLE_LEFT, (byte) 0);
         this.dataWatcher.addObject(PADDLE_RIGHT, (byte) 0);
         this.dataWatcher.addObject(BUBBLE_TIME, 0);
+        this.dataWatcher.addObject(LEASH_HOLDER, 0);
     }
 
     public int hurtTime() {
@@ -531,6 +540,8 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             if (!creative) {
                 drop();
             }
+            // AbstractBoat.remove: a destroyed boat drops its lead
+            dropLeash(true);
             setDead();
         }
         return true;
@@ -568,6 +579,29 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
 
     @Override
     public boolean interactFirst(EntityPlayer player) {
+        // Entity.interact: the holder takes its lead off; a lead ties it to the player (not when a player holds it)
+        Entity holder = leashHolder();
+        if (holder == player) {
+            if (!this.worldObj.isRemote) {
+                dropLeash(!player.capabilities.isCreativeMode);
+                com.futureold.block.Vibrations.emit(this.worldObj, this.posX, this.posY, this.posZ, 6, player);
+                playSound(FutureOld.MOD_ID + ":item.lead.untied", 1.0F, 1.0F);
+            }
+            return true;
+        }
+        ItemStack held = player.getCurrentEquippedItem();
+        if (held != null && held.getItem() == Items.lead && !(holder instanceof EntityPlayer)) {
+            // canHaveALeashAttachedTo: within its snap distance
+            if (!this.worldObj.isRemote && Leashes.leashDistanceTo(this, player) <= leashSnapDistance()) {
+                if (holder != null) {
+                    dropLeash(true);
+                }
+                setLeashHolder(player);
+                playSound(FutureOld.MOD_ID + ":item.lead.tied", 1.0F, 1.0F);
+                held.stackSize--;
+            }
+            return true;
+        }
         if (this.chest && player.isSneaking()) {
             if (!this.worldObj.isRemote) {
                 player.displayGUIChest(this);
@@ -756,6 +790,10 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         return r;
     }
 
+    /** Who sat in each place when last placed, and the boat's turn then (the riders turn with the boat). */
+    private final Entity[] turnRiders = new Entity[2];
+    private final float[] turnYaws = new float[2];
+
     void placeRider(Entity rider, int index) {
         double offset = placeOffset(rider, index);
         double yaw = Math.toRadians(this.rotationYaw);
@@ -776,10 +814,19 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         }
         boolean local = this.worldObj.isRemote ? rider instanceof EntityLivingBase
             && ((EntityLivingBase) rider).isClientWorld() : !(rider instanceof EntityPlayer);
+        // 26.3 turns the rider by deltaRotation, the turn its keys give; here by all the boat turned since the rider
+        // was last placed (a lead's pull, or the server's turns of a boat the client does not move), else the clamp to
+        // the boat's way jerks the view back once a tick while the boat turns smoothly between ticks
+        float turn = 0.0F;
+        if (this.turnRiders[index] == rider) {
+            turn = MathHelper.wrapAngleTo180_float(this.rotationYaw - this.turnYaws[index]);
+        }
+        this.turnRiders[index] = rider;
+        this.turnYaws[index] = this.rotationYaw;
         if (local) {
-            rider.rotationYaw += this.deltaRotation;
+            rider.rotationYaw += turn;
             if (rider instanceof EntityLivingBase) {
-                ((EntityLivingBase) rider).rotationYawHead += this.deltaRotation;
+                ((EntityLivingBase) rider).rotationYawHead += turn;
             }
         }
         if (rider instanceof net.minecraft.entity.EntityLiving) {
@@ -1035,6 +1082,7 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         this.prevPosY = this.posY;
         this.prevPosZ = this.posZ;
         super.onUpdate();
+        tickLeash();
         if (simulated()) {
             this.lerpSteps = 0;
             if (!(this.riddenByEntity instanceof EntityPlayer)) {
@@ -1476,6 +1524,154 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
         setRotation(this.rotationYaw, this.rotationPitch);
     }
 
+    // ------------------------------------------------------------------ the lead
+
+    /** What holds its lead (server); a saved holder not found yet is none. */
+    private Entity leashHolder;
+    /** A saved holder to find again: its UUID, or the fence of its knot (server). */
+    private long[] leashUuid;
+    private int[] leashKnot;
+    private double angularMomentum;
+
+    /** What holds its lead, or null (the server's, or the client's by its entity id). */
+    public Entity leashHolder() {
+        if (!this.worldObj.isRemote) {
+            return this.leashHolder;
+        }
+        int id = this.dataWatcher.getWatchableObjectInt(LEASH_HOLDER);
+        return id == 0 ? null : this.worldObj.getEntityByID(id);
+    }
+
+    /** setLeashedTo (server). */
+    public void setLeashHolder(Entity holder) {
+        if (this.worldObj.isRemote || holder == this) {
+            return;
+        }
+        this.leashHolder = holder;
+        this.leashUuid = null;
+        this.leashKnot = null;
+        this.dataWatcher.updateObject(LEASH_HOLDER, holder.getEntityId());
+    }
+
+    /** dropLeash (with the lead) or removeLeash (server). */
+    public void dropLeash(boolean dropLead) {
+        if (this.worldObj.isRemote || this.leashHolder == null) {
+            return;
+        }
+        this.leashHolder = null;
+        this.dataWatcher.updateObject(LEASH_HOLDER, 0);
+        if (dropLead) {
+            entityDropItem(new ItemStack(Items.lead), 0.0F);
+        }
+    }
+
+    @Override
+    public double leashElasticDistance() {
+        return 6.0D;
+    }
+
+    @Override
+    public double leashSnapDistance() {
+        return 12.0D;
+    }
+
+    /** onElasticLeashPull: checkFallDistanceAccumulation (a boat keeps no fall). */
+    @Override
+    public void onElasticLeashPull() {}
+
+    /** whenLeashedTo: notifyLeashHolder. */
+    @Override
+    public void whenLeashedTo(Entity holder) {
+        if (holder instanceof EntityHappyGhast) {
+            ((EntityHappyGhast) holder).notifyLeashHolder(this);
+        }
+    }
+
+    @Override
+    public double angularMomentum() {
+        return this.angularMomentum;
+    }
+
+    @Override
+    public void setAngularMomentum(double m) {
+        this.angularMomentum = m;
+    }
+
+    /**
+     * Leashable.tickLeash. The server finds a saved holder again (none after 5 seconds: the lead dropped), drops the
+     * lead of a holder gone (with the lead by the doEntityDrops rule) and breaks it past its snap distance (not while a
+     * player steers it); where the boat moves (simulated: the server, or its rider's client) the spring pulls and turns
+     * it.
+     */
+    private void tickLeash() {
+        if (!this.worldObj.isRemote) {
+            restoreLeash();
+            if (this.leashHolder != null && (this.leashHolder.isDead || this.leashHolder.worldObj != this.worldObj)) {
+                dropLeash(
+                    this.worldObj.getGameRules()
+                        .getGameRuleBooleanValue("doEntityDrops"));
+            }
+        }
+        Entity holder = leashHolder();
+        if (holder == null || holder.worldObj != this.worldObj) {
+            return;
+        }
+        double distanceTo = Leashes.leashDistanceTo(this, holder);
+        if (!this.worldObj.isRemote) {
+            whenLeashedTo(holder);
+            if (distanceTo > leashSnapDistance() && !(this.riddenByEntity instanceof EntityPlayer)) {
+                this.worldObj.playSoundEffect(
+                    holder.posX,
+                    holder.posY,
+                    holder.posZ,
+                    FutureOld.MOD_ID + ":item.lead.break",
+                    1.0F,
+                    1.0F);
+                dropLeash(true);
+                return;
+            }
+        }
+        if (!simulated()) {
+            return;
+        }
+        if (distanceTo > leashElasticDistance() - holder.width - this.width
+            && Leashes.checkElasticInteractions(this, this, holder)) {
+            onElasticLeashPull();
+        }
+        this.rotationYaw = (float) (this.rotationYaw - this.angularMomentum);
+        this.angularMomentum *= Leashes.angularFriction(this);
+    }
+
+    /** restoreLeashFromSave: the holder by its UUID, or the fence's knot (made if none). */
+    private void restoreLeash() {
+        if (this.leashKnot != null) {
+            int[] p = this.leashKnot;
+            net.minecraft.entity.EntityLeashKnot knot = net.minecraft.entity.EntityLeashKnot
+                .getKnotForBlock(this.worldObj, p[0], p[1], p[2]);
+            setLeashHolder(
+                knot != null ? knot
+                    : net.minecraft.entity.EntityLeashKnot.func_110129_a(this.worldObj, p[0], p[1], p[2]));
+            return;
+        }
+        if (this.leashUuid == null) {
+            return;
+        }
+        for (Object o : this.worldObj.loadedEntityList) {
+            Entity e = (Entity) o;
+            if (e.getUniqueID()
+                .getMostSignificantBits() == this.leashUuid[0]
+                && e.getUniqueID()
+                    .getLeastSignificantBits() == this.leashUuid[1]) {
+                setLeashHolder(e);
+                return;
+            }
+        }
+        if (this.ticksExisted > 100) {
+            entityDropItem(new ItemStack(Items.lead), 0.0F);
+            this.leashUuid = null;
+        }
+    }
+
     // ------------------------------------------------------------------ saving
 
     @Override
@@ -1494,6 +1690,41 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             }
             tag.setTag("Items", list);
         }
+        // Leashable's leash: its holder's UUID, or the fence of its knot
+        Entity holder = this.leashHolder;
+        NBTTagCompound leash = null;
+        if (holder instanceof net.minecraft.entity.EntityLeashKnot) {
+            net.minecraft.entity.EntityLeashKnot k = (net.minecraft.entity.EntityLeashKnot) holder;
+            leash = knotTag(new int[] { k.field_146063_b, k.field_146064_c, k.field_146062_d });
+        } else if (holder != null) {
+            leash = uuidTag(
+                holder.getUniqueID()
+                    .getMostSignificantBits(),
+                holder.getUniqueID()
+                    .getLeastSignificantBits());
+        } else if (this.leashUuid != null) {
+            leash = uuidTag(this.leashUuid[0], this.leashUuid[1]);
+        } else if (this.leashKnot != null) {
+            leash = knotTag(this.leashKnot);
+        }
+        if (leash != null) {
+            tag.setTag("Leash", leash);
+        }
+    }
+
+    private static NBTTagCompound uuidTag(long most, long least) {
+        NBTTagCompound t = new NBTTagCompound();
+        t.setLong("UUIDMost", most);
+        t.setLong("UUIDLeast", least);
+        return t;
+    }
+
+    private static NBTTagCompound knotTag(int[] p) {
+        NBTTagCompound t = new NBTTagCompound();
+        t.setInteger("X", p[0]);
+        t.setInteger("Y", p[1]);
+        t.setInteger("Z", p[2]);
+        return t;
     }
 
     @Override
@@ -1505,6 +1736,14 @@ public class EntityModBoat extends Entity implements IEntityAdditionalSpawnData,
             }
         }
         this.chest = tag.getBoolean("Chest");
+        if (tag.hasKey("Leash", 10)) {
+            NBTTagCompound leash = tag.getCompoundTag("Leash");
+            if (leash.hasKey("UUIDMost", 4)) {
+                this.leashUuid = new long[] { leash.getLong("UUIDMost"), leash.getLong("UUIDLeast") };
+            } else {
+                this.leashKnot = new int[] { leash.getInteger("X"), leash.getInteger("Y"), leash.getInteger("Z") };
+            }
+        }
         NBTTagList list = tag.getTagList("Items", 10);
         for (int i = 0; i < list.tagCount(); i++) {
             NBTTagCompound c = list.getCompoundTagAt(i);

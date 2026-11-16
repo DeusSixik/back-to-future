@@ -234,6 +234,44 @@ public final class LeashRender {
             holder.getBrightnessForRender(partial), true);
     }
 
+    /**
+     * The lead of a boat drawn at (x, y, z), its bottom relative to the view: to a happy ghast four straight ropes from
+     * its corners (AbstractBoat.getQuadLeashOffsets), else one sagging from its bow (getLeashOffset: 0.88 of its height
+     * up, 0.64 of its width ahead), turned with the boat.
+     */
+    public static void renderBoat(com.futureold.entity.EntityModBoat boat, double x, double y, double z,
+        float partial) {
+        Entity holder = boat.leashHolder();
+        if (holder == null) {
+            return;
+        }
+        double a = lerp(partial, boat.prevRotationYaw, boat.rotationYaw) * Math.PI / 180.0D;
+        double ex = lerp(partial, boat.prevPosX, boat.posX);
+        double ey = lerp(partial, boat.prevPosY, boat.posY) - boat.yOffset;
+        double ez = lerp(partial, boat.prevPosZ, boat.posZ);
+        int light = boat.getBrightnessForRender(partial);
+        if (holder instanceof com.futureold.entity.EntityHappyGhast) {
+            com.futureold.entity.EntityHappyGhast g = (com.futureold.entity.EntityHappyGhast) holder;
+            double[][] mine = quadOffsets(boat.width, boat.height, 0.0D, 0.64D, 0.382D, 0.88D);
+            double[][] its = ghastHolderOffsets(g);
+            double ga = lerp(partial, g.prevRenderYawOffset, g.renderYawOffset) * Math.PI / 180.0D;
+            double gx = lerp(partial, g.prevPosX, g.posX);
+            double gy = lerp(partial, g.prevPosY, g.posY) - g.yOffset;
+            double gz = lerp(partial, g.prevPosZ, g.posZ);
+            for (int i = 0; i < 4; i++) {
+                double[] o = yRot(mine[i], -a);
+                double[] h = yRot(its[i], -ga);
+                double[] end = { gx + h[0], gy + h[1], gz + h[2] };
+                rope(x + o[0], y + o[1], z + o[2], ex + o[0], ey + o[1], ez + o[2], end, light,
+                    g.getBrightnessForRender(partial), false);
+            }
+            return;
+        }
+        double[] o = yRot(new double[] { 0.0D, 0.88D * boat.height, 0.64D * boat.width }, -a);
+        rope(x + o[0], y + o[1], z + o[2], ex + o[0], ey + o[1], ez + o[2], ropeHoldPosition(holder, partial), light,
+            holder.getBrightnessForRender(partial), true);
+    }
+
     /** Vec3.yRot. */
     private static double[] yRot(double[] v, double angle) {
         double cos = Math.cos(angle);
