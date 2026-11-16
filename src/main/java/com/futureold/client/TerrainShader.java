@@ -1,12 +1,12 @@
 package com.futureold.client;
 
 import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
 
 import net.minecraft.client.renderer.OpenGlHelper;
 
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL20;
 
 import com.futureold.FutureOld;
@@ -15,15 +15,15 @@ import com.futureold.FutureOld;
  * 26.3's terrain.vsh/fsh for 1.7.10's own chunk renderer (not under Angelica, whose Celeritas has its own, patched by
  * compat/angelica): the sections' display lists drawn by a program doing what GL's fixed pipeline did (texture,
  * lightmap, vertex color; the alpha test stays GL's) and 26.3's two fogs ({@link WorldFog}) and chunk fade
- * ({@link ChunkFade}). A section's first build time is in its display list as the current texture coordinate of unit 2
- * (MixinWorldRendererFade: every vertex of it gets it), which the program turns into its fade. Where GL's fog is not
- * the world's (water, lava, blindness...), GL's own fog is drawn, by its mode. Without GLSL, or if the program fails,
- * the lists are drawn as in 1.7.10.
+ * ({@link ChunkFade}). The sections' lists are drawn one by one (MixinRenderListFade, in place of 1.7.10's
+ * glCallLists), each with its section's first build time as a uniform (MixinWorldRendererFade keeps it by list), which
+ * the program turns into its fade. Where GL's fog is not the world's (water, lava, blindness...), GL's own fog is
+ * drawn, by its mode. Without GLSL, or if the program fails, the lists are drawn as in 1.7.10; the log says which.
  */
 public final class TerrainShader {
 
     private static final String VSH = "#version 120\n"
-        + "uniform mat3 InvView;\nuniform float Now;\nuniform float FadeMs;\n"
+        + "uniform mat3 InvView;\nuniform float Now;\nuniform float FadeMs;\nuniform float Built;\n"
         + "varying vec4 color;\nvarying vec2 tex;\nvarying vec2 light;\n"
         + "varying float sph;\nvarying float cyl;\nvarying float vis;\n"
         + "void main() {\n"
@@ -34,8 +34,7 @@ public final class TerrainShader {
         + "    color = gl_Color;\n"
         + "    tex = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;\n"
         + "    light = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;\n"
-        + "    float built = gl_MultiTexCoord2.x;\n"
-        + "    float v = FadeMs > 0.0 && built > 0.0 ? clamp((Now - built) / FadeMs, 0.0, 1.0) : 1.0;\n"
+        + "    float v = FadeMs > 0.0 && Built > 0.0 ? clamp((Now - Built) / FadeMs, 0.0, 1.0) : 1.0;\n"
         // 26.3: fully visible within 16 blocks, the fade coming in over the next 16
         + "    vis = mix(1.0, v, clamp((sph - 16.0) / 16.0, 0.0, 1.0));\n"
         + "}\n";
@@ -65,33 +64,43 @@ public final class TerrainShader {
 
     /** -1: not made yet; 0: none (no GLSL, failed, or Angelica draws the terrain). */
     private static int program = -1;
-    private static int uInvView, uNow, uFade, uFogMode, uFog;
+    private static int uInvView, uNow, uFade, uFogMode, uFog, uBuilt;
     private static boolean bound;
     private static final FloatBuffer MODELVIEW = BufferUtils.createFloatBuffer(16);
     private static final FloatBuffer ROTATION = BufferUtils.createFloatBuffer(9);
 
     private TerrainShader() {}
 
-    /** The terrain may be drawn by this program: 1.7.10's renderer, with GLSL. */
-    public static boolean usable() {
-        return program != 0 && !ChunkFade.angelica() && OpenGlHelper.shadersSupported;
-    }
-
-    /**
-     * The program, made the first time (outside any display list: made while one is compiled, its glUseProgram and
-     * glUniform would go into the list).
-     */
+    /** The program, made the first time the terrain is drawn; the log says whether it draws the terrain. */
     private static boolean active() {
         if (program < 0) {
-            program = usable() ? make() : 0;
+            if (ChunkFade.angelica()) {
+                program = 0;
+                FutureOld.LOGGER.info("26.3 fog and chunk fade: Angelica draws the terrain, its patched shader does them");
+            } else if (!OpenGlHelper.shadersSupported) {
+                program = 0;
+                FutureOld.LOGGER.warn("26.3 fog and chunk fade: off, no GLSL (OpenGlHelper.shadersSupported is false)");
+            } else {
+                program = make();
+                if (program > 0) {
+                    FutureOld.LOGGER.info("26.3 fog and chunk fade: the terrain is drawn by the mod's program");
+                }
+            }
         }
         return program > 0;
     }
 
-    /** In a section's display list, before its vertices: when it was first built (0: no fade). */
-    public static void putBuilt(float built) {
-        if (usable()) {
-            GL13.glMultiTexCoord1f(GL13.GL_TEXTURE2, built);
+    /** The program is drawing the terrain now (RenderList.callLists draws its lists one by one then). */
+    public static boolean drawing() {
+        return bound;
+    }
+
+    /** A pass's lists, each with its section's first build time (in place of RenderList.callLists' glCallLists). */
+    public static void callLists(IntBuffer lists) {
+        for (int i = lists.position(); i < lists.limit(); i++) {
+            int list = lists.get(i);
+            GL20.glUniform1f(uBuilt, ChunkFade.builtOfList(list));
+            GL11.glCallList(list);
         }
     }
 
@@ -125,6 +134,7 @@ public final class TerrainShader {
         GL20.glUniformMatrix3(uInvView, true, ROTATION);
         GL20.glUniform1f(uNow, ChunkFade.now());
         GL20.glUniform1f(uFade, ChunkFade.fadeMs());
+        GL20.glUniform1f(uBuilt, 0.0F);
         GL20.glUniform1i(uFogMode, mode);
         GL20.glUniform4f(uFog, WorldFog.envStart, WorldFog.envEnd, WorldFog.renderStart, WorldFog.renderEnd);
     }
@@ -133,7 +143,6 @@ public final class TerrainShader {
         if (bound) {
             GL20.glUseProgram(0);
             bound = false;
-            GL13.glMultiTexCoord4f(GL13.GL_TEXTURE2, 0.0F, 0.0F, 0.0F, 1.0F);
         }
     }
 
@@ -150,7 +159,8 @@ public final class TerrainShader {
         GL20.glDeleteShader(v);
         GL20.glDeleteShader(f);
         if (GL20.glGetProgrami(p, GL20.GL_LINK_STATUS) == GL11.GL_FALSE) {
-            FutureOld.LOGGER.error("Terrain shader did not link: {}", GL20.glGetProgramInfoLog(p, 4096));
+            FutureOld.LOGGER.error("26.3 fog and chunk fade: off, the terrain program did not link: {}",
+                GL20.glGetProgramInfoLog(p, 4096));
             GL20.glDeleteProgram(p);
             return 0;
         }
@@ -163,6 +173,7 @@ public final class TerrainShader {
         uFade = GL20.glGetUniformLocation(p, "FadeMs");
         uFogMode = GL20.glGetUniformLocation(p, "FogMode");
         uFog = GL20.glGetUniformLocation(p, "Fog");
+        uBuilt = GL20.glGetUniformLocation(p, "Built");
         return p;
     }
 
@@ -171,7 +182,8 @@ public final class TerrainShader {
         GL20.glShaderSource(s, src);
         GL20.glCompileShader(s);
         if (GL20.glGetShaderi(s, GL20.GL_COMPILE_STATUS) == GL11.GL_FALSE) {
-            FutureOld.LOGGER.error("Terrain shader did not compile: {}", GL20.glGetShaderInfoLog(s, 4096));
+            FutureOld.LOGGER.error("26.3 fog and chunk fade: off, the terrain shader did not compile: {}",
+                GL20.glGetShaderInfoLog(s, 4096));
             GL20.glDeleteShader(s);
             return 0;
         }

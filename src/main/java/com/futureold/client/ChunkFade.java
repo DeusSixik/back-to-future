@@ -110,6 +110,26 @@ public final class ChunkFade {
         }
     }
 
+    /** 1.7.10's sections' display lists (ids) -> first build time (client/TerrainShader's uniform). */
+    private static float[] builtByList = new float[0];
+
+    public static void listBuilt(int list, float when) {
+        if (list < 0) {
+            return;
+        }
+        if (list >= builtByList.length) {
+            if (when <= 0.0F) {
+                return;
+            }
+            builtByList = java.util.Arrays.copyOf(builtByList, Math.max(list + 1, builtByList.length * 2));
+        }
+        builtByList[list] = when;
+    }
+
+    public static float builtOfList(int list) {
+        return list >= 0 && list < builtByList.length ? builtByList[list] : 0.0F;
+    }
+
     /** Every section is gone (the renderers were made anew, another world). */
     public static void clear() {
         BUILT.clear();
