@@ -142,9 +142,8 @@ public abstract class MixinEntityEnderCrystal implements EndCrystal {
         if (!crystal.isDead && !crystal.worldObj.isRemote) {
             crystal.setDead();
             if (!source.isExplosion()) {
-                // at its feet (26.3's position), a block under 1.7.10's posY
-                crystal.worldObj
-                    .createExplosion(crystal, crystal.posX, crystal.posY - crystal.yOffset, crystal.posZ, 6.0F, true);
+                // at its feet (26.3's position): the top of what holds it, 1.7.10's posY
+                crystal.worldObj.createExplosion(crystal, crystal.posX, crystal.posY, crystal.posZ, 6.0F, true);
             }
             DragonFight.onCrystalDestroyed(crystal);
         }

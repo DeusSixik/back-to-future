@@ -584,7 +584,7 @@ public class DragonFight extends WorldSavedData {
                         this.world.createExplosion(
                             crystal,
                             crystal.posX,
-                            crystal.posY - crystal.yOffset,
+                            crystal.posY,
                             crystal.posZ,
                             6.0F,
                             false);

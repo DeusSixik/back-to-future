@@ -62,6 +62,7 @@ public final class SignNet {
         net.registerMessage(ShouldersHandler.class, Shoulders.class, 17, Side.CLIENT);
         net.registerMessage(DeathLocationHandler.class, DeathLocation.class, 18, Side.CLIENT);
         net.registerMessage(OverlayHandler.class, Overlay.class, 19, Side.CLIENT);
+        net.registerMessage(TridentStateHandler.class, TridentState.class, 20, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -794,6 +795,89 @@ public final class SignNet {
         public IMessage onMessage(Wall m, MessageContext ctx) {
             EntityPlayerMP player = ctx.getServerHandler().playerEntity;
             SERVER.add(() -> com.futureold.entity.Elytra.serverWallHit(player, m.damage));
+            return null;
+        }
+    }
+
+    /**
+     * A thrown trident's exact state when it changed (a hit, a bounce, a fall, its way back), to the clients that track
+     * it (server): 1.7.10's tracker sends a position every 20 ticks in 1/32 steps, and the clients find no entity hits.
+     */
+    public static void sendTridentState(com.futureold.entity.EntityThrownTrident trident) {
+        TridentState m = new TridentState(trident);
+        for (Object o : ((net.minecraft.world.WorldServer) trident.worldObj).getEntityTracker()
+            .getTrackingPlayers(trident)) {
+            net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    public static final class TridentState implements IMessage {
+
+        int entity;
+        double x, y, z, mx, my, mz;
+        float yaw, pitch;
+        boolean inGround, dealtDamage;
+        byte shake;
+
+        public TridentState() {}
+
+        TridentState(com.futureold.entity.EntityThrownTrident t) {
+            this.entity = t.getEntityId();
+            this.x = t.posX;
+            this.y = t.posY;
+            this.z = t.posZ;
+            this.mx = t.motionX;
+            this.my = t.motionY;
+            this.mz = t.motionZ;
+            this.yaw = t.rotationYaw;
+            this.pitch = t.rotationPitch;
+            this.inGround = t.isInGround();
+            this.dealtDamage = t.hasDealtDamage();
+            this.shake = (byte) t.shakeTime;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+            this.x = buf.readDouble();
+            this.y = buf.readDouble();
+            this.z = buf.readDouble();
+            this.mx = buf.readDouble();
+            this.my = buf.readDouble();
+            this.mz = buf.readDouble();
+            this.yaw = buf.readFloat();
+            this.pitch = buf.readFloat();
+            this.inGround = buf.readBoolean();
+            this.dealtDamage = buf.readBoolean();
+            this.shake = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+            buf.writeDouble(this.x);
+            buf.writeDouble(this.y);
+            buf.writeDouble(this.z);
+            buf.writeDouble(this.mx);
+            buf.writeDouble(this.my);
+            buf.writeDouble(this.mz);
+            buf.writeFloat(this.yaw);
+            buf.writeFloat(this.pitch);
+            buf.writeBoolean(this.inGround);
+            buf.writeBoolean(this.dealtDamage);
+            buf.writeByte(this.shake);
+        }
+    }
+
+    public static final class TridentStateHandler implements IMessageHandler<TridentState, IMessage> {
+
+        @Override
+        public IMessage onMessage(TridentState m, MessageContext ctx) {
+            net.minecraft.entity.Entity e = FutureOld.proxy.clientEntity(m.entity);
+            if (e instanceof com.futureold.entity.EntityThrownTrident) {
+                ((com.futureold.entity.EntityThrownTrident) e)
+                    .applyState(m.x, m.y, m.z, m.mx, m.my, m.mz, m.yaw, m.pitch, m.inGround, m.dealtDamage, m.shake);
+            }
             return null;
         }
     }

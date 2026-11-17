@@ -39,7 +39,44 @@ public final class Monsters {
 
     /** DifficultyInstance.getEffectiveDifficulty at a place. */
     public static float effectiveDifficulty(World world, double x, double z) {
-        return PhantomSpawner.effectiveDifficulty(world, MathHelper.floor_double(x), MathHelper.floor_double(z));
+        return effectiveDifficulty(world, MathHelper.floor_double(x), MathHelper.floor_double(z));
+    }
+
+    /** DifficultyInstance.calculateDifficulty at a place (its chunk's inhabited time, the moon). */
+    public static float effectiveDifficulty(World world, int x, int z) {
+        int base = world.difficultySetting.getDifficultyId();
+        if (base == 0) {
+            return 0.0F;
+        }
+        boolean hard = base == 3;
+        float scale = 0.75F;
+        float globalScale = MathHelper.clamp_float((world.getTotalWorldTime() - 72000.0F) / 1440000.0F, 0.0F, 1.0F)
+            * 0.25F;
+        scale += globalScale;
+        float localScale = 0.0F;
+        long local = world.getChunkFromBlockCoords(x, z).inhabitedTime;
+        localScale += MathHelper.clamp_float(local / 3600000.0F, 0.0F, 1.0F) * (hard ? 1.0F : 0.75F);
+        localScale += MathHelper.clamp_float(world.getCurrentMoonPhaseFactor() * 0.25F, 0.0F, globalScale);
+        if (base == 1) {
+            localScale *= 0.5F;
+        }
+        scale += localScale;
+        return base * scale;
+    }
+
+    /** NaturalSpawner.isValidEmptySpawnBlock: not a full block, no power source, no liquid, no rail, not harmful. */
+    public static boolean isValidEmptySpawnBlock(World world, int x, int y, int z) {
+        Block block = world.getBlock(x, y, z);
+        if (block.isNormalCube() || block.canProvidePower() || block.getMaterial()
+            .isLiquid()) {
+            return false;
+        }
+        if (block instanceof net.minecraft.block.BlockRailBase) {
+            return false;
+        }
+        return block != Blocks.fire && block != Blocks.cactus
+            && block != Blocks.web
+            && !(block instanceof net.minecraft.block.BlockPressurePlate);
     }
 
     /** DifficultyInstance.getSpecialMultiplier: 0 below 2, 1 above 4, linear between. */

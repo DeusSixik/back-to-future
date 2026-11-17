@@ -145,6 +145,11 @@ public class CommonProxy {
     /** A golden dandelion's glints over a baby for 2 s, rising when its age was let go (client). */
     public void ageLockParticles(int entity, boolean locked) {}
 
+    /** The client world's entity by its id (client), or null. */
+    public net.minecraft.entity.Entity clientEntity(int id) {
+        return null;
+    }
+
     public void campfireSmoke(World world, int x, int y, int z, boolean signal, boolean douse) {}
 
 

@@ -48,11 +48,10 @@ public class RenderEndCrystal extends Render {
         GL11.glPopMatrix();
         int[] target = data.futureold$getBeamTarget();
         if (target != null) {
-            // 26.3's position is the crystal's feet, a block under 1.7.10's posY
-            double feetY = y - crystal.yOffset;
+            // 26.3's position is the crystal's feet, the top of what holds it: 1.7.10's posY
+            double feetY = y;
             float dx = (float) (target[0] + 0.5D - (crystal.prevPosX + (crystal.posX - crystal.prevPosX) * partial));
-            float dy = (float) (target[1] + 0.5D
-                - (crystal.prevPosY + (crystal.posY - crystal.prevPosY) * partial - crystal.yOffset));
+            float dy = (float) (target[1] + 0.5D - (crystal.prevPosY + (crystal.posY - crystal.prevPosY) * partial));
             float dz = (float) (target[2] + 0.5D - (crystal.prevPosZ + (crystal.posZ - crystal.prevPosZ) * partial));
             GL11.glPushMatrix();
             GL11.glTranslated(x + dx, feetY + dy, z + dz);

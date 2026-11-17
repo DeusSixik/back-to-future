@@ -158,7 +158,7 @@ public abstract class EntityModRaider extends EntityModMonster {
      * member of the patrol - a leader leads it to a target of its own - spawned for the patrol. False if none could.
      */
     public static boolean spawnPatrolMember(EntityModRaider mob, World world, int x, int y, int z, boolean isLeader) {
-        if (!PhantomSpawner.isValidEmptySpawnBlock(world, x, y, z)) {
+        if (!Monsters.isValidEmptySpawnBlock(world, x, y, z)) {
             return false;
         }
         mob.setLocationAndAngles(x, y, z, 0.0F, 0.0F);

@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
@@ -19,7 +18,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntitySlime;
@@ -36,7 +34,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.ForgeHooks;
 
 import com.futureold.FutureOld;
@@ -162,22 +159,6 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         EntityRegistry.registerModEntity(EntityCamel.class, "camel", 44, mod, 160, 3, true);
     }
 
-    /** The biome spawns of 26.3's natural_mob_spawns (camels.json), as creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (biome != null && biome.getClass()
-                .getName()
-                .startsWith("net.minecraft.")) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityCamel.class, s[0], s[1], s[2], EnumCreatureType.creature, biome);
-            }
-        }
-    }
-
     // ------------------------------------------------------------------ the camel's data
 
     public static final class Data {
@@ -188,8 +169,6 @@ public class EntityCamel extends EntityModAnimal implements BrainMob, SeatVehicl
         /** camels_spawnable_on, camel_sand_step_sound_blocks (references). */
         public List<String> spawnable_on = Collections.emptyList();
         public List<String> sand_step = Collections.emptyList();
-        /** 1.7.10's biome id -> [weight, min, max]. */
-        public Map<String, int[]> spawns = Collections.emptyMap();
     }
 
     private static Data data;

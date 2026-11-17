@@ -284,7 +284,11 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
                 setDead();
                 return;
             }
+            boolean starts = !this.worldObj.isRemote && !this.noPhysics;
             setNoPhysics(true);
+            if (starts) {
+                syncState();
+            }
             this.posY += ey * 0.015D * loyalty;
             double len = Math.sqrt(ex * ex + ey * ey + ez * ez);
             double accel = 0.05D * loyalty;
@@ -510,6 +514,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.motionZ *= this.rand.nextFloat() * 0.2F;
         this.life = 0;
         this.velocityChanged = true;
+        syncState();
     }
 
     /** ThrownTrident.tickDespawn: 1200 ticks in the ground, unless it may be picked up and has Loyalty. */
@@ -555,6 +560,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.motionZ *= -0.02D * 0.5D;
         this.rotationYaw += rotation;
         this.prevRotationYaw += rotation;
+        syncState();
     }
 
     /** AbstractArrow.onHitBlock (with Projectile's and ThrownTrident's parts). */
@@ -585,6 +591,40 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.shakeTime = 7;
         this.soundEvent = ARROW_HIT;
         this.velocityChanged = true;
+        syncState();
+    }
+
+    // ------------------------------------------------------------------ the clients' copy
+
+    public boolean hasDealtDamage() {
+        return this.dealtDamage;
+    }
+
+    /**
+     * The server's exact state to the clients that track it (SignNet.TridentState), each time it changed: a client's
+     * copy flies on by itself and finds no entity hits, so it would stick where the server's bounced off an entity (a
+     * mob, a painting) and then hang in the air by 1.7.10's sparse positions.
+     */
+    private void syncState() {
+        if (this.worldObj instanceof WorldServer) {
+            com.futureold.network.SignNet.sendTridentState(this);
+        }
+    }
+
+    /** The server's state on a client (SignNet.TridentState). */
+    public void applyState(double x, double y, double z, double mx, double my, double mz, float yaw, float pitch,
+        boolean inGround, boolean dealtDamage, int shake) {
+        setPosition(x, y, z);
+        this.motionX = mx;
+        this.motionY = my;
+        this.motionZ = mz;
+        setRotation(yaw, pitch);
+        setInGround(inGround);
+        this.dealtDamage = dealtDamage;
+        this.shakeTime = shake;
+        if (!inGround) {
+            this.inGroundTime = 0;
+        }
     }
 
     // ------------------------------------------------------------------ pickup
@@ -712,9 +752,15 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.rotationPitch = this.prevRotationPitch = buf.readFloat();
     }
 
-    /** Positions from the server: set at once (as 1.7.10's arrow), its own flight goes on from there. */
+    /**
+     * Positions from the server's tracker: set at once (as 1.7.10's arrow), its own flight goes on from there; not while
+     * it is in the ground, where the exact state (applyState) put it - the tracker's are 1/32 steps and late.
+     */
     @Override
     public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int steps) {
+        if (isInGround() && !isNoPhysics()) {
+            return;
+        }
         setPosition(x, y, z);
         setRotation(yaw, pitch);
     }

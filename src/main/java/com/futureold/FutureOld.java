@@ -243,11 +243,6 @@ public class FutureOld {
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.RiderSync());
-        com.futureold.entity.PhantomSpawner phantoms = new com.futureold.entity.PhantomSpawner();
-        MinecraftForge.EVENT_BUS.register(phantoms);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(phantoms);
         com.futureold.entity.WanderingTraderSpawner traders = new com.futureold.entity.WanderingTraderSpawner();
         MinecraftForge.EVENT_BUS.register(traders);
         FMLCommonHandler.instance()
@@ -379,7 +374,6 @@ public class FutureOld {
         com.futureold.entity.EntityRabbit.addSpawns();
         com.futureold.entity.EntityFrog.addSpawns();
         com.futureold.entity.EntityLlama.addSpawns();
-        com.futureold.entity.EntityCamel.addSpawns();
         com.futureold.entity.EntityNautilus.addSpawns();
         com.futureold.entity.EntityDolphin.addSpawns();
         com.futureold.entity.EntityHoglin.addSpawns();

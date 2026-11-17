@@ -396,6 +396,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public net.minecraft.entity.Entity clientEntity(int id) {
+        World world = Minecraft.getMinecraft().theWorld;
+        return world == null ? null : world.getEntityByID(id);
+    }
+
+    @Override
     public void trialParticle(World world, int kind, double x, double y, double z, double vx, double vy, double vz) {
         TrialSpawnerParticles.particle(world, kind, x, y, z, vx, vy, vz);
     }

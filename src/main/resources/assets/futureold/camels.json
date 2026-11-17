@@ -30,27 +30,5 @@
   "futureold:suspicious_sand:0",
   "minecraft:sand:0",
   "minecraft:sand:1"
- ],
- "spawns": {
-  "2": [
-   1,
-   1,
-   1
-  ],
-  "17": [
-   1,
-   1,
-   1
-  ],
-  "130": [
-   1,
-   1,
-   1
-  ],
-  "145": [
-   1,
-   1,
-   1
-  ]
- }
+ ]
 }

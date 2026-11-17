@@ -379,6 +379,10 @@ public final class TrialSpawners {
             return;
         }
         if (e.enchantments != null) {
+            // SetEnchantmentsFunction: a book becomes an enchanted book that stores them
+            if (stack.getItem() == Items.book) {
+                stack = new ItemStack(Items.enchanted_book, stack.stackSize);
+            }
             for (Map.Entry<String, Integer> en : e.enchantments.entrySet()) {
                 Enchantment ench = Enchantments26.byName(en.getKey());
                 if (ench != null) {

@@ -34,8 +34,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 26.3's Phantom: an undead flyer (0.9 by 0.5, 15% bigger a size; its bite 2, or 6 and its size once its size is set otherwise) that circles an anchor
  * point, and with a player to attack (the highest of those within 64 it sees, checked every 3 s) circles over them
  * and now and then swoops down to bite, scared off by a cat within 16 (which hisses). It burns in daylight, takes no
- * fall damage, flaps with its sound and trails mycelium spores from its wings; it goes away in peaceful. Players who
- * have not slept for three days call them at night (entity/PhantomSpawner). Its loot is the phantom membrane.
+ * fall damage, flaps with its sound and trails mycelium spores from its wings; it goes away in peaceful. The mod does not
+ * spawn it (26.3's PhantomSpawner is not ported). Its loot is the phantom membrane.
  *
  * <p>
  * It moves as 26.3's (PhantomMoveControl sets its speed, travelFlying moves it without gravity) on the server only;
