@@ -107,7 +107,7 @@ public abstract class MixinRenderBlocks {
         return net.minecraft.block.BlockLiquid.getLiquidIcon(name);
     }
 
-    /** Vanilla's stairs and wall items (and the mod's walls, of vanilla's kind) face as 26.3's (ItemShapes). */
+    /** Vanilla's stairs, wall and anvil items (and the mod's walls, of vanilla's kind) face as 26.3's (ItemShapes). */
     @Inject(method = "renderBlockAsItem", at = @At("HEAD"), cancellable = true)
     private void futureold$turnedItem(Block block, int meta, float brightness,
         org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
@@ -117,6 +117,16 @@ public abstract class MixinRenderBlocks {
             ci.cancel();
         } else if (type == 32) {
             com.futureold.client.ItemShapes.wall(block, meta, (RenderBlocks) (Object) this);
+            ci.cancel();
+        } else if (type == 35 && block instanceof net.minecraft.block.BlockAnvil) {
+            // The anvil item turned a quarter, as 26.3's (its block model facing north); 1.7.10's item keeps
+            // orientation 0 whatever the meta
+            org.lwjgl.opengl.GL11.glPushMatrix();
+            org.lwjgl.opengl.GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
+            org.lwjgl.opengl.GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
+            ((RenderBlocks) (Object) this)
+                .renderBlockAnvilOrient((net.minecraft.block.BlockAnvil) block, 0, 0, 0, meta << 2, true);
+            org.lwjgl.opengl.GL11.glPopMatrix();
             ci.cancel();
         }
     }

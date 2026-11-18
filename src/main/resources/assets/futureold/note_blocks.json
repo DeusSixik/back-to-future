@@ -1033,6 +1033,8 @@
    "futureold:yellow_poplar_leaves:0",
    "minecraft:activator_rail:0",
    "minecraft:anvil:0",
+   "minecraft:anvil:1",
+   "minecraft:anvil:2",
    "minecraft:bed:0",
    "minecraft:brewing_stand:0",
    "minecraft:brown_mushroom:0",

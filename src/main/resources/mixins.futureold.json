@@ -159,6 +159,7 @@
     "early.client.AccessorGuiContainer",
     "early.client.MixinGuiContainer",
     "early.client.MixinGuiContainerCreative",
+    "early.client.MixinContainerCreative",
     "early.client.MixinRenderItem",
     "early.client.MixinInventoryEffectRenderer",
     "early.client.AccessorInventoryEffectRenderer",

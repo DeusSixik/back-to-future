@@ -87,6 +87,10 @@ public final class CreativeOrder {
         return tabs[0];
     }
 
+    /** The generated groups a tab ends with, which what its list does not name comes before. */
+    private static final Set<String> TRAILING = new HashSet<>(
+        java.util.Arrays.asList("@enchanted_books", "@potions", "@tipped_arrows", "@spawn_eggs"));
+
     private static String key(ItemStack s) {
         return Item.getIdFromItem(s.getItem()) + ":" + s.getItemDamage();
     }
@@ -98,9 +102,23 @@ public final class CreativeOrder {
         }
         List<List<ItemStack>> out = new ArrayList<>();
         Set<String> listed = new HashSet<>();
+        // The items any tab lists (in any form): their other forms (other NBT) are not added again
+        Set<Item> listedItems = java.util.Collections.newSetFromMap(new IdentityHashMap<Item, Boolean>());
+        // Where each tab takes what its list does not name: before its trailing generated groups (26.3 ends the
+        // ingredients with the enchanted books, the food with the potions, the combat tab with the tipped arrows)
+        int[] restAt = new int[file.tabs.size()];
+        int tabIndex = 0;
         for (TabFile t : file.tabs) {
             List<ItemStack> list = new ArrayList<>();
+            int trailing = t.items.size();
+            while (trailing > 0 && TRAILING.contains(t.items.get(trailing - 1))) {
+                trailing--;
+            }
+            int refIndex = 0;
             for (String ref : t.items) {
+                if (refIndex++ == trailing) {
+                    restAt[tabIndex] = list.size();
+                }
                 List<ItemStack> add = new ArrayList<>();
                 switch (ref) {
                     case "@potions":
@@ -194,27 +212,39 @@ public final class CreativeOrder {
                 }
                 for (ItemStack s : add) {
                     list.add(s);
+                    listedItems.add(s.getItem());
                     if (!s.hasTagCompound()) {
                         listed.add(key(s));
                     }
                 }
             }
+            if (trailing == t.items.size()) {
+                restAt[tabIndex] = list.size();
+            }
             out.add(list);
+            tabIndex++;
         }
-        // The rest: what the old tabs held (vanilla's, the mod's, other mods' items in vanilla's tabs)
+        // The rest: what the old tabs held (vanilla's, other mods' items in vanilla's tabs). The mod's items are all in
+        // 26.3's lists: one listed there shows no other kind (the tipped arrows' and lingering potions' damages of
+        // 1.7.10's splash potions 26.3 has not, a stack's other NBT); one in no list (the debug stick) goes to the
+        // tools, not to the building blocks the mod's tab stands at
         for (Object o : Item.itemRegistry) {
             Item item = (Item) o;
             CreativeTabs old = item.getCreativeTab();
-            Integer to = old == modTab() ? Integer.valueOf(0) : OLD.get(old);
+            boolean mod = old == modTab();
+            if (mod && listedItems.contains(item)) {
+                continue;
+            }
+            Integer to = mod ? Integer.valueOf(5) : OLD.get(old);
             if (to == null || item == Items.enchanted_book || item == Items.potionitem || item == Items.spawn_egg) {
                 continue;
             }
             List<ItemStack> subs = new ArrayList<>();
             item.getSubItems(item, old, subs);
             for (ItemStack s : subs) {
-                if (s.hasTagCompound() || listed.add(key(s))) {
+                if (s.hasTagCompound() ? !listedItems.contains(item) : listed.add(key(s))) {
                     out.get(to)
-                        .add(s);
+                        .add(restAt[to]++, s);
                 }
             }
         }
