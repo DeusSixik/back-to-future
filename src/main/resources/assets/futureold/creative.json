@@ -1575,6 +1575,7 @@
     "minecraft:mushroom_stew:0",
     "futureold:beetroot_soup:0",
     "futureold:rabbit_stew:0",
+    "@suspicious_stews",
     "minecraft:milk_bucket:0",
     "futureold:honey_bottle:0",
     "@ominous_bottles",
@@ -1837,5 +1838,67 @@
     "@spawn_eggs"
    ]
   }
+ ],
+ "suspicious_stews": [
+  [
+   {
+    "id": "saturation",
+    "duration": 7
+   }
+  ],
+  [
+   {
+    "id": "blindness",
+    "duration": 220
+   }
+  ],
+  [
+   {
+    "id": "nausea",
+    "duration": 140
+   }
+  ],
+  [
+   {
+    "id": "night_vision",
+    "duration": 100
+   }
+  ],
+  [
+   {
+    "id": "fire_resistance",
+    "duration": 60
+   }
+  ],
+  [
+   {
+    "id": "weakness",
+    "duration": 140
+   }
+  ],
+  [
+   {
+    "id": "regeneration",
+    "duration": 140
+   }
+  ],
+  [
+   {
+    "id": "jump_boost",
+    "duration": 100
+   }
+  ],
+  [
+   {
+    "id": "poison",
+    "duration": 220
+   }
+  ],
+  [
+   {
+    "id": "wither",
+    "duration": 140
+   }
+  ]
  ]
 }

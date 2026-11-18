@@ -38,6 +38,8 @@ public final class CreativeOrder {
     private static final class File {
 
         List<TabFile> tabs;
+        /** generateSuspiciousStews: each flower's stew effects, in 26.3's order (ItemSuspiciousStew). */
+        List<List<com.futureold.content.Spec.StewEffect>> suspicious_stews;
     }
 
     private static final class TabFile {
@@ -118,6 +120,23 @@ public final class CreativeOrder {
                         if (horn != null) {
                             horn.getItem()
                                 .getSubItems(horn.getItem(), CreativeTabs.tabTools, add);
+                        }
+                        break;
+                    case "@suspicious_stews":
+                        // 26.3's generateSuspiciousStews: a stew of each flower's effects
+                        if (file.suspicious_stews != null) {
+                            for (List<com.futureold.content.Spec.StewEffect> effects : file.suspicious_stews) {
+                                ItemStack stew = ModItems.stack("suspicious_stew", 1);
+                                if (stew != null) {
+                                    ItemSuspiciousStew.setEffects(stew, effects);
+                                    add.add(stew);
+                                }
+                            }
+                        }
+                        // 26.3 lists no stew without effects
+                        ItemStack plainStew = ModItems.stack("suspicious_stew", 1);
+                        if (plainStew != null) {
+                            listed.add(key(plainStew));
                         }
                         break;
                     case "@ominous_bottles":
