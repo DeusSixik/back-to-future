@@ -1,12 +1,16 @@
 package com.futureold.mixins.early;
 
 import net.minecraft.entity.monster.EntityCreeper;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.EntityAreaEffectCloud;
 import com.futureold.entity.PotionEffects26;
@@ -14,7 +18,9 @@ import com.futureold.entity.PotionEffects26;
 /**
  * Creeper.explodeCreeper after the explosion: spawnLingeringCloud (a cloud of its effects, radius 2.5 shrinking to 0
  * over 300 ticks, 0.5 less each use, 10 ticks' wait, a quarter of their time) and triggerOnDeathMobEffects(KILLED)
- * (entity/PotionEffects26).
+ * (entity/PotionEffects26). Its mobInteract: a fire charge ignites it too (creeper_igniters: flint and steel, which
+ * 1.7.10 has, and the fire charge), with item.firecharge.use (1.7.10's mob.ghast.fireball, the same sound), used up
+ * but in creative mode.
  */
 @Mixin(EntityCreeper.class)
 public abstract class MixinEntityCreeper {
@@ -37,5 +43,23 @@ public abstract class MixinEntityCreeper {
             self.worldObj.spawnEntityInWorld(cloud);
         }
         PotionEffects26.onKilled(self);
+    }
+
+    @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
+    private void futureold$fireCharge(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+        ItemStack stack = player.inventory.getCurrentItem();
+        if (stack == null || stack.getItem() != Items.fire_charge) {
+            return;
+        }
+        EntityCreeper self = (EntityCreeper) (Object) this;
+        self.worldObj.playSoundAtEntity(self, "mob.ghast.fireball", 1.0F, self.getRNG().nextFloat() * 0.4F + 0.8F);
+        player.swingItem();
+        if (!self.worldObj.isRemote) {
+            self.func_146079_cb();
+            if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
+                player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+            }
+        }
+        cir.setReturnValue(true);
     }
 }
