@@ -26,6 +26,12 @@ public final class RenderCulling {
 
     /** The boxes that put the entity in view besides its own (none: null). */
     public static List<AxisAlignedBB> boxes(Entity e) {
+        if (e instanceof com.futureold.entity.EntityArmorStand) {
+            // Its arms in a pose and what they hold reach out of its thin box (a trident a block and more)
+            List<AxisAlignedBB> out = new ArrayList<>(1);
+            out.add(e.boundingBox.expand(1.75D, 1.0D, 1.75D));
+            return out;
+        }
         Entity holder = e instanceof EntityModBoat ? ((EntityModBoat) e).leashHolder()
             : e instanceof EntityLiving ? ((EntityLiving) e).getLeashedToEntity() : null;
         boolean boat = e instanceof EntityModBoat;

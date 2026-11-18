@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -18,14 +19,22 @@ import com.futureold.FutureOld;
 import com.futureold.item.ModItems;
 
 /**
- * The armor stand, as 26.3's ArmorStand (without arms or poses, its defaults): it wears armor and holds an item in
- * its hand. Using armor on it puts it on (swapping what it wore); an empty hand takes off the piece at the height
+ * The armor stand, as 26.3's ArmorStand with Bedrock Edition's arms and poses: it wears armor and holds items in
+ * its hands (any item that is not worn goes to the hand of the half clicked, swapping what it held; an empty hand
+ * takes it back from there; the player's off hand's item goes to its off hand when there is nothing to take). A sneaking use steps to its next pose, and a
+ * redstone signal at its feet sets the pose of its strength when it changes (Bedrock's 13 poses,
+ * entity/ArmorStandPoses). Using armor on it puts it on (swapping what it wore); an empty hand takes off the piece at the height
  * clicked (feet, legs, chest, head, else the held item). Two hits in quick succession break it, dropping it and what
  * it had; the first only shakes it. Fire wears it down. Equipment: 0 the hand, 1 feet, 2 legs, 3 chest, 4 head.
  */
-public class EntityArmorStand extends EntityLivingBase {
+public class EntityArmorStand extends EntityLivingBase implements OffhandMob {
+
+    private static final int DATA_POSE = 20;
+    private static final int DATA_OFFHAND = 21;
 
     private final ItemStack[] equipment = new ItemStack[5];
+    /** The redstone signal at its feet last seen (-1: not yet), to set the pose when it changes. */
+    private int lastSignal = -1;
     /** World time of the last hit, for the second hit and the shake. */
     public long lastHit;
 
@@ -38,6 +47,33 @@ public class EntityArmorStand extends EntityLivingBase {
         this(world);
         setLocationAndAngles(x, y, z, yaw, 0.0F);
         this.renderYawOffset = this.prevRenderYawOffset = this.rotationYawHead = this.prevRotationYawHead = yaw;
+    }
+
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        this.dataWatcher.addObject(DATA_POSE, (byte) 0);
+        this.dataWatcher.addObjectByDataType(DATA_OFFHAND, 5);
+    }
+
+    /** Its off hand (26.3's OFFHAND slot; 1.7.10's entities have none), drawn in its left hand. */
+    @Override
+    public ItemStack getOffhand() {
+        return this.dataWatcher.getWatchableObjectItemStack(DATA_OFFHAND);
+    }
+
+    @Override
+    public void setOffhand(ItemStack stack) {
+        this.dataWatcher.updateObject(DATA_OFFHAND, stack);
+        this.dataWatcher.setObjectWatched(DATA_OFFHAND);
+    }
+
+    public int getPose() {
+        return this.dataWatcher.getWatchableObjectByte(DATA_POSE);
+    }
+
+    public void setPose(int pose) {
+        this.dataWatcher.updateObject(DATA_POSE, (byte) (pose % ArmorStandPoses.COUNT));
     }
 
     @Override
@@ -79,6 +115,16 @@ public class EntityArmorStand extends EntityLivingBase {
         // It does not turn by itself
         this.renderYawOffset = this.prevRenderYawOffset = this.rotationYaw;
         this.rotationYawHead = this.prevRotationYawHead = this.rotationYaw;
+        if (!this.worldObj.isRemote) {
+            int signal = this.worldObj.getStrongestIndirectPower(
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ));
+            if (this.lastSignal >= 0 && signal != this.lastSignal) {
+                setPose(ArmorStandPoses.forSignal(signal));
+            }
+            this.lastSignal = signal;
+        }
     }
 
     @Override
@@ -105,13 +151,13 @@ public class EntityArmorStand extends EntityLivingBase {
         return 0;
     }
 
-    /** The height on the stand the player looks at. */
-    private double clickedHeight(EntityPlayer player) {
+    /** The point on the stand the player looks at, or null. */
+    private Vec3 clickedPoint(EntityPlayer player) {
         Vec3 eye = Vec3.createVectorHelper(player.posX, player.posY + player.getEyeHeight(), player.posZ);
         Vec3 look = player.getLook(1.0F);
         Vec3 end = eye.addVector(look.xCoord * 5, look.yCoord * 5, look.zCoord * 5);
         MovingObjectPosition hit = this.boundingBox.calculateIntercept(eye, end);
-        return hit == null ? 1.0D : hit.hitVec.yCoord - this.posY;
+        return hit == null ? null : hit.hitVec;
     }
 
     /** The slot of a piece of armor (1 feet .. 4 head), or 0. */
@@ -133,29 +179,89 @@ public class EntityArmorStand extends EntityLivingBase {
         if (this.worldObj.isRemote) {
             return true;
         }
+        if (player.isSneaking()) {
+            // Bedrock: a sneaking use, the next pose
+            setPose(getPose() + 1);
+            return true;
+        }
         ItemStack held = player.getCurrentEquippedItem();
-        int slot = held == null ? slotAt(clickedHeight(player)) : armorSlot(held);
-        ItemStack worn = this.equipment[slot];
-        if (held == null && worn == null) {
+        Vec3 hit = clickedPoint(player);
+        // Its left half (its left arm's side, as it faces) is its off hand's
+        boolean leftSide = hit != null && leftOf(hit);
+        if (held == null) {
+            int slot = slotAt(hit == null ? 1.0D : hit.yCoord - this.posY);
+            if (slot == 0 && (leftSide || this.equipment[0] == null) && getOffhand() != null) {
+                ItemStack off = getOffhand();
+                setOffhand(null);
+                player.inventory.setInventorySlotContents(player.inventory.currentItem, off);
+                return true;
+            }
+            if (this.equipment[slot] != null) {
+                player.inventory.setInventorySlotContents(player.inventory.currentItem, this.equipment[slot]);
+                this.equipment[slot] = null;
+                return true;
+            }
+            // Nothing to take: the player's off hand's item into its off hand (26.3's use with the off hand)
+            ItemStack playerOff = com.grihail.modernposes.api.ModernHands.offhandEnabled()
+                ? com.grihail.modernposes.api.ModernHands.getOffhand(player)
+                : null;
+            if (playerOff != null) {
+                ItemStack[] put = put(player, getOffhand(), playerOff);
+                if (put != null) {
+                    setOffhand(put[0]);
+                    com.grihail.modernposes.api.ModernHands.setOffhand(player, put[1]);
+                    return true;
+                }
+            }
             return false;
         }
-        if (player.capabilities.isCreativeMode && held != null) {
-            ItemStack copy = held.copy();
-            copy.stackSize = 1;
-            this.equipment[slot] = copy;
-            return true;
-        }
-        if (held != null && held.stackSize > 1) {
-            if (worn != null) {
+        int slot = armorSlot(held);
+        if (slot == 0 && leftSide) {
+            // Anything not worn, clicked on its left half: its off hand
+            ItemStack[] put = put(player, getOffhand(), held);
+            if (put == null) {
                 return false;
             }
-            ItemStack one = held.splitStack(1);
-            this.equipment[slot] = one;
+            setOffhand(put[0]);
+            player.inventory.setInventorySlotContents(player.inventory.currentItem, put[1]);
             return true;
         }
-        this.equipment[slot] = held;
-        player.inventory.setInventorySlotContents(player.inventory.currentItem, worn);
+        ItemStack[] put = put(player, this.equipment[slot], held);
+        if (put == null) {
+            return false;
+        }
+        this.equipment[slot] = put[0];
+        player.inventory.setInventorySlotContents(player.inventory.currentItem, put[1]);
         return true;
+    }
+
+    /** Whether a point on it is on its left (its left arm's side as it faces: yaw 0 faces south, its left east). */
+    private boolean leftOf(Vec3 p) {
+        float yaw = this.rotationYaw * (float) Math.PI / 180.0F;
+        double dx = p.xCoord - this.posX;
+        double dz = p.zCoord - this.posZ;
+        return dx * MathHelper.cos(yaw) + dz * MathHelper.sin(yaw) > 0.0D;
+    }
+
+    /**
+     * 26.3's swapItem: what a slot holding {@code worn} gets of the player's {@code stack}, and what the player's hand
+     * keeps then; null if nothing changes (more than one in hand while the slot holds something). In creative mode
+     * an empty slot takes a copy of one.
+     */
+    private static ItemStack[] put(EntityPlayer player, ItemStack worn, ItemStack stack) {
+        if (player.capabilities.isCreativeMode && worn == null) {
+            ItemStack one = stack.copy();
+            one.stackSize = 1;
+            return new ItemStack[] { one, stack };
+        }
+        if (stack.stackSize <= 1) {
+            return new ItemStack[] { stack, worn };
+        }
+        if (worn != null) {
+            return null;
+        }
+        ItemStack one = stack.splitStack(1);
+        return new ItemStack[] { one, stack };
     }
 
     // ------------------------------------------------------------------ breaking it
@@ -233,6 +339,8 @@ public class EntityArmorStand extends EntityLivingBase {
             drop(this.equipment[i]);
             this.equipment[i] = null;
         }
+        drop(getOffhand());
+        setOffhand(null);
         setDead();
     }
 
@@ -271,6 +379,11 @@ public class EntityArmorStand extends EntityLivingBase {
             list.appendTag(c);
         }
         tag.setTag("Equipment", list);
+        tag.setInteger("Pose", getPose());
+        if (getOffhand() != null) {
+            tag.setTag("Offhand", getOffhand().writeToNBT(new NBTTagCompound()));
+        }
+        tag.setInteger("LastSignal", this.lastSignal);
     }
 
     @Override
@@ -280,6 +393,11 @@ public class EntityArmorStand extends EntityLivingBase {
         for (int i = 0; i < this.equipment.length && i < list.tagCount(); i++) {
             this.equipment[i] = ItemStack.loadItemStackFromNBT(list.getCompoundTagAt(i));
         }
+        setPose(tag.getInteger("Pose"));
+        if (tag.hasKey("Offhand", 10)) {
+            setOffhand(ItemStack.loadItemStackFromNBT(tag.getCompoundTag("Offhand")));
+        }
+        this.lastSignal = tag.hasKey("LastSignal") ? tag.getInteger("LastSignal") : -1;
     }
 
 }
