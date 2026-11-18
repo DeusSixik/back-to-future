@@ -25,6 +25,23 @@ public abstract class MixinGuiContainer extends GuiScreen {
     @Shadow
     private Slot theSlot;
 
+    /**
+     * The effect cards of a screen that shows them, after its background and buttons, before its slots and the carried
+     * item (MixinInventoryEffectRenderer); the depth test is off there.
+     */
+    @Inject(
+        method = "drawScreen",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/GuiScreen;drawScreen(IIF)V",
+            shift = At.Shift.AFTER))
+    private void futureold$effects(int mouseX, int mouseY, float partial, CallbackInfo ci) {
+        if (this instanceof AccessorInventoryEffectRenderer
+            && ((AccessorInventoryEffectRenderer) this).futureold$showsEffects()) {
+            ((AccessorInventoryEffectRenderer) this).futureold$drawEffects();
+        }
+    }
+
     @Inject(method = "drawScreen", at = @At("TAIL"))
     private void futureold$bundles(int mouseX, int mouseY, float partial, CallbackInfo ci) {
         BundleClient.hovered(this.theSlot);

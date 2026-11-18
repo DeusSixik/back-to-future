@@ -160,6 +160,8 @@
     "early.client.MixinGuiContainer",
     "early.client.MixinGuiContainerCreative",
     "early.client.MixinRenderItem",
+    "early.client.MixinInventoryEffectRenderer",
+    "early.client.AccessorInventoryEffectRenderer",
     "early.client.MixinBlockLiquid"
   ],
   "server": []
