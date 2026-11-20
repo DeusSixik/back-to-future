@@ -29,6 +29,8 @@ public final class ModConfig {
     public static double elytraBanking = 1.0D;
     /** Free flight: seconds the mouse's turn is smoothed over (0: none). */
     public static double elytraSmoothing = 0.06D;
+    /** Free flight: the rush of air past blocks (client/FlightWind), times the players' volume (0: none). */
+    public static double elytraWindVolume = 1.0D;
 
     private static Configuration config;
     private static Property chunkFade;
@@ -86,6 +88,14 @@ public final class ModConfig {
             0.0,
             0.5)
             .getDouble(0.06);
+        elytraWindVolume = config.get(
+            "client",
+            "elytraWindVolume",
+            1.0,
+            "Free flight: how loud the rush of air past nearby blocks is, heard from their side (0 to 2; 0: none).",
+            0.0,
+            2.0)
+            .getDouble(1.0);
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
         if (config.hasChanged()) {
             config.save();

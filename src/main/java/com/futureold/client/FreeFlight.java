@@ -181,6 +181,23 @@ public final class FreeFlight {
         return toAngles(fw, up, nearYaw);
     }
 
+    /**
+     * The frame between the tick's start and now, forward then up (6 numbers), or null when not in free flight: the
+     * sound's listener (MixinSoundManager) and the wind's sides (client/FlightWind).
+     */
+    public static double[] frame(float partial) {
+        if (!active) {
+            return null;
+        }
+        double[] fw = new double[3], up = new double[3];
+        for (int i = 0; i < 3; i++) {
+            fw[i] = pf[i] + (f[i] - pf[i]) * partial;
+            up[i] = pu[i] + (u[i] - pu[i]) * partial;
+        }
+        normalize(fw, up);
+        return new double[] { fw[0], fw[1], fw[2], up[0], up[1], up[2] };
+    }
+
     /** Writes the frame's direction to the player; {@code shiftPrev}: moves the previous angles by as much. */
     private static void apply(EntityPlayerSP p, boolean shiftPrev) {
         float[] a = toAngles(f, u, p.rotationYaw);
