@@ -21,6 +21,13 @@ public final class ModConfig {
      */
     public static int chunkFadeSteps = 15;
 
+    /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled. */
+    public static boolean elytraFreeFlight = true;
+    /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
+    public static boolean elytraMouseRoll = true;
+    /** Free flight: how hard a rolled glider turns toward its lower wing (0: not at all). */
+    public static double elytraBanking = 1.0D;
+
     private static Configuration config;
     private static Property chunkFade;
 
@@ -40,6 +47,24 @@ public final class ModConfig {
             "How long in seconds chunks fade in when they are first rendered (0 to 2, by 0.05; 0: at once). Also in the video settings.",
             0.0,
             2.0);
+        elytraFreeFlight = config.getBoolean(
+            "elytraFreeFlight",
+            "client",
+            true,
+            "Free flight on elytra: turn in the player's own frame (loops, rolls, upside down), the camera rolls with it.");
+        elytraMouseRoll = config.getBoolean(
+            "elytraMouseRoll",
+            "client",
+            true,
+            "Free flight: moving the mouse left and right rolls, the strafing keys turn. False: the mouse turns, the keys roll.");
+        elytraBanking = config.get(
+            "client",
+            "elytraBanking",
+            1.0,
+            "Free flight: how hard a rolled glider turns toward its lower wing (0 to 3; 0: no turn from rolling).",
+            0.0,
+            3.0)
+            .getDouble(1.0);
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
         if (config.hasChanged()) {
             config.save();

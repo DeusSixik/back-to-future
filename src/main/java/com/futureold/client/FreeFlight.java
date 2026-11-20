@@ -1,0 +1,311 @@
+package com.futureold.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.entity.EntityLivingBase;
+
+import org.lwjgl.opengl.GL11;
+
+import com.futureold.ModConfig;
+import com.futureold.entity.Elytra;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
+/**
+ * Free flight on elytra (not 26.3's; as the mod Do a Barrel Roll): while the own player glides, it turns in its own
+ * frame, not in yaw and pitch held level, so it can loop, roll and fly upside down, and the camera rolls with it.
+ * <ul>
+ * <li>The orientation is a frame of two unit vectors, forward and up; the mouse turns it about the player's own axes
+ * (EntityRenderer.updateCameraAndRender's setAngles, MixinEntityRenderer): up and down — pitch, left and right — roll
+ * ({@link ModConfig#elytraMouseRoll}; else yaw), strafing keys — the other one, each tick.</li>
+ * <li>Banking: a rolled glider turns toward its lower wing about the world's vertical, as a plane's lift does, more the
+ * more it is rolled and the less it climbs or dives ({@link ModConfig#elytraBanking}).</li>
+ * <li>The player's yaw and pitch are the frame's forward direction (pitch stays in -90..90: over the top of a loop
+ * the yaw turns half round and the roll with it), so the glide's physics, the server and other players see the
+ * direction as before; the roll is the client's own, for its camera (orientCamera, MixinEntityRenderer).</li>
+ * <li>When the glide ends the camera's roll comes back to level over a few ticks.</li>
+ * </ul>
+ */
+public final class FreeFlight {
+
+    /** Degrees a tick the strafing keys turn at full input. */
+    private static final double KEY_TURN = 4.0D;
+    /** Degrees a tick of banking at a 90 degree roll and strength 1. */
+    private static final double BANK_TURN = 3.5D;
+
+    /** On: the own player glides with free flight. */
+    private static boolean active;
+    /** The frame now and at the start of the tick: forward and up. */
+    private static final double[] f = new double[3], u = new double[3], pf = new double[3], pu = new double[3];
+    /** The yaw and pitch last written to the player, to notice the game setting them (a teleport). */
+    private static float lastYaw, lastPitch;
+    /** The roll left to level after the glide, now and at the start of the tick. */
+    private static float residual, prevResidual;
+
+    public FreeFlight() {}
+
+    private static boolean shouldFly(EntityPlayerSP p) {
+        return ModConfig.elytraFreeFlight && Elytra.isFlying(p)
+            && !p.capabilities.isFlying
+            && !p.isInWater()
+            && !p.handleLavaMovement()
+            && p.ridingEntity == null;
+    }
+
+    // ------------------------------------------------------------------ the frame
+
+    /** The frame of yaw, pitch and roll (the game's degrees: yaw 0 looks to +Z, pitch is positive down). */
+    private static void fromAngles(float yaw, float pitch, float roll, double[] fw, double[] up) {
+        double y = Math.toRadians(yaw), p = Math.toRadians(pitch), r = Math.toRadians(roll);
+        double sy = Math.sin(y), cy = Math.cos(y), sp = Math.sin(p), cp = Math.cos(p);
+        fw[0] = -sy * cp;
+        fw[1] = -sp;
+        fw[2] = cy * cp;
+        // level up and right of this yaw and pitch, then rolled
+        double ux = -sy * sp, uy = cp, uz = cy * sp;
+        double rx = -cy, rz = -sy;
+        double cr = Math.cos(r), sr = Math.sin(r);
+        up[0] = ux * cr + rx * sr;
+        up[1] = uy * cr;
+        up[2] = uz * cr + rz * sr;
+    }
+
+    /**
+     * Yaw (the nearest to {@code nearYaw} of its turns), pitch and roll of a frame. Looking straight up or down the
+     * yaw is {@code nearYaw}'s and the roll takes the rest.
+     */
+    private static float[] toAngles(double[] fw, double[] up, float nearYaw) {
+        double fy = Math.max(-1.0D, Math.min(1.0D, fw[1]));
+        float pitch = (float) Math.toDegrees(-Math.asin(fy));
+        double horizontal = Math.sqrt(fw[0] * fw[0] + fw[2] * fw[2]);
+        float yaw = horizontal < 1.0E-4D ? nearYaw : (float) Math.toDegrees(Math.atan2(-fw[0], fw[2]));
+        yaw += 360.0F * Math.round((nearYaw - yaw) / 360.0F);
+        double y = Math.toRadians(yaw), p = Math.toRadians(pitch);
+        double sy = Math.sin(y), cy = Math.cos(y), sp = Math.sin(p), cp = Math.cos(p);
+        double alongUp = up[0] * -sy * sp + up[1] * cp + up[2] * cy * sp;
+        double alongRight = up[0] * -cy + up[2] * -sy;
+        float roll = (float) Math.toDegrees(Math.atan2(alongRight, alongUp));
+        return new float[] { yaw, pitch, roll };
+    }
+
+    /** Right = forward x up. */
+    private static double[] right(double[] fw, double[] up) {
+        return new double[] { fw[1] * up[2] - fw[2] * up[1], fw[2] * up[0] - fw[0] * up[2],
+            fw[0] * up[1] - fw[1] * up[0] };
+    }
+
+    /** Turns {@code a} toward {@code b} by the angle (b is a's perpendicular): a = a cos + b sin, b = b cos - a sin. */
+    private static void turn(double[] a, double[] b, double degrees) {
+        if (degrees == 0.0D) {
+            return;
+        }
+        double c = Math.cos(Math.toRadians(degrees)), s = Math.sin(Math.toRadians(degrees));
+        for (int i = 0; i < 3; i++) {
+            double ai = a[i], bi = b[i];
+            a[i] = ai * c + bi * s;
+            b[i] = bi * c - ai * s;
+        }
+    }
+
+    /** Pitch up, yaw right and roll right about the frame's own axes. */
+    private static void rotateLocal(double[] fw, double[] up, double pitchUp, double yawRight, double rollRight) {
+        if (pitchUp != 0.0D) {
+            turn(fw, up, pitchUp);
+        }
+        if (yawRight != 0.0D) {
+            double[] r = right(fw, up);
+            turn(fw, r, yawRight);
+        }
+        if (rollRight != 0.0D) {
+            double[] r = right(fw, up);
+            turn(up, r, rollRight);
+        }
+        normalize(fw, up);
+    }
+
+    /** Turns the frame about the world's vertical (yaw grows). */
+    private static void rotateWorldYaw(double[] fw, double[] up, double degrees) {
+        double c = Math.cos(Math.toRadians(degrees)), s = Math.sin(Math.toRadians(degrees));
+        for (double[] v : new double[][] { fw, up }) {
+            double x = v[0], z = v[2];
+            v[0] = x * c - z * s;
+            v[2] = x * s + z * c;
+        }
+    }
+
+    /** Keeps the frame unit and square, against rounding over many turns. */
+    private static void normalize(double[] fw, double[] up) {
+        scale(fw);
+        double d = fw[0] * up[0] + fw[1] * up[1] + fw[2] * up[2];
+        for (int i = 0; i < 3; i++) {
+            up[i] -= fw[i] * d;
+        }
+        scale(up);
+    }
+
+    private static void scale(double[] v) {
+        double l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        if (l > 1.0E-9D) {
+            v[0] /= l;
+            v[1] /= l;
+            v[2] /= l;
+        }
+    }
+
+    /** The frame between the tick's start and now (linear, then made square: the turn of a tick is small). */
+    private static float[] interpolated(float partial, float nearYaw) {
+        double[] fw = new double[3], up = new double[3];
+        for (int i = 0; i < 3; i++) {
+            fw[i] = pf[i] + (f[i] - pf[i]) * partial;
+            up[i] = pu[i] + (u[i] - pu[i]) * partial;
+        }
+        normalize(fw, up);
+        return toAngles(fw, up, nearYaw);
+    }
+
+    /** Writes the frame's direction to the player; {@code shiftPrev}: moves the previous angles by as much. */
+    private static void apply(EntityPlayerSP p, boolean shiftPrev) {
+        float[] a = toAngles(f, u, p.rotationYaw);
+        if (shiftPrev) {
+            p.prevRotationYaw += a[0] - p.rotationYaw;
+            p.prevRotationPitch += a[1] - p.rotationPitch;
+        }
+        p.rotationYaw = a[0];
+        p.rotationPitch = a[1];
+        lastYaw = a[0];
+        lastPitch = a[1];
+    }
+
+    /** Starts the frame from the player's direction, level, or keeps the roll if the game turned the player. */
+    private static void resync(EntityPlayerSP p, float roll) {
+        fromAngles(p.rotationYaw, p.rotationPitch, roll, f, u);
+        System.arraycopy(f, 0, pf, 0, 3);
+        System.arraycopy(u, 0, pu, 0, 3);
+        lastYaw = p.rotationYaw;
+        lastPitch = p.rotationPitch;
+    }
+
+    private static boolean turnedByGame(EntityPlayerSP p) {
+        return Math.abs(p.rotationYaw - lastYaw) > 0.01F || Math.abs(p.rotationPitch - lastPitch) > 0.01F;
+    }
+
+    // ------------------------------------------------------------------ hooks
+
+    /**
+     * The mouse's turn of a frame (EntityRenderer.updateCameraAndRender: Entity.setAngles with the mouse's movement);
+     * false lets vanilla's setAngles have it.
+     */
+    public static boolean mouse(EntityPlayerSP p, float dx, float dy) {
+        if (!active || p != Minecraft.getMinecraft().thePlayer) {
+            return false;
+        }
+        if (turnedByGame(p)) {
+            resync(p, toAngles(f, u, lastYaw)[2]);
+        }
+        double side = dx * 0.15D, up = dy * 0.15D;
+        double roll = ModConfig.elytraMouseRoll ? side : 0.0D, yaw = ModConfig.elytraMouseRoll ? 0.0D : side;
+        rotateLocal(f, u, up, yaw, roll);
+        rotateLocal(pf, pu, up, yaw, roll);
+        apply(p, true);
+        return true;
+    }
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        Minecraft mc = Minecraft.getMinecraft();
+        EntityPlayerSP p = mc.thePlayer;
+        if (p == null) {
+            active = false;
+            residual = prevResidual = 0.0F;
+            return;
+        }
+        if (mc.isGamePaused()) { // the client's ticks go on through singleplayer's pause, the player's do not
+            return;
+        }
+        if (event.phase == TickEvent.Phase.START) {
+            System.arraycopy(f, 0, pf, 0, 3);
+            System.arraycopy(u, 0, pu, 0, 3);
+            prevResidual = residual;
+            return;
+        }
+        // END: after the player's tick read the keys
+        boolean fly = shouldFly(p);
+        if (!fly) {
+            if (active) {
+                float roll = toAngles(f, u, p.rotationYaw)[2];
+                residual = prevResidual = roll;
+                active = false;
+            }
+            residual *= 0.7F;
+            if (Math.abs(residual) < 0.1F) {
+                residual = 0.0F;
+            }
+            return;
+        }
+        if (!active) {
+            active = true;
+            resync(p, residual);
+            residual = prevResidual = 0.0F;
+        } else if (turnedByGame(p)) {
+            resync(p, toAngles(f, u, lastYaw)[2]);
+        }
+        float[] a = toAngles(f, u, p.rotationYaw);
+        double keys = -p.movementInput.moveStrafe * KEY_TURN; // strafe is positive to the left
+        double roll = Math.toRadians(a[2]);
+        double bank = Math.sin(roll) * Math.cos(Math.toRadians(a[1])) * BANK_TURN * ModConfig.elytraBanking;
+        if (ModConfig.elytraMouseRoll) {
+            rotateLocal(f, u, 0.0D, keys, 0.0D);
+        } else {
+            rotateLocal(f, u, 0.0D, 0.0D, keys);
+        }
+        rotateWorldYaw(f, u, bank);
+        normalize(f, u);
+        apply(p, false);
+    }
+
+    /** The saved angles of the view entity while the camera is set up. */
+    private static float[] saved;
+
+    /**
+     * EntityRenderer.orientCamera, first: the camera's roll, and the view's yaw and pitch between the tick's frames
+     * (both of the player's yaw and pitch, its previous and now, set to them until {@link #endCamera}).
+     */
+    public static void beginCamera(float partial) {
+        Minecraft mc = Minecraft.getMinecraft();
+        EntityLivingBase view = mc.renderViewEntity;
+        saved = null;
+        if (view == null || view != mc.thePlayer || mc.gameSettings.debugCamEnable) {
+            return;
+        }
+        float roll;
+        if (active) {
+            float near = view.prevRotationYaw + (view.rotationYaw - view.prevRotationYaw) * partial;
+            float[] a = interpolated(partial, near);
+            saved = new float[] { view.prevRotationYaw, view.rotationYaw, view.prevRotationPitch, view.rotationPitch };
+            view.prevRotationYaw = view.rotationYaw = a[0];
+            view.prevRotationPitch = view.rotationPitch = a[1];
+            roll = a[2];
+        } else {
+            roll = prevResidual + (residual - prevResidual) * partial;
+        }
+        if (roll != 0.0F && !view.isPlayerSleeping()) {
+            GL11.glRotatef(mc.gameSettings.thirdPersonView == 2 ? -roll : roll, 0.0F, 0.0F, 1.0F);
+        }
+    }
+
+    /** EntityRenderer.orientCamera, last: the player's angles back. */
+    public static void endCamera() {
+        if (saved == null) {
+            return;
+        }
+        EntityLivingBase view = Minecraft.getMinecraft().renderViewEntity;
+        if (view != null) {
+            view.prevRotationYaw = saved[0];
+            view.rotationYaw = saved[1];
+            view.prevRotationPitch = saved[2];
+            view.rotationPitch = saved[3];
+        }
+        saved = null;
+    }
+}

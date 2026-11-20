@@ -61,6 +61,27 @@ public abstract class MixinEntityRenderer {
         this.thirdPersonDistanceTemp = d;
     }
 
+    /** Free flight on elytra: the camera's roll and the view between the tick's frames (client/FreeFlight). */
+    @Inject(method = "orientCamera", at = @At("HEAD"))
+    private void futureold$freeFlightCamera(float partial, CallbackInfo ci) {
+        com.futureold.client.FreeFlight.beginCamera(partial);
+    }
+
+    @Inject(method = "orientCamera", at = @At("RETURN"))
+    private void futureold$freeFlightCameraEnd(float partial, CallbackInfo ci) {
+        com.futureold.client.FreeFlight.endCamera();
+    }
+
+    /** Free flight on elytra: the mouse turns the glider in its own frame (client/FreeFlight). */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "updateCameraAndRender",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityClientPlayerMP;setAngles(FF)V"))
+    private void futureold$freeFlightMouse(net.minecraft.client.entity.EntityClientPlayerMP player, float dx, float dy) {
+        if (!com.futureold.client.FreeFlight.mouse(player, dx, dy)) {
+            player.setAngles(dx, dy);
+        }
+    }
+
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void futureold$frame(float partial, long finish, CallbackInfo ci) {
         ParticleOrder.beginFrame(this.mc.renderViewEntity);
