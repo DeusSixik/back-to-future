@@ -6,6 +6,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
@@ -63,6 +64,8 @@ public final class SignNet {
         net.registerMessage(DeathLocationHandler.class, DeathLocation.class, 18, Side.CLIENT);
         net.registerMessage(OverlayHandler.class, Overlay.class, 19, Side.CLIENT);
         net.registerMessage(TridentStateHandler.class, TridentState.class, 20, Side.CLIENT);
+        net.registerMessage(FlightRollHandler.class, FlightRoll.class, 21, Side.SERVER);
+        net.registerMessage(RollOfHandler.class, RollOf.class, 22, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -1135,4 +1138,76 @@ public final class SignNet {
         sign.changed();
     }
 
+
+    // ------------------------------------------------------------------ free flight's roll (not 26.3's)
+
+    /** The own player's roll in free flight on elytra, in degrees, 0 when it ends (client, client/FreeFlight). */
+    public static void sendFlightRoll(float roll) {
+        net.sendToServer(new FlightRoll(0, roll));
+    }
+
+    /** A player's free-flight roll, from its client: to the clients that see it, while it glides (else 0). */
+    private static void relayRoll(EntityPlayerMP player, float roll) {
+        if (Float.isNaN(roll) || !com.futureold.entity.Elytra.isFlying(player)) {
+            roll = 0.0F;
+        }
+        RollOf m = new RollOf(player.getEntityId(), MathHelper.wrapAngleTo180_float(roll));
+        for (Object o : ((net.minecraft.world.WorldServer) player.worldObj).getEntityTracker()
+            .getTrackingPlayers(player)) {
+            net.sendTo(m, (EntityPlayerMP) o);
+        }
+    }
+
+    public static class FlightRoll implements IMessage {
+
+        int entity;
+        float roll;
+
+        public FlightRoll() {}
+
+        FlightRoll(int entity, float roll) {
+            this.entity = entity;
+            this.roll = roll;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.entity = buf.readInt();
+            this.roll = buf.readFloat();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.entity);
+            buf.writeFloat(this.roll);
+        }
+    }
+
+    public static final class FlightRollHandler implements IMessageHandler<FlightRoll, IMessage> {
+
+        @Override
+        public IMessage onMessage(FlightRoll m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> relayRoll(player, m.roll));
+            return null;
+        }
+    }
+
+    public static final class RollOf extends FlightRoll {
+
+        public RollOf() {}
+
+        RollOf(int entity, float roll) {
+            super(entity, roll);
+        }
+    }
+
+    public static final class RollOfHandler implements IMessageHandler<RollOf, IMessage> {
+
+        @Override
+        public IMessage onMessage(RollOf m, MessageContext ctx) {
+            com.futureold.client.FlightRolls.received(m.entity, m.roll);
+            return null;
+        }
+    }
 }

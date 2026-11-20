@@ -3,6 +3,7 @@ package com.futureold.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.MathHelper;
 
 import org.lwjgl.opengl.GL11;
 
@@ -272,6 +273,7 @@ public final class FreeFlight {
                 lean = prevLean = 0.0F;
                 keyRate = tickYaw = 0.0D;
                 lastFrame = 0L;
+                sendRoll(0.0F, true);
             }
             residual *= 0.7F;
             if (Math.abs(residual) < 0.1F) {
@@ -308,6 +310,34 @@ public final class FreeFlight {
         float target = mouseRoll ? 0.0F : (float) Math.max(-LEAN_MAX, Math.min(LEAN_MAX, tickYaw * LEAN));
         tickYaw = 0.0D;
         lean += (target - lean) * 0.2F;
+        sendRoll(toAngles(f, u, p.rotationYaw)[2], false);
+    }
+
+    /** The roll last sent to the server, and ticks since. */
+    private static float sentRoll;
+    private static int sinceSent;
+
+    /**
+     * The body's roll to the server for the players who see this one (client/FlightRolls): when it changed by half a
+     * degree, or every half second (for those who came near), or at once when the glide ends.
+     */
+    private static void sendRoll(float roll, boolean now) {
+        sinceSent++;
+        if (now || Math.abs(MathHelper.wrapAngleTo180_float(roll - sentRoll)) > 0.5F || sinceSent >= 10) {
+            com.futureold.network.SignNet.sendFlightRoll(roll);
+            sentRoll = roll;
+            sinceSent = 0;
+        }
+    }
+
+    /** The own body's roll in free flight between the tick's frames (client/FlightRolls), 0 when not in it. */
+    public static float bodyRoll(float partial) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (!active || mc.thePlayer == null) {
+            return 0.0F;
+        }
+        float near = mc.thePlayer.prevRotationYaw + (mc.thePlayer.rotationYaw - mc.thePlayer.prevRotationYaw) * partial;
+        return interpolated(partial, near)[2];
     }
 
     /** The saved angles of the view entity while the camera is set up. */
