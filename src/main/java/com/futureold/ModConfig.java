@@ -24,9 +24,11 @@ public final class ModConfig {
     /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled. */
     public static boolean elytraFreeFlight = true;
     /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
-    public static boolean elytraMouseRoll = true;
-    /** Free flight: how hard a rolled glider turns toward its lower wing (0: not at all). */
+    public static boolean elytraMouseRoll;
+    /** Free flight, mouse rolling: how hard a rolled glider turns toward its lower wing (0: not at all). */
     public static double elytraBanking = 1.0D;
+    /** Free flight: seconds the mouse's turn is smoothed over (0: none). */
+    public static double elytraSmoothing = 0.06D;
 
     private static Configuration config;
     private static Property chunkFade;
@@ -52,19 +54,33 @@ public final class ModConfig {
             "client",
             true,
             "Free flight on elytra: turn in the player's own frame (loops, rolls, upside down), the camera rolls with it.");
+        // the first free flight's key, rolling by default
+        config.getCategory("client")
+            .remove("elytraMouseRoll");
         elytraMouseRoll = config.getBoolean(
-            "elytraMouseRoll",
+            "elytraMouseRolls",
             "client",
-            true,
-            "Free flight: moving the mouse left and right rolls, the strafing keys turn. False: the mouse turns, the keys roll.");
+            false,
+            "Free flight: moving the mouse left and right rolls and the strafing keys turn. False: the mouse turns, the keys roll.");
         elytraBanking = config.get(
             "client",
             "elytraBanking",
             1.0,
-            "Free flight: how hard a rolled glider turns toward its lower wing (0 to 3; 0: no turn from rolling).",
+            "Free flight with the mouse rolling: how hard a rolled glider turns toward its lower wing (0 to 3; 0: no turn from rolling).",
             0.0,
             3.0)
             .getDouble(1.0);
+        // the levelling of the wings is gone
+        config.getCategory("client")
+            .remove("elytraAutoLevel");
+        elytraSmoothing = config.get(
+            "client",
+            "elytraSmoothing",
+            0.06,
+            "Free flight: seconds the mouse's turn is smoothed over (0 to 0.5; 0: none).",
+            0.0,
+            0.5)
+            .getDouble(0.06);
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
         if (config.hasChanged()) {
             config.save();

@@ -101,7 +101,12 @@ public final class Elytra {
 
     /** Player.tryToStartFallFlying. */
     public static boolean tryToStart(EntityPlayer p) {
-        if (!isFlying(p) && canGlide(p) && !p.isInWater() && !p.handleLavaMovement()) {
+        // 26.3's isInWater is any touch of water; 1.7.10's needs water 0.4 above the feet, so a player jumping out of
+        // shallow water started gliding over it and fell back into it in the glide's pose
+        if (!isFlying(p) && canGlide(p)
+            && !p.isInWater()
+            && !p.handleLavaMovement()
+            && !p.worldObj.isAnyLiquid(p.boundingBox)) {
             setFlying(p, true);
             return true;
         }

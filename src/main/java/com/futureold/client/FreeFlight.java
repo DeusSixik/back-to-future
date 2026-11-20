@@ -17,10 +17,15 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * frame, not in yaw and pitch held level, so it can loop, roll and fly upside down, and the camera rolls with it.
  * <ul>
  * <li>The orientation is a frame of two unit vectors, forward and up; the mouse turns it about the player's own axes
- * (EntityRenderer.updateCameraAndRender's setAngles, MixinEntityRenderer): up and down — pitch, left and right — roll
- * ({@link ModConfig#elytraMouseRoll}; else yaw), strafing keys — the other one, each tick.</li>
- * <li>Banking: a rolled glider turns toward its lower wing about the world's vertical, as a plane's lift does, more the
- * more it is rolled and the less it climbs or dives ({@link ModConfig#elytraBanking}).</li>
+ * (EntityRenderer.updateCameraAndRender's setAngles, MixinEntityRenderer): up and down — pitch, left and right — yaw
+ * (or roll, {@link ModConfig#elytraMouseRoll}), the strafing keys — the other one, eased in and out over a few
+ * ticks.</li>
+ * <li>The mouse's turn is smoothed: each frame takes a share of what the mouse moved and has not turned yet, by the
+ * frame's time ({@link ModConfig#elytraSmoothing}).</li>
+ * <li>Mouse yawing: the camera leans into the turn by how fast it turns (only the camera); the roll stays as the
+ * player left it.</li>
+ * <li>Mouse rolling: a rolled glider turns toward its lower wing about the world's vertical, as a plane's lift does,
+ * more the more it is rolled and the less it climbs or dives ({@link ModConfig#elytraBanking}).</li>
  * <li>The player's yaw and pitch are the frame's forward direction (pitch stays in -90..90: over the top of a loop
  * the yaw turns half round and the roll with it), so the glide's physics, the server and other players see the
  * direction as before; the roll is the client's own, for its camera (orientCamera, MixinEntityRenderer).</li>
@@ -29,8 +34,10 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public final class FreeFlight {
 
-    /** Degrees a tick the strafing keys turn at full input. */
-    private static final double KEY_TURN = 4.0D;
+    /** Degrees a tick the strafing keys turn (yaw) or roll at full input. */
+    private static final double KEY_TURN = 4.0D, KEY_ROLL = 9.0D;
+    /** The camera's lean: degrees per degree of yaw a tick, the most. */
+    private static final float LEAN = 1.6F, LEAN_MAX = 22.0F;
     /** Degrees a tick of banking at a 90 degree roll and strength 1. */
     private static final double BANK_TURN = 3.5D;
 
@@ -42,6 +49,15 @@ public final class FreeFlight {
     private static float lastYaw, lastPitch;
     /** The roll left to level after the glide, now and at the start of the tick. */
     private static float residual, prevResidual;
+    /** The mouse's turn not made yet: pitch up, yaw right, roll right (degrees). */
+    private static double pendPitch, pendYaw, pendRoll;
+    /** The last frame the mouse's turn was made (System.nanoTime), 0: none yet. */
+    private static long lastFrame;
+    /** The yaw the mouse made this tick, and the camera's lean now and at the start of the tick. */
+    private static double tickYaw;
+    private static float lean, prevLean;
+    /** The keys' turn a tick, eased toward the keys. */
+    private static double keyRate;
 
     public FreeFlight() {}
 
@@ -203,8 +219,23 @@ public final class FreeFlight {
         if (turnedByGame(p)) {
             resync(p, toAngles(f, u, lastYaw)[2]);
         }
-        double side = dx * 0.15D, up = dy * 0.15D;
-        double roll = ModConfig.elytraMouseRoll ? side : 0.0D, yaw = ModConfig.elytraMouseRoll ? 0.0D : side;
+        double side = dx * 0.15D;
+        pendPitch += dy * 0.15D;
+        if (ModConfig.elytraMouseRoll) {
+            pendRoll += side;
+        } else {
+            pendYaw += side;
+        }
+        long now = System.nanoTime();
+        double dt = lastFrame == 0L ? 0.0D : Math.min(0.25D, (now - lastFrame) / 1.0E9D);
+        lastFrame = now;
+        double tau = ModConfig.elytraSmoothing;
+        double share = tau <= 0.0D ? 1.0D : 1.0D - Math.exp(-dt / tau);
+        double up = pendPitch * share, yaw = pendYaw * share, roll = pendRoll * share;
+        pendPitch -= up;
+        pendYaw -= yaw;
+        pendRoll -= roll;
+        tickYaw += yaw;
         rotateLocal(f, u, up, yaw, roll);
         rotateLocal(pf, pu, up, yaw, roll);
         apply(p, true);
@@ -227,15 +258,20 @@ public final class FreeFlight {
             System.arraycopy(f, 0, pf, 0, 3);
             System.arraycopy(u, 0, pu, 0, 3);
             prevResidual = residual;
+            prevLean = lean;
             return;
         }
         // END: after the player's tick read the keys
         boolean fly = shouldFly(p);
         if (!fly) {
             if (active) {
-                float roll = toAngles(f, u, p.rotationYaw)[2];
+                float roll = toAngles(f, u, p.rotationYaw)[2] + lean;
                 residual = prevResidual = roll;
                 active = false;
+                pendPitch = pendYaw = pendRoll = 0.0D;
+                lean = prevLean = 0.0F;
+                keyRate = tickYaw = 0.0D;
+                lastFrame = 0L;
             }
             residual *= 0.7F;
             if (Math.abs(residual) < 0.1F) {
@@ -251,17 +287,27 @@ public final class FreeFlight {
             resync(p, toAngles(f, u, lastYaw)[2]);
         }
         float[] a = toAngles(f, u, p.rotationYaw);
-        double keys = -p.movementInput.moveStrafe * KEY_TURN; // strafe is positive to the left
-        double roll = Math.toRadians(a[2]);
-        double bank = Math.sin(roll) * Math.cos(Math.toRadians(a[1])) * BANK_TURN * ModConfig.elytraBanking;
-        if (ModConfig.elytraMouseRoll) {
-            rotateLocal(f, u, 0.0D, keys, 0.0D);
-        } else {
-            rotateLocal(f, u, 0.0D, 0.0D, keys);
+        boolean mouseRoll = ModConfig.elytraMouseRoll;
+        // the keys, eased in and out (strafe is positive to the left)
+        double keys = -p.movementInput.moveStrafe * (mouseRoll ? KEY_TURN : KEY_ROLL);
+        keyRate += (keys - keyRate) * 0.35D;
+        if (Math.abs(keyRate) < 0.01D) {
+            keyRate = 0.0D;
         }
-        rotateWorldYaw(f, u, bank);
+        double cosPitch = Math.cos(Math.toRadians(a[1]));
+        if (mouseRoll) {
+            rotateLocal(f, u, 0.0D, keyRate, 0.0D);
+            double bank = Math.sin(Math.toRadians(a[2])) * cosPitch * BANK_TURN * ModConfig.elytraBanking;
+            rotateWorldYaw(f, u, bank);
+        } else {
+            rotateLocal(f, u, 0.0D, 0.0D, keyRate);
+        }
         normalize(f, u);
         apply(p, false);
+        // the camera's lean into the mouse's turn
+        float target = mouseRoll ? 0.0F : (float) Math.max(-LEAN_MAX, Math.min(LEAN_MAX, tickYaw * LEAN));
+        tickYaw = 0.0D;
+        lean += (target - lean) * 0.2F;
     }
 
     /** The saved angles of the view entity while the camera is set up. */
@@ -285,7 +331,7 @@ public final class FreeFlight {
             saved = new float[] { view.prevRotationYaw, view.rotationYaw, view.prevRotationPitch, view.rotationPitch };
             view.prevRotationYaw = view.rotationYaw = a[0];
             view.prevRotationPitch = view.rotationPitch = a[1];
-            roll = a[2];
+            roll = a[2] + prevLean + (lean - prevLean) * partial;
         } else {
             roll = prevResidual + (residual - prevResidual) * partial;
         }
