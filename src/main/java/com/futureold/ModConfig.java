@@ -21,8 +21,8 @@ public final class ModConfig {
      */
     public static int chunkFadeSteps = 15;
 
-    /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled. */
-    public static boolean elytraFreeFlight = true;
+    /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled; elytraControls=realistic. */
+    public static boolean elytraFreeFlight;
     /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
     public static boolean elytraMouseRoll;
     /** Free flight, mouse rolling: how hard a rolled glider turns toward its lower wing (0: not at all). */
@@ -49,11 +49,16 @@ public final class ModConfig {
             "How long in seconds chunks fade in when they are first rendered (0 to 2, by 0.05; 0: at once). Also in the video settings.",
             0.0,
             2.0);
-        elytraFreeFlight = config.getBoolean(
-            "elytraFreeFlight",
-            "client",
-            true,
-            "Free flight on elytra: turn in the player's own frame (loops, rolls, upside down), the camera rolls with it.");
+        // the first switch, on by default
+        config.getCategory("client")
+            .remove("elytraFreeFlight");
+        elytraFreeFlight = "realistic".equals(
+            config.getString(
+                "elytraControls",
+                "client",
+                "vanilla",
+                "Elytra controls. vanilla: as 26.3's (yaw and pitch, the view never upside down). realistic: free flight, turning in the player's own frame (loops, rolls, upside down), the camera rolling with it; the elytra* settings below are for it.",
+                new String[] { "vanilla", "realistic" }));
         // the first free flight's key, rolling by default
         config.getCategory("client")
             .remove("elytraMouseRoll");
