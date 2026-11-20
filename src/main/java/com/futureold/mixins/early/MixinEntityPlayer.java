@@ -52,7 +52,10 @@ public abstract class MixinEntityPlayer {
 
     @Inject(method = "onUpdate", at = @At("HEAD"))
     private void futureold$sameBundle(CallbackInfo ci) {
-        if (this.itemInUse != null && this.itemInUse.getItem() instanceof ItemBundle) {
+        // a crossbow too: charged, the server sends its new stack, and the client let go of it, so the held key shot it
+        // and charged it again and again
+        if (this.itemInUse != null && (this.itemInUse.getItem() instanceof ItemBundle
+            || this.itemInUse.getItem() instanceof com.futureold.item.ItemCrossbow)) {
             ItemStack held = this.inventory.getCurrentItem();
             if (held != null && held != this.itemInUse && held.getItem() == this.itemInUse.getItem()) {
                 this.itemInUse = held;

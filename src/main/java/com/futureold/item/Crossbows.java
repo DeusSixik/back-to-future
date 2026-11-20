@@ -534,6 +534,14 @@ public final class Crossbows {
         if (pierce > 0) {
             t.futureold$setPierceLevel(pierce);
         }
+        // Power and Flame, as ItemBow's (not 26.3's crossbow)
+        int power = level(Enchantment.power, weapon);
+        if (power > 0) {
+            arrow.setDamage(arrow.getDamage() + power * 0.5D + 0.5D);
+        }
+        if (level(Enchantment.flame, weapon) > 0) {
+            arrow.setFire(100);
+        }
         return arrow;
     }
 

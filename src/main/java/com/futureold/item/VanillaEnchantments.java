@@ -146,7 +146,15 @@ public final class VanillaEnchantments {
         if (isSweeping(e) && s.getItem() instanceof ItemSpear) {
             return false;
         }
+        if (crossbowBowEnchantment(e, s)) {
+            return true;
+        }
         return null;
+    }
+
+    /** Power and Flame go on the crossbow too (not 26.3's: its crossbow takes neither), as on the bow. */
+    private static boolean crossbowBowEnchantment(Enchantment e, ItemStack s) {
+        return s.getItem() instanceof ItemCrossbow && (e == Enchantment.power || e == Enchantment.flame);
     }
 
     /** primary_items where 1.7.10's (with Forge: what the enchantment goes on) differ, or null. */
@@ -159,6 +167,9 @@ public final class VanillaEnchantments {
         }
         if (e == Enchantment.thorns && s.getItem() instanceof ItemArmor && ((ItemArmor) s.getItem()).armorType != 1) {
             return false;
+        }
+        if (crossbowBowEnchantment(e, s)) {
+            return true;
         }
         return null;
     }
