@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -23,13 +22,12 @@ public abstract class MixinInventoryEffectRenderer {
     @Unique
     private boolean futureold$blend;
 
-    @Redirect(
-        method = "drawScreen",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/InventoryEffectRenderer;func_147044_g()V"))
-    private void futureold$notLast(InventoryEffectRenderer screen) {}
-
-    @Inject(method = "func_147044_g", at = @At("HEAD"))
+    @Inject(method = "func_147044_g", at = @At("HEAD"), cancellable = true)
     private void futureold$cardsState(CallbackInfo ci) {
+        if (!com.futureold.client.EffectCards.drawing) { // not our call (client/EffectCards)
+            ci.cancel();
+            return;
+        }
         this.futureold$blend = GL11.glIsEnabled(GL11.GL_BLEND);
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glEnable(GL11.GL_BLEND);
