@@ -152,6 +152,7 @@ public final class Elytra {
         double lastSpeed = Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ);
         glide(p);
         p.moveEntity(p.motionX, p.motionY, p.motionZ);
+        skim(p);
         // A hit is the tick it meets the wall: pressed against it (by a rocket, by flying on into it) it is not hit
         // again each tick
         boolean wasAgainstWall = againstWall;
@@ -170,6 +171,27 @@ public final class Elytra {
         p.limbSwingAmount += (f - p.limbSwingAmount) * 0.4F;
         p.limbSwing += p.limbSwingAmount;
         return true;
+    }
+
+    /** Horizontal speed a tick above which a free-flying glider skims the ground instead of landing. */
+    private static final double SKIM_SPEED = 0.25D;
+
+    /**
+     * Free flight's skimming (elytraControls=realistic, not 26.3's): a glider that touches the ground fast, not
+     * sneaking, flies on: the ground stops its fall but is not reported (the server ends a glide on the ground), so
+     * flying low and level does not stand the player up. Slower, or sneaking, it lands as in 26.3.
+     */
+    private static void skim(EntityPlayer p) {
+        if (!p.onGround || !com.futureold.ModConfig.elytraFreeFlight || p.isSneaking()) {
+            return;
+        }
+        if (Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ) < SKIM_SPEED) {
+            return;
+        }
+        p.onGround = false;
+        if (p.motionY < 0.0D) {
+            p.motionY = 0.0D;
+        }
     }
 
     /** Calls of the own player's glide (client/ElytraSpeedProbe counts them per tick). */

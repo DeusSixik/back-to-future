@@ -158,13 +158,17 @@ public abstract class MixinEntity implements Stuck {
     /**
      * 26.3's Entity.vibrationAndSoundEffectsFromBlock: a step sounds only on the ground and not while swimming. 1.7.10
      * sounds any block under the feet, so one swimming above the bottom or rubbing it walked; in water only the swim
-     * sound is left (1.7.10 plays it before this).
+     * sound is left (1.7.10 plays it before this). A glider on elytra makes no steps: low over the ground, or skimming
+     * it in free flight (entity/Elytra.skim), it ran.
      */
     @Redirect(
         method = "moveEntity",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;func_145780_a(IIILnet/minecraft/block/Block;)V"))
     private void futureold$stepSound(Entity self, int x, int y, int z, net.minecraft.block.Block block) {
         if (this.inWater && (!self.onGround || "swim".equals(com.grihail.modernposes.api.ModernPoses.poseName(self)))) {
+            return;
+        }
+        if (com.futureold.entity.Elytra.isFlying(self)) {
             return;
         }
         func_145780_a(x, y, z, block);
