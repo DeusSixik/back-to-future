@@ -225,10 +225,21 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
         return new TileModSign();
     }
 
-    /** 26.3's isFacingFrontText: the player is in front of the sign's front (within 90 degrees). */
+    /**
+     * 26.3's isFacingFrontText: the player is in front of the sign's front (within 90 degrees), seen from
+     * getSignHitboxCenterPosition: a wall sign's is its board's middle against the wall, 7/16 behind the block's
+     * (else one clicking its edge from beside it stood behind the block's middle and edited the back, hidden in the
+     * wall).
+     */
     public boolean facesFront(EntityPlayer player, int x, int y, int z, int meta) {
-        double dx = player.posX - (x + 0.5D);
-        double dz = player.posZ - (z + 0.5D);
+        double cx = x + 0.5D, cz = z + 0.5D;
+        if (isWall()) {
+            double r = Math.toRadians(yRot(meta));
+            cx -= -Math.sin(r) * 0.4375D;
+            cz -= Math.cos(r) * 0.4375D;
+        }
+        double dx = player.posX - cx;
+        double dz = player.posZ - cz;
         float angle = (float) (Math.atan2(dz, dx) * 180.0D / Math.PI) - 90.0F;
         return Math.abs(MathHelper.wrapAngleTo180_float(yRot(meta) - angle)) <= 90.0F;
     }
