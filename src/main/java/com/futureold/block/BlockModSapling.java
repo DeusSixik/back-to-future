@@ -72,9 +72,9 @@ public class BlockModSapling extends BlockBush implements IGrowable {
     @Override
     public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
         if ("pale_oak".equals(this.spec.special)) {
-            return y + 6 < world.getHeight() && PaleOakTree.square(world, x, y, z, this) != null;
+            return y + 6 <= com.futureold.compat.Height.maxY(world) && PaleOakTree.square(world, x, y, z, this) != null;
         }
-        return y + 7 < world.getHeight();
+        return y + 7 <= com.futureold.compat.Height.maxY(world);
     }
 
     @Override

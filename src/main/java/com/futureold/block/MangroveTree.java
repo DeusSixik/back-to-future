@@ -59,7 +59,7 @@ final class MangroveTree extends ModTree {
         int treeHeight = (this.tall ? 4 : 2) + this.random.nextInt(2) + this.random.nextInt((this.tall ? 9 : 4) + 1);
         int offset = this.tall ? 3 + this.random.nextInt(5) : 1 + this.random.nextInt(3);
         Pos trunk = origin.add(0, offset, 0);
-        if (origin.y < Height.minY(this.world) + 1 || trunk.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || trunk.y + treeHeight + 1 > Height.maxY(this.world) + 1) {
             return false;
         }
         if (freeHeight(treeHeight, trunk, this.tall ? 3 : 2) < treeHeight) {

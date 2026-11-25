@@ -187,6 +187,10 @@ public final class Pois {
     }
 
     private static void scan(World world, Chunk chunk) {
+        if (com.futureold.compat.Height.isCubic(world)) {
+            restoreCubic(world, chunk.xPosition, chunk.zPosition);
+            return;
+        }
         List<Poi> found = new ArrayList<>();
         Map<Block, Boolean> bs = blocks();
         for (ExtendedBlockStorage s : chunk.getBlockStorageArray()) {
@@ -240,6 +244,87 @@ public final class Pois {
             of(world).remove(k);
         } else {
             of(world).put(k, found);
+        }
+    }
+
+    /**
+     * An ExtendedHeight cubic world: its column shows other mods only 0…255, so its places are found by cube
+     * ({@link #scanCube}). The column's saved places are taken as they were until their cube is loaded and scanned.
+     */
+    private static void restoreCubic(World world, int cx, int cz) {
+        long k = key(cx, cz);
+        Map<Long, NBTTagList> saved = SAVED.get(world);
+        NBTTagList list = saved == null ? null : saved.remove(k);
+        if (list == null || of(world).containsKey(k)) {
+            return;
+        }
+        List<Poi> found = new ArrayList<>();
+        for (int i = 0; i < list.tagCount(); i++) {
+            NBTTagCompound t = list.getCompoundTagAt(i);
+            int[] pos = t.getIntArray("pos");
+            int type = typeOf(t.getString("type"));
+            if (pos.length == 3 && type >= 0) {
+                Poi p = new Poi(pos[0], pos[1], pos[2], type);
+                p.freeTickets = Math.max(0, Math.min(t.getInteger("free_tickets"), maxTickets(type)));
+                found.add(p);
+            }
+        }
+        if (!found.isEmpty()) {
+            of(world).put(k, found);
+        }
+    }
+
+    /**
+     * A cube of an ExtendedHeight cubic world loaded (compat/HeightEvents): its places found, as a chunk's in another
+     * world; those of before within it keep their tickets.
+     */
+    public static void scanCube(World world, int cx, int cy, int cz) {
+        if (world.isRemote) {
+            return;
+        }
+        Map<Block, Boolean> bs = blocks();
+        int x0 = cx << 4;
+        int y0 = cy << 4;
+        int z0 = cz << 4;
+        List<Poi> found = new ArrayList<>();
+        for (int y = y0; y < y0 + 16; y++) {
+            for (int z = z0; z < z0 + 16; z++) {
+                for (int x = x0; x < x0 + 16; x++) {
+                    if (bs.containsKey(world.getBlock(x, y, z))) {
+                        int t = typeAt(world, x, y, z);
+                        if (t >= 0) {
+                            found.add(new Poi(x, y, z, t));
+                        }
+                    }
+                }
+            }
+        }
+        long k = key(cx, cz);
+        List<Poi> list = of(world).get(k);
+        if (list != null) {
+            for (java.util.Iterator<Poi> it = list.iterator(); it.hasNext();) {
+                Poi o = it.next();
+                if (o.y >> 4 != cy) {
+                    continue;
+                }
+                for (Poi p : found) {
+                    if (p.x == o.x && p.y == o.y && p.z == o.z && p.type == o.type) {
+                        p.freeTickets = o.freeTickets;
+                    }
+                }
+                it.remove();
+            }
+        }
+        if (found.isEmpty()) {
+            if (list != null && list.isEmpty()) {
+                of(world).remove(k);
+            }
+            return;
+        }
+        if (list == null) {
+            of(world).put(k, found);
+        } else {
+            list.addAll(found);
         }
     }
 

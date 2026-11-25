@@ -243,9 +243,9 @@ public class EntityZombieVillager extends EntityModZombie {
         int amount = 1;
         if (this.rand.nextFloat() < 0.01F) {
             int count = 0;
-            int bx = (int) this.posX;
-            int by = (int) this.posY;
-            int bz = (int) this.posZ;
+            int bx = net.minecraft.util.MathHelper.floor_double(this.posX);
+            int by = net.minecraft.util.MathHelper.floor_double(this.posY);
+            int bz = net.minecraft.util.MathHelper.floor_double(this.posZ);
             for (int x = bx - 4; x < bx + 4 && count < 14; x++) {
                 for (int y = by - 4; y < by + 4 && count < 14; y++) {
                     for (int z = bz - 4; z < bz + 4 && count < 14; z++) {

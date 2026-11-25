@@ -70,7 +70,7 @@ public class ItemChorusFruit extends ItemFood {
                 user.posY + (user.getRNG()
                     .nextDouble() - 0.5D) * DIAMETER,
                 Height.minY(world),
-                world.getActualHeight() - 1);
+                Height.isCubic(world) ? Height.maxY(world) : world.getActualHeight() - 1);
             double z = user.posZ + (user.getRNG()
                 .nextDouble() - 0.5D) * DIAMETER;
             if (user.ridingEntity != null) {
@@ -123,7 +123,8 @@ public class ItemChorusFruit extends ItemFood {
         if (!world.blockExists(bx, by, bz)) {
             return false;
         }
-        while (by > Height.minY(world)) {
+        int floor = Height.scanFloor(world, by);
+        while (by > floor) {
             by--;
             if (world.getBlock(bx, by, bz)
                 .getMaterial()

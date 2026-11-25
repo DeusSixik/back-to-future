@@ -100,7 +100,7 @@ public class BlockChorusFlower extends Block implements BakedModels.Holder {
             return;
         }
         int age = age(world.getBlockMetadata(x, y, z));
-        if (age >= DEAD_AGE || !world.isAirBlock(x, y + 1, z) || y + 1 >= world.getHeight()) {
+        if (age >= DEAD_AGE || !world.isAirBlock(x, y + 1, z) || y + 1 > com.futureold.compat.Height.maxY(world)) {
             return;
         }
         Block plant = plant();

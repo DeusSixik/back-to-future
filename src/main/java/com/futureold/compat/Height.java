@@ -4,27 +4,48 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.common.Loader;
 import io.github.extendedheight.api.ExtendedHeight;
+import io.github.extendedheight.api.gen.CubicWorlds;
 
 /**
  * The world's build limits, as 26.3's {@code level.getMinY()} / {@code getMaxY()}. The ExtendedHeight mod (modid
  * {@code extendedheight}, a soft dependency) can put a world's bottom below 0 and its top above 255; its API is
- * called here only, and only when the mod is loaded. The top needs no API: the mod makes {@link World#getHeight()}
- * the world's {@code maxY + 1}.
+ * called here only, and only when the mod is loaded. A fixed extended world's top needs no API: the mod makes
+ * {@link World#getHeight()} the world's {@code maxY + 1}.
+ * <p>
+ * A cubic ("infinite") world of ExtendedHeight is ±2^25 high, but shows other mods 0…255 ({@code getMinY}/{@code
+ * getMaxY} and {@code getHeight()} are vanilla's there): its limits are taken here as the cubic ones, so the mod's AI
+ * and blocks work at any y. Scans down to the bottom or up to the top (26.3's loops to {@code getMinY}) go no further
+ * than {@link #SCAN} blocks from where they start in such a world ({@link #scanFloor}, {@link #scanCeiling}): its
+ * {@code getBlock} loads an unloaded cube from disk, and there is no bottom near.
  */
 public final class Height {
 
     public static final boolean LOADED = Loader.isModLoaded("extendedheight");
 
+    /** ExtendedHeight's cubic world's limits by default (CubicLimits: |y| ≤ 2^25). */
+    private static final int CUBIC_MIN_Y = -(1 << 25);
+    private static final int CUBIC_MAX_Y = (1 << 25) - 1;
+    /** How far a scan goes from its start in a cubic world. */
+    public static final int SCAN = 64;
+
     private Height() {}
+
+    /** The world is ExtendedHeight's cubic one (both sides). */
+    public static boolean isCubic(World world) {
+        return LOADED && Api.isCubic(world);
+    }
 
     /** The lowest y a block can be at: 0 in a vanilla world. */
     public static int minY(World world) {
-        return LOADED ? Api.minY(world) : 0;
+        if (!LOADED) {
+            return 0;
+        }
+        return Api.isCubic(world) ? CUBIC_MIN_Y : Api.minY(world);
     }
 
     /** The highest y a block can be at: 255 in a vanilla world. */
     public static int maxY(World world) {
-        return world.getHeight() - 1;
+        return isCubic(world) ? CUBIC_MAX_Y : world.getHeight() - 1;
     }
 
     /** 26.3's {@code isOutsideBuildHeight}. */
@@ -32,11 +53,39 @@ public final class Height {
         return y < minY(world) || y > maxY(world);
     }
 
+    /** The lowest y a scan down from y goes to: the world's bottom, or {@link #SCAN} below in a cubic world. */
+    public static int scanFloor(World world, int y) {
+        int min = minY(world);
+        return isCubic(world) ? Math.max(min, y - SCAN) : min;
+    }
+
+    /** The highest y a scan up from y goes to: the world's top, or {@link #SCAN} above in a cubic world. */
+    public static int scanCeiling(World world, int y) {
+        int max = maxY(world);
+        return isCubic(world) ? Math.min(max, y + SCAN) : max;
+    }
+
+    /**
+     * In a cubic world, one above its column's highest opaque block, without loading (ExtendedHeight's index), or
+     * {@link Integer#MIN_VALUE} when unknown; elsewhere {@link Integer#MIN_VALUE} (a heightmap scan is cheap there).
+     */
+    public static int cubicSurfaceTop(World world, int x, int z) {
+        return isCubic(world) ? Api.surfaceTop(world, x, z) : Integer.MIN_VALUE;
+    }
+
     /** The calls themselves; loaded only with the mod. */
     private static final class Api {
 
         static int minY(World world) {
             return ExtendedHeight.getMinY(world);
+        }
+
+        static boolean isCubic(World world) {
+            return CubicWorlds.isCubic(world);
+        }
+
+        static int surfaceTop(World world, int x, int z) {
+            return CubicWorlds.surfaceTop(world, x, z);
         }
     }
 }

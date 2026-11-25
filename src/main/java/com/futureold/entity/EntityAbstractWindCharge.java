@@ -383,9 +383,9 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
     public int getBrightnessForRender(float partial) {
         int x = MathHelper.floor_double(this.posX);
         int z = MathHelper.floor_double(this.posZ);
-        if (this.worldObj.blockExists(x, 0, z)) {
-            double d = (this.boundingBox.maxY - this.boundingBox.minY) * 0.66D;
-            int y = MathHelper.floor_double(this.posY - this.yOffset + d);
+        double d = (this.boundingBox.maxY - this.boundingBox.minY) * 0.66D;
+        int y = MathHelper.floor_double(this.posY - this.yOffset + d);
+        if (this.worldObj.blockExists(x, y, z)) {
             return this.worldObj.getLightBrightnessForSkyBlocks(x, y, z, 0);
         }
         return 0;

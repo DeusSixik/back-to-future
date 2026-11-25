@@ -235,6 +235,9 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Pois.Events());
+        if (com.futureold.compat.Height.LOADED) {
+            MinecraftForge.EVENT_BUS.register(new com.futureold.compat.HeightEvents());
+        }
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.IronGolems.Events());

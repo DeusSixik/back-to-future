@@ -343,6 +343,7 @@ public final class RandomPos {
         if (!isSolid(world, pos[0], pos[1], pos[2])) {
             return pos;
         }
+        maxY = Math.min(maxY, Height.scanCeiling(world, pos[1]));
         int y = pos[1] + 1;
         while (y <= maxY && isSolid(world, pos[0], y, pos[2])) {
             y++;
@@ -354,6 +355,7 @@ public final class RandomPos {
         if (!isSolid(world, pos[0], pos[1], pos[2])) {
             return pos;
         }
+        maxY = Math.min(maxY, Height.scanCeiling(world, pos[1]));
         int y = pos[1] + 1;
         while (y <= maxY && isSolid(world, pos[0], y, pos[2])) {
             y++;

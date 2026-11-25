@@ -938,8 +938,9 @@ public class EntityTurtle extends EntityModAnimal {
                 if (nextPos != null) {
                     int xc = MathHelper.floor_double(nextPos.xCoord);
                     int zc = MathHelper.floor_double(nextPos.zCoord);
-                    // hasChunksAt: the chunks only (the y is no bound)
-                    if (!t.worldObj.checkChunksExist(xc - 34, 0, zc - 34, xc + 34, 0, zc + 34)) {
+                    // hasChunksAt: the chunks only (the y is no bound; in a cubic world the cubes at its y)
+                    int yc = MathHelper.floor_double(nextPos.yCoord);
+                    if (!t.worldObj.checkChunksExist(xc - 34, yc, zc - 34, xc + 34, yc, zc + 34)) {
                         nextPos = null;
                     }
                 }

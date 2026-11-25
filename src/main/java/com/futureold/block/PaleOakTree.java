@@ -69,7 +69,7 @@ final class PaleOakTree extends ModTree {
 
     private boolean place(Pos origin) {
         int treeHeight = 6 + this.random.nextInt(3) + this.random.nextInt(2);
-        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > Height.maxY(this.world) + 1) {
             return false;
         }
         if (freeHeight(treeHeight, origin) < treeHeight) {

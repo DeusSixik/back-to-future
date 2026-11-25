@@ -156,7 +156,7 @@ public class BlockBigDripleaf extends Block implements IGrowable, BakedModels.Ho
     /** 26.3's canGrowInto: air, water, a small dripleaf. */
     static boolean canGrowInto(World world, int x, int y, int z) {
         Block b = world.getBlock(x, y, z);
-        return y < world.getHeight()
+        return y <= com.futureold.compat.Height.maxY(world)
             && (b.isAir(world, x, y, z) || b.getMaterial() == Material.water || b == ModBlocks.get("small_dripleaf"));
     }
 

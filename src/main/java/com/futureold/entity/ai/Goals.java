@@ -57,6 +57,11 @@ public final class Goals {
      */
     public static int motionBlockingNoLeavesHeight(World level, int x, int z) {
         int minY = com.futureold.compat.Height.minY(level);
+        if (com.futureold.compat.Height.isCubic(level)) {
+            // a column millions high: ExtendedHeight's surface index instead of a scan
+            int top = com.futureold.compat.Height.cubicSurfaceTop(level, x, z);
+            return top == Integer.MIN_VALUE ? minY : top;
+        }
         if (!level.blockExists(x, minY, z)) {
             return minY;
         }
@@ -553,6 +558,10 @@ public final class Goals {
          */
         static int motionBlockingHeight(World level, int x, int z) {
             int minY = com.futureold.compat.Height.minY(level);
+            if (com.futureold.compat.Height.isCubic(level)) {
+                int top = com.futureold.compat.Height.cubicSurfaceTop(level, x, z);
+                return top == Integer.MIN_VALUE ? minY : top;
+            }
             if (!level.blockExists(x, minY, z)) {
                 return minY;
             }

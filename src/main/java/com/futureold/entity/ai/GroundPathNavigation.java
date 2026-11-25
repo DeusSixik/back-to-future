@@ -54,15 +54,17 @@ public class GroundPathNavigation extends PathNavigation {
 
     private int[] findSurfacePosition(int x, int y, int z) {
         if (this.level.isAirBlock(x, y, z)) {
+            int floor = Height.scanFloor(this.level, y);
             int column = y - 1;
-            while (column >= Height.minY(this.level) && this.level.isAirBlock(x, column, z)) {
+            while (column >= floor && this.level.isAirBlock(x, column, z)) {
                 column--;
             }
-            if (column >= Height.minY(this.level)) {
+            if (column >= floor) {
                 return new int[] { x, column + 1, z };
             }
+            int ceiling = Height.scanCeiling(this.level, y);
             column = y + 1;
-            while (column <= Height.maxY(this.level) && this.level.isAirBlock(x, column, z)) {
+            while (column <= ceiling && this.level.isAirBlock(x, column, z)) {
                 column++;
             }
             y = column;
@@ -70,8 +72,9 @@ public class GroundPathNavigation extends PathNavigation {
         if (!RandomPos.isSolid(this.level, x, y, z)) {
             return new int[] { x, y, z };
         }
+        int ceiling = Height.scanCeiling(this.level, y);
         int column = y + 1;
-        while (column <= Height.maxY(this.level) && RandomPos.isSolid(this.level, x, column, z)) {
+        while (column <= ceiling && RandomPos.isSolid(this.level, x, column, z)) {
             column++;
         }
         return new int[] { x, column, z };

@@ -114,7 +114,7 @@ public class BlockSmallDripleaf extends Block implements IGrowable, IShearable, 
 
     @Override
     public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-        return y + 1 < world.getHeight() && super.canPlaceBlockAt(world, x, y, z)
+        return y + 1 <= com.futureold.compat.Height.maxY(world) && super.canPlaceBlockAt(world, x, y, z)
             && world.getBlock(x, y + 1, z)
                 .isReplaceable(world, x, y + 1, z)
             && ground(world, x, y, z);

@@ -190,7 +190,7 @@ public class BlockPropagule extends Block implements IGrowable, BakedModels.Hold
     public boolean func_149851_a(World world, int x, int y, int z, boolean client) {
         int meta = world.getBlockMetadata(x, y, z);
         // A standing one: the shortest tree (2 logs) must fit under the top of the world
-        return hanging(meta) ? age(meta) < MAX_AGE : y + 2 < world.getHeight();
+        return hanging(meta) ? age(meta) < MAX_AGE : y + 2 <= com.futureold.compat.Height.maxY(world);
     }
 
     @Override

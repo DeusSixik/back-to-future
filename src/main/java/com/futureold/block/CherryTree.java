@@ -53,7 +53,7 @@ final class CherryTree extends ModTree {
 
     private boolean place(Pos origin) {
         int treeHeight = 7 + this.random.nextInt(2);
-        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > this.world.getHeight()) {
+        if (origin.y < Height.minY(this.world) + 1 || origin.y + treeHeight + 1 > Height.maxY(this.world) + 1) {
             return false;
         }
         // TwoLayersFeatureSize with its default limit (1)

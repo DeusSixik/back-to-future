@@ -65,7 +65,8 @@ public class WalkNodeEvaluator extends NodeEvaluator {
             startY = MathHelper.floor_double(this.mob.posY + 0.5D);
         } else {
             int y = MathHelper.floor_double(this.mob.posY + 1.0D);
-            while (y > Height.minY(this.world)) {
+            int floor = Height.scanFloor(this.world, y);
+            while (y > floor) {
                 startY = y;
                 y--;
                 if (!this.world.isAirBlock(x, y, z) && !PathTypes.pathfindableOnLand(this.world, x, y, z)) {
@@ -329,7 +330,8 @@ public class WalkNodeEvaluator extends NodeEvaluator {
 
     private Node tryFindFirstNonWaterBelow(int x, int y, int z, Node best) {
         y--;
-        while (y > Height.minY(this.world)) {
+        int floor = Height.scanFloor(this.world, y);
+        while (y > floor) {
             PathType pathTypeLocal = getCachedPathType(x, y, z);
             if (pathTypeLocal != PathType.WATER) {
                 return best;
@@ -343,7 +345,7 @@ public class WalkNodeEvaluator extends NodeEvaluator {
     private Node tryFindFirstGroundNodeBelow(int x, int y, int z) {
         int maxFall = this.owner.ai()
             .getMaxFallDistance();
-        for (int currentY = y - 1; currentY >= Height.minY(this.world); currentY--) {
+        for (int currentY = y - 1, floor = Height.scanFloor(this.world, y); currentY >= floor; currentY--) {
             if (y - currentY > maxFall) {
                 return getBlockedNode(x, currentY, z);
             }

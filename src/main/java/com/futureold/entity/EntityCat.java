@@ -928,7 +928,8 @@ public class EntityCat extends EntityModTamable {
             return false;
         }
         int by = y;
-        while (by > Height.minY(world)) {
+        int floor = Height.scanFloor(world, y);
+        while (by > floor) {
             by--;
             Block b = world.getBlock(x, by, z);
             if (b.getMaterial()

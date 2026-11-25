@@ -1783,7 +1783,7 @@ public class EntityModBoat extends Entity
     public int getBrightnessForRender(float partial) {
         int x = MathHelper.floor_double(this.posX);
         int z = MathHelper.floor_double(this.posZ);
-        if (!this.worldObj.blockExists(x, 0, z)) {
+        if (!this.worldObj.blockExists(x, MathHelper.floor_double(this.boundingBox.maxY), z)) {
             return 0;
         }
         return this.worldObj.getLightBrightnessForSkyBlocks(x, MathHelper.floor_double(this.boundingBox.maxY), z, 0);
@@ -1793,7 +1793,7 @@ public class EntityModBoat extends Entity
     public float getBrightness(float partial) {
         int x = MathHelper.floor_double(this.posX);
         int z = MathHelper.floor_double(this.posZ);
-        if (!this.worldObj.blockExists(x, 0, z)) {
+        if (!this.worldObj.blockExists(x, MathHelper.floor_double(this.boundingBox.maxY), z)) {
             return 0.0F;
         }
         return this.worldObj.getLightBrightness(x, MathHelper.floor_double(this.boundingBox.maxY), z);

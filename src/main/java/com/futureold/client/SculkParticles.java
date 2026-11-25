@@ -315,7 +315,7 @@ final class SculkParticles {
         public int getBrightnessForRender(float partial) {
             int x = net.minecraft.util.MathHelper.floor_double(this.posX);
             int z = net.minecraft.util.MathHelper.floor_double(this.posZ);
-            if (!this.worldObj.blockExists(x, 0, z)) {
+            if (!this.worldObj.blockExists(x, net.minecraft.util.MathHelper.floor_double(this.posY), z)) {
                 return 0;
             }
             return this.worldObj.getLightBrightnessForSkyBlocks(

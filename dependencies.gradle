@@ -7,7 +7,7 @@ dependencies {
     compileOnly(files("libs/waterlogging-1.0.0-api.jar"))
 
     // ExtendedHeight (soft dependency): worlds below 0 and above 255; its API only, all calls in compat/Height
-    compileOnly(files("libs/extendedheight-1.0.1-api.jar"))
+    compileOnly(files("libs/extendedheight-1.0.2-api.jar"))
 
     compileOnly(files("libs/modernposes-1.3.3-api.jar"))
 
