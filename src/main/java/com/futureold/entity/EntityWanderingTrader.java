@@ -32,8 +32,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * when the sky is dark and milk when it is bright; trading, fleeing zombies 8, evokers 12, vindicators and vexes 8,
  * pillagers 15, zoglins 10 - 26.3's illusioner the mod lacks -, panic, its wander target, its home, strolls, looking
  * at players), its trades (2 of buying, 2 uncommon, 5 common: trade/Trades) made on first use and never restocked, the
- * experience orbs of a trade (no levels, no progress bar), its despawn delay (only the spawner's: entity/
- * WanderingTraderSpawner; not while trading), its sounds; it drops what it drinks only from its hand (8.5%, Mob's).
+ * experience orbs of a trade (no levels, no progress bar), its despawn delay (not while trading), its sounds; it drops
+ * what it drinks only from its hand (8.5%, Mob's). It is available from its spawn egg; automatic spawning is disabled.
  * Drawn as a villager (client/RenderVillager26 of its texture).
  */
 public class EntityWanderingTrader extends EntityAgeable implements AiMob, Merchant, INpc {

@@ -243,11 +243,6 @@ public class FutureOld {
         com.futureold.entity.EntityBoatSeat.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.PassengerClick());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModBoat.RiderSync());
-        com.futureold.entity.WanderingTraderSpawner traders = new com.futureold.entity.WanderingTraderSpawner();
-        MinecraftForge.EVENT_BUS.register(traders);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(traders);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.DragonFight.Ticker());

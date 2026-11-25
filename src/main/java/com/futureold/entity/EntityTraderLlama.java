@@ -17,8 +17,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * and is gone after 47999 ticks ("DespawnDelay"; leashed to its trader, one less than the trader's) unless it is tamed,
  * leashed to something else, ridden by a player, age locked or persistent; a player cannot get on it while its trader
  * holds it. Its babies are trader llamas that stay. Its finalizeSpawn's group data without babies is replaced by
- * Llama's (one in 20 a baby after the first), so a group of them is as llamas'; spawned by the trader's spawner it is
- * an adult (entity/WanderingTraderSpawner).
+ * Llama's (one in 20 a baby after the first); a manually spawned trader llama is an adult.
  */
 public class EntityTraderLlama extends EntityLlama {
 
