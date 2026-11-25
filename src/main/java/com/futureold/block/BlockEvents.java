@@ -230,4 +230,55 @@ public final class BlockEvents {
         }
     }
 
+    /**
+     * 26.3's shovel (BlockTransformers.SHOVEL): a block of turns_into_dirt_path with air over it, clicked on any face
+     * but its bottom, becomes a dirt path (grass, dirt, coarse dirt and podzol, mycelium, rooted dirt).
+     */
+    @SubscribeEvent
+    public void onFlatten(PlayerInteractEvent event) {
+        EntityPlayer player = event.entityPlayer;
+        ItemStack held = player.getCurrentEquippedItem();
+        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || event.face == 0 || held == null
+            || !(held.getItem() instanceof net.minecraft.item.ItemSpade || held.getItem()
+                .getToolClasses(held)
+                .contains("shovel"))) {
+            return;
+        }
+        World world = event.world;
+        int x = event.x;
+        int y = event.y;
+        int z = event.z;
+        if (!turnsIntoDirtPath(world, x, y, z) || !world.isAirBlock(x, y + 1, z)) {
+            return;
+        }
+        Block path = ModBlocks.get("dirt_path");
+        if (path == null) {
+            return;
+        }
+        event.setCanceled(true);
+        player.swingItem();
+        if (world.isRemote) {
+            FutureOld.proxy.sendClick(event);
+            return;
+        }
+        world.setBlock(x, y, z, path, ModBlocks.metaOf("dirt_path"), 3);
+        world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":item.shovel.flatten", 1.0F, 1.0F);
+        Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 11, player);
+        if (!player.capabilities.isCreativeMode) {
+            held.damageItem(1, player);
+        }
+    }
+
+    /** The tag turns_into_dirt_path: 1.7.10's dirt holds coarse dirt (meta 1) and podzol (2). */
+    private static boolean turnsIntoDirtPath(World world, int x, int y, int z) {
+        Block b = world.getBlock(x, y, z);
+        if (b == net.minecraft.init.Blocks.grass || b == net.minecraft.init.Blocks.mycelium) {
+            return true;
+        }
+        if (b == net.minecraft.init.Blocks.dirt) {
+            return world.getBlockMetadata(x, y, z) <= 2;
+        }
+        return "rooted_dirt".equals(ModBlocks.idAt(world, x, y, z));
+    }
+
 }

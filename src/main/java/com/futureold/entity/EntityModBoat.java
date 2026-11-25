@@ -592,7 +592,7 @@ public class EntityModBoat extends Entity
         ItemStack held = player.getCurrentEquippedItem();
         if (held != null && held.getItem() == Items.lead && !(holder instanceof EntityPlayer)) {
             // canHaveALeashAttachedTo: within its snap distance
-            if (!this.worldObj.isRemote && Leashes.leashDistanceTo(this, player) <= leashSnapDistance()) {
+            if (!this.worldObj.isRemote && Leashes.leashDistanceTo(this, player) <= leashSnapDistanceTo(player)) {
                 if (holder != null) {
                     dropLeash(true);
                 }
@@ -1572,7 +1572,15 @@ public class EntityModBoat extends Entity
 
     @Override
     public double leashSnapDistance() {
-        return 12.0D;
+        return leashSnapDistanceTo(leashHolder());
+    }
+
+    /**
+     * 12, as 26.3's; not 26.3's: held by a happy ghast, the ghast's own (16), as its lead reaches that far from the
+     * player it follows, so a boat may be tied to it at that distance (entity/Leashes).
+     */
+    public double leashSnapDistanceTo(Entity holder) {
+        return holder instanceof EntityHappyGhast ? ((EntityHappyGhast) holder).leashSnapDistance() : 12.0D;
     }
 
     /** onElasticLeashPull: checkFallDistanceAccumulation (a boat keeps no fall). */

@@ -122,7 +122,7 @@ public final class Leashes {
             }
             // AbstractBoat is Leashable: the player's boats as well
             for (EntityModBoat boat : leashedBoats(target, player)) {
-                if (leashDistanceTo(boat, target) <= boat.leashSnapDistance()) {
+                if (leashDistanceTo(boat, target) <= boat.leashSnapDistanceTo(target)) {
                     boat.setLeashHolder(target);
                     anyLeashed = true;
                 }
@@ -130,6 +130,34 @@ public final class Leashes {
             if (anyLeashed) {
                 Vibrations.emit(target.worldObj, target.posX, target.posY, target.posZ, 4, player);
                 target.playSound(FutureOld.MOD_ID + ":item.lead.tied", 1.0F, 1.0F);
+                event.setCanceled(true);
+                return;
+            }
+        }
+        // Not 26.3's: the other way round, a happy ghast the player leads tied to the boat clicked, the player's lead
+        // passing to the boat (the nearest within the boat's snap distance to it)
+        if (!target.worldObj.isRemote && player.isSneaking() && target instanceof EntityModBoat
+            && !(((EntityModBoat) target).leashHolder() instanceof EntityPlayer)) {
+            EntityModBoat boat = (EntityModBoat) target;
+            EntityLiving ghast = null;
+            double best = Double.MAX_VALUE;
+            for (EntityLiving mob : leashableInArea(boat,
+                l -> l.getLeashedToEntity() == player && supportQuadLeashAsHolder(l) && l.isEntityAlive()
+                    && !l.isChild())) {
+                double d = leashDistanceTo(boat, mob);
+                if (d <= boat.leashSnapDistanceTo(mob) && d < best && boat.leashHolder() != mob) {
+                    best = d;
+                    ghast = mob;
+                }
+            }
+            if (ghast != null) {
+                if (boat.leashHolder() != null) {
+                    boat.dropLeash(true);
+                }
+                ghast.clearLeashed(true, false);
+                boat.setLeashHolder(ghast);
+                Vibrations.emit(boat.worldObj, boat.posX, boat.posY, boat.posZ, 4, player);
+                boat.playSound(FutureOld.MOD_ID + ":item.lead.tied", 1.0F, 1.0F);
                 event.setCanceled(true);
                 return;
             }

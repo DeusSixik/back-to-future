@@ -47,6 +47,7 @@
     "early.MixinEntityZombie",
     "early.AccessorEntityAnimal",
     "early.MixinEntitySquid",
+    "early.MixinEntityBat",
     "early.MixinEntityEgg",
     "early.MixinEntityEnderPearl",
     "early.MixinItemEnderPearl",
@@ -165,7 +166,9 @@
     "early.client.MixinRenderItem",
     "early.client.MixinInventoryEffectRenderer",
     "early.client.AccessorInventoryEffectRenderer",
-    "early.client.MixinBlockLiquid"
+    "early.client.MixinBlockLiquid",
+    "early.client.MixinItemBlockSnow",
+    "early.client.MixinBlockFarmland"
   ],
   "server": []
 }

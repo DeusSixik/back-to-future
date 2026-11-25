@@ -752,6 +752,9 @@ public class ClientProxy extends CommonProxy {
         RenderSquid squid = new RenderSquid();
         RenderingRegistry.registerEntityRenderingHandler(net.minecraft.entity.passive.EntitySquid.class, squid);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityGlowSquid.class, squid);
+        // 1.7.10's bat with 26.3's model, keyframes and texture (MixinEntityBat)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityBat.class, new RenderBat26());
         // 1.7.10's chicken with 26.3's variants and models, its egg of the variant's sprite (entity/Chickens)
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityChicken.class, new RenderChicken());

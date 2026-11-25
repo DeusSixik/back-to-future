@@ -327,9 +327,18 @@ public final class LeashRender {
         float dy = (float) (end[1] - sy);
         float dz = (float) (end[2] - sz);
         float h = dx * dx + dz * dz;
-        float offsetFactor = h > 0.0F ? (float) (1.0D / Math.sqrt(h)) * 0.05F / 2.0F : 0.0F;
-        float dxOff = dz * offsetFactor;
-        float dzOff = dx * offsetFactor;
+        // The ribbon's width lies across the rope's horizontal run (26.3's invSqrt of it, NaN for none): a vertical
+        // rope, as between fences one over another, is laid along z instead of having no width
+        float dxOff;
+        float dzOff;
+        if (h > 1.0E-6F) {
+            float offsetFactor = (float) (1.0D / Math.sqrt(h)) * 0.05F / 2.0F;
+            dxOff = dz * offsetFactor;
+            dzOff = dx * offsetFactor;
+        } else {
+            dxOff = 0.0F;
+            dzOff = 0.025F;
+        }
         GL11.glPushMatrix();
         GL11.glTranslated(vx, vy, vz);
         GL11.glDisable(GL11.GL_TEXTURE_2D);

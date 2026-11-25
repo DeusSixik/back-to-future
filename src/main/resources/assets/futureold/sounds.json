@@ -8346,6 +8346,15 @@
    }
   ]
  },
+ "item.shovel.flatten": {
+  "category": "player",
+  "sounds": [
+   "item/shovel/flatten1",
+   "item/shovel/flatten2",
+   "item/shovel/flatten3",
+   "item/shovel/flatten4"
+  ]
+ },
  "item.axe.wax_off": {
   "category": "player",
   "sounds": [
