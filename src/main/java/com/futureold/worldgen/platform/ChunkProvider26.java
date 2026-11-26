@@ -1,0 +1,162 @@
+package com.futureold.worldgen.platform;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.util.IProgressUpdate;
+import net.minecraft.world.ChunkPosition;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.IChunkProvider;
+
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.chunk.ChunkAccess;
+
+import io.github.extendedheight.api.ExtendedHeight;
+import io.github.extendedheight.api.gen.ColumnContext;
+import io.github.extendedheight.api.gen.IParallelTerrain;
+import io.github.extendedheight.api.gen.ParallelTerrain;
+import io.github.extendedheight.api.gen.SectionContext;
+import io.github.extendedheight.api.gen.SectionWriter;
+
+/**
+ * The chunk generator of the world type "Default (26.3)" ({@link WorldType26}): 26.3's chunk ({@link Terrain26}) in
+ * ExtendedHeight's worker threads (its fast API, {@link IParallelTerrain}), written into 1.7.10's sections as the mod's
+ * blocks ({@link LegacyStates}). Loaded only with ExtendedHeight.
+ * <p>
+ * 26.3 makes a chunk whole (its noise is sampled for the column); the library asks for a column and then its sections,
+ * in one thread: the column's chunk is kept from {@link #generateColumn} until its last section is written (made again
+ * if a section comes alone, the same chunk: it is a function of the seed and position).
+ */
+public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
+
+    private final World world;
+    private final Terrain26 terrain;
+    private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
+
+    public ChunkProvider26(World world) {
+        this.world = world;
+        this.terrain = new Terrain26(world.getSeed());
+    }
+
+    private static long key(int cx, int cz) {
+        return (long) cx << 32 | cz & 0xFFFFFFFFL;
+    }
+
+    // ---- IParallelTerrain (worker threads) ----
+
+    @Override
+    public void generateColumn(ColumnContext ctx) {
+        ChunkAccess chunk = terrain.buildTerrain(ctx.cx(), ctx.cz());
+        int top = chunk.getHighestFilledSectionIndex();
+        if (top < 0) {
+            ctx.setSectionRange(1, 0);
+        } else {
+            ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
+            columns.put(key(ctx.cx(), ctx.cz()), chunk);
+        }
+        // the biomes are the biome stage's (26.3's biome source); until then the column is plains
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                ctx.setBiome(x, z, BiomeGenBase.plains);
+            }
+        }
+    }
+
+    @Override
+    public void generateSection(SectionContext ctx) {
+        long key = key(ctx.cx(), ctx.cz());
+        ChunkAccess chunk = columns.get(key);
+        if (chunk == null) {
+            chunk = terrain.buildTerrain(ctx.cx(), ctx.cz());
+        }
+        int index = chunk.getSectionIndexFromSectionY(ctx.sy());
+        if (index == chunk.getHighestFilledSectionIndex()) {
+            columns.remove(key);
+        }
+        if (index < 0 || index >= chunk.getSectionsCount()) {
+            return;
+        }
+        BlockState[] section = chunk.section(index);
+        if (section == null) {
+            return;
+        }
+        SectionWriter w = ctx.writer();
+        for (int i = 0; i < 4096; i++) {
+            BlockState s = section[i];
+            if (s != null && !s.isAir()) {
+                LegacyStates.Legacy l = s.legacy();
+                if (l != LegacyStates.AIR) {
+                    w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
+                }
+            }
+        }
+    }
+
+    // ---- IChunkProvider (main thread) ----
+
+    @Override
+    public Chunk provideChunk(int cx, int cz) {
+        return ParallelTerrain.provideChunk(world, this, cx, cz);
+    }
+
+    @Override
+    public Chunk loadChunk(int cx, int cz) {
+        return provideChunk(cx, cz);
+    }
+
+    @Override
+    public boolean chunkExists(int cx, int cz) {
+        return true;
+    }
+
+    /** The features of 26.3 are the decoration stage's. */
+    @Override
+    public void populate(IChunkProvider provider, int cx, int cz) {}
+
+    @Override
+    public boolean saveChunks(boolean all, IProgressUpdate progress) {
+        return true;
+    }
+
+    @Override
+    public boolean unloadQueuedChunks() {
+        return false;
+    }
+
+    @Override
+    public boolean canSave() {
+        return true;
+    }
+
+    @Override
+    public String makeString() {
+        return "Default (26.3)";
+    }
+
+    @Override
+    @SuppressWarnings("rawtypes")
+    public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
+        return ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
+    }
+
+    /** Structures are not ported yet. */
+    @Override
+    public ChunkPosition func_147416_a(World world, String name, int x, int y, int z) {
+        return null;
+    }
+
+    @Override
+    public int getLoadedChunkCount() {
+        return 0;
+    }
+
+    @Override
+    public void recreateStructures(int cx, int cz) {}
+
+    @Override
+    public void saveExtraData() {}
+}

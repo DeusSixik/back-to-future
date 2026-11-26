@@ -13,6 +13,7 @@ options.chunkFade=Chunk Fade Time
 options.chunkFade.none=Chunk Fade: None
 options.chunkFade.seconds=Chunk Fade: %s second(s)
 options.chunkFade.tooltip=How long in seconds chunks should fade in when they're first rendered, if at all.
+generator.default_26_3=Default (26.3)
 futureold.container.more=item.container.more_items
 futureold.bundle.empty=Empty
 futureold.bundle.empty.description=Can hold a mixed stack of items

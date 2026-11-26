@@ -1,0 +1,32 @@
+package com.futureold.worldgen;
+
+import com.futureold.worldgen.world.level.ChunkPos;
+
+/**
+ * Shim of 26.3's {@code SharedConstants}: the debug switches of world generation, all off as in a released game (26.3
+ * turns them on with -DMC_DEBUG_...; the mod does not).
+ */
+public final class SharedConstants {
+
+    public static final boolean DEBUG_ORE_VEINS = false;
+    public static final boolean DEBUG_AQUIFERS = false;
+    public static boolean debugGenerateSquareTerrainWithoutNoise = false;
+    public static final boolean DEBUG_ONLY_GENERATE_HALF_THE_WORLD = false;
+    public static final boolean DEBUG_DISABLE_FLUID_GENERATION = false;
+    public static final boolean DEBUG_DISABLE_AQUIFERS = false;
+    public static final boolean DEBUG_DISABLE_SURFACE = false;
+    public static final boolean DEBUG_DISABLE_CARVERS = false;
+    public static final boolean DEBUG_DISABLE_STRUCTURES = false;
+    public static final boolean DEBUG_DISABLE_FEATURES = false;
+    public static final boolean DEBUG_DISABLE_ORE_VEINS = false;
+    public static final boolean DEBUG_DISABLE_BLENDING = false;
+    public static final boolean DEBUG_DISABLE_BELOW_ZERO_RETROGENERATION = false;
+    public static final boolean DEBUG_ENABLE_FARLANDS = false;
+    public static final boolean IS_RUNNING_IN_IDE = false;
+
+    private SharedConstants() {}
+
+    public static boolean debugVoidTerrain(final ChunkPos pos) {
+        return false;
+    }
+}

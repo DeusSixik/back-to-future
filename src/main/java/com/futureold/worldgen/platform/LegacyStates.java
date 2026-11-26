@@ -1,0 +1,163 @@
+package com.futureold.worldgen.platform;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.init.Blocks;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/**
+ * What a 26.3 block state is in the game: a block and meta of 1.7.10. The table is the mod's own: debug_stick.json
+ * (vanilla blocks by 26.3's DataFixer table, and the mod's blocks that keep a state in meta: each meta with its 26.3 id
+ * and properties) and blocks.json (the mod's other blocks: their 26.3 ids by meta). Of the rows with the state's id,
+ * the one whose properties all agree with the state's and that has most of them wins (the lowest meta of equals); a
+ * still liquid before a flowing one. A state the mod has not is air, written to the log once.
+ */
+public final class LegacyStates {
+
+    private static final Logger LOG = LogManager.getLogger("futureold-worldgen");
+    private static final Map<String, List<Row>> ROWS = load();
+    private static final Set<String> WARNED = new HashSet<>();
+    public static final Legacy AIR = new Legacy(Blocks.air, 0);
+
+    private LegacyStates() {}
+
+    /** A block and meta of 1.7.10. */
+    public static final class Legacy {
+
+        public final net.minecraft.block.Block block;
+        public final int meta;
+
+        Legacy(net.minecraft.block.Block block, int meta) {
+            this.block = block;
+            this.meta = meta;
+        }
+
+        @Override
+        public String toString() {
+            return net.minecraft.block.Block.blockRegistry.getNameForObject(block) + ":" + meta;
+        }
+    }
+
+    private static final class Row {
+
+        final String registryName;
+        final int meta;
+        final Map<String, String> properties;
+
+        Row(String registryName, int meta, Map<String, String> properties) {
+            this.registryName = registryName;
+            this.meta = meta;
+            this.properties = properties;
+        }
+    }
+
+    public static Legacy resolve(BlockState state) {
+        String id = state.getBlock().id().toString();
+        List<Row> rows = ROWS.get(id);
+        Row best = null;
+        int bestScore = -1;
+        if (rows != null) {
+            for (Row r : rows) {
+                int score = 0;
+                boolean agrees = true;
+                for (Map.Entry<String, String> p : r.properties.entrySet()) {
+                    String v = state.properties().get(p.getKey());
+                    if (v == null) {
+                        continue;
+                    }
+                    if (!v.equals(p.getValue())) {
+                        agrees = false;
+                        break;
+                    }
+                    score++;
+                }
+                // a still liquid (minecraft:water) before a flowing one (minecraft:flowing_water)
+                if (agrees && !r.registryName.startsWith("minecraft:flowing_")) {
+                    score += 1000;
+                }
+                if (agrees && (score > bestScore || score == bestScore && r.meta < best.meta)) {
+                    best = r;
+                    bestScore = score;
+                }
+            }
+        }
+        net.minecraft.block.Block block = best == null ? null
+            : (net.minecraft.block.Block) net.minecraft.block.Block.blockRegistry.getObject(best.registryName);
+        if (block == null || block == Blocks.air && !state.isAir()) {
+            synchronized (WARNED) {
+                if (WARNED.add(id)) {
+                    LOG.warn("26.3 block {} is not in the mod: generated as air", state);
+                }
+            }
+            return AIR;
+        }
+        return new Legacy(block, best.meta);
+    }
+
+    private static Map<String, List<Row>> load() {
+        Map<String, List<Row>> rows = new HashMap<>();
+        JsonObject debug = json("/assets/futureold/debug_stick.json").getAsJsonObject();
+        JsonArray layouts = debug.getAsJsonArray("layouts");
+        for (Map.Entry<String, JsonElement> e : debug.getAsJsonObject("blocks").entrySet()) {
+            JsonArray block = e.getValue().getAsJsonArray();
+            JsonObject layout = layouts.get(block.get(0).getAsInt()).getAsJsonObject();
+            JsonArray names = block.get(1).getAsJsonArray();
+            JsonArray slots = layout.getAsJsonArray("slots");
+            for (JsonElement rowJson : layout.getAsJsonArray("rows")) {
+                JsonArray row = rowJson.getAsJsonArray();
+                int meta = row.get(0).getAsInt();
+                int slot = row.get(1).getAsInt();
+                JsonArray props = slots.get(slot).getAsJsonArray();
+                Map<String, String> p = new HashMap<>();
+                for (int i = 0; i < props.size(); i++) {
+                    JsonArray prop = props.get(i).getAsJsonArray();
+                    p.put(prop.get(0).getAsString(), prop.get(1).getAsJsonArray().get(row.get(2 + i).getAsInt()).getAsString());
+                }
+                add(rows, "minecraft:" + names.get(slot).getAsString(), new Row(e.getKey(), meta, p));
+            }
+        }
+        for (JsonElement b : json("/assets/futureold/blocks.json").getAsJsonObject().getAsJsonArray("blocks")) {
+            JsonObject block = b.getAsJsonObject();
+            String registry = "futureold:" + block.get("name").getAsString();
+            if (debug.getAsJsonObject("blocks").has(registry)) {
+                continue;
+            }
+            for (JsonElement v : block.getAsJsonArray("variants")) {
+                JsonObject variant = v.getAsJsonObject();
+                add(rows, "minecraft:" + variant.get("id").getAsString(),
+                    new Row(registry, variant.get("meta").getAsInt(), new HashMap<>()));
+            }
+        }
+        return rows;
+    }
+
+    private static void add(Map<String, List<Row>> rows, String id, Row row) {
+        rows.computeIfAbsent(id, k -> new ArrayList<>()).add(row);
+    }
+
+    private static JsonElement json(String path) {
+        try (InputStream in = LegacyStates.class.getResourceAsStream(path);
+            Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            return new JsonParser().parse(reader);
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("Cannot read " + path, e);
+        }
+    }
+}

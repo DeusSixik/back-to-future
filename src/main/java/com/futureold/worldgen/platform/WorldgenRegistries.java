@@ -1,0 +1,64 @@
+package com.futureold.worldgen.platform;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
+
+import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
+import com.futureold.worldgen.core.registries.Registries;
+import com.futureold.worldgen.resources.ResourceKey;
+import com.futureold.worldgen.world.level.biome.Biome;
+import com.futureold.worldgen.world.level.biome.MultiNoiseBiomeSourceParameterList;
+import com.futureold.worldgen.world.level.levelgen.NoiseGeneratorSettings;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunctions;
+import com.futureold.worldgen.world.level.levelgen.material.condition.MaterialCondition;
+import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
+import com.futureold.worldgen.world.level.levelgen.synth.NormalNoise;
+
+/**
+ * The registries of 26.3's world generation, by key: the data ones (read from 26.3's data files with the codecs of
+ * 26.3's {@code RegistryDataLoader.WORLDGEN_REGISTRIES}) and the built-in ones ({@link BuiltInRegistries}). The same
+ * for every world: the data does not change while the game runs.
+ */
+public final class WorldgenRegistries {
+
+    private static final Map<ResourceKey<?>, Supplier<Registry<?>>> FACTORIES = new ConcurrentHashMap<>();
+    private static final Map<ResourceKey<?>, Registry<?>> REGISTRIES = new ConcurrentHashMap<>();
+
+    static {
+        BuiltInRegistries.bootstrap();
+        // RegistryDataLoader.WORLDGEN_REGISTRIES (the ones the port reads so far)
+        FACTORIES.put(Registries.NOISE_SETTINGS, () -> Registry.data(Registries.NOISE_SETTINGS, NoiseGeneratorSettings.DIRECT_CODEC));
+        FACTORIES.put(Registries.NOISE, () -> Registry.data(Registries.NOISE, NormalNoise.DIRECT_CODEC));
+        FACTORIES.put(Registries.DENSITY_FUNCTION, () -> Registry.data(Registries.DENSITY_FUNCTION, DensityFunctions.DIRECT_CODEC));
+        FACTORIES.put(Registries.MATERIAL_RULE, () -> Registry.data(Registries.MATERIAL_RULE, MaterialRule.DIRECT_CODEC));
+        FACTORIES.put(Registries.MATERIAL_CONDITION, () -> Registry.data(Registries.MATERIAL_CONDITION, MaterialCondition.DIRECT_CODEC));
+        FACTORIES.put(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST,
+            () -> Registry.data(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST, MultiNoiseBiomeSourceParameterList.DIRECT_CODEC));
+        // built in
+        FACTORIES.put(Registries.BLOCK, () -> BuiltInRegistries.BLOCK);
+        FACTORIES.put(Registries.BIOME, () -> Registry.data(Registries.BIOME, Biome.DIRECT_CODEC));
+    }
+
+    private WorldgenRegistries() {}
+
+    @SuppressWarnings("unchecked")
+    public static <T> Registry<T> registry(ResourceKey<? extends Registry<T>> key) {
+        Registry<?> r = REGISTRIES.get(key);
+        if (r == null) {
+            synchronized (REGISTRIES) {
+                r = REGISTRIES.get(key);
+                if (r == null) {
+                    Supplier<Registry<?>> f = FACTORIES.get(key);
+                    if (f == null) {
+                        throw new IllegalStateException("No registry " + key + " in the port (platform/WorldgenRegistries)");
+                    }
+                    r = f.get();
+                    REGISTRIES.put(key, r);
+                }
+            }
+        }
+        return (Registry<T>) r;
+    }
+}

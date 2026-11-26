@@ -39,7 +39,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight;required-after:modernposes@[1.3.3,)")
+    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -237,6 +237,9 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Pois.Events());
         if (com.futureold.compat.Height.LOADED) {
             MinecraftForge.EVENT_BUS.register(new com.futureold.compat.HeightEvents());
+            // the world type with 26.3's generator: its height needs ExtendedHeight
+            com.futureold.worldgen.platform.WorldType26.register();
+            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
         }
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());

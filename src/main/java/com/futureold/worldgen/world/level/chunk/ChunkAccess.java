@@ -1,0 +1,195 @@
+package com.futureold.worldgen.world.level.chunk;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+import com.futureold.worldgen.annotations.Nullable;
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Holder;
+import com.futureold.worldgen.core.QuartPos;
+import com.futureold.worldgen.core.SectionPos;
+import com.futureold.worldgen.util.Mth;
+import com.futureold.worldgen.world.level.biome.Biome;
+import com.futureold.worldgen.world.level.biome.BiomeResolver;
+import com.futureold.worldgen.world.level.ChunkPos;
+import com.futureold.worldgen.world.level.LevelHeightAccessor;
+import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.levelgen.Heightmap;
+
+/**
+ * Shim of 26.3's {@code ChunkAccess} for generation: a column of 16×16 block states over the world's height (one
+ * array per section, made at the first non-air block), its heightmaps, and the positions 26.3 marks for post
+ * processing (fluids to wake). The heightmap methods are 26.3's.
+ */
+public class ChunkAccess implements LevelHeightAccessor {
+
+    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
+
+    private final ChunkPos chunkPos;
+    private final int minY;
+    private final int height;
+    private final BlockState[][] sections;
+    private final Map<Heightmap.Types, Heightmap> heightmaps = new EnumMap<>(Heightmap.Types.class);
+    private final java.util.List<BlockPos> postProcessing = new java.util.ArrayList<>();
+
+    public ChunkAccess(ChunkPos chunkPos, int minY, int height) {
+        this.chunkPos = chunkPos;
+        this.minY = minY;
+        this.height = height;
+        this.sections = new BlockState[height >> 4][];
+    }
+
+    @Override
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public int getMinY() {
+        return minY;
+    }
+
+    public ChunkPos getPos() {
+        return chunkPos;
+    }
+
+    public LevelHeightAccessor getHeightAccessorForGeneration() {
+        return this;
+    }
+
+    public boolean isUpgrading() {
+        return false;
+    }
+
+    public BlockState getBlockState(final BlockPos pos) {
+        return getBlockState(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    public BlockState getBlockState(int x, int y, int z) {
+        if (isOutsideBuildHeight(y)) {
+            return AIR;
+        }
+        BlockState[] section = sections[getSectionIndex(y)];
+        if (section == null) {
+            return AIR;
+        }
+        BlockState s = section[index(x, y, z)];
+        return s == null ? AIR : s;
+    }
+
+    public @Nullable BlockState setBlockState(final BlockPos pos, final BlockState state) {
+        return setBlockState(pos, state, 3);
+    }
+
+    /** As ProtoChunk's: the state at the position, and the heightmaps of generation updated. */
+    public @Nullable BlockState setBlockState(final BlockPos pos, final BlockState state, final int flags) {
+        int y = pos.getY();
+        if (isOutsideBuildHeight(y)) {
+            return AIR;
+        }
+        int si = getSectionIndex(y);
+        BlockState[] section = sections[si];
+        if (section == null) {
+            if (state.isAir()) {
+                return state;
+            }
+            section = sections[si] = new BlockState[4096];
+        }
+        int i = index(pos.getX(), y, pos.getZ());
+        BlockState old = section[i] == null ? AIR : section[i];
+        section[i] = state;
+        int x = pos.getX() & 15;
+        int z = pos.getZ() & 15;
+        for (Heightmap.Types type : new Heightmap.Types[] { Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG }) {
+            Heightmap h = heightmaps.get(type);
+            if (h != null) {
+                h.update(x, y, z, state);
+            }
+        }
+        return old;
+    }
+
+    /** A section's array (null: only air): x, y, z local, index (y << 8 | z << 4 | x). */
+    public @Nullable BlockState[] section(int sectionIndex) {
+        return sections[sectionIndex];
+    }
+
+    private static int index(int x, int y, int z) {
+        return (y & 15) << 8 | (z & 15) << 4 | (x & 15);
+    }
+
+    public int getHighestFilledSectionIndex() {
+        for (int i = sections.length - 1; i >= 0; i--) {
+            if (sections[i] != null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Deprecated
+    public int getHighestSectionPosition() {
+        int sectionIndex = this.getHighestFilledSectionIndex();
+        return sectionIndex == -1 ? this.getMinY() : SectionPos.sectionToBlockCoord(this.getSectionYFromSectionIndex(sectionIndex));
+    }
+
+    public Heightmap getOrCreateHeightmapUnprimed(final Heightmap.Types type) {
+        return this.heightmaps.computeIfAbsent(type, k -> new Heightmap(this, k));
+    }
+
+    public boolean hasPrimedHeightmap(final Heightmap.Types type) {
+        return this.heightmaps.get(type) != null;
+    }
+
+    public int getHeight(final Heightmap.Types type, final int x, final int z) {
+        Heightmap heightmap = this.heightmaps.get(type);
+        if (heightmap == null) {
+            Heightmap.primeHeightmaps(this, java.util.EnumSet.of(type));
+            heightmap = this.heightmaps.get(type);
+        }
+
+        return heightmap.getFirstAvailable(x & 15, z & 15) - 1;
+    }
+
+    // ---- biomes: 26.3's ChunkAccess and LevelChunkSection (4×4×4 quarts a section) ----
+
+    private Holder<Biome>[] biomes;
+
+    public Holder<Biome> getNoiseBiome(final int quartX, final int quartY, final int quartZ) {
+        int quartMinY = QuartPos.fromBlock(this.getMinY());
+        int quartMaxY = quartMinY + QuartPos.fromBlock(this.getHeight()) - 1;
+        int clampedQuartY = Mth.clamp(quartY, quartMinY, quartMaxY);
+        int sectionIndex = this.getSectionIndex(QuartPos.toBlock(clampedQuartY));
+        return this.biomes[sectionIndex << 6 | (quartX & 3) << 4 | (clampedQuartY & 3) << 2 | (quartZ & 3)];
+    }
+
+    @SuppressWarnings("unchecked")
+    public void fillBiomesFromNoise(final BiomeResolver biomeResolver) {
+        ChunkPos pos = this.getPos();
+        int quartMinX = QuartPos.fromBlock(pos.getMinBlockX());
+        int quartMinZ = QuartPos.fromBlock(pos.getMinBlockZ());
+        LevelHeightAccessor heightAccessor = this.getHeightAccessorForGeneration();
+        this.biomes = new Holder[sections.length << 6];
+
+        for (int sectionY = heightAccessor.getMinSectionY(); sectionY <= heightAccessor.getMaxSectionY(); sectionY++) {
+            int sectionIndex = this.getSectionIndexFromSectionY(sectionY);
+            int quartMinY = QuartPos.fromSection(sectionY);
+            for (int x = 0; x < 4; x++) {
+                for (int y = 0; y < 4; y++) {
+                    for (int z = 0; z < 4; z++) {
+                        this.biomes[sectionIndex << 6 | x << 4 | y << 2 | z] = biomeResolver.getNoiseBiome(quartMinX + x, quartMinY + y, quartMinZ + z);
+                    }
+                }
+            }
+        }
+    }
+
+    public void markPosForPostProcessing(final BlockPos blockPos) {
+        postProcessing.add(blockPos.immutable());
+    }
+
+    public java.util.List<BlockPos> postProcessing() {
+        return postProcessing;
+    }
+}

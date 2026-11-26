@@ -13,6 +13,7 @@ options.chunkFade=Проявление чанков
 options.chunkFade.none=Проявление чанков: Нет
 options.chunkFade.seconds=Проявление чанков: %s сек.
 options.chunkFade.tooltip=Длительность проявления чанков при их первой прогрузке.
+generator.default_26_3=По умолчанию (26.3)
 futureold.container.more=item.container.more_items
 futureold.bundle.empty=Пустой
 futureold.bundle.empty.description=Вмещает стопку разных предметов
