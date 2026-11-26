@@ -147,6 +147,12 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         if (provided % 500 == 0) {
             LOG.info("26.3 terrain: {} chunks made on the server thread (not ready from the workers), {} ms of {} ms since the first ({} ms a chunk)",
                 provided, provideNanos / 1000000, (now - firstNanos) / 1000000, String.format("%.1f", provideNanos / 1e6 / provided));
+            StringBuilder caller = new StringBuilder();
+            StackTraceElement[] st = Thread.currentThread().getStackTrace();
+            for (int i = 3; i < Math.min(st.length, 22); i++) {
+                caller.append(System.lineSeparator()).append("    at ").append(st[i]);
+            }
+            LOG.info("26.3 terrain: the last one was asked for by{}", caller);
         }
     }
 
