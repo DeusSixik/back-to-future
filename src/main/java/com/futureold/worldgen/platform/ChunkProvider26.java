@@ -50,7 +50,13 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     @Override
     public void generateColumn(ColumnContext ctx) {
+        boolean server = "Server thread".equals(Thread.currentThread().getName());
+        long t0 = System.nanoTime();
+        aheadOf(ctx.cx(), ctx.cz());
         ChunkAccess chunk = terrain.buildTerrain(ctx.cx(), ctx.cz());
+        if (server) {
+            timed(System.nanoTime() - t0);
+        }
         int top = chunk.getHighestFilledSectionIndex();
         if (top < 0) {
             ctx.setSectionRange(1, 0);
@@ -102,12 +108,15 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private static final int AHEAD = 6;
 
     /**
-     * 1.7.10 asks for chunks one by one on the server thread (a player joining asks for all in view at once), and
-     * ExtendedHeight then computes each there. The chunks around one asked for are handed to its worker threads first,
-     * so while the server thread waits for this one, they compute the next.
+     * ExtendedHeight's server asks for a chunk past this provider (ParallelTerrain.provideChunk in its own mixin): a
+     * chunk not ready in its pool is computed on the server thread, one by one (a player joining asks for all in view
+     * at once). So when this column is made on the server thread, the chunks around it not loaded yet are handed to the
+     * worker threads first: while the server thread makes this one, they make the next.
      */
-    @Override
-    public Chunk provideChunk(int cx, int cz) {
+    private void aheadOf(int cx, int cz) {
+        if (!"Server thread".equals(Thread.currentThread().getName())) {
+            return;
+        }
         IChunkProvider loaded = world.getChunkProvider();
         for (int dx = -AHEAD; dx <= AHEAD; dx++) {
             for (int dz = -AHEAD; dz <= AHEAD; dz++) {
@@ -116,10 +125,11 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 }
             }
         }
-        long t0 = System.nanoTime();
-        Chunk chunk = ParallelTerrain.provideChunk(world, this, cx, cz);
-        timed(System.nanoTime() - t0);
-        return chunk;
+    }
+
+    @Override
+    public Chunk provideChunk(int cx, int cz) {
+        return ParallelTerrain.provideChunk(world, this, cx, cz);
     }
 
     // ---- timing in the log: the server thread's time in this generator against the time gone by ----
@@ -127,7 +137,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger("futureold-worldgen");
     private long provided, provideNanos, firstNanos;
 
-    private void timed(long nanos) {
+    private synchronized void timed(long nanos) {
         long now = System.nanoTime();
         if (provided == 0) {
             firstNanos = now - nanos;
@@ -135,7 +145,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         provided++;
         provideNanos += nanos;
         if (provided % 500 == 0) {
-            LOG.info("26.3 terrain: {} chunks, server thread in the generator {} ms of {} ms since the first ({} ms a chunk)",
+            LOG.info("26.3 terrain: {} chunks made on the server thread (not ready from the workers), {} ms of {} ms since the first ({} ms a chunk)",
                 provided, provideNanos / 1000000, (now - firstNanos) / 1000000, String.format("%.1f", provideNanos / 1e6 / provided));
         }
     }
