@@ -98,8 +98,24 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     // ---- IChunkProvider (main thread) ----
 
+    /** How far around a chunk asked for now the worker threads are given the chunks not loaded yet. */
+    private static final int AHEAD = 6;
+
+    /**
+     * 1.7.10 asks for chunks one by one on the server thread (a player joining asks for all in view at once), and
+     * ExtendedHeight then computes each there. The chunks around one asked for are handed to its worker threads first,
+     * so while the server thread waits for this one, they compute the next.
+     */
     @Override
     public Chunk provideChunk(int cx, int cz) {
+        IChunkProvider loaded = world.getChunkProvider();
+        for (int dx = -AHEAD; dx <= AHEAD; dx++) {
+            for (int dz = -AHEAD; dz <= AHEAD; dz++) {
+                if ((dx != 0 || dz != 0) && !loaded.chunkExists(cx + dx, cz + dz)) {
+                    ParallelTerrain.prefetch(world, this, cx + dx, cz + dz);
+                }
+            }
+        }
         return ParallelTerrain.provideChunk(world, this, cx, cz);
     }
 
