@@ -116,7 +116,28 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 }
             }
         }
-        return ParallelTerrain.provideChunk(world, this, cx, cz);
+        long t0 = System.nanoTime();
+        Chunk chunk = ParallelTerrain.provideChunk(world, this, cx, cz);
+        timed(System.nanoTime() - t0);
+        return chunk;
+    }
+
+    // ---- timing in the log: the server thread's time in this generator against the time gone by ----
+
+    private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger("futureold-worldgen");
+    private long provided, provideNanos, firstNanos;
+
+    private void timed(long nanos) {
+        long now = System.nanoTime();
+        if (provided == 0) {
+            firstNanos = now - nanos;
+        }
+        provided++;
+        provideNanos += nanos;
+        if (provided % 500 == 0) {
+            LOG.info("26.3 terrain: {} chunks, server thread in the generator {} ms of {} ms since the first ({} ms a chunk)",
+                provided, provideNanos / 1000000, (now - firstNanos) / 1000000, String.format("%.1f", provideNanos / 1e6 / provided));
+        }
     }
 
     @Override
