@@ -5,6 +5,8 @@ import net.minecraft.world.WorldType;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import io.github.extendedheight.api.ExtendedHeight;
+import io.github.extendedheight.api.IVoidEffectsProvider;
+import io.github.extendedheight.api.VoidEffects;
 
 /**
  * The world type with 26.3's generator, as 26.3 names its default preset ("Default"), with the version it is from:
@@ -12,7 +14,7 @@ import io.github.extendedheight.api.ExtendedHeight;
  * (dimension_type overworld). Made only with ExtendedHeight ({@link #register}); the world creation screen shows it
  * first (mixins/early/client/MixinGuiCreateWorld).
  */
-public final class WorldType26 extends WorldType {
+public final class WorldType26 extends WorldType implements IVoidEffectsProvider {
 
     /** The level-type (server.properties); generate.py's WORLDGEN_TYPE. */
     public static final String NAME = "default_26_3";
@@ -34,6 +36,18 @@ public final class WorldType26 extends WorldType {
     @Override
     public IChunkProvider getChunkGenerator(World world, String options) {
         return new ChunkProvider26(world);
+    }
+
+    /**
+     * The bottom as 26.3's: the sky and fog darken over the last 32 blocks above the world's bottom and are black under
+     * it (26.3's clear colour scale 1/32 from min_y: ExtendedHeight's fog from minY), and the void's particles are only
+     * under the bedrock, below min_y (ExtendedHeight puts them below particleBaseY + 8), not in the deepslate.
+     */
+    private static final VoidEffects VOID = VoidEffects.of(true, MIN_Y - 8, 0.5F);
+
+    @Override
+    public VoidEffects getVoidEffects(World world) {
+        return VOID;
     }
 
     /** 26.3's overworld: attribute visual/cloud_height of dimension_type/overworld.json. */
