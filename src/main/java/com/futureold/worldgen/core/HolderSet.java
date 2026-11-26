@@ -44,13 +44,27 @@ public abstract class HolderSet<T> implements Iterable<Holder<T>> {
         return c.isEmpty() ? Optional.empty() : Optional.of(c.get(random.nextInt(c.size())));
     }
 
+    /** The entries by identity and by key, made on first use (contents do not change). */
+    private volatile java.util.Set<Object> lookup;
+
     public boolean contains(Holder<T> holder) {
-        for (Holder<T> h : contents()) {
-            if (h == holder || h.is(holder)) {
+        java.util.Set<Object> l = lookup;
+        if (l == null) {
+            l = new java.util.HashSet<>();
+            java.util.Set<Object> identity = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            for (Holder<T> h : contents()) {
+                identity.add(h);
+                h.unwrapKey().ifPresent(l::add);
+            }
+            l.add(identity);
+            lookup = l;
+        }
+        for (Object o : l) {
+            if (o instanceof java.util.Set && ((java.util.Set<?>) o).contains(holder)) {
                 return true;
             }
         }
-        return false;
+        return holder.unwrapKey().map(l::contains).orElse(false);
     }
 
     @Override

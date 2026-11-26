@@ -51,14 +51,31 @@ public class Block {
     }
 
     /** In the 26.3 block tag (its file, other tags in it resolved). */
+    /** This block's answers by tag (tags are interned: identity keys), copied on write. */
+    private volatile Map<TagKey<Block>, Boolean> inTags = new java.util.IdentityHashMap<>();
+
     public boolean isIn(TagKey<Block> tag) {
+        Boolean known = inTags.get(tag);
+        if (known != null) {
+            return known;
+        }
+        boolean in = tagMembers(tag).contains(this);
+        synchronized (this) {
+            Map<TagKey<Block>, Boolean> copy = new java.util.IdentityHashMap<>(inTags);
+            copy.put(tag, in);
+            inTags = copy;
+        }
+        return in;
+    }
+
+    private static Set<Block> tagMembers(TagKey<Block> tag) {
         return TAGS.computeIfAbsent(tag, t -> {
             Set<Block> set = new HashSet<>();
             for (Holder<Block> h : BuiltInRegistries.BLOCK.getOrCreateTag(t)) {
                 set.add(h.value());
             }
             return Collections.unmodifiableSet(set);
-        }).contains(this);
+        });
     }
 
     @Override

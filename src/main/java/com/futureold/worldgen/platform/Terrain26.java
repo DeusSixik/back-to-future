@@ -53,6 +53,11 @@ public final class Terrain26 implements ChunkGenerator {
     private final Aquifer.FluidPicker globalFluidPicker;
     private final BiomeResolver uncachedBiomeResolver;
     private final Set<Holder<Biome>> possibleBiomes;
+    /**
+     * Chunks' noise biomes, as 26.3's region keeps its chunks' (status BIOMES): made once, then read by the chunk and
+     * its neighbours. A pure function of the position, so dropping them (when there are too many) only costs time.
+     */
+    private final java.util.concurrent.ConcurrentHashMap<Long, Holder<Biome>[]> chunkBiomes = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Terrain26(long seed) {
         this.seed = seed;
@@ -149,7 +154,7 @@ public final class Terrain26 implements ChunkGenerator {
     public ChunkAccess buildTerrain(int chunkX, int chunkZ) {
         NoiseSettings noise = settings.noiseSettings();
         ChunkAccess chunk = new ChunkAccess(new ChunkPos(chunkX, chunkZ), noise.minY(), noise.height());
-        doCreateBiomes(chunk);
+        chunk.setBiomes(biomesOf(chunkX, chunkZ));
         ChunkPos pos = chunk.getPos();
         DensityVolume volume = new DensityVolume(16, noise.height(), 16, pos.getMinBlockX(), noise.minY(), pos.getMinBlockZ());
         try (NoiseChunk noiseChunk = new NoiseChunk(randomState, null, settings, globalFluidPicker, Blender.empty(), volume)) {
@@ -158,6 +163,23 @@ public final class Terrain26 implements ChunkGenerator {
             buildSurface(chunk, noiseChunk, materialRule);
         }
         return chunk;
+    }
+
+    /** The chunk's noise biomes (made by doCreateBiomes once). */
+    private Holder<Biome>[] biomesOf(int chunkX, int chunkZ) {
+        long key = (long) chunkX << 32 | chunkZ & 0xFFFFFFFFL;
+        Holder<Biome>[] b = chunkBiomes.get(key);
+        if (b == null) {
+            NoiseSettings noise = settings.noiseSettings();
+            ChunkAccess c = new ChunkAccess(new ChunkPos(chunkX, chunkZ), noise.minY(), noise.height());
+            doCreateBiomes(c);
+            b = c.biomes();
+            if (chunkBiomes.size() > 16384) {
+                chunkBiomes.clear();
+            }
+            chunkBiomes.put(key, b);
+        }
+        return b;
     }
 
     // ChunkGenerator.doCreateBiomes
@@ -188,14 +210,43 @@ public final class Terrain26 implements ChunkGenerator {
     // keeps more rules in play, it does not change what they place)
     private void buildSurface(final ChunkAccess protoChunk, final NoiseChunk noiseChunk, final MaterialRule materialRule) {
         if (!SharedConstants.debugVoidTerrain(protoChunk.getPos()) && !SharedConstants.DEBUG_DISABLE_SURFACE) {
-            ChunkPos own = protoChunk.getPos();
-            java.util.Map<Long, Holder<Biome>> neighbours = new java.util.HashMap<>();
-            BiomeManager biomeManager = new BiomeManager((qx, qy, qz) -> QuartPos.toSection(qx) == own.x() && QuartPos.toSection(qz) == own.z()
-                ? protoChunk.getNoiseBiome(qx, qy, qz)
-                : neighbours.computeIfAbsent(BlockPos.asLong(qx, qy, qz), k -> noiseBiome(qx, qy, qz)), BiomeManager.obfuscateSeed(seed));
+            BiomeManager biomeManager = new BiomeManager(regionBiomes(protoChunk), BiomeManager.obfuscateSeed(seed));
             WorldGenerationContext context = new WorldGenerationContext(this, protoChunk.getHeightAccessorForGeneration());
             randomState.surfaceSystem().buildSurface(randomState, biomeManager, context, protoChunk, noiseChunk, materialRule, possibleBiomes);
         }
+    }
+
+    /**
+     * The noise biomes around a chunk as its region has them: the chunk's own, and its neighbours' quarts (BiomeManager
+     * looks one quart out) made once each by the resolver, kept in an array (a quart ring 6×6 around, every height).
+     */
+    private BiomeResolver regionBiomes(final ChunkAccess chunk) {
+        final int ownX = chunk.getPos().x();
+        final int ownZ = chunk.getPos().z();
+        @SuppressWarnings("unchecked")
+        final Holder<Biome>[][] around = new Holder[9][];
+        return (qx, qy, qz) -> {
+            int cx = QuartPos.toSection(qx);
+            int cz = QuartPos.toSection(qz);
+            if (cx == ownX && cz == ownZ) {
+                return chunk.getNoiseBiome(qx, qy, qz);
+            }
+            int dx = cx - ownX + 1;
+            int dz = cz - ownZ + 1;
+            if (dx < 0 || dx > 2 || dz < 0 || dz > 2) {
+                return noiseBiome(qx, qy, qz);
+            }
+            Holder<Biome>[] b = around[dx * 3 + dz];
+            if (b == null) {
+                around[dx * 3 + dz] = b = biomesOf(cx, cz);
+            }
+            // ChunkAccess.getNoiseBiome over the neighbour's biomes
+            int quartMinY = QuartPos.fromBlock(chunk.getMinY());
+            int quartMaxY = quartMinY + QuartPos.fromBlock(chunk.getHeight()) - 1;
+            int clampedQuartY = Math.max(quartMinY, Math.min(quartMaxY, qy));
+            int sectionIndex = chunk.getSectionIndex(QuartPos.toBlock(clampedQuartY));
+            return b[sectionIndex << 6 | (qx & 3) << 4 | (clampedQuartY & 3) << 2 | (qz & 3)];
+        };
     }
 
     // NoiseBasedChunkGenerator.doFill (the section writes as ChunkAccess.setBlockState)
@@ -223,11 +274,11 @@ public final class Terrain26 implements ChunkGenerator {
                         }
 
                         if (state != AIR) {
-                            blockPos.set(blockX, blockY, blockZ);
-                            chunk.setBlockState(blockPos, state, 0);
+                            chunk.setBlockStateRaw(x, blockY, z, state);
                             oceanFloor.update(x, blockY, z, state);
                             worldSurface.update(x, blockY, z, state);
                             if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
+                                blockPos.set(blockX, blockY, blockZ);
                                 chunk.markPosForPostProcessing(blockPos);
                             }
                         }

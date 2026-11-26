@@ -110,6 +110,16 @@ public class ChunkAccess implements LevelHeightAccessor {
         return old;
     }
 
+    /** As 26.3's LevelChunkSection.setBlockState from doFill: the block only, heightmaps are the caller's. */
+    public void setBlockStateRaw(int x, int y, int z, BlockState state) {
+        int si = getSectionIndex(y);
+        BlockState[] section = sections[si];
+        if (section == null) {
+            section = sections[si] = new BlockState[4096];
+        }
+        section[index(x, y, z)] = state;
+    }
+
     /** A section's array (null: only air): x, y, z local, index (y << 8 | z << 4 | x). */
     public @Nullable BlockState[] section(int sectionIndex) {
         return sections[sectionIndex];
@@ -162,6 +172,16 @@ public class ChunkAccess implements LevelHeightAccessor {
         int clampedQuartY = Mth.clamp(quartY, quartMinY, quartMaxY);
         int sectionIndex = this.getSectionIndex(QuartPos.toBlock(clampedQuartY));
         return this.biomes[sectionIndex << 6 | (quartX & 3) << 4 | (clampedQuartY & 3) << 2 | (quartZ & 3)];
+    }
+
+    /** The noise biomes (index: section << 6 | x << 4 | y << 2 | z), as fillBiomesFromNoise left them. */
+    public Holder<Biome>[] biomes() {
+        return biomes;
+    }
+
+    /** Biomes made before (the same chunk's, kept by the generator). */
+    public void setBiomes(Holder<Biome>[] biomes) {
+        this.biomes = biomes;
     }
 
     @SuppressWarnings("unchecked")
