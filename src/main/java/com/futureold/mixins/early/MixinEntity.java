@@ -62,18 +62,6 @@ public abstract class MixinEntity implements Stuck {
         }
     }
 
-    @Inject(method = "setAngles", at = @At("TAIL"))
-    private void futureold$boatTurn(float yaw, float pitch, CallbackInfo ci) {
-        Entity self = (Entity) (Object) this;
-        if (self.ridingEntity instanceof com.futureold.entity.EntityModBoat) {
-            ((com.futureold.entity.EntityModBoat) self.ridingEntity).clampRider(self);
-        } else if (self.ridingEntity instanceof com.futureold.entity.EntityBoatSeat
-            && ((com.futureold.entity.EntityBoatSeat) self.ridingEntity).boat() != null) {
-            ((com.futureold.entity.EntityBoatSeat) self.ridingEntity).boat()
-                .clampRider(self);
-        }
-    }
-
     /** In milk as in water: swimming, its drag, no fall damage, no fire (vanilla's handleWaterMovement). */
     @Inject(method = "handleWaterMovement", at = @At("RETURN"), cancellable = true)
     private void futureold$milk(CallbackInfoReturnable<Boolean> cir) {

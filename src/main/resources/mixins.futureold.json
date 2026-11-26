@@ -118,6 +118,7 @@
     "early.MixinTileEntityChest"
   ],
   "client": [
+    "early.client.MixinEntityAngles",
     "early.client.MixinGuiCreateWorld",
     "early.client.MixinRenderListFade",
     "early.client.MixinBlockLeavesFalling",
