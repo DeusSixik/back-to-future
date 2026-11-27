@@ -186,6 +186,32 @@ public final class Pois {
         return WORLDS.computeIfAbsent(world, w -> new HashMap<>());
     }
 
+    private static boolean[] ids;
+
+    /** {@link #blocks()} by block id. */
+    private static boolean[] ids() {
+        if (ids == null) {
+            boolean[] a = new boolean[4096];
+            for (Block b : blocks().keySet()) {
+                int id = Block.getIdFromBlock(b);
+                if (id >= 0 && id < a.length) {
+                    a[id] = true;
+                }
+            }
+            ids = a;
+        }
+        return ids;
+    }
+
+    private static void add(World world, Chunk chunk, List<Poi> found, int x, int y, int z) {
+        int wx = chunk.xPosition * 16 + x;
+        int wz = chunk.zPosition * 16 + z;
+        int t = typeAt(world, wx, y, wz);
+        if (t >= 0) {
+            found.add(new Poi(wx, y, wz, t));
+        }
+    }
+
     private static void scan(World world, Chunk chunk) {
         if (com.futureold.compat.Height.isCubic(world)) {
             restoreCubic(world, chunk.xPosition, chunk.zPosition);
@@ -198,18 +224,30 @@ public final class Pois {
                 continue;
             }
             int baseY = s.getYLocation();
-            for (int y = 0; y < 16; y++) {
-                for (int z = 0; z < 16; z++) {
-                    for (int x = 0; x < 16; x++) {
-                        if (bs.containsKey(s.getBlockByExtId(x, y, z))) {
-                            int wx = chunk.xPosition * 16 + x;
-                            int wz = chunk.zPosition * 16 + z;
-                            int t = typeAt(world, wx, baseY + y, wz);
-                            if (t >= 0) {
-                                found.add(new Poi(wx, baseY + y, wz, t));
+            byte[] lsb = s.getBlockLSBArray();
+            if (lsb == null || lsb.length != 4096) {
+                for (int y = 0; y < 16; y++) {
+                    for (int z = 0; z < 16; z++) {
+                        for (int x = 0; x < 16; x++) {
+                            if (bs.containsKey(s.getBlockByExtId(x, y, z))) {
+                                add(world, chunk, found, x, baseY + y, z);
                             }
                         }
                     }
+                }
+                continue;
+            }
+            // the section's raw ids (a chunk load scans 24 sections: by the block of each position it was 0.4 ms)
+            boolean[] ids = ids();
+            net.minecraft.world.chunk.NibbleArray msb = s.getBlockMSBArray();
+            for (int i = 0; i < 4096; i++) {
+                int x = i & 15, z = i >> 4 & 15, y = i >> 8;
+                int id = lsb[i] & 255;
+                if (msb != null) {
+                    id |= msb.get(x, y, z) << 8;
+                }
+                if (id < ids.length && ids[id]) {
+                    add(world, chunk, found, x, baseY + y, z);
                 }
             }
         }

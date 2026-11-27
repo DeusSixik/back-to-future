@@ -180,7 +180,12 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return out;
     }
 
-    /** The post processing's fluid ticks of a chunk of a world "Default (26.3)", once it is in the world. */
+    /**
+     * The post processing's fluid ticks of a chunk of a world "Default (26.3)", once it and the chunks next to it are
+     * in the world (26.3 ticks a chunk's fluids when it is full, with its neighbours loaded): a 1.7.10 fluid flowing
+     * into a chunk not loaded makes it, whose own fluids then woke at once would make the next (a flight over new
+     * chunks made a chain of them). The ticks of a chunk waiting are kept until they are scheduled.
+     */
     public static final class Wake {
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
@@ -191,12 +196,35 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 return;
             }
             ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
+            if (provider.toWake.isEmpty()) {
+                return;
+            }
             Chunk chunk = event.getChunk();
-            Map<Integer, int[]> sections = provider.toWake.remove(key(chunk.xPosition, chunk.zPosition));
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    tryWake(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
+                }
+            }
+        }
+
+        private static void tryWake(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
+            long k = key(cx, cz);
+            if (!provider.toWake.containsKey(k)) {
+                return;
+            }
+            net.minecraft.world.gen.ChunkProviderServer loaded = world.theChunkProviderServer;
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    if (!loaded.chunkExists(cx + dx, cz + dz)) {
+                        return;
+                    }
+                }
+            }
+            Map<Integer, int[]> sections = provider.toWake.remove(k);
             if (sections == null) {
                 return;
             }
-            int x0 = chunk.xPosition << 4, z0 = chunk.zPosition << 4;
+            int x0 = cx << 4, z0 = cz << 4;
             for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
                 int y0 = e.getKey() << 4;
                 for (int i : e.getValue()) {
@@ -208,6 +236,16 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 }
             }
         }
+    }
+
+    /**
+     * 26.3's light engine lights every block: a cave open to the side below y 63 gets sky light. 1.7.10's first light
+     * of a column stops below 63 at the first opaque block, which left such caves and ravine walls dark (and the client
+     * then relit them with a whole BFS per check: freezes).
+     */
+    @Override
+    public boolean lightsWholeColumn() {
+        return true;
     }
 
     /** The water of the 26.3 blocks that hold it (server thread, the chunk not in the world yet). */
