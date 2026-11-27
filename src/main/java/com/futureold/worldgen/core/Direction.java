@@ -18,6 +18,7 @@ import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.StringRepresentable;
 import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.world.phys.Vec3;
 import com.futureold.worldgen.annotations.Nullable;
 
 public enum Direction implements Directional, StringRepresentable {
@@ -44,6 +45,7 @@ public enum Direction implements Directional, StringRepresentable {
    private final Direction.Axis axis;
    private final Direction.AxisDirection axisDirection;
    private final Vec3i normal;
+   private final Vec3 normalVec3;
    private static final Direction[] VALUES = values();
    private static final Direction[] BY_3D_DATA = Arrays.stream(VALUES).sorted(Comparator.comparingInt(d -> d.data3d)).toArray(Direction[]::new);
    private static final Direction[] BY_2D_DATA = Arrays.stream(VALUES)
@@ -67,6 +69,7 @@ public enum Direction implements Directional, StringRepresentable {
       this.axis = axis;
       this.axisDirection = axisDirection;
       this.normal = normal;
+      this.normalVec3 = Vec3.atLowerCornerOf(normal);
    }
 
    private static Direction[] makeDirectionArray(final Direction axis1, final Direction axis2, final Direction axis3) {
@@ -262,6 +265,10 @@ public enum Direction implements Directional, StringRepresentable {
       return result;
    }
 
+   public static Direction getApproximateNearest(final Vec3 vec) {
+      return getApproximateNearest(vec.x, vec.y, vec.z);
+   }
+
    public static @Nullable Direction getNearest(final int x, final int y, final int z, final @Nullable Direction orElse) {
       int absX = Math.abs(x);
       int absY = Math.abs(y);
@@ -305,8 +312,16 @@ public enum Direction implements Directional, StringRepresentable {
       throw new IllegalArgumentException("No such direction: " + axisDirection + " " + axis);
    }
 
+   public static ImmutableList<Direction.Axis> axisStepOrder(final Vec3 movement) {
+      return Math.abs(movement.x) < Math.abs(movement.z) ? YZX_AXIS_ORDER : YXZ_AXIS_ORDER;
+   }
+
    public Vec3i getUnitVec3i() {
       return this.normal;
+   }
+
+   public Vec3 getUnitVec3() {
+      return this.normalVec3;
    }
 
    public boolean isFacingAngle(final float yAngle) {

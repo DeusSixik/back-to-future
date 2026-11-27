@@ -1,0 +1,102 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.block.MangrovePropaguleBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.block;
+
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.tags.BlockTags;
+import com.futureold.worldgen.util.RandomSource;
+import com.futureold.worldgen.world.level.BlockGetter;
+import com.futureold.worldgen.world.level.LevelReader;
+import com.futureold.worldgen.world.level.ScheduledTickAccess;
+import com.futureold.worldgen.world.level.block.grower.TreeGrower;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.block.state.StateDefinition;
+import com.futureold.worldgen.world.level.block.state.properties.BlockStateProperties;
+import com.futureold.worldgen.world.level.block.state.properties.BooleanProperty;
+import com.futureold.worldgen.world.level.block.state.properties.IntegerProperty;
+import com.futureold.worldgen.world.level.material.FluidState;
+import com.futureold.worldgen.world.level.material.Fluids;
+import com.futureold.worldgen.world.phys.shapes.CollisionContext;
+import com.futureold.worldgen.world.phys.shapes.VoxelShape;
+
+public class MangrovePropaguleBlock extends SaplingBlock implements SimpleWaterloggedBlock {
+   public static final IntegerProperty AGE = BlockStateProperties.AGE_4;
+   public static final int MAX_AGE = 4;
+   private static final int[] SHAPE_MIN_Y = new int[]{13, 10, 7, 3, 0};
+   private static final VoxelShape[] SHAPE_PER_AGE = Block.boxes(4, age -> Block.column(2.0, SHAPE_MIN_Y[age], 16.0));
+   private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+   public static final BooleanProperty HANGING = BlockStateProperties.HANGING;
+
+   public MangrovePropaguleBlock(final TreeGrower treeGrower, final BlockBehaviour.Properties properties) {
+      super(treeGrower, properties);
+      this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0).setValue(AGE, 0).setValue(WATERLOGGED, false).setValue(HANGING, false));
+   }
+
+   @Override
+   protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+      builder.add(STAGE).add(AGE).add(WATERLOGGED).add(HANGING);
+   }
+
+   @Override
+   protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
+      return state.is(BlockTags.SUPPORTS_MANGROVE_PROPAGULE);
+   }
+
+   @Override
+   protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+      int age = state.getValue(HANGING) ? state.getValue(AGE) : 4;
+      return SHAPE_PER_AGE[age].move(state.getOffset(pos));
+   }
+
+   @Override
+   protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+      return isHanging(state) ? level.getBlockState(pos.above()).is(BlockTags.SUPPORTS_HANGING_MANGROVE_PROPAGULE) : super.canSurvive(state, level, pos);
+   }
+
+   @Override
+   protected BlockState updateShape(
+      final BlockState state,
+      final LevelReader level,
+      final ScheduledTickAccess ticks,
+      final BlockPos pos,
+      final Direction directionToNeighbour,
+      final BlockPos neighbourPos,
+      final BlockState neighbourState,
+      final RandomSource random
+   ) {
+      if (state.getValue(WATERLOGGED)) {
+         ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+      }
+
+      return directionToNeighbour == Direction.UP && !state.canSurvive(level, pos)
+         ? Blocks.AIR.defaultBlockState()
+         : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+   }
+
+   @Override
+   protected FluidState getFluidState(final BlockState state) {
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+   }
+
+   @Override
+   public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {
+      return !isHanging(state) || !isFullyGrown(state);
+   }
+
+   private static boolean isHanging(final BlockState state) {
+      return state.getValue(HANGING);
+   }
+
+   private static boolean isFullyGrown(final BlockState state) {
+      return state.getValue(AGE) == 4;
+   }
+
+   public static BlockState createNewHangingPropagule() {
+      return createNewHangingPropagule(0);
+   }
+
+   public static BlockState createNewHangingPropagule(final int age) {
+      return Blocks.MANGROVE_PROPAGULE.defaultBlockState().setValue(HANGING, true).setValue(AGE, age);
+   }
+}

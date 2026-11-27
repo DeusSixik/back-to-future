@@ -5,11 +5,10 @@ import com.futureold.worldgen.guava.MoreObjects;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import java.util.stream.IntStream;
-import javax.annotation.concurrent.Immutable;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.joml.Vector3i;
 
-@Immutable
 public class Vec3i implements Comparable<Vec3i> {
    public static final Codec<Vec3i> CODEC = Codec.INT_STREAM
       .comapFlatMap(
@@ -234,6 +233,10 @@ public class Vec3i implements Comparable<Vec3i> {
 
    public int get(final Direction.Axis axis) {
       return axis.choose(this.x, this.y, this.z);
+   }
+
+   public Vector3i toMutable() {
+      return new Vector3i(this.x, this.y, this.z);
    }
 
    @Override

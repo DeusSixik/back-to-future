@@ -9,6 +9,10 @@ import com.futureold.worldgen.world.level.ChunkPos;
 public final class SharedConstants {
 
     public static final boolean DEBUG_ORE_VEINS = false;
+    public static final boolean DEBUG_LARGE_DRIPSTONE = false;
+    public static final boolean DEBUG_CALCULATE_SOLID = false;
+    public static final boolean DEBUG_FEATURE_COUNT = false;
+    public static final boolean DEBUG_DISABLE_LIQUID_SPREADING = false;
     public static final boolean DEBUG_AQUIFERS = false;
     public static boolean debugGenerateSquareTerrainWithoutNoise = false;
     public static final boolean DEBUG_ONLY_GENERATE_HALF_THE_WORLD = false;

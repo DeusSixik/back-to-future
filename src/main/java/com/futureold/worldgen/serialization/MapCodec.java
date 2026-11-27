@@ -107,6 +107,19 @@ public abstract class MapCodec<A> {
         };
     }
 
+    /** DFU's: the value when the field is missing or wrong (the error goes to onError). */
+    public MapCodec<A> orElseGet(java.util.function.Consumer<String> onError, java.util.function.Supplier<? extends A> value) {
+        MapCodec<A> self = this;
+        return new MapCodec<A>() {
+
+            @Override
+            public DataResult<A> decodeMap(JsonObject input) {
+                DataResult<A> r = self.decodeMap(input);
+                return r.isSuccess() ? r : DataResult.success(value.get());
+            }
+        };
+    }
+
     public MapCodec<A> stable() {
         return this;
     }

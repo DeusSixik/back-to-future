@@ -205,6 +205,16 @@ public class ChunkAccess implements LevelHeightAccessor {
         }
     }
 
+    /** 26.3's: the section at an index (0 = the lowest). */
+    public LevelChunkSection getSection(final int sectionIndex) {
+        return LevelChunkSection.of(this, sectionIndex);
+    }
+
+    /** Whether the section holding block y has any block. */
+    boolean hasSection(final int blockY) {
+        return sections[getSectionIndex(blockY)] != null;
+    }
+
     public void markPosForPostProcessing(final BlockPos blockPos) {
         postProcessing.add(blockPos.immutable());
     }

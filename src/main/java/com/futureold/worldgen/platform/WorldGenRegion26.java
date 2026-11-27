@@ -1,0 +1,205 @@
+package com.futureold.worldgen.platform;
+
+import java.util.function.Predicate;
+
+import com.futureold.worldgen.annotations.Nullable;
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Holder;
+import com.futureold.worldgen.core.QuartPos;
+import com.futureold.worldgen.core.SectionPos;
+import com.futureold.worldgen.resources.Identifier;
+import com.futureold.worldgen.util.RandomSource;
+import com.futureold.worldgen.world.level.ChunkPos;
+import com.futureold.worldgen.world.level.WorldGenLevel;
+import com.futureold.worldgen.world.level.biome.Biome;
+import com.futureold.worldgen.world.level.biome.BiomeManager;
+import com.futureold.worldgen.world.level.block.Block;
+import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.chunk.ChunkAccess;
+import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
+import com.futureold.worldgen.world.level.levelgen.Heightmap;
+import com.futureold.worldgen.world.level.material.Fluid;
+import com.futureold.worldgen.world.level.material.FluidState;
+import com.futureold.worldgen.world.ticks.LevelTickAccess;
+
+/**
+ * 26.3's WorldGenRegion at the FEATURES step: the 3×3 chunks around one (its write radius 1), with its random and
+ * biomes. Ticks asked for are kept in the chunk (ChunkAccess.postProcessing has the fluids to wake); entities, block
+ * entities, light and points of interest are not generation's yet.
+ */
+final class WorldGenRegion26 implements WorldGenLevel {
+
+    private static final Identifier WORLDGEN_REGION_RANDOM = Identifier.withDefaultNamespace("worldgen_region_random");
+
+    private final Terrain26 generator;
+    private final ChunkAccess[] chunks; // 3×3, [dx + 1 + (dz + 1) * 3]
+    private final ChunkAccess center;
+    private final int centerX;
+    private final int centerZ;
+    private final RandomSource random;
+    private final BiomeManager biomeManager;
+    private final Level level;
+
+    WorldGenRegion26(Terrain26 generator, ChunkAccess[] chunks) {
+        this.generator = generator;
+        this.chunks = chunks;
+        this.center = chunks[4];
+        this.centerX = center.getPos().x();
+        this.centerZ = center.getPos().z();
+        this.random = generator.randomState().getOrCreateRandomFactory(WORLDGEN_REGION_RANDOM).at(center.getPos().getWorldPosition());
+        this.biomeManager = new BiomeManager(this::getNoiseBiome, BiomeManager.obfuscateSeed(generator.seed()));
+        ChunkSource source = () -> generator;
+        this.level = () -> source;
+    }
+
+    private Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
+        ChunkAccess chunk = getChunk(QuartPos.toSection(quartX), QuartPos.toSection(quartZ));
+        return chunk != null ? chunk.getNoiseBiome(quartX, quartY, quartZ) : generator.uncachedNoiseBiome(quartX, quartY, quartZ);
+    }
+
+    // ---- chunks ----
+
+    @Override
+    public @Nullable ChunkAccess getChunk(int chunkX, int chunkZ) {
+        int dx = chunkX - centerX;
+        int dz = chunkZ - centerZ;
+        if (dx < -1 || dx > 1 || dz < -1 || dz > 1) {
+            return null;
+        }
+        return chunks[dx + 1 + (dz + 1) * 3];
+    }
+
+    @Override
+    public boolean hasChunk(int chunkX, int chunkZ) {
+        return getChunk(chunkX, chunkZ) != null;
+    }
+
+    @Override
+    public int getHeight() {
+        return center.getHeight();
+    }
+
+    @Override
+    public int getMinY() {
+        return center.getMinY();
+    }
+
+    @Override
+    public int getHeight(Heightmap.Types type, int x, int z) {
+        ChunkAccess chunk = getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
+        return chunk == null ? getMinY() : chunk.getHeight(type, x & 15, z & 15) + 1;
+    }
+
+    @Override
+    public Holder<Biome> getBiome(BlockPos pos) {
+        return biomeManager.getBiome(pos);
+    }
+
+    @Override
+    public int getSeaLevel() {
+        return generator.getSeaLevel();
+    }
+
+    @Override
+    public long getSeed() {
+        return generator.seed();
+    }
+
+    @Override
+    public RandomSource getRandom() {
+        return random;
+    }
+
+    @Override
+    public Level getLevel() {
+        return level;
+    }
+
+    // ---- blocks ----
+
+    @Override
+    public BlockState getBlockState(BlockPos pos) {
+        ChunkAccess chunk = getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
+        return chunk == null ? Blocks.VOID_AIR.defaultBlockState() : chunk.getBlockState(pos);
+    }
+
+    @Override
+    public FluidState getFluidState(BlockPos pos) {
+        return getBlockState(pos).getFluidState();
+    }
+
+    @Override
+    public boolean isStateAtPosition(BlockPos pos, Predicate<BlockState> predicate) {
+        return predicate.test(getBlockState(pos));
+    }
+
+    @Override
+    public boolean isFluidAtPosition(BlockPos pos, Predicate<FluidState> predicate) {
+        return predicate.test(getFluidState(pos));
+    }
+
+    /** 26.3: the write zone of FEATURES is the chunks next to the centre. */
+    @Override
+    public boolean ensureCanWrite(BlockPos pos) {
+        int dx = SectionPos.blockToSectionCoord(pos.getX()) - centerX;
+        int dz = SectionPos.blockToSectionCoord(pos.getZ()) - centerZ;
+        return dx >= -1 && dx <= 1 && dz >= -1 && dz <= 1;
+    }
+
+    @Override
+    public boolean setBlock(BlockPos pos, BlockState blockState, int updateFlags, int updateLimit) {
+        if (!this.ensureCanWrite(pos)) {
+            return false;
+        }
+        ChunkAccess chunk = this.getChunk(pos);
+        chunk.setBlockState(pos, blockState, updateFlags);
+        if ((updateFlags & 16) == 0) {
+            BlockPos postProcessPos = blockState.getPostProcessPos(this, pos);
+            if (postProcessPos != null) {
+                this.getChunk(postProcessPos).markPosForPostProcessing(postProcessPos);
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public boolean removeBlock(BlockPos pos, boolean movedByPiston) {
+        return this.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+    }
+
+    /** 26.3's region: the block goes (its drops are the game's). */
+    @Override
+    public boolean destroyBlock(BlockPos pos, boolean dropResources, @Nullable Object breaker, int updateLimit) {
+        BlockState state = this.getBlockState(pos);
+        return !state.isAir() && this.setBlock(pos, Blocks.AIR.defaultBlockState(), 3, updateLimit);
+    }
+
+    // ---- ticks: kept for the game (fluids through postProcessing, as 26.3 wakes them) ----
+
+    @Override
+    public void scheduleTick(BlockPos pos, Block type, int tickDelay) {
+        ChunkAccess chunk = getChunk(pos);
+        if (chunk != null) {
+            chunk.markPosForPostProcessing(pos);
+        }
+    }
+
+    @Override
+    public void scheduleTick(BlockPos pos, Fluid type, int tickDelay) {
+        ChunkAccess chunk = getChunk(pos);
+        if (chunk != null) {
+            chunk.markPosForPostProcessing(pos);
+        }
+    }
+
+    @Override
+    public LevelTickAccess<Block> getBlockTicks() {
+        return (pos, type) -> false;
+    }
+
+    @Override
+    public LevelTickAccess<Fluid> getFluidTicks() {
+        return (pos, type) -> false;
+    }
+}

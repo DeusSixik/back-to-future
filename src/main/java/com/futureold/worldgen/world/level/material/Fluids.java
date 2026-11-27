@@ -1,37 +1,30 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.material.Fluids (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.material;
 
-import java.util.Map;
+import com.google.common.collect.UnmodifiableIterator;
+import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
+import com.futureold.worldgen.resources.ResourceKey;
 
-/** Shim of 26.3's {@code Fluids}, and the fluid state of a block state (its block, level and waterlogged). */
-public final class Fluids {
+public class Fluids {
+   public static final Fluid EMPTY = register(FluidIds.EMPTY, new EmptyFluid());
+   public static final FlowingFluid FLOWING_WATER = register(FluidIds.FLOWING_WATER, new WaterFluid.Flowing());
+   public static final FlowingFluid WATER = register(FluidIds.WATER, new WaterFluid.Source());
+   public static final FlowingFluid FLOWING_LAVA = register(FluidIds.FLOWING_LAVA, new LavaFluid.Flowing());
+   public static final FlowingFluid LAVA = register(FluidIds.LAVA, new LavaFluid.Source());
 
-    public static final Fluid EMPTY = new Fluid("empty", false);
-    public static final Fluid FLOWING_WATER = new Fluid("flowing_water", false);
-    public static final Fluid WATER = new Fluid("water", true);
-    public static final Fluid FLOWING_LAVA = new Fluid("flowing_lava", false);
-    public static final Fluid LAVA = new Fluid("lava", true);
+   private static <T extends Fluid> T register(final ResourceKey<Fluid> id, final T fluid) {
+      return Registry.register(BuiltInRegistries.FLUID, id, fluid);
+   }
 
-    private static final FluidState NONE = new FluidState(EMPTY, 0);
-    private static final FluidState WATER_SOURCE = new FluidState(WATER, 8);
-    private static final FluidState LAVA_SOURCE = new FluidState(LAVA, 8);
+   static {
+      for (Fluid fluid : BuiltInRegistries.FLUID) {
+         UnmodifiableIterator var2 = fluid.getStateDefinition().getPossibleStates().iterator();
 
-    private Fluids() {}
-
-    /** As 26.3's LiquidBlock: level 0 is a source, 1..7 flowing (8 - level), 8+ falling (amount 8). */
-    public static FluidState stateOf(String blockPath, Map<String, String> properties) {
-        boolean water = blockPath.equals("water");
-        if (water || blockPath.equals("lava")) {
-            String level = properties.get("level");
-            int l = level == null ? 0 : Integer.parseInt(level);
-            if (l == 0) {
-                return water ? WATER_SOURCE : LAVA_SOURCE;
-            }
-            return new FluidState(water ? FLOWING_WATER : FLOWING_LAVA, l >= 8 ? 8 : 8 - l);
-        }
-        if ("true".equals(properties.get("waterlogged")) || blockPath.equals("bubble_column") || blockPath.equals("kelp")
-            || blockPath.equals("kelp_plant") || blockPath.equals("seagrass") || blockPath.equals("tall_seagrass")) {
-            return WATER_SOURCE;
-        }
-        return NONE;
-    }
+         while (var2.hasNext()) {
+            FluidState state = (FluidState)var2.next();
+            Fluid.FLUID_STATE_REGISTRY.add(state);
+         }
+      }
+   }
 }

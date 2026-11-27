@@ -1,0 +1,48 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.block.MushroomBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.block;
+
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.resources.ResourceKey;
+import com.futureold.worldgen.tags.BlockTags;
+import com.futureold.worldgen.world.level.BlockGetter;
+import com.futureold.worldgen.world.level.LevelReader;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.levelgen.feature.Feature;
+import com.futureold.worldgen.world.phys.shapes.CollisionContext;
+import com.futureold.worldgen.world.phys.shapes.VoxelShape;
+
+public class MushroomBlock extends VegetationBlock implements BonemealableBlock {
+   private static final int SEARCH_RADIUS = 4;
+   private static final int MAX_NEIGHBORS_TO_GROW = 4;
+   private static final VoxelShape SHAPE = Block.column(6.0, 0.0, 6.0);
+   private final ResourceKey<Feature> feature;
+
+   public MushroomBlock(final ResourceKey<Feature> feature, final BlockBehaviour.Properties properties) {
+      super(properties);
+      this.feature = feature;
+   }
+
+   @Override
+   protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+      return SHAPE;
+   }
+
+   @Override
+   protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
+      return state.isSolidRender();
+   }
+
+   @Override
+   protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+      BlockPos belowPos = pos.below();
+      BlockState below = level.getBlockState(belowPos);
+      return below.is(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT) ? true : level.getRawBrightness(pos, 0) < 13 && this.mayPlaceOn(below, level, belowPos);
+   }
+
+   @Override
+   public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {{
+         return false;
+      }
+   }
+}

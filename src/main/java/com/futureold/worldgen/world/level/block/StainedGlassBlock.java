@@ -1,0 +1,19 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.block.StainedGlassBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.block;
+
+import com.futureold.worldgen.world.item.DyeColor;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+
+public class StainedGlassBlock extends TransparentBlock implements BeaconBeamBlock {
+   private final DyeColor color;
+
+   public StainedGlassBlock(final DyeColor color, final BlockBehaviour.Properties properties) {
+      super(properties);
+      this.color = color;
+   }
+
+   @Override
+   public DyeColor getColor() {
+      return this.color;
+   }
+}

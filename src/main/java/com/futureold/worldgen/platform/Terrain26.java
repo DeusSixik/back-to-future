@@ -3,10 +3,25 @@ package com.futureold.worldgen.platform;
 import java.util.Set;
 
 import com.futureold.worldgen.SharedConstants;
+import com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature;
+import com.futureold.worldgen.world.level.levelgen.placement.FeaturePlacer;
+import com.futureold.worldgen.world.level.levelgen.XoroshiroRandomSource;
+import com.futureold.worldgen.world.level.levelgen.GenerationStep;
+import com.futureold.worldgen.world.level.biome.FeatureSorter;
+import com.futureold.worldgen.world.level.WorldGenLevel;
+import com.futureold.worldgen.core.SectionPos;
+import com.futureold.worldgen.core.HolderSet;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.QuartPos;
+import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.registries.Registries;
+import com.futureold.worldgen.tags.BlockTags;
+import com.futureold.worldgen.world.level.chunk.CarvingMask;
+import com.futureold.worldgen.world.level.levelgen.LegacyRandomSource;
+import com.futureold.worldgen.world.level.levelgen.RandomSupport;
+import com.futureold.worldgen.world.level.levelgen.WorldgenRandom;
+import com.futureold.worldgen.world.level.levelgen.carver.WorldCarver;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.biome.BiomeManager;
@@ -36,13 +51,18 @@ import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 import com.google.gson.JsonElement;
 
 /**
- * The overworld of 26.3 for a seed, as its chunk statuses BIOMES, NOISE and SURFACE: {@code ChunkGenerator.doCreateBiomes},
- * {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code doFill} and {@code buildSurface}, copied as
+ * The overworld of 26.3 for a seed, as its chunk statuses BIOMES, NOISE, SURFACE and CARVERS: {@code ChunkGenerator.doCreateBiomes},
+ * {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code doFill}, {@code buildSurface}, {@code generateCarvers} and {@code applyCarvingMask}, copied as
  * they are over the ported classes, until the ChunkGenerator stage ports those classes whole. A pure function of the
  * seed and the chunk, safe in any thread. The biome source is the one of 26.3's world preset "normal" for the
  * overworld; a biome of a neighbouring chunk (26.3's region keeps its chunks' biomes) is the same resolver's.
  */
 public final class Terrain26 implements ChunkGenerator {
+
+    static {
+        // as 26.3's Bootstrap: the registries (with Fluids and Blocks) before anything naming a block
+        com.futureold.worldgen.core.registries.BuiltInRegistries.bootstrap();
+    }
 
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
@@ -67,6 +87,9 @@ public final class Terrain26 implements ChunkGenerator {
         this.globalFluidPicker = createFluidPicker(settings);
         this.uncachedBiomeResolver = biomeSource.createUncachedResolver(randomState);
         this.possibleBiomes = biomeSource.possibleBiomes();
+        this.featuresPerStep = com.google.common.base.Suppliers.memoize(
+            () -> FeatureSorter.buildFeaturesPerStep(java.util.List.copyOf(this.biomeSource.possibleBiomes()), b -> this.getBiomeGenerationSettings(b).features(), true)
+        );
     }
 
     /** world_preset/normal.json: dimensions."minecraft:overworld".generator.biome_source. */
@@ -161,8 +184,132 @@ public final class Terrain26 implements ChunkGenerator {
             doFill(noiseChunk, chunk);
             MaterialRule materialRule = settings.materialRule().value();
             buildSurface(chunk, noiseChunk, materialRule);
+            generateCarvers(chunk, noiseChunk, materialRule);
         }
         return chunk;
+    }
+
+    // NoiseBasedChunkGenerator.generateCarvers (the carver biome of a source chunk kept like ChunkAccess.carverBiome)
+    private void generateCarvers(final ChunkAccess chunk, final NoiseChunk noiseChunk, final MaterialRule materialRule) {
+        if (!SharedConstants.DEBUG_DISABLE_CARVERS && !SharedConstants.debugVoidTerrain(chunk.getPos())) {
+            BiomeResolver biomeResolver = this.uncachedBiomeResolver;
+            WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(RandomSupport.generateUniqueSeed()));
+            int range = 8;
+            ChunkPos pos = chunk.getPos();
+            WorldGenerationContext context = new WorldGenerationContext(this, chunk.getHeightAccessorForGeneration());
+            int protectedBlocksOnTop = chunk.isUpgrading() ? 0 : 7;
+            int maxY = context.getMinGenY() + context.getGenDepth() - 1 - protectedBlocksOnTop;
+            CarvingMask mask = new CarvingMask(context.getMinGenY() + 1, maxY);
+
+            for (int dx = -8; dx <= 8; dx++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    ChunkPos sourcePos = new ChunkPos(pos.x() + dx, pos.z() + dz);
+                    Iterable<Holder<WorldCarver>> carvers = carverBiome(biomeResolver, sourcePos).getGenerationSettings().getCarvers();
+                    int index = 0;
+
+                    for (Holder<WorldCarver> carverHolder : carvers) {
+                        WorldCarver carver = carverHolder.value();
+                        random.setLargeFeatureSeed(randomState.seed() + index, sourcePos.x(), sourcePos.z());
+                        if (carver.isStartChunk(random)) {
+                            carver.carve(context, random, chunk.getPos(), sourcePos, mask);
+                        }
+
+                        index++;
+                    }
+                }
+            }
+
+            if (!mask.isEmpty()) {
+                BiomeManager correctBiomeManager = new BiomeManager(biomeResolver, BiomeManager.obfuscateSeed(seed));
+                this.applyCarvingMask(chunk, mask, randomState, materialRule, context, noiseChunk, correctBiomeManager::getBiome, null);
+            }
+        }
+    }
+
+    /** Carver biomes of source chunks, as each chunk keeps its own (ChunkAccess.carverBiome): a pure function. */
+    private final java.util.concurrent.ConcurrentHashMap<Long, Biome> carverBiomes = new java.util.concurrent.ConcurrentHashMap<>();
+
+    // NoiseBasedChunkGenerator.getBiomeGenerationSettingsForCarver
+    private Biome carverBiome(final BiomeResolver biomeResolver, final ChunkPos sourcePos) {
+        long key = (long) sourcePos.x() << 32 | sourcePos.z() & 0xFFFFFFFFL;
+        Biome b = carverBiomes.get(key);
+        if (b == null) {
+            int quartX = QuartPos.fromBlock(sourcePos.getMinBlockX());
+            int quartZ = QuartPos.fromBlock(sourcePos.getMinBlockZ());
+            b = biomeResolver.getNoiseBiome(quartX, 0, quartZ).value();
+            if (carverBiomes.size() > 65536) {
+                carverBiomes.clear();
+            }
+            carverBiomes.put(key, b);
+        }
+        return b;
+    }
+
+    // NoiseBasedChunkGenerator.applyCarvingMask
+    private void applyCarvingMask(
+        final ChunkAccess chunk,
+        final CarvingMask mask,
+        final RandomState randomState,
+        final MaterialRule materialRule,
+        final WorldGenerationContext context,
+        final NoiseChunk noiseChunk,
+        final java.util.function.Function<BlockPos, Holder<Biome>> biomeGetter,
+        final CarvingMask.Filter filter
+    ) {
+        ChunkPos chunkPos = chunk.getPos();
+        BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos helperPos = new BlockPos.MutableBlockPos();
+        Aquifer aquifer = noiseChunk.aquifer();
+        mask.visit(
+            (x, z, bottomY, topY) -> {
+                boolean hasGrass = false;
+                int worldX = chunkPos.getBlockX(x);
+                int worldZ = chunkPos.getBlockZ(z);
+
+                for (int worldY = topY; worldY >= bottomY; worldY--) {
+                    if (filter == null || filter.test(x, worldY, z)) {
+                        blockPos.set(worldX, worldY, worldZ);
+                        BlockState blockState = chunk.getBlockState(blockPos);
+                        if (!blockState.is(BlockTags.UNCARVABLE)) {
+                            if (blockState.is(Blocks.GRASS_BLOCK) || blockState.is(Blocks.MYCELIUM)) {
+                                hasGrass = true;
+                            }
+
+                            BlockState state = aquifer.computeSubstance(worldX, worldY, worldZ, 0.0);
+                            if (state != null) {
+                                chunk.setBlockState(blockPos, state);
+                                if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
+                                    chunk.markPosForPostProcessing(blockPos);
+                                }
+
+                                if (hasGrass) {
+                                    helperPos.setWithOffset(blockPos, Direction.DOWN);
+                                    if (chunk.getBlockState(helperPos).is(Blocks.DIRT)) {
+                                        randomState.surfaceSystem()
+                                            .topMaterial(
+                                                materialRule,
+                                                randomState,
+                                                context,
+                                                biomeGetter,
+                                                chunk,
+                                                noiseChunk.cachingSamplers(),
+                                                helperPos,
+                                                !state.getFluidState().isEmpty()
+                                            )
+                                            .ifPresent(topMaterial -> {
+                                                chunk.setBlockState(helperPos, topMaterial);
+                                                if (!topMaterial.getFluidState().isEmpty()) {
+                                                    chunk.markPosForPostProcessing(helperPos);
+                                                }
+                                            });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        );
     }
 
     /** The chunk's noise biomes (made by doCreateBiomes once). */
@@ -287,4 +434,72 @@ public final class Terrain26 implements ChunkGenerator {
             }
         }
     }
+
+    // ---- FEATURES: 26.3's ChunkGenerator.applyBiomeDecoration (without structures: not ported yet) ----
+
+    private final com.google.common.base.Supplier<java.util.List<FeatureSorter.StepFeatureData>> featuresPerStep;
+
+    /** The noise biome at quart coordinates outside any chunk of a region (26.3's uncached resolver). */
+    public Holder<Biome> uncachedNoiseBiome(int quartX, int quartY, int quartZ) {
+        return noiseBiome(quartX, quartY, quartZ);
+    }
+
+    public long seed() {
+        return seed;
+    }
+
+    public void applyBiomeDecoration(final WorldGenLevel level, final ChunkAccess chunk) {
+        ChunkPos centerPos = chunk.getPos();
+        SectionPos sectionPos = SectionPos.of(centerPos, level.getMinSectionY());
+        BlockPos origin = sectionPos.origin();
+        java.util.List<FeatureSorter.StepFeatureData> featureList = this.featuresPerStep.get();
+        WorldgenRandom random = new WorldgenRandom(new XoroshiroRandomSource(RandomSupport.generateUniqueSeed()));
+        long decorationSeed = random.setDecorationSeed(level.getSeed(), origin.getX(), origin.getZ());
+        Set<Holder<Biome>> possibleBiomes = new java.util.HashSet<>();
+        ChunkPos.rangeClosed(sectionPos.chunk(), 1).forEach(chunkPos -> {
+            ChunkAccess chunkInRange = level.getChunk(chunkPos.x(), chunkPos.z());
+            // 26.3: every section's biomes (LevelChunkSection.getBiomes().getAll)
+            for (Holder<Biome> biome : chunkInRange.biomes()) {
+                if (biome != null) {
+                    possibleBiomes.add(biome);
+                }
+            }
+        });
+        possibleBiomes.retainAll(this.biomeSource.possibleBiomes());
+        int featureStepCount = featureList.size();
+        FeaturePlacer placer = new FeaturePlacer(level, this);
+        int generationSteps = Math.max(GenerationStep.Decoration.values().length, featureStepCount);
+
+        for (int stepIndex = 0; stepIndex < generationSteps; stepIndex++) {
+            if (stepIndex < featureStepCount) {
+                java.util.Set<Integer> possibleFeaturesThisStep = new java.util.HashSet<>();
+
+                for (Holder<Biome> biome : possibleBiomes) {
+                    java.util.List<HolderSet<PlacedFeature>> featuresInBiome = this.getBiomeGenerationSettings(biome).features();
+                    if (stepIndex < featuresInBiome.size()) {
+                        HolderSet<PlacedFeature> featuresInBiomeThisStep = featuresInBiome.get(stepIndex);
+                        FeatureSorter.StepFeatureData stepFeatureData = featureList.get(stepIndex);
+                        featuresInBiomeThisStep.stream()
+                            .map(Holder::value)
+                            .forEach(feature -> possibleFeaturesThisStep.add(stepFeatureData.indexMapping().applyAsInt(feature)));
+                    }
+                }
+
+                int[] indexArray = possibleFeaturesThisStep.stream().mapToInt(Integer::intValue).sorted().toArray();
+                FeatureSorter.StepFeatureData stepFeatureData = featureList.get(stepIndex);
+
+                for (int globalIndexOfFeature : indexArray) {
+                    PlacedFeature feature = stepFeatureData.features().get(globalIndexOfFeature);
+                    random.setFeatureSeed(decorationSeed, globalIndexOfFeature, stepIndex);
+                    try {
+                        placer.placeWithBiomeCheck(feature, random, origin);
+                    } catch (RuntimeException e) {
+                        // 26.3 crashes the game here; the port logs the feature it cannot place yet, once
+                        FeatureErrors.report(feature, e);
+                    }
+                }
+            }
+        }
+    }
 }
+

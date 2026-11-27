@@ -106,12 +106,67 @@ public final class Util {
         return v -> lookup.getOrDefault(v, -1);
     }
 
+    public static <T extends Throwable> T pauseInIde(final T t) {
+        return t;
+    }
+
     public static void logAndPauseIfInIde(final String message) {
         LogUtils.getLogger().error(message);
     }
 
     public static void logAndPauseIfInIde(final String message, final Throwable throwable) {
         LogUtils.getLogger().error(message, throwable);
+    }
+
+    public static <K, V> java.util.stream.Collector<Map.Entry<? extends K, ? extends V>, ?, Map<K, V>> toMap() {
+        return java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue);
+    }
+
+    public static <K extends Enum<K>, V> Map<K, V> makeEnumMap(final Class<K> keyType, final java.util.function.Function<K, V> function) {
+        java.util.EnumMap<K, V> map = new java.util.EnumMap<>(keyType);
+        for (K key : keyType.getEnumConstants()) {
+            map.put(key, function.apply(key));
+        }
+        return map;
+    }
+
+    public static <K, V1, V2> Map<K, V2> mapValues(final Map<K, V1> map, final java.util.function.Function<? super V1, V2> valueMapper) {
+        return map.entrySet().stream().collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, e -> valueMapper.apply(e.getValue())));
+    }
+
+    public static <T> List<T> toShuffledList(final java.util.stream.Stream<T> stream, final RandomSource random) {
+        ObjectArrayList<T> result = new ObjectArrayList<>(stream.collect(java.util.stream.Collectors.toList()));
+        shuffle(result, random);
+        return result;
+    }
+
+    public static com.futureold.worldgen.fastutil.ints.IntArrayList toShuffledList(final IntStream stream, final RandomSource random) {
+        com.futureold.worldgen.fastutil.ints.IntArrayList result = com.futureold.worldgen.fastutil.ints.IntArrayList.wrap(stream.toArray());
+        int size = result.size();
+        for (int i = size; i > 1; i--) {
+            int swapTo = random.nextInt(i);
+            result.set(i - 1, result.set(swapTo, result.getInt(i - 1)));
+        }
+        return result;
+    }
+
+    public static Consumer<String> prefix(final String prefix, final Consumer<String> consumer) {
+        return s -> consumer.accept(prefix + s);
+    }
+
+    public static <T> ToIntFunction<T> createIndexIdentityLookup(final List<T> values) {
+        int size = values.size();
+        if (size < 8) {
+            return values::indexOf;
+        }
+        java.util.IdentityHashMap<T, Integer> lookup = new java.util.IdentityHashMap<>(size);
+        for (int i = 0; i < size; i++) {
+            lookup.put(values.get(i), i);
+        }
+        return t -> {
+            Integer i = lookup.get(t);
+            return i == null ? -1 : i;
+        };
     }
 
     public static <K, V> List<V> valuesOf(Map<K, V> map) {

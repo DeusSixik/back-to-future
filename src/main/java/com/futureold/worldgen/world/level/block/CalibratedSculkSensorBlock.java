@@ -1,0 +1,36 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.block.CalibratedSculkSensorBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.block;
+
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.world.level.BlockGetter;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.block.state.StateDefinition;
+import com.futureold.worldgen.world.level.block.state.properties.BlockStateProperties;
+import com.futureold.worldgen.world.level.block.state.properties.EnumProperty;
+
+public class CalibratedSculkSensorBlock extends SculkSensorBlock {
+   public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+
+   public CalibratedSculkSensorBlock(final BlockBehaviour.Properties properties) {
+      super(properties);
+      this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
+   }
+
+   @Override
+   public int getSignal(final BlockState state, final BlockGetter level, final BlockPos pos, final Direction direction) {
+      return direction != state.getValue(FACING) ? super.ownSignal(state, level, pos) : 0;
+   }
+
+   @Override
+   protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+      super.createBlockStateDefinition(builder);
+      builder.add(FACING);
+   }
+
+   @Override
+   public int getActiveTicks() {
+      return 10;
+   }
+}

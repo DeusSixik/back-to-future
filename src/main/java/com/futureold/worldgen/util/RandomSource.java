@@ -1,7 +1,7 @@
 // Ported from Minecraft 26.3: net.minecraft.util.RandomSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util;
 
-import io.netty.util.internal.ThreadLocalRandom;
+import java.util.concurrent.ThreadLocalRandom;
 import com.futureold.worldgen.world.level.levelgen.LegacyRandomSource;
 import com.futureold.worldgen.world.level.levelgen.PositionalRandomFactory;
 import com.futureold.worldgen.world.level.levelgen.RandomSupport;

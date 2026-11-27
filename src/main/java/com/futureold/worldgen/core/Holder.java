@@ -84,7 +84,7 @@ public interface Holder<T> {
     class Reference<T> implements Holder<T> {
 
         private final Registry<T> owner;
-        private final ResourceKey<T> key;
+        private ResourceKey<T> key;
         private final Supplier<T> loader;
         private volatile T value;
 
@@ -118,6 +118,11 @@ public interface Holder<T> {
         /** For entries registered with their value. */
         void bind(T value) {
             this.value = value;
+        }
+
+        /** An intrusive holder (made by its value, as 26.3's blocks and fluids) learns its key when registered. */
+        void bindKey(ResourceKey<T> key) {
+            this.key = key;
         }
 
         @Override

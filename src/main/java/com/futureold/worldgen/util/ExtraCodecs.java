@@ -76,6 +76,42 @@ public final class ExtraCodecs {
         return normal;
     }
 
+    /** 26.3's hexColor(8) or the colour as a number. */
+    public static final Codec<Integer> STRING_ARGB_COLOR = hexOrInt(8);
+    /** 26.3's hexColor(6) or the colour as a number. */
+    public static final Codec<Integer> STRING_RGB_COLOR = hexOrInt(6);
+
+    private static Codec<Integer> hexOrInt(final int digits) {
+        return json -> {
+            if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isString()) {
+                String s = json.getAsString();
+                if (s.startsWith("#") && s.length() == digits + 1) {
+                    try {
+                        return DataResult.success((int) Long.parseLong(s.substring(1), 16));
+                    } catch (NumberFormatException e) {
+                        return DataResult.error(() -> "Not a colour: " + s);
+                    }
+                }
+                return DataResult.error(() -> "Not a colour: " + s);
+            }
+            return Codec.INT.decodeJson(json);
+        };
+    }
+
+    public static <E extends Enum<E>> Codec<E> legacyEnum(final java.util.function.Function<String, E> valueOf) {
+        return Codec.STRING.comapFlatMap(key -> {
+            try {
+                return DataResult.success(valueOf.apply(key));
+            } catch (IllegalArgumentException ignored) {
+                return DataResult.error(() -> "No value with id: " + key);
+            }
+        }, Enum::toString);
+    }
+
+    public static <T> Codec<com.futureold.worldgen.core.HolderSet<T>> nonEmptyHolderSet(final Codec<com.futureold.worldgen.core.HolderSet<T>> listCodec) {
+        return listCodec.validate(list -> list.size() == 0 ? DataResult.error(() -> "List must have contents") : DataResult.success(list));
+    }
+
     public static <T> Codec<List<T>> nonEmptyList(final Codec<List<T>> listCodec) {
         return listCodec.validate(list -> list.isEmpty() ? DataResult.error(() -> "List must have contents") : DataResult.success(list));
     }

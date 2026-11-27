@@ -27,13 +27,14 @@ import com.google.gson.JsonObject;
  * registry ({@link #data}) makes an entry for any id asked and reads its value from 26.3's data file on first use;
  * tags of both are read from 26.3's tag files ({@code tags/<registry>/}).
  */
-public class Registry<T> implements HolderGetter<T> {
+public class Registry<T> implements HolderGetter<T>, Iterable<T> {
 
     private final ResourceKey<? extends Registry<T>> key;
     private final @Nullable Function<Identifier, T> loader;
     private final Map<Identifier, Holder.Reference<T>> byId = new ConcurrentHashMap<>();
     private final Map<Identifier, HolderSet.Named<T>> tags = new ConcurrentHashMap<>();
     private final Map<Object, Identifier> idOfValue = new ConcurrentHashMap<>();
+    private final Map<T, Holder.Reference<T>> intrusiveHolders = new java.util.IdentityHashMap<>();
 
     public Registry(ResourceKey<? extends Registry<T>> key, @Nullable Function<Identifier, T> loader) {
         this.key = key;
@@ -56,6 +57,16 @@ public class Registry<T> implements HolderGetter<T> {
         return key;
     }
 
+    /** 26.3's: the holder a block or a fluid makes for itself; its key comes with {@link #register}. */
+    public Holder.Reference<T> createIntrusiveHolder(final T value) {
+        Holder.Reference<T> ref = new Holder.Reference<>(this, null, () -> value);
+        ref.bind(value);
+        synchronized (intrusiveHolders) {
+            intrusiveHolders.put(value, ref);
+        }
+        return ref;
+    }
+
     // ---- 26.3's static helpers ----
 
     public static <V, T extends V> T register(Registry<V> registry, String name, T value) {
@@ -63,7 +74,15 @@ public class Registry<T> implements HolderGetter<T> {
     }
 
     public static <V, T extends V> T register(Registry<V> registry, Identifier id, T value) {
-        Holder.Reference<V> ref = new Holder.Reference<>(registry, ResourceKey.create(registry.key, id), () -> value);
+        Holder.Reference<V> ref;
+        synchronized (registry.intrusiveHolders) {
+            ref = registry.intrusiveHolders.remove(value);
+        }
+        if (ref != null) {
+            ref.bindKey(ResourceKey.create(registry.key, id));
+        } else {
+            ref = new Holder.Reference<>(registry, ResourceKey.create(registry.key, id), () -> value);
+        }
         ref.bind(value);
         registry.byId.put(id, ref);
         registry.idOfValue.put(value, id);
@@ -133,6 +152,12 @@ public class Registry<T> implements HolderGetter<T> {
 
     public Stream<Holder.Reference<T>> listElements() {
         return new ArrayList<>(byId.values()).stream();
+    }
+
+    /** The registered values (26.3's registry is Iterable): blocks and fluids made so far. */
+    @Override
+    public java.util.Iterator<T> iterator() {
+        return byId.values().stream().filter(Holder.Reference::isBound).map(Holder.Reference::value).iterator();
     }
 
     public Holder<T> wrapAsHolder(T value) {

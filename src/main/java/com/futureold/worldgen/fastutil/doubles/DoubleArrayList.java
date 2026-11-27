@@ -8,6 +8,25 @@ public class DoubleArrayList extends ArrayList<Double> implements DoubleList {
 
     public DoubleArrayList() {}
 
+    public DoubleArrayList(double[] values) {
+        this(values, values.length);
+    }
+
+    private DoubleArrayList(double[] values, int length) {
+        super(length);
+        for (int i = 0; i < length; i++) {
+            add(values[i]);
+        }
+    }
+
+    public static DoubleArrayList wrap(double[] values) {
+        return new DoubleArrayList(values);
+    }
+
+    public static DoubleArrayList wrap(double[] values, int length) {
+        return new DoubleArrayList(values, length);
+    }
+
     public DoubleArrayList(int capacity) {
         super(capacity);
     }

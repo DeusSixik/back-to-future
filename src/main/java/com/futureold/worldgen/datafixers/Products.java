@@ -2,6 +2,7 @@ package com.futureold.worldgen.datafixers;
 
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
+import com.futureold.worldgen.datafixers.kinds.App;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.google.gson.JsonObject;
 
@@ -30,6 +31,18 @@ public final class Products {
 
     public static final class P1<F, T1> {
 
+        public <T2, T3, T4, T5, T6, T7> P7<F, T1, T2, T3, T4, T5, T6, T7> and(P6<F, T2, T3, T4, T5, T6, T7> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 7);
+            System.arraycopy(more.fields, 0, all, 1, 6);
+            return new P7<>(all);
+        }
+
+        public <T2, T3, T4, T5, T6> P6<F, T1, T2, T3, T4, T5, T6> and(P5<F, T2, T3, T4, T5, T6> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 6);
+            System.arraycopy(more.fields, 0, all, 1, 5);
+            return new P6<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P1(RecordCodecBuilder<?, T1> t1) {
@@ -40,9 +53,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T2> P2<F, T1, T2> and(RecordCodecBuilder<?, T2> t2) {
+        public <T2> P2<F, T1, T2> and(App<F, T2> t2) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 2);
-            more[1] = t2;
+            more[1] = (RecordCodecBuilder<?, ?>) t2;
             return new P2<>(more);
         }
 
@@ -79,6 +92,18 @@ public final class Products {
 
     public static final class P2<F, T1, T2> {
 
+        public <T3, T4, T5, T6, T7, T8> P8<F, T1, T2, T3, T4, T5, T6, T7, T8> and(P6<F, T3, T4, T5, T6, T7, T8> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 8);
+            System.arraycopy(more.fields, 0, all, 2, 6);
+            return new P8<>(all);
+        }
+
+        public <T3, T4, T5, T6, T7> P7<F, T1, T2, T3, T4, T5, T6, T7> and(P5<F, T3, T4, T5, T6, T7> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 7);
+            System.arraycopy(more.fields, 0, all, 2, 5);
+            return new P7<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P2(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2) {
@@ -89,9 +114,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T3> P3<F, T1, T2, T3> and(RecordCodecBuilder<?, T3> t3) {
+        public <T3> P3<F, T1, T2, T3> and(App<F, T3> t3) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 3);
-            more[2] = t3;
+            more[2] = (RecordCodecBuilder<?, ?>) t3;
             return new P3<>(more);
         }
 
@@ -128,6 +153,18 @@ public final class Products {
 
     public static final class P3<F, T1, T2, T3> {
 
+        public <T4, T5, T6, T7, T8, T9> P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> and(P6<F, T4, T5, T6, T7, T8, T9> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 9);
+            System.arraycopy(more.fields, 0, all, 3, 6);
+            return new P9<>(all);
+        }
+
+        public <T4, T5, T6, T7, T8> P8<F, T1, T2, T3, T4, T5, T6, T7, T8> and(P5<F, T4, T5, T6, T7, T8> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 8);
+            System.arraycopy(more.fields, 0, all, 3, 5);
+            return new P8<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P3(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3) {
@@ -138,9 +175,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T4> P4<F, T1, T2, T3, T4> and(RecordCodecBuilder<?, T4> t4) {
+        public <T4> P4<F, T1, T2, T3, T4> and(App<F, T4> t4) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 4);
-            more[3] = t4;
+            more[3] = (RecordCodecBuilder<?, ?>) t4;
             return new P4<>(more);
         }
 
@@ -177,6 +214,18 @@ public final class Products {
 
     public static final class P4<F, T1, T2, T3, T4> {
 
+        public <T5, T6, T7, T8, T9, T10> P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> and(P6<F, T5, T6, T7, T8, T9, T10> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 10);
+            System.arraycopy(more.fields, 0, all, 4, 6);
+            return new P10<>(all);
+        }
+
+        public <T5, T6, T7, T8, T9> P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> and(P5<F, T5, T6, T7, T8, T9> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 9);
+            System.arraycopy(more.fields, 0, all, 4, 5);
+            return new P9<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P4(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4) {
@@ -187,9 +236,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T5> P5<F, T1, T2, T3, T4, T5> and(RecordCodecBuilder<?, T5> t5) {
+        public <T5> P5<F, T1, T2, T3, T4, T5> and(App<F, T5> t5) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 5);
-            more[4] = t5;
+            more[4] = (RecordCodecBuilder<?, ?>) t5;
             return new P5<>(more);
         }
 
@@ -226,6 +275,18 @@ public final class Products {
 
     public static final class P5<F, T1, T2, T3, T4, T5> {
 
+        public <T6, T7, T8, T9, T10, T11> P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> and(P6<F, T6, T7, T8, T9, T10, T11> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 11);
+            System.arraycopy(more.fields, 0, all, 5, 6);
+            return new P11<>(all);
+        }
+
+        public <T6, T7, T8, T9, T10> P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> and(P5<F, T6, T7, T8, T9, T10> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 10);
+            System.arraycopy(more.fields, 0, all, 5, 5);
+            return new P10<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P5(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5) {
@@ -236,9 +297,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T6> P6<F, T1, T2, T3, T4, T5, T6> and(RecordCodecBuilder<?, T6> t6) {
+        public <T6> P6<F, T1, T2, T3, T4, T5, T6> and(App<F, T6> t6) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 6);
-            more[5] = t6;
+            more[5] = (RecordCodecBuilder<?, ?>) t6;
             return new P6<>(more);
         }
 
@@ -275,6 +336,18 @@ public final class Products {
 
     public static final class P6<F, T1, T2, T3, T4, T5, T6> {
 
+        public <T7, T8, T9, T10, T11, T12> P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> and(P6<F, T7, T8, T9, T10, T11, T12> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 12);
+            System.arraycopy(more.fields, 0, all, 6, 6);
+            return new P12<>(all);
+        }
+
+        public <T7, T8, T9, T10, T11> P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> and(P5<F, T7, T8, T9, T10, T11> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 11);
+            System.arraycopy(more.fields, 0, all, 6, 5);
+            return new P11<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P6(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6) {
@@ -285,9 +358,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T7> P7<F, T1, T2, T3, T4, T5, T6, T7> and(RecordCodecBuilder<?, T7> t7) {
+        public <T7> P7<F, T1, T2, T3, T4, T5, T6, T7> and(App<F, T7> t7) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 7);
-            more[6] = t7;
+            more[6] = (RecordCodecBuilder<?, ?>) t7;
             return new P7<>(more);
         }
 
@@ -324,6 +397,18 @@ public final class Products {
 
     public static final class P7<F, T1, T2, T3, T4, T5, T6, T7> {
 
+        public <T8, T9, T10, T11, T12, T13> P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> and(P6<F, T8, T9, T10, T11, T12, T13> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 13);
+            System.arraycopy(more.fields, 0, all, 7, 6);
+            return new P13<>(all);
+        }
+
+        public <T8, T9, T10, T11, T12> P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> and(P5<F, T8, T9, T10, T11, T12> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 12);
+            System.arraycopy(more.fields, 0, all, 7, 5);
+            return new P12<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P7(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7) {
@@ -334,9 +419,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T8> P8<F, T1, T2, T3, T4, T5, T6, T7, T8> and(RecordCodecBuilder<?, T8> t8) {
+        public <T8> P8<F, T1, T2, T3, T4, T5, T6, T7, T8> and(App<F, T8> t8) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 8);
-            more[7] = t8;
+            more[7] = (RecordCodecBuilder<?, ?>) t8;
             return new P8<>(more);
         }
 
@@ -373,6 +458,18 @@ public final class Products {
 
     public static final class P8<F, T1, T2, T3, T4, T5, T6, T7, T8> {
 
+        public <T9, T10, T11, T12, T13, T14> P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> and(P6<F, T9, T10, T11, T12, T13, T14> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 14);
+            System.arraycopy(more.fields, 0, all, 8, 6);
+            return new P14<>(all);
+        }
+
+        public <T9, T10, T11, T12, T13> P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> and(P5<F, T9, T10, T11, T12, T13> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 13);
+            System.arraycopy(more.fields, 0, all, 8, 5);
+            return new P13<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P8(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8) {
@@ -383,9 +480,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T9> P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> and(RecordCodecBuilder<?, T9> t9) {
+        public <T9> P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> and(App<F, T9> t9) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 9);
-            more[8] = t9;
+            more[8] = (RecordCodecBuilder<?, ?>) t9;
             return new P9<>(more);
         }
 
@@ -422,6 +519,18 @@ public final class Products {
 
     public static final class P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> {
 
+        public <T10, T11, T12, T13, T14, T15> P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> and(P6<F, T10, T11, T12, T13, T14, T15> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 15);
+            System.arraycopy(more.fields, 0, all, 9, 6);
+            return new P15<>(all);
+        }
+
+        public <T10, T11, T12, T13, T14> P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> and(P5<F, T10, T11, T12, T13, T14> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 14);
+            System.arraycopy(more.fields, 0, all, 9, 5);
+            return new P14<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P9(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9) {
@@ -432,9 +541,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T10> P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> and(RecordCodecBuilder<?, T10> t10) {
+        public <T10> P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> and(App<F, T10> t10) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 10);
-            more[9] = t10;
+            more[9] = (RecordCodecBuilder<?, ?>) t10;
             return new P10<>(more);
         }
 
@@ -471,6 +580,18 @@ public final class Products {
 
     public static final class P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> {
 
+        public <T11, T12, T13, T14, T15, T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(P6<F, T11, T12, T13, T14, T15, T16> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 16);
+            System.arraycopy(more.fields, 0, all, 10, 6);
+            return new P16<>(all);
+        }
+
+        public <T11, T12, T13, T14, T15> P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> and(P5<F, T11, T12, T13, T14, T15> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 15);
+            System.arraycopy(more.fields, 0, all, 10, 5);
+            return new P15<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P10(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10) {
@@ -481,9 +602,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T11> P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> and(RecordCodecBuilder<?, T11> t11) {
+        public <T11> P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> and(App<F, T11> t11) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 11);
-            more[10] = t11;
+            more[10] = (RecordCodecBuilder<?, ?>) t11;
             return new P11<>(more);
         }
 
@@ -520,6 +641,12 @@ public final class Products {
 
     public static final class P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> {
 
+        public <T12, T13, T14, T15, T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(P5<F, T12, T13, T14, T15, T16> more) {
+            RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 16);
+            System.arraycopy(more.fields, 0, all, 11, 5);
+            return new P16<>(all);
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P11(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10, RecordCodecBuilder<?, T11> t11) {
@@ -530,9 +657,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T12> P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> and(RecordCodecBuilder<?, T12> t12) {
+        public <T12> P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> and(App<F, T12> t12) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 12);
-            more[11] = t12;
+            more[11] = (RecordCodecBuilder<?, ?>) t12;
             return new P12<>(more);
         }
 
@@ -579,9 +706,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T13> P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> and(RecordCodecBuilder<?, T13> t13) {
+        public <T13> P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> and(App<F, T13> t13) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 13);
-            more[12] = t13;
+            more[12] = (RecordCodecBuilder<?, ?>) t13;
             return new P13<>(more);
         }
 
@@ -628,9 +755,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T14> P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> and(RecordCodecBuilder<?, T14> t14) {
+        public <T14> P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> and(App<F, T14> t14) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 14);
-            more[13] = t14;
+            more[13] = (RecordCodecBuilder<?, ?>) t14;
             return new P14<>(more);
         }
 
@@ -671,9 +798,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T15> P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> and(RecordCodecBuilder<?, T15> t15) {
+        public <T15> P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> and(App<F, T15> t15) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 15);
-            more[14] = t15;
+            more[14] = (RecordCodecBuilder<?, ?>) t15;
             return new P15<>(more);
         }
 
@@ -708,9 +835,9 @@ public final class Products {
             this.fields = fields;
         }
 
-        public <T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(RecordCodecBuilder<?, T16> t16) {
+        public <T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(App<F, T16> t16) {
             RecordCodecBuilder<?, ?>[] more = java.util.Arrays.copyOf(fields, 16);
-            more[15] = t16;
+            more[15] = (RecordCodecBuilder<?, ?>) t16;
             return new P16<>(more);
         }
 

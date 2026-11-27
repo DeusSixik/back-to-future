@@ -11,6 +11,7 @@ import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import com.futureold.worldgen.world.level.levelgen.NoiseGeneratorSettings;
+import com.futureold.worldgen.world.level.levelgen.carver.WorldCarver;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunctions;
 import com.futureold.worldgen.world.level.levelgen.material.condition.MaterialCondition;
 import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
@@ -36,8 +37,15 @@ public final class WorldgenRegistries {
         FACTORIES.put(Registries.MATERIAL_CONDITION, () -> Registry.data(Registries.MATERIAL_CONDITION, MaterialCondition.DIRECT_CODEC));
         FACTORIES.put(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST,
             () -> Registry.data(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST, MultiNoiseBiomeSourceParameterList.DIRECT_CODEC));
+        FACTORIES.put(Registries.CARVER, () -> Registry.data(Registries.CARVER, WorldCarver.DIRECT_CODEC));
+        FACTORIES.put(Registries.FEATURE, () -> Registry.data(Registries.FEATURE, com.futureold.worldgen.world.level.levelgen.feature.Feature.DIRECT_CODEC));
+        FACTORIES.put(Registries.PLACED_FEATURE,
+            () -> Registry.data(Registries.PLACED_FEATURE, com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC));
+        FACTORIES.put(Registries.BLOCK_STATE_PROVIDER, () -> Registry.data(Registries.BLOCK_STATE_PROVIDER,
+            com.futureold.worldgen.world.level.levelgen.feature.stateproviders.BlockStateProvider.DIRECT_CODEC));
         // built in
         FACTORIES.put(Registries.BLOCK, () -> BuiltInRegistries.BLOCK);
+        FACTORIES.put(Registries.FLUID, () -> BuiltInRegistries.FLUID);
         FACTORIES.put(Registries.BIOME, () -> Registry.data(Registries.BIOME, Biome.DIRECT_CODEC));
     }
 

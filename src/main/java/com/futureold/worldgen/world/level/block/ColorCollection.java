@@ -8,13 +8,58 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import com.futureold.worldgen.world.item.DyeColor;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.commons.TriFunction;
 
 public record ColorCollection<T>(
    T white, T orange, T magenta, T lightBlue, T yellow, T lime, T pink, T gray, T lightGray, T cyan, T purple, T blue, T brown, T green, T red, T black
 ) {
+   public static final ColorCollection<DyeColor> VALUES = new ColorCollection<>(
+      DyeColor.WHITE,
+      DyeColor.ORANGE,
+      DyeColor.MAGENTA,
+      DyeColor.LIGHT_BLUE,
+      DyeColor.YELLOW,
+      DyeColor.LIME,
+      DyeColor.PINK,
+      DyeColor.GRAY,
+      DyeColor.LIGHT_GRAY,
+      DyeColor.CYAN,
+      DyeColor.PURPLE,
+      DyeColor.BLUE,
+      DyeColor.BROWN,
+      DyeColor.GREEN,
+      DyeColor.RED,
+      DyeColor.BLACK
+   );
+   public static final ColorCollection<String> NAMES = VALUES.map(DyeColor::getName);
 
    public static <T> ColorCollection<T> create(final T value) {
       return new ColorCollection<>(value, value, value, value, value, value, value, value, value, value, value, value, value, value, value, value);
+   }
+
+   public static <B extends Block, Id> ColorCollection<Block> registerBlocks(
+      final ColorCollection<Id> ids,
+      final TriFunction<Id, Function<BlockBehaviour.Properties, Block>, BlockBehaviour.Properties, Block> register,
+      final BiFunction<DyeColor, BlockBehaviour.Properties, B> colorBlockFactory,
+      final Function<DyeColor, BlockBehaviour.Properties> propertiesSupplier
+   ) {
+      return zipMap(
+         VALUES,
+         ids,
+         (color, id) -> (Block)register.apply(
+            id, (Function<BlockBehaviour.Properties, Block>)p -> colorBlockFactory.apply(color, p), propertiesSupplier.apply(color)
+         )
+      );
+   }
+
+
+
+
+
+   public static ColorCollection<String> prefixWithColor(final ColorCollection<String> ids) {
+      return zipMap(NAMES, ids, (color, id) -> color + "_" + id);
    }
 
    public List<T> asList() {
@@ -40,6 +85,27 @@ public record ColorCollection<T>(
       consumer.accept(this.green);
       consumer.accept(this.red);
       consumer.accept(this.black);
+   }
+
+   public T pick(final DyeColor dyeColor) {
+      return (T)(switch (dyeColor) {
+         case WHITE -> this.white;
+         case ORANGE -> this.orange;
+         case MAGENTA -> this.magenta;
+         case LIGHT_BLUE -> this.lightBlue;
+         case YELLOW -> this.yellow;
+         case LIME -> this.lime;
+         case PINK -> this.pink;
+         case GRAY -> this.gray;
+         case LIGHT_GRAY -> this.lightGray;
+         case CYAN -> this.cyan;
+         case PURPLE -> this.purple;
+         case BLUE -> this.blue;
+         case BROWN -> this.brown;
+         case GREEN -> this.green;
+         case RED -> this.red;
+         case BLACK -> this.black;
+      });
    }
 
    public <U> ColorCollection<U> map(final Function<T, U> mapper) {

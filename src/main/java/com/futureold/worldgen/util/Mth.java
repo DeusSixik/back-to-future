@@ -6,6 +6,8 @@ import java.util.UUID;
 import java.util.function.IntPredicate;
 import java.util.stream.IntStream;
 import com.futureold.worldgen.core.Vec3i;
+import com.futureold.worldgen.world.phys.AABB;
+import com.futureold.worldgen.world.phys.Vec3;
 import org.apache.commons.lang3.math.Fraction;
 import org.apache.commons.lang3.math.NumberUtils;
 
@@ -342,6 +344,45 @@ public class Mth {
       return (value - min) / (max - min);
    }
 
+   public static boolean rayIntersectsAABB(final Vec3 rayStart, final Vec3 rayDir, final AABB aabb) {
+      double centerX = (aabb.minX + aabb.maxX) * 0.5;
+      double boxExtentX = (aabb.maxX - aabb.minX) * 0.5;
+      double diffX = rayStart.x - centerX;
+      if (Math.abs(diffX) > boxExtentX && diffX * rayDir.x >= 0.0) {
+         return false;
+      }
+
+      double centerY = (aabb.minY + aabb.maxY) * 0.5;
+      double boxExtentY = (aabb.maxY - aabb.minY) * 0.5;
+      double diffY = rayStart.y - centerY;
+      if (Math.abs(diffY) > boxExtentY && diffY * rayDir.y >= 0.0) {
+         return false;
+      }
+
+      double centerZ = (aabb.minZ + aabb.maxZ) * 0.5;
+      double boxExtentZ = (aabb.maxZ - aabb.minZ) * 0.5;
+      double diffZ = rayStart.z - centerZ;
+      if (Math.abs(diffZ) > boxExtentZ && diffZ * rayDir.z >= 0.0) {
+         return false;
+      }
+
+      double andrewWooDiffX = Math.abs(rayDir.x);
+      double andrewWooDiffY = Math.abs(rayDir.y);
+      double andrewWooDiffZ = Math.abs(rayDir.z);
+      double f = rayDir.y * diffZ - rayDir.z * diffY;
+      if (Math.abs(f) > boxExtentY * andrewWooDiffZ + boxExtentZ * andrewWooDiffY) {
+         return false;
+      }
+
+      f = rayDir.z * diffX - rayDir.x * diffZ;
+      if (Math.abs(f) > boxExtentX * andrewWooDiffZ + boxExtentZ * andrewWooDiffX) {
+         return false;
+      }
+
+      f = rayDir.x * diffY - rayDir.y * diffX;
+      return Math.abs(f) < boxExtentX * andrewWooDiffY + boxExtentY * andrewWooDiffX;
+   }
+
    public static double atan2(double y, double x) {
       double d2 = x * x + y * y;
       if (Double.isNaN(d2)) {
@@ -416,6 +457,57 @@ public class Mth {
       return 0.6666667F * y + 1.0F / (3.0F * y * y * x);
    }
 
+   public static int hsvToRgb(final float hue, final float saturation, final float value) {
+      return hsvToArgb(hue, saturation, value, 0);
+   }
+
+   public static int hsvToArgb(final float hue, final float saturation, final float value, final int alpha) {
+      int h = (int)(hue * 6.0F) % 6;
+      float f = hue * 6.0F - h;
+      float p = value * (1.0F - saturation);
+      float q = value * (1.0F - f * saturation);
+      float t = value * (1.0F - (1.0F - f) * saturation);
+      float red;
+      float green;
+      float blue;
+      switch (h) {
+         case 0:
+            red = value;
+            green = t;
+            blue = p;
+            break;
+         case 1:
+            red = q;
+            green = value;
+            blue = p;
+            break;
+         case 2:
+            red = p;
+            green = value;
+            blue = t;
+            break;
+         case 3:
+            red = p;
+            green = q;
+            blue = value;
+            break;
+         case 4:
+            red = t;
+            green = p;
+            blue = value;
+            break;
+         case 5:
+            red = value;
+            green = p;
+            blue = q;
+            break;
+         default:
+            throw new RuntimeException("Something went wrong when converting from HSV to RGB. Input was " + hue + ", " + saturation + ", " + value);
+      }
+
+      return ARGB.color(alpha, clamp((int)(red * 255.0F), 0, 255), clamp((int)(green * 255.0F), 0, 255), clamp((int)(blue * 255.0F), 0, 255));
+   }
+
    public static int murmurHash3Mixer(int hash) {
       hash ^= hash >>> 16;
       hash *= -2048144789;
@@ -472,6 +564,10 @@ public class Mth {
       final float x111
    ) {
       return lerp(alpha3, lerp2(alpha1, alpha2, x000, x100, x010, x110), lerp2(alpha1, alpha2, x001, x101, x011, x111));
+   }
+
+   public static Vec3 lerp(final double alpha, final Vec3 p1, final Vec3 p2) {
+      return new Vec3(lerp(alpha, p1.x, p2.x), lerp(alpha, p1.y, p2.y), lerp(alpha, p1.z, p2.z));
    }
 
    public static double lerp(final double alpha1, final double p0, final double p1) {

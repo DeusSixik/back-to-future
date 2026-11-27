@@ -1,0 +1,48 @@
+// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.ArrayVoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.phys.shapes;
+
+import com.futureold.worldgen.fastutil.doubles.DoubleArrayList;
+import com.futureold.worldgen.fastutil.doubles.DoubleList;
+import java.util.Arrays;
+import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.util.Util;
+
+public class ArrayVoxelShape extends VoxelShape {
+   private final DoubleList xs;
+   private final DoubleList ys;
+   private final DoubleList zs;
+
+   ArrayVoxelShape(final DiscreteVoxelShape shape, final double[] xs, final double[] ys, final double[] zs) {
+      this(
+         shape,
+         DoubleArrayList.wrap(Arrays.copyOf(xs, shape.getXSize() + 1)),
+         DoubleArrayList.wrap(Arrays.copyOf(ys, shape.getYSize() + 1)),
+         DoubleArrayList.wrap(Arrays.copyOf(zs, shape.getZSize() + 1))
+      );
+   }
+
+   ArrayVoxelShape(final DiscreteVoxelShape shape, final DoubleList xs, final DoubleList ys, final DoubleList zs) {
+      super(shape);
+      int xSize = shape.getXSize() + 1;
+      int ySize = shape.getYSize() + 1;
+      int zSize = shape.getZSize() + 1;
+      if (xSize == xs.size() && ySize == ys.size() && zSize == zs.size()) {
+         this.xs = xs;
+         this.ys = ys;
+         this.zs = zs;
+      } else {
+         throw (IllegalArgumentException)Util.pauseInIde(
+            new IllegalArgumentException("Lengths of point arrays must be consistent with the size of the VoxelShape.")
+         );
+      }
+   }
+
+   @Override
+   public DoubleList getCoords(final Direction.Axis axis) {
+      return switch (axis) {
+         case X -> this.xs;
+         case Y -> this.ys;
+         case Z -> this.zs;
+      };
+   }
+}

@@ -1,54 +1,117 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.material.FluidState (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.material;
 
-import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.serialization.Codec;
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.core.Holder;
+import com.futureold.worldgen.core.TypedInstance;
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
+import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.block.state.StateHolder;
+import com.futureold.worldgen.world.level.block.state.properties.Property;
+import com.futureold.worldgen.world.phys.AABB;
+import com.futureold.worldgen.world.phys.Vec3;
+import com.futureold.worldgen.world.phys.shapes.VoxelShape;
+import com.futureold.worldgen.annotations.Nullable;
 
-/** Shim of 26.3's {@code FluidState}: its fluid and amount (8 for a source). */
-public final class FluidState {
+public final class FluidState extends StateHolder<Fluid, FluidState> implements TypedInstance<Fluid> {
+   public static final Codec<FluidState> CODEC = codec(BuiltInRegistries.FLUID.byNameCodec(), Fluid::defaultFluidState, Fluid::getStateDefinition).stable();
+   public static final int AMOUNT_MAX = 9;
+   public static final int AMOUNT_FULL = 8;
 
-    private final Fluid type;
-    private final int amount;
+   public FluidState(final Fluid owner, final Property<?>[] propertyKeys, final Comparable<?>[] propertyValues) {
+      super(owner, propertyKeys, propertyValues);
+   }
 
-    FluidState(Fluid type, int amount) {
-        this.type = type;
-        this.amount = amount;
-    }
+   public Fluid getType() {
+      return this.owner;
+   }
 
-    public Fluid getType() {
-        return type;
-    }
+   public boolean isSource() {
+      return this.getType().isSource(this);
+   }
 
-    public boolean isEmpty() {
-        return type == Fluids.EMPTY;
-    }
+   public boolean isSourceOfType(final Fluid fluidType) {
+      return this.owner == fluidType && this.owner.isSource(this);
+   }
 
-    public boolean isSource() {
-        return type.isSource();
-    }
+   public boolean isEmpty() {
+      return this.getType().isEmpty();
+   }
 
-    public int getAmount() {
-        return amount;
-    }
+   public float getHeight(final BlockGetter level, final BlockPos pos) {
+      return this.getType().getHeight(this, level, pos);
+   }
 
-    public boolean is(Fluid fluid) {
-        return type == fluid;
-    }
+   public float getHeightForCamera(final BlockGetter level, final BlockPos pos) {
+      if (this.isSource()) {
+         BlockPos posAbove = pos.above();
+         if (level.getBlockState(posAbove).isFaceSturdy(level, posAbove, Direction.DOWN)) {
+            return 1.0F;
+         }
+      }
 
-    /** Water of either kind: 26.3's tag minecraft:water. */
-    public boolean isWater() {
-        return type == Fluids.WATER || type == Fluids.FLOWING_WATER;
-    }
+      return this.getHeight(level, pos);
+   }
 
-    /** Lava of either kind: 26.3's tag minecraft:lava. */
-    public boolean isLava() {
-        return type == Fluids.LAVA || type == Fluids.FLOWING_LAVA;
-    }
+   public float getOwnHeight() {
+      return this.getType().getOwnHeight(this);
+   }
 
-    public BlockState createLegacyBlock() {
-        if (isEmpty()) {
-            return Blocks.AIR.defaultBlockState();
-        }
-        int level = isSource() ? 0 : 8 - amount;
-        return (isWater() ? Blocks.WATER : Blocks.LAVA).defaultBlockState().with("level", Integer.toString(level));
-    }
+   public boolean isFull() {
+      return this.getAmount() == 8;
+   }
+
+   public int getAmount() {
+      return this.getType().getAmount(this);
+   }
+
+   public boolean shouldRenderBackwardUpFace(final BlockGetter level, final BlockPos above) {
+      for (int ox = -1; ox <= 1; ox++) {
+         for (int oz = -1; oz <= 1; oz++) {
+            BlockPos offset = above.offset(ox, 0, oz);
+            FluidState fluidState = level.getFluidState(offset);
+            if (!fluidState.getType().isSame(this.getType()) && !level.getBlockState(offset).isSolidRender()) {
+               return true;
+            }
+         }
+      }
+
+      return false;
+   }
+
+   public boolean isRandomlyTicking() {
+      return this.getType().isRandomlyTicking();
+   }
+
+   public Vec3 getFlow(final BlockGetter level, final BlockPos pos) {
+      return this.getType().getFlow(level, pos, this);
+   }
+
+   public BlockState createLegacyBlock() {
+      return this.getType().createLegacyBlock(this);
+   }
+
+   @Override
+   public Holder<Fluid> typeHolder() {
+      return this.getType().builtInRegistryHolder();
+   }
+
+   public float getExplosionResistance() {
+      return this.getType().getExplosionResistance();
+   }
+
+   public boolean canBeReplacedWith(final BlockGetter level, final BlockPos pos, final Fluid other, final Direction direction) {
+      return this.getType().canBeReplacedWith(this, level, pos, other, direction);
+   }
+
+   public VoxelShape getShape(final BlockGetter level, final BlockPos pos) {
+      return this.getType().getShape(this, level, pos);
+   }
+
+   public @Nullable AABB getAABB(final BlockGetter level, final BlockPos pos) {
+      return this.getType().getAABB(this, level, pos);
+   }
 }

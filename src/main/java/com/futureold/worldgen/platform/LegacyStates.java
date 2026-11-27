@@ -16,6 +16,7 @@ import net.minecraft.init.Blocks;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -30,6 +31,11 @@ import com.google.gson.JsonParser;
  * still liquid before a flowing one. A state the mod has not is air, written to the log once.
  */
 public final class LegacyStates {
+
+    static {
+        // as 26.3's Bootstrap: the registries (with Fluids and Blocks) before anything naming a block
+        com.futureold.worldgen.core.registries.BuiltInRegistries.bootstrap();
+    }
 
     private static final Logger LOG = LogManager.getLogger("futureold-worldgen");
     private static final Map<String, List<Row>> ROWS = load();
@@ -68,8 +74,22 @@ public final class LegacyStates {
         }
     }
 
-    public static Legacy resolve(BlockState state) {
-        String id = state.getBlock().id().toString();
+    private static final java.util.concurrent.ConcurrentHashMap<BlockState, Legacy> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The 1.7.10 block of a 26.3 state (resolved once). */
+    public static Legacy of(BlockState state) {
+        Legacy l = CACHE.get(state);
+        if (l == null) {
+            l = resolve(state);
+            CACHE.putIfAbsent(state, l);
+        }
+        return l;
+    }
+
+    private static Legacy resolve(BlockState state) {
+        String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        Map<String, String> values = new HashMap<>();
+        state.getValues().forEach(v -> values.put(v.property().getName(), v.valueName()));
         List<Row> rows = ROWS.get(id);
         Row best = null;
         int bestScore = -1;
@@ -78,7 +98,7 @@ public final class LegacyStates {
                 int score = 0;
                 boolean agrees = true;
                 for (Map.Entry<String, String> p : r.properties.entrySet()) {
-                    String v = state.properties().get(p.getKey());
+                    String v = values.get(p.getKey());
                     if (v == null) {
                         continue;
                     }

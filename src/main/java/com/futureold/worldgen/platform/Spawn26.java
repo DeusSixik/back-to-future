@@ -12,6 +12,11 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public final class Spawn26 {
 
+    static {
+        // as 26.3's Bootstrap: the registries (with Fluids and Blocks) before anything naming a block
+        com.futureold.worldgen.core.registries.BuiltInRegistries.bootstrap();
+    }
+
     @SubscribeEvent
     public void onCreateSpawn(WorldEvent.CreateSpawnPosition event) {
         if (WorldType26.INSTANCE == null || event.world.provider.dimensionId != 0

@@ -6,6 +6,7 @@ import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.fastutil.longs.LongOpenHashSet;
 import com.futureold.worldgen.fastutil.longs.LongSet;
 import java.util.ArrayDeque;
+import java.util.List;
 import java.util.Queue;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -13,15 +14,15 @@ import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-import javax.annotation.concurrent.Immutable;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
+import com.futureold.worldgen.world.phys.AABB;
+import com.futureold.worldgen.world.phys.Vec3;
 import org.apache.commons.lang3.Validate;
 import com.futureold.worldgen.annotations.Nullable;
 
-@Immutable
 public class BlockPos extends Vec3i {
    public static final Codec<BlockPos> CODEC = Codec.INT_STREAM
       .comapFlatMap(
@@ -207,6 +208,14 @@ public class BlockPos extends Vec3i {
       return new BlockPos.MutableBlockPos(this.getX(), this.getY(), this.getZ());
    }
 
+   public Vec3 clampLocationWithin(final Vec3 location) {
+      return new Vec3(
+         Mth.clamp(location.x, this.getX() + 1.0E-5F, this.getX() + 1.0 - 1.0E-5F),
+         Mth.clamp(location.y, this.getY() + 1.0E-5F, this.getY() + 1.0 - 1.0E-5F),
+         Mth.clamp(location.z, this.getZ() + 1.0E-5F, this.getZ() + 1.0 - 1.0E-5F)
+      );
+   }
+
    public static Iterable<BlockPos> randomInCube(final RandomSource random, final int limit, final BlockPos center, final int sizeToScanInAllDirections) {
       return randomBetweenClosed(
          random,
@@ -306,6 +315,12 @@ public class BlockPos extends Vec3i {
       };
    }
 
+   public static Iterable<BlockPos> betweenClosed(final AABB box) {
+      BlockPos startPos = containing(box.minX, box.minY, box.minZ);
+      BlockPos endPos = containing(box.maxX, box.maxY, box.maxZ);
+      return betweenClosed(startPos, endPos);
+   }
+
    public static Iterable<BlockPos> betweenClosed(final BlockPos a, final BlockPos b) {
       return betweenClosed(
          Math.min(a.getX(), b.getX()),
@@ -330,6 +345,10 @@ public class BlockPos extends Vec3i {
          Math.max(boundingBox.minY(), boundingBox.maxY()),
          Math.max(boundingBox.minZ(), boundingBox.maxZ())
       );
+   }
+
+   public static Stream<BlockPos> betweenClosedStream(final AABB box) {
+      return betweenClosedStream(Mth.floor(box.minX), Mth.floor(box.minY), Mth.floor(box.minZ), Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ));
    }
 
    public static Stream<BlockPos> betweenClosedStream(final int minX, final int minY, final int minZ, final int maxX, final int maxY, final int maxZ) {
@@ -460,6 +479,100 @@ public class BlockPos extends Vec3i {
       }
 
       return count;
+   }
+
+   public static Iterable<BlockPos> betweenCornersInDirection(final AABB aabb, final Vec3 direction) {
+      Vec3 minCorner = aabb.getMinPosition();
+      int firstCornerX = Mth.floor(minCorner.x());
+      int firstCornerY = Mth.floor(minCorner.y());
+      int firstCornerZ = Mth.floor(minCorner.z());
+      Vec3 maxCorner = aabb.getMaxPosition();
+      int secondCornerX = Mth.floor(maxCorner.x());
+      int secondCornerY = Mth.floor(maxCorner.y());
+      int secondCornerZ = Mth.floor(maxCorner.z());
+      return betweenCornersInDirection(firstCornerX, firstCornerY, firstCornerZ, secondCornerX, secondCornerY, secondCornerZ, direction);
+   }
+
+   public static Iterable<BlockPos> betweenCornersInDirection(final BlockPos firstCorner, final BlockPos secondCorner, final Vec3 direction) {
+      return betweenCornersInDirection(
+         firstCorner.getX(), firstCorner.getY(), firstCorner.getZ(), secondCorner.getX(), secondCorner.getY(), secondCorner.getZ(), direction
+      );
+   }
+
+   public static Iterable<BlockPos> betweenCornersInDirection(
+      final int firstCornerX,
+      final int firstCornerY,
+      final int firstCornerZ,
+      final int secondCornerX,
+      final int secondCornerY,
+      final int secondCornerZ,
+      final Vec3 direction
+   ) {
+      int minCornerX = Math.min(firstCornerX, secondCornerX);
+      int minCornerY = Math.min(firstCornerY, secondCornerY);
+      int minCornerZ = Math.min(firstCornerZ, secondCornerZ);
+      int maxCornerX = Math.max(firstCornerX, secondCornerX);
+      int maxCornerY = Math.max(firstCornerY, secondCornerY);
+      int maxCornerZ = Math.max(firstCornerZ, secondCornerZ);
+      int diffX = maxCornerX - minCornerX;
+      int diffY = maxCornerY - minCornerY;
+      int diffZ = maxCornerZ - minCornerZ;
+      int startCornerX = direction.x >= 0.0 ? minCornerX : maxCornerX;
+      int startCornerY = direction.y >= 0.0 ? minCornerY : maxCornerY;
+      int startCornerZ = direction.z >= 0.0 ? minCornerZ : maxCornerZ;
+      List<Direction.Axis> axes = Direction.axisStepOrder(direction);
+      Direction.Axis firstVisitAxis = axes.get(0);
+      Direction.Axis secondVisitAxis = axes.get(1);
+      Direction.Axis thirdVisitAxis = axes.get(2);
+      Direction firstVisitDir = direction.get(firstVisitAxis) >= 0.0 ? firstVisitAxis.getPositive() : firstVisitAxis.getNegative();
+      Direction secondVisitDir = direction.get(secondVisitAxis) >= 0.0 ? secondVisitAxis.getPositive() : secondVisitAxis.getNegative();
+      Direction thirdVisitDir = direction.get(thirdVisitAxis) >= 0.0 ? thirdVisitAxis.getPositive() : thirdVisitAxis.getNegative();
+      int firstMax = firstVisitAxis.choose(diffX, diffY, diffZ);
+      int secondMax = secondVisitAxis.choose(diffX, diffY, diffZ);
+      int thirdMax = thirdVisitAxis.choose(diffX, diffY, diffZ);
+      return () -> new AbstractIterator<BlockPos>() {
+         private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+         private int firstIndex;
+         private int secondIndex;
+         private int thirdIndex;
+         private boolean end;
+         private final int firstDirX = firstVisitDir.getStepX();
+         private final int firstDirY = firstVisitDir.getStepY();
+         private final int firstDirZ = firstVisitDir.getStepZ();
+         private final int secondDirX = secondVisitDir.getStepX();
+         private final int secondDirY = secondVisitDir.getStepY();
+         private final int secondDirZ = secondVisitDir.getStepZ();
+         private final int thirdDirX = thirdVisitDir.getStepX();
+         private final int thirdDirY = thirdVisitDir.getStepY();
+         private final int thirdDirZ = thirdVisitDir.getStepZ();
+
+         protected BlockPos computeNext() {
+            if (this.end) {
+               return (BlockPos)this.endOfData();
+            }
+
+            this.cursor
+               .set(
+                  startCornerX + this.firstDirX * this.firstIndex + this.secondDirX * this.secondIndex + this.thirdDirX * this.thirdIndex,
+                  startCornerY + this.firstDirY * this.firstIndex + this.secondDirY * this.secondIndex + this.thirdDirY * this.thirdIndex,
+                  startCornerZ + this.firstDirZ * this.firstIndex + this.secondDirZ * this.secondIndex + this.thirdDirZ * this.thirdIndex
+               );
+            if (this.thirdIndex < thirdMax) {
+               this.thirdIndex++;
+            } else if (this.secondIndex < secondMax) {
+               this.secondIndex++;
+               this.thirdIndex = 0;
+            } else if (this.firstIndex < firstMax) {
+               this.firstIndex++;
+               this.thirdIndex = 0;
+               this.secondIndex = 0;
+            } else {
+               this.end = true;
+            }
+
+            return this.cursor;
+         }
+      };
    }
 
    public static class MutableBlockPos extends BlockPos {

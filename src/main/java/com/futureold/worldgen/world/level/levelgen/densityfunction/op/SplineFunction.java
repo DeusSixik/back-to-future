@@ -18,7 +18,7 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.DfRewriteRule
 import com.futureold.worldgen.world.level.levelgen.densityfunction.SamplerContext;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.futureold.worldgen.commons.MutableInt;
 import com.futureold.worldgen.annotations.Nullable;
 
 public record SplineFunction(CubicSpline<SplineFunction.Coordinate> spline) implements DensityFunction {

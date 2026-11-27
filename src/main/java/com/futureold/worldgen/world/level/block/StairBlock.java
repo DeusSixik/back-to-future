@@ -1,0 +1,152 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.block.StairBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.block;
+
+import com.futureold.worldgen.math.OctahedralGroup;
+import java.util.Map;
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.util.RandomSource;
+import com.futureold.worldgen.world.level.BlockGetter;
+import com.futureold.worldgen.world.level.LevelReader;
+import com.futureold.worldgen.world.level.ScheduledTickAccess;
+import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.block.state.StateDefinition;
+import com.futureold.worldgen.world.level.block.state.properties.BlockStateProperties;
+import com.futureold.worldgen.world.level.block.state.properties.BooleanProperty;
+import com.futureold.worldgen.world.level.block.state.properties.EnumProperty;
+import com.futureold.worldgen.world.level.block.state.properties.Half;
+import com.futureold.worldgen.world.level.block.state.properties.StairsShape;
+import com.futureold.worldgen.world.level.material.FluidState;
+import com.futureold.worldgen.world.level.material.Fluids;
+import com.futureold.worldgen.world.phys.shapes.CollisionContext;
+import com.futureold.worldgen.world.phys.shapes.Shapes;
+import com.futureold.worldgen.world.phys.shapes.VoxelShape;
+
+public class StairBlock extends Block implements SimpleWaterloggedBlock {
+   public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
+   public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
+   public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+   private static final VoxelShape SHAPE_OUTER = Shapes.or(Block.column(16.0, 0.0, 8.0), Block.box(0.0, 8.0, 0.0, 8.0, 16.0, 8.0));
+   private static final VoxelShape SHAPE_STRAIGHT = Shapes.or(SHAPE_OUTER, Shapes.rotate(SHAPE_OUTER, OctahedralGroup.BLOCK_ROT_Y_90));
+   private static final VoxelShape SHAPE_INNER = Shapes.or(SHAPE_STRAIGHT, Shapes.rotate(SHAPE_STRAIGHT, OctahedralGroup.BLOCK_ROT_Y_90));
+   private static final Map<Direction, VoxelShape> SHAPE_BOTTOM_OUTER = Shapes.rotateHorizontal(SHAPE_OUTER);
+   private static final Map<Direction, VoxelShape> SHAPE_BOTTOM_STRAIGHT = Shapes.rotateHorizontal(SHAPE_STRAIGHT);
+   private static final Map<Direction, VoxelShape> SHAPE_BOTTOM_INNER = Shapes.rotateHorizontal(SHAPE_INNER);
+   private static final Map<Direction, VoxelShape> SHAPE_TOP_OUTER = Shapes.rotateHorizontal(SHAPE_OUTER, OctahedralGroup.INVERT_Y);
+   private static final Map<Direction, VoxelShape> SHAPE_TOP_STRAIGHT = Shapes.rotateHorizontal(SHAPE_STRAIGHT, OctahedralGroup.INVERT_Y);
+   private static final Map<Direction, VoxelShape> SHAPE_TOP_INNER = Shapes.rotateHorizontal(SHAPE_INNER, OctahedralGroup.INVERT_Y);
+   private final Block base;
+   protected final BlockState baseState;
+
+   protected StairBlock(final BlockState baseState, final BlockBehaviour.Properties properties) {
+      super(properties);
+      this.registerDefaultState(
+         this.stateDefinition
+            .any()
+            .setValue(FACING, Direction.NORTH)
+            .setValue(HALF, Half.BOTTOM)
+            .setValue(SHAPE, StairsShape.STRAIGHT)
+            .setValue(WATERLOGGED, false)
+      );
+      this.base = baseState.getBlock();
+      this.baseState = baseState;
+   }
+
+   @Override
+   protected boolean useShapeForLightOcclusion(final BlockState state) {
+      return true;
+   }
+
+   @Override
+   protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+      boolean isBottom = state.getValue(HALF) == Half.BOTTOM;
+      Direction facing = state.getValue(FACING);
+
+      Map var10000 = switch ((StairsShape)state.getValue(SHAPE)) {
+         case STRAIGHT -> isBottom ? SHAPE_BOTTOM_STRAIGHT : SHAPE_TOP_STRAIGHT;
+         case OUTER_LEFT, OUTER_RIGHT -> isBottom ? SHAPE_BOTTOM_OUTER : SHAPE_TOP_OUTER;
+         case INNER_RIGHT, INNER_LEFT -> isBottom ? SHAPE_BOTTOM_INNER : SHAPE_TOP_INNER;
+      };
+
+      return (VoxelShape)var10000.get(switch ((StairsShape)state.getValue(SHAPE)) {
+         case STRAIGHT, OUTER_LEFT, INNER_RIGHT -> facing;
+         case INNER_LEFT -> facing.getCounterClockWise();
+         case OUTER_RIGHT -> facing.getClockWise();
+      });
+   }
+
+   @Override
+   public float getExplosionResistance() {
+      return this.base.getExplosionResistance();
+   }
+
+   @Override
+   protected BlockState updateShape(
+      final BlockState state,
+      final LevelReader level,
+      final ScheduledTickAccess ticks,
+      final BlockPos pos,
+      final Direction directionToNeighbour,
+      final BlockPos neighbourPos,
+      final BlockState neighbourState,
+      final RandomSource random
+   ) {
+      if (state.getValue(WATERLOGGED)) {
+         ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+      }
+
+      return directionToNeighbour.getAxis().isHorizontal()
+         ? state.setValue(SHAPE, getStairsShape(state, level, pos))
+         : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+   }
+
+   private static StairsShape getStairsShape(final BlockState state, final BlockGetter level, final BlockPos pos) {
+      Direction facing = state.getValue(FACING);
+      BlockState behindState = level.getBlockState(pos.relative(facing));
+      if (isStairs(behindState) && state.getValue(HALF) == behindState.getValue(HALF)) {
+         Direction behindFacing = behindState.getValue(FACING);
+         if (behindFacing.getAxis() != state.getValue(FACING).getAxis() && canTakeShape(state, level, pos, behindFacing.getOpposite())) {
+            if (behindFacing == facing.getCounterClockWise()) {
+               return StairsShape.OUTER_LEFT;
+            }
+
+            return StairsShape.OUTER_RIGHT;
+         }
+      }
+
+      BlockState frontState = level.getBlockState(pos.relative(facing.getOpposite()));
+      if (isStairs(frontState) && state.getValue(HALF) == frontState.getValue(HALF)) {
+         Direction frontFacing = frontState.getValue(FACING);
+         if (frontFacing.getAxis() != state.getValue(FACING).getAxis() && canTakeShape(state, level, pos, frontFacing)) {
+            if (frontFacing == facing.getCounterClockWise()) {
+               return StairsShape.INNER_LEFT;
+            }
+
+            return StairsShape.INNER_RIGHT;
+         }
+      }
+
+      return StairsShape.STRAIGHT;
+   }
+
+   private static boolean canTakeShape(final BlockState state, final BlockGetter level, final BlockPos pos, final Direction neighbour) {
+      BlockState neighborState = level.getBlockState(pos.relative(neighbour));
+      return !isStairs(neighborState) || neighborState.getValue(FACING) != state.getValue(FACING) || neighborState.getValue(HALF) != state.getValue(HALF);
+   }
+
+   public static boolean isStairs(final BlockState state) {
+      return state.getBlock() instanceof StairBlock;
+   }
+
+   @Override
+   protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+      builder.add(FACING, HALF, SHAPE, WATERLOGGED);
+   }
+
+   @Override
+   protected FluidState getFluidState(final BlockState state) {
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+   }
+}

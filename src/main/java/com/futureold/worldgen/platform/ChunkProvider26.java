@@ -33,13 +33,20 @@ import io.github.extendedheight.api.gen.SectionWriter;
  */
 public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
+    static {
+        // as 26.3's Bootstrap: the registries (with Fluids and Blocks) before anything naming a block
+        com.futureold.worldgen.core.registries.BuiltInRegistries.bootstrap();
+    }
+
     private final World world;
     private final Terrain26 terrain;
+    private final Decorations26 decorations;
     private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
 
     public ChunkProvider26(World world) {
         this.world = world;
         this.terrain = new Terrain26(world.getSeed());
+        this.decorations = new Decorations26(terrain);
     }
 
     private static long key(int cx, int cz) {
@@ -53,7 +60,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         boolean server = "Server thread".equals(Thread.currentThread().getName());
         long t0 = System.nanoTime();
         aheadOf(ctx.cx(), ctx.cz());
-        ChunkAccess chunk = terrain.buildTerrain(ctx.cx(), ctx.cz());
+        ChunkAccess chunk = decorations.finished(ctx.cx(), ctx.cz());
         if (server) {
             timed(System.nanoTime() - t0);
         }
@@ -77,7 +84,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         long key = key(ctx.cx(), ctx.cz());
         ChunkAccess chunk = columns.get(key);
         if (chunk == null) {
-            chunk = terrain.buildTerrain(ctx.cx(), ctx.cz());
+            chunk = decorations.finished(ctx.cx(), ctx.cz());
         }
         int index = chunk.getSectionIndexFromSectionY(ctx.sy());
         if (index == chunk.getHighestFilledSectionIndex()) {
@@ -94,7 +101,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         for (int i = 0; i < 4096; i++) {
             BlockState s = section[i];
             if (s != null && !s.isAir()) {
-                LegacyStates.Legacy l = s.legacy();
+                LegacyStates.Legacy l = LegacyStates.of(s);
                 if (l != LegacyStates.AIR) {
                     w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
                 }
