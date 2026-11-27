@@ -240,6 +240,7 @@ public class FutureOld {
             // the world type with 26.3's generator: its height needs ExtendedHeight
             com.futureold.worldgen.platform.WorldType26.register();
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
+            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
         }
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());

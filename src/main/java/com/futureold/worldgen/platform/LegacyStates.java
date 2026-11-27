@@ -118,8 +118,9 @@ public final class LegacyStates {
                 }
             }
         }
+        String registryName = best == null ? null : multifaceId(best.registryName, values);
         net.minecraft.block.Block block = best == null ? null
-            : (net.minecraft.block.Block) net.minecraft.block.Block.blockRegistry.getObject(best.registryName);
+            : (net.minecraft.block.Block) net.minecraft.block.Block.blockRegistry.getObject(registryName);
         if (block == null || block == Blocks.air && !state.isAir()) {
             synchronized (WARNED) {
                 if (WARNED.add(id)) {
@@ -133,6 +134,36 @@ public final class LegacyStates {
             return new Legacy(block, 8);
         }
         return new Legacy(block, best.meta);
+    }
+
+    /**
+     * The mod's faces on blocks (glow lichen, sculk vein, resin clump: BlockGlowLichen) keep down, up, north and south
+     * in the meta and west and east in the id: id k (the first, then _1, _2, _3) holds west for bit 0 and east for
+     * bit 1. The table has no west and east (the debug stick cannot change the id), so the id is the state's.
+     */
+    private static String multifaceId(String registryName, Map<String, String> values) {
+        if (!registryName.startsWith("futureold:") || !values.containsKey("west") || !values.containsKey("east")) {
+            return registryName;
+        }
+        String base = registryName.replaceFirst("_[123]$", "");
+        if (!ROWS_BY_REGISTRY.contains(base + "_1")) {
+            return registryName;
+        }
+        int k = ("true".equals(values.get("west")) ? 1 : 0) | ("true".equals(values.get("east")) ? 2 : 0);
+        return k == 0 ? base : base + "_" + k;
+    }
+
+    /** The registry names the table has. */
+    private static final Set<String> ROWS_BY_REGISTRY = registries();
+
+    private static Set<String> registries() {
+        Set<String> out = new HashSet<>();
+        for (List<Row> rows : ROWS.values()) {
+            for (Row r : rows) {
+                out.add(r.registryName);
+            }
+        }
+        return out;
     }
 
     private static Map<String, List<Row>> load() {

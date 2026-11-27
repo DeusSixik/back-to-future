@@ -38,6 +38,10 @@ import io.github.extendedheight.api.gen.SectionWriter;
  * 1.7.10 through Waterlogging ({@link Waterlog}): the positions are kept while the sections are written and the water is
  * put into the chunk when the library has assembled it ({@link #onChunkAssembled}). A block that is not in the mod
  * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
+ * <p>
+ * The fluids 26.3 marks for post processing (an aquifer's or a carver's water with room to flow, a fluid a feature
+ * asked a tick for) are ticked when the chunk is loaded, as LevelChunk.postProcessGeneration does: written as 1.7.10's
+ * flowing water or lava (its still one does not tick), and their tick scheduled on the chunk's load ({@link Wake}).
  */
 public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
@@ -53,6 +57,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
     private final Map<Long, Map<Integer, int[]>> waterlogged = new ConcurrentHashMap<>();
     private static final LegacyStates.Legacy WATER = LegacyStates.of(Blocks.WATER.defaultBlockState());
+    /** Per column, per section y: the fluids to tick on load (x | z << 4 | y << 8, local), until loaded. */
+    private final Map<Long, Map<Integer, int[]>> toWake = new ConcurrentHashMap<>();
 
     public ChunkProvider26(World world) {
         this.world = world;
@@ -114,12 +120,27 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             return;
         }
         SectionWriter w = ctx.writer();
+        java.util.BitSet postProcess = postProcessing(chunk, ctx.cx(), ctx.cz(), ctx.sy());
+        int[] wake = null;
+        int wakes = 0;
         int[] water = null;
         int waters = 0;
         for (int i = 0; i < 4096; i++) {
             BlockState s = section[i];
             if (s != null && !s.isAir()) {
                 LegacyStates.Legacy l = LegacyStates.of(s);
+                if (postProcess != null && postProcess.get(i) && (l.block == net.minecraft.init.Blocks.water || l.block == net.minecraft.init.Blocks.lava)) {
+                    // LevelChunk.postProcessGeneration: the fluid ticks; 1.7.10's still one would not
+                    w.set(i & 15, i >> 8, i >> 4 & 15,
+                        l.block == net.minecraft.init.Blocks.water ? net.minecraft.init.Blocks.flowing_water : net.minecraft.init.Blocks.flowing_lava, l.meta);
+                    if (wake == null) {
+                        wake = new int[64];
+                    } else if (wakes == wake.length) {
+                        wake = java.util.Arrays.copyOf(wake, wakes * 2);
+                    }
+                    wake[wakes++] = i;
+                    continue;
+                }
                 if (Waterlog.LOADED && l != WATER && !s.getFluidState().isEmpty() && s.getFluidState().is(FluidTags.WATER)) {
                     if (l == LegacyStates.AIR) {
                         l = WATER;
@@ -139,6 +160,53 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         }
         if (water != null) {
             waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(water, waters));
+        }
+        if (wake != null) {
+            toWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(wake, wakes));
+        }
+    }
+
+    /** The chunk's positions marked for post processing in section sy (index y << 8 | z << 4 | x), or null. */
+    private static java.util.BitSet postProcessing(ChunkAccess chunk, int cx, int cz, int sy) {
+        java.util.BitSet out = null;
+        for (com.futureold.worldgen.core.BlockPos p : chunk.postProcessing()) {
+            if (p.getY() >> 4 == sy && p.getX() >> 4 == cx && p.getZ() >> 4 == cz) {
+                if (out == null) {
+                    out = new java.util.BitSet(4096);
+                }
+                out.set((p.getY() & 15) << 8 | (p.getZ() & 15) << 4 | p.getX() & 15);
+            }
+        }
+        return out;
+    }
+
+    /** The post processing's fluid ticks of a chunk of a world "Default (26.3)", once it is in the world. */
+    public static final class Wake {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onLoad(net.minecraftforge.event.world.ChunkEvent.Load event) {
+            World world = event.world;
+            if (world.isRemote || !(world instanceof net.minecraft.world.WorldServer)
+                || !(((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26)) {
+                return;
+            }
+            ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
+            Chunk chunk = event.getChunk();
+            Map<Integer, int[]> sections = provider.toWake.remove(key(chunk.xPosition, chunk.zPosition));
+            if (sections == null) {
+                return;
+            }
+            int x0 = chunk.xPosition << 4, z0 = chunk.zPosition << 4;
+            for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
+                int y0 = e.getKey() << 4;
+                for (int i : e.getValue()) {
+                    int x = x0 + (i & 15), y = y0 + (i >> 8), z = z0 + (i >> 4 & 15);
+                    net.minecraft.block.Block b = world.getBlock(x, y, z);
+                    if (b == net.minecraft.init.Blocks.flowing_water || b == net.minecraft.init.Blocks.flowing_lava) {
+                        world.scheduleBlockUpdate(x, y, z, b, b.tickRate(world));
+                    }
+                }
+            }
         }
     }
 
