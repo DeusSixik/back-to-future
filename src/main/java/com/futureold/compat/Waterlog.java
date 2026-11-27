@@ -89,6 +89,18 @@ public final class Waterlog {
         setWaterlogged(world, x, y, z, true);
     }
 
+    /** The block with this meta may hold water (registered with the mod). */
+    public static boolean canHold(Block block, int meta) {
+        return LOADED && Api.canHold(block, meta);
+    }
+
+    /** World generation: water in a block of a chunk not in the world yet (x, z local, y the world's). */
+    public static void setWaterlogged(net.minecraft.world.chunk.Chunk chunk, int x, int y, int z) {
+        if (LOADED) {
+            Api.setWaterlogged(chunk, x, y, z);
+        }
+    }
+
     /** Puts water in a block, or takes it out (a sponge). */
     public static void setWaterlogged(World world, int x, int y, int z, boolean water) {
         if (LOADED) {
@@ -112,6 +124,14 @@ public final class Waterlog {
         static boolean canWaterlog(World world, int x, int y, int z) {
             return !WaterloggingAPI.isWaterlogged(world, x, y, z)
                 && WaterloggingAPI.canWaterlog(world, x, y, z, net.minecraftforge.fluids.FluidRegistry.WATER);
+        }
+
+        static boolean canHold(Block block, int meta) {
+            return WaterloggingAPI.canWaterlog(block, meta);
+        }
+
+        static void setWaterlogged(net.minecraft.world.chunk.Chunk chunk, int x, int y, int z) {
+            WaterloggingAPI.setWaterlogged(chunk, x, y, z, true);
         }
 
         static boolean isWaterlogged(World world, int x, int y, int z) {

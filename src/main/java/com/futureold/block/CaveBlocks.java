@@ -48,6 +48,23 @@ public final class CaveBlocks {
     /** The meta of leaves a tree grew (they decay away from logs); placed ones are 0. */
     static final int NATURAL_LEAVES = 1;
 
+    /** BlockLog.breakBlock: the leaves within radius look for a log again (Forge's beginLeavesDecay). */
+    static void leavesAround(World world, int x, int y, int z, int radius) {
+        if (world.isRemote || !world.checkChunksExist(x - radius - 1, y - radius - 1, z - radius - 1, x + radius + 1, y + radius + 1, z + radius + 1)) {
+            return;
+        }
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dy = -radius; dy <= radius; dy++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    Block b = world.getBlock(x + dx, y + dy, z + dz);
+                    if (b.isLeaves(world, x + dx, y + dy, z + dz)) {
+                        b.beginLeavesDecay(world, x + dx, y + dy, z + dz);
+                    }
+                }
+            }
+        }
+    }
+
     private CaveBlocks() {}
 
     static Block create(Spec.BlockSpec spec) {
@@ -195,6 +212,8 @@ public final class CaveBlocks {
 
         /** 26.3's LeavesBlock.DECAY_DISTANCE: kept up to 6 steps from a log. */
         private static final int DECAY_DISTANCE = 7;
+        /** The mean wait for a block's random tick at 3 a section a tick (26.3's randomTickSpeed). */
+        private static final double RANDOM_TICK_MEAN = 4096.0 / 3.0;
 
         /** 26.3's chance of the sapling by fortune level. */
         private static final float[] SAPLING = { 0.05F, 0.0625F, 0.083333336F, 0.1F };
@@ -227,10 +246,25 @@ public final class CaveBlocks {
             this.sapling = v.sapling;
             this.name = spec.name;
             setLightOpacity(1);
-            setTickRandomly(true);
         }
 
-        /** 26.3's randomTick of decaying leaves: dropped and gone. */
+        /**
+         * 26.3 keeps a leaf's distance to a log in its state, updated by scheduled ticks when a neighbour changes, and
+         * only a leaf at distance 7 ticks at random (and decays). 1.7.10's meta has no room for it: a leaf is looked at
+         * when a log or leaf near it is broken (Forge's beginLeavesDecay: logs within 4, vanilla's and the mod's within
+         * 6, leaves next to it), by a scheduled tick (kept with the chunk), at the time 26.3's random tick would come
+         * (random ticks of 3 a section: on average every 4096 / 3 ticks). Not ticked at random: a search for a log
+         * in every leaf's random tick was most of a forest's tick.
+         */
+        @Override
+        public void beginLeavesDecay(World world, int x, int y, int z) {
+            if (!world.isRemote && world.getBlockMetadata(x, y, z) == NATURAL_LEAVES) {
+                int delay = 1 + (int) Math.min(Integer.MAX_VALUE / 2, -Math.log(1.0 - world.rand.nextDouble()) * RANDOM_TICK_MEAN);
+                world.scheduleBlockUpdate(x, y, z, this, delay);
+            }
+        }
+
+        /** 26.3's randomTick of a leaf at distance 7: dropped and gone. */
         @Override
         public void updateTick(World world, int x, int y, int z, Random random) {
             int meta = world.getBlockMetadata(x, y, z);
@@ -238,6 +272,13 @@ public final class CaveBlocks {
                 dropBlockAsItem(world, x, y, z, meta, 0);
                 world.setBlockToAir(x, y, z);
             }
+        }
+
+        /** As BlockLeaves.breakBlock: the leaves next to it look for a log again. */
+        @Override
+        public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+            leavesAround(world, x, y, z, 1);
+            super.breakBlock(world, x, y, z, block, meta);
         }
 
         /** 26.3's distance: a log (#logs) within DECAY_DISTANCE - 1 steps, the steps between through leaves. */

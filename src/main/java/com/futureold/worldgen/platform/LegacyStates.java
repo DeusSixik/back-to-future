@@ -128,6 +128,10 @@ public final class LegacyStates {
             }
             return AIR;
         }
+        if (block == Blocks.double_plant && "upper".equals(values.get("half"))) {
+            // 1.7.10's upper half is meta 8 of every kind (the table has only the lower halves: the kind is theirs)
+            return new Legacy(block, 8);
+        }
         return new Legacy(block, best.meta);
     }
 

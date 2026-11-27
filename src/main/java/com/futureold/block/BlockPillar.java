@@ -99,6 +99,15 @@ public class BlockPillar extends BlockRotatedPillar implements ModBlocks.HasVari
         }
     }
 
+    /** As BlockLog.breakBlock: a log's leaves look for a log again, within 26.3's distance (6). */
+    @Override
+    public void breakBlock(World world, int x, int y, int z, net.minecraft.block.Block block, int meta) {
+        if (this.blockMaterial == Material.wood) {
+            CaveBlocks.leavesAround(world, x, y, z, 6);
+        }
+        super.breakBlock(world, x, y, z, block, meta);
+    }
+
     @Override
     public boolean isWood(IBlockAccess world, int x, int y, int z) {
         return this.blockMaterial == Material.wood;

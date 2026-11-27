@@ -12,6 +12,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.futureold.compat.Waterlog;
+import com.futureold.worldgen.tags.FluidTags;
+import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
@@ -30,6 +33,11 @@ import io.github.extendedheight.api.gen.SectionWriter;
  * 26.3 makes a chunk whole (its noise is sampled for the column); the library asks for a column and then its sections,
  * in one thread: the column's chunk is kept from {@link #generateColumn} until its last section is written (made again
  * if a section comes alone, the same chunk: it is a function of the seed and position).
+ * <p>
+ * A 26.3 block holding water (seagrass, kelp, a block with waterlogged=true: its fluid state is water) holds it in
+ * 1.7.10 through Waterlogging ({@link Waterlog}): the positions are kept while the sections are written and the water is
+ * put into the chunk when the library has assembled it ({@link #onChunkAssembled}). A block that is not in the mod
+ * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
  */
 public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
@@ -42,6 +50,9 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private final Terrain26 terrain;
     private final Decorations26 decorations;
     private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
+    /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
+    private final Map<Long, Map<Integer, int[]>> waterlogged = new ConcurrentHashMap<>();
+    private static final LegacyStates.Legacy WATER = LegacyStates.of(Blocks.WATER.defaultBlockState());
 
     public ChunkProvider26(World world) {
         this.world = world;
@@ -103,13 +114,45 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             return;
         }
         SectionWriter w = ctx.writer();
+        int[] water = null;
+        int waters = 0;
         for (int i = 0; i < 4096; i++) {
             BlockState s = section[i];
             if (s != null && !s.isAir()) {
                 LegacyStates.Legacy l = LegacyStates.of(s);
+                if (Waterlog.LOADED && l != WATER && !s.getFluidState().isEmpty() && s.getFluidState().is(FluidTags.WATER)) {
+                    if (l == LegacyStates.AIR) {
+                        l = WATER;
+                    } else if (Waterlog.canHold(l.block, l.meta)) {
+                        if (water == null) {
+                            water = new int[64];
+                        } else if (waters == water.length) {
+                            water = java.util.Arrays.copyOf(water, waters * 2);
+                        }
+                        water[waters++] = i;
+                    }
+                }
                 if (l != LegacyStates.AIR) {
                     w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
                 }
+            }
+        }
+        if (water != null) {
+            waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(water, waters));
+        }
+    }
+
+    /** The water of the 26.3 blocks that hold it (server thread, the chunk not in the world yet). */
+    @Override
+    public void onChunkAssembled(World world, Chunk chunk) {
+        Map<Integer, int[]> sections = waterlogged.remove(key(chunk.xPosition, chunk.zPosition));
+        if (sections == null) {
+            return;
+        }
+        for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
+            int baseY = e.getKey() << 4;
+            for (int i : e.getValue()) {
+                Waterlog.setWaterlogged(chunk, i & 15, baseY + (i >> 8), i >> 4 & 15);
             }
         }
     }
