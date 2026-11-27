@@ -75,6 +75,7 @@
     "early.MixinItemDoor",
     "early.MixinEntityItemFrame",
     "early.MixinBlockTrapDoor",
+    "early.MixinWorldProvider",
     "early.MixinWorldServer",
     "early.MixinBlockCommandBlock",
     "early.MixinBlockBasePressurePlate",

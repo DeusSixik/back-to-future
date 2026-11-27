@@ -56,6 +56,22 @@ public final class Decorations26 {
         return column(cx, cz).chunk;
     }
 
+    public Terrain26 terrain() {
+        return terrain;
+    }
+
+    /** A finished chunk with the chunks next to it, as a level to read (26.3's level around a full chunk). */
+    WorldGenRegion26 levelAround(int cx, int cz) {
+        finished(cx, cz);
+        ChunkAccess[] around = new ChunkAccess[9];
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                around[dx + 1 + (dz + 1) * 3] = column(cx + dx, cz + dz).chunk;
+            }
+        }
+        return new WorldGenRegion26(terrain, around);
+    }
+
     private Column column(int cx, int cz) {
         long k = key(cx, cz);
         synchronized (columns) {

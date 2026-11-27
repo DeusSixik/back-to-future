@@ -45,26 +45,32 @@ public abstract class HolderSet<T> implements Iterable<Holder<T>> {
     }
 
     /** The entries by identity and by key, made on first use (contents do not change). */
-    private volatile java.util.Set<Object> lookup;
+    private volatile Lookup lookup;
+
+    private static final class Lookup {
+
+        final java.util.Set<Object> identity = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final java.util.Set<Object> keys = new java.util.HashSet<>();
+    }
 
     public boolean contains(Holder<T> holder) {
-        java.util.Set<Object> l = lookup;
+        Lookup l = lookup;
         if (l == null) {
-            l = new java.util.HashSet<>();
-            java.util.Set<Object> identity = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            l = new Lookup();
             for (Holder<T> h : contents()) {
-                identity.add(h);
-                h.unwrapKey().ifPresent(l::add);
+                l.identity.add(h);
+                h.unwrapKey().ifPresent(l.keys::add);
             }
-            l.add(identity);
             lookup = l;
         }
-        for (Object o : l) {
-            if (o instanceof java.util.Set && ((java.util.Set<?>) o).contains(holder)) {
-                return true;
-            }
+        if (l.identity.contains(holder)) {
+            return true;
         }
-        return holder.unwrapKey().map(l::contains).orElse(false);
+        if (l.keys.isEmpty()) {
+            return false;
+        }
+        Optional<? extends Object> key = holder.unwrapKey();
+        return key.isPresent() && l.keys.contains(key.get());
     }
 
     @Override

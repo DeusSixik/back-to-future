@@ -49,6 +49,11 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         this.decorations = new Decorations26(terrain);
     }
 
+    /** The world's chunks after FEATURES (its spawn is found in them, Spawn26). */
+    Decorations26 decorations() {
+        return decorations;
+    }
+
     private static long key(int cx, int cz) {
         return (long) cx << 32 | cz & 0xFFFFFFFFL;
     }

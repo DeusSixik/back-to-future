@@ -32,6 +32,22 @@ public class ChunkAccess implements LevelHeightAccessor {
     private final BlockState[][] sections;
     private final Map<Heightmap.Types, Heightmap> heightmaps = new EnumMap<>(Heightmap.Types.class);
     private final java.util.List<BlockPos> postProcessing = new java.util.ArrayList<>();
+    /** ChunkStatus.heightmapsAfter of the chunk's persisted status: generation's until TERRAIN is done, then the final. */
+    private java.util.EnumSet<Heightmap.Types> heightmapsAfter = WORLDGEN_HEIGHTMAPS;
+
+    /** ChunkStatus.WORLDGEN_HEIGHTMAPS and FINAL_HEIGHTMAPS. */
+    private static final java.util.EnumSet<Heightmap.Types> WORLDGEN_HEIGHTMAPS = java.util.EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG,
+        Heightmap.Types.WORLD_SURFACE_WG);
+    private static final java.util.EnumSet<Heightmap.Types> FINAL_HEIGHTMAPS = java.util.EnumSet.of(Heightmap.Types.OCEAN_FLOOR,
+        Heightmap.Types.WORLD_SURFACE, Heightmap.Types.MOTION_BLOCKING, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES);
+
+    /**
+     * The chunk is at status TERRAIN (ProtoChunk.setPersistedStatus): from now on a block written updates the final
+     * heightmaps (made at the first write), and those of generation stay as the terrain left them.
+     */
+    public void terrainDone() {
+        heightmapsAfter = FINAL_HEIGHTMAPS;
+    }
 
     public ChunkAccess(ChunkPos chunkPos, int minY, int height) {
         this.chunkPos = chunkPos;
@@ -82,7 +98,7 @@ public class ChunkAccess implements LevelHeightAccessor {
         return setBlockState(pos, state, 3);
     }
 
-    /** As ProtoChunk's: the state at the position, and the heightmaps of generation updated. */
+    /** As ProtoChunk's: the state at the position, and the heightmaps of its status updated. */
     public @Nullable BlockState setBlockState(final BlockPos pos, final BlockState state, final int flags) {
         int y = pos.getY();
         if (isOutsideBuildHeight(y)) {
@@ -101,11 +117,21 @@ public class ChunkAccess implements LevelHeightAccessor {
         section[i] = state;
         int x = pos.getX() & 15;
         int z = pos.getZ() & 15;
-        for (Heightmap.Types type : new Heightmap.Types[] { Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG }) {
+        // ProtoChunk.setBlockState: the heightmaps of the persisted status, made if missing
+        java.util.EnumSet<Heightmap.Types> toPrime = null;
+        for (Heightmap.Types type : heightmapsAfter) {
             Heightmap h = heightmaps.get(type);
-            if (h != null) {
+            if (h == null) {
+                if (toPrime == null) {
+                    toPrime = java.util.EnumSet.noneOf(Heightmap.Types.class);
+                }
+                toPrime.add(type);
+            } else {
                 h.update(x, y, z, state);
             }
+        }
+        if (toPrime != null) {
+            Heightmap.primeHeightmaps(this, toPrime);
         }
         return old;
     }

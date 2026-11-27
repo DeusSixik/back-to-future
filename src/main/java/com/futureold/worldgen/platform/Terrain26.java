@@ -150,17 +150,6 @@ public final class Terrain26 implements ChunkGenerator {
         return ChunkPos.containing(NoiseSpawnFinder.findSpawnPosition(settings.spawnTarget(), randomState.samplersWithContext(samplerContext)));
     }
 
-    /**
-     * MinecraftServer.setInitialSpawn: the origin chunk's (8, 8) at the top of its column (WORLD_SURFACE; 26.3 then lets
-     * PlayerSpawnFinder pick a block nearby, which is not ported yet).
-     */
-    public BlockPos initialSpawn() {
-        ChunkPos origin = getOrigin();
-        ChunkAccess chunk = buildTerrain(origin.x(), origin.z());
-        int y = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, 8, 8) + 1;
-        return new BlockPos(origin.getMinBlockX() + 8, y, origin.getMinBlockZ() + 8);
-    }
-
     /** The biome at a block, as 26.3's level gives it (the noise biome, zoomed by BiomeManager). */
     public Holder<Biome> biomeAt(int x, int y, int z) {
         return new BiomeManager(this::noiseBiome, BiomeManager.obfuscateSeed(seed)).getBiome(new BlockPos(x, y, z));
@@ -186,6 +175,7 @@ public final class Terrain26 implements ChunkGenerator {
             buildSurface(chunk, noiseChunk, materialRule);
             generateCarvers(chunk, noiseChunk, materialRule);
         }
+        chunk.terrainDone();
         return chunk;
     }
 
