@@ -1,10 +1,12 @@
 package com.futureold.mixins.early.client;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockCocoa;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockPane;
 import net.minecraft.block.BlockWall;
 import net.minecraft.client.renderer.RenderBlocks;
+import net.minecraft.util.IIcon;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -129,6 +131,43 @@ public abstract class MixinRenderBlocks {
             org.lwjgl.opengl.GL11.glPopMatrix();
             ci.cancel();
         }
+    }
+
+    /**
+     * The ripe pod's texture of 26.3 (cocoa_stage2 model): the sides at u 8..16 and the top 8 wide; 1.7.10's texture
+     * had them a pixel to the left (sides u 7..15, top 7 wide). Younger pods are laid out alike in both.
+     */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockCocoa",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/IIcon;getInterpolatedU(D)F", ordinal = 0))
+    private float futureold$cocoaSideMin(IIcon icon, double u, BlockCocoa block, int x, int y, int z) {
+        return icon.getInterpolatedU(u + futureold$ripeShift(x, y, z));
+    }
+
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockCocoa",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/IIcon;getInterpolatedU(D)F", ordinal = 1))
+    private float futureold$cocoaSideMax(IIcon icon, double u, BlockCocoa block, int x, int y, int z) {
+        return icon.getInterpolatedU(u + futureold$ripeShift(x, y, z));
+    }
+
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockCocoa",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/IIcon;getInterpolatedU(D)F", ordinal = 2))
+    private float futureold$cocoaTopU(IIcon icon, double u, BlockCocoa block, int x, int y, int z) {
+        return icon.getInterpolatedU(u + futureold$ripeShift(x, y, z));
+    }
+
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "renderBlockCocoa",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/IIcon;getInterpolatedV(D)F", ordinal = 2))
+    private float futureold$cocoaTopV(IIcon icon, double v, BlockCocoa block, int x, int y, int z) {
+        return icon.getInterpolatedV(v + futureold$ripeShift(x, y, z));
+    }
+
+    private double futureold$ripeShift(int x, int y, int z) {
+        return BlockCocoa.func_149987_c(this.blockAccess.getBlockMetadata(x, y, z)) >= 2 ? 1.0D
+            : 0.0D;
     }
 
     @Inject(method = "renderBlockWall", at = @At("HEAD"), cancellable = true)

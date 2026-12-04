@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.futureold.client.TrimRender;
+import com.futureold.compat.Cpm;
 
 /**
  * A vanilla zombie or skeleton converting (into a drowned, a stray: entity/VanillaConversions) shakes
@@ -51,6 +52,11 @@ public abstract class MixinRendererLivingEntity {
         return j;
     }
 
+    /*
+     * The armor pass and leather's overlay: vanilla's ModelBase.render, or, with Customizable Player Models, its
+     * CPMASMClientHooks.renderPass in their place (compat/Cpm); one of each group must be found.
+     */
+    @org.spongepowered.asm.mixin.injection.Group(name = "futureold$armor", min = 1, max = 1)
     @Redirect(
         method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
         at = @At(
@@ -59,11 +65,20 @@ public abstract class MixinRendererLivingEntity {
             ordinal = 0))
     private void futureold$armor(ModelBase model, Entity e, float a, float b, float c, float d, float f, float g) {
         model.render(e, a, b, c, d, f, g);
-        if ((this.futureold$result & 240) != 16) {
-            TrimRender.trim(this.futureold$entity, this.futureold$pass, this.futureold$result, model, a, b, c, d, f, g);
-        }
+        this.futureold$trimArmor(model, a, b, c, d, f, g);
     }
 
+    @org.spongepowered.asm.mixin.injection.Group(name = "futureold$armor", min = 1, max = 1)
+    @Redirect(
+        method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
+        at = @At(value = "INVOKE", target = CPM_PASS, ordinal = 0, remap = false))
+    private void futureold$armorCpm(ModelBase model, Entity e, float a, float b, float c, float d, float f, float g,
+        RendererLivingEntity renderer, int pass) {
+        Cpm.renderPass(model, e, a, b, c, d, f, g, renderer, pass);
+        this.futureold$trimArmor(model, a, b, c, d, f, g);
+    }
+
+    @org.spongepowered.asm.mixin.injection.Group(name = "futureold$overlay", min = 1, max = 1)
     @Redirect(
         method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
         at = @At(
@@ -72,6 +87,32 @@ public abstract class MixinRendererLivingEntity {
             ordinal = 1))
     private void futureold$overlay(ModelBase model, Entity e, float a, float b, float c, float d, float f, float g) {
         model.render(e, a, b, c, d, f, g);
+        this.futureold$trimOverlay(model, a, b, c, d, f, g);
+    }
+
+    @org.spongepowered.asm.mixin.injection.Group(name = "futureold$overlay", min = 1, max = 1)
+    @Redirect(
+        method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
+        at = @At(value = "INVOKE", target = CPM_PASS, ordinal = 1, remap = false))
+    private void futureold$overlayCpm(ModelBase model, Entity e, float a, float b, float c, float d, float f, float g,
+        RendererLivingEntity renderer, int pass) {
+        Cpm.renderPass(model, e, a, b, c, d, f, g, renderer, pass);
+        this.futureold$trimOverlay(model, a, b, c, d, f, g);
+    }
+
+    @Unique
+    private void futureold$trimArmor(ModelBase model, float a, float b, float c, float d, float f, float g) {
+        if ((this.futureold$result & 240) != 16) {
+            TrimRender.trim(this.futureold$entity, this.futureold$pass, this.futureold$result, model, a, b, c, d, f, g);
+        }
+    }
+
+    @Unique
+    private void futureold$trimOverlay(ModelBase model, float a, float b, float c, float d, float f, float g) {
         TrimRender.trim(this.futureold$entity, this.futureold$pass, this.futureold$result, model, a, b, c, d, f, g);
     }
+
+    private static final String CPM_PASS = "L" + Cpm.HOOKS
+        + ";renderPass(Lnet/minecraft/client/model/ModelBase;Lnet/minecraft/entity/Entity;FFFFFF"
+        + "Lnet/minecraft/client/renderer/entity/RendererLivingEntity;I)V";
 }
