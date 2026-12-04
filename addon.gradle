@@ -39,6 +39,17 @@ afterEvaluate {
     }
 }
 
+// No multi-release jar (META-INF/versions/21, /25): a plain FML on Java 8 reads every class of the jar with ASM 5,
+// fails on the Java 21 classes and ignores the whole mod. The downgraded Java 8 classes alone run everywhere.
+// (gtnhgradle turns an empty jvmDowngraderMultiReleaseVersions into "21,25", so it is switched off here.)
+afterEvaluate {
+    def jvmdg = extensions.findByName('jvmdg')
+    if (jvmdg != null) {
+        jvmdg.multiReleaseOriginal.set(false)
+        jvmdg.multiReleaseVersions.set([])
+    }
+}
+
 // PolyForm Shield requires every copy to carry its terms (or their URL) and the Required Notice line: the jar takes LICENSE.md.
 tasks.named('jar') {
     from(rootProject.file('LICENSE.md')) {
