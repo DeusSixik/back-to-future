@@ -129,6 +129,13 @@ public final class Spears {
         }
         if (affected) {
             SignNet.sendKineticHit(p);
+            int living = 0;
+            for (Entity e : stabbed.keySet()) {
+                if (e instanceof net.minecraft.entity.EntityLivingBase) {
+                    living++;
+                }
+            }
+            com.futureold.advancement.Triggers.spearMobs(p, living);
         }
         if (stack.stackSize <= 0) {
             p.clearItemInUse();

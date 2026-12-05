@@ -166,6 +166,8 @@ public final class Shields {
             return;
         }
         event.setCanceled(true);
+        // hurtServer's entity_hurt_player of a blow all blocked
+        com.futureold.advancement.Triggers.entityHurtPlayer(p, event.source, event.ammount, 0.0F, true);
         wear(p, shield, event.ammount);
         if (p.hurtResistantTime <= p.maxHurtResistantTime / 2) {
             p.hurtResistantTime = p.maxHurtResistantTime;

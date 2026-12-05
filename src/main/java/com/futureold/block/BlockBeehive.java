@@ -329,6 +329,10 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         player.addExhaustion(0.025F);
         Tile t = this.broken;
         this.broken = null;
+        if (!world.isRemote) {
+            com.futureold.advancement.Triggers.beeNestDestroyed(
+                player, world, x, y, z, player.getCurrentEquippedItem(), t == null ? 0 : t.stored.size());
+        }
         if (EnchantmentHelper.getSilkTouchModifier(player)) {
             dropBlockAsItem(world, x, y, z, t == null ? new ItemStack(this) : t.toStack(this));
         } else if (!this.nest) {

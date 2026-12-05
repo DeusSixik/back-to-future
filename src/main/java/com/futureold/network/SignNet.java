@@ -66,9 +66,97 @@ public final class SignNet {
         net.registerMessage(TridentStateHandler.class, TridentState.class, 20, Side.CLIENT);
         net.registerMessage(FlightRollHandler.class, FlightRoll.class, 21, Side.SERVER);
         net.registerMessage(RollOfHandler.class, RollOf.class, 22, Side.CLIENT);
+        net.registerMessage(AdvancementsHandler.class, AdvancementsMsg.class, 23, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ advancements (26.3's
+    // ClientboundUpdateAdvancementsPacket: the client has the advancements themselves, advancement/Advancements)
+
+    /**
+     * The advancements a player now sees and no longer sees, and the criteria done of those whose progress changed
+     * (with when; the others are not); reset: all anew; show: toasts for those done now (server).
+     */
+    public static void sendAdvancements(EntityPlayerMP player, boolean reset, java.util.List<String> added,
+        java.util.List<String> removed, java.util.Map<String, java.util.Map<String, Long>> progress, boolean show) {
+        net.sendTo(new AdvancementsMsg(reset, added, removed, progress, show), player);
+    }
+
+    public static final class AdvancementsMsg implements IMessage {
+
+        public boolean reset;
+        public boolean show;
+        public java.util.List<String> added = new java.util.ArrayList<>();
+        public java.util.List<String> removed = new java.util.ArrayList<>();
+        public java.util.Map<String, java.util.Map<String, Long>> progress = new java.util.HashMap<>();
+
+        public AdvancementsMsg() {}
+
+        AdvancementsMsg(boolean reset, java.util.List<String> added, java.util.List<String> removed,
+            java.util.Map<String, java.util.Map<String, Long>> progress, boolean show) {
+            this.reset = reset;
+            this.added = added;
+            this.removed = removed;
+            this.progress = progress;
+            this.show = show;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.reset = buf.readBoolean();
+            this.show = buf.readBoolean();
+            for (int i = buf.readInt(); i > 0; i--) {
+                this.added.add(ByteBufUtils.readUTF8String(buf));
+            }
+            for (int i = buf.readInt(); i > 0; i--) {
+                this.removed.add(ByteBufUtils.readUTF8String(buf));
+            }
+            for (int i = buf.readInt(); i > 0; i--) {
+                String id = ByteBufUtils.readUTF8String(buf);
+                java.util.Map<String, Long> criteria = new java.util.HashMap<>();
+                for (int j = buf.readInt(); j > 0; j--) {
+                    String name = ByteBufUtils.readUTF8String(buf);
+                    criteria.put(name, buf.readLong());
+                }
+                this.progress.put(id, criteria);
+            }
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeBoolean(this.reset);
+            buf.writeBoolean(this.show);
+            buf.writeInt(this.added.size());
+            for (String s : this.added) {
+                ByteBufUtils.writeUTF8String(buf, s);
+            }
+            buf.writeInt(this.removed.size());
+            for (String s : this.removed) {
+                ByteBufUtils.writeUTF8String(buf, s);
+            }
+            buf.writeInt(this.progress.size());
+            for (java.util.Map.Entry<String, java.util.Map<String, Long>> e : this.progress.entrySet()) {
+                ByteBufUtils.writeUTF8String(buf, e.getKey());
+                buf.writeInt(e.getValue()
+                    .size());
+                for (java.util.Map.Entry<String, Long> c : e.getValue()
+                    .entrySet()) {
+                    ByteBufUtils.writeUTF8String(buf, c.getKey());
+                    buf.writeLong(c.getValue());
+                }
+            }
+        }
+    }
+
+    public static final class AdvancementsHandler implements IMessageHandler<AdvancementsMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(AdvancementsMsg m, MessageContext ctx) {
+            FutureOld.proxy.advancements(m);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ trading (26.3's ClientboundMerchantOffersPacket,

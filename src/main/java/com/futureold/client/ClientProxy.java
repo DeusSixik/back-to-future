@@ -461,8 +461,15 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void advancements(com.futureold.network.SignNet.AdvancementsMsg msg) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> com.futureold.client.advancement.ClientAdvancements.update(msg));
+    }
+
+    @Override
     public void init() {
         BlockRenderers.register();
+        com.futureold.client.advancement.ClientAdvancementEvents.register();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingSpike.class, new RenderFallingSpike());
         RenderingRegistry.registerEntityRenderingHandler(EntityArmorStand.class, new RenderArmorStand());
         SpearRender spear = new SpearRender();

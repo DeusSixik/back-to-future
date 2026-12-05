@@ -463,6 +463,7 @@ public final class WindCharges {
      * ticks of grace; a breeze's, or a burst by no entity (Wind Burst), ends the grace and keeps the place.
      */
     private static void onExplosionHit(EntityPlayerMP player, EntityAbstractWindCharge charge) {
+        com.futureold.advancement.AdvancementEvents.explosionHit(player, charge);
         if (charge instanceof EntityWindCharge) {
             ignoreFallFrom(player, player.posX, player.boundingBox.minY, player.posZ);
         } else {

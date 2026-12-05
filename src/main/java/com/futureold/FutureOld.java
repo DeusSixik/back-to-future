@@ -104,6 +104,7 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockLectern.Tile.class, MOD_ID + ":lectern");
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
         com.futureold.network.SignNet.register();
+        com.futureold.advancement.AdvancementEvents.register();
         EntityFallingSpike.register(this);
         com.futureold.entity.EntityBee.register(this);
         com.futureold.entity.Stingers stingers = new com.futureold.entity.Stingers();
@@ -338,6 +339,18 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(ModBlocks.get("powder_snow"));
         MinecraftForge.EVENT_BUS.register(Item.itemRegistry.getObject(MOD_ID + ":powder_snow_bucket"));
         proxy.init();
+    }
+
+    /** The server's commands: 26.3's /advancement. */
+    @Mod.EventHandler
+    public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
+        event.registerServerCommand(new com.futureold.advancement.AdvancementCommand());
+    }
+
+    /** The server stopped: the players' advancements saved and forgotten (another world has its own). */
+    @Mod.EventHandler
+    public void serverStopped(cpw.mods.fml.common.event.FMLServerStoppedEvent event) {
+        com.futureold.advancement.PlayerAdvancements.clear();
     }
 
     @Mod.EventHandler

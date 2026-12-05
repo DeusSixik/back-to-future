@@ -169,6 +169,15 @@ public class BlockSculkCatalyst extends Block implements BakedModels.Holder, ITi
             MathHelper.floor_double(e.posY + 0.5D),
             MathHelper.floor_double(e.posZ),
             xp);
+        // tryAwardItSpreadsAdvancement: to the player who last hurt it
+        if (e.getAITarget() instanceof net.minecraft.entity.player.EntityPlayer) {
+            net.minecraft.entity.player.EntityPlayer p = (net.minecraft.entity.player.EntityPlayer) e.getAITarget();
+            com.futureold.advancement.Triggers.killedEntity(
+                p,
+                "kill_mob_near_sculk_catalyst",
+                e,
+                net.minecraft.util.DamageSource.causePlayerDamage(p));
+        }
     }
 
     /** What 1.7.10 would drop: only for a player's kill (recentlyHit), its getExperiencePoints; that drop undone. */

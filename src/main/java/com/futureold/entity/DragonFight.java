@@ -431,12 +431,13 @@ public class DragonFight extends WorldSavedData {
         markDirty();
     }
 
-    private void createNewDragon() {
+    private EntityDragon createNewDragon() {
         EntityDragon dragon = new EntityDragon(this.world);
         dragon.setLocationAndAngles(0.0D, DRAGON_SPAWN_Y, 0.0D, this.world.rand.nextFloat() * 360.0F, 0.0F);
         this.world.spawnEntityInWorld(dragon);
         this.dragonUUID = dragon.getUniqueID();
         markDirty();
+        return dragon;
     }
 
     // ------------------------------------------------------------------ the respawn
@@ -576,7 +577,12 @@ public class DragonFight extends WorldSavedData {
                     this.respawnStage = NONE;
                     this.respawnTime = 0;
                     this.dragonKilled = false;
-                    createNewDragon();
+                    EntityDragon summoned = createNewDragon();
+                    // the boss bar's players: those in the End
+                    for (Object o : new ArrayList<>(this.world.playerEntities)) {
+                        com.futureold.advancement.Triggers
+                            .summoned((net.minecraft.entity.player.EntityPlayer) o, summoned);
+                    }
                     resetSpikeCrystals();
                     for (EntityEnderCrystal crystal : new ArrayList<>(crystals)) {
                         EndCrystal.of(crystal)

@@ -212,7 +212,7 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
                 return false;
             }
             this.coolDownEndsAtTick = gameTime + COOLDOWN;
-            unpackLootTable();
+            unpackLootTable(user);
             int before = completionState();
             if (++this.brushCount >= BRUSHES) {
                 brushingCompleted();
@@ -226,10 +226,17 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
             return false;
         }
 
-        /** unpackLootTable: one roll (by its seed, or the world's random when it has none). */
-        private void unpackLootTable() {
+        /**
+         * unpackLootTable: one roll (by its seed, or the world's random when it has none); the player brushing gets
+         * player_generates_container_loot.
+         */
+        private void unpackLootTable(EntityLivingBase user) {
             if (this.lootTable == null) {
                 return;
+            }
+            if (user instanceof net.minecraft.entity.player.EntityPlayer && !this.worldObj.isRemote) {
+                com.futureold.advancement.Triggers
+                    .containerLoot((net.minecraft.entity.player.EntityPlayer) user, this.lootTable);
             }
             Random random = this.lootTableSeed == 0L ? this.worldObj.rand : new Random(this.lootTableSeed);
             this.item = Archaeology.roll(this.lootTable, random);
@@ -252,7 +259,7 @@ public class BlockBrushable extends Block implements ITileEntityProvider {
 
         /** dropContent: out of the brushed face (up if none), still, in the middle of the block next to it. */
         private void dropContent() {
-            unpackLootTable();
+            unpackLootTable(null);
             if (this.item == null) {
                 return;
             }

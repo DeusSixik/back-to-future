@@ -206,13 +206,13 @@ public final class Tridents {
      * Channeling's post_attack, of a thrown trident (direct_attacker trident) that hurt a victim: in a thunderstorm,
      * with the victim under the sky, a lightning bolt on it and the thunder (5).
      */
-    public static void channelOnHit(ItemStack stack, Entity victim) {
+    public static void channelOnHit(ItemStack stack, Entity victim, Entity owner) {
         World world = victim.worldObj;
         if (world.isRemote || level(CHANNELING, stack) <= 0 || !thundering(world)
             || !canSeeSky(world, victim.posX, victim.boundingBox.minY, victim.posZ)) {
             return;
         }
-        summonLightning(world, victim.posX, victim.boundingBox.minY, victim.posZ);
+        summonLightning(world, victim.posX, victim.boundingBox.minY, victim.posZ, owner);
         world.playSoundAtEntity(victim, FutureOld.MOD_ID + ":item.trident.thunder", 5.0F, 1.0F);
     }
 
@@ -220,7 +220,7 @@ public final class Tridents {
      * Channeling's hit_block, of a thrown trident: in a thunderstorm, a lightning rod under the sky hit gets a lightning
      * bolt at the place (inside the block: its strike is the rod's, block/Copper), and the thunder (5).
      */
-    public static void channelOnBlock(ItemStack stack, World world, int x, int y, int z, double hx, double hy,
+    public static void channelOnBlock(Entity owner, ItemStack stack, World world, int x, int y, int z, double hx, double hy,
         double hz) {
         if (world.isRemote || level(CHANNELING, stack) <= 0 || !thundering(world)
             || !(world.getBlock(x, y, z) instanceof BlockLightningRod)
@@ -231,7 +231,7 @@ public final class Tridents {
         double cx = clamp(hx, x, x + 1.0D);
         double cy = clamp(hy, y, y + 1.0D);
         double cz = clamp(hz, z, z + 1.0D);
-        summonLightning(world, cx, cy, cz);
+        summonLightning(world, cx, cy, cz, owner);
         world.playSoundEffect(cx, cy, cz, FutureOld.MOD_ID + ":item.trident.thunder", 5.0F, 1.0F);
     }
 
@@ -239,7 +239,10 @@ public final class Tridents {
         return v < min ? min : v > max ? max : v;
     }
 
-    private static void summonLightning(World world, double x, double y, double z) {
-        world.addWeatherEffect(new EntityLightningBolt(world, x, y, z));
+    /** The bolt, its cause the trident's owner (LightningBolt.setCause: channeled_lightning, advancement/). */
+    private static void summonLightning(World world, double x, double y, double z, Entity owner) {
+        EntityLightningBolt bolt = new EntityLightningBolt(world, x, y, z);
+        com.futureold.advancement.AdvancementEvents.setLightningCause(bolt, owner);
+        world.addWeatherEffect(bolt);
     }
 }

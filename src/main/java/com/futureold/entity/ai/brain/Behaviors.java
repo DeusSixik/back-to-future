@@ -2416,6 +2416,7 @@ public final class Behaviors {
             thrower.posZ,
             item);
         itemEntity.func_145799_b(thrower.getCommandSenderName());
+        com.futureold.advancement.AdvancementEvents.setThrower(itemEntity, thrower);
         double dx = targetPos.xCoord - thrower.posX;
         double dy = targetPos.yCoord - thrower.boundingBox.minY;
         double dz = targetPos.zCoord - thrower.posZ;

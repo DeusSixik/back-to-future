@@ -432,6 +432,9 @@ public final class Crossbows {
         if (!projectiles.isEmpty()) {
             shoot(world, shooter, weapon, projectiles, power, uncertainty, shooter instanceof EntityPlayer,
                 targetOverride);
+            if (shooter instanceof EntityPlayer) {
+                com.futureold.advancement.Triggers.item((EntityPlayer) shooter, "shot_crossbow", weapon);
+            }
         }
     }
 
@@ -530,6 +533,7 @@ public final class Crossbows {
         }
         Arrows.Tippable t = (Arrows.Tippable) arrow;
         t.futureold$setHitSound(FutureOld.MOD_ID + ":item.crossbow.hit");
+        t.futureold$setWeapon(weapon.copy());
         int pierce = piercing(weapon);
         if (pierce > 0) {
             t.futureold$setPierceLevel(pierce);

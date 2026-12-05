@@ -86,6 +86,9 @@ public abstract class EntityModTamable extends EntityTameable implements AiMob {
         func_152115_b(
             player.getUniqueID()
                 .toString());
+        if (!this.worldObj.isRemote) {
+            com.futureold.advancement.Triggers.entity(player, "tame_animal", "entity", this);
+        }
     }
 
     public void setOwnerUUID(String uuid) {

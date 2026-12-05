@@ -409,6 +409,9 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
     public void tameWithName(EntityPlayer player) {
         this.owner = player.getUniqueID();
         setTamed(true);
+        if (!this.worldObj.isRemote) {
+            com.futureold.advancement.Triggers.entity(player, "tame_animal", "entity", this);
+        }
         this.worldObj.setEntityState(this, (byte) 7);
     }
 

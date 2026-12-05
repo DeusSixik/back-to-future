@@ -547,7 +547,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         this.dealtDamage = true;
         boolean wasHurt = entity.attackEntityFrom(source, dmg);
         if (wasHurt) {
-            Tridents.channelOnHit(this.pickupItemStack, entity);
+            Tridents.channelOnHit(this.pickupItemStack, entity, getOwner());
             if (entity instanceof EntityLivingBase && currentOwner instanceof EntityLivingBase) {
                 EnchantmentHelper.func_151384_a((EntityLivingBase) entity, currentOwner);
             }
@@ -570,6 +570,7 @@ public class EntityThrownTrident extends Entity implements IProjectile, IEntityA
         if (!this.worldObj.isRemote) {
             BlockTarget.projectileHit(this, hit);
             Tridents.channelOnBlock(
+                getOwner(),
                 this.pickupItemStack,
                 this.worldObj,
                 hit.blockX,

@@ -67,6 +67,10 @@ public final class SlotMerchantResult extends Slot {
             ItemStack b = this.slots.getStackInSlot(1);
             if (offer.take(a, b) || offer.take(b, a)) {
                 this.merchant.notifyTrade(offer);
+                if (this.merchant instanceof net.minecraft.entity.Entity) {
+                    com.futureold.advancement.Triggers
+                        .villagerTrade(player, (net.minecraft.entity.Entity) this.merchant, carried);
+                }
                 TradeStats.traded(player);
                 this.slots.setInventorySlotContents(0, a);
                 this.slots.setInventorySlotContents(1, b);

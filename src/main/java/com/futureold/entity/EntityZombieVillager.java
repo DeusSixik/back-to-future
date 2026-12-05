@@ -288,6 +288,7 @@ public class EntityZombieVillager extends EntityModZombie {
             EntityPlayer player = this.worldObj.func_152378_a(this.conversionStarter);
             if (player != null) {
                 Villagers.onReputationEvent(villager, Villagers.Reputation.ZOMBIE_VILLAGER_CURED, player);
+                com.futureold.advancement.Triggers.curedZombieVillager(player, this, villager);
             }
         }
         villager.addPotionEffect(new PotionEffect(Potion.confusion.id, 200, 0));

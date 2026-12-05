@@ -379,7 +379,13 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         if (regenEffect == null || regenEffect.getDuration() <= REGEN_BUFF_MAX_DURATION - 1) {
             int previousDuration = regenEffect != null ? regenEffect.getDuration() : 0;
             int regenDuration = Math.min(REGEN_BUFF_MAX_DURATION, REGEN_BUFF_BASE_DURATION + previousDuration);
-            player.addPotionEffect(new PotionEffect(Potion.regeneration.id, regenDuration, 0));
+            // addEffect(effect, this): effects_changed with the axolotl as source
+            com.futureold.advancement.AdvancementEvents.effectSource = this;
+            try {
+                player.addPotionEffect(new PotionEffect(Potion.regeneration.id, regenDuration, 0));
+            } finally {
+                com.futureold.advancement.AdvancementEvents.effectSource = null;
+            }
         }
         player.removePotionEffect(Potion.digSlowdown.id);
     }

@@ -698,6 +698,7 @@ public final class Goals {
         if (child != null) {
             parent.worldObj.spawnEntityInWorld(child);
         }
+        com.futureold.advancement.Triggers.bred(parent, partner, child);
         if (parent.worldObj.getGameRules()
             .getGameRuleBooleanValue("doMobLoot")) {
             parent.worldObj.spawnEntityInWorld(

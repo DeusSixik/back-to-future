@@ -368,6 +368,18 @@ public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sens
                 0.3F,
                 0.2F,
                 0.2F);
+            // allay_drop_item_on_block: to its player, the block under the place
+            ItemStack thrown = item;
+            thrower.getLikedPlayer()
+                .ifPresent(
+                    player -> com.futureold.advancement.Triggers.itemOnBlock(
+                        player,
+                        "allay_drop_item_on_block",
+                        level,
+                        MathHelper.floor_double(targetPos.xCoord),
+                        MathHelper.floor_double(targetPos.yCoord) - 1,
+                        MathHelper.floor_double(targetPos.zCoord),
+                        thrown));
             if (level.getTotalWorldTime() % 7L == 0L && level.rand.nextDouble() < 0.9D) {
                 float pitch = THROW_SOUND_PITCHES[level.rand.nextInt(THROW_SOUND_PITCHES.length)];
                 thrower.playSound(FutureOld.MOD_ID + ":entity.allay.item_thrown", 1.0F, pitch);

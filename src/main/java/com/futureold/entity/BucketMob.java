@@ -33,6 +33,7 @@ public interface BucketMob {
         mob.playSound(pickupSound, 1.0F, 1.0F);
         if (!mob.worldObj.isRemote) {
             ((BucketMob) mob).saveToBucketTag(bucket);
+            com.futureold.advancement.Triggers.filledBucket(player, bucket);
             // ItemUtils.createFilledResult
             if (player.capabilities.isCreativeMode) {
                 if (!player.inventory.hasItemStack(bucket)) {

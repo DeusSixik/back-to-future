@@ -681,6 +681,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         EntityCopperGolem golem = new EntityCopperGolem(world);
         golem.setLocationAndAngles(m[0] + 0.5D, m[1] + 0.05D, m[2] + 0.5D, 0.0F, 0.0F);
         world.spawnEntityInWorld(golem);
+        com.futureold.advancement.Triggers.summoned(golem, 5.0);
         // updatePatternBlocks
         world.notifyBlockChange(m[0], m[1], m[2], net.minecraft.init.Blocks.air);
         world.notifyBlockChange(m[3], m[4], m[5], net.minecraft.init.Blocks.air);

@@ -99,10 +99,18 @@ public class BlockTarget extends Block {
 
     /** 26.3's onProjectileHit: a hit at a place of a face. */
     public void hit(World world, int x, int y, int z, MovingObjectPosition hit, Entity projectile) {
-        if (world.isRemote || world.getBlockMetadata(x, y, z) != 0) {
+        if (world.isRemote) {
             return;
         }
         int power = strength(hit);
+        Entity owner = com.futureold.advancement.AdvancementEvents.ownerOf(projectile);
+        if (owner instanceof net.minecraft.entity.player.EntityPlayer) {
+            com.futureold.advancement.Triggers
+                .targetHit((net.minecraft.entity.player.EntityPlayer) owner, projectile, power);
+        }
+        if (world.getBlockMetadata(x, y, z) != 0) {
+            return;
+        }
         world.setBlockMetadataWithNotify(x, y, z, power, 3);
         world.scheduleBlockUpdate(x, y, z, this, projectile instanceof EntityArrow ? 20 : 8);
     }

@@ -57,6 +57,9 @@ public final class Vibrations {
             return;
         }
         if (source != null && frequency <= 2 && (source.isSneaking() || onDampener(source))) {
+            if (source.isSneaking() && source instanceof EntityPlayer && heardNear(world, x, y, z)) {
+                com.futureold.advancement.Triggers.player((EntityPlayer) source, "avoid_vibration");
+            }
             return;
         }
         for (Object o : new java.util.ArrayList<Object>(world.loadedTileEntityList)) {
@@ -65,6 +68,23 @@ public final class Vibrations {
             }
         }
         emitToWardens(world, x, y, z, source);
+    }
+
+    /** Whether a sensor (within 8) or a warden (within 16) would have heard it (avoid_vibration). */
+    private static boolean heardNear(World world, double x, double y, double z) {
+        for (Object o : world.loadedTileEntityList) {
+            if (o instanceof BlockSculkSensor.Tile) {
+                net.minecraft.tileentity.TileEntity t = (net.minecraft.tileentity.TileEntity) o;
+                double dx = t.xCoord + 0.5D - x, dy = t.yCoord + 0.5D - y, dz = t.zCoord + 0.5D - z;
+                if (dx * dx + dy * dy + dz * dz <= 64.0D) {
+                    return true;
+                }
+            }
+        }
+        return !world.getEntitiesWithinAABB(
+            com.futureold.entity.EntityWarden.class,
+            net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 16, y - 16, z - 16, x + 16, y + 16, z + 16))
+            .isEmpty();
     }
 
     /** Wardens hear what sensors do (warden_can_listen), and a shriek besides (emitted for them alone). */

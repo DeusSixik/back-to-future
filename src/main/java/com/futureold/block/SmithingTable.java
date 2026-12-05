@@ -110,6 +110,13 @@ public final class SmithingTable {
 
                 @Override
                 public void onPickupFromSlot(EntityPlayer player, ItemStack stack) {
+                    if (!player.worldObj.isRemote) {
+                        com.futureold.advancement.AdvancementEvents.smithed(
+                            player,
+                            ContainerSmithing.this.input.getStackInSlot(0),
+                            ContainerSmithing.this.input.getStackInSlot(1),
+                            ContainerSmithing.this.input.getStackInSlot(2));
+                    }
                     for (int i = 0; i < 3; i++) {
                         ContainerSmithing.this.input.decrStackSize(i, 1);
                     }

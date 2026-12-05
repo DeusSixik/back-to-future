@@ -967,6 +967,7 @@ public class EntitySniffer extends EntityModAnimal implements BrainMob {
             1.0F,
             (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 0.5F);
         this.worldObj.spawnEntityInWorld(item);
+        com.futureold.advancement.Triggers.bred(this, partner, null);
     }
 
     @Override

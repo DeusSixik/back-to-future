@@ -109,6 +109,7 @@ public final class WolfArmor {
             if (held.getItem() == Items.shears && armor != null && !player.isSneaking()) {
                 if (!wolf.worldObj.isRemote) {
                     wolf.entityDropItem(armor.copy(), 0.0F);
+                    com.futureold.advancement.Triggers.shearedEquipment(player, armor.copy(), wolf);
                     set(wolf, null);
                     sound(wolf, "item.armor.unequip_wolf");
                     held.damageItem(1, player);

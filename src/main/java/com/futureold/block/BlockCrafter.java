@@ -235,6 +235,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         }
         t.craftingTicks = 6;
         t.setCrafting(true);
+        com.futureold.advancement.AdvancementEvents.crafterCrafted(world, x, y, z, grid, result);
         int front = FRONT[world.getBlockMetadata(x, y, z) % 12];
         dispense(world, x, y, z, t, front, result);
         for (int i = 0; i < 9; i++) {

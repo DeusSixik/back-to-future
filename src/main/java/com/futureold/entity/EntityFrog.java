@@ -769,6 +769,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
                 new EntityXPOrb(this.worldObj, this.posX, this.posY, this.posZ, this.rand.nextInt(7) + 1));
         }
         this.brain.setMemory(Memory.IS_PREGNANT, Boolean.TRUE);
+        com.futureold.advancement.Triggers.bred(this, partner, null);
     }
 
     // ------------------------------------------------------------------ sounds, fighting

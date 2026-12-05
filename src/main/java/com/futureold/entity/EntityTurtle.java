@@ -703,6 +703,7 @@ public class EntityTurtle extends EntityModAnimal {
         @Override
         protected void breed() {
             setHasEgg(true);
+            com.futureold.advancement.Triggers.bred(this.animal, this.partner, null);
             this.animal.setGrowingAge(6000);
             this.partner.setGrowingAge(6000);
             this.animal.resetInLove();

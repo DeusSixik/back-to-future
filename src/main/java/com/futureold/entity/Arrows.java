@@ -72,6 +72,9 @@ public final class Arrows {
         void futureold$setPierceLevel(int level);
 
         int futureold$pierceLevel();
+
+        /** AbstractArrow.firedFromWeapon: the crossbow it was shot from (killed_by_arrow; not saved). */
+        void futureold$setWeapon(ItemStack weapon);
     }
 
     /** The arrow's pierce level in its watcher. */

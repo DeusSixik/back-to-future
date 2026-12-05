@@ -1,0 +1,9301 @@
+{
+ "advancements": [
+  {
+   "criteria": {
+    "minecraft:badlands": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "badlands"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:bamboo_jungle": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "bamboo_jungle"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:beach": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "beach"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:birch_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "birch_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:cherry_grove": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "cherry_grove"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:cold_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "cold_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:dappled_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "dappled_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:dark_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "dark_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:deep_cold_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "deep_cold_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:deep_dark": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "deep_dark"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:deep_frozen_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "deep_frozen_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:deep_lukewarm_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "deep_lukewarm_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:deep_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "deep_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:desert": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "desert"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:dripstone_caves": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "dripstone_caves"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:eroded_badlands": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "eroded_badlands"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:flower_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "flower_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:frozen_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "frozen_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:frozen_peaks": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "frozen_peaks"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:frozen_river": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "frozen_river"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:grove": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "grove"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:ice_spikes": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "ice_spikes"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:jagged_peaks": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "jagged_peaks"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:jungle": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "jungle"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:lukewarm_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "lukewarm_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:lush_caves": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "lush_caves"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:mangrove_swamp": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "mangrove_swamp"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:meadow": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "meadow"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:mushroom_fields": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "mushroom_fields"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:old_growth_birch_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "old_growth_birch_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:old_growth_pine_taiga": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "old_growth_pine_taiga"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:old_growth_spruce_taiga": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "old_growth_spruce_taiga"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:pale_garden": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "pale_garden"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:plains": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "plains"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:river": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "river"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:savanna": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "savanna"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:savanna_plateau": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "savanna_plateau"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:snowy_beach": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "snowy_beach"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:snowy_plains": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "snowy_plains"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:snowy_slopes": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "snowy_slopes"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:snowy_taiga": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "snowy_taiga"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:sparse_jungle": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "sparse_jungle"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:stony_peaks": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "stony_peaks"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:stony_shore": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "stony_shore"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:sulfur_caves": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "sulfur_caves"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:sunflower_plains": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "sunflower_plains"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:swamp": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "swamp"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:taiga": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "taiga"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:warm_ocean": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "warm_ocean"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:windswept_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "windswept_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:windswept_gravelly_hills": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "windswept_gravelly_hills"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:windswept_hills": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "windswept_hills"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:windswept_savanna": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "windswept_savanna"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:wooded_badlands": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "wooded_badlands"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.adventuring_time.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:diamond_boots:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.adventuring_time.title"
+   },
+   "id": "minecraft:adventure/adventuring_time",
+   "parent": "minecraft:adventure/sleep_in_bed",
+   "requirements": [
+    [
+     "minecraft:mushroom_fields"
+    ],
+    [
+     "minecraft:deep_frozen_ocean"
+    ],
+    [
+     "minecraft:frozen_ocean"
+    ],
+    [
+     "minecraft:deep_cold_ocean"
+    ],
+    [
+     "minecraft:cold_ocean"
+    ],
+    [
+     "minecraft:deep_ocean"
+    ],
+    [
+     "minecraft:ocean"
+    ],
+    [
+     "minecraft:deep_lukewarm_ocean"
+    ],
+    [
+     "minecraft:lukewarm_ocean"
+    ],
+    [
+     "minecraft:warm_ocean"
+    ],
+    [
+     "minecraft:stony_shore"
+    ],
+    [
+     "minecraft:swamp"
+    ],
+    [
+     "minecraft:mangrove_swamp"
+    ],
+    [
+     "minecraft:snowy_slopes"
+    ],
+    [
+     "minecraft:snowy_plains"
+    ],
+    [
+     "minecraft:snowy_beach"
+    ],
+    [
+     "minecraft:windswept_gravelly_hills"
+    ],
+    [
+     "minecraft:grove"
+    ],
+    [
+     "minecraft:windswept_hills"
+    ],
+    [
+     "minecraft:snowy_taiga"
+    ],
+    [
+     "minecraft:windswept_forest"
+    ],
+    [
+     "minecraft:taiga"
+    ],
+    [
+     "minecraft:plains"
+    ],
+    [
+     "minecraft:meadow"
+    ],
+    [
+     "minecraft:beach"
+    ],
+    [
+     "minecraft:forest"
+    ],
+    [
+     "minecraft:old_growth_spruce_taiga"
+    ],
+    [
+     "minecraft:flower_forest"
+    ],
+    [
+     "minecraft:birch_forest"
+    ],
+    [
+     "minecraft:dark_forest"
+    ],
+    [
+     "minecraft:pale_garden"
+    ],
+    [
+     "minecraft:savanna_plateau"
+    ],
+    [
+     "minecraft:savanna"
+    ],
+    [
+     "minecraft:jungle"
+    ],
+    [
+     "minecraft:badlands"
+    ],
+    [
+     "minecraft:desert"
+    ],
+    [
+     "minecraft:wooded_badlands"
+    ],
+    [
+     "minecraft:jagged_peaks"
+    ],
+    [
+     "minecraft:stony_peaks"
+    ],
+    [
+     "minecraft:frozen_river"
+    ],
+    [
+     "minecraft:river"
+    ],
+    [
+     "minecraft:ice_spikes"
+    ],
+    [
+     "minecraft:dappled_forest"
+    ],
+    [
+     "minecraft:old_growth_pine_taiga"
+    ],
+    [
+     "minecraft:sunflower_plains"
+    ],
+    [
+     "minecraft:old_growth_birch_forest"
+    ],
+    [
+     "minecraft:sparse_jungle"
+    ],
+    [
+     "minecraft:bamboo_jungle"
+    ],
+    [
+     "minecraft:eroded_badlands"
+    ],
+    [
+     "minecraft:windswept_savanna"
+    ],
+    [
+     "minecraft:cherry_grove"
+    ],
+    [
+     "minecraft:frozen_peaks"
+    ],
+    [
+     "minecraft:dripstone_caves"
+    ],
+    [
+     "minecraft:lush_caves"
+    ],
+    [
+     "minecraft:sulfur_caves"
+    ],
+    [
+     "minecraft:deep_dark"
+    ]
+   ],
+   "rewards": {
+    "experience": 500
+   }
+  },
+  {
+   "criteria": {
+    "arbalistic": {
+     "conditions": {
+      "fired_from_weapon": {
+       "items": [
+        "futureold:crossbow:0"
+       ]
+      },
+      "unique_entity_types": {
+       "max": 5,
+       "min": 5
+      }
+     },
+     "trigger": "killed_by_arrow"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.arbalistic.description",
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:crossbow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.arbalistic.title"
+   },
+   "id": "minecraft:adventure/arbalistic",
+   "parent": "minecraft:adventure/ol_betsy",
+   "requirements": [
+    [
+     "arbalistic"
+    ]
+   ],
+   "rewards": {
+    "experience": 85
+   }
+  },
+  {
+   "criteria": {
+    "avoid_vibration": {
+     "conditions": {},
+     "trigger": "avoid_vibration"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.avoid_vibration.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:sculk_sensor:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.avoid_vibration.title"
+   },
+   "id": "minecraft:adventure/avoid_vibration",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "avoid_vibration"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "blowback": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "breeze"
+       ]
+      },
+      "killing_blow": {
+       "direct_entity": {
+        "type": [
+         "breeze_wind_charge"
+        ]
+       },
+       "tags": [
+        {
+         "expected": true,
+         "id": "is_projectile"
+        }
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.blowback.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:wind_charge:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.blowback.title"
+   },
+   "id": "minecraft:adventure/blowback",
+   "parent": "minecraft:adventure/minecraft_trials_edition",
+   "requirements": [
+    [
+     "blowback"
+    ]
+   ],
+   "rewards": {
+    "experience": 40
+   }
+  },
+  {
+   "criteria": {
+    "brush_armadillo": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "armadillo"
+       ]
+      },
+      "item": {
+       "items": [
+        "futureold:brush:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.brush_armadillo.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:57"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.brush_armadillo.title"
+   },
+   "id": "minecraft:adventure/brush_armadillo",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "brush_armadillo"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "bullseye": {
+     "conditions": {
+      "projectile": {
+       "distance": {
+        "horizontal": {
+         "min": 30.0
+        }
+       }
+      },
+      "signal_strength": {
+       "max": 15,
+       "min": 15
+      }
+     },
+     "trigger": "target_hit"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.bullseye.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:target:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.bullseye.title"
+   },
+   "id": "minecraft:adventure/bullseye",
+   "parent": "minecraft:adventure/shoot_arrow",
+   "requirements": [
+    [
+     "bullseye"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "pot_crafted_using_only_sherds": {
+     "conditions": {
+      "ingredients": [
+       {
+        "items": [
+         "futureold:material:32",
+         "futureold:material:33",
+         "futureold:material:34",
+         "futureold:material:35",
+         "futureold:material:36",
+         "futureold:material:37",
+         "futureold:material:38",
+         "futureold:material:39",
+         "futureold:material:40",
+         "futureold:material:41",
+         "futureold:material:42",
+         "futureold:material:43",
+         "futureold:material:44",
+         "futureold:material:45",
+         "futureold:material:46",
+         "futureold:material:47",
+         "futureold:material:48",
+         "futureold:material:49",
+         "futureold:material:50",
+         "futureold:material:51",
+         "futureold:material:52",
+         "futureold:material:53",
+         "futureold:material:54"
+        ]
+       },
+       {
+        "items": [
+         "futureold:material:32",
+         "futureold:material:33",
+         "futureold:material:34",
+         "futureold:material:35",
+         "futureold:material:36",
+         "futureold:material:37",
+         "futureold:material:38",
+         "futureold:material:39",
+         "futureold:material:40",
+         "futureold:material:41",
+         "futureold:material:42",
+         "futureold:material:43",
+         "futureold:material:44",
+         "futureold:material:45",
+         "futureold:material:46",
+         "futureold:material:47",
+         "futureold:material:48",
+         "futureold:material:49",
+         "futureold:material:50",
+         "futureold:material:51",
+         "futureold:material:52",
+         "futureold:material:53",
+         "futureold:material:54"
+        ]
+       },
+       {
+        "items": [
+         "futureold:material:32",
+         "futureold:material:33",
+         "futureold:material:34",
+         "futureold:material:35",
+         "futureold:material:36",
+         "futureold:material:37",
+         "futureold:material:38",
+         "futureold:material:39",
+         "futureold:material:40",
+         "futureold:material:41",
+         "futureold:material:42",
+         "futureold:material:43",
+         "futureold:material:44",
+         "futureold:material:45",
+         "futureold:material:46",
+         "futureold:material:47",
+         "futureold:material:48",
+         "futureold:material:49",
+         "futureold:material:50",
+         "futureold:material:51",
+         "futureold:material:52",
+         "futureold:material:53",
+         "futureold:material:54"
+        ]
+       },
+       {
+        "items": [
+         "futureold:material:32",
+         "futureold:material:33",
+         "futureold:material:34",
+         "futureold:material:35",
+         "futureold:material:36",
+         "futureold:material:37",
+         "futureold:material:38",
+         "futureold:material:39",
+         "futureold:material:40",
+         "futureold:material:41",
+         "futureold:material:42",
+         "futureold:material:43",
+         "futureold:material:44",
+         "futureold:material:45",
+         "futureold:material:46",
+         "futureold:material:47",
+         "futureold:material:48",
+         "futureold:material:49",
+         "futureold:material:50",
+         "futureold:material:51",
+         "futureold:material:52",
+         "futureold:material:53",
+         "futureold:material:54"
+        ]
+       }
+      ],
+      "recipes": [
+       "decorated_pot"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.craft_decorated_pot_using_only_sherds.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:decorated_pot:0",
+     "pot": {
+      "front": "futureold:material:39",
+      "left": "futureold:material:43"
+     }
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.craft_decorated_pot_using_only_sherds.title"
+   },
+   "id": "minecraft:adventure/craft_decorated_pot_using_only_sherds",
+   "parent": "minecraft:adventure/salvage_sherd",
+   "requirements": [
+    [
+     "pot_crafted_using_only_sherds"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "crafter_crafted_crafter": {
+     "conditions": {
+      "recipes": [
+       "crafter"
+      ]
+     },
+     "trigger": "crafter_recipe_crafted"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.crafters_crafting_crafters.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:crafter:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.crafters_crafting_crafters.title"
+   },
+   "id": "minecraft:adventure/crafters_crafting_crafters",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "crafter_crafted_crafter"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "fall_from_world_height": {
+     "conditions": {
+      "distance": {
+       "y": {
+        "min": 379.0
+       }
+      },
+      "player": {
+       "location": {
+        "position": {
+         "y": {
+          "max": -59.0
+         }
+        }
+       }
+      },
+      "start_position": {
+       "position": {
+        "y": {
+         "min": 319.0
+        }
+       }
+      }
+     },
+     "trigger": "fall_from_height"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.fall_from_world_height.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:water_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.fall_from_world_height.title"
+   },
+   "id": "minecraft:adventure/fall_from_world_height",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "fall_from_world_height"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "place_creaking_heart_awake": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "creaking_heart"
+       ],
+       "state": {
+        "creaking_heart_state": "awake"
+       }
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "place_creaking_heart_dormant": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "creaking_heart"
+       ],
+       "state": {
+        "creaking_heart_state": "dormant"
+       }
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "place_pale_oak_log": {
+     "conditions": {
+      "location": {
+       "any": [
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           },
+           "offset": [
+            0,
+            -1,
+            0
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           },
+           "offset": [
+            0,
+            -2,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           },
+           "offset": [
+            0,
+            1,
+            0
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "y"
+             }
+            }
+           },
+           "offset": [
+            0,
+            2,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            -1
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            -2
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            1
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "z"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           },
+           "offset": [
+            -1,
+            0,
+            0
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           },
+           "offset": [
+            -2,
+            0,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "creaking_heart"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           },
+           "offset": [
+            1,
+            0,
+            0
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "pale_oak_log",
+              "pale_oak_wood",
+              "stripped_pale_oak_log",
+              "stripped_pale_oak_wood"
+             ],
+             "state": {
+              "axis": "x"
+             }
+            }
+           },
+           "offset": [
+            2,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.heart_transplanter.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:creaking_heart:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.heart_transplanter.title"
+   },
+   "id": "minecraft:adventure/heart_transplanter",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "place_creaking_heart_dormant",
+     "place_creaking_heart_awake",
+     "place_pale_oak_log"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "hero_of_the_village": {
+     "conditions": {},
+     "trigger": "hero_of_the_village"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.hero_of_the_village.description",
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:white_banner:0",
+     "ominous_banner": true
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.hero_of_the_village.title"
+   },
+   "id": "minecraft:adventure/hero_of_the_village",
+   "parent": "minecraft:adventure/voluntary_exile",
+   "requirements": [
+    [
+     "hero_of_the_village"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "honey_block_slide": {
+     "conditions": {
+      "blocks": [
+       "honey_block"
+      ]
+     },
+     "trigger": "slide_down_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.honey_block_slide.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:honey_block:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.honey_block_slide.title"
+   },
+   "id": "minecraft:adventure/honey_block_slide",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "honey_block_slide"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:blaze": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "blaze"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:bogged": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "bogged"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:breeze": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "breeze"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:camel_husk": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "camel_husk"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:cave_spider": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "cave_spider"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:creaking": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "creaking"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:creeper": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "creeper"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:drowned": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "drowned"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:elder_guardian": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "elder_guardian"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ender_dragon": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ender_dragon"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:enderman": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "enderman"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:endermite": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "endermite"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:evoker": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "evoker"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ghast": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ghast"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:guardian": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "guardian"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:hoglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "hoglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:husk": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "husk"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:magma_cube": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "magma_cube"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:parched": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "parched"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:phantom": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "phantom"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:piglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "piglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:piglin_brute": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "piglin_brute"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:pillager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "pillager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ravager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ravager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:shulker": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "shulker"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:silverfish": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "silverfish"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:skeleton": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "skeleton"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:slime": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "slime"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:spider": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "spider"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:stray": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "stray"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:vex": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "vex"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:vindicator": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "vindicator"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:witch": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "witch"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:wither": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wither"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:wither_skeleton": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wither_skeleton"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zoglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zoglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_horse": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_horse"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_nautilus": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_nautilus"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_villager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_villager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombified_piglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombified_piglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.kill_a_mob.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:iron_sword:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.kill_a_mob.title"
+   },
+   "id": "minecraft:adventure/kill_a_mob",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "minecraft:blaze",
+     "minecraft:bogged",
+     "minecraft:breeze",
+     "minecraft:camel_husk",
+     "minecraft:cave_spider",
+     "minecraft:creaking",
+     "minecraft:creeper",
+     "minecraft:drowned",
+     "minecraft:elder_guardian",
+     "minecraft:ender_dragon",
+     "minecraft:enderman",
+     "minecraft:endermite",
+     "minecraft:evoker",
+     "minecraft:ghast",
+     "minecraft:guardian",
+     "minecraft:hoglin",
+     "minecraft:husk",
+     "minecraft:magma_cube",
+     "minecraft:parched",
+     "minecraft:phantom",
+     "minecraft:piglin",
+     "minecraft:piglin_brute",
+     "minecraft:pillager",
+     "minecraft:ravager",
+     "minecraft:shulker",
+     "minecraft:silverfish",
+     "minecraft:skeleton",
+     "minecraft:slime",
+     "minecraft:spider",
+     "minecraft:stray",
+     "minecraft:vex",
+     "minecraft:vindicator",
+     "minecraft:witch",
+     "minecraft:wither_skeleton",
+     "minecraft:wither",
+     "minecraft:zoglin",
+     "minecraft:zombie_villager",
+     "minecraft:zombie",
+     "minecraft:zombie_horse",
+     "minecraft:zombified_piglin",
+     "minecraft:zombie_nautilus"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:blaze": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "blaze"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:bogged": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "bogged"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:breeze": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "breeze"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:camel_husk": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "camel_husk"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:cave_spider": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "cave_spider"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:creaking": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "creaking"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:creeper": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "creeper"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:drowned": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "drowned"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:elder_guardian": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "elder_guardian"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ender_dragon": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ender_dragon"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:enderman": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "enderman"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:endermite": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "endermite"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:evoker": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "evoker"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ghast": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ghast"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:guardian": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "guardian"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:hoglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "hoglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:husk": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "husk"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:magma_cube": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "magma_cube"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:parched": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "parched"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:phantom": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "phantom"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:piglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "piglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:piglin_brute": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "piglin_brute"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:pillager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "pillager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:ravager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ravager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:shulker": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "shulker"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:silverfish": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "silverfish"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:skeleton": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "skeleton"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:slime": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "slime"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:spider": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "spider"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:stray": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "stray"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:vex": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "vex"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:vindicator": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "vindicator"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:witch": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "witch"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:wither": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wither"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:wither_skeleton": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wither_skeleton"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zoglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zoglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_horse": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_horse"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_nautilus": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_nautilus"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombie_villager": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombie_villager"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:zombified_piglin": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "zombified_piglin"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.kill_all_mobs.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:diamond_sword:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.kill_all_mobs.title"
+   },
+   "id": "minecraft:adventure/kill_all_mobs",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "minecraft:blaze"
+    ],
+    [
+     "minecraft:bogged"
+    ],
+    [
+     "minecraft:breeze"
+    ],
+    [
+     "minecraft:camel_husk"
+    ],
+    [
+     "minecraft:cave_spider"
+    ],
+    [
+     "minecraft:creaking"
+    ],
+    [
+     "minecraft:creeper"
+    ],
+    [
+     "minecraft:drowned"
+    ],
+    [
+     "minecraft:elder_guardian"
+    ],
+    [
+     "minecraft:ender_dragon"
+    ],
+    [
+     "minecraft:enderman"
+    ],
+    [
+     "minecraft:endermite"
+    ],
+    [
+     "minecraft:evoker"
+    ],
+    [
+     "minecraft:ghast"
+    ],
+    [
+     "minecraft:guardian"
+    ],
+    [
+     "minecraft:hoglin"
+    ],
+    [
+     "minecraft:husk"
+    ],
+    [
+     "minecraft:magma_cube"
+    ],
+    [
+     "minecraft:parched"
+    ],
+    [
+     "minecraft:phantom"
+    ],
+    [
+     "minecraft:piglin"
+    ],
+    [
+     "minecraft:piglin_brute"
+    ],
+    [
+     "minecraft:pillager"
+    ],
+    [
+     "minecraft:ravager"
+    ],
+    [
+     "minecraft:shulker"
+    ],
+    [
+     "minecraft:silverfish"
+    ],
+    [
+     "minecraft:skeleton"
+    ],
+    [
+     "minecraft:slime"
+    ],
+    [
+     "minecraft:spider"
+    ],
+    [
+     "minecraft:stray"
+    ],
+    [
+     "minecraft:vex"
+    ],
+    [
+     "minecraft:vindicator"
+    ],
+    [
+     "minecraft:witch"
+    ],
+    [
+     "minecraft:wither_skeleton"
+    ],
+    [
+     "minecraft:wither"
+    ],
+    [
+     "minecraft:zoglin"
+    ],
+    [
+     "minecraft:zombie_villager"
+    ],
+    [
+     "minecraft:zombie"
+    ],
+    [
+     "minecraft:zombie_horse"
+    ],
+    [
+     "minecraft:zombified_piglin"
+    ],
+    [
+     "minecraft:zombie_nautilus"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "kill_mob_near_sculk_catalyst": {
+     "conditions": {},
+     "trigger": "kill_mob_near_sculk_catalyst"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.kill_mob_near_sculk_catalyst.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:sculk_catalyst:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.kill_mob_near_sculk_catalyst.title"
+   },
+   "id": "minecraft:adventure/kill_mob_near_sculk_catalyst",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "kill_mob_near_sculk_catalyst"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "lighten_up": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "exposed_copper_bulb",
+            "weathered_copper_bulb",
+            "oxidized_copper_bulb",
+            "waxed_exposed_copper_bulb",
+            "waxed_weathered_copper_bulb",
+            "waxed_oxidized_copper_bulb"
+           ],
+           "state": {
+            "lit": "true"
+           }
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:copper_axe:0",
+           "futureold:netherite_axe:0",
+           "minecraft:diamond_axe:0",
+           "minecraft:golden_axe:0",
+           "minecraft:iron_axe:0",
+           "minecraft:stone_axe:0",
+           "minecraft:wooden_axe:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.lighten_up.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:bulb_0:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.lighten_up.title"
+   },
+   "id": "minecraft:adventure/lighten_up",
+   "parent": "minecraft:adventure/minecraft_trials_edition",
+   "requirements": [
+    [
+     "lighten_up"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "lightning_rod_with_villager_no_fire": {
+     "conditions": {
+      "bystander": {
+       "type": [
+        "villager"
+       ]
+      },
+      "lightning": {
+       "distance": {
+        "absolute": {
+         "max": 30.0
+        }
+       },
+       "lightning_fire": {
+        "max": 0,
+        "min": 0
+       }
+      }
+     },
+     "trigger": "lightning_strike"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.lightning_rod_with_villager_no_fire.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:lightning_rod:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.lightning_rod_with_villager_no_fire.title"
+   },
+   "id": "minecraft:adventure/lightning_rod_with_villager_no_fire",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "lightning_rod_with_villager_no_fire"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft_trials_edition": {
+     "conditions": {
+      "player": {
+       "location": {
+        "structures": [
+         "trial_chambers"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.minecraft_trials_edition.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_14:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.minecraft_trials_edition.title"
+   },
+   "id": "minecraft:adventure/minecraft_trials_edition",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "minecraft_trials_edition"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "shot_crossbow": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:crossbow:0"
+       ]
+      }
+     },
+     "trigger": "shot_crossbow"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.ol_betsy.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:crossbow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.ol_betsy.title"
+   },
+   "id": "minecraft:adventure/ol_betsy",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "shot_crossbow"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "overoverkill": {
+     "conditions": {
+      "damage": {
+       "dealt": {
+        "min": 100.0
+       },
+       "type": {
+        "direct_entity": {
+         "equipment": {
+          "mainhand": {
+           "items": [
+            "futureold:mace:0"
+           ]
+          }
+         },
+         "type": [
+          "player"
+         ]
+        },
+        "tags": [
+         {
+          "expected": true,
+          "id": "mace_smash"
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "player_hurt_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.overoverkill.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:mace:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.overoverkill.title"
+   },
+   "id": "minecraft:adventure/overoverkill",
+   "parent": "minecraft:adventure/minecraft_trials_edition",
+   "requirements": [
+    [
+     "overoverkill"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "play_jukebox_in_meadows": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "biomes": [
+           "meadow"
+          ],
+          "block": {
+           "blocks": [
+            "jukebox"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "jukebox_playable": true
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.play_jukebox_in_meadows.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:jukebox:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.play_jukebox_in_meadows.title"
+   },
+   "id": "minecraft:adventure/play_jukebox_in_meadows",
+   "parent": "minecraft:adventure/sleep_in_bed",
+   "requirements": [
+    [
+     "play_jukebox_in_meadows"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "chiseled_bookshelf": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "blocks": [
+          "chiseled_bookshelf"
+         ]
+        },
+        {
+         "any": [
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "comparator"
+             ],
+             "state": {
+              "facing": "north"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            1
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "comparator"
+             ],
+             "state": {
+              "facing": "south"
+             }
+            }
+           },
+           "offset": [
+            0,
+            0,
+            -1
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "comparator"
+             ],
+             "state": {
+              "facing": "west"
+             }
+            }
+           },
+           "offset": [
+            1,
+            0,
+            0
+           ]
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "comparator"
+             ],
+             "state": {
+              "facing": "east"
+             }
+            }
+           },
+           "offset": [
+            -1,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "comparator": {
+     "conditions": {
+      "location": {
+       "any": [
+        {
+         "all": [
+          {
+           "blocks": [
+            "comparator"
+           ],
+           "state": {
+            "facing": "north"
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "chiseled_bookshelf"
+             ]
+            }
+           },
+           "offset": [
+            0,
+            0,
+            -1
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "blocks": [
+            "comparator"
+           ],
+           "state": {
+            "facing": "south"
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "chiseled_bookshelf"
+             ]
+            }
+           },
+           "offset": [
+            0,
+            0,
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "blocks": [
+            "comparator"
+           ],
+           "state": {
+            "facing": "west"
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "chiseled_bookshelf"
+             ]
+            }
+           },
+           "offset": [
+            -1,
+            0,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "blocks": [
+            "comparator"
+           ],
+           "state": {
+            "facing": "east"
+           }
+          },
+          {
+           "location": {
+            "block": {
+             "blocks": [
+              "chiseled_bookshelf"
+             ]
+            }
+           },
+           "offset": [
+            1,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.read_power_from_chiseled_bookshelf.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:chiseled_bookshelf:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.read_power_from_chiseled_bookshelf.title"
+   },
+   "id": "minecraft:adventure/read_power_of_chiseled_bookshelf",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "chiseled_bookshelf",
+     "comparator"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "revaulting": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "vault"
+           ],
+           "state": {
+            "ominous": "true"
+           }
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:material:64"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.revaulting.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:64"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.revaulting.title"
+   },
+   "id": "minecraft:adventure/revaulting",
+   "parent": "minecraft:adventure/under_lock_and_key",
+   "requirements": [
+    [
+     "revaulting"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "killed_by_something": {
+     "conditions": {},
+     "trigger": "entity_killed_player"
+    },
+    "killed_something": {
+     "conditions": {},
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": false,
+    "background": "adventure",
+    "description": "advancements.adventure.root.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:map:0"
+    },
+    "show_toast": false,
+    "title": "advancements.adventure.root.title"
+   },
+   "id": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "killed_something",
+     "killed_by_something"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "desert_pyramid": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/desert_pyramid"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "desert_well": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/desert_well"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "has_sherd": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:material:32",
+         "futureold:material:33",
+         "futureold:material:34",
+         "futureold:material:35",
+         "futureold:material:36",
+         "futureold:material:37",
+         "futureold:material:38",
+         "futureold:material:39",
+         "futureold:material:40",
+         "futureold:material:41",
+         "futureold:material:42",
+         "futureold:material:43",
+         "futureold:material:44",
+         "futureold:material:45",
+         "futureold:material:46",
+         "futureold:material:47",
+         "futureold:material:48",
+         "futureold:material:49",
+         "futureold:material:50",
+         "futureold:material:51",
+         "futureold:material:52",
+         "futureold:material:53",
+         "futureold:material:54"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "ocean_ruin_cold": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/ocean_ruin_cold"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "ocean_ruin_warm": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/ocean_ruin_warm"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "trail_ruins_common": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/trail_ruins_common"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "trail_ruins_rare": {
+     "conditions": {
+      "loot_tables": [
+       "archaeology/trail_ruins_rare"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.salvage_sherd.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:brush:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.salvage_sherd.title"
+   },
+   "id": "minecraft:adventure/salvage_sherd",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "desert_pyramid",
+     "desert_well",
+     "ocean_ruin_cold",
+     "ocean_ruin_warm",
+     "trail_ruins_rare",
+     "trail_ruins_common"
+    ],
+    [
+     "has_sherd"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "shot_arrow": {
+     "conditions": {
+      "damage": {
+       "type": {
+        "direct_entity": {
+         "type": [
+          "arrow",
+          "spectral_arrow"
+         ]
+        },
+        "tags": [
+         {
+          "expected": true,
+          "id": "is_projectile"
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "player_hurt_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.shoot_arrow.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:bow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.shoot_arrow.title"
+   },
+   "id": "minecraft:adventure/shoot_arrow",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "shot_arrow"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "slept_in_bed": {
+     "conditions": {},
+     "trigger": "slept_in_bed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.sleep_in_bed.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:red_bed:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.sleep_in_bed.title"
+   },
+   "id": "minecraft:adventure/sleep_in_bed",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "slept_in_bed"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "killed_skeleton": {
+     "conditions": {
+      "entity": {
+       "distance": {
+        "horizontal": {
+         "min": 50.0
+        }
+       },
+       "type": [
+        "skeleton"
+       ]
+      },
+      "killing_blow": {
+       "tags": [
+        {
+         "expected": true,
+         "id": "is_projectile"
+        }
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.sniper_duel.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:arrow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.sniper_duel.title"
+   },
+   "id": "minecraft:adventure/sniper_duel",
+   "parent": "minecraft:adventure/shoot_arrow",
+   "requirements": [
+    [
+     "killed_skeleton"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "spear_many_mobs": {
+     "conditions": {
+      "count": 5
+     },
+     "trigger": "spear_mobs"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.spear_many_mobs.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:iron_spear:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.spear_many_mobs.title"
+   },
+   "id": "minecraft:adventure/spear_many_mobs",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "spear_many_mobs"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "spyglass_at_dragon": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:spyglass:0"
+       ]
+      },
+      "player": {
+       "looking_at": {
+        "type": [
+         "ender_dragon"
+        ]
+       }
+      }
+     },
+     "trigger": "using_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.spyglass_at_dragon.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:spyglass:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.spyglass_at_dragon.title"
+   },
+   "id": "minecraft:adventure/spyglass_at_dragon",
+   "parent": "minecraft:adventure/spyglass_at_ghast",
+   "requirements": [
+    [
+     "spyglass_at_dragon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "spyglass_at_ghast": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:spyglass:0"
+       ]
+      },
+      "player": {
+       "looking_at": {
+        "type": [
+         "ghast"
+        ]
+       }
+      }
+     },
+     "trigger": "using_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.spyglass_at_ghast.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:spyglass:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.spyglass_at_ghast.title"
+   },
+   "id": "minecraft:adventure/spyglass_at_ghast",
+   "parent": "minecraft:adventure/spyglass_at_parrot",
+   "requirements": [
+    [
+     "spyglass_at_ghast"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "spyglass_at_parrot": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:spyglass:0"
+       ]
+      },
+      "player": {
+       "looking_at": {
+        "type": [
+         "parrot"
+        ]
+       }
+      }
+     },
+     "trigger": "using_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.spyglass_at_parrot.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:spyglass:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.spyglass_at_parrot.title"
+   },
+   "id": "minecraft:adventure/spyglass_at_parrot",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "spyglass_at_parrot"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "summoned_golem": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "iron_golem"
+       ]
+      }
+     },
+     "trigger": "summoned_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.summon_iron_golem.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:pumpkin:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.summon_iron_golem.title"
+   },
+   "id": "minecraft:adventure/summon_iron_golem",
+   "parent": "minecraft:adventure/trade",
+   "requirements": [
+    [
+     "summoned_golem"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "shot_trident": {
+     "conditions": {
+      "damage": {
+       "type": {
+        "direct_entity": {
+         "type": [
+          "trident"
+         ]
+        },
+        "tags": [
+         {
+          "expected": true,
+          "id": "is_projectile"
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "player_hurt_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.throw_trident.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:trident:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.throw_trident.title"
+   },
+   "id": "minecraft:adventure/throw_trident",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "shot_trident"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "used_totem": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:totem_of_undying:0"
+       ]
+      }
+     },
+     "trigger": "used_totem"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.totem_of_undying.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:totem_of_undying:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.totem_of_undying.title"
+   },
+   "id": "minecraft:adventure/totem_of_undying",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "used_totem"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "traded": {
+     "conditions": {},
+     "trigger": "villager_trade"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.trade.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:emerald:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.trade.title"
+   },
+   "id": "minecraft:adventure/trade",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "traded"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "trade_at_world_height": {
+     "conditions": {
+      "player": {
+       "location": {
+        "position": {
+         "y": {
+          "min": 319.0
+         }
+        }
+       }
+      }
+     },
+     "trigger": "villager_trade"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.trade_at_world_height.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:emerald:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.trade_at_world_height.title"
+   },
+   "id": "minecraft:adventure/trade_at_world_height",
+   "parent": "minecraft:adventure/trade",
+   "requirements": [
+    [
+     "trade_at_world_height"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "armor_trimmed_minecraft:rib_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "rib_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:silence_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "silence_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:snout_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "snout_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:spire_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "spire_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:tide_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "tide_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:vex_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "vex_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:ward_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "ward_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:wayfinder_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "wayfinder_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.trim_with_all_exclusive_armor_patterns.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:silence_armor_trim_smithing_template:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.trim_with_all_exclusive_armor_patterns.title"
+   },
+   "id": "minecraft:adventure/trim_with_all_exclusive_armor_patterns",
+   "parent": "minecraft:adventure/trim_with_any_armor_pattern",
+   "requirements": [
+    [
+     "armor_trimmed_minecraft:rib_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:silence_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:snout_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:spire_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:tide_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:vex_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:ward_armor_trim_smithing_template_smithing_trim"
+    ],
+    [
+     "armor_trimmed_minecraft:wayfinder_armor_trim_smithing_template_smithing_trim"
+    ]
+   ],
+   "rewards": {
+    "experience": 150
+   }
+  },
+  {
+   "criteria": {
+    "armor_trimmed_minecraft:bolt_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "bolt_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:coast_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "coast_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:dune_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "dune_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:eye_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "eye_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:flow_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "flow_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:host_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "host_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:raiser_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "raiser_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:rib_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "rib_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:sentry_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "sentry_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:shaper_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "shaper_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:silence_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "silence_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:snout_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "snout_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:spire_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "spire_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:tide_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "tide_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:vex_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "vex_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:ward_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "ward_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:wayfinder_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "wayfinder_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    },
+    "armor_trimmed_minecraft:wild_armor_trim_smithing_template_smithing_trim": {
+     "conditions": {
+      "recipes": [
+       "wild_armor_trim_smithing_template_smithing_trim"
+      ]
+     },
+     "trigger": "recipe_crafted"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.trim_with_any_armor_pattern.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:dune_armor_trim_smithing_template:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.trim_with_any_armor_pattern.title"
+   },
+   "id": "minecraft:adventure/trim_with_any_armor_pattern",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "armor_trimmed_minecraft:bolt_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:coast_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:dune_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:eye_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:flow_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:host_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:raiser_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:rib_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:sentry_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:shaper_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:silence_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:snout_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:spire_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:tide_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:vex_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:ward_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:wayfinder_armor_trim_smithing_template_smithing_trim",
+     "armor_trimmed_minecraft:wild_armor_trim_smithing_template_smithing_trim"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "two_birds": {
+     "conditions": {
+      "fired_from_weapon": {
+       "items": [
+        "futureold:crossbow:0"
+       ]
+      },
+      "victims": [
+       {
+        "type": [
+         "phantom"
+        ]
+       },
+       {
+        "type": [
+         "phantom"
+        ]
+       }
+      ]
+     },
+     "trigger": "killed_by_arrow"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.two_birds_one_arrow.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:crossbow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.two_birds_one_arrow.title"
+   },
+   "id": "minecraft:adventure/two_birds_one_arrow",
+   "parent": "minecraft:adventure/ol_betsy",
+   "requirements": [
+    [
+     "two_birds"
+    ]
+   ],
+   "rewards": {
+    "experience": 65
+   }
+  },
+  {
+   "criteria": {
+    "under_lock_and_key": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "vault"
+           ],
+           "state": {
+            "ominous": "false"
+           }
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:material:63"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.under_lock_and_key.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:63"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.under_lock_and_key.title"
+   },
+   "id": "minecraft:adventure/under_lock_and_key",
+   "parent": "minecraft:adventure/minecraft_trials_edition",
+   "requirements": [
+    [
+     "under_lock_and_key"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "use_lodestone": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "lodestone"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "minecraft:compass:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.use_lodestone.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:lodestone:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.use_lodestone.title"
+   },
+   "id": "minecraft:adventure/use_lodestone",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "use_lodestone"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "struck_villager": {
+     "conditions": {
+      "victims": [
+       {
+        "type": [
+         "villager"
+        ]
+       }
+      ]
+     },
+     "trigger": "channeled_lightning"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.very_very_frightening.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:trident:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.very_very_frightening.title"
+   },
+   "id": "minecraft:adventure/very_very_frightening",
+   "parent": "minecraft:adventure/throw_trident",
+   "requirements": [
+    [
+     "struck_villager"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "voluntary_exile": {
+     "conditions": {
+      "entity": {
+       "equipment": {
+        "head": {
+         "items": [
+          "futureold:white_banner:0"
+         ],
+         "ominous_banner": true
+        }
+       },
+       "type": [
+        "evoker",
+        "pillager",
+        "ravager",
+        "vindicator",
+        "illusioner",
+        "witch"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.voluntary_exile.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:white_banner:0",
+     "ominous_banner": true
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.voluntary_exile.title"
+   },
+   "id": "minecraft:adventure/voluntary_exile",
+   "parent": "minecraft:adventure/root",
+   "requirements": [
+    [
+     "voluntary_exile"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "walk_on_powder_snow_with_leather_boots": {
+     "conditions": {
+      "player": {
+       "equipment": {
+        "feet": {
+         "items": [
+          "minecraft:leather_boots:0"
+         ]
+        }
+       },
+       "stepping_on": {
+        "block": {
+         "blocks": [
+          "powder_snow"
+         ]
+        }
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.walk_on_powder_snow_with_leather_boots.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:leather_boots:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.walk_on_powder_snow_with_leather_boots.title"
+   },
+   "id": "minecraft:adventure/walk_on_powder_snow_with_leather_boots",
+   "parent": "minecraft:adventure/sleep_in_bed",
+   "requirements": [
+    [
+     "walk_on_powder_snow_with_leather_boots"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "who_needs_rockets": {
+     "conditions": {
+      "cause": {
+       "type": [
+        "wind_charge"
+       ]
+      },
+      "distance": {
+       "y": {
+        "min": 7.0
+       }
+      }
+     },
+     "trigger": "fall_after_explosion"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.who_needs_rockets.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:wind_charge:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.who_needs_rockets.title"
+   },
+   "id": "minecraft:adventure/who_needs_rockets",
+   "parent": "minecraft:adventure/minecraft_trials_edition",
+   "requirements": [
+    [
+     "who_needs_rockets"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "kill_pillager": {
+     "conditions": {
+      "fired_from_weapon": {
+       "items": [
+        "futureold:crossbow:0"
+       ]
+      },
+      "victims": [
+       {
+        "type": [
+         "pillager"
+        ]
+       }
+      ]
+     },
+     "trigger": "killed_by_arrow"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.whos_the_pillager_now.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:crossbow:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.whos_the_pillager_now.title"
+   },
+   "id": "minecraft:adventure/whos_the_pillager_now",
+   "parent": "minecraft:adventure/ol_betsy",
+   "requirements": [
+    [
+     "kill_pillager"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "dragon_breath": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:dragon_breath:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.dragon_breath.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:dragon_breath:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.dragon_breath.title"
+   },
+   "id": "minecraft:end/dragon_breath",
+   "parent": "minecraft:end/kill_dragon",
+   "requirements": [
+    [
+     "dragon_breath"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "dragon_egg": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:dragon_egg:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.dragon_egg.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:dragon_egg:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.dragon_egg.title"
+   },
+   "id": "minecraft:end/dragon_egg",
+   "parent": "minecraft:end/kill_dragon",
+   "requirements": [
+    [
+     "dragon_egg"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "elytra": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:elytra:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.elytra.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:elytra:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.elytra.title"
+   },
+   "id": "minecraft:end/elytra",
+   "parent": "minecraft:end/find_end_city",
+   "requirements": [
+    [
+     "elytra"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "entered_end_gateway": {
+     "conditions": {
+      "blocks": [
+       "end_gateway"
+      ]
+     },
+     "trigger": "enter_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.enter_end_gateway.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:ender_pearl:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.enter_end_gateway.title"
+   },
+   "id": "minecraft:end/enter_end_gateway",
+   "parent": "minecraft:end/kill_dragon",
+   "requirements": [
+    [
+     "entered_end_gateway"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "in_city": {
+     "conditions": {
+      "player": {
+       "location": {
+        "structures": [
+         "end_city"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.find_end_city.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_37:5"
+    },
+    "show_toast": true,
+    "title": "advancements.end.find_end_city.title"
+   },
+   "id": "minecraft:end/find_end_city",
+   "parent": "minecraft:end/enter_end_gateway",
+   "requirements": [
+    [
+     "in_city"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "killed_dragon": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ender_dragon"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.kill_dragon.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:dragon_head:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.kill_dragon.title"
+   },
+   "id": "minecraft:end/kill_dragon",
+   "parent": "minecraft:end/root",
+   "requirements": [
+    [
+     "killed_dragon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "levitated": {
+     "conditions": {
+      "distance": {
+       "y": {
+        "min": 50.0
+       }
+      }
+     },
+     "trigger": "levitation"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.levitate.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:31"
+    },
+    "show_toast": true,
+    "title": "advancements.end.levitate.title"
+   },
+   "id": "minecraft:end/levitate",
+   "parent": "minecraft:end/find_end_city",
+   "requirements": [
+    [
+     "levitated"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "summoned_dragon": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ender_dragon"
+       ]
+      }
+     },
+     "trigger": "summoned_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.end.respawn_dragon.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:end_crystal:0"
+    },
+    "show_toast": true,
+    "title": "advancements.end.respawn_dragon.title"
+   },
+   "id": "minecraft:end/respawn_dragon",
+   "parent": "minecraft:end/kill_dragon",
+   "requirements": [
+    [
+     "summoned_dragon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "entered_end": {
+     "conditions": {
+      "to": "the_end"
+     },
+     "trigger": "changed_dimension"
+    }
+   },
+   "display": {
+    "announce_to_chat": false,
+    "background": "end",
+    "description": "advancements.end.root.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:end_stone:0"
+    },
+    "show_toast": false,
+    "title": "advancements.end.root.title"
+   },
+   "id": "minecraft:end/root",
+   "requirements": [
+    [
+     "entered_end"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "allay_deliver_cake_to_note_block": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "note_block"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "minecraft:cake:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "allay_drop_item_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.allay_deliver_cake_to_note_block.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "minecraft:noteblock:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.allay_deliver_cake_to_note_block.title"
+   },
+   "id": "minecraft:husbandry/allay_deliver_cake_to_note_block",
+   "parent": "minecraft:husbandry/allay_deliver_item_to_player",
+   "requirements": [
+    [
+     "allay_deliver_cake_to_note_block"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "allay_deliver_item_to_player": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "allay"
+       ]
+      }
+     },
+     "trigger": "thrown_item_picked_up_by_player"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.allay_deliver_item_to_player.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "minecraft:cookie:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.allay_deliver_item_to_player.title"
+   },
+   "id": "minecraft:husbandry/allay_deliver_item_to_player",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "allay_deliver_item_to_player"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "axolotl_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:axolotl_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.axolotl_in_a_bucket.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:axolotl_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.axolotl_in_a_bucket.title"
+   },
+   "id": "minecraft:husbandry/axolotl_in_a_bucket",
+   "parent": "minecraft:husbandry/tactical_fishing",
+   "requirements": [
+    [
+     "axolotl_bucket"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "apple": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:apple:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "baked_potato": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:baked_potato:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "beef": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:beef:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "beetroot": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:beetroot:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "beetroot_soup": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:beetroot_soup:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "bread": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:bread:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "carrot": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:carrot:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "chicken": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:chicken:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "chorus_fruit": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:chorus_fruit:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cod": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_beef": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cooked_beef:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_chicken": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cooked_chicken:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_cod": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cooked_fished:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_mutton": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:cooked_mutton:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_porkchop": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cooked_porkchop:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_rabbit": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:cooked_rabbit:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cooked_salmon": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cooked_fished:1"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "cookie": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:cookie:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "dried_kelp": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:dried_kelp:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "enchanted_golden_apple": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:golden_apple:1"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "glow_berries": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:glow_berries:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "golden_apple": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:golden_apple:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "golden_carrot": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:golden_carrot:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "honey_bottle": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:honey_bottle:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "melon_slice": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:melon:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "mushroom_stew": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:mushroom_stew:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "mutton": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:mutton:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "poisonous_potato": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:poisonous_potato:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "porkchop": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:porkchop:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "potato": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:potato:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "pufferfish": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:3"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "pumpkin_pie": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:pumpkin_pie:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "rabbit": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:rabbit:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "rabbit_stew": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:rabbit_stew:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "rotten_flesh": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:rotten_flesh:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "salmon": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:1"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "spider_eye": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:spider_eye:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "suspicious_stew": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:suspicious_stew:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "sweet_berries": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:sweet_berries:0"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    },
+    "tropical_fish": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:2"
+       ]
+      }
+     },
+     "trigger": "consume_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.balanced_diet.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:apple:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.balanced_diet.title"
+   },
+   "id": "minecraft:husbandry/balanced_diet",
+   "parent": "minecraft:husbandry/plant_seed",
+   "requirements": [
+    [
+     "apple"
+    ],
+    [
+     "mushroom_stew"
+    ],
+    [
+     "bread"
+    ],
+    [
+     "porkchop"
+    ],
+    [
+     "cooked_porkchop"
+    ],
+    [
+     "golden_apple"
+    ],
+    [
+     "enchanted_golden_apple"
+    ],
+    [
+     "cod"
+    ],
+    [
+     "salmon"
+    ],
+    [
+     "tropical_fish"
+    ],
+    [
+     "pufferfish"
+    ],
+    [
+     "cooked_cod"
+    ],
+    [
+     "cooked_salmon"
+    ],
+    [
+     "cookie"
+    ],
+    [
+     "melon_slice"
+    ],
+    [
+     "beef"
+    ],
+    [
+     "cooked_beef"
+    ],
+    [
+     "chicken"
+    ],
+    [
+     "cooked_chicken"
+    ],
+    [
+     "rotten_flesh"
+    ],
+    [
+     "spider_eye"
+    ],
+    [
+     "carrot"
+    ],
+    [
+     "potato"
+    ],
+    [
+     "baked_potato"
+    ],
+    [
+     "poisonous_potato"
+    ],
+    [
+     "golden_carrot"
+    ],
+    [
+     "pumpkin_pie"
+    ],
+    [
+     "rabbit"
+    ],
+    [
+     "cooked_rabbit"
+    ],
+    [
+     "rabbit_stew"
+    ],
+    [
+     "mutton"
+    ],
+    [
+     "cooked_mutton"
+    ],
+    [
+     "chorus_fruit"
+    ],
+    [
+     "beetroot"
+    ],
+    [
+     "beetroot_soup"
+    ],
+    [
+     "dried_kelp"
+    ],
+    [
+     "suspicious_stew"
+    ],
+    [
+     "sweet_berries"
+    ],
+    [
+     "honey_bottle"
+    ],
+    [
+     "glow_berries"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "minecraft:armadillo": {
+     "conditions": {
+      "child": {
+       "type": [
+        "armadillo"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:axolotl": {
+     "conditions": {
+      "child": {
+       "type": [
+        "axolotl"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:bee": {
+     "conditions": {
+      "child": {
+       "type": [
+        "bee"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:camel": {
+     "conditions": {
+      "child": {
+       "type": [
+        "camel"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:cat": {
+     "conditions": {
+      "child": {
+       "type": [
+        "cat"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:chicken": {
+     "conditions": {
+      "child": {
+       "type": [
+        "chicken"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:cow": {
+     "conditions": {
+      "child": {
+       "type": [
+        "cow"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:donkey": {
+     "conditions": {
+      "child": {
+       "type": [
+        "donkey"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:fox": {
+     "conditions": {
+      "child": {
+       "type": [
+        "fox"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:frog": {
+     "conditions": {
+      "parent": {
+       "type": [
+        "frog"
+       ]
+      },
+      "partner": {
+       "type": [
+        "frog"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:goat": {
+     "conditions": {
+      "child": {
+       "type": [
+        "goat"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:hoglin": {
+     "conditions": {
+      "child": {
+       "type": [
+        "hoglin"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:horse": {
+     "conditions": {
+      "child": {
+       "type": [
+        "horse"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:llama": {
+     "conditions": {
+      "child": {
+       "type": [
+        "llama"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:mooshroom": {
+     "conditions": {
+      "child": {
+       "type": [
+        "mooshroom"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:mule": {
+     "conditions": {
+      "child": {
+       "type": [
+        "mule"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:nautilus": {
+     "conditions": {
+      "child": {
+       "type": [
+        "nautilus"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:ocelot": {
+     "conditions": {
+      "child": {
+       "type": [
+        "ocelot"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:panda": {
+     "conditions": {
+      "child": {
+       "type": [
+        "panda"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:pig": {
+     "conditions": {
+      "child": {
+       "type": [
+        "pig"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:rabbit": {
+     "conditions": {
+      "child": {
+       "type": [
+        "rabbit"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:sheep": {
+     "conditions": {
+      "child": {
+       "type": [
+        "sheep"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:sniffer": {
+     "conditions": {
+      "parent": {
+       "type": [
+        "sniffer"
+       ]
+      },
+      "partner": {
+       "type": [
+        "sniffer"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:strider": {
+     "conditions": {
+      "child": {
+       "type": [
+        "strider"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:turtle": {
+     "conditions": {
+      "parent": {
+       "type": [
+        "turtle"
+       ]
+      },
+      "partner": {
+       "type": [
+        "turtle"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    },
+    "minecraft:wolf": {
+     "conditions": {
+      "child": {
+       "type": [
+        "wolf"
+       ]
+      }
+     },
+     "trigger": "bred_animals"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.breed_all_animals.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:golden_carrot:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.breed_all_animals.title"
+   },
+   "id": "minecraft:husbandry/bred_all_animals",
+   "parent": "minecraft:husbandry/breed_an_animal",
+   "requirements": [
+    [
+     "minecraft:horse"
+    ],
+    [
+     "minecraft:donkey"
+    ],
+    [
+     "minecraft:mule"
+    ],
+    [
+     "minecraft:sheep"
+    ],
+    [
+     "minecraft:cow"
+    ],
+    [
+     "minecraft:mooshroom"
+    ],
+    [
+     "minecraft:pig"
+    ],
+    [
+     "minecraft:chicken"
+    ],
+    [
+     "minecraft:wolf"
+    ],
+    [
+     "minecraft:ocelot"
+    ],
+    [
+     "minecraft:rabbit"
+    ],
+    [
+     "minecraft:llama"
+    ],
+    [
+     "minecraft:cat"
+    ],
+    [
+     "minecraft:panda"
+    ],
+    [
+     "minecraft:fox"
+    ],
+    [
+     "minecraft:bee"
+    ],
+    [
+     "minecraft:hoglin"
+    ],
+    [
+     "minecraft:strider"
+    ],
+    [
+     "minecraft:goat"
+    ],
+    [
+     "minecraft:axolotl"
+    ],
+    [
+     "minecraft:camel"
+    ],
+    [
+     "minecraft:armadillo"
+    ],
+    [
+     "minecraft:nautilus"
+    ],
+    [
+     "minecraft:turtle"
+    ],
+    [
+     "minecraft:frog"
+    ],
+    [
+     "minecraft:sniffer"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "bred": {
+     "conditions": {},
+     "trigger": "bred_animals"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.breed_an_animal.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:wheat:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.breed_an_animal.title"
+   },
+   "id": "minecraft:husbandry/breed_an_animal",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "bred"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:all_black": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "all_black"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:black": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "black"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:british_shorthair": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "british_shorthair"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:calico": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "calico"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:jellie": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "jellie"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:persian": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "persian"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:ragdoll": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "ragdoll"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:red": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "red"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:siamese": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "siamese"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:tabby": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "tabby"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:white": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "white"
+        ],
+        "kind": "cat"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.complete_catalogue.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:fish:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.complete_catalogue.title"
+   },
+   "id": "minecraft:husbandry/complete_catalogue",
+   "parent": "minecraft:husbandry/tame_an_animal",
+   "requirements": [
+    [
+     "minecraft:all_black"
+    ],
+    [
+     "minecraft:black"
+    ],
+    [
+     "minecraft:british_shorthair"
+    ],
+    [
+     "minecraft:calico"
+    ],
+    [
+     "minecraft:jellie"
+    ],
+    [
+     "minecraft:persian"
+    ],
+    [
+     "minecraft:ragdoll"
+    ],
+    [
+     "minecraft:red"
+    ],
+    [
+     "minecraft:siamese"
+    ],
+    [
+     "minecraft:tabby"
+    ],
+    [
+     "minecraft:white"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "feed_snifflet": {
+     "conditions": {
+      "entity": {
+       "flags": {
+        "is_baby": true
+       },
+       "type": [
+        "sniffer"
+       ]
+      },
+      "item": {
+       "items": [
+        "futureold:torchflower_seeds:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.feed_snifflet.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:torchflower_seeds:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.feed_snifflet.title"
+   },
+   "id": "minecraft:husbandry/feed_snifflet",
+   "parent": "minecraft:husbandry/obtain_sniffer_egg",
+   "requirements": [
+    [
+     "feed_snifflet"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "cod": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:0"
+       ]
+      }
+     },
+     "trigger": "fishing_rod_hooked"
+    },
+    "pufferfish": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:3"
+       ]
+      }
+     },
+     "trigger": "fishing_rod_hooked"
+    },
+    "salmon": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:1"
+       ]
+      }
+     },
+     "trigger": "fishing_rod_hooked"
+    },
+    "tropical_fish": {
+     "conditions": {
+      "item": {
+       "items": [
+        "minecraft:fish:2"
+       ]
+      }
+     },
+     "trigger": "fishing_rod_hooked"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.fishy_business.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:fishing_rod:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.fishy_business.title"
+   },
+   "id": "minecraft:husbandry/fishy_business",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "cod",
+     "tropical_fish",
+     "pufferfish",
+     "salmon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "froglights": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:pillar_11:0"
+        ]
+       },
+       {
+        "items": [
+         "futureold:pillar_11:1"
+        ]
+       },
+       {
+        "items": [
+         "futureold:pillar_11:2"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.froglights.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:pillar_11:2"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.froglights.title"
+   },
+   "id": "minecraft:husbandry/froglights",
+   "parent": "minecraft:husbandry/leash_all_frog_variants",
+   "requirements": [
+    [
+     "froglights"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "kill_axolotl_target": {
+     "conditions": {
+      "source": {
+       "type": [
+        "axolotl"
+       ]
+      }
+     },
+     "trigger": "effects_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.kill_axolotl_target.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:tropical_fish_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.kill_axolotl_target.title"
+   },
+   "id": "minecraft:husbandry/kill_axolotl_target",
+   "parent": "minecraft:husbandry/axolotl_in_a_bucket",
+   "requirements": [
+    [
+     "kill_axolotl_target"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:cold": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frog"
+       ],
+       "variant": {
+        "ids": [
+         "cold"
+        ],
+        "kind": "frog"
+       }
+      },
+      "item": {
+       "items": [
+        "minecraft:lead:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    },
+    "minecraft:temperate": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frog"
+       ],
+       "variant": {
+        "ids": [
+         "temperate"
+        ],
+        "kind": "frog"
+       }
+      },
+      "item": {
+       "items": [
+        "minecraft:lead:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    },
+    "minecraft:warm": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frog"
+       ],
+       "variant": {
+        "ids": [
+         "warm"
+        ],
+        "kind": "frog"
+       }
+      },
+      "item": {
+       "items": [
+        "minecraft:lead:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.leash_all_frog_variants.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:lead:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.leash_all_frog_variants.title"
+   },
+   "id": "minecraft:husbandry/leash_all_frog_variants",
+   "parent": "minecraft:husbandry/tadpole_in_a_bucket",
+   "requirements": [
+    [
+     "minecraft:cold"
+    ],
+    [
+     "minecraft:temperate"
+    ],
+    [
+     "minecraft:warm"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "make_a_sign_glow": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "oak_sign",
+            "spruce_sign",
+            "birch_sign",
+            "acacia_sign",
+            "jungle_sign",
+            "dark_oak_sign",
+            "pale_oak_sign",
+            "crimson_sign",
+            "warped_sign",
+            "mangrove_sign",
+            "poplar_sign",
+            "bamboo_sign",
+            "cherry_sign",
+            "oak_wall_sign",
+            "spruce_wall_sign",
+            "birch_wall_sign",
+            "acacia_wall_sign",
+            "jungle_wall_sign",
+            "dark_oak_wall_sign",
+            "pale_oak_wall_sign",
+            "crimson_wall_sign",
+            "warped_wall_sign",
+            "mangrove_wall_sign",
+            "bamboo_wall_sign",
+            "cherry_wall_sign",
+            "poplar_wall_sign",
+            "oak_hanging_sign",
+            "spruce_hanging_sign",
+            "birch_hanging_sign",
+            "acacia_hanging_sign",
+            "cherry_hanging_sign",
+            "jungle_hanging_sign",
+            "dark_oak_hanging_sign",
+            "pale_oak_hanging_sign",
+            "crimson_hanging_sign",
+            "warped_hanging_sign",
+            "mangrove_hanging_sign",
+            "poplar_hanging_sign",
+            "bamboo_hanging_sign",
+            "oak_wall_hanging_sign",
+            "spruce_wall_hanging_sign",
+            "birch_wall_hanging_sign",
+            "acacia_wall_hanging_sign",
+            "cherry_wall_hanging_sign",
+            "jungle_wall_hanging_sign",
+            "dark_oak_wall_hanging_sign",
+            "pale_oak_wall_hanging_sign",
+            "crimson_wall_hanging_sign",
+            "warped_wall_hanging_sign",
+            "mangrove_wall_hanging_sign",
+            "bamboo_wall_hanging_sign",
+            "poplar_wall_hanging_sign"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:material:13"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.make_a_sign_glow.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:13"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.make_a_sign_glow.title"
+   },
+   "id": "minecraft:husbandry/make_a_sign_glow",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "make_a_sign_glow"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "netherite_hoe": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:netherite_hoe:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.netherite_hoe.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:netherite_hoe:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.netherite_hoe.title"
+   },
+   "id": "minecraft:husbandry/obtain_netherite_hoe",
+   "parent": "minecraft:husbandry/plant_seed",
+   "requirements": [
+    [
+     "netherite_hoe"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "obtain_sniffer_egg": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:sniffer_egg:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.obtain_sniffer_egg.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:sniffer_egg:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.obtain_sniffer_egg.title"
+   },
+   "id": "minecraft:husbandry/obtain_sniffer_egg",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "obtain_sniffer_egg"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "place_dried_ghast_in_water": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "dried_ghast"
+       ],
+       "state": {
+        "waterlogged": "true"
+       }
+      }
+     },
+     "trigger": "placed_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.place_dried_ghast_in_water.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:dried_ghast:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.place_dried_ghast_in_water.title"
+   },
+   "id": "minecraft:husbandry/place_dried_ghast_in_water",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "place_dried_ghast_in_water"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "pitcher_pod": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "pitcher_crop"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "torchflower": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "torchflower_crop"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.plant_any_sniffer_seed.description",
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+     "item": "futureold:pitcher_pod:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.plant_any_sniffer_seed.title"
+   },
+   "id": "minecraft:husbandry/plant_any_sniffer_seed",
+   "parent": "minecraft:husbandry/feed_snifflet",
+   "requirements": [
+    [
+     "torchflower",
+     "pitcher_pod"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "beetroots": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "beetroots"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "melon_stem": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "melon_stem"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "nether_wart": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "nether_wart"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "pitcher_pod": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "pitcher_crop"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "pumpkin_stem": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "pumpkin_stem"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "torchflower": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "torchflower_crop"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    },
+    "wheat": {
+     "conditions": {
+      "location": {
+       "blocks": [
+        "wheat"
+       ]
+      }
+     },
+     "trigger": "placed_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.plant_seed.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:wheat:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.plant_seed.title"
+   },
+   "id": "minecraft:husbandry/plant_seed",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "wheat",
+     "pumpkin_stem",
+     "melon_stem",
+     "beetroots",
+     "nether_wart",
+     "torchflower",
+     "pitcher_pod"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "remove_wolf_armor": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wolf"
+       ]
+      },
+      "item": {
+       "items": [
+        "futureold:wolf_armor:0"
+       ]
+      }
+     },
+     "trigger": "player_sheared_equipment"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.remove_wolf_armor.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:shears:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.remove_wolf_armor.title"
+   },
+   "id": "minecraft:husbandry/remove_wolf_armor",
+   "parent": "minecraft:husbandry/tame_an_animal",
+   "requirements": [
+    [
+     "remove_wolf_armor"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "repair_wolf_armor": {
+     "conditions": {
+      "entity": {
+       "equipment": {
+        "body": {
+         "damage": {
+          "max": 0,
+          "min": 0
+         },
+         "items": [
+          "futureold:wolf_armor:0"
+         ]
+        }
+       },
+       "type": [
+        "wolf"
+       ]
+      },
+      "item": {
+       "items": [
+        "futureold:material:57"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.repair_wolf_armor.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:wolf_armor:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.repair_wolf_armor.title"
+   },
+   "id": "minecraft:husbandry/repair_wolf_armor",
+   "parent": "minecraft:husbandry/tame_an_animal",
+   "requirements": [
+    [
+     "repair_wolf_armor"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "ride_a_boat_with_a_goat": {
+     "conditions": {
+      "player": {
+       "vehicle": {
+        "passenger": {
+         "type": [
+          "goat"
+         ]
+        },
+        "type": [
+         "oak_boat",
+         "spruce_boat",
+         "birch_boat",
+         "jungle_boat",
+         "acacia_boat",
+         "cherry_boat",
+         "dark_oak_boat",
+         "pale_oak_boat",
+         "mangrove_boat",
+         "bamboo_raft",
+         "poplar_boat"
+        ]
+       }
+      }
+     },
+     "trigger": "started_riding"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.ride_a_boat_with_a_goat.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:boat:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.ride_a_boat_with_a_goat.title"
+   },
+   "id": "minecraft:husbandry/ride_a_boat_with_a_goat",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "ride_a_boat_with_a_goat"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "consumed_item": {
+     "conditions": {},
+     "trigger": "consume_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": false,
+    "background": "husbandry",
+    "description": "advancements.husbandry.root.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:hay_block:0"
+    },
+    "show_toast": false,
+    "title": "advancements.husbandry.root.title"
+   },
+   "id": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "consumed_item"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "safely_harvest_honey": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "bee_nest",
+            "beehive"
+           ]
+          },
+          "smokey": true
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "minecraft:glass_bottle:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.safely_harvest_honey.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:honey_bottle:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.safely_harvest_honey.title"
+   },
+   "id": "minecraft:husbandry/safely_harvest_honey",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "safely_harvest_honey"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "silk_touch_nest": {
+     "conditions": {
+      "blocks": [
+       "bee_nest"
+      ],
+      "item": {
+       "enchantments": [
+        {
+         "id": "silk_touch",
+         "min": 1
+        }
+       ]
+      },
+      "num_bees_inside": {
+       "max": 3,
+       "min": 3
+      }
+     },
+     "trigger": "bee_nest_destroyed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.silk_touch_nest.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:bee_nest:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.silk_touch_nest.title"
+   },
+   "id": "minecraft:husbandry/silk_touch_nest",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "silk_touch_nest"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "cod_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:cod_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    },
+    "pufferfish_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:pufferfish_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    },
+    "salmon_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:salmon_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    },
+    "tropical_fish_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:tropical_fish_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.tactical_fishing.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:pufferfish_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.tactical_fishing.title"
+   },
+   "id": "minecraft:husbandry/tactical_fishing",
+   "parent": "minecraft:husbandry/fishy_business",
+   "requirements": [
+    [
+     "cod_bucket",
+     "tropical_fish_bucket",
+     "pufferfish_bucket",
+     "salmon_bucket"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "tadpole_bucket": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:tadpole_bucket:0"
+       ]
+      }
+     },
+     "trigger": "filled_bucket"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.tadpole_in_a_bucket.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:tadpole_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.tadpole_in_a_bucket.title"
+   },
+   "id": "minecraft:husbandry/tadpole_in_a_bucket",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "tadpole_bucket"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "tamed_animal": {
+     "conditions": {},
+     "trigger": "tame_animal"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.tame_an_animal.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:lead:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.tame_an_animal.title"
+   },
+   "id": "minecraft:husbandry/tame_an_animal",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "tamed_animal"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "give_tnt_directly": {
+     "conditions": {
+      "entity": {
+       "flags": {
+        "is_baby": false
+       },
+       "type": [
+        "sulfur_cube"
+       ]
+      },
+      "item": {
+       "items": [
+        "minecraft:tnt:0"
+       ]
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    },
+    "pick_up_dropped_tnt": {
+     "conditions": {
+      "entity": {
+       "flags": {
+        "is_baby": false
+       },
+       "type": [
+        "sulfur_cube"
+       ]
+      },
+      "item": {
+       "items": [
+        "minecraft:tnt:0"
+       ]
+      }
+     },
+     "trigger": "thrown_item_picked_up_by_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.uh_oh.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:tnt:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.uh_oh.title"
+   },
+   "id": "minecraft:husbandry/uh_oh",
+   "parent": "minecraft:husbandry/root",
+   "requirements": [
+    [
+     "pick_up_dropped_tnt",
+     "give_tnt_directly"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "wax_off": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "waxed_copper_block",
+            "waxed_exposed_copper",
+            "waxed_weathered_copper",
+            "waxed_oxidized_copper",
+            "waxed_cut_copper",
+            "waxed_exposed_cut_copper",
+            "waxed_weathered_cut_copper",
+            "waxed_oxidized_cut_copper",
+            "waxed_cut_copper_slab",
+            "waxed_exposed_cut_copper_slab",
+            "waxed_weathered_cut_copper_slab",
+            "waxed_oxidized_cut_copper_slab",
+            "waxed_cut_copper_stairs",
+            "waxed_exposed_cut_copper_stairs",
+            "waxed_weathered_cut_copper_stairs",
+            "waxed_oxidized_cut_copper_stairs",
+            "waxed_chiseled_copper",
+            "waxed_exposed_chiseled_copper",
+            "waxed_weathered_chiseled_copper",
+            "waxed_oxidized_chiseled_copper",
+            "waxed_copper_door",
+            "waxed_exposed_copper_door",
+            "waxed_weathered_copper_door",
+            "waxed_oxidized_copper_door",
+            "waxed_copper_trapdoor",
+            "waxed_exposed_copper_trapdoor",
+            "waxed_weathered_copper_trapdoor",
+            "waxed_oxidized_copper_trapdoor",
+            "waxed_copper_bars",
+            "waxed_exposed_copper_bars",
+            "waxed_weathered_copper_bars",
+            "waxed_oxidized_copper_bars",
+            "waxed_copper_grate",
+            "waxed_exposed_copper_grate",
+            "waxed_weathered_copper_grate",
+            "waxed_oxidized_copper_grate",
+            "waxed_copper_bulb",
+            "waxed_exposed_copper_bulb",
+            "waxed_weathered_copper_bulb",
+            "waxed_oxidized_copper_bulb",
+            "waxed_copper_chest",
+            "waxed_exposed_copper_chest",
+            "waxed_weathered_copper_chest",
+            "waxed_oxidized_copper_chest",
+            "waxed_copper_golem_statue",
+            "waxed_exposed_copper_golem_statue",
+            "waxed_weathered_copper_golem_statue",
+            "waxed_oxidized_copper_golem_statue",
+            "waxed_lightning_rod",
+            "waxed_exposed_lightning_rod",
+            "waxed_weathered_lightning_rod",
+            "waxed_oxidized_lightning_rod",
+            "waxed_copper_lantern",
+            "waxed_exposed_copper_lantern",
+            "waxed_weathered_copper_lantern",
+            "waxed_oxidized_copper_lantern",
+            "waxed_copper_chain",
+            "waxed_exposed_copper_chain",
+            "waxed_weathered_copper_chain",
+            "waxed_oxidized_copper_chain"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:copper_axe:0",
+           "futureold:netherite_axe:0",
+           "minecraft:diamond_axe:0",
+           "minecraft:golden_axe:0",
+           "minecraft:iron_axe:0",
+           "minecraft:stone_axe:0",
+           "minecraft:wooden_axe:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.wax_off.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:stone_axe:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.wax_off.title"
+   },
+   "id": "minecraft:husbandry/wax_off",
+   "parent": "minecraft:husbandry/wax_on",
+   "requirements": [
+    [
+     "wax_off"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "wax_on": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "copper_block",
+            "exposed_copper",
+            "weathered_copper",
+            "oxidized_copper",
+            "cut_copper",
+            "exposed_cut_copper",
+            "weathered_cut_copper",
+            "oxidized_cut_copper",
+            "cut_copper_slab",
+            "exposed_cut_copper_slab",
+            "weathered_cut_copper_slab",
+            "oxidized_cut_copper_slab",
+            "cut_copper_stairs",
+            "exposed_cut_copper_stairs",
+            "weathered_cut_copper_stairs",
+            "oxidized_cut_copper_stairs",
+            "chiseled_copper",
+            "exposed_chiseled_copper",
+            "weathered_chiseled_copper",
+            "oxidized_chiseled_copper",
+            "copper_door",
+            "exposed_copper_door",
+            "weathered_copper_door",
+            "oxidized_copper_door",
+            "copper_trapdoor",
+            "exposed_copper_trapdoor",
+            "weathered_copper_trapdoor",
+            "oxidized_copper_trapdoor",
+            "copper_bars",
+            "exposed_copper_bars",
+            "weathered_copper_bars",
+            "oxidized_copper_bars",
+            "copper_grate",
+            "exposed_copper_grate",
+            "weathered_copper_grate",
+            "oxidized_copper_grate",
+            "copper_bulb",
+            "exposed_copper_bulb",
+            "weathered_copper_bulb",
+            "oxidized_copper_bulb",
+            "copper_chest",
+            "exposed_copper_chest",
+            "weathered_copper_chest",
+            "oxidized_copper_chest",
+            "copper_golem_statue",
+            "exposed_copper_golem_statue",
+            "weathered_copper_golem_statue",
+            "oxidized_copper_golem_statue",
+            "lightning_rod",
+            "exposed_lightning_rod",
+            "weathered_lightning_rod",
+            "oxidized_lightning_rod",
+            "copper_lantern",
+            "exposed_copper_lantern",
+            "weathered_copper_lantern",
+            "oxidized_copper_lantern",
+            "copper_chain",
+            "exposed_copper_chain",
+            "weathered_copper_chain",
+            "oxidized_copper_chain"
+           ]
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "futureold:material:9"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.wax_on.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:material:9"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.wax_on.title"
+   },
+   "id": "minecraft:husbandry/wax_on",
+   "parent": "minecraft:husbandry/safely_harvest_honey",
+   "requirements": [
+    [
+     "wax_on"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:ashen": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "ashen"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:black": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "black"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:chestnut": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "chestnut"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:pale": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "pale"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:rusty": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "rusty"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:snowy": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "snowy"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:spotted": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "spotted"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:striped": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "striped"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    },
+    "minecraft:woods": {
+     "conditions": {
+      "entity": {
+       "variant": {
+        "ids": [
+         "woods"
+        ],
+        "kind": "wolf"
+       }
+      }
+     },
+     "trigger": "tame_animal"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.husbandry.whole_pack.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:bone:0"
+    },
+    "show_toast": true,
+    "title": "advancements.husbandry.whole_pack.title"
+   },
+   "id": "minecraft:husbandry/whole_pack",
+   "parent": "minecraft:husbandry/tame_an_animal",
+   "requirements": [
+    [
+     "minecraft:ashen"
+    ],
+    [
+     "minecraft:black"
+    ],
+    [
+     "minecraft:chestnut"
+    ],
+    [
+     "minecraft:pale"
+    ],
+    [
+     "minecraft:rusty"
+    ],
+    [
+     "minecraft:snowy"
+    ],
+    [
+     "minecraft:spotted"
+    ],
+    [
+     "minecraft:striped"
+    ],
+    [
+     "minecraft:woods"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "all_effects": {
+     "conditions": {
+      "effects": {
+       "absorption": {},
+       "bad_omen": {},
+       "blindness": {},
+       "breath_of_the_nautilus": {},
+       "conduit_power": {},
+       "darkness": {},
+       "dolphins_grace": {},
+       "fire_resistance": {},
+       "glowing": {},
+       "haste": {},
+       "hero_of_the_village": {},
+       "hunger": {},
+       "infested": {},
+       "invisibility": {},
+       "jump_boost": {},
+       "levitation": {},
+       "mining_fatigue": {},
+       "nausea": {},
+       "night_vision": {},
+       "oozing": {},
+       "poison": {},
+       "raid_omen": {},
+       "regeneration": {},
+       "resistance": {},
+       "slow_falling": {},
+       "slowness": {},
+       "speed": {},
+       "strength": {},
+       "trial_omen": {},
+       "water_breathing": {},
+       "weakness": {},
+       "weaving": {},
+       "wind_charged": {},
+       "wither": {}
+      }
+     },
+     "trigger": "effects_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.all_effects.description",
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+     "item": "minecraft:bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.all_effects.title"
+   },
+   "id": "minecraft:nether/all_effects",
+   "parent": "minecraft:nether/all_potions",
+   "requirements": [
+    [
+     "all_effects"
+    ]
+   ],
+   "rewards": {
+    "experience": 1000
+   }
+  },
+  {
+   "criteria": {
+    "all_effects": {
+     "conditions": {
+      "effects": {
+       "fire_resistance": {},
+       "infested": {},
+       "invisibility": {},
+       "jump_boost": {},
+       "night_vision": {},
+       "oozing": {},
+       "poison": {},
+       "regeneration": {},
+       "resistance": {},
+       "slow_falling": {},
+       "slowness": {},
+       "speed": {},
+       "strength": {},
+       "water_breathing": {},
+       "weakness": {},
+       "weaving": {},
+       "wind_charged": {}
+      }
+     },
+     "trigger": "effects_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.all_potions.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:milk_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.all_potions.title"
+   },
+   "id": "minecraft:nether/all_potions",
+   "parent": "minecraft:nether/brew_potion",
+   "requirements": [
+    [
+     "all_effects"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "potion": {
+     "conditions": {},
+     "trigger": "brewed_potion"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.brew_potion.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:potionitem:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.brew_potion.title"
+   },
+   "id": "minecraft:nether/brew_potion",
+   "parent": "minecraft:nether/obtain_blaze_rod",
+   "requirements": [
+    [
+     "potion"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "charge_respawn_anchor": {
+     "conditions": {
+      "location": {
+       "all": [
+        {
+         "location": {
+          "block": {
+           "blocks": [
+            "respawn_anchor"
+           ],
+           "state": {
+            "charges": "4"
+           }
+          }
+         }
+        },
+        {
+         "tool": {
+          "items": [
+           "minecraft:glowstone:0"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "trigger": "item_used_on_block"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.charge_respawn_anchor.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:respawn_anchor:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.charge_respawn_anchor.title"
+   },
+   "id": "minecraft:nether/charge_respawn_anchor",
+   "parent": "minecraft:nether/obtain_crying_obsidian",
+   "requirements": [
+    [
+     "charge_respawn_anchor"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "beacon": {
+     "conditions": {
+      "level": {
+       "min": 1
+      }
+     },
+     "trigger": "construct_beacon"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.create_beacon.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:beacon:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.create_beacon.title"
+   },
+   "id": "minecraft:nether/create_beacon",
+   "parent": "minecraft:nether/summon_wither",
+   "requirements": [
+    [
+     "beacon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "beacon": {
+     "conditions": {
+      "level": {
+       "max": 4,
+       "min": 4
+      }
+     },
+     "trigger": "construct_beacon"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.create_full_beacon.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:beacon:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.create_full_beacon.title"
+   },
+   "id": "minecraft:nether/create_full_beacon",
+   "parent": "minecraft:nether/create_beacon",
+   "requirements": [
+    [
+     "beacon"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "distract_piglin": {
+     "conditions": {
+      "entity": {
+       "flags": {
+        "is_baby": false
+       },
+       "type": [
+        "piglin"
+       ]
+      },
+      "item": {
+       "items": [
+        "futureold:bell:0",
+        "futureold:cube_16:4",
+        "futureold:cube_26:0",
+        "futureold:cube_32:0",
+        "futureold:cube_37:7",
+        "futureold:golden_nautilus_armor:0",
+        "futureold:golden_spear:0",
+        "futureold:material:1",
+        "futureold:plant_0:6",
+        "minecraft:clock:0",
+        "minecraft:gold_block:0",
+        "minecraft:gold_ingot:0",
+        "minecraft:gold_ore:0",
+        "minecraft:golden_apple:0",
+        "minecraft:golden_apple:1",
+        "minecraft:golden_axe:0",
+        "minecraft:golden_boots:0",
+        "minecraft:golden_carrot:0",
+        "minecraft:golden_chestplate:0",
+        "minecraft:golden_helmet:0",
+        "minecraft:golden_hoe:0",
+        "minecraft:golden_horse_armor:0",
+        "minecraft:golden_leggings:0",
+        "minecraft:golden_pickaxe:0",
+        "minecraft:golden_shovel:0",
+        "minecraft:golden_sword:0",
+        "minecraft:light_weighted_pressure_plate:0",
+        "minecraft:speckled_melon:0"
+       ]
+      },
+      "player": {
+       "not": {
+        "any": [
+         {
+          "equipment": {
+           "head": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "chest": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "legs": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "feet": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "thrown_item_picked_up_by_entity"
+    },
+    "distract_piglin_directly": {
+     "conditions": {
+      "entity": {
+       "flags": {
+        "is_baby": false
+       },
+       "type": [
+        "piglin"
+       ]
+      },
+      "item": {
+       "items": [
+        "minecraft:gold_ingot:0"
+       ]
+      },
+      "player": {
+       "not": {
+        "any": [
+         {
+          "equipment": {
+           "head": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "chest": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "legs": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         },
+         {
+          "equipment": {
+           "feet": {
+            "items": [
+             "minecraft:golden_boots:0",
+             "minecraft:golden_chestplate:0",
+             "minecraft:golden_helmet:0",
+             "minecraft:golden_leggings:0"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "player_interacted_with_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.distract_piglin.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:gold_ingot:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.distract_piglin.title"
+   },
+   "id": "minecraft:nether/distract_piglin",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "distract_piglin",
+     "distract_piglin_directly"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "minecraft:basalt_deltas": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "basalt_deltas"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:crimson_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "crimson_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:nether_wastes": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "nether_wastes"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:soul_sand_valley": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "soul_sand_valley"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
+    "minecraft:warped_forest": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "warped_forest"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.explore_nether.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:netherite_boots:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.explore_nether.title"
+   },
+   "id": "minecraft:nether/explore_nether",
+   "parent": "minecraft:nether/ride_strider",
+   "requirements": [
+    [
+     "minecraft:nether_wastes"
+    ],
+    [
+     "minecraft:soul_sand_valley"
+    ],
+    [
+     "minecraft:crimson_forest"
+    ],
+    [
+     "minecraft:warped_forest"
+    ],
+    [
+     "minecraft:basalt_deltas"
+    ]
+   ],
+   "rewards": {
+    "experience": 500
+   }
+  },
+  {
+   "criteria": {
+    "travelled": {
+     "conditions": {
+      "distance": {
+       "horizontal": {
+        "min": 7000.0
+       }
+      }
+     },
+     "trigger": "nether_travel"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.fast_travel.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:map:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.fast_travel.title"
+   },
+   "id": "minecraft:nether/fast_travel",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "travelled"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "bastion": {
+     "conditions": {
+      "player": {
+       "location": {
+        "structures": [
+         "bastion_remnant"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.find_bastion.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_22:15"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.find_bastion.title"
+   },
+   "id": "minecraft:nether/find_bastion",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "bastion"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "fortress": {
+     "conditions": {
+      "player": {
+       "location": {
+        "structures": [
+         "fortress"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.find_fortress.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:nether_brick:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.find_fortress.title"
+   },
+   "id": "minecraft:nether/find_fortress",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "fortress"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "wither_skull": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:skull:1"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.get_wither_skull.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:skull:1"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.get_wither_skull.title"
+   },
+   "id": "minecraft:nether/get_wither_skull",
+   "parent": "minecraft:nether/find_fortress",
+   "requirements": [
+    [
+     "wither_skull"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "loot_bastion_bridge": {
+     "conditions": {
+      "loot_tables": [
+       "chests/bastion_bridge"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "loot_bastion_hoglin_stable": {
+     "conditions": {
+      "loot_tables": [
+       "chests/bastion_hoglin_stable"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "loot_bastion_other": {
+     "conditions": {
+      "loot_tables": [
+       "chests/bastion_other"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    },
+    "loot_bastion_treasure": {
+     "conditions": {
+      "loot_tables": [
+       "chests/bastion_treasure"
+      ]
+     },
+     "trigger": "player_generates_container_loot"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.loot_bastion.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:chest:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.loot_bastion.title"
+   },
+   "id": "minecraft:nether/loot_bastion",
+   "parent": "minecraft:nether/find_bastion",
+   "requirements": [
+    [
+     "loot_bastion_other",
+     "loot_bastion_treasure",
+     "loot_bastion_hoglin_stable",
+     "loot_bastion_bridge"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "netherite_armor": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:netherite_helmet:0"
+        ]
+       },
+       {
+        "items": [
+         "futureold:netherite_chestplate:0"
+        ]
+       },
+       {
+        "items": [
+         "futureold:netherite_leggings:0"
+        ]
+       },
+       {
+        "items": [
+         "futureold:netherite_boots:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.netherite_armor.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:netherite_chestplate:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.netherite_armor.title"
+   },
+   "id": "minecraft:nether/netherite_armor",
+   "parent": "minecraft:nether/obtain_ancient_debris",
+   "requirements": [
+    [
+     "netherite_armor"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "ancient_debris": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:cube_1:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.obtain_ancient_debris.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_1:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.obtain_ancient_debris.title"
+   },
+   "id": "minecraft:nether/obtain_ancient_debris",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "ancient_debris"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "blaze_rod": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:blaze_rod:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.obtain_blaze_rod.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:blaze_rod:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.obtain_blaze_rod.title"
+   },
+   "id": "minecraft:nether/obtain_blaze_rod",
+   "parent": "minecraft:nether/find_fortress",
+   "requirements": [
+    [
+     "blaze_rod"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "crying_obsidian": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:cube_2:8"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.obtain_crying_obsidian.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_2:8"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.obtain_crying_obsidian.title"
+   },
+   "id": "minecraft:nether/obtain_crying_obsidian",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "crying_obsidian"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "killed_ghast": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "ghast"
+       ]
+      },
+      "killing_blow": {
+       "direct_entity": {
+        "type": [
+         "fireball"
+        ]
+       },
+       "tags": [
+        {
+         "expected": true,
+         "id": "is_projectile"
+        }
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.return_to_sender.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:fire_charge:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.return_to_sender.title"
+   },
+   "id": "minecraft:nether/return_to_sender",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "killed_ghast"
+    ]
+   ],
+   "rewards": {
+    "experience": 50
+   }
+  },
+  {
+   "criteria": {
+    "used_warped_fungus_on_a_stick": {
+     "conditions": {
+      "item": {
+       "items": [
+        "futureold:warped_fungus_on_a_stick:0"
+       ]
+      },
+      "player": {
+       "vehicle": {
+        "type": [
+         "strider"
+        ]
+       }
+      }
+     },
+     "trigger": "item_durability_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.ride_strider.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:warped_fungus_on_a_stick:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.ride_strider.title"
+   },
+   "id": "minecraft:nether/ride_strider",
+   "parent": "minecraft:nether/root",
+   "requirements": [
+    [
+     "used_warped_fungus_on_a_stick"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "ride_entity_distance": {
+     "conditions": {
+      "distance": {
+       "horizontal": {
+        "min": 50.0
+       }
+      },
+      "player": {
+       "location": {
+        "dimension": "overworld"
+       },
+       "vehicle": {
+        "type": [
+         "strider"
+        ]
+       }
+      }
+     },
+     "trigger": "ride_entity_in_lava"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.ride_strider_in_overworld_lava.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:warped_fungus_on_a_stick:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.ride_strider_in_overworld_lava.title"
+   },
+   "id": "minecraft:nether/ride_strider_in_overworld_lava",
+   "parent": "minecraft:nether/ride_strider",
+   "requirements": [
+    [
+     "ride_entity_distance"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "entered_nether": {
+     "conditions": {
+      "to": "the_nether"
+     },
+     "trigger": "changed_dimension"
+    }
+   },
+   "display": {
+    "announce_to_chat": false,
+    "background": "nether",
+    "description": "advancements.nether.root.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:cube_11:2"
+    },
+    "show_toast": false,
+    "title": "advancements.nether.root.title"
+   },
+   "id": "minecraft:nether/root",
+   "requirements": [
+    [
+     "entered_nether"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "summoned": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "wither"
+       ]
+      }
+     },
+     "trigger": "summoned_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.summon_wither.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:nether_star:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.summon_wither.title"
+   },
+   "id": "minecraft:nether/summon_wither",
+   "parent": "minecraft:nether/get_wither_skull",
+   "requirements": [
+    [
+     "summoned"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "killed_ghast": {
+     "conditions": {
+      "entity": {
+       "location": {
+        "dimension": "overworld"
+       },
+       "type": [
+        "ghast"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.nether.uneasy_alliance.description",
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:ghast_tear:0"
+    },
+    "show_toast": true,
+    "title": "advancements.nether.uneasy_alliance.title"
+   },
+   "id": "minecraft:nether/uneasy_alliance",
+   "parent": "minecraft:nether/return_to_sender",
+   "requirements": [
+    [
+     "killed_ghast"
+    ]
+   ],
+   "rewards": {
+    "experience": 100
+   }
+  },
+  {
+   "criteria": {
+    "cured_zombie": {
+     "conditions": {},
+     "trigger": "cured_zombie_villager"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.cure_zombie_villager.description",
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:golden_apple:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.cure_zombie_villager.title"
+   },
+   "id": "minecraft:story/cure_zombie_villager",
+   "parent": "minecraft:story/enter_the_nether",
+   "requirements": [
+    [
+     "cured_zombie"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "deflected_projectile": {
+     "conditions": {
+      "damage": {
+       "blocked": true,
+       "type": {
+        "tags": [
+         {
+          "expected": true,
+          "id": "is_projectile"
+         }
+        ]
+       }
+      }
+     },
+     "trigger": "entity_hurt_player"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.deflect_arrow.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:shield:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.deflect_arrow.title"
+   },
+   "id": "minecraft:story/deflect_arrow",
+   "parent": "minecraft:story/obtain_armor",
+   "requirements": [
+    [
+     "deflected_projectile"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "enchanted_item": {
+     "conditions": {},
+     "trigger": "enchanted_item"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.enchant_item.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:enchanted_book:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.enchant_item.title"
+   },
+   "id": "minecraft:story/enchant_item",
+   "parent": "minecraft:story/mine_diamond",
+   "requirements": [
+    [
+     "enchanted_item"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "entered_end": {
+     "conditions": {
+      "to": "the_end"
+     },
+     "trigger": "changed_dimension"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.enter_the_end.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:end_stone:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.enter_the_end.title"
+   },
+   "id": "minecraft:story/enter_the_end",
+   "parent": "minecraft:story/follow_ender_eye",
+   "requirements": [
+    [
+     "entered_end"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "entered_nether": {
+     "conditions": {
+      "to": "the_nether"
+     },
+     "trigger": "changed_dimension"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.enter_the_nether.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:flint_and_steel:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.enter_the_nether.title"
+   },
+   "id": "minecraft:story/enter_the_nether",
+   "parent": "minecraft:story/form_obsidian",
+   "requirements": [
+    [
+     "entered_nether"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "in_stronghold": {
+     "conditions": {
+      "player": {
+       "location": {
+        "structures": [
+         "stronghold"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.follow_ender_eye.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:ender_eye:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.follow_ender_eye.title"
+   },
+   "id": "minecraft:story/follow_ender_eye",
+   "parent": "minecraft:story/enter_the_nether",
+   "requirements": [
+    [
+     "in_stronghold"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "obsidian": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:obsidian:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.form_obsidian.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:obsidian:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.form_obsidian.title"
+   },
+   "id": "minecraft:story/form_obsidian",
+   "parent": "minecraft:story/lava_bucket",
+   "requirements": [
+    [
+     "obsidian"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "iron_pickaxe": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_pickaxe:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.iron_tools.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:iron_pickaxe:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.iron_tools.title"
+   },
+   "id": "minecraft:story/iron_tools",
+   "parent": "minecraft:story/smelt_iron",
+   "requirements": [
+    [
+     "iron_pickaxe"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "lava_bucket": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:lava_bucket:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.lava_bucket.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:lava_bucket:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.lava_bucket.title"
+   },
+   "id": "minecraft:story/lava_bucket",
+   "parent": "minecraft:story/smelt_iron",
+   "requirements": [
+    [
+     "lava_bucket"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "diamond": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:diamond:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.mine_diamond.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:diamond:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.mine_diamond.title"
+   },
+   "id": "minecraft:story/mine_diamond",
+   "parent": "minecraft:story/iron_tools",
+   "requirements": [
+    [
+     "diamond"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "get_stone": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "futureold:cube_16:0",
+         "futureold:cube_2:2",
+         "minecraft:cobblestone:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.mine_stone.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:wooden_pickaxe:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.mine_stone.title"
+   },
+   "id": "minecraft:story/mine_stone",
+   "parent": "minecraft:story/root",
+   "requirements": [
+    [
+     "get_stone"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "iron_boots": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_boots:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "iron_chestplate": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_chestplate:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "iron_helmet": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_helmet:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "iron_leggings": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_leggings:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.obtain_armor.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:iron_chestplate:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.obtain_armor.title"
+   },
+   "id": "minecraft:story/obtain_armor",
+   "parent": "minecraft:story/smelt_iron",
+   "requirements": [
+    [
+     "iron_helmet",
+     "iron_chestplate",
+     "iron_leggings",
+     "iron_boots"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "crafting_table": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:crafting_table:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": false,
+    "background": "stone",
+    "description": "advancements.story.root.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:grass:0"
+    },
+    "show_toast": false,
+    "title": "advancements.story.root.title"
+   },
+   "id": "minecraft:story/root",
+   "requirements": [
+    [
+     "crafting_table"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "diamond_boots": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:diamond_boots:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "diamond_chestplate": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:diamond_chestplate:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "diamond_helmet": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:diamond_helmet:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    },
+    "diamond_leggings": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:diamond_leggings:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.shiny_gear.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:diamond_chestplate:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.shiny_gear.title"
+   },
+   "id": "minecraft:story/shiny_gear",
+   "parent": "minecraft:story/mine_diamond",
+   "requirements": [
+    [
+     "diamond_helmet",
+     "diamond_chestplate",
+     "diamond_leggings",
+     "diamond_boots"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "iron": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:iron_ingot:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.smelt_iron.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:iron_ingot:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.smelt_iron.title"
+   },
+   "id": "minecraft:story/smelt_iron",
+   "parent": "minecraft:story/upgrade_tools",
+   "requirements": [
+    [
+     "iron"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "stone_pickaxe": {
+     "conditions": {
+      "items": [
+       {
+        "items": [
+         "minecraft:stone_pickaxe:0"
+        ]
+       }
+      ]
+     },
+     "trigger": "inventory_changed"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.story.upgrade_tools.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "minecraft:stone_pickaxe:0"
+    },
+    "show_toast": true,
+    "title": "advancements.story.upgrade_tools.title"
+   },
+   "id": "minecraft:story/upgrade_tools",
+   "parent": "minecraft:story/mine_stone",
+   "requirements": [
+    [
+     "stone_pickaxe"
+    ]
+   ]
+  }
+ ],
+ "biomes": {
+  "0": "ocean",
+  "1": "plains",
+  "10": "frozen_ocean",
+  "11": "frozen_river",
+  "12": "snowy_plains",
+  "129": "sunflower_plains",
+  "13": "snowy_plains",
+  "130": "desert",
+  "131": "windswept_gravelly_hills",
+  "132": "flower_forest",
+  "133": "taiga",
+  "134": "swamp",
+  "14": "mushroom_fields",
+  "140": "ice_spikes",
+  "149": "jungle",
+  "15": "mushroom_fields",
+  "151": "sparse_jungle",
+  "155": "old_growth_birch_forest",
+  "156": "old_growth_birch_forest",
+  "157": "dark_forest",
+  "158": "snowy_taiga",
+  "16": "beach",
+  "160": "old_growth_spruce_taiga",
+  "161": "old_growth_spruce_taiga",
+  "162": "windswept_gravelly_hills",
+  "163": "windswept_savanna",
+  "164": "windswept_savanna",
+  "165": "eroded_badlands",
+  "166": "wooded_badlands",
+  "167": "badlands",
+  "17": "desert",
+  "18": "forest",
+  "19": "taiga",
+  "2": "desert",
+  "20": "windswept_hills",
+  "21": "jungle",
+  "22": "jungle",
+  "23": "sparse_jungle",
+  "24": "deep_ocean",
+  "25": "stony_shore",
+  "26": "snowy_beach",
+  "27": "birch_forest",
+  "28": "birch_forest",
+  "29": "dark_forest",
+  "3": "windswept_hills",
+  "30": "snowy_taiga",
+  "31": "snowy_taiga",
+  "32": "old_growth_pine_taiga",
+  "33": "old_growth_pine_taiga",
+  "34": "windswept_forest",
+  "35": "savanna",
+  "36": "savanna_plateau",
+  "37": "badlands",
+  "38": "wooded_badlands",
+  "39": "badlands",
+  "4": "forest",
+  "5": "taiga",
+  "6": "swamp",
+  "7": "river",
+  "8": "nether_wastes",
+  "9": "the_end"
+ }
+}

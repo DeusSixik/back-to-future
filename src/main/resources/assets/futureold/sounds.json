@@ -20699,5 +20699,32 @@
    "block/decorated_pot/shatter4",
    "block/decorated_pot/shatter5"
   ]
+ },
+ "ui.toast.in": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "ui/toast/in",
+    "volume": 0.4
+   }
+  ]
+ },
+ "ui.toast.out": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "ui/toast/out",
+    "volume": 0.4
+   }
+  ]
+ },
+ "ui.toast.challenge_complete": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "ui/toast/challenge_complete",
+    "volume": 0.6
+   }
+  ]
  }
 }

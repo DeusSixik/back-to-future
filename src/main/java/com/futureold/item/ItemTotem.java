@@ -72,6 +72,7 @@ public class ItemTotem extends Item {
                 ((EntityPlayer) e).addStat(stats[id], 1);
             }
             Vibrations.emit(e.worldObj, e.posX, e.boundingBox.minY, e.posZ, 3, e);
+            com.futureold.advancement.Triggers.item((EntityPlayer) e, "used_totem", used);
         }
         e.setHealth(1.0F);
         // ClearAllStatusEffectsConsumeEffect, then ApplyStatusEffectsConsumeEffect

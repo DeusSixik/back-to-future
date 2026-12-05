@@ -1,0 +1,37 @@
+package com.futureold.advancement;
+
+import java.util.Locale;
+
+import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
+
+/**
+ * 26.3's name of the biome at a place: 1.7.10's biomes by their ids (26.3's DataFixers' renames: advancements.json);
+ * another mod's (Reverworld 2's) by its own name in 26.3's form ("Cherry Grove" is cherry_grove), so that a biome of
+ * 26.3 another mod adds counts as that one.
+ */
+public final class Biomes26 {
+
+    private Biomes26() {}
+
+    public static String name(World world, int x, int z) {
+        BiomeGenBase b = world.getBiomeGenForCoords(x, z);
+        if (b == null) {
+            return null;
+        }
+        if (b.getClass()
+            .getName()
+            .startsWith("net.minecraft.")) {
+            Advancements.all();
+            String n = Advancements.biomes.get(b.biomeID);
+            if (n != null) {
+                return n;
+            }
+        }
+        return b.biomeName == null ? null
+            : b.biomeName.trim()
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "_")
+                .replaceAll("^_|_$", "");
+    }
+}

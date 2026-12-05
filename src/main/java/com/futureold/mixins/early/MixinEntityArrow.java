@@ -43,6 +43,19 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
     @Unique
     private java.util.Set<Integer> futureold$pierced;
 
+    /** AbstractArrow.firedFromWeapon (a crossbow's). */
+    @Unique
+    private ItemStack futureold$weapon;
+
+    /** AbstractArrow.piercedAndKilledEntities. */
+    @Unique
+    private java.util.List<Entity> futureold$killed;
+
+    @Override
+    public void futureold$setWeapon(ItemStack weapon) {
+        this.futureold$weapon = weapon;
+    }
+
     /** Whether this tick's hit hurt what it hit (for the piercing that keeps it). */
     @Unique
     private boolean futureold$hurtIt;
@@ -139,7 +152,32 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
         }
         boolean hurt = target.attackEntityFrom(source, damage);
         this.futureold$hurtIt = hurt;
+        futureold$killedByArrow(target, pierce);
         return hurt;
+    }
+
+    /**
+     * AbstractArrow.onHitEntity's killed_by_arrow: to a player who shot it, those a piercing one killed so far, or the
+     * one a crossbow's killed (advancement/).
+     */
+    @Unique
+    private void futureold$killedByArrow(Entity target, int pierce) {
+        EntityArrow self = (EntityArrow) (Object) this;
+        if (this.worldObj.isRemote || !(target instanceof net.minecraft.entity.EntityLivingBase) || target.isEntityAlive()
+            || !(self.shootingEntity instanceof net.minecraft.entity.player.EntityPlayer)) {
+            return;
+        }
+        net.minecraft.entity.player.EntityPlayer p = (net.minecraft.entity.player.EntityPlayer) self.shootingEntity;
+        if (pierce > 0) {
+            if (this.futureold$killed == null) {
+                this.futureold$killed = new java.util.ArrayList<>();
+            }
+            this.futureold$killed.add(target);
+            com.futureold.advancement.Triggers.killedByArrow(p, this.futureold$killed, this.futureold$weapon);
+        } else if (this.futureold$weapon != null) {
+            com.futureold.advancement.Triggers
+                .killedByArrow(p, java.util.Collections.singletonList(target), this.futureold$weapon);
+        }
     }
 
     /** A piercing one that hurt what it hit flies on (26.3 discards only one of pierce level 0). */

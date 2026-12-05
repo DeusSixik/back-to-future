@@ -93,6 +93,11 @@ public class BlockSticky extends BlockModelCube {
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
         if (this.honey && slidingDown(x, y, z, entity)) {
             slide(entity);
+            // maybeDoSlideAchievement
+            if (entity instanceof net.minecraft.entity.player.EntityPlayerMP && world.getTotalWorldTime() % 20L == 0L) {
+                com.futureold.advancement.Triggers
+                    .block((net.minecraft.entity.player.EntityPlayer) entity, "slide_down_block", world, x, y, z);
+            }
             if (entity instanceof EntityLivingBase || entity instanceof EntityMinecart
                 || entity instanceof EntityTNTPrimed
                 || entity instanceof EntityBoat) {

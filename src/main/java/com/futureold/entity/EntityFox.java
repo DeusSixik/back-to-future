@@ -1075,6 +1075,7 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
             offspring.setGrowingAge(-24000);
             offspring.setLocationAndAngles(this.animal.posX, this.animal.posY, this.animal.posZ, 0.0F, 0.0F);
             level.spawnEntityInWorld(offspring);
+            com.futureold.advancement.Triggers.bred(this.animal, this.partner, offspring);
             level.setEntityState(this.animal, (byte) 18);
             if (level.getGameRules()
                 .getGameRuleBooleanValue("doMobLoot")) {
