@@ -40,8 +40,11 @@ import io.github.extendedheight.api.gen.SectionWriter;
  * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
  * <p>
  * The fluids 26.3 marks for post processing (an aquifer's or a carver's water with room to flow, a fluid a feature
- * asked a tick for) are ticked when the chunk is loaded, as LevelChunk.postProcessGeneration does: written as 1.7.10's
- * flowing water or lava (its still one does not tick), and their tick scheduled on the chunk's load ({@link Wake}).
+ * asked a tick for) are ticked when the chunk is loaded, as LevelChunk.postProcessGeneration does ({@link Wake}). They
+ * are written still; on the chunk's load a fluid that can flow (or touches the other fluid) becomes 1.7.10's flowing one
+ * with its tick, as BlockStaticLiquid.setNotStationary does. A source 26.3 ticks with nowhere to go stays as it is; in
+ * 1.7.10 a flowing one turns still on its tick, a block change every one of them sent to the clients, whose light it
+ * then rechecks (hundreds a chunk: a flight over new land froze the client).
  */
 public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
@@ -130,9 +133,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             if (s != null && !s.isAir()) {
                 LegacyStates.Legacy l = LegacyStates.of(s);
                 if (postProcess != null && postProcess.get(i) && (l.block == net.minecraft.init.Blocks.water || l.block == net.minecraft.init.Blocks.lava)) {
-                    // LevelChunk.postProcessGeneration: the fluid ticks; 1.7.10's still one would not
-                    w.set(i & 15, i >> 8, i >> 4 & 15,
-                        l.block == net.minecraft.init.Blocks.water ? net.minecraft.init.Blocks.flowing_water : net.minecraft.init.Blocks.flowing_lava, l.meta);
+                    // LevelChunk.postProcessGeneration: the fluid ticks on load (Wake), still until then
+                    w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
                     if (wake == null) {
                         wake = new int[64];
                     } else if (wakes == wake.length) {
@@ -230,12 +232,43 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 for (int i : e.getValue()) {
                     int x = x0 + (i & 15), y = y0 + (i >> 8), z = z0 + (i >> 4 & 15);
                     net.minecraft.block.Block b = world.getBlock(x, y, z);
-                    if (b == net.minecraft.init.Blocks.flowing_water || b == net.minecraft.init.Blocks.flowing_lava) {
-                        world.scheduleBlockUpdate(x, y, z, b, b.tickRate(world));
+                    if ((b == net.minecraft.init.Blocks.water || b == net.minecraft.init.Blocks.lava) && canFlow(world, x, y, z, b)) {
+                        // BlockStaticLiquid.setNotStationary
+                        net.minecraft.block.Block flowing = b == net.minecraft.init.Blocks.water ? net.minecraft.init.Blocks.flowing_water : net.minecraft.init.Blocks.flowing_lava;
+                        world.setBlock(x, y, z, flowing, world.getBlockMetadata(x, y, z), 2);
+                        world.scheduleBlockUpdate(x, y, z, flowing, flowing.tickRate(world));
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Whether a fluid's tick would change something: below or beside it a block it flows into (not one that stops it,
+     * nor its own source), its own fluid lower than a source, or the other fluid (they meet).
+     */
+    private static boolean canFlow(World world, int x, int y, int z, net.minecraft.block.Block fluid) {
+        net.minecraft.block.material.Material own = fluid.getMaterial();
+        int[][] sides = { { 0, -1, 0 }, { 1, 0, 0 }, { -1, 0, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
+        for (int[] d : sides) {
+            int nx = x + d[0], ny = y + d[1], nz = z + d[2];
+            if (com.futureold.compat.Height.isOutside(world, ny)) {
+                continue;
+            }
+            net.minecraft.block.Block n = world.getBlock(nx, ny, nz);
+            net.minecraft.block.material.Material m = n.getMaterial();
+            if (m.isLiquid()) {
+                if (m != own || world.getBlockMetadata(nx, ny, nz) != 0) {
+                    return true;
+                }
+            } else if (!m.blocksMovement() && m != net.minecraft.block.material.Material.portal
+                && !(n instanceof net.minecraft.block.BlockDoor) && n != net.minecraft.init.Blocks.standing_sign
+                && n != net.minecraft.init.Blocks.ladder && n != net.minecraft.init.Blocks.reeds) {
+                // BlockDynamicLiquid.func_149807_p: what does not stop a flow
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
