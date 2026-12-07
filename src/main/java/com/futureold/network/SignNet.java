@@ -67,9 +67,57 @@ public final class SignNet {
         net.registerMessage(FlightRollHandler.class, FlightRoll.class, 21, Side.SERVER);
         net.registerMessage(RollOfHandler.class, RollOf.class, 22, Side.CLIENT);
         net.registerMessage(AdvancementsHandler.class, AdvancementsMsg.class, 23, Side.CLIENT);
+        net.registerMessage(Biomes3DHandler.class, Biomes3DMsg.class, 24, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ biomes by quarts (26.3's chunk packet carries
+    // its biomes: worldgen/platform/Biomes3D)
+
+    /** A chunk's biomes by quarts, to a player who now watches it (server). */
+    public static void sendBiomes3D(EntityPlayerMP player, int cx, int cz, byte[] quarts) {
+        net.sendTo(new Biomes3DMsg(cx, cz, quarts), player);
+    }
+
+    public static final class Biomes3DMsg implements IMessage {
+
+        public int cx, cz;
+        public byte[] quarts;
+
+        public Biomes3DMsg() {}
+
+        Biomes3DMsg(int cx, int cz, byte[] quarts) {
+            this.cx = cx;
+            this.cz = cz;
+            this.quarts = quarts;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.cx = buf.readInt();
+            this.cz = buf.readInt();
+            this.quarts = new byte[buf.readUnsignedShort()];
+            buf.readBytes(this.quarts);
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeInt(this.cx);
+            buf.writeInt(this.cz);
+            buf.writeShort(this.quarts.length);
+            buf.writeBytes(this.quarts);
+        }
+    }
+
+    public static final class Biomes3DHandler implements IMessageHandler<Biomes3DMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(Biomes3DMsg m, MessageContext ctx) {
+            FutureOld.proxy.biomes3D(m.cx, m.cz, m.quarts);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ advancements (26.3's

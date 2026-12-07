@@ -42,8 +42,19 @@ public final class DryFoliage {
         if (m == null || m.length < 65536) {
             return DEFAULT;
         }
-        double t = MathHelper.clamp_float(biome.getFloatTemperature(x, y, z), 0.0F, 1.0F);
-        double r = MathHelper.clamp_float(biome.getFloatRainfall(), 0.0F, 1.0F) * t;
+        double t, r;
+        if (biome instanceof com.futureold.worldgen.platform.LegacyBiome) {
+            // 26.3's own: its color, or the colormap at its base temperature (Biome.getDryFoliageColor)
+            com.futureold.worldgen.platform.LegacyBiome b = (com.futureold.worldgen.platform.LegacyBiome) biome;
+            if (b.dryFoliage >= 0) {
+                return b.dryFoliage;
+            }
+            t = b.dryTemperature();
+            r = b.dryDownfall() * t;
+        } else {
+            t = MathHelper.clamp_float(biome.getFloatTemperature(x, y, z), 0.0F, 1.0F);
+            r = MathHelper.clamp_float(biome.getFloatRainfall(), 0.0F, 1.0F) * t;
+        }
         int i = (int) ((1.0D - t) * 255.0D);
         int j = (int) ((1.0D - r) * 255.0D);
         return m[j << 8 | i] & 0xFFFFFF;
@@ -55,7 +66,7 @@ public final class DryFoliage {
         int b = 0;
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
-                int c = of(world.getBiomeGenForCoords(x + dx, z + dz), x + dx, y, z + dz);
+                int c = of(com.futureold.worldgen.platform.Biomes3D.point(world, x + dx, y, z + dz), x + dx, y, z + dz);
                 r += c >> 16 & 255;
                 g += c >> 8 & 255;
                 b += c & 255;

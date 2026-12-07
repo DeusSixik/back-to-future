@@ -18,7 +18,7 @@ import com.futureold.worldgen.world.level.material.FluidState;
 
 /**
  * /locate in a world "Default (26.3)" (command/LocateCommand): its biomes are 26.3's biome source's (its 1.7.10 columns
- * are plains), found as ServerLevel.findClosestBiome3d (BiomeSource.findClosestBiome3d over the level's height). Only
+ * and points are the same, LegacyBiome and Biomes3D), found as ServerLevel.findClosestBiome3d (BiomeSource.findClosestBiome3d over the level's height). Only
  * with ExtendedHeight (the generator's classes need it).
  */
 public final class Locate26 {

@@ -461,6 +461,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void biomes3D(int cx, int cz, byte[] quarts) {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.func_152344_a(() -> com.futureold.worldgen.platform.Biomes3D.received(mc.theWorld, cx, cz, quarts));
+    }
+
+    @Override
     public void advancements(com.futureold.network.SignNet.AdvancementsMsg msg) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> com.futureold.client.advancement.ClientAdvancements.update(msg));

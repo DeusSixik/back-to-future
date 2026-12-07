@@ -114,7 +114,7 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
         if (!this.variants.get(world.getBlockMetadata(x, y, z)).tint) {
             return 0xFFFFFF;
         }
-        return world.getBiomeGenForCoords(x, z)
+        return com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z)
             .getBiomeGrassColor(x, y, z);
     }
 

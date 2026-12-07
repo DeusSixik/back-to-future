@@ -106,7 +106,7 @@ public final class WorldFog {
         float sky = Height.isOutside(world, y) ? (y < Height.minY(world) ? 0.0F : 15.0F)
             : world.getSavedLightValue(EnumSkyBlock.Sky, x, y, z);
         float skyLight = MathHelper.clamp_float((sky - 8.0F) / 7.0F, 0.0F, 1.0F);
-        BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z);
         boolean rains = biome.getEnableSnow() || biome.canSpawnLightningBolt();
         float target = world.getRainStrength(partial) * skyLight * (rains ? 1.0F : 0.5F);
         rainFogMultiplier += (target - rainFogMultiplier) * Math.min(1.0F, deltaTicks * 0.2F);

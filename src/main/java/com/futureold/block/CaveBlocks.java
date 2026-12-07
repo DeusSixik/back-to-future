@@ -368,7 +368,7 @@ public final class CaveBlocks {
             int b = 0;
             for (int dz = -1; dz <= 1; dz++) {
                 for (int dx = -1; dx <= 1; dx++) {
-                    int c = world.getBiomeGenForCoords(x + dx, z + dz)
+                    int c = com.futureold.worldgen.platform.Biomes3D.point(world, x + dx, y, z + dz)
                         .getBiomeFoliageColor(x + dx, y, z + dz);
                     r += c >> 16 & 255;
                     g += c >> 8 & 255;

@@ -168,7 +168,7 @@ public class Cauldrons {
      * snow below a temperature of 0.15 at the height, rain above; others by 1.7.10's rain only.
      */
     public static void precipitation(Block block, World world, int x, int y, int z) {
-        BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z);
         Block powder = ModBlocks.get("powder_snow_cauldron");
         if (block != Blocks.cauldron && block != powder) {
             if (biome.canSpawnLightningBolt()) {

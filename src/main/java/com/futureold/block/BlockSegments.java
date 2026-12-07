@@ -180,7 +180,7 @@ public class BlockSegments extends Block implements IGrowable, BakedModels.Holde
         if (this.litter) {
             return com.futureold.client.DryFoliage.color(world, x, y, z);
         }
-        return world.getBiomeGenForCoords(x, z)
+        return com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z)
             .getBiomeGrassColor(x, y, z);
     }
 

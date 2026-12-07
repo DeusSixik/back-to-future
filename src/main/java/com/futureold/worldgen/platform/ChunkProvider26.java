@@ -8,7 +8,6 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.IProgressUpdate;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 
@@ -96,12 +95,15 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
             columns.put(key(ctx.cx(), ctx.cz()), chunk);
         }
-        // the biomes are the biome stage's (26.3's biome source); until then the column is plains
+        // 26.3's biomes by quarts (Biomes3D); a column's is the one at its top block
+        byte[] quarts = Biomes3D.quarts(ctx.cx(), ctx.cz(), chunk::getNoiseBiome);
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
-                ctx.setBiome(x, z, BiomeGenBase.plains);
+                int y = chunk.getHeight(com.futureold.worldgen.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                ctx.setBiome(x, z, Biomes3D.column(quarts, x, y, z));
             }
         }
+        Biomes3D.generated(ctx.cx(), ctx.cz(), quarts);
     }
 
     @Override

@@ -419,7 +419,7 @@ public final class Predicates {
             return false;
         }
         int bx = MathHelper.floor_double(x), by = MathHelper.floor_double(y), bz = MathHelper.floor_double(z);
-        if (p.has("biomes") && !contains(p.getAsJsonArray("biomes"), Biomes26.name(w, bx, bz))) {
+        if (p.has("biomes") && !contains(p.getAsJsonArray("biomes"), Biomes26.name(w, bx, by, bz))) {
             return false;
         }
         if (p.has("structures") && !Structures.at(w, bx, by, bz, strings(p.getAsJsonArray("structures")))) {

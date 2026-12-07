@@ -73,6 +73,11 @@ public final class Height {
         return isCubic(world) ? Api.surfaceTop(world, x, z) : Integer.MIN_VALUE;
     }
 
+    /** The biome at a point (ExtendedHeight's IBiomeAtProvider: a world "Default (26.3)"'s caves), else the column's. */
+    public static net.minecraft.world.biome.BiomeGenBase biome(World world, int x, int y, int z) {
+        return LOADED ? Api.biome(world, x, y, z) : world.getBiomeGenForCoords(x, z);
+    }
+
     /** The calls themselves; loaded only with the mod. */
     private static final class Api {
 
@@ -82,6 +87,10 @@ public final class Height {
 
         static boolean isCubic(World world) {
             return CubicWorlds.isCubic(world);
+        }
+
+        static net.minecraft.world.biome.BiomeGenBase biome(World world, int x, int y, int z) {
+            return ExtendedHeight.getBiome(world, x, y, z);
         }
 
         static int surfaceTop(World world, int x, int z) {

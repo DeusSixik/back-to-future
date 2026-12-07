@@ -2,9 +2,11 @@ package com.futureold.worldgen.platform;
 
 import net.minecraft.world.World;
 import net.minecraft.world.WorldType;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import io.github.extendedheight.api.ExtendedHeight;
+import io.github.extendedheight.api.IBiomeAtProvider;
 import io.github.extendedheight.api.IVoidEffectsProvider;
 import io.github.extendedheight.api.VoidEffects;
 
@@ -12,9 +14,10 @@ import io.github.extendedheight.api.VoidEffects;
  * The world type with 26.3's generator, as 26.3 names its default preset ("Default"), with the version it is from:
  * "Default (26.3)" (the name is the language files', tools/blocks/generate.py). Its overworld is 26.3's height, −64…319
  * (dimension_type overworld). Made only with ExtendedHeight ({@link #register}); the world creation screen shows it
- * first (mixins/early/client/MixinGuiCreateWorld).
+ * first (mixins/early/client/MixinGuiCreateWorld). Its biomes are 26.3's ({@link LegacyBiome}), at a point too
+ * ({@link Biomes3D}).
  */
-public final class WorldType26 extends WorldType implements IVoidEffectsProvider {
+public final class WorldType26 extends WorldType implements IVoidEffectsProvider, IBiomeAtProvider {
 
     /** The level-type (server.properties); generate.py's WORLDGEN_TYPE. */
     public static final String NAME = "default_26_3";
@@ -48,6 +51,12 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
     @Override
     public VoidEffects getVoidEffects(World world) {
         return VOID;
+    }
+
+    /** 26.3's biome at a point: its quart's, as the chunk keeps them (null until known: the column's). */
+    @Override
+    public BiomeGenBase getBiome(World world, int x, int y, int z, BiomeGenBase columnBiome) {
+        return Biomes3D.at(world, x, y, z);
     }
 
     /** 26.3's overworld: attribute visual/cloud_height of dimension_type/overworld.json. */

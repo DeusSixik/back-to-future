@@ -102,6 +102,27 @@ public final class ModConfig {
         }
     }
 
+    /**
+     * The 1.7.10 id of a biome of 26.3's overworld (worldgen/platform/LegacyBiome), section biomes26: kept in the
+     * world's chunks, so not to be changed for a world made.
+     */
+    public static int biomeId(String name, int fallback) {
+        return config.get(
+            "biomes26",
+            name,
+            fallback,
+            "Biome id of 26.3's " + name + " (worlds \"Default (26.3)\"). Must not be another biome's. Not to change for a world made.",
+            0,
+            255)
+            .getInt(fallback);
+    }
+
+    public static void saveIfChanged() {
+        if (config.hasChanged()) {
+            config.save();
+        }
+    }
+
     public static void setChunkFadeSteps(int steps) {
         chunkFadeSteps = Math.max(0, Math.min(40, steps));
     }

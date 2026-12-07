@@ -11,6 +11,9 @@ public class CommonProxy {
 
     public void init() {}
 
+    /** A chunk's biomes by quarts arrived (the network thread; worldgen/platform/Biomes3D). */
+    public void biomes3D(int cx, int cz, byte[] quarts) {}
+
     /**
      * A use of an item on a block that the mod handles on the server: the client cancels its own event, which in
      * 1.7.10 also keeps the click from the server, so it sends the click itself (the server's event does the work).

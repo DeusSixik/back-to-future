@@ -77,8 +77,12 @@ public final class WaterView {
 
     private WaterLook.Look look(Minecraft mc) {
         EntityClientPlayerMP p = mc.thePlayer;
-        return WaterLook
-            .of(mc.theWorld.getBiomeGenForCoords(MathHelper.floor_double(p.posX), MathHelper.floor_double(p.posZ)));
+        return WaterLook.of(
+            com.futureold.compat.Height.biome(
+                mc.theWorld,
+                MathHelper.floor_double(p.posX),
+                MathHelper.floor_double(p.posY + p.getEyeHeight()),
+                MathHelper.floor_double(p.posZ)));
     }
 
     // ------------------------------------------------------------------ the tick: eyes and sounds

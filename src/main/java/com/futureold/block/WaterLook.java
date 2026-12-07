@@ -21,8 +21,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Water as 26.3's (water.json, from its biomes): the color of each biome's water (its grey textures, the mod's over
- * vanilla's, take it), and of the fog under it with how far one sees (BiomeGenBase ids; other mods' biomes by their
- * BiomeDictionary types). Water dims light by 1 a block, not 3; swimming sounds as 26.3's.
+ * vanilla's, take it), and of the fog under it with how far one sees (BiomeGenBase ids; 26.3's own biomes of a world
+ * "Default (26.3)" theirs, worldgen/platform/LegacyBiome; other mods' biomes by their BiomeDictionary types). Water dims light by 1 a block, not 3; swimming sounds as 26.3's.
  */
 public final class WaterLook {
 
@@ -32,6 +32,12 @@ public final class WaterLook {
         public final int water;
         public final int fog;
         public final float end;
+
+        Look(int water, int fog, float end) {
+            this.water = water;
+            this.fog = fog;
+            this.end = end;
+        }
 
         Look(JsonArray a) {
             this.water = Integer.parseInt(
@@ -54,6 +60,8 @@ public final class WaterLook {
     private static Look plain;
     private static final Map<Integer, Look> BY_ID = new HashMap<>();
     private static final Map<String, Look> BY_TYPE = new HashMap<>();
+    /** 26.3's own biomes (worlds "Default (26.3)"): theirs. */
+    private static final Map<BiomeGenBase, Look> LEGACY = new java.util.concurrent.ConcurrentHashMap<>();
 
     public WaterLook() {}
 
@@ -92,6 +100,10 @@ public final class WaterLook {
     public static Look of(BiomeGenBase biome) {
         if (biome == null) {
             return plain;
+        }
+        if (biome instanceof com.futureold.worldgen.platform.LegacyBiome) {
+            com.futureold.worldgen.platform.LegacyBiome b = (com.futureold.worldgen.platform.LegacyBiome) biome;
+            return LEGACY.computeIfAbsent(b, k -> new Look(b.water, b.waterFog, b.waterFogEnd));
         }
         // Vanilla's ids are vanilla's biomes; other mods' are found by type
         if (biome.biomeID < 256 && BY_ID.containsKey(biome.biomeID)

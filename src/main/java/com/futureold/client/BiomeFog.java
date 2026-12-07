@@ -1,0 +1,92 @@
+package com.futureold.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ActiveRenderInfo;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
+
+import com.futureold.compat.Height;
+import com.futureold.worldgen.platform.Biomes3D;
+import com.futureold.worldgen.platform.LegacyBiome;
+
+/**
+ * The fog's color by biome in a world "Default (26.3)", as 26.3's attribute visual/fog_color: the biomes around the
+ * camera blended as its EnvironmentAttributeProbe does (GaussianSampler: 6×6×6 quarts, kernel 1 4 6 4 1, by the
+ * camera's place in its quart), each its own fog_color (26.3's biomes, LegacyBiome) or the overworld's. It is the
+ * base 1.7.10's WorldProvider.getFogColor darkens by the time of day (World.getFogColor,
+ * mixins/early/client/MixinWorldBiomeFog); the sky's color, sunrise and weather are mixed in after, as before.
+ */
+public final class BiomeFog {
+
+    /** GaussianSampler.GAUSSIAN_SAMPLE_KERNEL. */
+    private static final double[] KERNEL = { 0.0, 1.0, 4.0, 6.0, 4.0, 1.0, 0.0 };
+
+    private BiomeFog() {}
+
+    /** The fog's color now (World.getFogColor), or null for 1.7.10's. */
+    public static Vec3 fogColor(World world, float partial) {
+        if (!Height.LOADED || !Biomes3D.is26(world)) {
+            return null;
+        }
+        EntityLivingBase camera = Minecraft.getMinecraft().renderViewEntity;
+        if (camera == null) {
+            return null;
+        }
+        Vec3 eye = ActiveRenderInfo.projectViewFromEntity(camera, partial);
+        double qx = eye.xCoord * 0.25 - 0.5, qy = eye.yCoord * 0.25 - 0.5, qz = eye.zCoord * 0.25 - 0.5;
+        int ix = MathHelper.floor_double(qx), iy = MathHelper.floor_double(qy), iz = MathHelper.floor_double(qz);
+        double rx = qx - ix, ry = qy - iy, rz = qz - iz;
+        double r = 0.0, g = 0.0, b = 0.0, total = 0.0;
+        for (int z = 0; z < 6; z++) {
+            double wz = lerp(rz, KERNEL[z + 1], KERNEL[z]);
+            for (int x = 0; x < 6; x++) {
+                double wx = lerp(rx, KERNEL[x + 1], KERNEL[x]);
+                for (int y = 0; y < 6; y++) {
+                    double w = wx * wz * lerp(ry, KERNEL[y + 1], KERNEL[y]);
+                    if (w <= 0.0) {
+                        continue;
+                    }
+                    BiomeGenBase biome = Height.biome(world, (ix - 2 + x) << 2, (iy - 2 + y) << 2, (iz - 2 + z) << 2);
+                    int c = biome instanceof LegacyBiome ? ((LegacyBiome) biome).fog : LegacyBiome.defaultFog;
+                    r += w * (c >> 16 & 255);
+                    g += w * (c >> 8 & 255);
+                    b += w * (c & 255);
+                    total += w;
+                }
+            }
+        }
+        if (total <= 0.0) {
+            return null;
+        }
+        // WorldProvider.getFogColor's time of day on this color in place of its C0D8FF
+        float day = MathHelper.clamp_float(
+            MathHelper.cos(world.getCelestialAngle(partial) * (float) Math.PI * 2.0F) * 2.0F + 0.5F,
+            0.0F,
+            1.0F);
+        double s = 255.0 * total;
+        return Vec3.createVectorHelper(
+            r / s * (day * 0.94F + 0.06F),
+            g / s * (day * 0.94F + 0.06F),
+            b / s * (day * 0.91F + 0.09F));
+    }
+
+    /**
+     * The biome at a point of the client's world "Default (26.3)" in place of its column's (renderers that ask the
+     * column, as Angelica's color cache), or the column's.
+     */
+    public static BiomeGenBase biomeAt(BiomeGenBase column, int x, int y, int z) {
+        World world = Minecraft.getMinecraft().theWorld;
+        if (!(column instanceof LegacyBiome) || world == null) {
+            return column;
+        }
+        BiomeGenBase b = Biomes3D.at(world, x, y, z);
+        return b != null ? b : column;
+    }
+
+    private static double lerp(double t, double a, double b) {
+        return a + t * (b - a);
+    }
+}
