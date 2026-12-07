@@ -119,7 +119,8 @@ public final class Pois {
         return "minecraft:" + (type == MEETING ? "meeting" : type == HOME ? "home" : Trades.profession(type).id);
     }
 
-    private static int typeOf(String name) {
+    /** The type of 26.3's point of interest type (a profession's, home, meeting), or -1. */
+    public static int typeOf(String name) {
         String n = name.substring(name.indexOf(':') + 1);
         if ("meeting".equals(n)) {
             return MEETING;

@@ -11,6 +11,11 @@
   "mixins": [
     "early.MixinItem",
     "early.AccessorChunkProviderGenerate",
+    "early.AccessorMapGenBase",
+    "early.AccessorMapGenStructure",
+    "early.AccessorMapGenVillage",
+    "early.AccessorMapGenScatteredFeature",
+    "early.AccessorMapGenStronghold",
     "early.MixinStatisticsFile",
     "early.MixinEntityPlayerMPAdvancements",
     "early.MixinItemInWorldManagerAdvancements",

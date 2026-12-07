@@ -341,10 +341,11 @@ public class FutureOld {
         proxy.init();
     }
 
-    /** The server's commands: 26.3's /advancement. */
+    /** The server's commands: 26.3's /advancement and /locate. */
     @Mod.EventHandler
     public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
         event.registerServerCommand(new com.futureold.advancement.AdvancementCommand());
+        event.registerServerCommand(new com.futureold.command.LocateCommand());
     }
 
     /** The server stopped: the players' advancements saved and forgotten (another world has its own). */

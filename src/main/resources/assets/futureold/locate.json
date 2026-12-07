@@ -1,0 +1,1285 @@
+{
+ "biome_tags": {
+  "allows_surface_slime_spawns": [
+   "swamp",
+   "mangrove_swamp"
+  ],
+  "allows_tropical_fish_spawns_at_any_height": [
+   "lush_caves"
+  ],
+  "has_structure/abandoned_camp_bamboo_jungle": [
+   "bamboo_jungle"
+  ],
+  "has_structure/abandoned_camp_birch_forest": [
+   "birch_forest"
+  ],
+  "has_structure/abandoned_camp_cherry_grove": [
+   "cherry_grove"
+  ],
+  "has_structure/abandoned_camp_dappled_forest": [
+   "dappled_forest"
+  ],
+  "has_structure/abandoned_camp_flower_forest": [
+   "flower_forest"
+  ],
+  "has_structure/abandoned_camp_forest": [
+   "forest"
+  ],
+  "has_structure/abandoned_camp_meadow": [
+   "meadow"
+  ],
+  "has_structure/abandoned_camp_old_growth_birch_forest": [
+   "old_growth_birch_forest"
+  ],
+  "has_structure/abandoned_camp_old_growth_pine_taiga": [
+   "old_growth_pine_taiga"
+  ],
+  "has_structure/abandoned_camp_old_growth_spruce_taiga": [
+   "old_growth_spruce_taiga"
+  ],
+  "has_structure/abandoned_camp_pale_garden": [
+   "pale_garden"
+  ],
+  "has_structure/abandoned_camp_savanna": [
+   "savanna"
+  ],
+  "has_structure/abandoned_camp_snowy_taiga": [
+   "snowy_taiga"
+  ],
+  "has_structure/abandoned_camp_sparse_jungle": [
+   "sparse_jungle"
+  ],
+  "has_structure/abandoned_camp_swamp": [
+   "swamp"
+  ],
+  "has_structure/abandoned_camp_taiga": [
+   "taiga"
+  ],
+  "has_structure/abandoned_camp_windswept_forest": [
+   "windswept_forest"
+  ],
+  "has_structure/abandoned_camp_wooded_badlands": [
+   "wooded_badlands"
+  ],
+  "has_structure/ancient_city": [
+   "deep_dark"
+  ],
+  "has_structure/bastion_remnant": [
+   "crimson_forest",
+   "nether_wastes",
+   "soul_sand_valley",
+   "warped_forest"
+  ],
+  "has_structure/buried_treasure": [
+   "beach",
+   "snowy_beach"
+  ],
+  "has_structure/desert_pyramid": [
+   "desert"
+  ],
+  "has_structure/end_city": [
+   "end_highlands",
+   "end_midlands"
+  ],
+  "has_structure/igloo": [
+   "snowy_taiga",
+   "snowy_plains",
+   "snowy_slopes"
+  ],
+  "has_structure/jungle_temple": [
+   "bamboo_jungle",
+   "jungle"
+  ],
+  "has_structure/mineshaft": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "river",
+   "frozen_river",
+   "beach",
+   "snowy_beach",
+   "meadow",
+   "frozen_peaks",
+   "jagged_peaks",
+   "stony_peaks",
+   "snowy_slopes",
+   "cherry_grove",
+   "windswept_hills",
+   "windswept_forest",
+   "windswept_gravelly_hills",
+   "taiga",
+   "snowy_taiga",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga",
+   "bamboo_jungle",
+   "jungle",
+   "sparse_jungle",
+   "forest",
+   "flower_forest",
+   "birch_forest",
+   "old_growth_birch_forest",
+   "dappled_forest",
+   "dark_forest",
+   "pale_garden",
+   "grove",
+   "stony_shore",
+   "mushroom_fields",
+   "ice_spikes",
+   "windswept_savanna",
+   "desert",
+   "savanna",
+   "snowy_plains",
+   "plains",
+   "sunflower_plains",
+   "swamp",
+   "mangrove_swamp",
+   "savanna_plateau",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves"
+  ],
+  "has_structure/mineshaft_mesa": [
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands"
+  ],
+  "has_structure/nether_fortress": [
+   "nether_wastes",
+   "soul_sand_valley",
+   "crimson_forest",
+   "warped_forest",
+   "basalt_deltas"
+  ],
+  "has_structure/nether_fossil": [
+   "soul_sand_valley"
+  ],
+  "has_structure/ocean_monument": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean"
+  ],
+  "has_structure/ocean_ruin_cold": [
+   "frozen_ocean",
+   "cold_ocean",
+   "ocean",
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean"
+  ],
+  "has_structure/ocean_ruin_warm": [
+   "lukewarm_ocean",
+   "warm_ocean",
+   "deep_lukewarm_ocean"
+  ],
+  "has_structure/pillager_outpost": [
+   "desert",
+   "plains",
+   "savanna",
+   "snowy_plains",
+   "taiga",
+   "meadow",
+   "frozen_peaks",
+   "jagged_peaks",
+   "stony_peaks",
+   "snowy_slopes",
+   "cherry_grove",
+   "grove"
+  ],
+  "has_structure/ruined_portal_desert": [
+   "desert"
+  ],
+  "has_structure/ruined_portal_jungle": [
+   "bamboo_jungle",
+   "jungle",
+   "sparse_jungle"
+  ],
+  "has_structure/ruined_portal_mountain": [
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands",
+   "windswept_hills",
+   "windswept_forest",
+   "windswept_gravelly_hills",
+   "savanna_plateau",
+   "windswept_savanna",
+   "stony_shore",
+   "meadow",
+   "frozen_peaks",
+   "jagged_peaks",
+   "stony_peaks",
+   "snowy_slopes",
+   "cherry_grove"
+  ],
+  "has_structure/ruined_portal_nether": [
+   "nether_wastes",
+   "soul_sand_valley",
+   "crimson_forest",
+   "warped_forest",
+   "basalt_deltas"
+  ],
+  "has_structure/ruined_portal_ocean": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean"
+  ],
+  "has_structure/ruined_portal_standard": [
+   "beach",
+   "snowy_beach",
+   "river",
+   "frozen_river",
+   "taiga",
+   "snowy_taiga",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga",
+   "forest",
+   "flower_forest",
+   "birch_forest",
+   "old_growth_birch_forest",
+   "dappled_forest",
+   "dark_forest",
+   "pale_garden",
+   "grove",
+   "mushroom_fields",
+   "ice_spikes",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves",
+   "savanna",
+   "snowy_plains",
+   "plains",
+   "sunflower_plains"
+  ],
+  "has_structure/ruined_portal_swamp": [
+   "swamp",
+   "mangrove_swamp"
+  ],
+  "has_structure/shipwreck": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean"
+  ],
+  "has_structure/shipwreck_beached": [
+   "beach",
+   "snowy_beach"
+  ],
+  "has_structure/stronghold": [
+   "mushroom_fields",
+   "deep_frozen_ocean",
+   "frozen_ocean",
+   "deep_cold_ocean",
+   "cold_ocean",
+   "deep_ocean",
+   "ocean",
+   "deep_lukewarm_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "stony_shore",
+   "swamp",
+   "mangrove_swamp",
+   "snowy_slopes",
+   "snowy_plains",
+   "snowy_beach",
+   "windswept_gravelly_hills",
+   "grove",
+   "windswept_hills",
+   "snowy_taiga",
+   "windswept_forest",
+   "taiga",
+   "plains",
+   "meadow",
+   "beach",
+   "forest",
+   "old_growth_spruce_taiga",
+   "flower_forest",
+   "birch_forest",
+   "dark_forest",
+   "pale_garden",
+   "savanna_plateau",
+   "savanna",
+   "jungle",
+   "badlands",
+   "desert",
+   "wooded_badlands",
+   "jagged_peaks",
+   "stony_peaks",
+   "frozen_river",
+   "river",
+   "ice_spikes",
+   "dappled_forest",
+   "old_growth_pine_taiga",
+   "sunflower_plains",
+   "old_growth_birch_forest",
+   "sparse_jungle",
+   "bamboo_jungle",
+   "eroded_badlands",
+   "windswept_savanna",
+   "cherry_grove",
+   "frozen_peaks",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves",
+   "deep_dark"
+  ],
+  "has_structure/swamp_hut": [
+   "swamp"
+  ],
+  "has_structure/trail_ruins": [
+   "taiga",
+   "snowy_taiga",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga",
+   "old_growth_birch_forest",
+   "jungle"
+  ],
+  "has_structure/trial_chambers": [
+   "mushroom_fields",
+   "deep_frozen_ocean",
+   "frozen_ocean",
+   "deep_cold_ocean",
+   "cold_ocean",
+   "deep_ocean",
+   "ocean",
+   "deep_lukewarm_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "stony_shore",
+   "swamp",
+   "mangrove_swamp",
+   "snowy_slopes",
+   "snowy_plains",
+   "snowy_beach",
+   "windswept_gravelly_hills",
+   "grove",
+   "windswept_hills",
+   "snowy_taiga",
+   "windswept_forest",
+   "taiga",
+   "plains",
+   "meadow",
+   "beach",
+   "forest",
+   "old_growth_spruce_taiga",
+   "flower_forest",
+   "birch_forest",
+   "dark_forest",
+   "pale_garden",
+   "savanna_plateau",
+   "savanna",
+   "jungle",
+   "badlands",
+   "desert",
+   "wooded_badlands",
+   "jagged_peaks",
+   "stony_peaks",
+   "frozen_river",
+   "river",
+   "ice_spikes",
+   "dappled_forest",
+   "old_growth_pine_taiga",
+   "sunflower_plains",
+   "old_growth_birch_forest",
+   "sparse_jungle",
+   "bamboo_jungle",
+   "eroded_badlands",
+   "windswept_savanna",
+   "cherry_grove",
+   "frozen_peaks",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves"
+  ],
+  "has_structure/village_desert": [
+   "desert"
+  ],
+  "has_structure/village_plains": [
+   "plains",
+   "meadow"
+  ],
+  "has_structure/village_savanna": [
+   "savanna"
+  ],
+  "has_structure/village_snowy": [
+   "snowy_plains"
+  ],
+  "has_structure/village_taiga": [
+   "taiga"
+  ],
+  "has_structure/woodland_mansion": [
+   "dark_forest",
+   "pale_garden"
+  ],
+  "is_badlands": [
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands"
+  ],
+  "is_beach": [
+   "beach",
+   "snowy_beach"
+  ],
+  "is_deep_ocean": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean"
+  ],
+  "is_end": [
+   "the_end",
+   "end_highlands",
+   "end_midlands",
+   "small_end_islands",
+   "end_barrens"
+  ],
+  "is_forest": [
+   "forest",
+   "flower_forest",
+   "birch_forest",
+   "old_growth_birch_forest",
+   "dappled_forest",
+   "dark_forest",
+   "pale_garden",
+   "grove"
+  ],
+  "is_hill": [
+   "windswept_hills",
+   "windswept_forest",
+   "windswept_gravelly_hills"
+  ],
+  "is_jungle": [
+   "bamboo_jungle",
+   "jungle",
+   "sparse_jungle"
+  ],
+  "is_mountain": [
+   "meadow",
+   "frozen_peaks",
+   "jagged_peaks",
+   "stony_peaks",
+   "snowy_slopes",
+   "cherry_grove"
+  ],
+  "is_nether": [
+   "nether_wastes",
+   "soul_sand_valley",
+   "crimson_forest",
+   "warped_forest",
+   "basalt_deltas"
+  ],
+  "is_ocean": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean"
+  ],
+  "is_overworld": [
+   "mushroom_fields",
+   "deep_frozen_ocean",
+   "frozen_ocean",
+   "deep_cold_ocean",
+   "cold_ocean",
+   "deep_ocean",
+   "ocean",
+   "deep_lukewarm_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "stony_shore",
+   "swamp",
+   "mangrove_swamp",
+   "snowy_slopes",
+   "snowy_plains",
+   "snowy_beach",
+   "windswept_gravelly_hills",
+   "grove",
+   "windswept_hills",
+   "snowy_taiga",
+   "windswept_forest",
+   "taiga",
+   "plains",
+   "meadow",
+   "beach",
+   "forest",
+   "old_growth_spruce_taiga",
+   "flower_forest",
+   "birch_forest",
+   "dark_forest",
+   "pale_garden",
+   "savanna_plateau",
+   "savanna",
+   "jungle",
+   "badlands",
+   "desert",
+   "wooded_badlands",
+   "jagged_peaks",
+   "stony_peaks",
+   "frozen_river",
+   "river",
+   "ice_spikes",
+   "dappled_forest",
+   "old_growth_pine_taiga",
+   "sunflower_plains",
+   "old_growth_birch_forest",
+   "sparse_jungle",
+   "bamboo_jungle",
+   "eroded_badlands",
+   "windswept_savanna",
+   "cherry_grove",
+   "frozen_peaks",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves",
+   "deep_dark"
+  ],
+  "is_river": [
+   "river",
+   "frozen_river"
+  ],
+  "is_savanna": [
+   "savanna",
+   "savanna_plateau",
+   "windswept_savanna"
+  ],
+  "is_taiga": [
+   "taiga",
+   "snowy_taiga",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga"
+  ],
+  "mineshaft_blocking": [
+   "deep_dark"
+  ],
+  "more_frequent_drowned_spawns": [
+   "river",
+   "frozen_river"
+  ],
+  "polar_bears_spawn_on_alternate_blocks": [
+   "frozen_ocean",
+   "deep_frozen_ocean"
+  ],
+  "produces_corals_from_bonemeal": [
+   "warm_ocean"
+  ],
+  "reduce_water_ambient_spawns": [
+   "river",
+   "frozen_river"
+  ],
+  "required_ocean_monument_surrounding": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "river",
+   "frozen_river"
+  ],
+  "spawns_cold_variant_farm_animals": [
+   "snowy_plains",
+   "ice_spikes",
+   "frozen_peaks",
+   "jagged_peaks",
+   "snowy_slopes",
+   "frozen_ocean",
+   "deep_frozen_ocean",
+   "grove",
+   "deep_dark",
+   "frozen_river",
+   "snowy_taiga",
+   "snowy_beach",
+   "the_end",
+   "end_highlands",
+   "end_midlands",
+   "small_end_islands",
+   "end_barrens",
+   "cold_ocean",
+   "deep_cold_ocean",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga",
+   "taiga",
+   "windswept_forest",
+   "windswept_gravelly_hills",
+   "windswept_hills",
+   "stony_peaks",
+   "dappled_forest"
+  ],
+  "spawns_cold_variant_frogs": [
+   "snowy_plains",
+   "ice_spikes",
+   "frozen_peaks",
+   "jagged_peaks",
+   "snowy_slopes",
+   "frozen_ocean",
+   "deep_frozen_ocean",
+   "grove",
+   "deep_dark",
+   "frozen_river",
+   "snowy_taiga",
+   "snowy_beach",
+   "the_end",
+   "end_highlands",
+   "end_midlands",
+   "small_end_islands",
+   "end_barrens"
+  ],
+  "spawns_coral_variant_zombie_nautilus": [
+   "warm_ocean"
+  ],
+  "spawns_gold_rabbits": [
+   "desert"
+  ],
+  "spawns_snow_foxes": [
+   "snowy_plains",
+   "ice_spikes",
+   "frozen_ocean",
+   "snowy_taiga",
+   "frozen_river",
+   "snowy_beach",
+   "frozen_peaks",
+   "jagged_peaks",
+   "snowy_slopes",
+   "grove"
+  ],
+  "spawns_warm_variant_farm_animals": [
+   "desert",
+   "warm_ocean",
+   "bamboo_jungle",
+   "jungle",
+   "sparse_jungle",
+   "savanna",
+   "savanna_plateau",
+   "windswept_savanna",
+   "nether_wastes",
+   "soul_sand_valley",
+   "crimson_forest",
+   "warped_forest",
+   "basalt_deltas",
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands",
+   "mangrove_swamp",
+   "deep_lukewarm_ocean",
+   "lukewarm_ocean"
+  ],
+  "spawns_warm_variant_frogs": [
+   "desert",
+   "warm_ocean",
+   "bamboo_jungle",
+   "jungle",
+   "sparse_jungle",
+   "savanna",
+   "savanna_plateau",
+   "windswept_savanna",
+   "nether_wastes",
+   "soul_sand_valley",
+   "crimson_forest",
+   "warped_forest",
+   "basalt_deltas",
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands",
+   "mangrove_swamp"
+  ],
+  "spawns_white_rabbits": [
+   "snowy_plains",
+   "ice_spikes",
+   "frozen_ocean",
+   "snowy_taiga",
+   "frozen_river",
+   "snowy_beach",
+   "frozen_peaks",
+   "jagged_peaks",
+   "snowy_slopes",
+   "grove"
+  ],
+  "stronghold_biased_to": [
+   "plains",
+   "sunflower_plains",
+   "snowy_plains",
+   "ice_spikes",
+   "desert",
+   "forest",
+   "flower_forest",
+   "birch_forest",
+   "dark_forest",
+   "pale_garden",
+   "old_growth_birch_forest",
+   "old_growth_pine_taiga",
+   "old_growth_spruce_taiga",
+   "taiga",
+   "snowy_taiga",
+   "savanna",
+   "savanna_plateau",
+   "windswept_hills",
+   "windswept_gravelly_hills",
+   "windswept_forest",
+   "windswept_savanna",
+   "jungle",
+   "sparse_jungle",
+   "bamboo_jungle",
+   "badlands",
+   "eroded_badlands",
+   "wooded_badlands",
+   "meadow",
+   "cherry_grove",
+   "grove",
+   "snowy_slopes",
+   "frozen_peaks",
+   "jagged_peaks",
+   "stony_peaks",
+   "mushroom_fields",
+   "dripstone_caves",
+   "lush_caves",
+   "sulfur_caves"
+  ],
+  "water_on_map_outlines": [
+   "deep_frozen_ocean",
+   "deep_cold_ocean",
+   "deep_ocean",
+   "deep_lukewarm_ocean",
+   "frozen_ocean",
+   "ocean",
+   "cold_ocean",
+   "lukewarm_ocean",
+   "warm_ocean",
+   "river",
+   "frozen_river",
+   "swamp",
+   "mangrove_swamp"
+  ],
+  "without_wandering_trader_spawns": [
+   "the_void"
+  ],
+  "without_zombie_sieges": [
+   "mushroom_fields"
+  ]
+ },
+ "biomes": [
+  "badlands",
+  "bamboo_jungle",
+  "basalt_deltas",
+  "beach",
+  "birch_forest",
+  "cherry_grove",
+  "cold_ocean",
+  "crimson_forest",
+  "dappled_forest",
+  "dark_forest",
+  "deep_cold_ocean",
+  "deep_dark",
+  "deep_frozen_ocean",
+  "deep_lukewarm_ocean",
+  "deep_ocean",
+  "desert",
+  "dripstone_caves",
+  "end_barrens",
+  "end_highlands",
+  "end_midlands",
+  "eroded_badlands",
+  "flower_forest",
+  "forest",
+  "frozen_ocean",
+  "frozen_peaks",
+  "frozen_river",
+  "grove",
+  "ice_spikes",
+  "jagged_peaks",
+  "jungle",
+  "lukewarm_ocean",
+  "lush_caves",
+  "mangrove_swamp",
+  "meadow",
+  "mushroom_fields",
+  "nether_wastes",
+  "ocean",
+  "old_growth_birch_forest",
+  "old_growth_pine_taiga",
+  "old_growth_spruce_taiga",
+  "pale_garden",
+  "plains",
+  "river",
+  "savanna",
+  "savanna_plateau",
+  "small_end_islands",
+  "snowy_beach",
+  "snowy_plains",
+  "snowy_slopes",
+  "snowy_taiga",
+  "soul_sand_valley",
+  "sparse_jungle",
+  "stony_peaks",
+  "stony_shore",
+  "sulfur_caves",
+  "sunflower_plains",
+  "swamp",
+  "taiga",
+  "the_end",
+  "the_void",
+  "warm_ocean",
+  "warped_forest",
+  "windswept_forest",
+  "windswept_gravelly_hills",
+  "windswept_hills",
+  "windswept_savanna",
+  "wooded_badlands"
+ ],
+ "poi_tags": {
+  "acquirable_job_site": [
+   "armorer",
+   "butcher",
+   "cartographer",
+   "cleric",
+   "farmer",
+   "fisherman",
+   "fletcher",
+   "leatherworker",
+   "librarian",
+   "mason",
+   "shepherd",
+   "toolsmith",
+   "weaponsmith"
+  ],
+  "bee_home": [
+   "beehive",
+   "bee_nest"
+  ],
+  "village": [
+   "armorer",
+   "butcher",
+   "cartographer",
+   "cleric",
+   "farmer",
+   "fisherman",
+   "fletcher",
+   "leatherworker",
+   "librarian",
+   "mason",
+   "shepherd",
+   "toolsmith",
+   "weaponsmith",
+   "home",
+   "meeting"
+  ]
+ },
+ "structure_tags": {
+  "abandoned_camp": [
+   "abandoned_camp_bamboo_jungle",
+   "abandoned_camp_birch_forest",
+   "abandoned_camp_cherry_grove",
+   "abandoned_camp_dappled_forest",
+   "abandoned_camp_flower_forest",
+   "abandoned_camp_forest",
+   "abandoned_camp_meadow",
+   "abandoned_camp_old_growth_birch_forest",
+   "abandoned_camp_old_growth_pine_taiga",
+   "abandoned_camp_old_growth_spruce_taiga",
+   "abandoned_camp_pale_garden",
+   "abandoned_camp_savanna",
+   "abandoned_camp_snowy_taiga",
+   "abandoned_camp_sparse_jungle",
+   "abandoned_camp_swamp",
+   "abandoned_camp_taiga",
+   "abandoned_camp_windswept_forest",
+   "abandoned_camp_wooded_badlands"
+  ],
+  "cats_spawn_as_black": [
+   "swamp_hut"
+  ],
+  "cats_spawn_in": [
+   "swamp_hut"
+  ],
+  "dolphin_located": [
+   "ocean_ruin_cold",
+   "ocean_ruin_warm",
+   "shipwreck",
+   "shipwreck_beached"
+  ],
+  "eye_of_ender_located": [
+   "stronghold"
+  ],
+  "mineshaft": [
+   "mineshaft",
+   "mineshaft_mesa"
+  ],
+  "ocean_ruin": [
+   "ocean_ruin_cold",
+   "ocean_ruin_warm"
+  ],
+  "on_abandoned_camp_bamboo_jungle": [
+   "abandoned_camp_bamboo_jungle"
+  ],
+  "on_abandoned_camp_birch_forest": [
+   "abandoned_camp_birch_forest"
+  ],
+  "on_abandoned_camp_cherry_grove": [
+   "abandoned_camp_cherry_grove"
+  ],
+  "on_abandoned_camp_dappled_forest": [
+   "abandoned_camp_dappled_forest"
+  ],
+  "on_abandoned_camp_flower_forest": [
+   "abandoned_camp_flower_forest"
+  ],
+  "on_abandoned_camp_pale_garden": [
+   "abandoned_camp_pale_garden"
+  ],
+  "on_abandoned_camp_swamp": [
+   "abandoned_camp_swamp"
+  ],
+  "on_abandoned_camp_windswept_forest": [
+   "abandoned_camp_windswept_forest"
+  ],
+  "on_ancient_city_maps": [
+   "ancient_city"
+  ],
+  "on_buried_trial_chambers_maps": [
+   "trial_chambers"
+  ],
+  "on_desert_pyramid_maps": [
+   "desert_pyramid"
+  ],
+  "on_desert_village_maps": [
+   "village_desert"
+  ],
+  "on_jungle_pyramid_maps": [
+   "jungle_pyramid"
+  ],
+  "on_mineshaft_maps": [
+   "mineshaft"
+  ],
+  "on_ocean_monument_maps": [
+   "monument"
+  ],
+  "on_ocean_ruin_warm_maps": [
+   "ocean_ruin_warm"
+  ],
+  "on_plains_village_maps": [
+   "village_plains"
+  ],
+  "on_savanna_village_maps": [
+   "village_savanna"
+  ],
+  "on_snowy_village_maps": [
+   "village_snowy"
+  ],
+  "on_swamp_hut_maps": [
+   "swamp_hut"
+  ],
+  "on_taiga_village_maps": [
+   "village_taiga"
+  ],
+  "on_treasure_maps": [
+   "buried_treasure"
+  ],
+  "on_woodland_mansion_maps": [
+   "mansion"
+  ],
+  "ruined_portal": [
+   "ruined_portal_desert",
+   "ruined_portal_jungle",
+   "ruined_portal_mountain",
+   "ruined_portal_nether",
+   "ruined_portal_ocean",
+   "ruined_portal",
+   "ruined_portal_swamp"
+  ],
+  "shipwreck": [
+   "shipwreck",
+   "shipwreck_beached"
+  ],
+  "village": [
+   "village_plains",
+   "village_desert",
+   "village_savanna",
+   "village_snowy",
+   "village_taiga"
+  ]
+ },
+ "structures": {
+  "abandoned_camp_bamboo_jungle": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_birch_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_cherry_grove": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_dappled_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_flower_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_meadow": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_old_growth_birch_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_old_growth_pine_taiga": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_old_growth_spruce_taiga": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_pale_garden": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_savanna": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_snowy_taiga": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_sparse_jungle": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_swamp": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_taiga": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_windswept_forest": [
+   0,
+   0,
+   0
+  ],
+  "abandoned_camp_wooded_badlands": [
+   0,
+   0,
+   0
+  ],
+  "ancient_city": [
+   0,
+   0,
+   0
+  ],
+  "bastion_remnant": [
+   0,
+   0,
+   0
+  ],
+  "buried_treasure": [
+   9,
+   0,
+   9
+  ],
+  "desert_pyramid": [
+   0,
+   0,
+   0
+  ],
+  "end_city": [
+   0,
+   0,
+   0
+  ],
+  "fortress": [
+   0,
+   0,
+   0
+  ],
+  "igloo": [
+   0,
+   0,
+   0
+  ],
+  "jungle_pyramid": [
+   0,
+   0,
+   0
+  ],
+  "mansion": [
+   0,
+   0,
+   0
+  ],
+  "mineshaft": [
+   0,
+   0,
+   0
+  ],
+  "mineshaft_mesa": [
+   0,
+   0,
+   0
+  ],
+  "monument": [
+   0,
+   0,
+   0
+  ],
+  "nether_fossil": [
+   0,
+   0,
+   0
+  ],
+  "ocean_ruin_cold": [
+   0,
+   0,
+   0
+  ],
+  "ocean_ruin_warm": [
+   0,
+   0,
+   0
+  ],
+  "pillager_outpost": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_desert": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_jungle": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_mountain": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_nether": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_ocean": [
+   0,
+   0,
+   0
+  ],
+  "ruined_portal_swamp": [
+   0,
+   0,
+   0
+  ],
+  "shipwreck": [
+   0,
+   0,
+   0
+  ],
+  "shipwreck_beached": [
+   0,
+   0,
+   0
+  ],
+  "stronghold": [
+   0,
+   0,
+   0
+  ],
+  "swamp_hut": [
+   0,
+   0,
+   0
+  ],
+  "trail_ruins": [
+   0,
+   0,
+   0
+  ],
+  "trial_chambers": [
+   0,
+   0,
+   0
+  ],
+  "village_desert": [
+   0,
+   0,
+   0
+  ],
+  "village_plains": [
+   0,
+   0,
+   0
+  ],
+  "village_savanna": [
+   0,
+   0,
+   0
+  ],
+  "village_snowy": [
+   0,
+   0,
+   0
+  ],
+  "village_taiga": [
+   0,
+   0,
+   0
+  ]
+ }
+}

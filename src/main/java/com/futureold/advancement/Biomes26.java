@@ -15,7 +15,11 @@ public final class Biomes26 {
     private Biomes26() {}
 
     public static String name(World world, int x, int z) {
-        BiomeGenBase b = world.getBiomeGenForCoords(x, z);
+        return name(world.getBiomeGenForCoords(x, z));
+    }
+
+    /** 26.3's name of a biome of 1.7.10 or another mod (without the namespace), or null. */
+    public static String name(BiomeGenBase b) {
         if (b == null) {
             return null;
         }
