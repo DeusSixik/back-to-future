@@ -47,4 +47,14 @@ public class BeehiveBlock extends BaseEntityBlock {
 
       return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
    }
+
+   @Override
+   public BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   public BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
+   }
 }

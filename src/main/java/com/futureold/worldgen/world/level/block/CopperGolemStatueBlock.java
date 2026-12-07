@@ -45,6 +45,16 @@ public class CopperGolemStatueBlock extends BaseEntityBlock implements SimpleWat
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
+   }
+
+   @Override
    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
       return SHAPE;
    }

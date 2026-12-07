@@ -29,6 +29,16 @@ public class LeafLitterBlock extends VegetationBlock implements SegmentableBlock
    }
 
    @Override
+   public BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   public BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
+   }
+
+   @Override
    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
       BlockPos belowPos = pos.below();
       return level.getBlockState(belowPos).isFaceSturdy(level, belowPos, Direction.UP);

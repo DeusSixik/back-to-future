@@ -175,6 +175,39 @@ final class WorldGenRegion26 implements WorldGenLevel {
         return !state.isAir() && this.setBlock(pos, Blocks.AIR.defaultBlockState(), 3, updateLimit);
     }
 
+    // ---- block entities: what generation writes into a block's entity is kept in its chunk (BlockEntities26 in the game) ----
+
+    /**
+     * 26.3's WorldGenRegion.getBlockEntity over a proto chunk: the chunk's entity of the block, made on first use from
+     * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
+     * chest's or a dispenser's loot table, a spawner's mob. Null for another block.
+     */
+    @Override
+    public com.futureold.worldgen.world.level.block.entity.@Nullable BlockEntity getBlockEntity(final BlockPos pos) {
+        ChunkAccess chunk = getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
+        if (chunk == null) {
+            return null;
+        }
+        com.futureold.worldgen.world.level.block.entity.BlockEntity blockEntity = chunk.getBlockEntity(pos);
+        if (blockEntity != null) {
+            return blockEntity;
+        }
+        BlockState state = chunk.getBlockState(pos);
+        if (state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.ChestBlockEntity(pos, state);
+        } else if (state.is(Blocks.DISPENSER) || state.is(Blocks.DROPPER)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.DispenserBlockEntity(pos, state);
+        } else if (state.is(Blocks.BARREL)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity(pos, state);
+        } else if (state.is(Blocks.SPAWNER)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity(pos, state);
+        } else {
+            return null;
+        }
+        chunk.setBlockEntity(blockEntity);
+        return blockEntity;
+    }
+
     // ---- ticks: kept for the game (fluids through postProcessing, as 26.3 wakes them) ----
 
     @Override

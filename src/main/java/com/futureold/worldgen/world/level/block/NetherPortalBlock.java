@@ -32,6 +32,24 @@ public class NetherPortalBlock extends Block {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      switch (rotation) {
+         case COUNTERCLOCKWISE_90:
+         case CLOCKWISE_90:
+            switch ((Direction.Axis)state.getValue(AXIS)) {
+               case X:
+                  return state.setValue(AXIS, Direction.Axis.Z);
+               case Z:
+                  return state.setValue(AXIS, Direction.Axis.X);
+               default:
+                  return state;
+            }
+         default:
+            return state;
+      }
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(AXIS);
    }

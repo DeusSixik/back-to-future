@@ -20,6 +20,57 @@ public final class Util {
 
     private Util() {}
 
+    /** 26.3's time source of Stopwatches (nanoseconds). */
+    public static final com.google.common.base.Ticker TICKER = new com.google.common.base.Ticker() {
+
+        @Override
+        public long read() {
+            return System.nanoTime();
+        }
+    };
+
+    private static final BackgroundExecutor BACKGROUND = new BackgroundExecutor();
+
+    /** 26.3's pool of worker threads (the structure rings' search runs there): daemon threads, one fewer than the cores. */
+    public static BackgroundExecutor backgroundExecutor() {
+        return BACKGROUND;
+    }
+
+    /** 26.3's TracingExecutor, without the tracing: forName gives the pool itself. */
+    public static final class BackgroundExecutor {
+
+        private final java.util.concurrent.ExecutorService pool;
+
+        BackgroundExecutor() {
+            int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
+            java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+            this.pool = java.util.concurrent.Executors.newFixedThreadPool(threads, r -> {
+                Thread t = new Thread(r, "futureold-worldgen-worker-" + n.incrementAndGet());
+                t.setDaemon(true);
+                t.setPriority(Thread.NORM_PRIORITY - 1);
+                return t;
+            });
+        }
+
+        public java.util.concurrent.Executor forName(final String name) {
+            return pool;
+        }
+    }
+
+    /** 26.3's: the values of the futures, in their order, once all are done (the first failure fails it). */
+    public static <V> java.util.concurrent.CompletableFuture<List<V>> sequence(final List<? extends java.util.concurrent.CompletableFuture<V>> futures) {
+        if (futures.isEmpty()) {
+            return java.util.concurrent.CompletableFuture.completedFuture(List.of());
+        }
+        return java.util.concurrent.CompletableFuture.allOf(futures.toArray(new java.util.concurrent.CompletableFuture[0])).thenApply(ignored -> {
+            List<V> out = new ArrayList<>(futures.size());
+            for (java.util.concurrent.CompletableFuture<V> f : futures) {
+                out.add(f.join());
+            }
+            return out;
+        });
+    }
+
     public static <T> T make(final Supplier<T> factory) {
         return factory.get();
     }

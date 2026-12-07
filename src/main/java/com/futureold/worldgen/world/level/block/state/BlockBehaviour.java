@@ -23,6 +23,8 @@ import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.LevelReader;
 import com.futureold.worldgen.world.level.ScheduledTickAccess;
 import com.futureold.worldgen.world.level.block.Block;
+import com.futureold.worldgen.world.level.block.Mirror;
+import com.futureold.worldgen.world.level.block.Rotation;
 import com.futureold.worldgen.world.level.block.SupportType;
 import com.futureold.worldgen.world.level.block.state.properties.NoteBlockInstrument;
 import com.futureold.worldgen.world.level.block.state.properties.Property;
@@ -112,6 +114,14 @@ public abstract class BlockBehaviour implements FeatureElement {
 
    protected boolean shouldChangedStateKeepBlockEntity(final BlockState oldState) {
       return false;
+   }
+
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state;
+   }
+
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state;
    }
 
    protected boolean canBeReplaced(final BlockState state, final Fluid fluid) {
@@ -358,6 +368,14 @@ public abstract class BlockBehaviour implements FeatureElement {
       @Deprecated
       public boolean liquid() {
          return this.liquid;
+      }
+
+      public BlockState rotate(final Rotation rotation) {
+         return this.getBlock().rotate(this.asState(), rotation);
+      }
+
+      public BlockState mirror(final Mirror mirror) {
+         return this.getBlock().mirror(this.asState(), mirror);
       }
 
       public boolean emissiveRendering() {

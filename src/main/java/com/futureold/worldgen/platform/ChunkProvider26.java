@@ -61,6 +61,10 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private static final LegacyStates.Legacy WATER = LegacyStates.of(Blocks.WATER.defaultBlockState());
     /** Per column, per section y: the fluids to tick on load (x | z << 4 | y << 8, local), until loaded. */
     private final Map<Long, Map<Integer, int[]>> toWake = new ConcurrentHashMap<>();
+    /** Per column, per section y: the blocks with a tile entity (BlockEntities26.key), until assembled. */
+    private final Map<Long, Map<Integer, int[]>> tiles = new ConcurrentHashMap<>();
+    /** Per column: what generation wrote into its block entities (a chest's loot, a spawner's mob), until assembled. */
+    private final Map<Long, Map<Integer, BlockEntities26.Gen>> blockEntities = new ConcurrentHashMap<>();
 
     public ChunkProvider26(World world) {
         this.world = world;
@@ -87,6 +91,10 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         ChunkAccess chunk = decorations.finished(ctx.cx(), ctx.cz());
         if (server) {
             timed(System.nanoTime() - t0);
+        }
+        Map<Integer, BlockEntities26.Gen> gens = BlockEntities26.of(chunk);
+        if (gens != null) {
+            blockEntities.put(key(ctx.cx(), ctx.cz()), gens);
         }
         int top = chunk.getHighestFilledSectionIndex();
         if (top < 0) {
@@ -130,6 +138,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         int wakes = 0;
         int[] water = null;
         int waters = 0;
+        int[] tile = null;
+        int tileCount = 0;
         for (int i = 0; i < 4096; i++) {
             BlockState s = section[i];
             if (s != null && !s.isAir()) {
@@ -159,11 +169,22 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 }
                 if (l != LegacyStates.AIR) {
                     w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
+                    if (l.block.hasTileEntity(l.meta)) {
+                        if (tile == null) {
+                            tile = new int[16];
+                        } else if (tileCount == tile.length) {
+                            tile = java.util.Arrays.copyOf(tile, tileCount * 2);
+                        }
+                        tile[tileCount++] = BlockEntities26.key(i & 15, ctx.sy() << 4 | i >> 8, i >> 4 & 15);
+                    }
                 }
             }
         }
         if (water != null) {
             waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(water, waters));
+        }
+        if (tile != null) {
+            tiles.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(tile, tileCount));
         }
         if (wake != null) {
             toWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(wake, wakes));
@@ -284,13 +305,22 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     }
 
     /**
-     * The water of the 26.3 blocks that hold it (server thread, the chunk not in the world yet); the column's chunk is
-     * done for the decorations ({@link Decorations26#placed}).
+     * The tile entities of the blocks that have one ({@link BlockEntities26}) and the water of the 26.3 blocks that
+     * hold it (server thread, the chunk not in the world yet); the column's chunk is done for the decorations
+     * ({@link Decorations26#placed}).
      */
     @Override
     public void onChunkAssembled(World world, Chunk chunk) {
         decorations.placed(chunk.xPosition, chunk.zPosition);
-        Map<Integer, int[]> sections = waterlogged.remove(key(chunk.xPosition, chunk.zPosition));
+        long k = key(chunk.xPosition, chunk.zPosition);
+        Map<Integer, BlockEntities26.Gen> gens = blockEntities.remove(k);
+        Map<Integer, int[]> withTiles = tiles.remove(k);
+        if (withTiles != null) {
+            for (int[] positions : withTiles.values()) {
+                BlockEntities26.place(world, chunk, positions, gens);
+            }
+        }
+        Map<Integer, int[]> sections = waterlogged.remove(k);
         if (sections == null) {
             return;
         }
@@ -396,10 +426,14 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
     }
 
-    /** Structures are not ported yet. */
+    /** The eye of ender's stronghold (World.findClosestStructure "Stronghold"): 26.3's, Locate26.eyeOfEnder. */
     @Override
     public ChunkPosition func_147416_a(World world, String name, int x, int y, int z) {
-        return null;
+        if (!"Stronghold".equals(name) || !world.getWorldInfo().isMapFeaturesEnabled()) {
+            return null;
+        }
+        com.futureold.worldgen.core.BlockPos found = Locate26.eyeOfEnder(terrain, x, y, z);
+        return found == null ? null : new ChunkPosition(found.getX(), found.getY(), found.getZ());
     }
 
     @Override

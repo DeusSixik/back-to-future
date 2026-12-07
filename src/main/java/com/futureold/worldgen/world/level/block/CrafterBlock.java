@@ -28,6 +28,16 @@ public class CrafterBlock extends BaseEntityBlock {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(ORIENTATION, rotation.rotation().rotate(state.getValue(ORIENTATION)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.setValue(ORIENTATION, mirror.rotation().rotate(state.getValue(ORIENTATION)));
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(ORIENTATION, TRIGGERED, CRAFTING);
    }

@@ -41,6 +41,7 @@ public interface FeatureTypes {
       Registry.register(registry, "replace_single_block", ReplaceBlockFeature.CODEC);
       Registry.register(registry, "root_system", RootSystemFeature.CODEC);
       Registry.register(registry, "scattered_ore", ScatteredOreFeature.CODEC);
+      Registry.register(registry, "sculk_patch", SculkPatchFeature.CODEC);
       Registry.register(registry, "sequence", SequenceFeature.CODEC);
       Registry.register(registry, "simple_block", SimpleBlockFeature.CODEC);
       Registry.register(registry, "simple_random_selector", SimpleRandomSelectorFeature.CODEC);

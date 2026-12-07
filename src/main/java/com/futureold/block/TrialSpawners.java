@@ -477,6 +477,14 @@ public final class TrialSpawners {
     // ------------------------------------------------------------------ entities
 
     /**
+     * The 1.7.10 entity name (EntityList) of a vanilla mob by its 26.3 id (minecraft:silverfish -> Silverfish), as a
+     * mob spawner names it; null for one 1.7.10 has not.
+     */
+    public static String entityName(String id) {
+        return data().entities.get(id);
+    }
+
+    /**
      * The entity of a spawn data's entity tag, not yet in the world (EntityType.loadEntityRecursive without its
      * passengers): made by its id, its other keys put over its own saved tag (as 1.7.10's spawner does); null for an
      * id the game has not.

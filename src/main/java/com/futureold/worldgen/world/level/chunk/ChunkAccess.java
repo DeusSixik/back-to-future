@@ -32,6 +32,8 @@ public class ChunkAccess implements LevelHeightAccessor {
     private final BlockState[][] sections;
     private final Map<Heightmap.Types, Heightmap> heightmaps = new EnumMap<>(Heightmap.Types.class);
     private final java.util.List<BlockPos> postProcessing = new java.util.ArrayList<>();
+    /** The block entities generation wrote (a chest's loot table, a spawner's mob), by position (ProtoChunk's). */
+    private final Map<BlockPos, com.futureold.worldgen.world.level.block.entity.BlockEntity> blockEntities = new java.util.HashMap<>();
     /** ChunkStatus.heightmapsAfter of the chunk's persisted status: generation's until TERRAIN is done, then the final. */
     private java.util.EnumSet<Heightmap.Types> heightmapsAfter = WORLDGEN_HEIGHTMAPS;
 
@@ -115,6 +117,10 @@ public class ChunkAccess implements LevelHeightAccessor {
         int i = index(pos.getX(), y, pos.getZ());
         BlockState old = section[i] == null ? AIR : section[i];
         section[i] = state;
+        if (!blockEntities.isEmpty() && old.getBlock() != state.getBlock()) {
+            // ProtoChunk.setBlockState: another block, its entity goes
+            blockEntities.remove(pos);
+        }
         int x = pos.getX() & 15;
         int z = pos.getZ() & 15;
         // ProtoChunk.setBlockState: the heightmaps of the persisted status, made if missing
@@ -247,5 +253,20 @@ public class ChunkAccess implements LevelHeightAccessor {
 
     public java.util.List<BlockPos> postProcessing() {
         return postProcessing;
+    }
+
+    /** ProtoChunk.getBlockEntity: the entity generation made for the block at the position, or null. */
+    public com.futureold.worldgen.world.level.block.entity.@Nullable BlockEntity getBlockEntity(final BlockPos pos) {
+        return blockEntities.get(pos);
+    }
+
+    /** ProtoChunk.setBlockEntity. */
+    public void setBlockEntity(final com.futureold.worldgen.world.level.block.entity.BlockEntity blockEntity) {
+        blockEntities.put(blockEntity.getBlockPos(), blockEntity);
+    }
+
+    /** The block entities generation made, by position (the game makes their tile entities: platform/BlockEntities26). */
+    public Map<BlockPos, com.futureold.worldgen.world.level.block.entity.BlockEntity> blockEntities() {
+        return blockEntities;
     }
 }

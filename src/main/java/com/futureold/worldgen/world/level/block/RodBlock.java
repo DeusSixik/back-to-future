@@ -22,4 +22,14 @@ public abstract class RodBlock extends DirectionalBlock {
    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
       return SHAPES.get(state.getValue(FACING).getAxis());
    }
+
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+   }
 }

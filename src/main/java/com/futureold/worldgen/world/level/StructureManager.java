@@ -1,0 +1,83 @@
+package com.futureold.worldgen.world.level;
+
+import java.util.List;
+import java.util.function.Predicate;
+
+import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.SectionPos;
+import com.futureold.worldgen.world.level.levelgen.structure.Structure;
+import com.futureold.worldgen.world.level.levelgen.structure.StructurePiece;
+import com.futureold.worldgen.world.level.levelgen.structure.StructureStart;
+
+/**
+ * Shim of 26.3's {@code StructureManager}: the structure starts that reach a chunk (26.3's references of the chunk at
+ * STRUCTURE_REFERENCES) come from the platform (platform/Structures26: made again from the seed, not kept in chunks);
+ * the members over them are 26.3's.
+ */
+public class StructureManager {
+
+    /** The valid starts whose box meets the chunk (26.3: the starts of the chunk's references). */
+    @FunctionalInterface
+    public interface References {
+
+        List<StructureStart> startsReaching(int chunkX, int chunkZ);
+    }
+
+    private final References references;
+
+    public StructureManager(final References references) {
+        this.references = references;
+    }
+
+    public List<StructureStart> startsForStructure(final int sectionX, final int sectionZ, final Predicate<Structure> matcher) {
+        return this.references.startsReaching(sectionX, sectionZ).stream().filter(s -> matcher.test(s.getStructure())).toList();
+    }
+
+    public List<StructureStart> startsForStructure(final int sectionX, final int sectionZ, final Structure structure) {
+        return this.startsForStructure(sectionX, sectionZ, s -> s == structure);
+    }
+
+    public boolean shouldGenerateStructures() {
+        return true;
+    }
+
+    public StructureStart getStructureAt(final BlockPos blockPos, final Structure structure) {
+        int sectionX = SectionPos.blockToSectionCoord(blockPos.getX());
+        int sectionZ = SectionPos.blockToSectionCoord(blockPos.getZ());
+
+        for (StructureStart structureStart : this.startsForStructure(sectionX, sectionZ, structure)) {
+            if (structureStart.getBoundingBox().isInside(blockPos)) {
+                return structureStart;
+            }
+        }
+
+        return StructureStart.INVALID_START;
+    }
+
+    public StructureStart getStructureWithPieceAt(final int x, final int y, final int z, final Structure structure) {
+        int sectionX = SectionPos.blockToSectionCoord(x);
+        int sectionZ = SectionPos.blockToSectionCoord(z);
+
+        for (StructureStart structureStart : this.startsForStructure(sectionX, sectionZ, structure)) {
+            if (this.structureHasPieceAt(x, y, z, structureStart)) {
+                return structureStart;
+            }
+        }
+
+        return StructureStart.INVALID_START;
+    }
+
+    public boolean structureHasPieceAt(final BlockPos blockPos, final StructureStart structureStart) {
+        return this.structureHasPieceAt(blockPos.getX(), blockPos.getY(), blockPos.getZ(), structureStart);
+    }
+
+    public boolean structureHasPieceAt(final int x, final int y, final int z, final StructureStart structureStart) {
+        for (StructurePiece piece : structureStart.getPieces()) {
+            if (piece.getBoundingBox().isInside(x, y, z)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

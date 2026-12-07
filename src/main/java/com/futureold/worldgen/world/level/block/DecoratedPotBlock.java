@@ -68,4 +68,14 @@ public class DecoratedPotBlock extends BaseEntityBlock implements SimpleWaterlog
    protected boolean hasAnalogOutputSignal(final BlockState state) {
       return true;
    }
+
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(HORIZONTAL_FACING, rotation.rotate(state.getValue(HORIZONTAL_FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(HORIZONTAL_FACING)));
+   }
 }

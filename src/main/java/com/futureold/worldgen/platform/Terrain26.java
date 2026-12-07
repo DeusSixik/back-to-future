@@ -31,6 +31,7 @@ import com.futureold.worldgen.world.level.biome.Climate;
 import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
+import com.futureold.worldgen.world.level.StructureManager;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.dimension.DimensionType;
 import com.futureold.worldgen.world.level.levelgen.Aquifer;
@@ -73,6 +74,7 @@ public final class Terrain26 implements ChunkGenerator {
     private final Aquifer.FluidPicker globalFluidPicker;
     private final BiomeResolver uncachedBiomeResolver;
     private final Set<Holder<Biome>> possibleBiomes;
+    private final Structures26 structures;
     /**
      * Chunks' noise biomes, as 26.3's region keeps its chunks' (status BIOMES): made once, then read by the chunk and
      * its neighbours. A pure function of the position, so dropping them (when there are too many) only costs time.
@@ -90,6 +92,12 @@ public final class Terrain26 implements ChunkGenerator {
         this.featuresPerStep = com.google.common.base.Suppliers.memoize(
             () -> FeatureSorter.buildFeaturesPerStep(java.util.List.copyOf(this.biomeSource.possibleBiomes()), b -> this.getBiomeGenerationSettings(b).features(), true)
         );
+        this.structures = new Structures26(this);
+    }
+
+    /** The structures of the world (STRUCTURE_STARTS, STRUCTURE_REFERENCES, their part of FEATURES, locate). */
+    public Structures26 structures() {
+        return structures;
     }
 
     /** world_preset/normal.json: dimensions."minecraft:overworld".generator.biome_source. */
@@ -169,7 +177,7 @@ public final class Terrain26 implements ChunkGenerator {
         chunk.setBiomes(biomesOf(chunkX, chunkZ));
         ChunkPos pos = chunk.getPos();
         DensityVolume volume = new DensityVolume(16, noise.height(), 16, pos.getMinBlockX(), noise.minY(), pos.getMinBlockZ());
-        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, null, settings, globalFluidPicker, Blender.empty(), volume)) {
+        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, structures.beardifier(pos), settings, globalFluidPicker, Blender.empty(), volume)) {
             doFill(noiseChunk, chunk);
             MaterialRule materialRule = settings.materialRule().value();
             buildSurface(chunk, noiseChunk, materialRule);
@@ -425,7 +433,7 @@ public final class Terrain26 implements ChunkGenerator {
         }
     }
 
-    // ---- FEATURES: 26.3's ChunkGenerator.applyBiomeDecoration (without structures: not ported yet) ----
+    // ---- FEATURES: 26.3's ChunkGenerator.applyBiomeDecoration (structures: the ported ones, Structures26) ----
 
     private final com.google.common.base.Supplier<java.util.List<FeatureSorter.StepFeatureData>> featuresPerStep;
 
@@ -439,6 +447,7 @@ public final class Terrain26 implements ChunkGenerator {
     }
 
     public void applyBiomeDecoration(final WorldGenLevel level, final ChunkAccess chunk) {
+        StructureManager structureManager = structures.manager();
         ChunkPos centerPos = chunk.getPos();
         SectionPos sectionPos = SectionPos.of(centerPos, level.getMinSectionY());
         BlockPos origin = sectionPos.origin();
@@ -461,6 +470,10 @@ public final class Terrain26 implements ChunkGenerator {
         int generationSteps = Math.max(GenerationStep.Decoration.values().length, featureStepCount);
 
         for (int stepIndex = 0; stepIndex < generationSteps; stepIndex++) {
+            if (structureManager.shouldGenerateStructures()) {
+                structures.placeStep(level, chunk, structureManager, random, decorationSeed, stepIndex);
+            }
+
             if (stepIndex < featureStepCount) {
                 java.util.Set<Integer> possibleFeaturesThisStep = new java.util.HashSet<>();
 

@@ -625,6 +625,355 @@
   }
  },
  "loot": {
+  "minecraft:chests/stronghold_corridor": [
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:ender_pearl:0"
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:redstone:0",
+      "min": 4,
+      "max": 9
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:apple:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_pickaxe:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_sword:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_chestplate:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_helmet:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_leggings:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_boots:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:music_disc_otherside:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:book:0",
+      "levels": [
+       30,
+       30
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 9
+     },
+     {
+      "weight": 1,
+      "item": "futureold:eye_armor_trim_smithing_template:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/stronghold_crossing": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:redstone:0",
+      "min": 4,
+      "max": 9
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:coal:0",
+      "min": 3,
+      "max": 8
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:apple:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_pickaxe:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:book:0",
+      "levels": [
+       30,
+       30
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ],
+    "rolls_max": 4
+   }
+  ],
+  "minecraft:chests/stronghold_library": [
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 20,
+      "item": "minecraft:book:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 20,
+      "item": "minecraft:paper:0",
+      "min": 2,
+      "max": 7
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:map:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:compass:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:book:0",
+      "levels": [
+       30,
+       30
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ],
+    "rolls_max": 10
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:eye_armor_trim_smithing_template:0"
+     }
+    ]
+   }
+  ],
   "minecraft:spawners/trial_chamber/consumables": [
    {
     "rolls": 1,

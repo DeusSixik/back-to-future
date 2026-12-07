@@ -79,6 +79,12 @@ public final class Registries {
     public static final ResourceKey<Registry<HeightProviderType<?>>> HEIGHT_PROVIDER_TYPE = createRegistryKey("height_provider_type");
     public static final ResourceKey<Registry<MapCodec<? extends IntProvider>>> INT_PROVIDER_TYPE = createRegistryKey("int_provider_type");
     public static final ResourceKey<Registry<WorldCarver>> CARVER = createRegistryKey("worldgen/carver");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.pieces.StructurePieceType>> STRUCTURE_PIECE = createRegistryKey("worldgen/structure_piece");
+    public static final ResourceKey<Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.placement.StructurePlacement>>> STRUCTURE_PLACEMENT = createRegistryKey("worldgen/structure_placement");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureType<?>>> STRUCTURE_TYPE = createRegistryKey("worldgen/structure_type");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureSet>> STRUCTURE_SET = createRegistryKey("worldgen/structure_set");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.Structure>> STRUCTURE = createRegistryKey("worldgen/structure");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.storage.loot.LootTable>> LOOT_TABLE = createRegistryKey("loot_table");
 
     private Registries() {}
 

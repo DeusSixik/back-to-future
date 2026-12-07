@@ -35,6 +35,55 @@ public final class Locate26 {
         return ((ChunkProvider26) ((WorldServer) world).theChunkProviderServer.currentChunkProvider).decorations().terrain();
     }
 
+    /**
+     * The ported structures of 26.3 to the mod's commands and advancements (pre-init, with ExtendedHeight): /locate
+     * structure (command/StructureLocators: Structures26.findNearestMapStructure, the rings and the random spread at
+     * once) and a structure at a block (advancement/Structures: StructureManager.getStructureWithPieceAt).
+     */
+    public static void registerStructures() {
+        com.futureold.command.StructureLocators.register(new com.futureold.command.StructureLocators.Locator() {
+
+            @Override
+            public java.util.List<com.futureold.command.StructureLocators.Found> ring(World world, Set<String> wanted,
+                int chunkX, int chunkZ, int radius) {
+                Terrain26 terrain = terrain(world);
+                if (terrain == null || radius != 0) {
+                    return null;
+                }
+                Set<String> ids = new java.util.HashSet<>();
+                for (String w : wanted) {
+                    ids.add("minecraft:" + w);
+                }
+                Pair<BlockPos, String> found = terrain.structures().findNearestMapStructure(ids,
+                    new BlockPos((chunkX << 4) + 8, 0, (chunkZ << 4) + 8), com.futureold.command.StructureLocators.MAX_RADIUS);
+                return found == null ? null
+                    : java.util.List.of(new com.futureold.command.StructureLocators.Found(found.getFirst().getX(),
+                        found.getFirst().getZ(), strip(found.getSecond())));
+            }
+        });
+        for (String id : Structures26.PORTED_STRUCTURES) {
+            com.futureold.advancement.Structures.register(strip(id), (world, x, y, z) -> {
+                Terrain26 terrain = terrain(world);
+                if (terrain == null) {
+                    return false;
+                }
+                com.futureold.worldgen.world.level.levelgen.structure.Structure structure = terrain.structures().byName(id);
+                return structure != null
+                    && terrain.structures().manager().getStructureWithPieceAt(x, y, z, structure).isValid();
+            });
+        }
+    }
+
+    /**
+     * The eye of ender's structure (ChunkProvider26.func_147416_a, 1.7.10's "Stronghold"): EnderEyeItem's
+     * findNearestMapStructure of the tag eye_of_ender_located, 100 cells about the thrower; null if none.
+     */
+    public static BlockPos eyeOfEnder(Terrain26 terrain, int x, int y, int z) {
+        Pair<BlockPos, String> found = terrain.structures().findNearestMapStructure(Structures26.tag("eye_of_ender_located"),
+            new BlockPos(x, y, z), 100);
+        return found == null ? null : found.getFirst();
+    }
+
     /** Whether the world's generator is 26.3's. */
     public static boolean is26(World world) {
         return terrain(world) != null;
@@ -58,6 +107,11 @@ public final class Locate26 {
         }
         BlockPos p = found.getFirst();
         return new Object[] { p.getX(), p.getY(), p.getZ(), found.getSecond().getRegisteredName() };
+    }
+
+    /** The level's height for a search over the biome source (findClosestBiome3d). */
+    public static LevelReader height(Terrain26 terrain) {
+        return new Height(terrain);
     }
 
     private static String strip(String id) {

@@ -17,6 +17,7 @@ import java.util.stream.StreamSupport;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.world.level.block.Rotation;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
 import com.futureold.worldgen.world.phys.AABB;
 import com.futureold.worldgen.world.phys.Vec3;
@@ -186,6 +187,15 @@ public class BlockPos extends Vec3i {
       int yStep = axis == Direction.Axis.Y ? steps : 0;
       int zStep = axis == Direction.Axis.Z ? steps : 0;
       return new BlockPos(this.getX() + xStep, this.getY() + yStep, this.getZ() + zStep);
+   }
+
+   public BlockPos rotate(final Rotation rotation) {
+      return switch (rotation) {
+         case CLOCKWISE_90 -> new BlockPos(-this.getZ(), this.getY(), this.getX());
+         case CLOCKWISE_180 -> new BlockPos(-this.getX(), this.getY(), -this.getZ());
+         case COUNTERCLOCKWISE_90 -> new BlockPos(this.getZ(), this.getY(), -this.getX());
+         case NONE -> this;
+      };
    }
 
    public BlockPos cross(final Vec3i upVector) {
@@ -606,6 +616,11 @@ public class BlockPos extends Vec3i {
       @Override
       public BlockPos relative(final Direction.Axis axis, final int steps) {
          return super.relative(axis, steps).immutable();
+      }
+
+      @Override
+      public BlockPos rotate(final Rotation rotation) {
+         return super.rotate(rotation).immutable();
       }
 
       public BlockPos.MutableBlockPos set(final int x, final int y, final int z) {

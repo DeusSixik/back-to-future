@@ -200,7 +200,34 @@ public final class LegacyStates {
                     new Row(registry, variant.get("meta").getAsInt(), new HashMap<>()));
             }
         }
+        dropUnkept(rows);
         return rows;
+    }
+
+    /**
+     * A property that every row of a block (of one half, for a two-block one) has with the same value is not kept in
+     * 1.7.10's meta: the table only fills it in (1.12's upper door half is facing=east, open=false whatever the lower
+     * one, which keeps them; the lower one is hinge=right, powered=false, which the upper keeps). It is not compared:
+     * a state with another value is the same block, not air (a door's upper half facing north was air, and its lower
+     * half, alone, invisible, broke into an item at the first signal).
+     */
+    private static void dropUnkept(Map<String, List<Row>> rows) {
+        for (List<Row> block : rows.values()) {
+            Map<String, List<Row>> byHalf = new HashMap<>();
+            for (Row r : block) {
+                byHalf.computeIfAbsent(String.valueOf(r.properties.get("half")), k -> new ArrayList<>()).add(r);
+            }
+            for (List<Row> group : byHalf.values()) {
+                Set<String> constant = new HashSet<>(group.get(0).properties.keySet());
+                constant.remove("half");
+                for (Row r : group) {
+                    constant.removeIf(k -> !group.get(0).properties.get(k).equals(r.properties.get(k)));
+                }
+                for (Row r : group) {
+                    r.properties.keySet().removeAll(constant);
+                }
+            }
+        }
     }
 
     private static void add(Map<String, List<Row>> rows, String id, Row row) {

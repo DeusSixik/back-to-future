@@ -22,6 +22,16 @@ public class JigsawBlock extends Block implements GameMasterBlock {
       builder.add(ORIENTATION);
    }
 
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(ORIENTATION, rotation.rotation().rotate(state.getValue(ORIENTATION)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.setValue(ORIENTATION, mirror.rotation().rotate(state.getValue(ORIENTATION)));
+   }
+
    public static Direction getFrontFacing(final BlockState state) {
       return state.getValue(ORIENTATION).front();
    }

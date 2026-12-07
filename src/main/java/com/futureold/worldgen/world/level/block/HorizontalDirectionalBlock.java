@@ -3,6 +3,7 @@ package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
+import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.properties.BlockStateProperties;
 import com.futureold.worldgen.world.level.block.state.properties.EnumProperty;
 
@@ -11,5 +12,15 @@ public abstract class HorizontalDirectionalBlock extends Block {
 
    protected HorizontalDirectionalBlock(final BlockBehaviour.Properties properties) {
       super(properties);
+   }
+
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
    }
 }

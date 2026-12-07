@@ -91,6 +91,13 @@ public final class BuiltInRegistries {
     public static final Registry<FeatureSizeType<?>> FEATURE_SIZE_TYPE = registerSimple(
         Registries.FEATURE_SIZE_TYPE, var0 -> FeatureSizeType.TWO_LAYERS_FEATURE_SIZE
     );
+    public static final Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.placement.StructurePlacement>> STRUCTURE_PLACEMENT = registerSimple(
+        Registries.STRUCTURE_PLACEMENT, com.futureold.worldgen.world.level.levelgen.structure.placement.StructurePlacements::bootstrap
+    );
+    // 26.3's default is JIGSAW (not ported yet)
+    public static final Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureType<?>> STRUCTURE_TYPE = registerSimple(
+        Registries.STRUCTURE_TYPE, var0 -> com.futureold.worldgen.world.level.levelgen.structure.StructureType.STRONGHOLD
+    );
 
     static {
         // as 26.3's Bootstrap: the registries are filled once all of them exist (their entries' classes name them)

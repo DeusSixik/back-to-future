@@ -2,6 +2,7 @@ package com.futureold.client;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
@@ -67,17 +68,17 @@ public final class DarknessClient {
         GL11.glFogf(GL11.GL_FOG_END, distance);
     }
 
-    @SubscribeEvent
-    public void onFogColor(EntityViewRenderEvent.FogColors event) {
-        if (!(event.entity instanceof EntityLivingBase) || event.block.getMaterial() == Material.lava) {
-            return;
+    /**
+     * What the fog color is multiplied by (1 for none): (1 - blend)², except in lava (EntityRenderer.updateFogColor's
+     * end, MixinEntityRendererLightmap: after every other change of the color).
+     */
+    public static float fogScale(float partial) {
+        Minecraft mc = Minecraft.getMinecraft();
+        float darkness = blend(partial);
+        if (darkness <= 0.0F || mc.theWorld == null || !(mc.renderViewEntity instanceof EntityLivingBase)
+            || ActiveRenderInfo.getBlockAtEntityViewpoint(mc.theWorld, mc.renderViewEntity, partial).getMaterial() == Material.lava) {
+            return 1.0F;
         }
-        float darkness = blend((float) event.renderPartialTicks);
-        if (darkness > 0.0F) {
-            float b = (1.0F - darkness) * (1.0F - darkness);
-            event.red *= b;
-            event.green *= b;
-            event.blue *= b;
-        }
+        return (1.0F - darkness) * (1.0F - darkness);
     }
 }

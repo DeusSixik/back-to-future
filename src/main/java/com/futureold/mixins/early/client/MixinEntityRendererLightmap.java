@@ -21,6 +21,10 @@ import com.futureold.client.DarknessClient;
  * blends in, the lightmap is vanilla's with its colors made darker by the pulsing scale before the gamma, and the gamma
  * lowered by the blend. Conduit power with no night vision brightens it as night vision would by the eyes' getting
  * used to the water (getWaterVision: client/WaterView). Without either vanilla's lightmap is left alone.
+ * <p>
+ * And the fog color darker by the darkness's blend (FogRenderer.computeFogColor: (1 - blend)²), last, after every
+ * change of it — ExtendedHeight's sky tint changes it at glClearColor, after Forge's FogColors: the frame's background
+ * (where the sky dome is past the far plane) stayed the sky's blue — and the background cleared again with it.
  */
 @Mixin(EntityRenderer.class)
 public abstract class MixinEntityRendererLightmap {
@@ -42,6 +46,23 @@ public abstract class MixinEntityRendererLightmap {
     private boolean lightmapUpdateNeeded;
     @Shadow
     float torchFlickerX;
+    @Shadow
+    private float fogColorRed;
+    @Shadow
+    private float fogColorGreen;
+    @Shadow
+    private float fogColorBlue;
+
+    @Inject(method = "updateFogColor", at = @At("RETURN"))
+    private void futureold$darknessFog(float partial, CallbackInfo ci) {
+        float b = DarknessClient.fogScale(partial);
+        if (b < 1.0F) {
+            this.fogColorRed *= b;
+            this.fogColorGreen *= b;
+            this.fogColorBlue *= b;
+            org.lwjgl.opengl.GL11.glClearColor(this.fogColorRed, this.fogColorGreen, this.fogColorBlue, 0.0F);
+        }
+    }
 
     @Shadow
     private float getNightVisionBrightness(EntityPlayer player, float partial) {

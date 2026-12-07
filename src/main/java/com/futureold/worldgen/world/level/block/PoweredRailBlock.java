@@ -25,6 +25,20 @@ public class PoweredRailBlock extends BaseRailBlock {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      RailShape currentShape = state.getValue(SHAPE);
+      RailShape newShape = this.rotate(currentShape, rotation);
+      return state.setValue(SHAPE, newShape);
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      RailShape currentShape = state.getValue(SHAPE);
+      RailShape newShape = this.mirror(currentShape, mirror);
+      return state.setValue(SHAPE, newShape);
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(SHAPE, POWERED, WATERLOGGED);
    }

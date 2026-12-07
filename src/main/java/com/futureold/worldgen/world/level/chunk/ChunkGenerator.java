@@ -20,4 +20,23 @@ public interface ChunkGenerator {
     default BiomeGenerationSettings getBiomeGenerationSettings(final Holder<Biome> biome) {
         return biome.value().getGenerationSettings();
     }
+
+    /**
+     * 26.3's (NoiseBasedChunkGenerator's): the height of the first block of the column the heightmap's predicate stops
+     * at, from the noise alone. Not ported yet: the structures that stand on the surface need it (the stronghold does not).
+     */
+    default int getBaseHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
+        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
+        throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseHeight is not ported yet");
+    }
+
+    default int getFirstFreeHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
+        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
+        return this.getBaseHeight(x, z, type, heightAccessor, randomState);
+    }
+
+    default int getFirstOccupiedHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
+        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
+        return this.getBaseHeight(x, z, type, heightAccessor, randomState) - 1;
+    }
 }

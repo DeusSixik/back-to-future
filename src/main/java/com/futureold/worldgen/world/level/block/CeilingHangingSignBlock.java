@@ -73,6 +73,16 @@ public class CeilingHangingSignBlock extends SignBlock implements HangingSignBlo
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(ROTATION, rotation.rotate(state.getValue(ROTATION), 16));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.setValue(ROTATION, mirror.mirror(state.getValue(ROTATION), 16));
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(ROTATION, ATTACHED, WATERLOGGED);
    }

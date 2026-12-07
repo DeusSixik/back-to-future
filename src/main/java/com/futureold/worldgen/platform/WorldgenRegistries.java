@@ -43,6 +43,10 @@ public final class WorldgenRegistries {
             () -> Registry.data(Registries.PLACED_FEATURE, com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature.DIRECT_CODEC));
         FACTORIES.put(Registries.BLOCK_STATE_PROVIDER, () -> Registry.data(Registries.BLOCK_STATE_PROVIDER,
             com.futureold.worldgen.world.level.levelgen.feature.stateproviders.BlockStateProvider.DIRECT_CODEC));
+        // structures: an entry is read when asked (one of a structure type not ported yet fails to decode)
+        FACTORIES.put(Registries.STRUCTURE, () -> Registry.data(Registries.STRUCTURE, com.futureold.worldgen.world.level.levelgen.structure.Structure.DIRECT_CODEC));
+        FACTORIES.put(Registries.STRUCTURE_SET,
+            () -> Registry.data(Registries.STRUCTURE_SET, com.futureold.worldgen.world.level.levelgen.structure.StructureSet.DIRECT_CODEC));
         // built in
         FACTORIES.put(Registries.BLOCK, () -> BuiltInRegistries.BLOCK);
         FACTORIES.put(Registries.FLUID, () -> BuiltInRegistries.FLUID);

@@ -53,6 +53,16 @@ public class ChiseledBookShelfBlock extends BaseEntityBlock implements Selectabl
    }
 
    @Override
+   public BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   public BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
+   }
+
+   @Override
    protected boolean hasAnalogOutputSignal(final BlockState state) {
       return true;
    }

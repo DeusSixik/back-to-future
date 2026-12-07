@@ -31,6 +31,11 @@ public final class Products {
 
     public static final class P1<F, T1> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
         public <T2, T3, T4, T5, T6, T7> P7<F, T1, T2, T3, T4, T5, T6, T7> and(P6<F, T2, T3, T4, T5, T6, T7> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 7);
             System.arraycopy(more.fields, 0, all, 1, 6);
@@ -91,6 +96,16 @@ public final class Products {
     }
 
     public static final class P2<F, T1, T2> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
 
         public <T3, T4, T5, T6, T7, T8> P8<F, T1, T2, T3, T4, T5, T6, T7, T8> and(P6<F, T3, T4, T5, T6, T7, T8> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 8);
@@ -153,6 +168,21 @@ public final class Products {
 
     public static final class P3<F, T1, T2, T3> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
         public <T4, T5, T6, T7, T8, T9> P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> and(P6<F, T4, T5, T6, T7, T8, T9> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 9);
             System.arraycopy(more.fields, 0, all, 3, 6);
@@ -213,6 +243,26 @@ public final class Products {
     }
 
     public static final class P4<F, T1, T2, T3, T4> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
 
         public <T5, T6, T7, T8, T9, T10> P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> and(P6<F, T5, T6, T7, T8, T9, T10> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 10);
@@ -275,6 +325,31 @@ public final class Products {
 
     public static final class P5<F, T1, T2, T3, T4, T5> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
         public <T6, T7, T8, T9, T10, T11> P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> and(P6<F, T6, T7, T8, T9, T10, T11> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 11);
             System.arraycopy(more.fields, 0, all, 5, 6);
@@ -335,6 +410,36 @@ public final class Products {
     }
 
     public static final class P6<F, T1, T2, T3, T4, T5, T6> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
 
         public <T7, T8, T9, T10, T11, T12> P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> and(P6<F, T7, T8, T9, T10, T11, T12> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 12);
@@ -397,6 +502,41 @@ public final class Products {
 
     public static final class P7<F, T1, T2, T3, T4, T5, T6, T7> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
         public <T8, T9, T10, T11, T12, T13> P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> and(P6<F, T8, T9, T10, T11, T12, T13> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 13);
             System.arraycopy(more.fields, 0, all, 7, 6);
@@ -457,6 +597,46 @@ public final class Products {
     }
 
     public static final class P8<F, T1, T2, T3, T4, T5, T6, T7, T8> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
 
         public <T9, T10, T11, T12, T13, T14> P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> and(P6<F, T9, T10, T11, T12, T13, T14> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 14);
@@ -519,6 +699,51 @@ public final class Products {
 
     public static final class P9<F, T1, T2, T3, T4, T5, T6, T7, T8, T9> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
         public <T10, T11, T12, T13, T14, T15> P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> and(P6<F, T10, T11, T12, T13, T14, T15> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 15);
             System.arraycopy(more.fields, 0, all, 9, 6);
@@ -579,6 +804,56 @@ public final class Products {
     }
 
     public static final class P10<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
 
         public <T11, T12, T13, T14, T15, T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(P6<F, T11, T12, T13, T14, T15, T16> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 16);
@@ -641,6 +916,61 @@ public final class Products {
 
     public static final class P11<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
         public <T12, T13, T14, T15, T16> P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> and(P5<F, T12, T13, T14, T15, T16> more) {
             RecordCodecBuilder<?, ?>[] all = java.util.Arrays.copyOf(fields, 16);
             System.arraycopy(more.fields, 0, all, 11, 5);
@@ -696,6 +1026,66 @@ public final class Products {
 
     public static final class P12<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
+        /** DataFixerUpper's: the field 12. */
+        public RecordCodecBuilder<?, T12> t12() {
+            return (RecordCodecBuilder<?, T12>) fields[11];
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P12(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10, RecordCodecBuilder<?, T11> t11, RecordCodecBuilder<?, T12> t12) {
@@ -745,6 +1135,71 @@ public final class Products {
 
     public static final class P13<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
+        /** DataFixerUpper's: the field 12. */
+        public RecordCodecBuilder<?, T12> t12() {
+            return (RecordCodecBuilder<?, T12>) fields[11];
+        }
+
+        /** DataFixerUpper's: the field 13. */
+        public RecordCodecBuilder<?, T13> t13() {
+            return (RecordCodecBuilder<?, T13>) fields[12];
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P13(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10, RecordCodecBuilder<?, T11> t11, RecordCodecBuilder<?, T12> t12, RecordCodecBuilder<?, T13> t13) {
@@ -788,6 +1243,76 @@ public final class Products {
 
     public static final class P14<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
+        /** DataFixerUpper's: the field 12. */
+        public RecordCodecBuilder<?, T12> t12() {
+            return (RecordCodecBuilder<?, T12>) fields[11];
+        }
+
+        /** DataFixerUpper's: the field 13. */
+        public RecordCodecBuilder<?, T13> t13() {
+            return (RecordCodecBuilder<?, T13>) fields[12];
+        }
+
+        /** DataFixerUpper's: the field 14. */
+        public RecordCodecBuilder<?, T14> t14() {
+            return (RecordCodecBuilder<?, T14>) fields[13];
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P14(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10, RecordCodecBuilder<?, T11> t11, RecordCodecBuilder<?, T12> t12, RecordCodecBuilder<?, T13> t13, RecordCodecBuilder<?, T14> t14) {
@@ -825,6 +1350,81 @@ public final class Products {
 
     public static final class P15<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> {
 
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
+        /** DataFixerUpper's: the field 12. */
+        public RecordCodecBuilder<?, T12> t12() {
+            return (RecordCodecBuilder<?, T12>) fields[11];
+        }
+
+        /** DataFixerUpper's: the field 13. */
+        public RecordCodecBuilder<?, T13> t13() {
+            return (RecordCodecBuilder<?, T13>) fields[12];
+        }
+
+        /** DataFixerUpper's: the field 14. */
+        public RecordCodecBuilder<?, T14> t14() {
+            return (RecordCodecBuilder<?, T14>) fields[13];
+        }
+
+        /** DataFixerUpper's: the field 15. */
+        public RecordCodecBuilder<?, T15> t15() {
+            return (RecordCodecBuilder<?, T15>) fields[14];
+        }
+
         final RecordCodecBuilder<?, ?>[] fields;
 
         public P15(RecordCodecBuilder<?, T1> t1, RecordCodecBuilder<?, T2> t2, RecordCodecBuilder<?, T3> t3, RecordCodecBuilder<?, T4> t4, RecordCodecBuilder<?, T5> t5, RecordCodecBuilder<?, T6> t6, RecordCodecBuilder<?, T7> t7, RecordCodecBuilder<?, T8> t8, RecordCodecBuilder<?, T9> t9, RecordCodecBuilder<?, T10> t10, RecordCodecBuilder<?, T11> t11, RecordCodecBuilder<?, T12> t12, RecordCodecBuilder<?, T13> t13, RecordCodecBuilder<?, T14> t14, RecordCodecBuilder<?, T15> t15) {
@@ -855,6 +1455,86 @@ public final class Products {
     }
 
     public static final class P16<F, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> {
+
+        /** DataFixerUpper's: the field 1. */
+        public RecordCodecBuilder<?, T1> t1() {
+            return (RecordCodecBuilder<?, T1>) fields[0];
+        }
+
+        /** DataFixerUpper's: the field 2. */
+        public RecordCodecBuilder<?, T2> t2() {
+            return (RecordCodecBuilder<?, T2>) fields[1];
+        }
+
+        /** DataFixerUpper's: the field 3. */
+        public RecordCodecBuilder<?, T3> t3() {
+            return (RecordCodecBuilder<?, T3>) fields[2];
+        }
+
+        /** DataFixerUpper's: the field 4. */
+        public RecordCodecBuilder<?, T4> t4() {
+            return (RecordCodecBuilder<?, T4>) fields[3];
+        }
+
+        /** DataFixerUpper's: the field 5. */
+        public RecordCodecBuilder<?, T5> t5() {
+            return (RecordCodecBuilder<?, T5>) fields[4];
+        }
+
+        /** DataFixerUpper's: the field 6. */
+        public RecordCodecBuilder<?, T6> t6() {
+            return (RecordCodecBuilder<?, T6>) fields[5];
+        }
+
+        /** DataFixerUpper's: the field 7. */
+        public RecordCodecBuilder<?, T7> t7() {
+            return (RecordCodecBuilder<?, T7>) fields[6];
+        }
+
+        /** DataFixerUpper's: the field 8. */
+        public RecordCodecBuilder<?, T8> t8() {
+            return (RecordCodecBuilder<?, T8>) fields[7];
+        }
+
+        /** DataFixerUpper's: the field 9. */
+        public RecordCodecBuilder<?, T9> t9() {
+            return (RecordCodecBuilder<?, T9>) fields[8];
+        }
+
+        /** DataFixerUpper's: the field 10. */
+        public RecordCodecBuilder<?, T10> t10() {
+            return (RecordCodecBuilder<?, T10>) fields[9];
+        }
+
+        /** DataFixerUpper's: the field 11. */
+        public RecordCodecBuilder<?, T11> t11() {
+            return (RecordCodecBuilder<?, T11>) fields[10];
+        }
+
+        /** DataFixerUpper's: the field 12. */
+        public RecordCodecBuilder<?, T12> t12() {
+            return (RecordCodecBuilder<?, T12>) fields[11];
+        }
+
+        /** DataFixerUpper's: the field 13. */
+        public RecordCodecBuilder<?, T13> t13() {
+            return (RecordCodecBuilder<?, T13>) fields[12];
+        }
+
+        /** DataFixerUpper's: the field 14. */
+        public RecordCodecBuilder<?, T14> t14() {
+            return (RecordCodecBuilder<?, T14>) fields[13];
+        }
+
+        /** DataFixerUpper's: the field 15. */
+        public RecordCodecBuilder<?, T15> t15() {
+            return (RecordCodecBuilder<?, T15>) fields[14];
+        }
+
+        /** DataFixerUpper's: the field 16. */
+        public RecordCodecBuilder<?, T16> t16() {
+            return (RecordCodecBuilder<?, T16>) fields[15];
+        }
 
         final RecordCodecBuilder<?, ?>[] fields;
 

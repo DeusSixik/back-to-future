@@ -75,6 +75,7 @@ public class CampfireBlock extends BaseEntityBlock implements SimpleWaterloggedB
          boolean isLit = state.getValue(LIT);
          if (isLit) {
             if (!level.isClientSide()) {
+               /* futureold: no sounds in generation */
             }
          }
 
@@ -93,6 +94,16 @@ public class CampfireBlock extends BaseEntityBlock implements SimpleWaterloggedB
    @Override
    protected FluidState getFluidState(final BlockState state) {
       return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+   }
+
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.rotate(mirror.getRotation(state.getValue(FACING)));
    }
 
    @Override

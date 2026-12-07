@@ -189,6 +189,20 @@ public class MultifaceBlock extends Block implements SimpleWaterloggedBlock {
       return newState.setValue(getFaceProperty(placementDirection), true);
    }
 
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return !this.canRotate ? state : this.mapDirections(state, rotation::rotate);
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      if (mirror == Mirror.FRONT_BACK && !this.canMirrorX) {
+         return state;
+      } else {
+         return mirror == Mirror.LEFT_RIGHT && !this.canMirrorZ ? state : this.mapDirections(state, mirror::mirror);
+      }
+   }
+
    private BlockState mapDirections(final BlockState state, final Function<Direction, Direction> mapping) {
       BlockState newState = state;
 

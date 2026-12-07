@@ -141,6 +141,52 @@ public class StairBlock extends Block implements SimpleWaterloggedBlock {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      Direction direction = state.getValue(FACING);
+      StairsShape shape = state.getValue(SHAPE);
+      switch (mirror) {
+         case LEFT_RIGHT:
+            if (direction.getAxis() == Direction.Axis.Z) {
+               switch (shape) {
+                  case OUTER_LEFT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.OUTER_RIGHT);
+                  case INNER_RIGHT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.INNER_LEFT);
+                  case INNER_LEFT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.INNER_RIGHT);
+                  case OUTER_RIGHT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.OUTER_LEFT);
+                  default:
+                     return state.rotate(Rotation.CLOCKWISE_180);
+               }
+            }
+            break;
+         case FRONT_BACK:
+            if (direction.getAxis() == Direction.Axis.X) {
+               switch (shape) {
+                  case STRAIGHT:
+                     return state.rotate(Rotation.CLOCKWISE_180);
+                  case OUTER_LEFT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.OUTER_RIGHT);
+                  case INNER_RIGHT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.INNER_RIGHT);
+                  case INNER_LEFT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.INNER_LEFT);
+                  case OUTER_RIGHT:
+                     return state.rotate(Rotation.CLOCKWISE_180).setValue(SHAPE, StairsShape.OUTER_LEFT);
+               }
+            }
+      }
+
+      return super.mirror(state, mirror);
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(FACING, HALF, SHAPE, WATERLOGGED);
    }

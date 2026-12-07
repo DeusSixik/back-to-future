@@ -82,4 +82,35 @@ public abstract class CrossCollisionBlock extends Block implements SimpleWaterlo
    protected FluidState getFluidState(final BlockState state) {
       return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
    }
+
+   @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return switch (rotation) {
+         case CLOCKWISE_180 -> (BlockState)state.setValue(NORTH, state.getValue(SOUTH))
+            .setValue(EAST, state.getValue(WEST))
+            .setValue(SOUTH, state.getValue(NORTH))
+            .setValue(WEST, state.getValue(EAST));
+         case COUNTERCLOCKWISE_90 -> (BlockState)state.setValue(NORTH, state.getValue(EAST))
+            .setValue(EAST, state.getValue(SOUTH))
+            .setValue(SOUTH, state.getValue(WEST))
+            .setValue(WEST, state.getValue(NORTH));
+         case CLOCKWISE_90 -> (BlockState)state.setValue(NORTH, state.getValue(WEST))
+            .setValue(EAST, state.getValue(NORTH))
+            .setValue(SOUTH, state.getValue(EAST))
+            .setValue(WEST, state.getValue(SOUTH));
+         default -> state;
+      };
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      switch (mirror) {
+         case LEFT_RIGHT:
+            return state.setValue(NORTH, state.getValue(SOUTH)).setValue(SOUTH, state.getValue(NORTH));
+         case FRONT_BACK:
+            return state.setValue(EAST, state.getValue(WEST)).setValue(WEST, state.getValue(EAST));
+         default:
+            return super.mirror(state, mirror);
+      }
+   }
 }

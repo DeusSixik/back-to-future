@@ -13,6 +13,11 @@ public class InfestedRotatedPillarBlock extends InfestedBlock {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return RotatedPillarBlock.rotatePillar(state, rotation);
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       builder.add(RotatedPillarBlock.AXIS);
    }

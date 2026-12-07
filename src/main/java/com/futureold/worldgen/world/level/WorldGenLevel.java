@@ -7,7 +7,7 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 
 /** Shim of 26.3's {@code WorldGenLevel}: the region features are placed in, and the level's generator behind it. */
-public interface WorldGenLevel extends LevelAccessor {
+public interface WorldGenLevel extends ServerLevelAccessor {
 
     long getSeed();
 

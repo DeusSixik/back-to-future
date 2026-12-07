@@ -78,6 +78,7 @@ public class DriedGhastBlock extends HorizontalDirectionalBlock implements Simpl
          if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.WATERLOGGED, true));
             level.scheduleTick(pos, fluidState.getType(), fluidState.getType().getTickDelay(level));
+            /* futureold: no sounds in generation */
          }
 
          return true;

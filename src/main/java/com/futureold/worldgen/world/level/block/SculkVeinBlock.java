@@ -5,6 +5,8 @@ import java.util.Collection;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.tags.BlockTags;
+import com.futureold.worldgen.tags.TagKey;
+import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.LevelAccessor;
@@ -12,6 +14,7 @@ import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.properties.BooleanProperty;
 import com.futureold.worldgen.world.level.material.FluidState;
+import com.futureold.worldgen.world.level.material.Fluids;
 
 public class SculkVeinBlock extends MultifaceSpreadeableBlock implements SculkBehaviour {
    private final MultifaceSpreader veinSpreader = new MultifaceSpreader(new SculkVeinBlock.SculkVeinSpreaderConfig(MultifaceSpreader.DEFAULT_SPREAD_ORDER));
@@ -75,6 +78,56 @@ public class SculkVeinBlock extends MultifaceSpreadeableBlock implements SculkBe
       }
    }
 
+   @Override
+   public int attemptUseCharge(
+      final SculkSpreader.ChargeCursor cursor,
+      final LevelAccessor level,
+      final BlockPos originPos,
+      final RandomSource random,
+      final SculkSpreader spreader,
+      final boolean spreadVeins
+   ) {
+      if (spreadVeins && this.attemptPlaceSculk(spreader, level, cursor.getPos(), random)) {
+         return cursor.getCharge() - 1;
+      } else {
+         return random.nextInt(spreader.chargeDecayRate()) == 0 ? Mth.floor(cursor.getCharge() * 0.5F) : cursor.getCharge();
+      }
+   }
+
+   private boolean attemptPlaceSculk(final SculkSpreader spreader, final LevelAccessor level, final BlockPos pos, final RandomSource random) {
+      BlockState state = level.getBlockState(pos);
+      TagKey<Block> replaceTag = spreader.replaceableBlocks();
+
+      for (Direction support : Direction.allShuffled(random)) {
+         if (hasFace(state, support)) {
+            BlockPos supportPos = pos.relative(support);
+            BlockState supportState = level.getBlockState(supportPos);
+            if (supportState.is(replaceTag)) {
+               BlockState defaultSculk = Blocks.SCULK.defaultBlockState();
+               level.setBlockAndUpdate(supportPos, defaultSculk);
+               Block.pushEntitiesUp(supportState, defaultSculk, level, supportPos);
+               /* futureold: no sounds in generation */
+               this.veinSpreader.spreadAll(defaultSculk, level, supportPos, spreader.isWorldGeneration());
+               Direction skip = support.getOpposite();
+
+               for (Direction veinBlocks : DIRECTIONS) {
+                  if (veinBlocks != skip) {
+                     BlockPos veinPos = supportPos.relative(veinBlocks);
+                     BlockState possibleVeinBlock = level.getBlockState(veinPos);
+                     if (possibleVeinBlock.is(this)) {
+                        this.onDischarged(level, possibleVeinBlock, veinPos, random);
+                     }
+                  }
+               }
+
+               return true;
+            }
+         }
+      }
+
+      return false;
+   }
+
    public static boolean hasSubstrateAccess(final LevelAccessor level, final BlockState state, final BlockPos pos) {
       if (!state.is(Blocks.SCULK_VEIN)) {
          return false;
@@ -101,7 +154,24 @@ public class SculkVeinBlock extends MultifaceSpreadeableBlock implements SculkBe
       public boolean stateCanBeReplaced(
          final BlockGetter level, final BlockPos sourcePos, final BlockPos placementPos, final Direction placementDirection, final BlockState existingState
       ) {
-         BlockState againstState = level.getBlockState(placementPos.relative(placementDirection));{
+         BlockState againstState = level.getBlockState(placementPos.relative(placementDirection));
+         if (!againstState.is(Blocks.SCULK) && !againstState.is(Blocks.SCULK_CATALYST) /* futureold: no moving piston in generation */) {
+            if (sourcePos.distManhattan(placementPos) == 2) {
+               BlockPos neighourPos = sourcePos.relative(placementDirection.getOpposite());
+               if (level.getBlockState(neighourPos).isFaceSturdy(level, neighourPos, placementDirection)) {
+                  return false;
+               }
+            }
+
+            FluidState fluidState = existingState.getFluidState();
+            if (!fluidState.isEmpty() && !fluidState.is(Fluids.WATER)) {
+               return false;
+            } else {
+               return existingState.is(BlockTags.FIRE)
+                  ? false
+                  : existingState.canBeReplaced() || super.stateCanBeReplaced(level, sourcePos, placementPos, placementDirection, existingState);
+            }
+         } else {
             return false;
          }
       }

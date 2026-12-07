@@ -241,6 +241,7 @@ public class FutureOld {
             // the world type with 26.3's generator: its height needs ExtendedHeight
             com.futureold.worldgen.platform.WorldType26.register();
             com.futureold.worldgen.platform.LegacyBiome.register();
+            com.futureold.worldgen.platform.Locate26.registerStructures();
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());

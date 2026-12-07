@@ -40,6 +40,16 @@ public class SkullBlock extends AbstractSkullBlock {
    }
 
    @Override
+   protected BlockState rotate(final BlockState state, final Rotation rotation) {
+      return state.setValue(ROTATION, rotation.rotate(state.getValue(ROTATION), ROTATIONS));
+   }
+
+   @Override
+   protected BlockState mirror(final BlockState state, final Mirror mirror) {
+      return state.setValue(ROTATION, mirror.mirror(state.getValue(ROTATION), ROTATIONS));
+   }
+
+   @Override
    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
       super.createBlockStateDefinition(builder);
       builder.add(ROTATION);
