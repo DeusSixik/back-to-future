@@ -248,9 +248,13 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return true;
     }
 
-    /** The water of the 26.3 blocks that hold it (server thread, the chunk not in the world yet). */
+    /**
+     * The water of the 26.3 blocks that hold it (server thread, the chunk not in the world yet); the column's chunk is
+     * done for the decorations ({@link Decorations26#placed}).
+     */
     @Override
     public void onChunkAssembled(World world, Chunk chunk) {
+        decorations.placed(chunk.xPosition, chunk.zPosition);
         Map<Integer, int[]> sections = waterlogged.remove(key(chunk.xPosition, chunk.zPosition));
         if (sections == null) {
             return;
