@@ -625,6 +625,1066 @@
   }
  },
  "loot": {
+  "minecraft:barrels/abandoned_camp_barrel": [
+   {
+    "rolls": 4,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:arrow:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bone:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bowl:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:coal:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:web:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:glass_bottle:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:material:28",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:string:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:wheat:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "futureold:candle_7:1",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:white_cushion:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "futureold:straw_bed:0",
+      "min": 2,
+      "max": 4
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:wooden_axe:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:fishing_rod:0",
+      "min": 1,
+      "max": 1
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/abandoned_camp_common_chest": [
+   {
+    "rolls": 4,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:arrow:0",
+      "min": 4,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:map:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bone:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:web:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:compass:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:map:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:gunpowder:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:fishing_rod:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:flint_and_steel:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:glass_bottle:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:lead:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:material:28",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:saddle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:candle_7:1",
+      "min": 1,
+      "max": 3
+     }
+    ],
+    "rolls_max": 6
+   },
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:bow:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bucket:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_axe:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_boots:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_chestplate:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_leggings:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_spear:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_sword:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:spyglass:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:shears:0",
+      "min": 1,
+      "max": 1
+     }
+    ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/abandoned_camp_secret_chest": [
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "healing"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "leaping"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "night_vision"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 1,
+      "container": "potion",
+      "potion": "swiftness"
+     }
+    ]
+   },
+   {
+    "rolls": 4,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:map:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:material:3",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "rolls_max": 6
+   },
+   {
+    "rolls": 0,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:iron_axe:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_boots:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_leggings:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 1,
+      "item": "futureold:iron_spear:0",
+      "min": 1,
+      "max": 1
+     }
+    ],
+    "rolls_max": 1
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": "futureold:buried_trial_chambers_map:0",
+      "explore": {
+       "destination": [
+        "trial_chambers"
+       ],
+       "decoration": "trial_chambers",
+       "zoom": 2,
+       "search_radius": 50,
+       "skip_existing_chunks": true
+      },
+      "require_map": true
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": "futureold:jungle_pyramid_map:0",
+      "explore": {
+       "destination": [
+        "jungle_pyramid"
+       ],
+       "decoration": "jungle_temple",
+       "zoom": 2,
+       "search_radius": 50,
+       "skip_existing_chunks": true
+      },
+      "require_map": true
+     },
+     {
+      "weight": 1,
+      "item": null
+     },
+     {
+      "weight": 1,
+      "item": "futureold:woodland_mansion_map:0",
+      "explore": {
+       "destination": [
+        "mansion"
+       ],
+       "decoration": "mansion",
+       "zoom": 2,
+       "search_radius": 50,
+       "skip_existing_chunks": true
+      },
+      "require_map": true
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/ancient_city": [
+   {
+    "rolls": 5,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:golden_apple:1",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "futureold:music_disc_otherside:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:compass:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2,
+      "item": "futureold:sculk_catalyst:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:diamond_hoe:0",
+      "min": 1,
+      "max": 1,
+      "damage": [
+       0.8,
+       1.0
+      ],
+      "levels": [
+       30,
+       50
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:lead:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:diamond_horse_armor:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:record_13:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:record_cat:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:diamond_leggings:0",
+      "levels": [
+       30,
+       50
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "swift_sneak"
+      ]
+     },
+     {
+      "weight": 3,
+      "item": "futureold:cube_50:0",
+      "min": 4,
+      "max": 10
+     },
+     {
+      "weight": 3,
+      "item": "futureold:sculk_sensor:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "futureold:candle_1:1",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 3,
+      "item": "futureold:material:5",
+      "min": 1,
+      "max": 15
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:experience_bottle:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "futureold:glow_berries:0",
+      "min": 1,
+      "max": 15
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:iron_leggings:0",
+      "levels": [
+       20,
+       39
+      ],
+      "options": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 4,
+      "item": "futureold:material:65",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 4,
+      "item": "futureold:material:58",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:potionitem:0",
+      "min": 1,
+      "max": 3,
+      "container": "potion",
+      "potion": "strong_regeneration"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:book:0",
+      "min": 3,
+      "max": 10
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:bone:0",
+      "min": 1,
+      "max": 15
+     },
+     {
+      "weight": 5,
+      "item": "futureold:soul_torch:0",
+      "min": 1,
+      "max": 15
+     },
+     {
+      "weight": 7,
+      "item": "minecraft:coal:0",
+      "min": 6,
+      "max": 15
+     }
+    ],
+    "rolls_max": 10
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 75
+     },
+     {
+      "weight": 4,
+      "item": "futureold:ward_armor_trim_smithing_template:0"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:silence_armor_trim_smithing_template:0"
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/ancient_city_ice_box": [
+   {
+    "rolls": 4,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:suspicious_stew:0",
+      "stew": [
+       {
+        "id": "night_vision",
+        "min": 7,
+        "max": 10,
+        "instant": false
+       },
+       {
+        "id": "blindness",
+        "min": 5,
+        "max": 7,
+        "instant": false
+       }
+      ],
+      "min": 2,
+      "max": 6
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_carrot:0",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:baked_potato:0",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:packed_ice:0",
+      "min": 2,
+      "max": 6
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:snowball:0",
+      "min": 2,
+      "max": 6
+     }
+    ],
+    "rolls_max": 10
+   }
+  ],
+  "minecraft:chests/pillager_outpost": [
+   {
+    "rolls": 0,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:crossbow:0"
+     }
+    ],
+    "rolls_max": 1
+   },
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 7,
+      "item": "minecraft:wheat:0",
+      "min": 3,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:potato:0",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:carrot:0",
+      "min": 3,
+      "max": 5
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:log2:1",
+      "min": 2,
+      "max": 3
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 7,
+      "item": "minecraft:experience_bottle:0"
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:string:0",
+      "min": 1,
+      "max": 6
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:arrow:0",
+      "min": 2,
+      "max": 7
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:tripwire_hook:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 0,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:goat_horn:0",
+      "instrument": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "rolls_max": 1
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:sentry_armor_trim_smithing_template:0",
+      "min": 2,
+      "max": 2
+     }
+    ]
+   }
+  ],
   "minecraft:chests/ruined_portal": [
    {
     "rolls": 4,

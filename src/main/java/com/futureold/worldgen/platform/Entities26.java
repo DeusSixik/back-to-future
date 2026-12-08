@@ -40,14 +40,15 @@ import com.futureold.worldgen.world.entity.Mob;
 
 /**
  * The mobs of a chunk of the world "Default (26.3)" that generation placed (a village's villagers, cats, animals, its
- * iron golem; ChunkAccess.addEntity, as 26.3's ProtoChunk keeps them as saved tags). 26.3 makes them when the chunk
- * becomes full; here when it is in the world (ChunkEvent.Load, {@link ChunkProvider26.Wake}): their finalizeSpawn reads
- * the world around them, which before would make the chunk again.
+ * iron golem, an abandoned camp's cushions; ChunkAccess.addEntity, as 26.3's ProtoChunk keeps them as saved tags).
+ * 26.3 makes them when the chunk becomes full; here when it is in the world (ChunkEvent.Load,
+ * {@link ChunkProvider26.Wake}): their finalizeSpawn reads the world around them, which before would make the chunk
+ * again.
  * <p>
  * A mob is made by its 26.3 id as a trial spawner's (block/TrialSpawners.create: the mod's egg, else 1.7.10's name;
- * an armor stand the mod's), its tag over its own; the one placed with finalizeSpawn (StructureTemplate's
- * finalizeEntities: Mob.FINALIZE_TAG) gets 1.7.10's onSpawnWithEgg, a villager only 26.3's finalizeVillagerType (the
- * mod's egg spawning makes it unemployed: a template's nitwit stays one).
+ * an armor stand and a cushion the mod's: {@link #MOD_ENTITIES}), its tag over its own; the one placed with
+ * finalizeSpawn (StructureTemplate's finalizeEntities: Mob.FINALIZE_TAG) gets 1.7.10's onSpawnWithEgg, a villager only
+ * 26.3's finalizeVillagerType (the mod's egg spawning makes it unemployed: a template's nitwit stays one).
  */
 final class Entities26 {
 
@@ -123,15 +124,21 @@ final class Entities26 {
         return e;
     }
 
+    /** The mod's entities that are not mobs (no egg) by 26.3's id: their name and the keys of 26.3's tag they read. */
+    private static final Map<String, String[]> MOD_ENTITIES = Map.of(
+        "minecraft:armor_stand", new String[] { "armor_stand", "Invisible", "NoBasePlate", "ShowArms", "Small", "Invulnerable" },
+        "minecraft:cushion", new String[] { "cushion", "color" });
+
     private static Entity create(World world, NBTTagCompound tag) {
-        if ("minecraft:armor_stand".equals(tag.getString("id"))) {
-            Entity e = EntityList.createEntityByName(FutureOld.MOD_ID + ".armor_stand", world);
+        String[] mod = MOD_ENTITIES.get(tag.getString("id"));
+        if (mod != null) {
+            Entity e = EntityList.createEntityByName(FutureOld.MOD_ID + "." + mod[0], world);
             if (e != null) {
                 NBTTagCompound own = new NBTTagCompound();
                 e.writeToNBT(own);
-                for (String k : new String[] { "Invisible", "NoBasePlate", "ShowArms", "Small", "Invulnerable" }) {
-                    if (tag.hasKey(k)) {
-                        own.setTag(k, tag.getTag(k).copy());
+                for (int i = 1; i < mod.length; i++) {
+                    if (tag.hasKey(mod[i])) {
+                        own.setTag(mod[i], tag.getTag(mod[i]).copy());
                     }
                 }
                 e.readFromNBT(own);

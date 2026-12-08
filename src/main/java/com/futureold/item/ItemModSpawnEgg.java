@@ -231,6 +231,11 @@ public class ItemModSpawnEgg extends Item {
         return this.mob;
     }
 
+    /** 1.7.10's entity name of the mob it makes (EntityList). */
+    public String entityName() {
+        return this.entity;
+    }
+
     /** The mod's egg of a mob by 26.3's entity id's path, or null. */
     public static ItemModSpawnEgg ofMob(String path) {
         for (ItemModSpawnEgg egg : ALL) {

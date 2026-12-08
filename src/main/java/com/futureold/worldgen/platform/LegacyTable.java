@@ -95,6 +95,11 @@ public final class LegacyTable {
                 best = other;
             }
         }
+        if (best == null && HUGE_MUSHROOM_BLOCKS.contains(id)) {
+            // A huge mushroom's block with faces 1.7.10's metas do not hold (an abandoned camp's mushrooms: the cap
+            // on top and bottom): the row with most faces alike
+            best = nearest(rows, values);
+        }
         if (best == null) {
             return null;
         }
@@ -104,6 +109,28 @@ public final class LegacyTable {
             return new Match(registryName, 8);
         }
         return new Match(registryName, best.meta);
+    }
+
+    private static final Set<String> HUGE_MUSHROOM_BLOCKS = Set.of("minecraft:brown_mushroom_block",
+        "minecraft:red_mushroom_block", "minecraft:mushroom_stem");
+
+    /** The row with most properties alike (the lowest meta of equals). */
+    private static @Nullable Row nearest(List<Row> rows, Map<String, String> values) {
+        Row best = null;
+        int bestScore = -1;
+        for (Row r : rows) {
+            int score = 0;
+            for (Map.Entry<String, String> p : r.properties.entrySet()) {
+                if (p.getValue().equals(values.get(p.getKey()))) {
+                    score++;
+                }
+            }
+            if (score > bestScore || score == bestScore && r.meta < best.meta) {
+                best = r;
+                bestScore = score;
+            }
+        }
+        return best;
     }
 
     private static final Map<String, String> OPPOSITE = Map.of("north", "south", "south", "north", "east", "west", "west", "east");

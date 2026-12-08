@@ -247,7 +247,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
      * in the world (26.3 ticks a chunk's fluids when it is full, with its neighbours loaded): a 1.7.10 fluid flowing
      * into a chunk not loaded makes it, whose own fluids then woke at once would make the next (a flight over new
      * chunks made a chain of them). The ticks of a chunk waiting are kept until they are scheduled. The mobs generation
-     * placed in the chunk go into the world then too ({@link Entities26}).
+     * placed in the chunk go into the world then too ({@link Entities26}), and its containers' exploration maps are
+     * made ({@link BlockEntities26#explore}).
      */
     public static final class Wake {
 
@@ -260,6 +261,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             }
             ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
             Chunk chunk = event.getChunk();
+            // the containers' exploration maps (their stacks' tag until then)
+            BlockEntities26.explore((net.minecraft.world.WorldServer) world, chunk);
             if (!provider.entities.isEmpty()) {
                 // taken before they are made: a mob that fails is not made again, nor saved to be
                 java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = provider.entities.remove(key(chunk.xPosition, chunk.zPosition));
@@ -716,16 +719,48 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         if (override == null) {
             return null;
         }
+        return new java.util.ArrayList<>(SPAWN_ENTRIES.computeIfAbsent(override, ChunkProvider26::spawnEntries));
+    }
+
+    /**
+     * A structure's spawn override as 1.7.10's entries, made once: WorldServer.canCreatureTypeSpawnHere asks the list
+     * again and finds the picked entry in it by identity (a new entry each time and nothing spawns).
+     */
+    private static final Map<com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride, List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry>> SPAWN_ENTRIES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> spawnEntries(
+        com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride override) {
         List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> out = new java.util.ArrayList<>();
         for (com.futureold.worldgen.util.random.Weighted<com.futureold.worldgen.world.level.biome.MobSpawnSettings.SpawnerData> w : override
             .spawns()
             .unwrap()) {
-            Class<? extends net.minecraft.entity.EntityLiving> mob = LegacyBiome.vanillaMob(w.value().type().id());
+            Class<? extends net.minecraft.entity.EntityLiving> mob = structureMob(w.value().type().id());
             if (mob != null) {
-                out.add(new net.minecraft.world.biome.BiomeGenBase.SpawnListEntry(mob, w.weight(), w.value().minCount(), w.value().maxCount()));
+                out.add(new net.minecraft.world.biome.BiomeGenBase.SpawnListEntry(mob, w.weight(), w.value().count().minInclusive(),
+                    w.value().count().maxInclusive()));
             }
         }
-        return out;
+        return java.util.Collections.unmodifiableList(out);
+    }
+
+    /**
+     * The mob of a structure's spawns (26.3's id): 1.7.10's, else the mod's by its spawn egg (an outpost's pillager:
+     * its own spawn rules and finalizeSpawn, a patrol leader at times, as 26.3's natural spawn). Biomes name only
+     * 1.7.10's (LegacyBiome): the mod's mobs spawn naturally by Reverworld 2, but a structure's are the structure's.
+     */
+    @SuppressWarnings("unchecked")
+    private static Class<? extends net.minecraft.entity.EntityLiving> structureMob(String id) {
+        Class<? extends net.minecraft.entity.EntityLiving> mob = LegacyBiome.vanillaMob(id);
+        if (mob != null) {
+            return mob;
+        }
+        com.futureold.item.ItemModSpawnEgg egg = com.futureold.item.ItemModSpawnEgg.ofMob(id.substring(id.indexOf(':') + 1));
+        // the mod's own mobs (an egg of 1.7.10's mob of another kind, a wither skeleton, is not its class)
+        Object c = egg == null || !egg.entityName().startsWith(com.futureold.FutureOld.MOD_ID + ".") ? null
+            : net.minecraft.entity.EntityList.stringToClassMapping.get(egg.entityName());
+        return c instanceof Class<?> k && net.minecraft.entity.EntityLiving.class.isAssignableFrom(k)
+            ? (Class<? extends net.minecraft.entity.EntityLiving>) k
+            : null;
     }
 
     /**

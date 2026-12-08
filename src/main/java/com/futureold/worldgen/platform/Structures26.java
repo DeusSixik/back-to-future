@@ -56,14 +56,24 @@ import com.google.gson.JsonObject;
 public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
-    public static final List<String> PORTED_SETS = List.of("minecraft:ruined_portals", "minecraft:strongholds",
+    public static final List<String> PORTED_SETS = List.of("minecraft:abandoned_camp", "minecraft:ancient_cities",
+        "minecraft:pillager_outposts", "minecraft:ruined_portals", "minecraft:strongholds", "minecraft:trail_ruins",
         "minecraft:trial_chambers", "minecraft:villages");
     /** The structures of those sets (to the mod's advancements: advancement/Structures). */
     public static final List<String> PORTED_STRUCTURES = List.of("minecraft:village_plains", "minecraft:village_desert",
         "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold",
         "minecraft:trial_chambers", "minecraft:ruined_portal", "minecraft:ruined_portal_desert",
         "minecraft:ruined_portal_jungle", "minecraft:ruined_portal_mountain", "minecraft:ruined_portal_ocean",
-        "minecraft:ruined_portal_swamp", "minecraft:ruined_portal_nether");
+        "minecraft:ruined_portal_swamp", "minecraft:ruined_portal_nether", "minecraft:pillager_outpost",
+        "minecraft:trail_ruins", "minecraft:abandoned_camp_bamboo_jungle", "minecraft:abandoned_camp_birch_forest",
+        "minecraft:abandoned_camp_cherry_grove", "minecraft:abandoned_camp_dappled_forest",
+        "minecraft:abandoned_camp_flower_forest", "minecraft:abandoned_camp_forest", "minecraft:abandoned_camp_meadow",
+        "minecraft:abandoned_camp_old_growth_birch_forest", "minecraft:abandoned_camp_old_growth_pine_taiga",
+        "minecraft:abandoned_camp_old_growth_spruce_taiga", "minecraft:abandoned_camp_pale_garden",
+        "minecraft:abandoned_camp_savanna", "minecraft:abandoned_camp_snowy_taiga",
+        "minecraft:abandoned_camp_sparse_jungle", "minecraft:abandoned_camp_swamp", "minecraft:abandoned_camp_taiga",
+        "minecraft:abandoned_camp_windswept_forest", "minecraft:abandoned_camp_wooded_badlands",
+        "minecraft:ancient_city");
 
     /** STRUCTURE_REFERENCES: the chunks around whose starts are looked at (26.3's range). */
     private static final int REFERENCE_RANGE = 8;

@@ -88,6 +88,8 @@ public final class TrialSpawners {
         String[] trim;
         /** set_ominous_bottle_amplifier: uniform from, to (the bottle's damage). */
         int[] amplifier;
+        /** set_instrument: one of these goat horn instruments (the horn's damage, item/ItemGoatHorn). */
+        int[] instrument;
         /** enchant_with_levels: uniform levels from, to, of these enchantments. */
         int[] levels;
         List<String> options;
@@ -95,9 +97,37 @@ public final class TrialSpawners {
         List<String> randomEnchantment;
         /** set_damage: uniform durability left from, to. */
         float[] damage;
+        /** exploration_map: a map to the nearest structure, made where the loot is ({@link #explore}). */
+        Explore explore;
+        /** filtered by map_id: a map that found no structure is discarded. */
+        boolean requireMap;
+        /** set_stew_effect: one of these on a suspicious stew. */
+        List<Stew> stew;
         String table;
         List<Pool> pools;
     }
+
+    /** SetStewEffectFunction's effect: 26.3's id, its duration uniform from, to (seconds, ticks if instantaneous). */
+    private static final class Stew {
+
+        String id;
+        int min;
+        int max;
+        boolean instant;
+    }
+
+    /** ExplorationMapFunction's parameters (item/ExplorerMaps.explore). */
+    private static final class Explore {
+
+        List<String> destination;
+        String decoration;
+        int zoom = 2;
+        int searchRadius = 50;
+        boolean skipExistingChunks = true;
+    }
+
+    /** A rolled map's exploration, to make where the loot is (its stack's tag): {@link #explore}. */
+    private static final String EXPLORE = "futureold:explore";
 
     /** Vanilla's spawner's renderer (its cage with inner faces, client/BlockRenderers.Cage); 0 (vanilla's) on a server. */
     public static int spawnerRenderType;
@@ -110,7 +140,11 @@ public final class TrialSpawners {
     private static Data data() {
         if (data == null) {
             try (InputStream in = TrialSpawners.class.getResourceAsStream("/assets/futureold/trial_spawners.json")) {
-                data = new Gson().fromJson(new InputStreamReader(in, "UTF-8"), Data.class);
+                // the generator's keys (rolls_max, random_enchantment, search_radius)
+                data = new com.google.gson.GsonBuilder()
+                    .setFieldNamingPolicy(com.google.gson.FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
+                    .create()
+                    .fromJson(new InputStreamReader(in, "UTF-8"), Data.class);
             } catch (Exception e) {
                 FutureOld.LOGGER.error("trial_spawners.json", e);
                 data = new Data();
@@ -398,6 +432,10 @@ public final class TrialSpawners {
             // SetOminousBottleAmplifierFunction
             stack.setItemDamage(e.amplifier[0] + random.nextInt(e.amplifier[1] - e.amplifier[0] + 1));
         }
+        if (e.instrument != null && e.instrument.length > 0) {
+            // SetInstrumentFunction: HolderSet.getRandomElement
+            stack.setItemDamage(e.instrument[random.nextInt(e.instrument.length)]);
+        }
         if (e.damage != null && stack.isItemStackDamageable()) {
             // SetItemDamageFunction: the durability left, a part of the whole
             float left = e.damage[0] + random.nextFloat() * (e.damage[1] - e.damage[0]);
@@ -411,7 +449,64 @@ public final class TrialSpawners {
         if (e.randomEnchantment != null) {
             stack = enchantRandomly(stack, e.randomEnchantment, random);
         }
+        if (e.stew != null && !e.stew.isEmpty() && com.futureold.item.ModItems.is(stack, "suspicious_stew")) {
+            // SetStewEffectFunction: one of the effects at random, for its duration (seconds unless instantaneous)
+            Stew st = e.stew.get(random.nextInt(e.stew.size()));
+            com.futureold.content.Spec.StewEffect effect = new com.futureold.content.Spec.StewEffect();
+            effect.id = st.id;
+            effect.duration = (st.min + (st.max > st.min ? random.nextInt(st.max - st.min + 1) : 0)) * (st.instant ? 1 : 20);
+            com.futureold.item.ItemSuspiciousStew.setEffects(stack, Collections.singletonList(effect));
+        }
+        if (e.explore != null) {
+            // made where the loot goes (explore): a container's when its chunk is in the world
+            NBTTagCompound tag = new NBTTagCompound();
+            NBTTagList destination = new NBTTagList();
+            for (String d : e.explore.destination) {
+                destination.appendTag(new NBTTagString(d));
+            }
+            tag.setTag("destination", destination);
+            tag.setString("decoration", e.explore.decoration);
+            tag.setInteger("zoom", e.explore.zoom);
+            tag.setInteger("search_radius", e.explore.searchRadius);
+            tag.setBoolean("skip_existing_chunks", e.explore.skipExistingChunks);
+            tag.setBoolean("require_map", e.requireMap);
+            if (!stack.hasTagCompound()) {
+                stack.setTagCompound(new NBTTagCompound());
+            }
+            stack.getTagCompound().setTag(EXPLORE, tag);
+        }
         out.add(stack);
+    }
+
+    /**
+     * The exploration_map of a rolled stack ({@link #roll}), made at a place (ExplorationMapFunction runs where the
+     * loot is: 26.3 rolls a container's loot when it is first opened, the mod when its chunk is made, and makes its
+     * maps when the chunk is in the world, which their search reads): the map of the nearest structure, the stack as
+     * it was without one, null if it is then discarded (filtered by map_id). Not one to explore: the stack.
+     */
+    public static ItemStack explore(net.minecraft.world.WorldServer world, ItemStack stack, double x, double y, double z) {
+        if (stack == null || !stack.hasTagCompound() || !stack.getTagCompound().hasKey(EXPLORE, 10)) {
+            return stack;
+        }
+        NBTTagCompound tag = stack.getTagCompound().getCompoundTag(EXPLORE);
+        stack.getTagCompound().removeTag(EXPLORE);
+        if (stack.getTagCompound().hasNoTags()) {
+            stack.setTagCompound(null);
+        }
+        List<String> destination = new ArrayList<>();
+        NBTTagList list = tag.getTagList("destination", 8);
+        for (int i = 0; i < list.tagCount(); i++) {
+            destination.add(list.getStringTagAt(i));
+        }
+        ItemStack out = com.futureold.item.ExplorerMaps.explore(world, stack, x, y, z, destination,
+            tag.getString("decoration"), tag.getInteger("zoom"), tag.getInteger("search_radius"),
+            tag.getBoolean("skip_existing_chunks"));
+        return tag.getBoolean("require_map") && !com.futureold.item.ExplorerMaps.hasMap(out) ? null : out;
+    }
+
+    /** Whether a rolled stack has a map to make ({@link #explore}). */
+    public static boolean toExplore(ItemStack stack) {
+        return stack != null && stack.hasTagCompound() && stack.getTagCompound().hasKey(EXPLORE, 10);
     }
 
     /**

@@ -192,9 +192,9 @@ final class WorldGenRegion26 implements WorldGenLevel {
     /**
      * 26.3's WorldGenRegion.getBlockEntity over a proto chunk: the chunk's entity of the block, made on first use from
      * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
-     * container's loot table (a chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a brushable
+     * container's loot table (a chest, a copper chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a brushable
      * block's loot table (suspicious sand and gravel), a structure template's data (a trial spawner's configs, a vault's
-     * config, a pot's sherds). Null for another block: the
+     * config, a pot's sherds, a banner's patterns, a furnace's items, a head's rotation). Null for another block: the
      * template's data of it is not kept.
      */
     @Override
@@ -210,7 +210,8 @@ final class WorldGenRegion26 implements WorldGenLevel {
             return blockEntity;
         }
         BlockState state = chunk.getBlockState(pos);
-        if (state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST)) {
+        if (state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST)
+            || state.is(com.futureold.worldgen.tags.BlockTags.COPPER_CHESTS)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.ChestBlockEntity(pos, state);
         } else if (state.is(Blocks.DISPENSER) || state.is(Blocks.DROPPER)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.DispenserBlockEntity(pos, state);
@@ -228,6 +229,12 @@ final class WorldGenRegion26 implements WorldGenLevel {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity(pos, state);
         } else if (state.is(Blocks.SUSPICIOUS_SAND) || state.is(Blocks.SUSPICIOUS_GRAVEL)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.BrushableBlockEntity(pos, state);
+        } else if (state.is(com.futureold.worldgen.tags.BlockTags.BANNERS)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.BannerBlockEntity(pos, state);
+        } else if (state.is(Blocks.FURNACE)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.FurnaceBlockEntity(pos, state);
+        } else if (state.getBlock() instanceof com.futureold.worldgen.world.level.block.AbstractSkullBlock) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.SkullBlockEntity(pos, state);
         } else {
             return null;
         }

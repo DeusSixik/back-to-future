@@ -18,14 +18,20 @@ import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import com.futureold.block.BannerPatterns;
+import com.futureold.block.BlockBanner;
 import com.futureold.block.BlockBrushable;
 import com.futureold.block.BlockDecoratedPot;
+import com.futureold.block.OminousBanner;
 import com.futureold.block.TrialSpawners;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.nbt.CompoundTag;
+import com.futureold.worldgen.world.level.block.AbstractSkullBlock;
+import com.futureold.worldgen.world.level.block.SkullBlock;
 import com.futureold.worldgen.world.level.block.entity.BlockEntity;
 import com.futureold.worldgen.world.level.block.entity.BrushableBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity;
+import com.futureold.worldgen.world.level.block.entity.SkullBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
@@ -37,14 +43,16 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
  * ({@link BlockEntity}: the loot table of a container or of suspicious sand, a spawner's mob, a structure template's data).
  * <p>
  * A template's data goes over the tile's own saved tag (the mod's tiles read 26.3's keys: a trial spawner's configs by
- * name, a vault's config, a pot's sherds), its items as 1.7.10's ({@link #item}); a vault's ominous, a property of
+ * name, a vault's config, a pot's sherds, a banner's layers and the ominous banner's name as its mark), its items as
+ * 1.7.10's ({@link #item}); a head's rotation and kind, of 26.3's block, as its tile's ({@link #skull}); a vault's ominous, a property of
  * 26.3's block, as its tile's. Not through the tiles' setters (TrialSpawner.setConfigs, Vault.setOminous): they mark
  * the tile changed through the world, which would make the chunk again.
  * <p>
  * A container's loot is rolled then, as 26.3 rolls it when the container is first opened (LootTable.fill with the
  * table's seed: shuffled into random slots, stacks split), from the generator's tables (block/TrialSpawners.roll,
  * trial_spawners.json: the tables the ported generation names). The items go in by NBT: the tile entity's own setters
- * would mark the chunk dirty through the world, which has not the chunk yet (and would make it again).
+ * would mark the chunk dirty through the world, which has not the chunk yet (and would make it again). Their
+ * exploration maps are made when the chunk is in the world ({@link #explore(net.minecraft.world.WorldServer, Chunk)}).
  */
 final class BlockEntities26 {
 
@@ -97,11 +105,35 @@ final class BlockEntities26 {
                 entity = s.getEntityType().id();
             }
             boolean ominous = e instanceof VaultBlockEntity v && v.ominous();
-            if (lootTable != null || entity != null || e.data() != null || ominous) {
-                out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(lootTable, seed, entity, e.data(), ominous));
+            CompoundTag data = e instanceof SkullBlockEntity ? skull(e) : e.data();
+            if (lootTable != null || entity != null || data != null || ominous) {
+                out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(lootTable, seed, entity, data, ominous));
             }
         }
         return out.isEmpty() ? null : out;
+    }
+
+    /** 1.7.10's head kinds (TileEntitySkull's SkullType) by 26.3's. */
+    private static final List<SkullBlock.Types> SKULL_TYPES = List.of(SkullBlock.Types.SKELETON,
+        SkullBlock.Types.WITHER_SKELETON, SkullBlock.Types.ZOMBIE, SkullBlock.Types.PLAYER, SkullBlock.Types.CREEPER);
+
+    /**
+     * A head's data for its tile: 26.3 keeps a head's rotation on the floor in the block state, 1.7.10 in the tile
+     * ({@code Rot}, with the kind, {@code SkullType}; the meta says only floor or which wall). Null for a head 1.7.10
+     * has not (a piglin's, a dragon's: the mod's blocks).
+     */
+    private static CompoundTag skull(BlockEntity e) {
+        com.futureold.worldgen.world.level.block.state.BlockState state = e.getBlockState();
+        int type = state.getBlock() instanceof AbstractSkullBlock s ? SKULL_TYPES.indexOf(s.getType()) : -1;
+        if (type < 0) {
+            return e.data();
+        }
+        CompoundTag data = e.data() == null ? new CompoundTag() : e.data().copy();
+        data.putByte("SkullType", (byte) type);
+        if (state.hasProperty(SkullBlock.ROTATION)) {
+            data.putByte("Rot", (byte) (int) state.getValue(SkullBlock.ROTATION));
+        }
+        return data;
     }
 
     /**
@@ -147,8 +179,38 @@ final class BlockEntities26 {
             return;
         }
         apply(te, gen);
+        if (world instanceof net.minecraft.world.WorldServer server) {
+            explore(server, te);
+        }
         te.markDirty();
         world.markBlockForUpdate(x, y, z);
+    }
+
+    /**
+     * The exploration maps of the containers of a chunk in the world (ChunkProvider26.Wake, server thread): their
+     * loot's exploration_map (an abandoned camp's secret chest) is made there, as 26.3 makes it where the container is
+     * (TrialSpawners.explore: a search of structures, which reads the world); until then it is the stack's tag, saved
+     * with the chunk.
+     */
+    static void explore(net.minecraft.world.WorldServer world, Chunk chunk) {
+        for (Object o : chunk.chunkTileEntityMap.values()) {
+            if (o instanceof IInventory && o instanceof TileEntity te) {
+                explore(world, te);
+            }
+        }
+    }
+
+    private static void explore(net.minecraft.world.WorldServer world, TileEntity te) {
+        if (!(te instanceof IInventory inventory)) {
+            return;
+        }
+        for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (TrialSpawners.toExplore(stack)) {
+                inventory.setInventorySlotContents(slot,
+                    TrialSpawners.explore(world, stack, te.xCoord + 0.5D, te.yCoord + 0.5D, te.zCoord + 0.5D));
+            }
+        }
     }
 
     private static void apply(TileEntity te, Gen gen) {
@@ -199,7 +261,10 @@ final class BlockEntities26 {
     private static final java.util.Set<String> NOT_LOADED = java.util.Set.of("id", "x", "y", "z", "LootTable", "LootTableSeed",
         "components");
 
-    /** A template's data over the tile's saved tag (its items as 1.7.10's), and a vault's ominous. */
+    /** The ominous banner's item_name (Raid.getOminousBannerInstance). */
+    private static final String OMINOUS_BANNER = "block.minecraft.ominous_banner";
+
+    /** A template's data over the tile's saved tag (its items as 1.7.10's, a banner's layers), and a vault's ominous. */
     private static void load(TileEntity te, Gen gen) {
         NBTTagCompound nbt = new NBTTagCompound();
         te.writeToNBT(nbt);
@@ -226,6 +291,17 @@ final class BlockEntities26 {
                 } else if (key.equals("item") && value instanceof NBTTagCompound one) {
                     // a decorated pot's stack
                     value = item(one);
+                } else if (key.equals("patterns") && value instanceof NBTTagList patterns && te instanceof BlockBanner.Tile) {
+                    // a banner's layers: 26.3's {pattern, color} as the mod's (BannerPatterns)
+                    List<BannerPatterns.Layer> layers = new ArrayList<>();
+                    for (int i = 0; i < patterns.tagCount(); i++) {
+                        NBTTagCompound l = patterns.getCompoundTagAt(i);
+                        String pattern = l.getString("pattern");
+                        int color = java.util.Arrays.asList(BannerPatterns.COLOR_NAMES).indexOf(l.getString("color"));
+                        layers.add(new BannerPatterns.Layer(pattern.substring(pattern.indexOf(':') + 1), Math.max(color, 0)));
+                    }
+                    BannerPatterns.write(nbt, layers);
+                    continue;
                 } else if (key.equals("sherds") && value instanceof NBTTagCompound sides) {
                     // a decorated pot's sides: back, left, right, front, each an item
                     NBTTagCompound out = new NBTTagCompound();
@@ -244,6 +320,11 @@ final class BlockEntities26 {
         }
         if (gen.ominous) {
             nbt.setBoolean("ominous", true);
+        }
+        if (te instanceof BlockBanner.Tile && gen.data != null && OMINOUS_BANNER.equals(gen.data.getCompoundOrEmpty("components")
+            .getCompoundOrEmpty("minecraft:item_name").getStringOr("translate", ""))) {
+            // the ominous banner's item_name (and rarity, tooltip_display): its mark in the tile (OminousBanner)
+            nbt.setBoolean(OminousBanner.TAG, true);
         }
         te.readFromNBT(nbt);
     }

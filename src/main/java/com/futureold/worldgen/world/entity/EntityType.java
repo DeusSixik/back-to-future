@@ -18,7 +18,8 @@ public final class EntityType<T> {
     private static final Set<String> NOT_MOBS = Set.of(
         "minecraft:armor_stand", "minecraft:item_frame", "minecraft:glow_item_frame", "minecraft:painting", "minecraft:item",
         "minecraft:minecart", "minecraft:chest_minecart", "minecraft:falling_block", "minecraft:end_crystal", "minecraft:leash_knot",
-        "minecraft:marker", "minecraft:block_display", "minecraft:item_display", "minecraft:text_display", "minecraft:interaction"
+        "minecraft:marker", "minecraft:block_display", "minecraft:item_display", "minecraft:text_display", "minecraft:interaction",
+        "minecraft:cushion"
     );
 
     private final String id;
