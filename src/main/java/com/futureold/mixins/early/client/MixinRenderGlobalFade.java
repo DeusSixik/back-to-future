@@ -9,12 +9,13 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.ChunkFade;
+import com.futureold.client.DarknessClient;
 import com.futureold.client.TerrainShader;
 
 /**
  * The sections' display lists drawn by 26.3's terrain program (client/TerrainShader: fog and chunk fade); renderers
  * made anew (another world, the settings) fade in again, as 26.3's allChanged. The sky as 26.3's SkyRenderer: no
- * dark plane at the horizon's height while the eyes are above it.
+ * dark plane at the horizon's height while the eyes are above it; none at all in blindness or darkness.
  */
 @Mixin(RenderGlobal.class)
 public abstract class MixinRenderGlobalFade {
@@ -33,6 +34,17 @@ public abstract class MixinRenderGlobalFade {
     private void futureold$forgetSections(CallbackInfo ci) {
         if (!ChunkFade.angelica()) {
             ChunkFade.clear();
+        }
+    }
+
+    /**
+     * LevelRenderer.addSkyPass: no sky pass while an effect blocks the sky (DarknessClient.skyBlocked), a dimension's
+     * own sky renderer included (it is called from here).
+     */
+    @Inject(method = "renderSky", at = @At("HEAD"), cancellable = true)
+    private void futureold$skyBlocked(float partial, CallbackInfo ci) {
+        if (DarknessClient.skyBlocked()) {
+            ci.cancel();
         }
     }
 
