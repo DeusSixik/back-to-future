@@ -556,7 +556,7 @@ public final class Goals {
          * Heightmap.Types.MOTION_BLOCKING: one above the highest block that blocks motion or holds a fluid (the
          * world's bottom where there is none, or the column is not loaded).
          */
-        static int motionBlockingHeight(World level, int x, int z) {
+        public static int motionBlockingHeight(World level, int x, int z) {
             int minY = com.futureold.compat.Height.minY(level);
             if (com.futureold.compat.Height.isCubic(level)) {
                 int top = com.futureold.compat.Height.cubicSurfaceTop(level, x, z);

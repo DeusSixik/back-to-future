@@ -1,0 +1,20 @@
+// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+package com.futureold.worldgen.world.level.levelgen.structure.pools;
+
+import com.futureold.worldgen.serialization.MapCodec;
+import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
+
+public interface StructurePoolElementType<P extends StructurePoolElement> {
+   StructurePoolElementType<SinglePoolElement> SINGLE = register("single_pool_element", SinglePoolElement.CODEC);
+   StructurePoolElementType<ListPoolElement> LIST = register("list_pool_element", ListPoolElement.CODEC);
+   StructurePoolElementType<FeaturePoolElement> FEATURE = register("feature_pool_element", FeaturePoolElement.CODEC);
+   StructurePoolElementType<EmptyPoolElement> EMPTY = register("empty_pool_element", EmptyPoolElement.CODEC);
+   StructurePoolElementType<LegacySinglePoolElement> LEGACY = register("legacy_single_pool_element", LegacySinglePoolElement.CODEC);
+
+   MapCodec<P> codec();
+
+   static <P extends StructurePoolElement> StructurePoolElementType<P> register(final String id, final MapCodec<P> codec) {
+      return Registry.register(BuiltInRegistries.STRUCTURE_POOL_ELEMENT, id, () -> codec);
+   }
+}

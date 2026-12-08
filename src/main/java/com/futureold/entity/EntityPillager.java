@@ -36,11 +36,11 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * It spawns with a crossbow (Mob's armor not), enchanted as Mob's spawn equipment, and one time in 300 with Piercing
  * I (pillager_spawn_crossbow); a captain drops an ominous bottle of a level 1 to 5 (its loot table: amplifier 0 to 4,
  * the bottle's damage), and its banner (EntityModRaider). It picks items up only after being loaded (26.3 sets that
- * only when it reads its save), and then only banners, by Mob's rules (the white ones a raid wants go to its five
- * slots, "Inventory" - with no raids, never). Mob's left hand is never its main one, its off hand not there (1.7.10's
+ * only when it reads its save), and then only banners, by Raider's and Mob's rules (the white ones a raid wants
+ * would go to its five slots, "Inventory", but as in 26.3 a banner goes to Raider's first). Mob's left hand is never its main one, its off hand not there (1.7.10's
  * mobs have neither: the 26.3 off hand's arrows or rockets are not shot).
  * <p>
- * Raid buffs (applyRaidBuffs: Quick Charge after waves 3 and 5) wait for raids (EntityModRaider).
+ * A raid's buffs (applyRaidBuffs): by the raid's odds, a new crossbow with Quick Charge I after wave 3, II after wave 5.
  */
 public class EntityPillager extends EntityModIllager implements MonsterGoals.CrossbowAttackMob {
 
@@ -212,9 +212,66 @@ public class EntityPillager extends EntityModIllager implements MonsterGoals.Cro
     public boolean pickUpItem(EntityItem item) {
         ItemStack stack = item.getEntityItem();
         if (stack.getItem() instanceof BlockBanner.ItemBanner) {
-            return false;
+            return super.pickUpItem(item);
+        }
+        if (wantsItem(stack)) {
+            onItemPickup(item, stack.stackSize);
+            ItemStack remainder = addToInventory(stack.copy());
+            if (remainder == null) {
+                item.setDead();
+            } else {
+                stack.stackSize = remainder.stackSize;
+                item.setEntityItemStack(stack);
+            }
         }
         return true;
+    }
+
+    /** wantsItem: a white banner, in an active raid (a banner goes to Raider's first: never, as in 26.3). */
+    private boolean wantsItem(ItemStack stack) {
+        return hasActiveRaid() && stack.getItem() == BlockBanner.itemsByColor()
+            .get("white");
+    }
+
+    /** SimpleContainer.addItem: onto stacks of the same, then into empty slots; what is left, or null. */
+    private ItemStack addToInventory(ItemStack stack) {
+        for (int i = 0; i < INVENTORY_SIZE && stack.stackSize > 0; i++) {
+            ItemStack s = this.inventory[i];
+            if (s != null && s.isItemEqual(stack) && ItemStack.areItemStackTagsEqual(s, stack)) {
+                int move = Math.min(stack.stackSize, Math.min(s.getMaxStackSize(), 64) - s.stackSize);
+                if (move > 0) {
+                    s.stackSize += move;
+                    stack.stackSize -= move;
+                }
+            }
+        }
+        for (int i = 0; i < INVENTORY_SIZE && stack.stackSize > 0; i++) {
+            if (this.inventory[i] == null) {
+                this.inventory[i] = stack.copy();
+                stack.stackSize = 0;
+            }
+        }
+        return stack.stackSize > 0 ? stack : null;
+    }
+
+    /**
+     * applyRaidBuffs: by the raid's odds, after wave 3 a new crossbow with Quick Charge I, after wave 5 II
+     * (raid/pillager_post_wave_*).
+     */
+    @Override
+    public void applyRaidBuffs(int wave, boolean isCaptain) {
+        if (this.raid == null || !(this.rand.nextFloat() <= this.raid.getEnchantOdds())) {
+            return;
+        }
+        int level = wave > this.raid.getNumGroups(net.minecraft.world.EnumDifficulty.NORMAL) ? 2
+            : wave > this.raid.getNumGroups(net.minecraft.world.EnumDifficulty.EASY) ? 1 : 0;
+        if (level > 0 && Crossbows.QUICK_CHARGE != null) {
+            ItemStack crossbow = ModItems.stack("crossbow", 1);
+            if (crossbow != null) {
+                crossbow.addEnchantment(Crossbows.QUICK_CHARGE, level);
+                setCurrentItemOrArmor(0, crossbow);
+            }
+        }
     }
 
     /**

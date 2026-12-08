@@ -616,7 +616,8 @@ public final class MonsterGoals {
             super(ai);
         }
 
-        private boolean validDifficulty() {
+        /** The zombie's DOOR_BREAKING_PREDICATE: hard (the vindicator's: normal and hard). */
+        protected boolean validDifficulty() {
             return this.ai.mob.worldObj.difficultySetting == EnumDifficulty.HARD;
         }
 

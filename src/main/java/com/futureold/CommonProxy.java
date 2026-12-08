@@ -195,6 +195,9 @@ public class CommonProxy {
     /** A message above the hotbar (26.3's overlay message; the client's). */
     public void overlayMessage(net.minecraft.util.IChatComponent message) {}
 
+    /** An operation on a raid's boss bar (client: client/RaidBars; from the network thread). */
+    public void raidBar(com.futureold.network.SignNet.RaidBar message) {}
+
     /** The advancements the server tells of (client: advancement's ClientAdvancements). */
     public void advancements(com.futureold.network.SignNet.AdvancementsMsg message) {}
 }

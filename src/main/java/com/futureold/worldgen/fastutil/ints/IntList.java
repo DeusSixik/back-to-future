@@ -12,4 +12,20 @@ public interface IntList extends List<Integer> {
     default int removeInt(int index) {
         return remove(index);
     }
+
+    default IntIterator intIterator() {
+        java.util.Iterator<Integer> it = iterator();
+        return new IntIterator() {
+
+            @Override
+            public boolean hasNext() {
+                return it.hasNext();
+            }
+
+            @Override
+            public Integer next() {
+                return it.next();
+            }
+        };
+    }
 }

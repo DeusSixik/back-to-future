@@ -69,6 +69,7 @@
     "early.MixinEntityWolf",
     "early.MixinEntityChicken",
     "early.MixinEntityVillager",
+    "early.MixinEntityWitch",
     "early.MixinEntityZombie",
     "early.AccessorEntityAnimal",
     "early.MixinEntitySquid",

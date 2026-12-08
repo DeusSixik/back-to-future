@@ -3,12 +3,21 @@ package com.futureold.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
+import net.minecraft.village.Village;
+import net.minecraft.village.VillageDoorInfo;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -16,7 +25,9 @@ import net.minecraftforge.event.ForgeEventFactory;
 import com.futureold.block.OminousBanner;
 import com.futureold.entity.ai.Goal;
 import com.futureold.entity.ai.Goals;
+import com.futureold.entity.ai.Path;
 import com.futureold.entity.ai.PathNavigation;
+import com.futureold.entity.ai.RandomPos;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -26,15 +37,18 @@ import cpw.mods.fml.common.eventhandler.Event;
  * ({@link LongDistancePatrol}), wears the ominous banner (6% of spawns but a patrol's, an event's or a structure's;
  * always dropped) and with it is a captain; patrolling, it despawns only beyond 128 blocks (removeWhenFarAway); it
  * spawns at a block light of 8 or less, at any sky light (checkPatrollingMonsterSpawnRules); as a Raider its
- * noActionTime goes 2 a tick (updateNoActionTime), and it may join raids ("CanJoinRaid", "Wave").
+ * noActionTime goes 2 a tick (updateNoActionTime), and it may join raids ("CanJoinRaid", "Wave", "RaidId").
  * <p>
- * Raids (Raid, Raids) are not in the mod yet: a raider is never in one ({@link #hasActiveRaid}), so Raider's goals,
- * which all need a raid (ObtainRaidLeaderBannerGoal, PathfindToRaidGoal, RaiderMoveThroughVillageGoal,
- * RaiderCelebration), and its raid hooks (joining a raid near it, leaving it on death, the boss bar, the raid's
- * banner) are left out until they are; the celebrating flag is kept for them. Patrols come from 26.3's PatrolSpawner,
- * natural spawning that another mod does: {@link #spawnPatrolMember} is its spawning of one member.
+ * In a raid (entity/Raid): one that may join, standing in a raid's reach, joins it every second while not idle too
+ * long; in one it does not despawn, its health shows on the raid's bar, its death leaves it (a player who killed it is
+ * a hero of the raid; a leader's wave has none then); a target player or iron golem keeps it from idling. Raider's
+ * goals: it picks up the ominous banner of its wave's fallen leader (ObtainRaidLeaderBannerGoal, then leading), walks
+ * toward the raid's village recruiting the raiders within 16 (PathfindToRaidGoal), through it from home to home
+ * (RaiderMoveThroughVillageGoal: beds, or 1.7.10's village's doors where there are none) and celebrates a lost raid
+ * (RaiderCelebration: jumps, its sound). Patrols come from 26.3's PatrolSpawner, natural spawning that another mod does:
+ * {@link #spawnPatrolMember} is its spawning of one member.
  */
-public abstract class EntityModRaider extends EntityModMonster {
+public abstract class EntityModRaider extends EntityModMonster implements Raider {
 
     private static final int DATA_CELEBRATING = 20;
 
@@ -49,6 +63,8 @@ public abstract class EntityModRaider extends EntityModMonster {
     private boolean patrolling;
     private int wave;
     private boolean canJoinRaid;
+    protected Raid raid;
+    private int ticksOutsideRaid;
 
     protected EntityModRaider(World world) {
         super(world);
@@ -60,34 +76,81 @@ public abstract class EntityModRaider extends EntityModMonster {
         this.dataWatcher.addObject(DATA_CELEBRATING, (byte) 0);
     }
 
-    /** PatrollingMonster.registerGoals (Raider's need raids: see the class). */
+    /** PatrollingMonster.registerGoals and Raider.registerGoals. */
     protected void registerRaiderGoals() {
         this.ai.goalSelector.addGoal(4, new LongDistancePatrol(this, 0.7D, 0.595D));
+        this.ai.goalSelector.addGoal(1, new ObtainRaidLeaderBanner(this));
+        this.ai.goalSelector.addGoal(3, new PathfindToRaid(this));
+        this.ai.goalSelector.addGoal(4, new RaiderMoveThroughVillage(this, 1.05F, 1));
+        this.ai.goalSelector.addGoal(5, new RaiderCelebration(this));
     }
 
     // ------------------------------------------------------------------ raids
 
-    /** Raider.hasActiveRaid: raids are not in the mod yet, so never. */
+    /** Raider.hasActiveRaid: in a raid that is active. */
+    @Override
     public boolean hasActiveRaid() {
-        return false;
+        return this.raid != null && this.raid.isActive();
     }
 
-    /** Raider.getCurrentRaid() == null: always (no raids yet). */
+    /** Raider.getCurrentRaid() == null. */
     public boolean hasNoRaid() {
-        return true;
+        return this.raid == null;
     }
 
+    @Override
+    public Raid getCurrentRaid() {
+        return this.raid;
+    }
+
+    @Override
+    public void setCurrentRaid(Raid raid) {
+        this.raid = raid;
+    }
+
+    @Override
     public boolean canJoinRaid() {
         return this.canJoinRaid;
     }
 
+    @Override
     public void setCanJoinRaid(boolean canJoinRaid) {
         this.canJoinRaid = canJoinRaid;
     }
 
+    @Override
     public int getWave() {
         return this.wave;
     }
+
+    @Override
+    public void setWave(int wave) {
+        this.wave = wave;
+    }
+
+    @Override
+    public int getTicksOutsideRaid() {
+        return this.ticksOutsideRaid;
+    }
+
+    @Override
+    public void setTicksOutsideRaid(int ticks) {
+        this.ticksOutsideRaid = ticks;
+    }
+
+    @Override
+    public int getNoActionTime() {
+        return this.entityAge;
+    }
+
+    @Override
+    public void setNoActionTime(int ticks) {
+        this.entityAge = ticks;
+    }
+
+    /** applyRaidBuffs: none (the evoker's, the ravager's); the pillager's and the vindicator's their own. */
+    @Override
+    public void applyRaidBuffs(int wave, boolean isCaptain) {}
 
     public boolean isCelebrating() {
         return this.dataWatcher.getWatchableObjectByte(DATA_CELEBRATING) != 0;
@@ -107,6 +170,7 @@ public abstract class EntityModRaider extends EntityModMonster {
 
     // ------------------------------------------------------------------ patrols
 
+    @Override
     public boolean canBeLeader() {
         return true;
     }
@@ -129,11 +193,13 @@ public abstract class EntityModRaider extends EntityModMonster {
         return this.patrolTarget != null;
     }
 
+    @Override
     public void setPatrolLeader(boolean isLeader) {
         this.patrolLeader = isLeader;
         this.patrolling = true;
     }
 
+    @Override
     public boolean isPatrolLeader() {
         return this.patrolLeader;
     }
@@ -237,6 +303,9 @@ public abstract class EntityModRaider extends EntityModMonster {
      */
     @Override
     public void onLivingUpdate() {
+        if (!this.worldObj.isRemote && isEntityAlive()) {
+            raiderAiStep(this);
+        }
         boolean bright = getBrightness(1.0F) > 0.5F;
         super.onLivingUpdate();
         if (!bright) {
@@ -245,12 +314,112 @@ public abstract class EntityModRaider extends EntityModMonster {
     }
 
     /**
+     * Raider.aiStep (server, alive): one that may join a raid, in none, joins the raid where it stands each second
+     * (if not idle too long); in one, a player or iron golem as its target keeps it from idling.
+     */
+    static void raiderAiStep(Raider raider) {
+        EntityLiving mob = raider.raiderMob();
+        if (!raider.canJoinRaid()) {
+            return;
+        }
+        Raid current = raider.getCurrentRaid();
+        if (current == null) {
+            if (mob.worldObj.getTotalWorldTime() % 20L == 0L) {
+                Raid nearby = Raids.getRaidAt(
+                    mob.worldObj,
+                    MathHelper.floor_double(mob.posX),
+                    MathHelper.floor_double(mob.posY),
+                    MathHelper.floor_double(mob.posZ));
+                if (nearby != null && Raids.canJoinRaid(raider)) {
+                    nearby.joinRaid(mob.worldObj, nearby.getGroupsSpawned(), raider, null, true);
+                }
+            }
+        } else {
+            EntityLivingBase target = mob instanceof com.futureold.entity.ai.AiMob
+                ? ((com.futureold.entity.ai.AiMob) mob).ai()
+                    .getTarget()
+                : mob.getAttackTarget();
+            if (target instanceof EntityPlayer || target instanceof EntityIronGolem) {
+                raider.setNoActionTime(0);
+            }
+        }
+    }
+
+    /**
+     * Raider.die: in a raid, a leader's wave loses its leader, a player who killed it is a hero of the raid, and it
+     * leaves the raid (its health still counted).
+     */
+    static void raiderDie(Raider raider, DamageSource source) {
+        EntityLiving mob = raider.raiderMob();
+        if (mob.worldObj.isRemote) {
+            return;
+        }
+        Raid raidWhenKilled = raider.getCurrentRaid();
+        if (raidWhenKilled != null) {
+            if (raider.isPatrolLeader()) {
+                raidWhenKilled.removeLeader(raider.getWave());
+            }
+            Entity killer = source.getEntity();
+            if (killer instanceof EntityPlayer) {
+                raidWhenKilled.addHeroOfTheVillage(killer);
+            }
+            raidWhenKilled.removeFromRaid(mob.worldObj, raider, false);
+        }
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {
+        raiderDie(this, source);
+        super.onDeath(source);
+    }
+
+    /** Raider.hurtServer: the raid's bar shows it. */
+    @Override
+    public boolean attackEntityFrom(DamageSource source, float amount) {
+        boolean hurt = super.attackEntityFrom(source, amount);
+        if (!this.worldObj.isRemote && hasActiveRaid()) {
+            this.raid.updateBossbar();
+        }
+        return hurt;
+    }
+
+    /** Raider.requiresCustomPersistence and removeWhenFarAway: not despawned in a raid. */
+    @Override
+    protected boolean canDespawn() {
+        return this.raid == null && super.canDespawn();
+    }
+
+    /**
+     * Raider.pickUpItem: in an active raid whose wave has no leader, the ominous banner goes on its head (what it wore
+     * dropped by its chance) and it leads the wave; anything else by Mob's (false).
+     */
+    @Override
+    public boolean pickUpItem(EntityItem entity) {
+        ItemStack stack = entity.getEntityItem();
+        boolean hasRaidLeader = hasActiveRaid() && this.raid.getLeader(getWave()) != null;
+        if (hasActiveRaid() && !hasRaidLeader && OminousBanner.matches(stack)) {
+            ItemStack current = getEquipmentInSlot(4);
+            if (current != null && Math.max(this.rand.nextFloat() - 0.1F, 0.0F) < dropChance(4)) {
+                entityDropItem(current, 0.0F);
+            }
+            onItemPickup(entity, stack.stackSize);
+            setCurrentItemOrArmor(4, stack);
+            setEquipmentDropChance(4, 2.0F);
+            entity.setDead();
+            this.raid.setLeader(getWave(), this);
+            setPatrolLeader(true);
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Mob.checkDespawn with PatrollingMonster.removeWhenFarAway: patrolling, it is removed only beyond 128 blocks of
      * every player (not now and then beyond 32); else 1.7.10's despawning.
      */
     @Override
     protected void despawnEntity() {
-        if (!this.patrolling) {
+        if (!this.patrolling || this.raid != null) {
             super.despawnEntity();
             return;
         }
@@ -292,6 +461,13 @@ public abstract class EntityModRaider extends EntityModMonster {
         tag.setBoolean("Patrolling", this.patrolling);
         tag.setInteger("Wave", this.wave);
         tag.setBoolean("CanJoinRaid", this.canJoinRaid);
+        if (this.raid != null && !this.worldObj.isRemote) {
+            int id = Raids.get(this.worldObj)
+                .getId(this.raid);
+            if (id >= 0) {
+                tag.setInteger("RaidId", id);
+            }
+        }
     }
 
     @Override
@@ -303,6 +479,24 @@ public abstract class EntityModRaider extends EntityModMonster {
         this.patrolling = tag.getBoolean("Patrolling");
         this.wave = tag.getInteger("Wave");
         this.canJoinRaid = tag.getBoolean("CanJoinRaid");
+        readRaid(this, tag);
+    }
+
+    /** Raider.readAdditionalSaveData's raid: back in its raid's wave (health not counted again), a leader leading. */
+    static void readRaid(Raider raider, NBTTagCompound tag) {
+        EntityLiving mob = raider.raiderMob();
+        if (mob.worldObj == null || mob.worldObj.isRemote || !tag.hasKey("RaidId")) {
+            return;
+        }
+        Raid r = Raids.get(mob.worldObj)
+            .get(tag.getInteger("RaidId"));
+        raider.setCurrentRaid(r);
+        if (r != null) {
+            r.addWaveMob(mob.worldObj, raider.getWave(), raider, false);
+            if (raider.isPatrolLeader()) {
+                r.setLeader(raider.getWave(), raider);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ goals
@@ -489,6 +683,348 @@ public abstract class EntityModRaider extends EntityModMonster {
                 }
             } else {
                 this.mob.setAggressive(true);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ raid goals
+
+    /** The celebrating sound (Raider.makeSound of getCelebrateSound). */
+    void makeCelebrateSound() {
+        playSound(getCelebrateSound(), getSoundVolume(), getSoundPitch());
+    }
+
+    /** Raider.ALLOWED_ITEMS: an ominous banner lying with no pickup delay. */
+    static boolean allowedBanner(EntityItem e) {
+        return e.delayBeforeCanPickup <= 0 && e.isEntityAlive() && OminousBanner.matches(e.getEntityItem());
+    }
+
+    /**
+     * Raider.ObtainRaidLeaderBannerGoal: in an active raid not over, able to lead, not wearing the banner, its wave
+     * with no living leader, it goes (1.15) to an ominous banner within its follow range (8 up and down) it can reach
+     * - those it could not, not again for 600 ticks - and picks it up within 1.414.
+     */
+    public static class ObtainRaidLeaderBanner extends Goal {
+
+        private final EntityModRaider mob;
+        private java.util.Map<Integer, Long> unreachableBannerCache = new java.util.HashMap<>();
+        private Path pathToBanner;
+        private EntityItem pursuedBannerItemEntity;
+
+        public ObtainRaidLeaderBanner(EntityModRaider mob) {
+            this.mob = mob;
+            setFlags(MOVE);
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public boolean canUse() {
+            if (cannotPickUpBanner()) {
+                return false;
+            }
+            java.util.Map<Integer, Long> tempCache = new java.util.HashMap<>();
+            double followRange = this.mob
+                .getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.followRange)
+                .getAttributeValue();
+            long time = this.mob.worldObj.getTotalWorldTime();
+            for (EntityItem banner : (List<EntityItem>) this.mob.worldObj
+                .getEntitiesWithinAABB(EntityItem.class, this.mob.boundingBox.expand(followRange, 8.0D, followRange))) {
+                if (!allowedBanner(banner)) {
+                    continue;
+                }
+                Long until = this.unreachableBannerCache.get(banner.getEntityId());
+                if (until != null && time < until) {
+                    tempCache.put(banner.getEntityId(), until);
+                } else {
+                    Path path = this.mob.ai.navigation.createPath(banner, 1);
+                    if (path != null && path.canReach()) {
+                        this.pathToBanner = path;
+                        this.pursuedBannerItemEntity = banner;
+                        return true;
+                    }
+                    tempCache.put(banner.getEntityId(), time + 600L);
+                }
+            }
+            this.unreachableBannerCache = tempCache;
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.pursuedBannerItemEntity == null || this.pathToBanner == null) {
+                return false;
+            }
+            if (this.pursuedBannerItemEntity.isDead) {
+                return false;
+            }
+            return !this.pathToBanner.isDone() && !cannotPickUpBanner();
+        }
+
+        private boolean cannotPickUpBanner() {
+            if (!this.mob.hasActiveRaid() || this.mob.raid.isOver() || !this.mob.canBeLeader()) {
+                return true;
+            }
+            if (OminousBanner.matches(this.mob.getEquipmentInSlot(4))) {
+                return true;
+            }
+            Raider leader = this.mob.raid.getLeader(this.mob.getWave());
+            return leader != null && leader.raiderMob()
+                .isEntityAlive();
+        }
+
+        @Override
+        public void start() {
+            this.mob.ai.navigation.moveTo(this.pathToBanner, 1.15D);
+        }
+
+        @Override
+        public void stop() {
+            this.pathToBanner = null;
+            this.pursuedBannerItemEntity = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.pursuedBannerItemEntity != null
+                && this.pursuedBannerItemEntity.getDistanceSqToEntity(this.mob) < 1.414D * 1.414D) {
+                this.mob.pickUpItem(this.pursuedBannerItemEntity);
+            }
+        }
+    }
+
+    /**
+     * PathfindToRaidGoal: with no target and no rider steering it, in an active raid not over, outside the village,
+     * it walks toward the raid's center (15 sideways, 4 up and down, within 90 degrees of it) and each second
+     * recruits the raiders within 16 that are in no active raid and may join one.
+     */
+    public static class PathfindToRaid extends Goal {
+
+        private final EntityModRaider mob;
+        private int recruitmentTick;
+
+        public PathfindToRaid(EntityModRaider mob) {
+            this.mob = mob;
+            setFlags(MOVE);
+        }
+
+        private boolean inVillage() {
+            return Raids.isVillage(
+                this.mob.worldObj,
+                MathHelper.floor_double(this.mob.posX),
+                MathHelper.floor_double(this.mob.posY),
+                MathHelper.floor_double(this.mob.posZ));
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.mob.ai.getTarget() == null && this.mob.getControllingPassenger() == null
+                && this.mob.hasActiveRaid()
+                && !this.mob.raid.isOver()
+                && !inVillage();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.mob.hasActiveRaid() && !this.mob.raid.isOver() && !inVillage();
+        }
+
+        @Override
+        public void tick() {
+            if (!this.mob.hasActiveRaid()) {
+                return;
+            }
+            Raid raid = this.mob.raid;
+            if (this.mob.ticksExisted > this.recruitmentTick) {
+                this.recruitmentTick = this.mob.ticksExisted + 20;
+                recruitNearby(raid);
+            }
+            if (this.mob.ai.navigation.isDone()) {
+                Vec3 posTowards = RandomPos.defaultPosTowards(
+                    this.mob,
+                    15,
+                    4,
+                    Vec3.createVectorHelper(raid.centerX() + 0.5D, raid.centerY(), raid.centerZ() + 0.5D),
+                    Math.PI / 2);
+                if (posTowards != null) {
+                    this.mob.ai.navigation.moveTo(posTowards.xCoord, posTowards.yCoord, posTowards.zCoord, 1.0D);
+                }
+            }
+        }
+
+        @SuppressWarnings("unchecked")
+        private void recruitNearby(Raid raid) {
+            if (!raid.isActive()) {
+                return;
+            }
+            for (EntityLiving e : (List<EntityLiving>) this.mob.worldObj
+                .getEntitiesWithinAABB(EntityLiving.class, this.mob.boundingBox.expand(16.0D, 16.0D, 16.0D))) {
+                if (e instanceof Raider && !((Raider) e).hasActiveRaid() && Raids.canJoinRaid((Raider) e)) {
+                    raid.joinRaid(this.mob.worldObj, raid.getGroupsSpawned(), (Raider) e, null, true);
+                }
+            }
+        }
+    }
+
+    /**
+     * Raider.RaiderMoveThroughVillageGoal: in an active raid not over, with no target, it walks (1.05) to a home within
+     * 48 it has not been to lately (the last 2 or 3), a random one, by steps toward it (16 by 7 within 18 degrees, or 8
+     * by 7 within 90), until within its width and 1 of it, or stuck. Homes are beds (entity/Pois); where there are none
+     * (1.7.10's generated villages), the doors of 1.7.10's village.
+     */
+    public static class RaiderMoveThroughVillage extends Goal {
+
+        private final EntityModRaider raider;
+        private final double speedModifier;
+        private int[] poiPos;
+        private final List<int[]> visited = new ArrayList<>();
+        private final int distanceToPoi;
+        private boolean stuck;
+
+        public RaiderMoveThroughVillage(EntityModRaider mob, double speedModifier, int distanceToPoi) {
+            this.raider = mob;
+            this.speedModifier = speedModifier;
+            this.distanceToPoi = distanceToPoi;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            updateVisited();
+            return isValidRaid() && hasSuitablePoi() && this.raider.ai.getTarget() == null;
+        }
+
+        private boolean isValidRaid() {
+            return this.raider.hasActiveRaid() && !this.raider.raid.isOver();
+        }
+
+        @SuppressWarnings("unchecked")
+        private boolean hasSuitablePoi() {
+            int bx = MathHelper.floor_double(this.raider.posX), by = MathHelper.floor_double(this.raider.posY),
+                bz = MathHelper.floor_double(this.raider.posZ);
+            List<int[]> candidates = new ArrayList<>();
+            for (Pois.Poi p : Pois.inRange(this.raider.worldObj, bx, by, bz, 48, t -> t == Pois.HOME, Pois.Occupancy.ANY)) {
+                if (hasNotVisited(p.x, p.y, p.z)) {
+                    candidates.add(p.pos());
+                }
+            }
+            if (candidates.isEmpty() && this.raider.worldObj.villageCollectionObj != null) {
+                for (Village v : (List<Village>) this.raider.worldObj.villageCollectionObj.getVillageList()) {
+                    for (VillageDoorInfo d : (List<VillageDoorInfo>) v.getVillageDoorInfoList()) {
+                        double dx = d.posX - bx, dy = d.posY - by, dz = d.posZ - bz;
+                        if (dx * dx + dy * dy + dz * dz <= 48.0D * 48.0D && hasNotVisited(d.posX, d.posY, d.posZ)) {
+                            candidates.add(new int[] { d.posX, d.posY, d.posZ });
+                        }
+                    }
+                }
+            }
+            if (candidates.isEmpty()) {
+                return false;
+            }
+            this.poiPos = candidates.get(
+                this.raider.getRNG()
+                    .nextInt(candidates.size()));
+            return true;
+        }
+
+        private boolean closerToCenterThan(double dist) {
+            double dx = this.poiPos[0] + 0.5D - this.raider.posX, dy = this.poiPos[1] + 0.5D - this.raider.posY,
+                dz = this.poiPos[2] + 0.5D - this.raider.posZ;
+            return dx * dx + dy * dy + dz * dz < dist * dist;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.raider.ai.navigation.isDone()) {
+                return false;
+            }
+            return this.raider.ai.getTarget() == null && !closerToCenterThan(this.raider.width + this.distanceToPoi)
+                && !this.stuck;
+        }
+
+        @Override
+        public void stop() {
+            if (closerToCenterThan(this.distanceToPoi)) {
+                this.visited.add(this.poiPos);
+            }
+        }
+
+        @Override
+        public void start() {
+            this.raider.setNoActionTime(0);
+            this.raider.ai.navigation.moveTo(this.poiPos[0], this.poiPos[1], this.poiPos[2], this.speedModifier);
+            this.stuck = false;
+        }
+
+        @Override
+        public void tick() {
+            if (this.raider.ai.navigation.isDone()) {
+                Vec3 poiVec = Vec3.createVectorHelper(this.poiPos[0] + 0.5D, this.poiPos[1], this.poiPos[2] + 0.5D);
+                Vec3 nextPos = RandomPos.defaultPosTowards(this.raider, 16, 7, poiVec, Math.PI / 10);
+                if (nextPos == null) {
+                    nextPos = RandomPos.defaultPosTowards(this.raider, 8, 7, poiVec, Math.PI / 2);
+                }
+                if (nextPos == null) {
+                    this.stuck = true;
+                    return;
+                }
+                this.raider.ai.navigation.moveTo(nextPos.xCoord, nextPos.yCoord, nextPos.zCoord, this.speedModifier);
+            }
+        }
+
+        private boolean hasNotVisited(int x, int y, int z) {
+            for (int[] v : this.visited) {
+                if (v[0] == x && v[1] == y && v[2] == z) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void updateVisited() {
+            if (this.visited.size() > 2) {
+                this.visited.remove(0);
+            }
+        }
+    }
+
+    /**
+     * Raider.RaiderCelebration: alive with no target in a lost raid, it celebrates (its arms: the illagers' pose), its
+     * sound one time in 100, a jump one time in 50 unless it rides.
+     */
+    public static class RaiderCelebration extends Goal {
+
+        private final EntityModRaider mob;
+
+        public RaiderCelebration(EntityModRaider mob) {
+            this.mob = mob;
+            setFlags(MOVE);
+        }
+
+        @Override
+        public boolean canUse() {
+            Raid raid = this.mob.raid;
+            return this.mob.isEntityAlive() && this.mob.ai.getTarget() == null && raid != null && raid.isLoss();
+        }
+
+        @Override
+        public void start() {
+            this.mob.setCelebrating(true);
+        }
+
+        @Override
+        public void stop() {
+            this.mob.setCelebrating(false);
+        }
+
+        @Override
+        public void tick() {
+            if (this.mob.getRNG()
+                .nextInt(adjustedTickDelay(100)) == 0) {
+                this.mob.makeCelebrateSound();
+            }
+            if (this.mob.ridingEntity == null && this.mob.getRNG()
+                .nextInt(adjustedTickDelay(50)) == 0) {
+                this.mob.ai.jumpControl.jump();
             }
         }
     }

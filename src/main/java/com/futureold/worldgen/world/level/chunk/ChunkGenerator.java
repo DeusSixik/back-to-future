@@ -23,7 +23,7 @@ public interface ChunkGenerator {
 
     /**
      * 26.3's (NoiseBasedChunkGenerator's): the height of the first block of the column the heightmap's predicate stops
-     * at, from the noise alone. Not ported yet: the structures that stand on the surface need it (the stronghold does not).
+     * at, from the noise alone (platform/Terrain26). The structures that stand on the surface need it (villages).
      */
     default int getBaseHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {

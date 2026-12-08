@@ -394,6 +394,44 @@ public final class Terrain26 implements ChunkGenerator {
         };
     }
 
+    // ---- NoiseBasedChunkGenerator.getBaseHeight: a column from the noise alone (structures on the surface: villages) ----
+
+    @Override
+    public int getBaseHeight(final int x, final int z, final Heightmap.Types type, final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
+        final RandomState randomState) {
+        return this.iterateNoiseColumn(heightAccessor, randomState, x, z, type.isOpaque()).orElse(heightAccessor.getMinY());
+    }
+
+    // NoiseBasedChunkGenerator.iterateNoiseColumn (without the column it can also return: getBaseColumn is not used yet)
+    private java.util.OptionalInt iterateNoiseColumn(final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
+        final RandomState randomState, final int blockX, final int blockZ, final java.util.function.Predicate<BlockState> tester) {
+        NoiseSettings noiseSettings = this.settings.noiseSettings().clampToHeightAccessor(heightAccessor);
+        if (noiseSettings.height() <= 0) {
+            return java.util.OptionalInt.empty();
+        }
+
+        DensityVolume volume = new DensityVolume(1, noiseSettings.height(), 1, blockX, noiseSettings.minY(), blockZ);
+        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, null, this.settings, this.globalFluidPicker, Blender.empty(), volume)) {
+            Aquifer aquifer = noiseChunk.aquifer();
+            BlockState defaultState = this.settings.defaultBlock();
+            DensitySampler.Bound finalDensity = noiseChunk.cachingSamplers().get(this.settings.noiseRouter().finalDensity());
+
+            try (ScopedDensityBuffer densityBuffer = finalDensity.sampleVolume(noiseChunk.volume())) {
+                for (int y = volume.sizeY() - 1; y >= 0; y--) {
+                    float density = densityBuffer.get(volume.indexUnchecked(0, y, 0));
+                    int blockY = volume.blockY(y);
+                    BlockState baseState = aquifer.computeSubstance(blockX, blockY, blockZ, density);
+                    BlockState state = baseState == null ? defaultState : baseState;
+                    if (tester != null && tester.test(state)) {
+                        return java.util.OptionalInt.of(blockY + 1);
+                    }
+                }
+            }
+        }
+
+        return java.util.OptionalInt.empty();
+    }
+
     // NoiseBasedChunkGenerator.doFill (the section writes as ChunkAccess.setBlockState)
     private void doFill(final NoiseChunk noiseChunk, final ChunkAccess chunk) {
         Heightmap oceanFloor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);

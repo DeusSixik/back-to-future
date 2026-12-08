@@ -301,6 +301,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void raidBar(com.futureold.network.SignNet.RaidBar message) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> RaidBars.update(message));
+    }
+
+    @Override
     public void elderCurse(boolean sound) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> ElderGuardianCurse.start(sound));
@@ -844,6 +850,11 @@ public class ClientProxy extends CommonProxy {
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("piglin_head")), dragon);
         MinecraftForge.EVENT_BUS.register(dragon);
         MinecraftForge.EVENT_BUS.register(new FrostRender());
+        RaidBars raidBars = new RaidBars();
+        MinecraftForge.EVENT_BUS.register(raidBars);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(raidBars);
         MinecraftForge.EVENT_BUS.register(new LavaFog());
         MinecraftForge.EVENT_BUS.register(new WorldFog());
         MinecraftForge.EVENT_BUS.register(new BoatView());

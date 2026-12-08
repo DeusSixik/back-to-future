@@ -62,7 +62,10 @@ import com.futureold.trade.Trades;
  * harvest and bone meal); sleeping in its bed; meeting at its bell and gossiping; breeding with its food and a free bed
  * for the baby; babies playing tag and jumping on beds; the trades it shows a player holding their costs; gifts to a
  * hero; iron golems called by panicking or gossiping villagers; the village (the sections near taken places) it keeps
- * to. 1.7.10 has no raids: their activities (pre-raid, raid) are left out.
+ * to. Raids (entity/Raid): a raid near, it turns to pre-raid (before the first wave and between waves: rings its bell
+ * when near, goes to its meeting point or strolls fast in the village) or raid (hides, in a bed within 24 - its home
+ * else -, after a win goes out under the sky and celebrates, with fireworks); a bell heard during a raid does not make
+ * it hide; it sweats now and then (entity event 42: a mod's world event, client/EffectParticles).
  */
 public final class VillagerAi {
 
@@ -238,6 +241,8 @@ public final class VillagerAi {
         brain.addActivity(Activity.IDLE, Collections.emptyMap(), Brain.none(), idlePackage());
         brain.addActivity(Activity.PANIC, Collections.emptyMap(), Brain.none(), panicPackage());
         brain.addActivity(Activity.HIDE, Collections.emptyMap(), Brain.none(), hidePackage());
+        brain.addActivity(Activity.PRE_RAID, Collections.emptyMap(), Brain.none(), preRaidPackage());
+        brain.addActivity(Activity.RAID, Collections.emptyMap(), Brain.none(), raidPackage());
         brain.setCoreActivities(Collections.singleton(Activity.CORE));
         brain.setDefaultActivity(Activity.IDLE);
         brain.useDefaultActivity();
@@ -293,7 +298,7 @@ public final class VillagerAi {
     private static Object[] corePackage(EntityVillager v) {
         return new Object[] { 0, new Behaviors.Swim<EntityVillager>(0.8F), 0, Behaviors.<EntityVillager>interactWithDoor(),
             0, new Behaviors.LookAtTargetSink<EntityVillager>(45, 90), 0, new PanicTrigger(), 0, wakeUp(), 0,
-            reactToBell(), 0, validateNearbyPoi(VillagerAi::heldJobSite, Memory.JOB_SITE), 0,
+            reactToBell(), 0, setRaidStatus(), 0, validateNearbyPoi(VillagerAi::heldJobSite, Memory.JOB_SITE), 0,
             validateNearbyPoi(VillagerAi::acquirableJobSite, Memory.POTENTIAL_JOB_SITE), 1,
             new Behaviors.MoveToTargetSink<EntityVillager>(), 2, poiCompetitorScan(), 3,
             new LookAndFollowTradingPlayerSink(SPEED), 5,
@@ -307,8 +312,35 @@ public final class VillagerAi {
 
     /** validateBedPoi: a bed villagers sleep on, not occupied. */
     private static boolean validateBedPoi(World world, Pois.Poi p) {
-        Block b = world.getBlock(p.x, p.y, p.z);
-        return b instanceof BlockBed && !BlockBed.func_149976_c(world.getBlockMetadata(p.x, p.y, p.z));
+        return world.getBlock(p.x, p.y, p.z) instanceof BlockBed && !bedOccupied(world, p.x, p.y, p.z);
+    }
+
+    /**
+     * BedBlock.OCCUPIED of a bed; occupied with no one asleep in it (no villager whose sleeping place it is, no player
+     * sleeping there), it is freed first. Not 26.3's: before the mod kept a villager's sleeping place in its save, one
+     * saved asleep woke on load and left its bed occupied for good, which no villager could sleep in or take again.
+     */
+    @SuppressWarnings("unchecked")
+    static boolean bedOccupied(World level, int x, int y, int z) {
+        if (!(level.getBlock(x, y, z) instanceof BlockBed) || !BlockBed.func_149976_c(level.getBlockMetadata(x, y, z))) {
+            return false;
+        }
+        for (EntityVillager v : (List<EntityVillager>) level.getEntitiesWithinAABB(
+            EntityVillager.class,
+            net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 2, y - 2, z - 2, x + 3, y + 3, z + 3))) {
+            int[] p = Villagers.sleepingPos(v);
+            if (p != null && p[0] == x && p[1] == y && p[2] == z) {
+                return true;
+            }
+        }
+        for (EntityPlayer p : (List<EntityPlayer>) level.playerEntities) {
+            ChunkCoordinates c = p.playerLocation;
+            if (p.isPlayerSleeping() && c != null && c.posX == x && c.posY == y && c.posZ == z) {
+                return true;
+            }
+        }
+        BlockBed.func_149979_a(level, x, y, z, false);
+        return false;
     }
 
     private static Object[] workPackage(EntityVillager v, int profession) {
@@ -734,15 +766,204 @@ public final class VillagerAi {
         });
     }
 
-    /** ReactToBell: a bell heard (and no raid, which 1.7.10 has not): hide. */
+    /** ReactToBell: a bell heard and no raid near: hide. */
     private static OneShot<EntityVillager> reactToBell() {
         return OneShot.create(
             Behaviors.mem(Memory.HEARD_BELL_TIME, PRESENT),
             (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
-                Brain.of(body)
-                    .setActiveActivityIfPossible(Activity.HIDE);
+                if (raidAt(body) == null) {
+                    Brain.of(body)
+                        .setActiveActivityIfPossible(Activity.HIDE);
+                }
                 return true;
             });
+    }
+
+    // ------------------------------------------------------------------ raids
+
+    private static Raid raidAt(EntityLivingBase body) {
+        return Raids.getRaidAt(body.worldObj, bx(body), by(body), bz(body));
+    }
+
+    /**
+     * SetRaidStatus: one time in 20, a raid near makes raid its activity (and default) once its first wave is out and
+     * not between waves, else pre-raid.
+     */
+    private static OneShot<EntityVillager> setRaidStatus() {
+        return OneShot.create(Collections.emptyMap(), (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
+            if (level.rand.nextInt(20) != 0) {
+                return false;
+            }
+            Brain<EntityVillager> brain = Brain.of(body);
+            Raid raid = raidAt(body);
+            if (raid != null) {
+                Activity a = raid.hasFirstWaveSpawned() && !raid.isBetweenWaves() ? Activity.RAID : Activity.PRE_RAID;
+                brain.setDefaultActivity(a);
+                brain.setActiveActivityIfPossible(a);
+            }
+            return true;
+        });
+    }
+
+    /** ResetRaidStatus: one time in 20, with no raid near (or a stopped or lost one), back to idle and its day. */
+    private static OneShot<EntityVillager> resetRaidStatus() {
+        return OneShot.create(Collections.emptyMap(), (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
+            if (level.rand.nextInt(20) != 0) {
+                return false;
+            }
+            Raid raid = raidAt(body);
+            if (raid == null || raid.isStopped() || raid.isLoss()) {
+                Brain.of(body)
+                    .setDefaultActivity(Activity.IDLE);
+                updateActivityFromSchedule(body);
+            }
+            return true;
+        });
+    }
+
+    /** RingBell: one time in 20, within 3 of its meeting point, it rings the bell there. */
+    private static OneShot<EntityVillager> ringBell() {
+        return OneShot.create(
+            Behaviors.mem(Memory.MEETING_POINT, PRESENT),
+            (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
+                if (level.rand.nextFloat() <= 0.95F) {
+                    return false;
+                }
+                int[] g = Brain.of(body)
+                    .getMemory(Memory.MEETING_POINT)
+                    .get();
+                double dx = g[1] - bx(body), dy = g[2] - by(body), dz = g[3] - bz(body);
+                if (sameDimension(level, g) && dx * dx + dy * dy + dz * dz < 9.0D
+                    && level.getBlock(g[1], g[2], g[3]) instanceof com.futureold.block.BlockBell) {
+                    com.futureold.block.BlockBell.attemptToRing(level, g[1], g[2], g[3], -1, body);
+                }
+                return true;
+            });
+    }
+
+    /**
+     * MoveToSkySeeingSpot.hasNoBlocksAbove: the place sees the sky, nothing that blocks motion above its feet's height.
+     */
+    static boolean hasNoBlocksAbove(World level, EntityLivingBase body, int x, int y, int z) {
+        return level.canBlockSeeTheSky(x, y, z)
+            && com.futureold.entity.ai.Goals.RandomFloatAround.motionBlockingHeight(level, x, z) <= body.posY;
+    }
+
+    /** MoveToSkySeeingSpot: under a roof, it walks to a place within 10 (3 up and down) that sees the sky. */
+    private static OneShot<EntityVillager> moveToSkySeeingSpot(float speedModifier) {
+        return OneShot.create(
+            Behaviors.mem(Memory.WALK_TARGET, ABSENT),
+            (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
+                if (level.canBlockSeeTheSky(bx(body), by(body), bz(body))) {
+                    return false;
+                }
+                Random random = body.getRNG();
+                for (int i = 0; i < 10; i++) {
+                    int x = bx(body) + random.nextInt(20) - 10;
+                    int y = by(body) + random.nextInt(6) - 3;
+                    int z = bz(body) + random.nextInt(20) - 10;
+                    if (hasNoBlocksAbove(level, body, x, y, z)) {
+                        Brain.of(body)
+                            .setMemory(
+                                Memory.WALK_TARGET,
+                                new WalkTarget(
+                                    new PositionTracker.BlockPosTracker(x, y, z),
+                                    speedModifier,
+                                    0));
+                        break;
+                    }
+                }
+                return true;
+            });
+    }
+
+    private static Object[] preRaidPackage() {
+        return new Object[] { 0, ringBell(), 0,
+            Behaviors.<EntityVillager>triggerOneShuffled(
+                setWalkTargetFromBlockMemory(Memory.MEETING_POINT, SPEED * 1.5F, 2, 150, 200),
+                6,
+                villageBoundRandomStroll(SPEED * 1.5F, 10, 7),
+                2),
+            5, minimalLook(), 99, resetRaidStatus() };
+    }
+
+    private static Object[] raidPackage() {
+        return new Object[] { 0,
+            OneShot.<EntityVillager>sequence(
+                OneShot.<EntityVillager>triggerIf(b -> {
+                    Raid r = raidAt(b);
+                    return r != null && r.isVictory();
+                }),
+                Behaviors.<EntityVillager>triggerOneShuffled(
+                    moveToSkySeeingSpot(SPEED),
+                    5,
+                    villageBoundRandomStroll(SPEED * 1.1F, 10, 7),
+                    2)),
+            0, new CelebrateVillagersSurvivedRaid(600, 600), 2,
+            OneShot.<EntityVillager>sequence(
+                OneShot.<EntityVillager>triggerIf(b -> {
+                    Raid r = raidAt(b);
+                    return r != null && r.isActive() && !r.isVictory() && !r.isLoss();
+                }),
+                locateHidingPlace(24, SPEED * 1.4F, 1)),
+            5, minimalLook(), 99, resetRaidStatus() };
+    }
+
+    /**
+     * CelebrateVillagersSurvivedRaid: in a won raid, under the open sky, for 30 s: its celebrating sound one time in
+     * 100, one time in 200 a firework from its eyes (a burst of a random dye's color, flight 0 to 2).
+     */
+    static final class CelebrateVillagersSurvivedRaid extends Behavior<EntityVillager> {
+
+        private Raid currentRaid;
+
+        CelebrateVillagersSurvivedRaid(int minDuration, int maxDuration) {
+            super(Collections.emptyMap(), minDuration, maxDuration);
+        }
+
+        @Override
+        protected boolean checkExtraStartConditions(World level, EntityVillager body) {
+            this.currentRaid = raidAt(body);
+            return this.currentRaid != null && this.currentRaid.isVictory()
+                && hasNoBlocksAbove(level, body, bx(body), by(body), bz(body));
+        }
+
+        @Override
+        protected boolean canStillUse(World level, EntityVillager body, long timestamp) {
+            return this.currentRaid != null && !this.currentRaid.isStopped();
+        }
+
+        @Override
+        protected void stop(World level, EntityVillager body, long timestamp) {
+            this.currentRaid = null;
+            updateActivityFromSchedule(body);
+        }
+
+        @Override
+        protected void tick(World level, EntityVillager body, long timestamp) {
+            Random random = body.getRNG();
+            if (random.nextInt(100) == 0) {
+                Villagers.makeSound(body, "entity.villager.celebrate");
+            }
+            if (random.nextInt(200) == 0 && hasNoBlocksAbove(level, body, bx(body), by(body), bz(body))) {
+                int color = net.minecraft.item.ItemDye.field_150922_c[random.nextInt(16)];
+                int flightDuration = random.nextInt(3);
+                net.minecraft.item.ItemStack rocket = new net.minecraft.item.ItemStack(net.minecraft.init.Items.fireworks);
+                net.minecraft.nbt.NBTTagCompound fireworks = new net.minecraft.nbt.NBTTagCompound();
+                fireworks.setByte("Flight", (byte) flightDuration);
+                net.minecraft.nbt.NBTTagList explosions = new net.minecraft.nbt.NBTTagList();
+                net.minecraft.nbt.NBTTagCompound burst = new net.minecraft.nbt.NBTTagCompound();
+                burst.setByte("Type", (byte) 4);
+                burst.setIntArray("Colors", new int[] { color });
+                explosions.appendTag(burst);
+                fireworks.setTag("Explosions", explosions);
+                net.minecraft.nbt.NBTTagCompound tag = new net.minecraft.nbt.NBTTagCompound();
+                tag.setTag("Fireworks", fireworks);
+                rocket.setTagCompound(tag);
+                level.spawnEntityInWorld(
+                    new EntityModFirework(level, body.posX, body.posY + body.getEyeHeight(), body.posZ, rocket, body));
+            }
+        }
     }
 
     interface PoiTest {
@@ -779,9 +1000,7 @@ public final class VillagerAi {
     }
 
     private static boolean bedIsOccupied(World level, int[] g, EntityVillager body) {
-        Block b = level.getBlock(g[1], g[2], g[3]);
-        return b instanceof BlockBed && BlockBed.func_149976_c(level.getBlockMetadata(g[1], g[2], g[3]))
-            && !Villagers.isSleeping(body);
+        return bedOccupied(level, g[1], g[2], g[3]) && !Villagers.isSleeping(body);
     }
 
     @SuppressWarnings("unchecked")
@@ -1361,17 +1580,20 @@ public final class VillagerAi {
             int[] p = this.aboveFarmlandPos;
             if (p == null || closerToCenterThan(new int[] { 0, p[0], p[1], p[2] }, body, 1.0D)) {
                 if (p != null && timestamp > this.nextOkStartTime) {
+                    // the block as it was before this tick's work (26.3's blockState): a crop harvested is planted
+                    // again the next tick, the planted one left the tick after
                     Block b = level.getBlock(p[0], p[1], p[2]);
                     Block below = level.getBlock(p[0], p[1] - 1, p[2]);
-                    if (isCrop(b) && isMaxAge(level, p[0], p[1], p[2])) {
+                    boolean crop = isCrop(b);
+                    boolean ripe = crop && isMaxAge(level, p[0], p[1], p[2]);
+                    boolean air = b.isAir(level, p[0], p[1], p[2]);
+                    if (ripe) {
                         level.func_147480_a(p[0], p[1], p[2], true);
                     }
-                    if (level.isAirBlock(p[0], p[1], p[2]) && below instanceof net.minecraft.block.BlockFarmland
-                        && Villagers.hasFarmSeeds(body)) {
+                    if (air && below instanceof net.minecraft.block.BlockFarmland && Villagers.hasFarmSeeds(body)) {
                         Villagers.plantSeed(body, p[0], p[1], p[2]);
                     }
-                    b = level.getBlock(p[0], p[1], p[2]);
-                    if (isCrop(b) && !isMaxAge(level, p[0], p[1], p[2])) {
+                    if (crop && !ripe) {
                         this.valid.removeIf(v -> v[0] == p[0] && v[1] == p[1] && v[2] == p[2]);
                         this.aboveFarmlandPos = pick(level);
                         if (this.aboveFarmlandPos != null) {
@@ -2030,9 +2252,8 @@ public final class VillagerAi {
                     return false;
                 }
             }
-            Block b = level.getBlock(g[1], g[2], g[3]);
-            return closerToCenterThan(g, body, 2.0D) && b instanceof BlockBed
-                && !BlockBed.func_149976_c(level.getBlockMetadata(g[1], g[2], g[3]));
+            return closerToCenterThan(g, body, 2.0D) && level.getBlock(g[1], g[2], g[3]) instanceof BlockBed
+                && !bedOccupied(level, g[1], g[2], g[3]);
         }
 
         @Override
@@ -2490,20 +2711,27 @@ public final class VillagerAi {
             });
     }
 
-    /** SetHiddenState: hidden the seconds near its hiding place (or 300 ticks after the bell), it goes back to its day. */
+    /**
+     * SetHiddenState: hidden the seconds near its hiding place (or 300 ticks after the bell), it goes back to its day.
+     * Not 26.3's: with no hiding place found (no bed within 32 and no home: 1.7.10's villages have no beds) the 300
+     * ticks end it too; 26.3 waits for a hiding place, and ReactToBell keeps the villager hiding, standing, for good.
+     */
     private static OneShot<EntityVillager> setHiddenState(int seconds, int closeEnoughDist) {
         int stayHiddenTicks = seconds * 20;
         int[] ticksHidden = { 0 };
         return OneShot.create(
-            Behaviors.mem(Memory.HIDING_PLACE, PRESENT, Memory.HEARD_BELL_TIME, PRESENT),
+            Behaviors.mem(Memory.HIDING_PLACE, REGISTERED, Memory.HEARD_BELL_TIME, PRESENT),
             (OneShot.Trigger<EntityVillager>) (level, body, timestamp) -> {
                 Brain<EntityVillager> brain = Brain.of(body);
                 long triggered = brain.getMemory(Memory.HEARD_BELL_TIME)
                     .get();
                 boolean timedOut = triggered + 300L <= timestamp;
                 if (ticksHidden[0] <= stayHiddenTicks && !timedOut) {
-                    int[] g = brain.getMemory(Memory.HIDING_PLACE)
-                        .get();
+                    Optional<int[]> place = brain.getMemory(Memory.HIDING_PLACE);
+                    if (!place.isPresent()) {
+                        return false;
+                    }
+                    int[] g = place.get();
                     double dx = g[1] - bx(body), dy = g[2] - by(body), dz = g[3] - bz(body);
                     if (dx * dx + dy * dy + dz * dz < closeEnoughDist * closeEnoughDist) {
                         ticksHidden[0]++;

@@ -32,6 +32,7 @@ public class ChunkAccess implements LevelHeightAccessor {
     private final BlockState[][] sections;
     private final Map<Heightmap.Types, Heightmap> heightmaps = new EnumMap<>(Heightmap.Types.class);
     private final java.util.List<BlockPos> postProcessing = new java.util.ArrayList<>();
+    private final java.util.List<com.futureold.worldgen.nbt.CompoundTag> entities = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
     /** The block entities generation wrote (a chest's loot table, a spawner's mob), by position (ProtoChunk's). */
     private final Map<BlockPos, com.futureold.worldgen.world.level.block.entity.BlockEntity> blockEntities = new java.util.HashMap<>();
     /** ChunkStatus.heightmapsAfter of the chunk's persisted status: generation's until TERRAIN is done, then the final. */
@@ -268,5 +269,22 @@ public class ChunkAccess implements LevelHeightAccessor {
     /** The block entities generation made, by position (the game makes their tile entities: platform/BlockEntities26). */
     public Map<BlockPos, com.futureold.worldgen.world.level.block.entity.BlockEntity> blockEntities() {
         return blockEntities;
+    }
+
+    /** ProtoChunk.addEntity: a mob generation placed (a structure's), saved as 26.3 saves it (platform/Entities26). */
+    public void addEntity(final com.futureold.worldgen.nbt.CompoundTag tag) {
+        entities.add(tag);
+    }
+
+    /** ProtoChunk.addEntity: the entity's saved tag, as 26.3 keeps it (not a passenger: its vehicle saves it). */
+    public void addEntity(final com.futureold.worldgen.world.entity.Entity entity) {
+        if (!entity.isPassenger()) {
+            this.addEntity(entity.save());
+        }
+    }
+
+    /** The mobs generation placed in the chunk (ProtoChunk.getEntities). */
+    public java.util.List<com.futureold.worldgen.nbt.CompoundTag> getEntities() {
+        return entities;
     }
 }

@@ -29,10 +29,11 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * (illager_friends: the illagers) stay safe, as 26.3's code has it, though the wiki says otherwise. Its axe (an axe's
  * hit puts a shield down for 5 s: entity/Shields) is 1.7.10's iron axe, which hits for 5 more, not 26.3's 8.
  * <p>
- * Its door goals (VindicatorBreakDoorGoal, RaiderOpenDoorGoal) and opening doors (customServerAiStep: only where it is
- * raided) need raids, which the mod has not yet (EntityModRaider): it opens none. It drops 0 to 1 emerald when a
- * player kills it (looting 0 to 1 more a level; no ominous bottle: 26.3 gives only the pillager's captain one), its
- * axe as equipment, a captain its banner. Raid buffs (Sharpness I, II after wave 5) wait for raids.
+ * In a raid (entity/Raid) its paths go through doors only where a raid is (customServerAiStep: isRaided), it opens
+ * them (RaiderOpenDoorGoal) and, on normal and hard, breaks the closed ones it bumps into one time in 5 or so
+ * (VindicatorBreakDoorGoal: 240 ticks, with mobGriefing). It drops 0 to 1 emerald when a player kills it (looting 0 to
+ * 1 more a level; no ominous bottle: 26.3 gives only the pillager's captain one), its axe as equipment, a captain its
+ * banner. A raid gives it an iron axe instead of the spawn's, with Sharpness I (II after wave 5) by the raid's odds.
  */
 public class EntityVindicator extends EntityModIllager {
 
@@ -54,6 +55,8 @@ public class EntityVindicator extends EntityModIllager {
     private void registerGoals() {
         this.ai.goalSelector.addGoal(0, new Goals.Float(this.ai));
         this.ai.goalSelector.addGoal(1, new Goals.AvoidEntity(this.ai, EntityCreaking.class, 8.0F, 1.0D, 1.2D));
+        this.ai.goalSelector.addGoal(2, new BreakDoorInRaid(this));
+        this.ai.goalSelector.addGoal(3, new RaiderOpenDoor(this));
         this.ai.goalSelector.addGoal(4, new HoldGroundAttack(this, 10.0F));
         this.ai.goalSelector.addGoal(5, new MonsterGoals.AggressiveMelee(this.ai, 1.0D, false));
         this.ai.targetSelector.addGoal(
@@ -78,10 +81,65 @@ public class EntityVindicator extends EntityModIllager {
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(5.0D);
     }
 
-    /** customServerAiStep: it opens doors only where it is raided (no raids yet: nowhere). */
+    /** customServerAiStep: its paths go through doors only where it is raided. */
     @Override
     protected void customServerAiStep() {
-        this.ai.navigation.setCanOpenDoors(false);
+        this.ai.navigation.setCanOpenDoors(
+            Raids.isRaided(
+                this.worldObj,
+                net.minecraft.util.MathHelper.floor_double(this.posX),
+                net.minecraft.util.MathHelper.floor_double(this.posY),
+                net.minecraft.util.MathHelper.floor_double(this.posZ)));
+    }
+
+    /** applyRaidBuffs: an iron axe, by the raid's odds with Sharpness I (II after wave 5: raid/vindicator*). */
+    @Override
+    public void applyRaidBuffs(int wave, boolean isCaptain) {
+        ItemStack axe = new ItemStack(Items.iron_axe);
+        if (this.raid != null && this.rand.nextFloat() <= this.raid.getEnchantOdds()) {
+            axe.addEnchantment(
+                net.minecraft.enchantment.Enchantment.sharpness,
+                wave > this.raid.getNumGroups(net.minecraft.world.EnumDifficulty.NORMAL) ? 2 : 1);
+        }
+        setCurrentItemOrArmor(0, axe);
+    }
+
+    /**
+     * Vindicator.VindicatorBreakDoorGoal: BreakDoorGoal on normal and hard (DOOR_BREAKING_PREDICATE), in an active
+     * raid, tried one time in 5 or so (reducedTickDelay(10)); starting, it is not idle.
+     */
+    static final class BreakDoorInRaid extends MonsterGoals.BreakDoor {
+
+        private final EntityVindicator vindicator;
+
+        BreakDoorInRaid(EntityVindicator vindicator) {
+            super(vindicator.ai);
+            this.vindicator = vindicator;
+            setFlags(MOVE);
+        }
+
+        @Override
+        protected boolean validDifficulty() {
+            net.minecraft.world.EnumDifficulty d = this.vindicator.worldObj.difficultySetting;
+            return d == net.minecraft.world.EnumDifficulty.NORMAL || d == net.minecraft.world.EnumDifficulty.HARD;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.vindicator.hasActiveRaid() && super.canContinueToUse();
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.vindicator.hasActiveRaid() && this.vindicator.getRNG()
+                .nextInt(reducedTickDelay(10)) == 0 && super.canUse();
+        }
+
+        @Override
+        public void start() {
+            super.start();
+            this.vindicator.setNoActionTime(0);
+        }
     }
 
     /** getArmPose: aggressive, celebrating, or the arms crossed. */
@@ -108,10 +166,14 @@ public class EntityVindicator extends EntityModIllager {
 
     // ------------------------------------------------------------------ spawning
 
-    /** finalizeSpawn: Raider's and PatrollingMonster's, then the iron axe (out of a raid) and its enchanting. */
+    /**
+     * finalizeSpawn: Raider's and PatrollingMonster's, its paths through doors, then the iron axe (out of a raid) and
+     * its enchanting.
+     */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         IEntityLivingData data = super.onSpawnWithEgg(groupData);
+        this.ai.navigation.setCanOpenDoors(true);
         populateDefaultEquipmentSlots();
         Monsters.enchantEquipment(this);
         return data;

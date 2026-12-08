@@ -94,6 +94,13 @@ final class BlockEntities26 {
             }
             // Chunk.setTileEntity, not World's: the chunk is not the world's yet
             chunk.func_150812_a(x, y, z, te);
+            if (te instanceof net.minecraft.tileentity.TileEntityFlowerPot pot) {
+                // a potted plant: LegacyStates.special
+                ItemStack plant = LegacyStates.pottedPlant(meta);
+                if (plant != null) {
+                    pot.func_145964_a(plant.getItem(), plant.getItemDamage());
+                }
+            }
             Gen gen = gens == null ? null : gens.get(k);
             if (gen != null) {
                 apply(te, gen);

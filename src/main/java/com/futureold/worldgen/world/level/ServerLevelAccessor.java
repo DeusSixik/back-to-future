@@ -2,7 +2,10 @@ package com.futureold.worldgen.world.level;
 
 import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.world.DifficultyInstance;
+import com.futureold.worldgen.world.entity.Entity;
 import com.futureold.worldgen.world.level.block.entity.BlockEntity;
+import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 
 /** Shim of 26.3's {@code ServerLevelAccessor}: in generation, the region (WorldGenLevel). */
 public interface ServerLevelAccessor extends LevelAccessor {
@@ -13,4 +16,30 @@ public interface ServerLevelAccessor extends LevelAccessor {
      */
     @Nullable
     BlockEntity getBlockEntity(BlockPos pos);
+
+    /** What 26.3 reaches through {@code getLevel()}: the level's seed and generator. */
+    Level getLevel();
+
+    /** 26.3's: a structure's mob, kept in its chunk until the game makes it (platform/Entities26). */
+    default void addFreshEntityWithPassengers(final Entity entity) {
+        throw new UnsupportedOperationException("futureold: no mobs here");
+    }
+
+    /** 26.3's; the game's mob reads its own local difficulty when it is placed. */
+    default DifficultyInstance getCurrentDifficultyAt(final BlockPos pos) {
+        return DifficultyInstance.NONE;
+    }
+
+    /** What 26.3 reaches through {@code getLevel()}: the server level. */
+    interface Level {
+
+        ChunkSource getChunkSource();
+
+        long getSeed();
+    }
+
+    interface ChunkSource {
+
+        ChunkGenerator getGenerator();
+    }
 }

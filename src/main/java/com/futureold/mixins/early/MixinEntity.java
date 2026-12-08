@@ -137,6 +137,97 @@ public abstract class MixinEntity implements Stuck {
         }
     }
 
+    @Shadow
+    public float stepHeight;
+    @Shadow
+    protected boolean isInWeb;
+
+    /** The box before this move and its horizontal part (after the scaling above and a cobweb's), for the step up. */
+    @Unique
+    private AxisAlignedBB futureold$moveFrom;
+    @Unique
+    private double futureold$moveX;
+    @Unique
+    private double futureold$moveZ;
+
+    @Inject(method = "moveEntity", at = @At("HEAD"))
+    private void futureold$stepFrom(double x, double y, double z, CallbackInfo ci) {
+        // Attributes.STEP_HEIGHT 0.6 (1.7.10's living default 0.5; also when something sets that default again)
+        if (this.stepHeight == 0.5F && (Object) this instanceof net.minecraft.entity.EntityLivingBase) {
+            this.stepHeight = 0.6F;
+        }
+        double web = this.isInWeb ? 0.25D : 1.0D;
+        this.futureold$moveFrom = this.boundingBox.copy();
+        this.futureold$moveX = x * web;
+        this.futureold$moveZ = z * web;
+    }
+
+    /**
+     * 26.3's Entity.collide steps up to the lowest of the heights of what it collides with (collectCandidateStepUpHeights)
+     * that gets it further than without the step; 1.7.10 always rises by the whole step height first, so a 1/16 rise
+     * under a lintel (a dirt path before a door, the head then in the wall above it) stopped mobs and players. Vanilla's
+     * step then rises by that height (its step down and its check against the move without a step stay).
+     */
+    @Redirect(
+        method = "moveEntity",
+        at = @At(
+            value = "FIELD",
+            target = "Lnet/minecraft/entity/Entity;stepHeight:F",
+            opcode = org.objectweb.asm.Opcodes.GETFIELD,
+            ordinal = 1))
+    private float futureold$stepUpHeight(Entity self) {
+        AxisAlignedBB from = this.futureold$moveFrom;
+        if (from == null) {
+            return this.stepHeight;
+        }
+        double dx = this.futureold$moveX;
+        double dz = this.futureold$moveZ;
+        double plainX = this.boundingBox.minX - from.minX;
+        double plainZ = this.boundingBox.minZ - from.minZ;
+        double plain = plainX * plainX + plainZ * plainZ;
+        java.util.List<?> colliders = this.worldObj
+            .getCollidingBoundingBoxes(self, from.addCoord(dx, this.stepHeight, dz));
+        float[] candidates = new float[colliders.size() * 2];
+        int n = 0;
+        for (Object o : colliders) {
+            AxisAlignedBB box = (AxisAlignedBB) o;
+            for (double y : new double[] { box.minY, box.maxY }) {
+                float relative = (float) (y - from.minY);
+                if (relative > 0.0F && relative < this.stepHeight) {
+                    candidates[n++] = relative;
+                }
+            }
+        }
+        java.util.Arrays.sort(candidates, 0, n);
+        for (int i = 0; i < n; i++) {
+            if (i > 0 && candidates[i] == candidates[i - 1]) {
+                continue;
+            }
+            // vanilla's step with this height: up, then along x and z through what is about that move
+            float h = candidates[i];
+            java.util.List<?> boxes = this.worldObj.getCollidingBoundingBoxes(self, from.addCoord(dx, h, dz));
+            AxisAlignedBB bb = from.copy();
+            double y = h;
+            for (Object o : boxes) {
+                y = ((AxisAlignedBB) o).calculateYOffset(bb, y);
+            }
+            bb.offset(0.0D, y, 0.0D);
+            double x = dx;
+            for (Object o : boxes) {
+                x = ((AxisAlignedBB) o).calculateXOffset(bb, x);
+            }
+            bb.offset(x, 0.0D, 0.0D);
+            double z = dz;
+            for (Object o : boxes) {
+                z = ((AxisAlignedBB) o).calculateZOffset(bb, z);
+            }
+            if (x * x + z * z > plain) {
+                return h;
+            }
+        }
+        return this.stepHeight;
+    }
+
     /** Slime's and honey's effects on what moves over them (BlockSticky.afterMove). */
     @Inject(method = "moveEntity", at = @At("RETURN"))
     private void futureold$sticky(double x, double y, double z, CallbackInfo ci) {

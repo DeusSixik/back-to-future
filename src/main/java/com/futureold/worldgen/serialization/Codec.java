@@ -194,6 +194,16 @@ public interface Codec<A> {
         return unit(() -> value);
     }
 
+    /** DFU's: a codec of an encoder and a decoder (the decoder here: the shim only reads). */
+    static <A> Codec<A> of(final Encoder<A> encoder, final Codec<A> decoder) {
+        return decoder;
+    }
+
+    /** DFU's Decoder.map: the value read, mapped. */
+    default <S> Codec<S> map(final Function<? super A, ? extends S> function) {
+        return in -> this.decodeJson(in).map(function);
+    }
+
     static <A> Codec<A> unit(Supplier<A> value) {
         return MapCodec.unit(value).codec();
     }

@@ -25,8 +25,9 @@ import com.futureold.worldgen.world.ticks.LevelTickAccess;
 
 /**
  * 26.3's WorldGenRegion at the FEATURES step: the 3×3 chunks around one (its write radius 1), with its random and
- * biomes. Ticks asked for are kept in the chunk (ChunkAccess.postProcessing has the fluids to wake); entities, block
- * entities, light and points of interest are not generation's yet.
+ * biomes. Ticks asked for are kept in the chunk (ChunkAccess.postProcessing has the fluids to wake), and so are the
+ * data of block entities and a structure's mobs (the game makes them: BlockEntities26, Entities26); light and points
+ * of interest are the game's.
  */
 final class WorldGenRegion26 implements WorldGenLevel {
 
@@ -50,7 +51,18 @@ final class WorldGenRegion26 implements WorldGenLevel {
         this.random = generator.randomState().getOrCreateRandomFactory(WORLDGEN_REGION_RANDOM).at(center.getPos().getWorldPosition());
         this.biomeManager = new BiomeManager(this::getNoiseBiome, BiomeManager.obfuscateSeed(generator.seed()));
         ChunkSource source = () -> generator;
-        this.level = () -> source;
+        this.level = new Level() {
+
+            @Override
+            public ChunkSource getChunkSource() {
+                return source;
+            }
+
+            @Override
+            public long getSeed() {
+                return generator.seed();
+            }
+        };
     }
 
     private Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
@@ -206,6 +218,19 @@ final class WorldGenRegion26 implements WorldGenLevel {
         }
         chunk.setBlockEntity(blockEntity);
         return blockEntity;
+    }
+
+    // ---- mobs: a structure's, kept in their chunk as 26.3's proto chunk keeps them (Entities26 in the game) ----
+
+    /** 26.3's WorldGenRegion.addFreshEntity (a template's mob has no passengers). */
+    @Override
+    public void addFreshEntityWithPassengers(final com.futureold.worldgen.world.entity.Entity entity) {
+        int xc = SectionPos.blockToSectionCoord(entity.getBlockX());
+        int zc = SectionPos.blockToSectionCoord(entity.getBlockZ());
+        ChunkAccess chunk = this.getChunk(xc, zc);
+        if (chunk != null) {
+            chunk.addEntity(entity);
+        }
     }
 
     // ---- ticks: kept for the game (fluids through postProcessing, as 26.3 wakes them) ----

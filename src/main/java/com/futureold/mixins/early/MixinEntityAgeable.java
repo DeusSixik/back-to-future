@@ -33,7 +33,11 @@ public abstract class MixinEntityAgeable implements AgeLock.Lockable {
     @Inject(method = "setScale", at = @At("HEAD"), cancellable = true)
     private void futureold$villagerSize(float scale, CallbackInfo ci) {
         if ((Object) this instanceof net.minecraft.entity.passive.EntityVillager) {
-            com.futureold.entity.Villagers.resize((net.minecraft.entity.passive.EntityVillager) (Object) this, scale < 1.0F);
+            // asleep it keeps its sleeping size (0.2): a baby's or a parent's age counting each tick set it back
+            if (!com.futureold.entity.Villagers.isSleeping((net.minecraft.entity.Entity) (Object) this)) {
+                com.futureold.entity.Villagers
+                    .resize((net.minecraft.entity.passive.EntityVillager) (Object) this, scale < 1.0F);
+            }
             ci.cancel();
         }
     }

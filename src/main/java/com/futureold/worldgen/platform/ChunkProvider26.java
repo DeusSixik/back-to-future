@@ -65,6 +65,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private final Map<Long, Map<Integer, int[]>> tiles = new ConcurrentHashMap<>();
     /** Per column: what generation wrote into its block entities (a chest's loot, a spawner's mob), until assembled. */
     private final Map<Long, Map<Integer, BlockEntities26.Gen>> blockEntities = new ConcurrentHashMap<>();
+    /** Per column: the mobs generation placed (Entities26), until the chunk is in the world. */
+    private final Map<Long, java.util.List<com.futureold.worldgen.nbt.CompoundTag>> entities = new ConcurrentHashMap<>();
 
     public ChunkProvider26(World world) {
         this.world = world;
@@ -95,6 +97,10 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         Map<Integer, BlockEntities26.Gen> gens = BlockEntities26.of(chunk);
         if (gens != null) {
             blockEntities.put(key(ctx.cx(), ctx.cz()), gens);
+        }
+        java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = Entities26.of(chunk);
+        if (mobs != null) {
+            entities.put(key(ctx.cx(), ctx.cz()), mobs);
         }
         int top = chunk.getHighestFilledSectionIndex();
         if (top < 0) {
@@ -209,7 +215,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
      * The post processing's fluid ticks of a chunk of a world "Default (26.3)", once it and the chunks next to it are
      * in the world (26.3 ticks a chunk's fluids when it is full, with its neighbours loaded): a 1.7.10 fluid flowing
      * into a chunk not loaded makes it, whose own fluids then woke at once would make the next (a flight over new
-     * chunks made a chain of them). The ticks of a chunk waiting are kept until they are scheduled.
+     * chunks made a chain of them). The ticks of a chunk waiting are kept until they are scheduled. The mobs generation
+     * placed in the chunk go into the world then too ({@link Entities26}).
      */
     public static final class Wake {
 
@@ -221,10 +228,16 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 return;
             }
             ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
+            Chunk chunk = event.getChunk();
+            if (!provider.entities.isEmpty()) {
+                java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = provider.entities.remove(key(chunk.xPosition, chunk.zPosition));
+                if (mobs != null) {
+                    Entities26.spawn(world, chunk, mobs);
+                }
+            }
             if (provider.toWake.isEmpty()) {
                 return;
             }
-            Chunk chunk = event.getChunk();
             for (int dz = -1; dz <= 1; dz++) {
                 for (int dx = -1; dx <= 1; dx++) {
                     tryWake(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);

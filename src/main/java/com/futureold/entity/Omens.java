@@ -21,11 +21,10 @@ import cpw.mods.fml.relauncher.SideOnly;
  * 26.3's bad omen, raid omen and trial omen (MobEffects.BAD_OMEN, RAID_OMEN, TRIAL_OMEN: neutral, colors 0x0B6138,
  * 0xDE4058 and 0x16A6A6, each with its sound when added - event.mob_effect.*), which 1.7.10 lacks; a trial spawner
  * turns bad omen into trial omen (block/TrialSpawner); the ominous bottle gives bad omen (item/
- * ItemOminousBottle). BadOmenMobEffect: a player (not in peaceful) with it in a village - 1.7.10's village, within
- * its radius (26.3's isVillage: within a section of the village's points of interest) - has it turned into 30 s of raid
- * omen of its level, the place kept ("raid_omen_position" in the player's data). RaidOmenMobEffect: at its last tick
- * it would start (or extend) the raid there (Raids.createOrExtendRaid) and forget the place; raids are not in the mod
- * yet (entity/EntityModRaider), so it ends as with 26.3's raids disabled.
+ * ItemOminousBottle). BadOmenMobEffect: a player (not in peaceful) with it in a village (entity/Raids.isVillage) where
+ * no raid is, or one below level 5, has it turned into 30 s of raid omen of its level, the place kept
+ * ("raid_omen_position" in the player's data). RaidOmenMobEffect: at its last tick it starts (or extends) the raid
+ * there (entity/Raids.createOrExtendRaid) and forgets the place.
  * <p>
  * Their ids are the first free ones after the glowing's; their icons 26.3's sprites. 1.7.10 has no effects without
  * particles (26.3's bottle hides bad omen's) nor raid and trial omens' own sprites: all show the effect's colored
@@ -83,11 +82,17 @@ public final class Omens {
             return duration == 1;
         }
 
-        /** applyEffectTick: the raid at the kept place (none in the mod yet), the place forgotten. */
+        /** applyEffectTick: the raid at the kept place started or extended, the place forgotten. */
         @Override
         public void performEffect(EntityLivingBase e, int amplifier) {
             if (e instanceof EntityPlayerMP && e.getEntityData()
                 .hasKey(RAID_OMEN_POSITION)) {
+                int[] pos = e.getEntityData()
+                    .getIntArray(RAID_OMEN_POSITION);
+                if (pos.length == 3 && !e.worldObj.isRemote) {
+                    Raids.get(e.worldObj)
+                        .createOrExtendRaid((EntityPlayerMP) e, pos[0], pos[1], pos[2]);
+                }
                 e.getEntityData()
                     .removeTag(RAID_OMEN_POSITION);
             }
@@ -147,9 +152,9 @@ public final class Omens {
         }
     }
 
-    /** ServerLevel.isVillage, by 1.7.10's villages: within a village's radius. */
+    /** ServerLevel.isVillage (entity/Raids). */
     public static boolean isVillage(World world, int x, int y, int z) {
-        return world.villageCollectionObj != null && world.villageCollectionObj.findNearestVillage(x, y, z, 0) != null;
+        return Raids.isVillage(world, x, y, z);
     }
 
     /**
@@ -177,7 +182,11 @@ public final class Omens {
             if (!isVillage(p.worldObj, x, y, z)) {
                 return;
             }
-            // no raid there (raids are not in the mod yet): raid omen, the place kept, bad omen gone
+            Raid raid = Raids.getRaidAt(p.worldObj, x, y, z);
+            if (raid != null && raid.getRaidOmenLevel() >= raid.getMaxRaidOmenLevel()) {
+                return;
+            }
+            // raid omen, the place kept, bad omen gone
             int amplifier = bad.getAmplifier();
             p.removePotionEffect(BAD_OMEN.id);
             p.addPotionEffect(new PotionEffect(RAID_OMEN.id, 600, amplifier));

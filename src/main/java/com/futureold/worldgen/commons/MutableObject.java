@@ -1,7 +1,7 @@
 // Shim of Commons Lang 3.15's MutableObject (1.7.10's 3.3.2 has no get/set).
 package com.futureold.worldgen.commons;
 
-public class MutableObject<T> {
+public class MutableObject<T> implements java.util.function.Supplier<T> {
 
     private T value;
 
@@ -11,6 +11,7 @@ public class MutableObject<T> {
         this.value = value;
     }
 
+    @Override
     public T get() {
         return value;
     }

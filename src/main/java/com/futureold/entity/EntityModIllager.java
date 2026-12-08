@@ -6,11 +6,13 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.world.World;
 
+import com.futureold.entity.ai.MonsterGoals;
+
 /**
  * 26.3's AbstractIllager over the mod's Raider: its arm pose (crossed by default; the client's model, client/
  * ModelIllager), no attacking baby villagers (canAttack), and the illager_friends for allies while neither has a team
  * (considersEntityAsAlly: they do not target each other). Not undead (1.7.10's EntityMob of the mod is). Its
- * RaiderOpenDoorGoal needs a raid (see EntityModRaider) and is left out with them.
+ * RaiderOpenDoorGoal ({@link RaiderOpenDoor}) opens doors only in an active raid (26.3 gives it the vindicator only).
  */
 public abstract class EntityModIllager extends EntityModRaider {
 
@@ -43,5 +45,56 @@ public abstract class EntityModIllager extends EntityModRaider {
     public boolean considersEntityAsAlly(Entity other) {
         return EntityTags.is(other, "illager_friends") && getTeam() == null
             && !(other instanceof EntityLivingBase && ((EntityLivingBase) other).getTeam() != null);
+    }
+
+    /**
+     * AbstractIllager.RaiderOpenDoorGoal (OpenDoorGoal, the door not closed after): in an active raid, bumping into a
+     * wooden door on its way, it opens it - and, as 26.3's OpenDoorGoal stops right after, shuts it the next time its
+     * goals are looked at.
+     */
+    public static class RaiderOpenDoor extends MonsterGoals.DoorInteract {
+
+        private final EntityModRaider raider;
+        private final boolean closeDoor;
+        private int forgetTime;
+
+        public RaiderOpenDoor(EntityModRaider raider) {
+            super(raider.ai);
+            this.raider = raider;
+            this.closeDoor = false;
+        }
+
+        @Override
+        public boolean canUse() {
+            return super.canUse() && this.raider.hasActiveRaid();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.closeDoor && this.forgetTime > 0 && super.canContinueToUse();
+        }
+
+        @Override
+        public void start() {
+            this.forgetTime = 20;
+            setOpen(true);
+        }
+
+        @Override
+        public void stop() {
+            setOpen(false);
+        }
+
+        @Override
+        public void tick() {
+            this.forgetTime--;
+            super.tick();
+        }
+
+        private void setOpen(boolean open) {
+            if (this.hasDoor) {
+                Monsters.setDoorOpen(this.raider, this.raider.worldObj, this.doorX, this.doorY, this.doorZ, open);
+            }
+        }
     }
 }

@@ -118,6 +118,12 @@ public final class LegacyStates {
                 }
             }
         }
+        if (best == null) {
+            Legacy special = special(id, values);
+            if (special != null) {
+                return special;
+            }
+        }
         String registryName = best == null ? null : multifaceId(best.registryName, values);
         net.minecraft.block.Block block = best == null ? null
             : (net.minecraft.block.Block) net.minecraft.block.Block.blockRegistry.getObject(registryName);
@@ -134,6 +140,54 @@ public final class LegacyStates {
             return new Legacy(block, 8);
         }
         return new Legacy(block, best.meta);
+    }
+
+    /**
+     * The plants of a potted 26.3 block that 1.7.10's flower pot holds, by meta - 1 (the pot's meta: its tile entity gets
+     * the plant when made, BlockEntities26). 1.12's table has no potted blocks (1.12 kept the plant in the tile entity).
+     */
+    private static final String[][] POTTED = { { "poppy", "red_flower", "0" }, { "dandelion", "yellow_flower", "0" },
+        { "oak_sapling", "sapling", "0" }, { "spruce_sapling", "sapling", "1" }, { "birch_sapling", "sapling", "2" },
+        { "jungle_sapling", "sapling", "3" }, { "acacia_sapling", "sapling", "4" }, { "dark_oak_sapling", "sapling", "5" },
+        { "red_mushroom", "red_mushroom", "0" }, { "brown_mushroom", "brown_mushroom", "0" }, { "cactus", "cactus", "0" },
+        { "dead_bush", "deadbush", "0" }, { "fern", "tallgrass", "2" }, { "blue_orchid", "red_flower", "1" },
+        { "allium", "red_flower", "2" }, { "azure_bluet", "red_flower", "3" }, { "red_tulip", "red_flower", "4" },
+        { "orange_tulip", "red_flower", "5" }, { "white_tulip", "red_flower", "6" }, { "pink_tulip", "red_flower", "7" },
+        { "oxeye_daisy", "red_flower", "8" } };
+
+    /** The plant (an item and its damage) of a flower pot's meta from {@link #POTTED}, or null. */
+    public static net.minecraft.item.ItemStack pottedPlant(int meta) {
+        if (meta < 1 || meta > POTTED.length) {
+            return null;
+        }
+        String[] p = POTTED[meta - 1];
+        net.minecraft.item.Item item = (net.minecraft.item.Item) net.minecraft.item.Item.itemRegistry.getObject("minecraft:" + p[1]);
+        return item == null ? null : new net.minecraft.item.ItemStack(item, 1, Integer.parseInt(p[2]));
+    }
+
+    /**
+     * The 26.3 blocks of the flattening that 1.12's table has not: a potted plant (a flower pot, the plant by meta), a
+     * water cauldron (1.7.10's cauldron keeps its level in meta) and the pumpkin without a face (1.7.10's meta 4: no side
+     * is its face; 1.12's pumpkin is 26.3's carved one).
+     */
+    private static Legacy special(String id, Map<String, String> values) {
+        if (id.startsWith("minecraft:potted_")) {
+            String plant = id.substring("minecraft:potted_".length());
+            for (int i = 0; i < POTTED.length; i++) {
+                if (POTTED[i][0].equals(plant)) {
+                    return new Legacy(Blocks.flower_pot, i + 1);
+                }
+            }
+            return new Legacy(Blocks.flower_pot, 0);
+        }
+        if (id.equals("minecraft:water_cauldron")) {
+            String level = values.get("level");
+            return new Legacy(Blocks.cauldron, level == null ? 3 : Integer.parseInt(level));
+        }
+        if (id.equals("minecraft:pumpkin")) {
+            return new Legacy(Blocks.pumpkin, 4);
+        }
+        return null;
     }
 
     /**

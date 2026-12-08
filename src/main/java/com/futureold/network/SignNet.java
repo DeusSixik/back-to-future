@@ -68,9 +68,71 @@ public final class SignNet {
         net.registerMessage(RollOfHandler.class, RollOf.class, 22, Side.CLIENT);
         net.registerMessage(AdvancementsHandler.class, AdvancementsMsg.class, 23, Side.CLIENT);
         net.registerMessage(Biomes3DHandler.class, Biomes3DMsg.class, 24, Side.CLIENT);
+        net.registerMessage(RaidBarHandler.class, RaidBar.class, 25, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ the raid's boss bar (26.3's
+    // ClientboundBossEventPacket of a raid: 1.7.10 has one boss bar, a boss entity's; client/RaidBars)
+
+    /** An operation on a raid's bar (entity/Raid.Bar) to a player: add, remove, its progress or its name (server). */
+    public static void sendRaidBar(EntityPlayerMP player, int op, java.util.UUID id, IChatComponent name,
+        float progress) {
+        if (player.playerNetServerHandler != null) {
+            net.sendTo(
+                new RaidBar(op, id, op == RaidBar.REMOVE ? "" : IChatComponent.Serializer.func_150696_a(name), progress),
+                player);
+        }
+    }
+
+    public static final class RaidBar implements IMessage {
+
+        public static final int ADD = 0, REMOVE = 1, PROGRESS = 2, NAME = 3;
+
+        public int op;
+        public long most;
+        public long least;
+        public String name;
+        public float progress;
+
+        public RaidBar() {}
+
+        RaidBar(int op, java.util.UUID id, String name, float progress) {
+            this.op = op;
+            this.most = id.getMostSignificantBits();
+            this.least = id.getLeastSignificantBits();
+            this.name = name;
+            this.progress = progress;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.op = buf.readByte();
+            this.most = buf.readLong();
+            this.least = buf.readLong();
+            this.name = ByteBufUtils.readUTF8String(buf);
+            this.progress = buf.readFloat();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeByte(this.op);
+            buf.writeLong(this.most);
+            buf.writeLong(this.least);
+            ByteBufUtils.writeUTF8String(buf, this.name);
+            buf.writeFloat(this.progress);
+        }
+    }
+
+    public static final class RaidBarHandler implements IMessageHandler<RaidBar, IMessage> {
+
+        @Override
+        public IMessage onMessage(RaidBar m, MessageContext ctx) {
+            FutureOld.proxy.raidBar(m);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ biomes by quarts (26.3's chunk packet carries

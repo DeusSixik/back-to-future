@@ -34,6 +34,18 @@ public abstract class MixinEntityLivingBase {
     @Shadow
     protected boolean isJumping;
 
+    /**
+     * Attributes.STEP_HEIGHT 0.6 for every living entity, as 26.3 (1.7.10 sets 0.5): from a dirt path (15/16) up onto
+     * a bottom stair or slab is 9/16. Entities that set their own step height in their constructor keep it.
+     */
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void futureold$stepHeight(CallbackInfo ci) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (self.stepHeight == 0.5F) {
+            self.stepHeight = 0.6F;
+        }
+    }
+
     /** WitherSkeleton.canBeAffected: no Wither (entity/VanillaEffects). */
     @Inject(method = "isPotionApplicable", at = @At("HEAD"), cancellable = true)
     private void futureold$immune(PotionEffect effect, CallbackInfoReturnable<Boolean> cir) {

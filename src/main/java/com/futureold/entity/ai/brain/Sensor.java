@@ -415,6 +415,14 @@ public abstract class Sensor<E extends EntityCreature> {
     public interface ItemWanter {
 
         boolean wantsToPickUp(net.minecraft.item.ItemStack stack);
+
+        /**
+         * Mob.canPickUpLoot as GoToWantedItem asks it: 1.7.10's flag, unless the mob picks up by its own code with the
+         * flag left off (so 1.7.10's looting does not take armor and weapons into its equipment).
+         */
+        default boolean picksUpLoot() {
+            return ((net.minecraft.entity.EntityLiving) this).canPickUpLoot();
+        }
     }
 
     /**

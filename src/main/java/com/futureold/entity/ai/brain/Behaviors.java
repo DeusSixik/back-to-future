@@ -2670,7 +2670,8 @@ public final class Behaviors {
                     .get();
                 if (!brain.hasMemoryValue(Memory.ITEM_PICKUP_COOLDOWN_TICKS) && predicate.test(body)
                     && closerThan(item, body, maxDistToWalk)
-                    && body.canPickUpLoot()) {
+                    && (body instanceof Sensor.ItemWanter ? ((Sensor.ItemWanter) body).picksUpLoot()
+                        : body.canPickUpLoot())) {
                     brain.setMemory(Memory.LOOK_TARGET, new PositionTracker.EntityTracker(item, true));
                     brain.setMemory(
                         Memory.WALK_TARGET,

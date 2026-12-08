@@ -100,6 +100,15 @@ public abstract class MixinEntityVillager extends EntityAgeable implements Villa
     }
 
     /**
+     * Villager's setCanPickUpLoot(true), for GoToWantedItem; 1.7.10's flag stays off, its items picked up into its
+     * inventory by Villagers.pickUpItems.
+     */
+    @Override
+    public boolean picksUpLoot() {
+        return true;
+    }
+
+    /**
      * Mob.serverAiStep with its brain (customServerAiStep) in place of 1.7.10's tasks, then 1.7.10's village keeping
      * (its home area let go: 26.3's villagers keep to the village by their brain); asleep, it does not move.
      */

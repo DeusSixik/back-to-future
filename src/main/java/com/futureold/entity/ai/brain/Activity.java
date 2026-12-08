@@ -26,5 +26,7 @@ public enum Activity {
     PLAY,
     MEET,
     REST,
-    HIDE
+    HIDE,
+    PRE_RAID,
+    RAID
 }

@@ -71,6 +71,11 @@ public final class Util {
         });
     }
 
+    /** 26.3's: milliseconds of a monotonic clock. */
+    public static long getMillis() {
+        return System.nanoTime() / 1000000L;
+    }
+
     public static <T> T make(final Supplier<T> factory) {
         return factory.get();
     }

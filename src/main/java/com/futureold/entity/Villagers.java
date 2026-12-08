@@ -437,6 +437,23 @@ public final class Villagers {
         if ((s.offers == null || s.offers.isEmpty()) && v.isTrading()) {
             stopTrading(v);
         }
+        if (v.getRNG()
+            .nextInt(100) == 0) {
+            // In a raid going on it sweats (26.3's entity event 42: a mod's level event with its id)
+            Raid raid = Raids.getRaidAt(
+                v.worldObj,
+                MathHelper.floor_double(v.posX),
+                MathHelper.floor_double(v.posY),
+                MathHelper.floor_double(v.posZ));
+            if (raid != null && raid.isActive() && !raid.isOver()) {
+                v.worldObj.playAuxSFX(
+                    Raids.VILLAGER_SWEAT,
+                    MathHelper.floor_double(v.posX),
+                    MathHelper.floor_double(v.posY),
+                    MathHelper.floor_double(v.posZ),
+                    v.getEntityId());
+            }
+        }
     }
 
     public static int getUnhappyCounter(Entity v) {
@@ -806,6 +823,10 @@ public final class Villagers {
         }
         VillagerAi.releaseAllPois(v);
         stopTrading(v);
+        // LivingEntity.die: its bed free again
+        if (isSleeping(v)) {
+            stopSleeping(v);
+        }
     }
 
     /** thunderHit: a witch, not on peaceful. */
@@ -1340,6 +1361,14 @@ public final class Villagers {
         }
         tag.setTag("Inventory", inv);
         tag.setTag("Brain", brain(v).save());
+        // LivingEntity's sleeping_pos: without it a villager saved asleep woke on load with its bed still occupied,
+        // which no villager could sleep in or take again
+        int[] bed = sleepingPos(v);
+        if (bed != null) {
+            tag.setIntArray("sleeping_pos", bed);
+        } else {
+            tag.removeTag("sleeping_pos");
+        }
     }
 
     private static String plain(String id) {
@@ -1394,6 +1423,19 @@ public final class Villagers {
         // readAdditionalSaveData: its brain made of its saved memories, then refreshed
         s.brain = null;
         brain(v).load(tag.getCompoundTag("Brain"));
+        // LivingEntity.readAdditionalSaveData: asleep again where it slept (it wakes as 26.3's, by WakeUp in the
+        // morning or its bed gone)
+        int[] bed = tag.getIntArray("sleeping_pos");
+        net.minecraft.entity.DataWatcher w = v.getDataWatcher();
+        if (bed.length == 3) {
+            w.updateObject(SLEEP_X, bed[0]);
+            w.updateObject(SLEEP_Y, bed[1]);
+            w.updateObject(SLEEP_Z, bed[2]);
+            EntityHoglin.resize(v, 0.2F, 0.2F);
+        } else if (isSleeping(v)) {
+            w.updateObject(SLEEP_Y, Integer.MIN_VALUE);
+            resize(v, v.isChild());
+        }
     }
 
     // ------------------------------------------------------------------ zombie villagers

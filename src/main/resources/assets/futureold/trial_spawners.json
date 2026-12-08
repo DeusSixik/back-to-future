@@ -974,6 +974,956 @@
     ]
    }
   ],
+  "minecraft:chests/village/village_armorer": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 2,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_helmet:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_butcher": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:porkchop:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:wheat:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:beef:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "futureold:mutton:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:coal:0",
+      "min": 1,
+      "max": 3
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_cartographer": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:map:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:paper:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:compass:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:stick:0",
+      "min": 1,
+      "max": 2
+     }
+    ],
+    "rolls_max": 5
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_desert_house": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:clay_ball:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:dye:2"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:cactus:*",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:wheat:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:book:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:deadbush:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 3
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_fisher": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:fish:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:fish:1",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:water_bucket:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "futureold:barrel:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:wheat_seeds:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:coal:0",
+      "min": 1,
+      "max": 3
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_fletcher": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:arrow:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:feather:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:egg:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:flint:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:stick:0",
+      "min": 1,
+      "max": 3
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_mason": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:clay_ball:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:flower_pot:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:stone:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:stonebrick:0"
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:dye:11"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:cube_37:13"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_plains_house": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:gold_nugget:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:yellow_flower:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:red_flower:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:potato:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:apple:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:book:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:feather:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:sapling:0",
+      "min": 1,
+      "max": 2
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_savanna_house": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:gold_nugget:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:tallgrass:1"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:double_plant:2"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:wheat_seeds:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:sapling:4",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:saddle:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:torch:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:bucket:0"
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_shepherd": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 6,
+      "item": "minecraft:wool:0",
+      "min": 1,
+      "max": 8
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:wool:15",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:wool:7",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:wool:12",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:wool:8",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:shears:0"
+     },
+     {
+      "weight": 6,
+      "item": "minecraft:wheat:0",
+      "min": 1,
+      "max": 6
+     }
+    ],
+    "rolls_max": 5
+   }
+  ],
+  "minecraft:chests/village/village_snowy_house": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:cube_4:0"
+     },
+     {
+      "weight": 4,
+      "item": "minecraft:snow:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:potato:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "futureold:beetroot_seeds:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "futureold:beetroot_soup:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:furnace:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:snowball:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:coal:0",
+      "min": 1,
+      "max": 4
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_taiga_house": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:material:10",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:tallgrass:2"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:double_plant:3"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:potato:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 5,
+      "item": "futureold:sweet_berries:0",
+      "min": 1,
+      "max": 7
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:pumpkin_seeds:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:pumpkin_pie:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:sapling:1",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "futureold:spruce_sign:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:log:1",
+      "min": 1,
+      "max": 5
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_tannery": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:leather_chestplate:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:leather_boots:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:leather_helmet:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:leather_leggings:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:saddle:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     }
+    ],
+    "rolls_max": 5
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/village/village_temple": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 2,
+      "item": "minecraft:redstone:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 7,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 7,
+      "item": "minecraft:rotten_flesh:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:dye:4",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:emerald:0",
+      "min": 1,
+      "max": 4
+     }
+    ],
+    "rolls_max": 8
+   }
+  ],
+  "minecraft:chests/village/village_toolsmith": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_pickaxe:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:coal:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 20,
+      "item": "minecraft:stick:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_shovel:0"
+     }
+    ],
+    "rolls_max": 8
+   }
+  ],
+  "minecraft:chests/village/village_weaponsmith": [
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 3,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:apple:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_pickaxe:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_sword:0"
+     },
+     {
+      "weight": 5,
+      "item": "futureold:iron_spear:0"
+     },
+     {
+      "weight": 7,
+      "item": "futureold:copper_spear:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_chestplate:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_helmet:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_leggings:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_boots:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:obsidian:0",
+      "min": 3,
+      "max": 7
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:sapling:0",
+      "min": 3,
+      "max": 7
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:saddle:0"
+     },
+     {
+      "weight": 1,
+      "item": "futureold:copper_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:iron_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_horse_armor:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:diamond_horse_armor:0"
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:bundle:0",
+      "min": 1,
+      "max": 1
+     },
+     {
+      "weight": 2
+     }
+    ]
+   }
+  ],
   "minecraft:spawners/trial_chamber/consumables": [
    {
     "rolls": 1,

@@ -121,6 +121,10 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
         return get(id).map(Holder::value);
     }
 
+    public Optional<T> getOptional(final ResourceKey<T> key) {
+        return getOptional(key.identifier());
+    }
+
     public @Nullable T getValue(Identifier id) {
         return getOptional(id).orElse(null);
     }

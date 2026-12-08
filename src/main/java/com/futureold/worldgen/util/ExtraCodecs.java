@@ -116,6 +116,10 @@ public final class ExtraCodecs {
         return listCodec.validate(list -> list.isEmpty() ? DataResult.error(() -> "List must have contents") : DataResult.success(list));
     }
 
+    public static Codec<Integer> intRange(final int minInclusive, final int maxInclusive) {
+        return intRangeWithMessage(minInclusive, maxInclusive, n -> "Value must be within range [" + minInclusive + ";" + maxInclusive + "]: " + n);
+    }
+
     private static Codec<Integer> intRangeWithMessage(final int minInclusive, final int maxInclusive, final Function<Integer, String> error) {
         return Codec.INT
             .validate(

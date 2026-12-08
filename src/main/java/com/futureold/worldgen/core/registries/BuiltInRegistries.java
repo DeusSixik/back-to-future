@@ -94,9 +94,23 @@ public final class BuiltInRegistries {
     public static final Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.placement.StructurePlacement>> STRUCTURE_PLACEMENT = registerSimple(
         Registries.STRUCTURE_PLACEMENT, com.futureold.worldgen.world.level.levelgen.structure.placement.StructurePlacements::bootstrap
     );
-    // 26.3's default is JIGSAW (not ported yet)
     public static final Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureType<?>> STRUCTURE_TYPE = registerSimple(
-        Registries.STRUCTURE_TYPE, var0 -> com.futureold.worldgen.world.level.levelgen.structure.StructureType.STRONGHOLD
+        Registries.STRUCTURE_TYPE, var0 -> com.futureold.worldgen.world.level.levelgen.structure.StructureType.JIGSAW
+    );
+    public static final Registry<com.futureold.worldgen.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType<?>> RULE_BLOCK_ENTITY_MODIFIER = registerSimple(
+        Registries.RULE_BLOCK_ENTITY_MODIFIER, var0 -> com.futureold.worldgen.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType.PASSTHROUGH
+    );
+    public static final Registry<com.futureold.worldgen.world.level.levelgen.structure.templatesystem.PosRuleTestType<?>> POS_RULE_TEST = registerSimple(
+        Registries.POS_RULE_TEST, var0 -> com.futureold.worldgen.world.level.levelgen.structure.templatesystem.PosRuleTestType.ALWAYS_TRUE_TEST
+    );
+    public static final Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureProcessor>> STRUCTURE_PROCESSOR = registerSimple(
+        Registries.STRUCTURE_PROCESSOR, com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureProcessorTypes::bootstrap
+    );
+    public static final Registry<com.futureold.worldgen.world.level.levelgen.structure.pools.StructurePoolElementType<?>> STRUCTURE_POOL_ELEMENT = registerSimple(
+        Registries.STRUCTURE_POOL_ELEMENT, var0 -> com.futureold.worldgen.world.level.levelgen.structure.pools.StructurePoolElementType.EMPTY
+    );
+    public static final Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.pools.alias.PoolAliasBinding>> POOL_ALIAS_BINDING_TYPE = registerSimple(
+        Registries.POOL_ALIAS_BINDING, com.futureold.worldgen.world.level.levelgen.structure.pools.alias.PoolAliasBindings::bootstrap
     );
 
     static {

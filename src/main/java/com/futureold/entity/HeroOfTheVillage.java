@@ -12,9 +12,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * 26.3's hero of the village (MobEffects.HERO_OF_THE_VILLAGE: beneficial, color 4521796), which 1.7.10 lacks: a
  * villager's prices are lower for a hero (Villager.updateSpecialPrices: 0.3 and 0.0625 a level above I of the first
- * cost, at least 1: entity/Villagers) and villagers throw a hero gifts (VillagerAi.GiveGiftToHero). 26.3 gives it for
- * a raid won; the mod has no raids, so it comes only from commands (/effect) for now. Its id is the first free one
- * from 26 (after the mod's others); its icon is 26.3's sprite.
+ * cost, at least 1: entity/Villagers) and villagers throw a hero gifts (VillagerAi.GiveGiftToHero). A raid won gives it
+ * to the raid's heroes for 40 minutes, of the raid's level (entity/Raid). Its id is the first free one from 26 (after
+ * the mod's others); its icon is 26.3's sprite.
  */
 public final class HeroOfTheVillage extends Potion {
 

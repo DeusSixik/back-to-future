@@ -11155,6 +11155,35 @@
    "event/mob_effects/raid_omen"
   ]
  },
+ "event.raid.horn": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "event/raid/raidhorn_01",
+    "volume": 0.01
+   },
+   {
+    "name": "event/raid/raidhorn_02",
+    "volume": 0.01
+   },
+   {
+    "name": "event/raid/raidhorn_03",
+    "volume": 0.01
+   },
+   {
+    "name": "event/raid/raidhorn_04",
+    "volume": 0.01
+   }
+  ]
+ },
+ "entity.witch.celebrate": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/ambient1",
+   "entity/witch/ambient4",
+   "entity/witch/celebrate"
+  ]
+ },
  "item.goat_horn.sound.0": {
   "category": "record",
   "sounds": [

@@ -84,6 +84,13 @@ public final class Registries {
     public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureType<?>>> STRUCTURE_TYPE = createRegistryKey("worldgen/structure_type");
     public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.StructureSet>> STRUCTURE_SET = createRegistryKey("worldgen/structure_set");
     public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.Structure>> STRUCTURE = createRegistryKey("worldgen/structure");
+    public static final ResourceKey<Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.pools.alias.PoolAliasBinding>>> POOL_ALIAS_BINDING = createRegistryKey("worldgen/pool_alias_binding");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.templatesystem.PosRuleTestType<?>>> POS_RULE_TEST = createRegistryKey("pos_rule_test");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType<?>>> RULE_BLOCK_ENTITY_MODIFIER = createRegistryKey("rule_block_entity_modifier");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.pools.StructurePoolElementType<?>>> STRUCTURE_POOL_ELEMENT = createRegistryKey("worldgen/structure_pool_element");
+    public static final ResourceKey<Registry<MapCodec<? extends com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureProcessor>>> STRUCTURE_PROCESSOR = createRegistryKey("worldgen/structure_processor");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureProcessorList>> PROCESSOR_LIST = createRegistryKey("worldgen/processor_list");
+    public static final ResourceKey<Registry<com.futureold.worldgen.world.level.levelgen.structure.pools.StructureTemplatePool>> TEMPLATE_POOL = createRegistryKey("worldgen/template_pool");
     public static final ResourceKey<Registry<com.futureold.worldgen.world.level.storage.loot.LootTable>> LOOT_TABLE = createRegistryKey("loot_table");
 
     private Registries() {}

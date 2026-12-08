@@ -377,6 +377,7 @@ public class FutureOld {
             new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));
         com.futureold.item.ArmorTrims.register();
         com.futureold.trade.TradeStats.register();
+        com.futureold.entity.Raids.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.item.ItemModRecord.Drops());
         com.futureold.item.ItemModRecord.addLoot();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.WolfArmor.Events());

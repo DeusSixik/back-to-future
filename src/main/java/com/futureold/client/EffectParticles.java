@@ -284,6 +284,23 @@ public final class EffectParticles {
             case Potions.TELEPORT:
                 teleport(world, x, y, z, data, random);
                 return true;
+            case com.futureold.entity.Raids.VILLAGER_SWEAT: {
+                // A villager in a raid sweats (26.3's addParticlesAroundSelf(SPLASH)): the entity by its id
+                net.minecraft.entity.Entity e = world.getEntityByID(data);
+                if (e != null) {
+                    for (int i = 0; i < 5; i++) {
+                        world.spawnParticle(
+                            "splash",
+                            e.posX + (2.0D * random.nextDouble() - 1.0D) * e.width,
+                            e.boundingBox.minY + random.nextDouble() * e.height + 1.0D,
+                            e.posZ + (2.0D * random.nextDouble() - 1.0D) * e.width,
+                            random.nextGaussian() * 0.02D,
+                            random.nextGaussian() * 0.02D,
+                            random.nextGaussian() * 0.02D);
+                    }
+                }
+                return true;
+            }
             case Potions.SHULKER_TELEPORT:
                 singleBlockTeleportationParticles(
                     world,

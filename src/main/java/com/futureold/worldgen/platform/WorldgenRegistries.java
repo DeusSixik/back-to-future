@@ -47,6 +47,11 @@ public final class WorldgenRegistries {
         FACTORIES.put(Registries.STRUCTURE, () -> Registry.data(Registries.STRUCTURE, com.futureold.worldgen.world.level.levelgen.structure.Structure.DIRECT_CODEC));
         FACTORIES.put(Registries.STRUCTURE_SET,
             () -> Registry.data(Registries.STRUCTURE_SET, com.futureold.worldgen.world.level.levelgen.structure.StructureSet.DIRECT_CODEC));
+        // jigsaw structures: template pools and the processor lists of their elements
+        FACTORIES.put(Registries.TEMPLATE_POOL, () -> Registry.data(Registries.TEMPLATE_POOL,
+            com.futureold.worldgen.world.level.levelgen.structure.pools.StructureTemplatePool.DIRECT_CODEC));
+        FACTORIES.put(Registries.PROCESSOR_LIST, () -> Registry.data(Registries.PROCESSOR_LIST,
+            com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureProcessorType.DIRECT_CODEC));
         // built in
         FACTORIES.put(Registries.BLOCK, () -> BuiltInRegistries.BLOCK);
         FACTORIES.put(Registries.FLUID, () -> BuiltInRegistries.FLUID);
