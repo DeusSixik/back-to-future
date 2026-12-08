@@ -56,12 +56,14 @@ import com.google.gson.JsonObject;
 public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
-    public static final List<String> PORTED_SETS = List.of("minecraft:strongholds", "minecraft:trial_chambers",
-        "minecraft:villages");
+    public static final List<String> PORTED_SETS = List.of("minecraft:ruined_portals", "minecraft:strongholds",
+        "minecraft:trial_chambers", "minecraft:villages");
     /** The structures of those sets (to the mod's advancements: advancement/Structures). */
     public static final List<String> PORTED_STRUCTURES = List.of("minecraft:village_plains", "minecraft:village_desert",
         "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold",
-        "minecraft:trial_chambers");
+        "minecraft:trial_chambers", "minecraft:ruined_portal", "minecraft:ruined_portal_desert",
+        "minecraft:ruined_portal_jungle", "minecraft:ruined_portal_mountain", "minecraft:ruined_portal_ocean",
+        "minecraft:ruined_portal_swamp", "minecraft:ruined_portal_nether");
 
     /** STRUCTURE_REFERENCES: the chunks around whose starts are looked at (26.3's range). */
     private static final int REFERENCE_RANGE = 8;

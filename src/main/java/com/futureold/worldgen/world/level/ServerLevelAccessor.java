@@ -36,6 +36,23 @@ public interface ServerLevelAccessor extends LevelAccessor {
         ChunkSource getChunkSource();
 
         long getSeed();
+
+        /** What 26.3 reaches through {@code getServer()}: the structure templates (template features: fossils, wells). */
+        default Server getServer() {
+            return Server.INSTANCE;
+        }
+    }
+
+    /** 26.3's MinecraftServer at generation: the mod's structure templates (one manager, the same for every world). */
+    final class Server {
+
+        static final Server INSTANCE = new Server();
+
+        private Server() {}
+
+        public com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager getStructureTemplateManager() {
+            return com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager.INSTANCE;
+        }
     }
 
     interface ChunkSource {

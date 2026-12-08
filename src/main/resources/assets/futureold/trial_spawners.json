@@ -625,6 +625,713 @@
   }
  },
  "loot": {
+  "minecraft:chests/ruined_portal": [
+   {
+    "rolls": 4,
+    "entries": [
+     {
+      "weight": 40,
+      "item": "minecraft:obsidian:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 40,
+      "item": "minecraft:flint:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 40,
+      "item": "futureold:material:10",
+      "min": 9,
+      "max": 18
+     },
+     {
+      "weight": 40,
+      "item": "minecraft:flint_and_steel:0"
+     },
+     {
+      "weight": 40,
+      "item": "minecraft:fire_charge:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:gold_nugget:0",
+      "min": 4,
+      "max": 24
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_sword:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_axe:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_hoe:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_shovel:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_pickaxe:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_boots:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_chestplate:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_helmet:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_leggings:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:speckled_melon:0",
+      "min": 4,
+      "max": 12
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:golden_horse_armor:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:light_weighted_pressure_plate:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:golden_carrot:0",
+      "min": 4,
+      "max": 12
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:clock:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 2,
+      "max": 8
+     },
+     {
+      "weight": 1,
+      "item": "futureold:bell:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_apple:1"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:gold_block:0",
+      "min": 1,
+      "max": 2
+     }
+    ],
+    "rolls_max": 8
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1
+     },
+     {
+      "weight": 2,
+      "item": "futureold:lodestone:0",
+      "min": 1,
+      "max": 2
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/simple_dungeon": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 20,
+      "item": "minecraft:leather:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 2,
+      "item": "minecraft:golden_apple:1"
+     },
+     {
+      "weight": 2,
+      "item": "futureold:music_disc_otherside:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:record_13:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:record_cat:0"
+     },
+     {
+      "weight": 20,
+      "item": "minecraft:name_tag:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:golden_horse_armor:0"
+     },
+     {
+      "weight": 15,
+      "item": "futureold:copper_horse_armor:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:iron_horse_armor:0"
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:diamond_horse_armor:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     }
+    ],
+    "rolls_max": 3
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 20,
+      "item": "minecraft:bread:0"
+     },
+     {
+      "weight": 20,
+      "item": "minecraft:wheat:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:bucket:0"
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:redstone:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:coal:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:melon_seeds:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:pumpkin_seeds:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "futureold:beetroot_seeds:0",
+      "min": 2,
+      "max": 4
+     }
+    ],
+    "rolls_max": 4
+   },
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:bone:0",
+      "min": 1,
+      "max": 8
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:gunpowder:0",
+      "min": 1,
+      "max": 8
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:rotten_flesh:0",
+      "min": 1,
+      "max": 8
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:string:0",
+      "min": 1,
+      "max": 8
+     }
+    ]
+   }
+  ],
   "minecraft:chests/stronghold_corridor": [
    {
     "rolls": 2,

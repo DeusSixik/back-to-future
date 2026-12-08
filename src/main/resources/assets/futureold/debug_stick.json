@@ -764,7 +764,7 @@
 "minecraft:dirt":[38,["dirt","coarse_dirt","podzol"]],
 "minecraft:dispenser":[104,["dispenser"]],
 "minecraft:double_plant":[43,["sunflower","lilac","tall_grass","large_fern","rose_bush","peony"]],
-"minecraft:double_stone_slab":[105,["stone_slab","sandstone_slab","petrified_oak_slab","cobblestone_slab","brick_slab","stone_brick_slab","nether_brick_slab","quartz_slab","smooth_stone","smooth_sandstone","smooth_quartz"]],
+"minecraft:double_stone_slab":[105,["smooth_stone_slab","sandstone_slab","petrified_oak_slab","cobblestone_slab","brick_slab","stone_brick_slab","nether_brick_slab","quartz_slab","smooth_stone","smooth_sandstone","smooth_quartz"]],
 "minecraft:double_wooden_slab":[43,["oak_slab","spruce_slab","birch_slab","jungle_slab","acacia_slab","dark_oak_slab"]],
 "minecraft:dragon_egg":[2,["dragon_egg"]],
 "minecraft:dropper":[104,["dropper"]],

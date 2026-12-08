@@ -399,18 +399,38 @@ public final class Terrain26 implements ChunkGenerator {
     @Override
     public int getBaseHeight(final int x, final int z, final Heightmap.Types type, final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
         final RandomState randomState) {
-        return this.iterateNoiseColumn(heightAccessor, randomState, x, z, type.isOpaque()).orElse(heightAccessor.getMinY());
+        return this.iterateNoiseColumn(heightAccessor, randomState, x, z, null, type.isOpaque()).orElse(heightAccessor.getMinY());
     }
 
-    // NoiseBasedChunkGenerator.iterateNoiseColumn (without the column it can also return: getBaseColumn is not used yet)
+    // NoiseBasedChunkGenerator.getBaseColumn (ruined portals)
+    @Override
+    public com.futureold.worldgen.world.level.NoiseColumn getBaseColumn(final int x, final int z,
+        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final RandomState randomState) {
+        com.futureold.worldgen.commons.MutableObject<com.futureold.worldgen.world.level.NoiseColumn> result =
+            new com.futureold.worldgen.commons.MutableObject<>();
+        this.iterateNoiseColumn(heightAccessor, randomState, x, z, result, null);
+        return result.get();
+    }
+
+    // NoiseBasedChunkGenerator.iterateNoiseColumn
     private java.util.OptionalInt iterateNoiseColumn(final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
-        final RandomState randomState, final int blockX, final int blockZ, final java.util.function.Predicate<BlockState> tester) {
+        final RandomState randomState, final int blockX, final int blockZ,
+        final com.futureold.worldgen.commons.MutableObject<com.futureold.worldgen.world.level.NoiseColumn> columnReference,
+        final java.util.function.Predicate<BlockState> tester) { // either may be null
         NoiseSettings noiseSettings = this.settings.noiseSettings().clampToHeightAccessor(heightAccessor);
         if (noiseSettings.height() <= 0) {
             return java.util.OptionalInt.empty();
         }
 
         DensityVolume volume = new DensityVolume(1, noiseSettings.height(), 1, blockX, noiseSettings.minY(), blockZ);
+        BlockState[] writeTo;
+        if (columnReference == null) {
+            writeTo = null;
+        } else {
+            writeTo = new BlockState[volume.sizeY()];
+            columnReference.setValue(new com.futureold.worldgen.world.level.NoiseColumn(volume.minBlockY(), writeTo));
+        }
+
         try (NoiseChunk noiseChunk = new NoiseChunk(randomState, null, this.settings, this.globalFluidPicker, Blender.empty(), volume)) {
             Aquifer aquifer = noiseChunk.aquifer();
             BlockState defaultState = this.settings.defaultBlock();
@@ -422,6 +442,10 @@ public final class Terrain26 implements ChunkGenerator {
                     int blockY = volume.blockY(y);
                     BlockState baseState = aquifer.computeSubstance(blockX, blockY, blockZ, density);
                     BlockState state = baseState == null ? defaultState : baseState;
+                    if (writeTo != null) {
+                        writeTo[y] = state;
+                    }
+
                     if (tester != null && tester.test(state)) {
                         return java.util.OptionalInt.of(blockY + 1);
                     }

@@ -30,6 +30,12 @@ public interface ChunkGenerator {
         throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseHeight is not ported yet");
     }
 
+    /** 26.3's (NoiseBasedChunkGenerator's): the column from the noise alone (ruined portals stand on 3 of 4 corners). */
+    default com.futureold.worldgen.world.level.NoiseColumn getBaseColumn(final int x, final int z,
+        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
+        throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseColumn is not ported yet");
+    }
+
     default int getFirstFreeHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
         return this.getBaseHeight(x, z, type, heightAccessor, randomState);

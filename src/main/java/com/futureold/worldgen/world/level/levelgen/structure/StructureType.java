@@ -5,10 +5,12 @@ import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.core.Registry;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.world.level.levelgen.structure.structures.JigsawStructure;
+import com.futureold.worldgen.world.level.levelgen.structure.structures.RuinedPortalStructure;
 import com.futureold.worldgen.world.level.levelgen.structure.structures.StrongholdStructure;
 
 public interface StructureType<S extends Structure> {
    StructureType<JigsawStructure> JIGSAW = register("jigsaw", JigsawStructure.CODEC);
+   StructureType<RuinedPortalStructure> RUINED_PORTAL = register("ruined_portal", RuinedPortalStructure.CODEC);
    StructureType<StrongholdStructure> STRONGHOLD = register("stronghold", StrongholdStructure.CODEC);
 
    MapCodec<S> codec();

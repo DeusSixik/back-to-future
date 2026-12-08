@@ -192,8 +192,9 @@ final class WorldGenRegion26 implements WorldGenLevel {
     /**
      * 26.3's WorldGenRegion.getBlockEntity over a proto chunk: the chunk's entity of the block, made on first use from
      * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
-     * container's loot table (a chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a structure
-     * template's data (a trial spawner's configs, a vault's config, a pot's sherds). Null for another block: the
+     * container's loot table (a chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a brushable
+     * block's loot table (suspicious sand and gravel), a structure template's data (a trial spawner's configs, a vault's
+     * config, a pot's sherds). Null for another block: the
      * template's data of it is not kept.
      */
     @Override
@@ -225,6 +226,8 @@ final class WorldGenRegion26 implements WorldGenLevel {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.TrialSpawnerBlockEntity(pos, state);
         } else if (state.is(Blocks.VAULT)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity(pos, state);
+        } else if (state.is(Blocks.SUSPICIOUS_SAND) || state.is(Blocks.SUSPICIOUS_GRAVEL)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.BrushableBlockEntity(pos, state);
         } else {
             return null;
         }

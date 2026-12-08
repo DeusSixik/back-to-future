@@ -18,11 +18,13 @@ import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import com.futureold.block.BlockBrushable;
 import com.futureold.block.BlockDecoratedPot;
 import com.futureold.block.TrialSpawners;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.world.level.block.entity.BlockEntity;
+import com.futureold.worldgen.world.level.block.entity.BrushableBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity;
@@ -32,7 +34,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
  * The tile entities of a chunk of the world "Default (26.3)". Its sections are written directly (ChunkProvider26), so
  * 1.7.10 makes no tile entity for them: every block that has one (a sculk sensor, a shrieker, a chest, a spawner) gets
  * it when the chunk is assembled, before it is in the world, with what 26.3's generation wrote into its block entity
- * ({@link BlockEntity}: the loot table of a container, a spawner's mob, a structure template's data).
+ * ({@link BlockEntity}: the loot table of a container or of suspicious sand, a spawner's mob, a structure template's data).
  * <p>
  * A template's data goes over the tile's own saved tag (the mod's tiles read 26.3's keys: a trial spawner's configs by
  * name, a vault's config, a pot's sherds), its items as 1.7.10's ({@link #item}); a vault's ominous, a property of
@@ -88,6 +90,9 @@ final class BlockEntities26 {
             if (e instanceof RandomizableContainerBlockEntity c && c.getLootTable() != null) {
                 lootTable = c.getLootTable().identifier().toString();
                 seed = c.getLootTableSeed();
+            } else if (e instanceof BrushableBlockEntity b && b.getLootTable() != null) {
+                lootTable = b.getLootTable().identifier().toString();
+                seed = b.getLootTableSeed();
             } else if (e instanceof SpawnerBlockEntity s && s.getEntityType() != null) {
                 entity = s.getEntityType().id();
             }
@@ -156,7 +161,15 @@ final class BlockEntities26 {
                 spawner.func_145881_a().setEntityName(name);
             }
         }
-        if (gen.lootTable != null && te instanceof IInventory inventory) {
+        if (gen.lootTable != null && te instanceof BlockBrushable.Tile) {
+            // suspicious sand or gravel: its table (archaeology.json) is rolled at the first stroke, as 26.3's; by NBT,
+            // not setLootTable (it marks the chunk through the world)
+            NBTTagCompound nbt = new NBTTagCompound();
+            te.writeToNBT(nbt);
+            nbt.setString("LootTable", gen.lootTable);
+            nbt.setLong("LootTableSeed", gen.lootSeed);
+            te.readFromNBT(nbt);
+        } else if (gen.lootTable != null && te instanceof IInventory inventory) {
             Random random = new Random(gen.lootSeed);
             ItemStack[] slots = fill(inventory.getSizeInventory(), TrialSpawners.roll(gen.lootTable, random), random);
             NBTTagCompound nbt = new NBTTagCompound();

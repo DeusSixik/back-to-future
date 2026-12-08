@@ -21,6 +21,7 @@ public interface FeatureTypes {
       Registry.register(registry, "end_spike", EndSpikeFeature.CODEC);
       Registry.register(registry, "fallen_tree", FallenTreeFeature.CODEC);
       Registry.register(registry, "fill_layer", FillLayerFeature.CODEC);
+      Registry.register(registry, "fossil", FossilFeature.CODEC);
       Registry.register(registry, "freeze_top_layer", SnowAndFreezeFeature.CODEC);
       Registry.register(registry, "geode", GeodeFeature.CODEC);
       Registry.register(registry, "huge_brown_mushroom", HugeBrownMushroomFeature.CODEC);
@@ -29,6 +30,7 @@ public interface FeatureTypes {
       Registry.register(registry, "iceberg", IcebergFeature.CODEC);
       Registry.register(registry, "lake", LakeFeature.CODEC);
       Registry.register(registry, "large_dripstone", LargeDripstoneFeature.CODEC);
+      Registry.register(registry, "monster_room", MonsterRoomFeature.CODEC);
       Registry.register(registry, "multiface_growth", MultifaceGrowthFeature.CODEC);
       Registry.register(registry, "netherrack_replace_blobs", ReplaceBlobsFeature.CODEC);
       Registry.register(registry, "no_op", NoOpFeature.CODEC);
@@ -51,6 +53,7 @@ public interface FeatureTypes {
       Registry.register(registry, "spike", SpikeFeature.CODEC);
       Registry.register(registry, "spring_feature", SpringFeature.CODEC);
       Registry.register(registry, "stepped_column_cluster", SteppedColumnClusterFeature.CODEC);
+      Registry.register(registry, "template", TemplateFeature.CODEC);
       Registry.register(registry, "tree", TreeFeature.CODEC);
       Registry.register(registry, "underwater_magma", UnderwaterMagmaFeature.CODEC);
       Registry.register(registry, "vegetation_patch", VegetationPatchFeature.CODEC);
