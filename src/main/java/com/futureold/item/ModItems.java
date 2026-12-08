@@ -263,6 +263,11 @@ public final class ModItems {
                         item = new ItemSmithingTemplate(spec.name.endsWith("_armor_trim_smithing_template"));
                         break;
                     }
+                    if (spec.name.endsWith("_map")) {
+                        // an explorer map (item/ItemExplorerMap)
+                        item = new ItemExplorerMap();
+                        break;
+                    }
                     if (spec.name.equals("brush")) {
                         item = new ItemBrush();
                         break;
@@ -298,8 +303,8 @@ public final class ModItems {
                     .setTextureName(FutureOld.MOD_ID + ":" + v.tex)
                     .setCreativeTab(ModBlocks.TAB);
             }
-            if (item instanceof ItemDebugStick) {
-                // 26.3's operators' tab, which 1.7.10 has not
+            if (item instanceof ItemDebugStick || item instanceof ItemExplorerMap) {
+                // 26.3's operators' tab, which 1.7.10 has not; explorer maps are in no tab (as filled maps)
                 item.setCreativeTab(null);
             }
             GameRegistry.registerItem(item, spec.name);

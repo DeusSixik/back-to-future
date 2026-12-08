@@ -33,6 +33,8 @@ public final class Decorations26 {
 
         final ChunkAccess chunk;
         volatile boolean decorated;
+        /** Its faces on blocks without support taken away ({@link #settle}). */
+        volatile boolean settled;
 
         Column(ChunkAccess chunk) {
             this.chunk = chunk;
@@ -54,7 +56,100 @@ public final class Decorations26 {
                 decorate(cx + dx, cz + dz);
             }
         }
-        return column(cx, cz).chunk;
+        Column c = column(cx, cz);
+        if (!c.settled) {
+            settle(cx, cz, c);
+        }
+        return c.chunk;
+    }
+
+    /**
+     * Not 26.3: the faces of glow lichen, sculk veins and the like (MultifaceBlock) and of vines that lost their support
+     * go, as 26.3's updateShape takes them when a neighbour changes; one without a face left is air. 26.3 leaves them in
+     * the air (MC-266736, MC-269405): a neighbour's feature writes them into a chunk before that chunk's structure or
+     * feature takes their support away, and structures do not update their neighbours' shapes (a jigsaw piece's known
+     * shape, a stronghold's placeBlock). Done once the chunk's neighbours are decorated (nothing writes into it any
+     * more), from the top down (a vine's side is also held by the vine above).
+     */
+    private static boolean hasAnyFace(com.futureold.worldgen.world.level.block.state.BlockState state) {
+        for (com.futureold.worldgen.core.Direction d : com.futureold.worldgen.core.Direction.values()) {
+            if (com.futureold.worldgen.world.level.block.MultifaceBlock.hasFace(state, d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** {@link #settle}'s ticks: none (a waterlogged one's water tick, which updateShape asks for, is the game's). */
+    private static final com.futureold.worldgen.world.level.ScheduledTickAccess NO_TICKS = new com.futureold.worldgen.world.level.ScheduledTickAccess() {
+
+        @Override
+        public void scheduleTick(com.futureold.worldgen.core.BlockPos pos, com.futureold.worldgen.world.level.block.Block type, int tickDelay) {}
+
+        @Override
+        public void scheduleTick(com.futureold.worldgen.core.BlockPos pos, com.futureold.worldgen.world.level.material.Fluid type, int tickDelay) {}
+
+        @Override
+        public com.futureold.worldgen.world.ticks.LevelTickAccess<com.futureold.worldgen.world.level.block.Block> getBlockTicks() {
+            return (pos, type) -> false;
+        }
+
+        @Override
+        public com.futureold.worldgen.world.ticks.LevelTickAccess<com.futureold.worldgen.world.level.material.Fluid> getFluidTicks() {
+            return (pos, type) -> false;
+        }
+    };
+
+    private void settle(int cx, int cz, Column c) {
+        ChunkAccess[] around = new ChunkAccess[9];
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                around[dx + 1 + (dz + 1) * 3] = dx == 0 && dz == 0 ? c.chunk : column(cx + dx, cz + dz).chunk;
+            }
+        }
+        synchronized (decorating) {
+            if (c.settled) {
+                return;
+            }
+            WorldGenRegion26 region = new WorldGenRegion26(terrain, around);
+            ChunkAccess chunk = c.chunk;
+            com.futureold.worldgen.core.BlockPos.MutableBlockPos pos = new com.futureold.worldgen.core.BlockPos.MutableBlockPos();
+            com.futureold.worldgen.core.BlockPos.MutableBlockPos neighbour = new com.futureold.worldgen.core.BlockPos.MutableBlockPos();
+            for (int si = chunk.getSectionsCount() - 1; si >= 0; si--) {
+                com.futureold.worldgen.world.level.block.state.BlockState[] section = chunk.section(si);
+                if (section == null) {
+                    continue;
+                }
+                int y0 = com.futureold.worldgen.core.SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(si));
+                for (int i = section.length - 1; i >= 0; i--) {
+                    com.futureold.worldgen.world.level.block.state.BlockState s = section[i];
+                    if (s == null || !(s.getBlock() instanceof com.futureold.worldgen.world.level.block.MultifaceBlock
+                        || s.getBlock() instanceof com.futureold.worldgen.world.level.block.VineBlock)) {
+                        continue;
+                    }
+                    pos.set(cx << 4 | i & 15, y0 + (i >> 8), cz << 4 | i >> 4 & 15);
+                    com.futureold.worldgen.world.level.block.state.BlockState updated = s;
+                    for (com.futureold.worldgen.core.Direction d : com.futureold.worldgen.core.Direction.values()) {
+                        if (updated.isAir()) {
+                            break;
+                        }
+                        neighbour.setWithOffset(pos, d);
+                        updated = updated.updateShape(region, NO_TICKS, pos, d, neighbour, region.getBlockState(neighbour), region.getRandom());
+                    }
+                    if (updated.getBlock() instanceof com.futureold.worldgen.world.level.block.MultifaceBlock && !hasAnyFace(updated)) {
+                        updated = com.futureold.worldgen.world.level.block.Blocks.AIR.defaultBlockState();
+                    }
+                    if (updated != s) {
+                        // the water of a waterlogged one stays (26.3's would flow back in)
+                        if (updated.isAir() && !s.getFluidState().isEmpty()) {
+                            updated = s.getFluidState().createLegacyBlock();
+                        }
+                        region.setBlock(pos, updated, 2, 512);
+                    }
+                }
+            }
+            c.settled = true;
+        }
     }
 
     public Terrain26 terrain() {

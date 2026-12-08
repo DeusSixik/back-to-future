@@ -106,6 +106,12 @@ public final class ModRecipes {
             "after:minecraft:shaped");
         GameRegistry.addRecipe(new TippedArrowRecipe());
         RecipeSorter.register(
+            FutureOld.MOD_ID + ":explorer_map_cloning",
+            ExplorerMapCloning.class,
+            Category.SHAPELESS,
+            "after:minecraft:shapeless");
+        GameRegistry.addRecipe(new ExplorerMapCloning());
+        RecipeSorter.register(
             FutureOld.MOD_ID + ":transmute",
             TransmuteRecipe.class,
             Category.SHAPELESS,

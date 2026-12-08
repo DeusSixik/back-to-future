@@ -102,6 +102,10 @@ public class TradingHandler extends TemplateRecipeHandler {
                     case "set_random_dyes":
                         this.tips.add(EnumChatFormatting.YELLOW + StatCollector.translateToLocal("futureold.nei.trade.dyed"));
                         break;
+                    case "exploration_map":
+                        this.tips.add(
+                            EnumChatFormatting.YELLOW + StatCollector.translateToLocal("futureold.nei.trade.explorer_map"));
+                        break;
                     case "set_stew_effect":
                         for (JsonElement e : m.getAsJsonArray("effects")) {
                             ItemStack s = base.copy();

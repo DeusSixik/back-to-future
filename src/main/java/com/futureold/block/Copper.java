@@ -115,6 +115,37 @@ public final class Copper {
             .withVariant(m, 0) : m;
     }
 
+    /**
+     * 26.3's honeycomb DispenseItemBehavior: unwaxed copper in front of a dispenser is waxed (event 3003, the wax-on
+     * sound, one honeycomb used); else the honeycomb is dropped as an item (26.3: super.execute; its success flag is never set false, so the ordinary sound).
+     */
+    public static void registerDispenser() {
+        net.minecraft.block.BlockDispenser.dispenseBehaviorRegistry.putObject(
+            ModItems.stack("honeycomb", 1)
+                .getItem(),
+            new net.minecraft.dispenser.BehaviorDefaultDispenseItem() {
+
+                @Override
+                protected ItemStack dispenseStack(net.minecraft.dispenser.IBlockSource source, ItemStack stack) {
+                    World world = source.getWorld();
+                    net.minecraft.util.EnumFacing f = net.minecraft.block.BlockDispenser
+                        .func_149937_b(source.getBlockMetadata());
+                    int x = source.getXInt() + f.getFrontOffsetX();
+                    int y = source.getYInt() + f.getFrontOffsetY();
+                    int z = source.getZInt() + f.getFrontOffsetZ();
+                    int[] e = of(world.getBlock(x, y, z), world.getBlockMetadata(x, y, z));
+                    if (e == null || e[1] >= 4) {
+                        return super.dispenseStack(source, stack);
+                    }
+                    set(world, x, y, z, e[1] + 4);
+                    world.playAuxSFX(com.futureold.client.EffectParticles.WAX_ON, x, y, z, 0);
+                    world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":item.honeycomb.wax_on", 1.0F, 1.0F);
+                    stack.splitStack(1);
+                    return stack;
+                }
+            });
+    }
+
     /** Turns the copper at (x, y, z) into another stage of its family, keeping its state (facing, half...). */
     static void set(World world, int x, int y, int z, int stage) {
         Block b = world.getBlock(x, y, z);
@@ -237,8 +268,15 @@ public final class Copper {
         EntityPlayer player = event.entityPlayer;
         ItemStack held = player.getCurrentEquippedItem();
         World world = event.world;
-        int[] e = of(world.getBlock(event.x, event.y, event.z), world.getBlockMetadata(event.x, event.y, event.z));
+        Block block = world.getBlock(event.x, event.y, event.z);
+        int[] e = of(block, world.getBlockMetadata(event.x, event.y, event.z));
         if (held == null || e == null) {
+            return;
+        }
+        // ServerPlayerGameMode.useItemOn: what opens by hand (doors, trapdoors, chests) is used first, so the item
+        // works on it only while sneaking
+        if (!player.isSneaking() && (block instanceof BlockDoor || block instanceof net.minecraft.block.BlockTrapDoor
+            || block instanceof BlockCopperChest)) {
             return;
         }
         int stage;
@@ -249,6 +287,12 @@ public final class Copper {
         } else if (held.getItem() instanceof ItemAxe || held.getItem()
             .getToolClasses(held)
             .contains("axe")) {
+                ItemStack offhand = com.grihail.modernposes.api.ModernHands.getOffhand(player);
+                if (offhand != null && offhand.getItem() instanceof com.futureold.item.ItemShield
+                    && !player.isSneaking()) {
+                    // BlockTransformer.playerHasBlockingItemUseIntent: the axe leaves it be, the shield is raised
+                    return;
+                }
                 if (e[1] >= 4) {
                     stage = e[1] - 4;
                     sound = "item.axe.wax_off";
@@ -267,7 +311,24 @@ public final class Copper {
             FutureOld.proxy.sendClick(event);
             return;
         }
+        // item_used_on_block as 26.3's HoneycombItem and BlockTransformer (the block before, the stack before it is
+        // used), then again as ServerPlayerGameMode after it (the block now)
+        ItemStack used = held.copy();
+        com.futureold.advancement.Triggers
+            .itemOnBlock(player, "item_used_on_block", world, event.x, event.y, event.z, used);
+        // 26.3's level events: 3003 on both halves of a double chest, 3004 and 3005 on the block clicked
+        int particles = sound.endsWith("wax_on") ? com.futureold.client.EffectParticles.WAX_ON
+            : sound.endsWith("wax_off") ? com.futureold.client.EffectParticles.WAX_OFF : com.futureold.client.EffectParticles.SCRAPE;
+        BlockCopperChest.Tile otherHalf = particles == com.futureold.client.EffectParticles.WAX_ON && block instanceof BlockCopperChest
+            ? BlockCopperChest.other(world, event.x, event.y, event.z)
+            : null;
         set(world, event.x, event.y, event.z, stage);
+        world.playAuxSFX(particles, event.x, event.y, event.z, 0);
+        if (otherHalf != null) {
+            world.playAuxSFX(particles, otherHalf.xCoord, otherHalf.yCoord, otherHalf.zCoord, 0);
+        }
+        com.futureold.advancement.Triggers
+            .itemOnBlock(player, "item_used_on_block", world, event.x, event.y, event.z, used);
         world.playSoundEffect(
             event.x + 0.5D,
             event.y + 0.5D,
@@ -280,6 +341,9 @@ public final class Copper {
                 held.stackSize--;
             } else {
                 held.damageItem(1, player);
+            }
+            if (held.stackSize <= 0) {
+                player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
             }
         }
     }

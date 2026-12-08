@@ -34,8 +34,8 @@ import io.netty.buffer.ByteBuf;
  * (not other wind charges nor end crystals; its owner once it has left it), the nearest, with a margin growing to 0.3
  * over its first 8 ticks: an entity takes 1 damage (the owner's last hurt mob; thorns of the hurt one), then it bursts
  * there; a block (a target learns of it) makes it burst a quarter of a block out of the face. Gone when its owner is,
- * or over 30 blocks above the world's top (bursting). A hit (a player's swing, a projectile's) turns it the way the
- * attacker looks (AIM_DEFLECT), the attacker its owner and its acceleration power 0.1; a burst makes it its owner's.
+ * or over 30 blocks above the world's top (bursting). A player's swing (nothing else) turns it the way the player
+ * looks (AIM_DEFLECT), the player its owner and its acceleration power 0.1; a burst makes it its owner's.
  * <p>
  * 1.7.10: the client follows the server's place (its own flight is the same straight line). Its light is the block's
  * where it is, as 26.3's renderer (a fireball's is full).
@@ -330,15 +330,18 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
     // ------------------------------------------------------------------ hit by others
 
     /**
-     * Hurt by something with an attacker (a player's swing: Player.deflectProjectile; a projectile:
-     * onRedirectProjectile): AIM_DEFLECT, the way the attacker looks at full speed, the attacker its owner, its
-     * acceleration power 0.1 (onDeflection by attack); the player hears its no-damage hit. AbstractHurtingProjectile
-     * takes no damage.
+     * A player's own swing (Player.deflectProjectile, redirectable_projectile): AIM_DEFLECT, the way the player looks
+     * at full speed, the player its owner, its acceleration power 0.1 (onDeflection by attack); the player hears its
+     * no-damage hit. Nothing else turns it: AbstractHurtingProjectile takes no damage (a projectile's or a mob's hit
+     * does nothing).
      */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         Entity attacker = source.getEntity();
-        if (isEntityInvulnerable() || attacker == null || this.worldObj.isRemote || !canDeflect()) {
+        if (isEntityInvulnerable() || !(attacker instanceof EntityPlayer)
+            || source.getSourceOfDamage() != attacker
+            || this.worldObj.isRemote
+            || !canDeflect()) {
             return false;
         }
         Vec3 look = attacker.getLookVec();
@@ -352,15 +355,13 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
         this.velocityChanged = true;
         setOwner(attacker);
         this.accelerationPower = 0.1D;
-        if (attacker instanceof EntityPlayer && source.getSourceOfDamage() == attacker) {
-            this.worldObj.playSoundEffect(
-                attacker.posX,
-                attacker.posY,
-                attacker.posZ,
-                FutureOld.MOD_ID + ":entity.player.attack.nodamage",
-                1.0F,
-                1.0F);
-        }
+        this.worldObj.playSoundEffect(
+            attacker.posX,
+            attacker.posY,
+            attacker.posZ,
+            FutureOld.MOD_ID + ":entity.player.attack.nodamage",
+            1.0F,
+            1.0F);
         return true;
     }
 

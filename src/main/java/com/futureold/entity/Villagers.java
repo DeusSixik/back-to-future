@@ -586,7 +586,7 @@ public final class Villagers {
     private static void updateTrades(EntityVillager v) {
         String key = Trades.profession(profession(v)).trades.get(String.valueOf(level(v)));
         if (key != null) {
-            Trades.addOffersFromTradeSet(v.getRNG(), typeId(v), state(v).offers, key);
+            Trades.addOffersFromTradeSet(v.getRNG(), typeId(v), state(v).offers, key, v);
             EntityPlayer p = v.getCustomer();
             if (p != null) {
                 updateSpecialPrices(v, p);

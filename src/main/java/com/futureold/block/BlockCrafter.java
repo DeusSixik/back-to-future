@@ -20,7 +20,6 @@ import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -212,17 +211,11 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         return grid;
     }
 
-    /** What the grid would make, or null. */
+    /** What the grid would make, or null (as the crafting table's: its recipes and the repair of two worn tools). */
     static ItemStack result(World world, InventoryCrafting grid) {
-        for (Object o : CraftingManager.getInstance()
-            .getRecipeList()) {
-            IRecipe r = (IRecipe) o;
-            if (r.matches(grid, world)) {
-                ItemStack out = r.getCraftingResult(grid);
-                return out == null || out.stackSize <= 0 ? null : out;
-            }
-        }
-        return null;
+        ItemStack out = CraftingManager.getInstance()
+            .findMatchingRecipe(grid, world);
+        return out == null || out.stackSize <= 0 ? null : out;
     }
 
     /** dispenseFrom: one craft, its result and leftovers out of the front, one of each item used. */
@@ -235,9 +228,8 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
         }
         t.craftingTicks = 6;
         t.setCrafting(true);
-        com.futureold.advancement.AdvancementEvents.crafterCrafted(world, x, y, z, grid, result);
         int front = FRONT[world.getBlockMetadata(x, y, z) % 12];
-        dispense(world, x, y, z, t, front, result);
+        dispense(world, x, y, z, t, front, result, result);
         for (int i = 0; i < 9; i++) {
             ItemStack s = grid.getStackInSlot(i);
             if (s != null && s.getItem()
@@ -245,7 +237,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
                 ItemStack left = s.getItem()
                     .getContainerItem(s);
                 if (left != null && (!left.isItemStackDamageable() || left.getItemDamage() <= left.getMaxDamage())) {
-                    dispense(world, x, y, z, t, front, left);
+                    dispense(world, x, y, z, t, front, left, result);
                 }
             }
         }
@@ -259,9 +251,10 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
 
     /**
      * dispenseItem: into the container before the front (one at a time into another crafter, or when more than it
-     * holds a stack of), what does not fit thrown out with the craft's sound and smoke.
+     * holds a stack of), what does not fit thrown out with the craft's sound and smoke, and then (only then, as 26.3's)
+     * crafter_recipe_crafted to the players about it, the recipe named by what it made.
      */
-    private void dispense(World world, int x, int y, int z, Tile t, int front, ItemStack stack) {
+    private void dispense(World world, int x, int y, int z, Tile t, int front, ItemStack stack, ItemStack made) {
         int fx = x + Facing.offsetsXForSide[front];
         int fy = y + Facing.offsetsYForSide[front];
         int fz = z + Facing.offsetsZForSide[front];
@@ -292,6 +285,7 @@ public class BlockCrafter extends Block implements ITileEntityProvider, BakedMod
             double cz = z + 0.5D + 0.7D * Facing.offsetsZForSide[front];
             BehaviorDefaultDispenseItem
                 .doDispense(world, left, 6, EnumFacing.getFront(front), new PositionImpl(cx, cy, cz));
+            com.futureold.advancement.AdvancementEvents.crafterCrafted(world, x, y, z, t, made);
             world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.crafter.craft", 1.0F, 1.0F);
             world.addBlockEvent(x, y, z, this, 2, front);
         }

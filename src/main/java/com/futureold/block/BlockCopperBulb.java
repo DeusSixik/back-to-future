@@ -105,6 +105,10 @@ public class BlockCopperBulb extends Block implements ModBlocks.HasVariants {
         }
         next = next & ~2 | (powered ? 2 : 0);
         world.setBlockMetadataWithNotify(x, y, z, next, 3);
+        if (((next ^ meta) & 1) != 0) {
+            // A meta change alone relights nothing on the server (its chunks would come to clients dark or lit wrong)
+            world.func_147451_t(x, y, z);
+        }
     }
 
     @Override

@@ -1,0 +1,162 @@
+{
+ "player": {
+  "asset": "player",
+  "frame": false
+ },
+ "frame": {
+  "asset": "frame",
+  "frame": true
+ },
+ "red_marker": {
+  "asset": "red_marker",
+  "frame": false
+ },
+ "blue_marker": {
+  "asset": "blue_marker",
+  "frame": false
+ },
+ "target_x": {
+  "asset": "target_x",
+  "frame": true
+ },
+ "target_point": {
+  "asset": "target_point",
+  "frame": true
+ },
+ "player_off_map": {
+  "asset": "player_off_map",
+  "frame": false
+ },
+ "player_off_limits": {
+  "asset": "player_off_limits",
+  "frame": false
+ },
+ "mansion": {
+  "asset": "woodland_mansion",
+  "frame": true
+ },
+ "monument": {
+  "asset": "ocean_monument",
+  "frame": true
+ },
+ "banner_white": {
+  "asset": "white_banner",
+  "frame": true
+ },
+ "banner_orange": {
+  "asset": "orange_banner",
+  "frame": true
+ },
+ "banner_magenta": {
+  "asset": "magenta_banner",
+  "frame": true
+ },
+ "banner_light_blue": {
+  "asset": "light_blue_banner",
+  "frame": true
+ },
+ "banner_yellow": {
+  "asset": "yellow_banner",
+  "frame": true
+ },
+ "banner_lime": {
+  "asset": "lime_banner",
+  "frame": true
+ },
+ "banner_pink": {
+  "asset": "pink_banner",
+  "frame": true
+ },
+ "banner_gray": {
+  "asset": "gray_banner",
+  "frame": true
+ },
+ "banner_light_gray": {
+  "asset": "light_gray_banner",
+  "frame": true
+ },
+ "banner_cyan": {
+  "asset": "cyan_banner",
+  "frame": true
+ },
+ "banner_purple": {
+  "asset": "purple_banner",
+  "frame": true
+ },
+ "banner_blue": {
+  "asset": "blue_banner",
+  "frame": true
+ },
+ "banner_brown": {
+  "asset": "brown_banner",
+  "frame": true
+ },
+ "banner_green": {
+  "asset": "green_banner",
+  "frame": true
+ },
+ "banner_red": {
+  "asset": "red_banner",
+  "frame": true
+ },
+ "banner_black": {
+  "asset": "black_banner",
+  "frame": true
+ },
+ "red_x": {
+  "asset": "red_x",
+  "frame": true
+ },
+ "village_desert": {
+  "asset": "desert_village",
+  "frame": true
+ },
+ "village_plains": {
+  "asset": "plains_village",
+  "frame": true
+ },
+ "village_savanna": {
+  "asset": "savanna_village",
+  "frame": true
+ },
+ "village_snowy": {
+  "asset": "snowy_village",
+  "frame": true
+ },
+ "village_taiga": {
+  "asset": "taiga_village",
+  "frame": true
+ },
+ "jungle_temple": {
+  "asset": "jungle_temple",
+  "frame": true
+ },
+ "swamp_hut": {
+  "asset": "swamp_hut",
+  "frame": true
+ },
+ "trial_chambers": {
+  "asset": "trial_chambers",
+  "frame": true
+ },
+ "abandoned_camp": {
+  "asset": "abandoned_camp",
+  "frame": true
+ },
+ "ancient_city": {
+  "asset": "ancient_city",
+  "frame": true
+ },
+ "desert_pyramid": {
+  "asset": "desert_pyramid",
+  "frame": true
+ },
+ "mineshaft": {
+  "asset": "mineshaft",
+  "frame": true
+ },
+ "ocean_ruin_warm": {
+  "asset": "warm_ocean_ruins",
+  "frame": true
+ }
+}

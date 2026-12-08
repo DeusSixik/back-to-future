@@ -524,6 +524,8 @@ public class ClientProxy extends CommonProxy {
             com.futureold.item.ModItems.stack("bundle", 1)
                 .getItem(),
             openBundle);
+        // explorer maps' marks in the hand (client/ExplorerMapRender; in a frame: MixinRenderItemFrame)
+        ExplorerMapRender.register();
         TridentRender trident = new TridentRender();
         net.minecraft.item.Item tridentItem = com.futureold.item.ModItems.stack("trident", 1)
             .getItem();

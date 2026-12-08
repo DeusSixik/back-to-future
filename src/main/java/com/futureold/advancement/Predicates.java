@@ -97,7 +97,7 @@ public final class Predicates {
         if (s == null) {
             return false;
         }
-        if (p.has("items") && !Refs.matchesAny(strings(p.getAsJsonArray("items")), s)) {
+        if (p.has("items") && !isAny(strings(p.getAsJsonArray("items")), s)) {
             return false;
         }
         if (!range(p.get("count"), s.stackSize) || !range(p.get("damage"), s.getItemDamage())) {
@@ -119,6 +119,23 @@ public final class Predicates {
             return false;
         }
         return !p.has("ominous_banner") || OminousBanner.matches(s);
+    }
+
+    /**
+     * The item is one of the references; a worn tool or armor too (its damage is its durability, not a variant: the
+     * references name the item undamaged).
+     */
+    static boolean isAny(List<String> refs, ItemStack s) {
+        if (Refs.matchesAny(refs, s)) {
+            return true;
+        }
+        if (!s.getItem()
+            .isDamageable() || s.getItemDamage() == 0) {
+            return false;
+        }
+        ItemStack fresh = s.copy();
+        fresh.setItemDamage(0);
+        return Refs.matchesAny(refs, fresh);
     }
 
     static List<String> strings(JsonArray a) {

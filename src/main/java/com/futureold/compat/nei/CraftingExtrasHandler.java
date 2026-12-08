@@ -36,8 +36,8 @@ import codechicken.nei.recipe.ShapedRecipeHandler;
 
 /**
  * The crafting table's recipes of the mod's own classes, which NEI's crafting handlers skip (they know only shaped and
- * shapeless recipes): tipped arrows, transmuting (shulker boxes' colors), decorated pots, shield decoration and
- * dyeing. Each grid shown is checked and crafted by the recipe itself, so the result is the crafting table's. Lots of
+ * shapeless recipes): tipped arrows, transmuting (shulker boxes' colors), decorated pots, shield decoration,
+ * dyeing and explorer maps' cloning. Each grid shown is checked and crafted by the recipe itself, so the result is the crafting table's. Lots of
  * alike recipes (the potions of tipped arrows, the dyes of an armor) are one group.
  */
 public class CraftingExtrasHandler extends ShapedRecipeHandler {
@@ -311,6 +311,29 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
         }
     }
 
+    /** Explorer map cloning: the map (null: each explorer map) and an empty map. */
+    private void maps(ItemStack map, ItemStack ingredient) {
+        List<com.futureold.recipe.ExplorerMapCloning> rs = recipes(com.futureold.recipe.ExplorerMapCloning.class);
+        if (rs.isEmpty()) {
+            return;
+        }
+        List<ItemStack> maps = new ArrayList<>();
+        if (map != null) {
+            ItemStack m = map.copy();
+            m.stackSize = 1;
+            maps.add(m);
+        } else {
+            for (Object o : Item.itemRegistry) {
+                if (o instanceof com.futureold.item.ItemExplorerMap) {
+                    maps.add(new ItemStack((Item) o));
+                }
+            }
+        }
+        for (ItemStack m : maps) {
+            add(rs.get(0), grid(m, new ItemStack(Items.map)), null, "futureold:map_cloning", ingredient);
+        }
+    }
+
     // ------------------------------------------------------------------ NEI's queries
 
     @Override
@@ -321,6 +344,7 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
             pots(null, null);
             shields(null, null);
             dyes(null, null, null, null);
+            maps(null, null);
         } else if (outputId.equals("item")) {
             loadCraftingRecipes((ItemStack) results[0]);
         }
@@ -348,6 +372,9 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
                 shields(BannerPatterns.with(b, BannerPatterns.of(result)), null);
             }
         }
+        if (result.getItem() instanceof com.futureold.item.ItemExplorerMap) {
+            maps(result, null);
+        }
         if (ArmorTrims.isDyeable(result) && result.hasTagCompound()) {
             ItemStack plain = result.copy();
             plain.setTagCompound(null);
@@ -373,6 +400,11 @@ public class CraftingExtrasHandler extends ShapedRecipeHandler {
             shields(ingredient, ingredient);
         } else if (ingredient.getItem() instanceof ItemShield && ItemShield.baseColor(ingredient) < 0) {
             shields(null, ingredient);
+        }
+        if (ingredient.getItem() instanceof com.futureold.item.ItemExplorerMap) {
+            maps(ingredient, ingredient);
+        } else if (ingredient.getItem() == Items.map) {
+            maps(null, ingredient);
         }
         if (ArmorTrims.isDyeable(ingredient)) {
             dyes(ingredient, null, null, ingredient);

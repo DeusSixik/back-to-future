@@ -63,32 +63,64 @@ final class Entities26 {
         }
     }
 
-    /** Puts the mobs into the world, the chunk in it (server thread). */
-    static void spawn(World world, Chunk chunk, List<CompoundTag> tags) {
+    /** The mobs' tags as 1.7.10's (kept with the chunk until they are in the world: ChunkProvider26). */
+    static List<NBTTagCompound> toNbt(List<CompoundTag> tags) {
+        List<NBTTagCompound> out = new ArrayList<>(tags.size());
         for (CompoundTag tag : tags) {
+            out.add(toNbt(tag));
+        }
+        return out;
+    }
+
+    /** Puts the mobs into the world, the chunk in it (server thread). */
+    static void spawn(World world, Chunk chunk, List<NBTTagCompound> tags) {
+        for (NBTTagCompound tag : tags) {
             try {
-                NBTTagCompound nbt = toNbt(tag);
-                Entity e = create(world, nbt);
+                Entity e = make(world, tag);
                 if (e == null) {
-                    LOG.warn("26.3 world: no entity for {} in chunk {}, {}", tag.getStringOr("id", "?"),
-                        chunk.xPosition, chunk.zPosition);
+                    LOG.warn("26.3 world: no entity for {} in chunk {}, {}", tag.getString("id"), chunk.xPosition, chunk.zPosition);
                     continue;
-                }
-                ListTag pos = tag.getListOrEmpty("Pos");
-                ListTag rot = tag.getListOrEmpty("Rotation");
-                e.setLocationAndAngles(pos.getDoubleOr(0, 0), pos.getDoubleOr(1, 0), pos.getDoubleOr(2, 0),
-                    rot.getFloatOr(0, 0), rot.getFloatOr(1, 0));
-                if (tag.contains(Mob.FINALIZE_TAG)) {
-                    finalizeSpawn(e, nbt);
                 }
                 // as Chunk.onChunkLoad adds its saved entities (no lookup of the chunk, which is being loaded)
                 chunk.addEntity(e);
                 world.addLoadedEntities(java.util.Collections.singletonList(e));
             } catch (RuntimeException ex) {
-                LOG.warn("26.3 world: the entity {} in chunk {}, {} failed", tag.getStringOr("id", "?"),
-                    chunk.xPosition, chunk.zPosition, ex);
+                LOG.warn("26.3 world: the entity {} in chunk {}, {} failed", tag.getString("id"), chunk.xPosition,
+                    chunk.zPosition, ex);
             }
         }
+    }
+
+    /** Puts the mobs placed in a loaded world into it (/place: LiveLevel26; server thread). */
+    static void spawnLive(World world, List<CompoundTag> tags) {
+        for (CompoundTag tag : tags) {
+            try {
+                Entity e = make(world, toNbt(tag));
+                if (e == null) {
+                    LOG.warn("/place: no entity for {}", tag.getStringOr("id", "?"));
+                } else {
+                    world.spawnEntityInWorld(e);
+                }
+            } catch (RuntimeException ex) {
+                LOG.warn("/place: the entity {} failed", tag.getStringOr("id", "?"), ex);
+            }
+        }
+    }
+
+    /** The mob of a saved tag, where the tag puts it (finalized if placed so), or null. */
+    private static Entity make(World world, NBTTagCompound nbt) {
+        Entity e = create(world, nbt);
+        if (e == null) {
+            return null;
+        }
+        NBTTagList pos = nbt.getTagList("Pos", 6);
+        NBTTagList rot = nbt.getTagList("Rotation", 5);
+        e.setLocationAndAngles(pos.func_150309_d(0), pos.func_150309_d(1), pos.func_150309_d(2), rot.func_150308_e(0),
+            rot.func_150308_e(1));
+        if (nbt.hasKey(Mob.FINALIZE_TAG)) {
+            finalizeSpawn(e, nbt);
+        }
+        return e;
     }
 
     private static Entity create(World world, NBTTagCompound tag) {
@@ -130,7 +162,8 @@ final class Entities26 {
         }
     }
 
-    private static ItemStack stack(String id, int count) {
+    /** A 26.3 item by its id (the mod's, else 1.7.10's by the same name), or null. */
+    static ItemStack stack(String id, int count) {
         String path = id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id;
         ItemStack mod = ModItems.stack(path, count);
         if (mod != null) {

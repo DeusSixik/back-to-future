@@ -10,6 +10,7 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
@@ -17,18 +18,26 @@ import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import com.futureold.block.BlockDecoratedPot;
 import com.futureold.block.TrialSpawners;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.world.level.block.entity.BlockEntity;
 import com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity;
 import com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity;
+import com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
 /**
  * The tile entities of a chunk of the world "Default (26.3)". Its sections are written directly (ChunkProvider26), so
  * 1.7.10 makes no tile entity for them: every block that has one (a sculk sensor, a shrieker, a chest, a spawner) gets
  * it when the chunk is assembled, before it is in the world, with what 26.3's generation wrote into its block entity
- * ({@link BlockEntity}: the loot table of a container, a spawner's mob).
+ * ({@link BlockEntity}: the loot table of a container, a spawner's mob, a structure template's data).
+ * <p>
+ * A template's data goes over the tile's own saved tag (the mod's tiles read 26.3's keys: a trial spawner's configs by
+ * name, a vault's config, a pot's sherds), its items as 1.7.10's ({@link #item}); a vault's ominous, a property of
+ * 26.3's block, as its tile's. Not through the tiles' setters (TrialSpawner.setConfigs, Vault.setOminous): they mark
+ * the tile changed through the world, which would make the chunk again.
  * <p>
  * A container's loot is rolled then, as 26.3 rolls it when the container is first opened (LootTable.fill with the
  * table's seed: shuffled into random slots, stacks split), from the generator's tables (block/TrialSpawners.roll,
@@ -45,11 +54,17 @@ final class BlockEntities26 {
         final String lootTable;
         final long lootSeed;
         final String entity;
+        /** A structure template's data of the block (26.3's), or null. */
+        final CompoundTag data;
+        /** A vault's ominous (26.3's block state). */
+        final boolean ominous;
 
-        Gen(String lootTable, long lootSeed, String entity) {
+        Gen(String lootTable, long lootSeed, String entity, CompoundTag data, boolean ominous) {
             this.lootTable = lootTable;
             this.lootSeed = lootSeed;
             this.entity = entity;
+            this.data = data;
+            this.ominous = ominous;
         }
     }
 
@@ -67,10 +82,18 @@ final class BlockEntities26 {
         Map<Integer, Gen> out = new HashMap<>();
         for (BlockEntity e : entities.values()) {
             BlockPos p = e.getBlockPos();
+            String lootTable = null;
+            long seed = 0;
+            String entity = null;
             if (e instanceof RandomizableContainerBlockEntity c && c.getLootTable() != null) {
-                out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(c.getLootTable().identifier().toString(), c.getLootTableSeed(), null));
+                lootTable = c.getLootTable().identifier().toString();
+                seed = c.getLootTableSeed();
             } else if (e instanceof SpawnerBlockEntity s && s.getEntityType() != null) {
-                out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(null, 0, s.getEntityType().id()));
+                entity = s.getEntityType().id();
+            }
+            boolean ominous = e instanceof VaultBlockEntity v && v.ominous();
+            if (lootTable != null || entity != null || e.data() != null || ominous) {
+                out.put(key(p.getX(), p.getY(), p.getZ()), new Gen(lootTable, seed, entity, e.data(), ominous));
             }
         }
         return out.isEmpty() ? null : out;
@@ -108,7 +131,25 @@ final class BlockEntities26 {
         }
     }
 
+    /**
+     * The generation's data into the tile entity of a block of a loaded world (/place: LiveLevel26, server thread, the
+     * block put there already): the world made its tile entity, or kept it if the block is the same (its saved tag
+     * then gets the data, a container's loot its whole inventory), and is told it changed.
+     */
+    static void applyLive(World world, int x, int y, int z, Gen gen) {
+        TileEntity te = world.getTileEntity(x, y, z);
+        if (te == null) {
+            return;
+        }
+        apply(te, gen);
+        te.markDirty();
+        world.markBlockForUpdate(x, y, z);
+    }
+
     private static void apply(TileEntity te, Gen gen) {
+        if (gen.data != null || gen.ominous) {
+            load(te, gen);
+        }
         if (gen.entity != null && te instanceof TileEntityMobSpawner spawner) {
             String name = TrialSpawners.entityName(gen.entity);
             if (name != null) {
@@ -116,35 +157,109 @@ final class BlockEntities26 {
             }
         }
         if (gen.lootTable != null && te instanceof IInventory inventory) {
-            fill(te, inventory.getSizeInventory(), TrialSpawners.roll(gen.lootTable, new Random(gen.lootSeed)), new Random(gen.lootSeed));
+            Random random = new Random(gen.lootSeed);
+            ItemStack[] slots = fill(inventory.getSizeInventory(), TrialSpawners.roll(gen.lootTable, random), random);
+            NBTTagCompound nbt = new NBTTagCompound();
+            te.writeToNBT(nbt);
+            if (te instanceof BlockDecoratedPot.Tile) {
+                // DecoratedPotBlockEntity: its one stack is "item"
+                if (slots.length > 0 && slots[0] != null) {
+                    nbt.setTag("item", slots[0].writeToNBT(new NBTTagCompound()));
+                }
+            } else {
+                NBTTagList items = new NBTTagList();
+                for (int slot = 0; slot < slots.length; slot++) {
+                    if (slots[slot] != null) {
+                        NBTTagCompound tag = new NBTTagCompound();
+                        tag.setByte("Slot", (byte) slot);
+                        slots[slot].writeToNBT(tag);
+                        items.appendTag(tag);
+                    }
+                }
+                nbt.setTag("Items", items);
+            }
+            te.readFromNBT(nbt);
         }
     }
 
-    // LootTable.fill over an empty container of the size: the items written as the tile entity's "Items"
-    private static void fill(TileEntity te, int size, List<ItemStack> itemStacks, Random random) {
+    /** Keys of a template's data that are not the tile's (its place, its id; the loot table is rolled here). */
+    private static final java.util.Set<String> NOT_LOADED = java.util.Set.of("id", "x", "y", "z", "LootTable", "LootTableSeed",
+        "components");
+
+    /** A template's data over the tile's saved tag (its items as 1.7.10's), and a vault's ominous. */
+    private static void load(TileEntity te, Gen gen) {
+        NBTTagCompound nbt = new NBTTagCompound();
+        te.writeToNBT(nbt);
+        if (gen.data != null) {
+            NBTTagCompound data = Entities26.toNbt(gen.data);
+            for (Object k : data.func_150296_c()) {
+                String key = (String) k;
+                if (NOT_LOADED.contains(key)) {
+                    continue;
+                }
+                NBTBase value = data.getTag(key);
+                if (key.equals("Items") && value instanceof NBTTagList list) {
+                    // 26.3's container items: {Slot, id, count}
+                    NBTTagList items = new NBTTagList();
+                    for (int i = 0; i < list.tagCount(); i++) {
+                        NBTTagCompound in = list.getCompoundTagAt(i);
+                        NBTTagCompound out = item(in);
+                        if (out != null) {
+                            out.setByte("Slot", in.getByte("Slot"));
+                            items.appendTag(out);
+                        }
+                    }
+                    value = items;
+                } else if (key.equals("item") && value instanceof NBTTagCompound one) {
+                    // a decorated pot's stack
+                    value = item(one);
+                } else if (key.equals("sherds") && value instanceof NBTTagCompound sides) {
+                    // a decorated pot's sides: back, left, right, front, each an item
+                    NBTTagCompound out = new NBTTagCompound();
+                    for (Object side : sides.func_150296_c()) {
+                        NBTTagCompound s = item(sides.getCompoundTag((String) side));
+                        if (s != null) {
+                            out.setTag((String) side, s);
+                        }
+                    }
+                    value = out;
+                }
+                if (value != null) {
+                    nbt.setTag(key, value);
+                }
+            }
+        }
+        if (gen.ominous) {
+            nbt.setBoolean("ominous", true);
+        }
+        te.readFromNBT(nbt);
+    }
+
+    /** A 26.3 item stack ({id, count}) as 1.7.10's saved stack, or null for an item the game has not. */
+    private static NBTTagCompound item(NBTTagCompound tag) {
+        ItemStack stack = Entities26.stack(tag.getString("id"), tag.hasKey("count") ? Math.max(1, tag.getInteger("count")) : 1);
+        return stack == null ? null : stack.writeToNBT(new NBTTagCompound());
+    }
+
+    // LootTable.fill over an empty container of the size: its slots
+    private static ItemStack[] fill(int size, List<ItemStack> itemStacks, Random random) {
+        ItemStack[] slots = new ItemStack[size];
         List<Integer> availableSlots = new ArrayList<>();
         for (int i = 0; i < size; i++) {
             availableSlots.add(i);
         }
         shuffle(availableSlots, random);
         shuffleAndSplitItems(itemStacks, availableSlots.size(), random);
-        NBTTagList items = new NBTTagList();
         for (ItemStack itemStack : itemStacks) {
             if (availableSlots.isEmpty()) {
                 break;
             }
             int slot = availableSlots.remove(availableSlots.size() - 1);
             if (itemStack != null && itemStack.stackSize > 0) {
-                NBTTagCompound tag = new NBTTagCompound();
-                tag.setByte("Slot", (byte) slot);
-                itemStack.writeToNBT(tag);
-                items.appendTag(tag);
+                slots[slot] = itemStack;
             }
         }
-        NBTTagCompound nbt = new NBTTagCompound();
-        te.writeToNBT(nbt);
-        nbt.setTag("Items", items);
-        te.readFromNBT(nbt);
+        return slots;
     }
 
     private static void shuffleAndSplitItems(List<ItemStack> result, int availableSlots, Random random) {

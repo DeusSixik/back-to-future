@@ -72,6 +72,16 @@ public final class StructureLocators {
          */
         List<Found> ring(World world, Set<String> wanted, int chunkX, int chunkZ, int radius);
 
+        /**
+         * {@link #ring} for a search of {@code maxRadius} rings that leaves out what {@code skip} (or null) tests: a
+         * locator that searches all its rings at once (worldgen/platform/Locate26, 26.3's findNearestMapStructure
+         * with skipKnownStructures) skips them itself and gives the nearest of the others.
+         */
+        default List<Found> ring(World world, Set<String> wanted, int chunkX, int chunkZ, int radius, int maxRadius,
+            java.util.function.Predicate<Found> skip) {
+            return ring(world, wanted, chunkX, chunkZ, radius);
+        }
+
         /** All structures of the wanted ids placed at once (26.3's concentric rings: strongholds), or null. */
         default List<Found> all(World world, Set<String> wanted) {
             return null;
@@ -93,6 +103,17 @@ public final class StructureLocators {
 
     /** The nearest of the wanted structures to a block (x, z), or null: 26.3's findNearestMapStructure. */
     public static Found nearest(World world, Set<String> wanted, int x, int z) {
+        return nearest(world, wanted, x, z, MAX_RADIUS, null);
+    }
+
+    /**
+     * The nearest of the wanted structures to a block (x, z) within {@code radius} rings of placement cells, or null:
+     * 26.3's findNearestMapStructure with its search radius; {@code skip} (or null) leaves out structures, as its
+     * skipKnownStructures those an explorer map already leads to (item/ExplorerMaps); a locator that searches all its
+     * rings at once (worldgen/platform/Locate26) skips them in its search.
+     */
+    public static Found nearest(World world, Set<String> wanted, int x, int z, int radius,
+        java.util.function.Predicate<Found> skip) {
         if (!world.getWorldInfo().isMapFeaturesEnabled()) {
             // 26.3: no structures when the world does not generate them
             return null;
@@ -103,6 +124,9 @@ public final class StructureLocators {
             List<Found> all = l.all(world, wanted);
             if (all != null) {
                 for (Found f : all) {
+                    if (skip != null && skip.test(f)) {
+                        continue;
+                    }
                     long d = dist(f, x, z);
                     if (d < bestDist) {
                         best = f;
@@ -112,14 +136,17 @@ public final class StructureLocators {
             }
         }
         int cx = x >> 4, cz = z >> 4;
-        for (int r = 0; r <= MAX_RADIUS; r++) {
+        for (int r = 0; r <= Math.min(radius, MAX_RADIUS); r++) {
             boolean any = false;
             for (Locator l : LOCATORS) {
-                List<Found> ring = l.ring(world, wanted, cx, cz, r);
+                List<Found> ring = l.ring(world, wanted, cx, cz, r, Math.min(radius, MAX_RADIUS), skip);
                 if (ring == null) {
                     continue;
                 }
                 for (Found f : ring) {
+                    if (skip != null && skip.test(f)) {
+                        continue;
+                    }
                     any = true;
                     long d = dist(f, x, z);
                     if (d < bestDist) {

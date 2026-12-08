@@ -2046,6 +2046,106 @@
    ]
   },
   {
+   "name": "ocean_monument_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ocean_monument_map",
+     "tex": "ocean_monument_map"
+    }
+   ]
+  },
+  {
+   "name": "woodland_mansion_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "woodland_mansion_map",
+     "tex": "woodland_mansion_map"
+    }
+   ]
+  },
+  {
+   "name": "buried_trial_chambers_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "buried_trial_chambers_map",
+     "tex": "buried_trial_chambers_map"
+    }
+   ]
+  },
+  {
+   "name": "jungle_pyramid_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "jungle_pyramid_map",
+     "tex": "jungle_pyramid_map"
+    }
+   ]
+  },
+  {
+   "name": "swamp_hut_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "swamp_hut_map",
+     "tex": "swamp_hut_map"
+    }
+   ]
+  },
+  {
+   "name": "desert_village_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "desert_village_map",
+     "tex": "desert_village_map"
+    }
+   ]
+  },
+  {
+   "name": "plains_village_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "plains_village_map",
+     "tex": "plains_village_map"
+    }
+   ]
+  },
+  {
+   "name": "savanna_village_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "savanna_village_map",
+     "tex": "savanna_village_map"
+    }
+   ]
+  },
+  {
+   "name": "snowy_village_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snowy_village_map",
+     "tex": "snowy_village_map"
+    }
+   ]
+  },
+  {
+   "name": "taiga_village_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "taiga_village_map",
+     "tex": "taiga_village_map"
+    }
+   ]
+  },
+  {
    "name": "trident",
    "variants": [
     {

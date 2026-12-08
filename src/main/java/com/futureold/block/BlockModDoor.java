@@ -82,6 +82,34 @@ public class BlockModDoor extends BlockDoor {
         return true;
     }
 
+    /**
+     * neighborChanged: a copper door a signal opens or closes plays its own sound (DoorBlock.playSound of its set
+     * type), not 1.7.10's wooden one (event 1003).
+     */
+    @Override
+    public void func_150014_a(World world, int x, int y, int z, boolean open) {
+        if (!isCopperLike()) {
+            super.func_150014_a(world, x, y, z, open);
+            return;
+        }
+        int meta = func_150012_g(world, x, y, z);
+        if (((meta & 4) != 0) == open) {
+            return;
+        }
+        int next = (meta & 7) ^ 4;
+        int ly = (meta & 8) == 0 ? y : y - 1;
+        world.setBlockMetadataWithNotify(x, ly, z, next, 2);
+        world.markBlockRangeForRenderUpdate(x, ly, z, x, ly + 1, z);
+        world.playSoundEffect(
+            x + 0.5D,
+            y + 0.5D,
+            z + 0.5D,
+            FutureOld.MOD_ID + ":block.copper_door." + (open ? "open" : "close"),
+            1.0F,
+            world.rand.nextFloat() * 0.1F + 0.9F);
+        Vibrations.toggled(world, x, ly, z, null);
+    }
+
     @Override
     public void updateTick(World world, int x, int y, int z, Random random) {
         Copper.randomTick(world, x, y, z, random);

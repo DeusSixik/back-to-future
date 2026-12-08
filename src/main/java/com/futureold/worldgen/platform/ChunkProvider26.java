@@ -59,14 +59,32 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
     private final Map<Long, Map<Integer, int[]>> waterlogged = new ConcurrentHashMap<>();
     private static final LegacyStates.Legacy WATER = LegacyStates.of(Blocks.WATER.defaultBlockState());
+    /*
+     * What generation leaves to do when a chunk is in the world: the fluids to tick (toWake), the blocks to light
+     * (toLight), the mobs to put in (entities). The worker threads write it per column (made*), and it becomes the
+     * chunk's only when the library assembles the column into the chunk (onChunkAssembled): a column is made again for
+     * a chunk already saved too (aheadOf hands the worker threads the chunks not loaded, saved ones among them), whose
+     * mobs then went into the world again on its load. What is left of it when a chunk is saved goes with the chunk
+     * (Wake: its tags futureold:ToWake, ToLight, Entities26) and is done after it is loaded.
+     */
     /** Per column, per section y: the fluids to tick on load (x | z << 4 | y << 8, local), until loaded. */
     private final Map<Long, Map<Integer, int[]>> toWake = new ConcurrentHashMap<>();
+    private final Map<Long, Map<Integer, int[]>> madeWake = new ConcurrentHashMap<>();
+    /**
+     * Per column, per section y: the blocks whose light is by their meta (x | z << 4 | y << 8, local), until lit. The
+     * library's first light of a column takes a block's light without its meta (Block.getLightValue(): a lit copper
+     * bulb, a trial spawner, a vault give none there), so they are lit again when the chunks around are in the world.
+     */
+    private final Map<Long, Map<Integer, int[]>> toLight = new ConcurrentHashMap<>();
+    private final Map<Long, Map<Integer, int[]>> madeLight = new ConcurrentHashMap<>();
     /** Per column, per section y: the blocks with a tile entity (BlockEntities26.key), until assembled. */
     private final Map<Long, Map<Integer, int[]>> tiles = new ConcurrentHashMap<>();
     /** Per column: what generation wrote into its block entities (a chest's loot, a spawner's mob), until assembled. */
     private final Map<Long, Map<Integer, BlockEntities26.Gen>> blockEntities = new ConcurrentHashMap<>();
     /** Per column: the mobs generation placed (Entities26), until the chunk is in the world. */
-    private final Map<Long, java.util.List<com.futureold.worldgen.nbt.CompoundTag>> entities = new ConcurrentHashMap<>();
+    private final Map<Long, java.util.List<com.futureold.worldgen.nbt.CompoundTag>> madeEntities = new ConcurrentHashMap<>();
+    /** Per chunk assembled: the mobs to put into the world (1.7.10's tags), until it is in the world. */
+    private final Map<Long, java.util.List<net.minecraft.nbt.NBTTagCompound>> entities = new ConcurrentHashMap<>();
 
     public ChunkProvider26(World world) {
         this.world = world;
@@ -100,7 +118,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         }
         java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = Entities26.of(chunk);
         if (mobs != null) {
-            entities.put(key(ctx.cx(), ctx.cz()), mobs);
+            madeEntities.put(key(ctx.cx(), ctx.cz()), mobs);
         }
         int top = chunk.getHighestFilledSectionIndex();
         if (top < 0) {
@@ -146,6 +164,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         int waters = 0;
         int[] tile = null;
         int tileCount = 0;
+        int[] light = null;
+        int lights = 0;
         for (int i = 0; i < 4096; i++) {
             BlockState s = section[i];
             if (s != null && !s.isAir()) {
@@ -175,6 +195,14 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                 }
                 if (l != LegacyStates.AIR) {
                     w.set(i & 15, i >> 8, i >> 4 & 15, l.block, l.meta);
+                    if (s.getLightEmission() > 0 && l.block.getLightValue() == 0) {
+                        if (light == null) {
+                            light = new int[16];
+                        } else if (lights == light.length) {
+                            light = java.util.Arrays.copyOf(light, lights * 2);
+                        }
+                        light[lights++] = i;
+                    }
                     if (l.block.hasTileEntity(l.meta)) {
                         if (tile == null) {
                             tile = new int[16];
@@ -193,7 +221,10 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             tiles.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(tile, tileCount));
         }
         if (wake != null) {
-            toWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(wake, wakes));
+            madeWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(wake, wakes));
+        }
+        if (light != null) {
+            madeLight.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(light, lights));
         }
     }
 
@@ -230,9 +261,17 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
             Chunk chunk = event.getChunk();
             if (!provider.entities.isEmpty()) {
-                java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = provider.entities.remove(key(chunk.xPosition, chunk.zPosition));
+                // taken before they are made: a mob that fails is not made again, nor saved to be
+                java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = provider.entities.remove(key(chunk.xPosition, chunk.zPosition));
                 if (mobs != null) {
                     Entities26.spawn(world, chunk, mobs);
+                }
+            }
+            if (!provider.toLight.isEmpty()) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        tryLight(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
+                    }
                 }
             }
             if (provider.toWake.isEmpty()) {
@@ -243,6 +282,149 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                     tryWake(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
                 }
             }
+        }
+
+        /**
+         * The blocks of a chunk whose light is by their meta ({@link #toLight}), lit once the chunks next to it are in
+         * the world: their light (15 blocks at most) stays in them. A chunk goes to the clients after its first light,
+         * which waits for the chunks within 2 (MixinWorld): so every chunk this light reaches gets it before it is sent.
+         * Lit before by World.func_147451_t once the chunks within 2 of this one were in the world (its light needs the
+         * chunks 17 blocks around), a chunk next to it whose own were in the world first had gone to the clients without
+         * it; a client never relights such a block (Chunk.enqueueRelightChecks looks at the light without meta), and
+         * the block change sent after it does not relight (the block is the same): dark patches at chunk edges, a hopper
+         * dark by a lit bulb.
+         */
+        private static void tryLight(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
+            long k = key(cx, cz);
+            if (!provider.toLight.containsKey(k)) {
+                return;
+            }
+            net.minecraft.world.gen.ChunkProviderServer loaded = world.theChunkProviderServer;
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    if (!loaded.chunkExists(cx + dx, cz + dz)) {
+                        return;
+                    }
+                }
+            }
+            Map<Integer, int[]> sections = provider.toLight.remove(k);
+            if (sections == null) {
+                return;
+            }
+            EmitterLight light = new EmitterLight(world);
+            int x0 = cx << 4, z0 = cz << 4;
+            for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
+                int y0 = e.getKey() << 4;
+                for (int i : e.getValue()) {
+                    light.seed(x0 + (i & 15), y0 + (i >> 8), z0 + (i >> 4 & 15));
+                }
+            }
+            light.spread();
+        }
+
+        /**
+         * What is left to do of a chunk saved (as it unloads, or with the world): the fluids to tick and the blocks to
+         * light (section y << 12 | local y << 8 | z << 4 | x), the mobs to put in (their tags).
+         */
+        private static final String TO_WAKE = "futureold:ToWake", TO_LIGHT = "futureold:ToLight", ENTITIES = "futureold:Entities26";
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onDataSave(net.minecraftforge.event.world.ChunkDataEvent.Save event) {
+            ChunkProvider26 provider = provider(event.world);
+            if (provider == null) {
+                return;
+            }
+            Chunk chunk = event.getChunk();
+            long k = key(chunk.xPosition, chunk.zPosition);
+            net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
+            // 1.7.10 unloads a chunk, then saves it: then it is the saved data's only
+            boolean unloaded = !chunk.isChunkLoaded;
+            save(level, TO_WAKE, unloaded ? provider.toWake.remove(k) : provider.toWake.get(k));
+            save(level, TO_LIGHT, unloaded ? provider.toLight.remove(k) : provider.toLight.get(k));
+            java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = unloaded ? provider.entities.remove(k) : provider.entities.get(k);
+            if (mobs != null) {
+                net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
+                for (net.minecraft.nbt.NBTTagCompound mob : mobs) {
+                    list.appendTag(mob.copy());
+                }
+                level.setTag(ENTITIES, list);
+            }
+        }
+
+        private static void save(net.minecraft.nbt.NBTTagCompound level, String name, Map<Integer, int[]> sections) {
+            if (sections == null) {
+                return;
+            }
+            int n = 0;
+            for (int[] positions : sections.values()) {
+                n += positions.length;
+            }
+            int[] out = new int[n];
+            n = 0;
+            for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
+                for (int i : e.getValue()) {
+                    out[n++] = e.getKey() << 12 | i;
+                }
+            }
+            level.setIntArray(name, out);
+        }
+
+        /** Before ChunkEvent.Load (onLoad does what of it can be done then). */
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onDataLoad(net.minecraftforge.event.world.ChunkDataEvent.Load event) {
+            ChunkProvider26 provider = provider(event.world);
+            if (provider == null) {
+                return;
+            }
+            Chunk chunk = event.getChunk();
+            long k = key(chunk.xPosition, chunk.zPosition);
+            // a column the worker threads made again for this saved chunk (aheadOf) is not its
+            provider.madeWake.remove(k);
+            provider.madeLight.remove(k);
+            provider.madeEntities.remove(k);
+            provider.blockEntities.remove(k);
+            provider.tiles.remove(k);
+            provider.waterlogged.remove(k);
+            net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
+            load(level, TO_WAKE, provider.toWake, k);
+            load(level, TO_LIGHT, provider.toLight, k);
+            if (level.hasKey(ENTITIES, 9)) {
+                net.minecraft.nbt.NBTTagList list = level.getTagList(ENTITIES, 10);
+                java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = new java.util.ArrayList<>(list.tagCount());
+                for (int i = 0; i < list.tagCount(); i++) {
+                    mobs.add(list.getCompoundTagAt(i));
+                }
+                if (!mobs.isEmpty()) {
+                    provider.entities.put(k, mobs);
+                }
+            }
+        }
+
+        private static void load(net.minecraft.nbt.NBTTagCompound level, String name, Map<Long, Map<Integer, int[]>> to, long k) {
+            if (!level.hasKey(name, 11)) {
+                return;
+            }
+            int[] all = level.getIntArray(name);
+            Map<Integer, Integer> counts = new java.util.HashMap<>();
+            for (int p : all) {
+                counts.merge(p >> 12, 1, Integer::sum);
+            }
+            Map<Integer, int[]> sections = new ConcurrentHashMap<>();
+            Map<Integer, Integer> filled = new java.util.HashMap<>();
+            for (int p : all) {
+                int sy = p >> 12;
+                int[] positions = sections.computeIfAbsent(sy, y -> new int[counts.get(y)]);
+                int at = filled.merge(sy, 1, Integer::sum) - 1;
+                positions[at] = p & 0xFFF;
+            }
+            if (!sections.isEmpty()) {
+                to.put(k, sections);
+            }
+        }
+
+        private static ChunkProvider26 provider(World world) {
+            return world != null && !world.isRemote && world instanceof net.minecraft.world.WorldServer server
+                && server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 p ? p : null;
         }
 
         private static void tryWake(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
@@ -266,45 +448,106 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
                 int y0 = e.getKey() << 4;
                 for (int i : e.getValue()) {
-                    int x = x0 + (i & 15), y = y0 + (i >> 8), z = z0 + (i >> 4 & 15);
-                    net.minecraft.block.Block b = world.getBlock(x, y, z);
-                    if ((b == net.minecraft.init.Blocks.water || b == net.minecraft.init.Blocks.lava) && canFlow(world, x, y, z, b)) {
-                        // BlockStaticLiquid.setNotStationary
-                        net.minecraft.block.Block flowing = b == net.minecraft.init.Blocks.water ? net.minecraft.init.Blocks.flowing_water : net.minecraft.init.Blocks.flowing_lava;
-                        world.setBlock(x, y, z, flowing, world.getBlockMetadata(x, y, z), 2);
-                        world.scheduleBlockUpdate(x, y, z, flowing, flowing.tickRate(world));
-                    }
+                    LiveLevel26.wake(world, x0 + (i & 15), y0 + (i >> 8), z0 + (i >> 4 & 15));
                 }
             }
         }
     }
 
     /**
-     * Whether a fluid's tick would change something: below or beside it a block it flows into (not one that stops it,
-     * nor its own source), its own fluid lower than a source, or the other fluid (they meet).
+     * Block light from the given blocks, by World.computeLightValue's rule (as ExtendedHeight's batched first light):
+     * a block's own light by its meta, a neighbour gets it less its opacity (at least 1; an opaque block giving light
+     * lets it through as 1; an opaque one stops it). Only raised, only in loaded chunks: the result World.updateLightByType
+     * would give, without its need for the chunks 17 blocks around.
      */
-    private static boolean canFlow(World world, int x, int y, int z, net.minecraft.block.Block fluid) {
-        net.minecraft.block.material.Material own = fluid.getMaterial();
-        int[][] sides = { { 0, -1, 0 }, { 1, 0, 0 }, { -1, 0, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
-        for (int[] d : sides) {
-            int nx = x + d[0], ny = y + d[1], nz = z + d[2];
-            if (com.futureold.compat.Height.isOutside(world, ny)) {
-                continue;
+    static final class EmitterLight {
+
+        private final World world;
+        private final int minY, maxY;
+        private int[] queue = new int[3 * 1024];
+        private int head, tail;
+        private final Map<Long, Chunk> chunks = new java.util.HashMap<>();
+
+        EmitterLight(World world) {
+            this.world = world;
+            this.minY = com.futureold.compat.Height.minY(world);
+            this.maxY = com.futureold.compat.Height.maxY(world);
+        }
+
+        private Chunk chunk(int x, int z) {
+            long k = key(x >> 4, z >> 4);
+            Chunk c = chunks.get(k);
+            if (c == null && !chunks.containsKey(k)) {
+                c = world.getChunkProvider().chunkExists(x >> 4, z >> 4) ? world.getChunkFromChunkCoords(x >> 4, z >> 4) : null;
+                chunks.put(k, c);
             }
-            net.minecraft.block.Block n = world.getBlock(nx, ny, nz);
-            net.minecraft.block.material.Material m = n.getMaterial();
-            if (m.isLiquid()) {
-                if (m != own || world.getBlockMetadata(nx, ny, nz) != 0) {
-                    return true;
-                }
-            } else if (!m.blocksMovement() && m != net.minecraft.block.material.Material.portal
-                && !(n instanceof net.minecraft.block.BlockDoor) && n != net.minecraft.init.Blocks.standing_sign
-                && n != net.minecraft.init.Blocks.ladder && n != net.minecraft.init.Blocks.reeds) {
-                // BlockDynamicLiquid.func_149807_p: what does not stop a flow
-                return true;
+            return c;
+        }
+
+        private void push(int x, int y, int z) {
+            if (tail + 3 > queue.length) {
+                queue = java.util.Arrays.copyOf(queue, queue.length * 2);
+            }
+            queue[tail++] = x;
+            queue[tail++] = y;
+            queue[tail++] = z;
+        }
+
+        void seed(int x, int y, int z) {
+            Chunk c = chunk(x, z);
+            if (c == null || y < minY || y > maxY) {
+                return;
+            }
+            int emission = c.getBlock(x & 15, y, z & 15).getLightValue(world, x, y, z);
+            int current = c.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15);
+            if (emission > current) {
+                c.setLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15, emission);
+            }
+            if (Math.max(emission, current) > 1) {
+                push(x, y, z);
             }
         }
-        return false;
+
+        private static final int[] DX = { 1, -1, 0, 0, 0, 0 }, DY = { 0, 0, 1, -1, 0, 0 }, DZ = { 0, 0, 0, 0, 1, -1 };
+
+        void spread() {
+            while (head < tail) {
+                int x = queue[head++], y = queue[head++], z = queue[head++];
+                int v = chunk(x, z).getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15);
+                if (v <= 1) {
+                    continue;
+                }
+                for (int d = 0; d < 6; d++) {
+                    int nx = x + DX[d], ny = y + DY[d], nz = z + DZ[d];
+                    if (ny < minY || ny > maxY) {
+                        continue;
+                    }
+                    Chunk nc = chunk(nx, nz);
+                    if (nc == null) {
+                        continue;
+                    }
+                    int cur = nc.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, nx & 15, ny, nz & 15);
+                    if (cur >= v - 1) {
+                        continue;
+                    }
+                    net.minecraft.block.Block b = nc.getBlock(nx & 15, ny, nz & 15);
+                    int emission = b.getLightValue(world, nx, ny, nz);
+                    int opacity = b.getLightOpacity(world, nx, ny, nz);
+                    if (opacity >= 15 && emission > 0) {
+                        opacity = 1;
+                    }
+                    opacity = Math.max(1, opacity);
+                    if (opacity >= 15) {
+                        continue;
+                    }
+                    int value = Math.max(v - opacity, emission);
+                    if (value > cur) {
+                        nc.setLightValue(net.minecraft.world.EnumSkyBlock.Block, nx & 15, ny, nz & 15, value);
+                        push(nx, ny, nz);
+                    }
+                }
+            }
+        }
     }
 
     /**
@@ -326,6 +569,19 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     public void onChunkAssembled(World world, Chunk chunk) {
         decorations.placed(chunk.xPosition, chunk.zPosition);
         long k = key(chunk.xPosition, chunk.zPosition);
+        // what is left to do when it is in the world becomes the chunk's now (Wake)
+        Map<Integer, int[]> wake = madeWake.remove(k);
+        if (wake != null) {
+            toWake.put(k, wake);
+        }
+        Map<Integer, int[]> light = madeLight.remove(k);
+        if (light != null) {
+            toLight.put(k, light);
+        }
+        java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = madeEntities.remove(k);
+        if (mobs != null) {
+            entities.put(k, Entities26.toNbt(mobs));
+        }
         Map<Integer, BlockEntities26.Gen> gens = blockEntities.remove(k);
         Map<Integer, int[]> withTiles = tiles.remove(k);
         if (withTiles != null) {
@@ -433,10 +689,64 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return "Default (26.3)";
     }
 
+    /**
+     * The biome's mobs at the point, or a structure's own (26.3's ChunkGenerator.getMobsAt: a spawn override of the
+     * structure whose piece or box holds the point; a trial chamber's are none).
+     */
     @Override
     @SuppressWarnings("rawtypes")
     public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
-        return ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
+        List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> override = spawnOverride(type, x, y, z);
+        return override != null ? override : ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
+    }
+
+    /** A structure's mobs of the type at the point (a new list), or null where no structure overrides them. */
+    List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> spawnOverride(EnumCreatureType type, int x, int y, int z) {
+        // not a switch: Forge's EnumHelper may add types the switch's table has not
+        com.futureold.worldgen.world.entity.MobCategory category = type == EnumCreatureType.monster
+            ? com.futureold.worldgen.world.entity.MobCategory.MONSTER
+            : type == EnumCreatureType.creature ? com.futureold.worldgen.world.entity.MobCategory.CREATURE
+                : type == EnumCreatureType.ambient ? com.futureold.worldgen.world.entity.MobCategory.AMBIENT
+                    : type == EnumCreatureType.waterCreature ? com.futureold.worldgen.world.entity.MobCategory.WATER_CREATURE : null;
+        if (category == null) {
+            return null;
+        }
+        com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride override = terrain.structures()
+            .spawnOverrideAt(category, x, y, z);
+        if (override == null) {
+            return null;
+        }
+        List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> out = new java.util.ArrayList<>();
+        for (com.futureold.worldgen.util.random.Weighted<com.futureold.worldgen.world.level.biome.MobSpawnSettings.SpawnerData> w : override
+            .spawns()
+            .unwrap()) {
+            Class<? extends net.minecraft.entity.EntityLiving> mob = LegacyBiome.vanillaMob(w.value().type().id());
+            if (mob != null) {
+                out.add(new net.minecraft.world.biome.BiomeGenBase.SpawnListEntry(mob, w.weight(), w.value().minCount(), w.value().maxCount()));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Natural spawning in a structure's spawn override: what other mods add for the point (Forge's PotentialSpawns, after
+     * {@link #getPossibleCreatures}) goes too, as nothing but the structure's own spawns there in 26.3.
+     */
+    public static final class Spawns {
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOWEST)
+        public void onPotentialSpawns(net.minecraftforge.event.world.WorldEvent.PotentialSpawns event) {
+            World world = event.world;
+            if (world.isRemote || !(world instanceof net.minecraft.world.WorldServer server)
+                || !(server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 provider)) {
+                return;
+            }
+            List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> override = provider.spawnOverride(event.type, event.x, event.y, event.z);
+            if (override != null) {
+                event.list.clear();
+                event.list.addAll(override);
+            }
+        }
     }
 
     /** The eye of ender's stronghold (World.findClosestStructure "Stronghold"): 26.3's, Locate26.eyeOfEnder. */

@@ -459,9 +459,9 @@ public class EntityWanderingTrader extends EntityAgeable implements AiMob, Merch
     public MerchantOffers getOffers() {
         if (this.offers == null) {
             this.offers = new MerchantOffers();
-            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/buying");
-            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/uncommon");
-            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/common");
+            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/buying", this);
+            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/uncommon", this);
+            Trades.addOffersFromTradeSet(this.rand, null, this.offers, "wandering_trader/common", this);
         }
         return this.offers;
     }

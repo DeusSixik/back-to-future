@@ -46,6 +46,14 @@ public final class Locate26 {
             @Override
             public java.util.List<com.futureold.command.StructureLocators.Found> ring(World world, Set<String> wanted,
                 int chunkX, int chunkZ, int radius) {
+                return ring(world, wanted, chunkX, chunkZ, radius, com.futureold.command.StructureLocators.MAX_RADIUS, null);
+            }
+
+            /** All rings at once (radius 0): findNearestMapStructure, skipKnownStructures as {@code skip} tests. */
+            @Override
+            public java.util.List<com.futureold.command.StructureLocators.Found> ring(World world, Set<String> wanted,
+                int chunkX, int chunkZ, int radius, int maxRadius,
+                java.util.function.Predicate<com.futureold.command.StructureLocators.Found> skip) {
                 Terrain26 terrain = terrain(world);
                 if (terrain == null || radius != 0) {
                     return null;
@@ -55,7 +63,9 @@ public final class Locate26 {
                     ids.add("minecraft:" + w);
                 }
                 Pair<BlockPos, String> found = terrain.structures().findNearestMapStructure(ids,
-                    new BlockPos((chunkX << 4) + 8, 0, (chunkZ << 4) + 8), com.futureold.command.StructureLocators.MAX_RADIUS);
+                    new BlockPos((chunkX << 4) + 8, 0, (chunkZ << 4) + 8), maxRadius,
+                    skip == null ? null
+                        : (pos, id) -> skip.test(new com.futureold.command.StructureLocators.Found(pos.getX(), pos.getZ(), strip(id))));
                 return found == null ? null
                     : java.util.List.of(new com.futureold.command.StructureLocators.Found(found.getFirst().getX(),
                         found.getFirst().getZ(), strip(found.getSecond())));

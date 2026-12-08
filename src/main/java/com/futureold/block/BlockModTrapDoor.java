@@ -115,6 +115,31 @@ public class BlockModTrapDoor extends BlockTrapDoor implements BakedModels.Holde
         return true;
     }
 
+    /**
+     * neighborChanged: a copper trapdoor a signal opens or closes plays its own sound (TrapDoorBlock.playSound of its
+     * set type), not 1.7.10's wooden one (event 1003).
+     */
+    @Override
+    public void func_150120_a(World world, int x, int y, int z, boolean open) {
+        if (!this.hand || this.blockMaterial != Material.iron) {
+            super.func_150120_a(world, x, y, z, open);
+            return;
+        }
+        int meta = world.getBlockMetadata(x, y, z);
+        if (((meta & 4) != 0) == open) {
+            return;
+        }
+        world.setBlockMetadataWithNotify(x, y, z, meta ^ 4, 2);
+        world.playSoundEffect(
+            x + 0.5D,
+            y + 0.5D,
+            z + 0.5D,
+            FutureOld.MOD_ID + ":block.copper_trapdoor." + (open ? "open" : "close"),
+            1.0F,
+            world.rand.nextFloat() * 0.1F + 0.9F);
+        Vibrations.toggled(world, x, y, z, null);
+    }
+
     @Override
     public void updateTick(World world, int x, int y, int z, Random random) {
         Copper.randomTick(world, x, y, z, random);

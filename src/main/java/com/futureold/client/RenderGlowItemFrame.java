@@ -3,7 +3,6 @@ package com.futureold.client;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.renderer.tileentity.RenderItemFrame;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraftforge.client.event.RenderItemInFrameEvent;
@@ -39,7 +38,7 @@ public final class RenderGlowItemFrame extends RenderItemFrame {
             return;
         }
         ItemStack item = event.item;
-        boolean map = item != null && item.getItem() == Items.filled_map;
+        boolean map = item != null && item.getItem() instanceof net.minecraft.item.ItemMap;
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, map ? 210.0F : 240.0F, 240.0F);
     }
 }

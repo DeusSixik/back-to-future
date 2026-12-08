@@ -206,7 +206,7 @@ public final class AdvancementEvents {
     /**
      * trackStartFallingPosition and resetFallDistance: falling, where it began is kept (an explosion that hit the
      * player at or below there fires fall_after_explosion); the fall over (fall distance reset: landed, in water...)
-     * fires fall_from_height from there.
+     * fires fall_from_height from there (a move up resets the fall too: MixinEntityPlayerMP).
      */
     private static void trackFalling(EntityPlayerMP p, PlayerAdvancements a) {
         if (p.fallDistance > 0.0F && a.fallStart == null) {
@@ -500,7 +500,10 @@ public final class AdvancementEvents {
         return out;
     }
 
-    /** CrafterBlock.dispenseFrom: crafter_recipe_crafted to the players within 17 (the recipe by its result's name). */
+    /**
+     * CrafterBlock.dispenseItem, when it throws something out: crafter_recipe_crafted to the players in the 17 wide box
+     * about it (the recipe by its result's name), with the crafter's items.
+     */
     public static void crafterCrafted(World w, int x, int y, int z, net.minecraft.inventory.IInventory grid,
         ItemStack result) {
         if (w.isRemote) {
@@ -511,8 +514,10 @@ public final class AdvancementEvents {
             id = "";
         }
         List<ItemStack> in = ingredients(grid);
-        for (EntityPlayerMP p : playersNear(w, x + 0.5, y + 0.5, z + 0.5, 17.0)) {
-            Triggers.recipeCrafted(p, "crafter_recipe_crafted", id, in);
+        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB
+            .getBoundingBox(x - 8.0, y - 8.0, z - 8.0, x + 9.0, y + 9.0, z + 9.0);
+        for (Object o : w.getEntitiesWithinAABB(EntityPlayerMP.class, box)) {
+            Triggers.recipeCrafted((EntityPlayerMP) o, "crafter_recipe_crafted", id, in);
         }
     }
 

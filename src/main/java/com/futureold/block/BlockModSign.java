@@ -277,6 +277,7 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
         if (held != null && ModItems.is(held, "honeycomb")) {
             sign.waxed = true;
             sound = "item.honeycomb.wax_on";
+            world.playAuxSFX(com.futureold.client.EffectParticles.WAX_ON, x, y, z, 0);
         } else if (held != null && !text.isEmpty()) {
             // 26.3's SignApplicator: on a side with text, and only when it changes something
             if (ModItems.is(held, "glow_ink_sac") && !text.glowing) {

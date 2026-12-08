@@ -245,10 +245,46 @@ public final class EffectParticles {
         return true;
     }
 
+    /** LevelEventHandler's 3003 to 3005: wax on, wax off and a scrape of copper's weathering. */
+    public static final int WAX_ON = 3003, WAX_OFF = 3004, SCRAPE = 3005;
+
+    /**
+     * ParticleUtils.spawnParticlesOnBlockFaces: on each face of the block 3 to 5 glints, their speed random
+     * (-0.5 to 0.5), kept to the face's plane, from 0.55 out of the middle.
+     */
+    private static void waxParticles(World world, int x, int y, int z, int kind, Random random) {
+        int[][] faces = { { 0, -1, 0 }, { 0, 1, 0 }, { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 } };
+        for (int[] f : faces) {
+            int n = 3 + random.nextInt(3);
+            for (int i = 0; i < n; i++) {
+                double sx = -0.5D + random.nextDouble(), sy = -0.5D + random.nextDouble(),
+                    sz = -0.5D + random.nextDouble();
+                double px = x + 0.5D + (f[0] == 0 ? -0.5D + random.nextDouble() : f[0] * 0.55D);
+                double py = y + 0.5D + (f[1] == 0 ? -0.5D + random.nextDouble() : f[1] * 0.55D);
+                double pz = z + 0.5D + (f[2] == 0 ? -0.5D + random.nextDouble() : f[2] * 0.55D);
+                Minecraft.getMinecraft().effectRenderer.addEffect(
+                    new WaxGlow(
+                        world,
+                        px,
+                        py,
+                        pz,
+                        f[0] == 0 ? sx : 0.0D,
+                        f[1] == 0 ? sy : 0.0D,
+                        f[2] == 0 ? sz : 0.0D,
+                        kind));
+            }
+        }
+    }
+
     /** The mod's level events (MixinRenderGlobal): whether it was one. */
     public static boolean levelEvent(World world, int type, int x, int y, int z, int data) {
         Random random = world.rand;
         switch (type) {
+            case WAX_ON:
+            case WAX_OFF:
+            case SCRAPE:
+                waxParticles(world, x, y, z, type, random);
+                return true;
             case Potions.SPLASH:
             case Potions.INSTANT_SPLASH:
                 splash(world, type == Potions.INSTANT_SPLASH ? "instantSpell" : "spell", x, y, z, data, random);
@@ -1451,40 +1487,13 @@ public final class EffectParticles {
     }
 
     /**
-     * GlowParticle of GlowSquidProvider: a pale green or a dark teal glint, three quarters the size, 8 to 40 ticks,
-     * drifting a little (Particle's random speed from (0.5 - r, 0, 0.5 - r), a fifth of it up, a tenth across), slowing
-     * by 0.96 a tick (faster across when it stops rising), through blocks; it lights itself up as it ages
-     * (addSmoothBlockEmission).
+     * GlowParticle: the glow sprite, 0.75 of a particle's size, through blocks, drag 0.96 (speeding up sideways
+     * when its y motion is blocked), its light rising with its age.
      */
-    private static final class GlowSquidGlow extends Own {
+    private abstract static class GlowParticle extends Own {
 
-        GlowSquidGlow(World world, double x, double y, double z) {
+        GlowParticle(World world, double x, double y, double z) {
             super(world, x, y, z);
-            // Particle(level, x, y, z, xa, ya, za)
-            double xd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
-            double yd = (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
-            double zd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
-            double speed = (this.rand.nextFloat() + this.rand.nextFloat() + 1.0F) * 0.15F;
-            double dd = Math.sqrt(xd * xd + yd * yd + zd * zd);
-            this.motionX = xd / dd * speed * 0.4F;
-            this.motionY = yd / dd * speed * 0.4F + 0.1F;
-            this.motionZ = zd / dd * speed * 0.4F;
-            this.particleScale *= 0.75F;
-            this.noClip = true;
-            if (this.rand.nextBoolean()) {
-                this.particleRed = 0.6F;
-                this.particleGreen = 1.0F;
-                this.particleBlue = 0.8F;
-            } else {
-                this.particleRed = 0.08F;
-                this.particleGreen = 0.4F;
-                this.particleBlue = 0.4F;
-            }
-            this.particleAlpha = 1.0F;
-            this.motionY *= 0.2F;
-            this.motionX *= 0.1F;
-            this.motionZ *= 0.1F;
-            this.particleMaxAge = (int) (8.0D / (this.rand.nextDouble() * 0.8D + 0.2D));
         }
 
         @Override
@@ -1519,6 +1528,78 @@ public final class EffectParticles {
             this.motionX *= 0.96D;
             this.motionY *= 0.96D;
             this.motionZ *= 0.96D;
+        }
+    }
+
+    /**
+     * GlowParticle of GlowSquidProvider: a pale green or a dark teal glint, three quarters the size, 8 to 40 ticks,
+     * drifting a little (Particle's random speed from (0.5 - r, 0, 0.5 - r), a fifth of it up, a tenth across), slowing
+     * by 0.96 a tick (faster across when it stops rising), through blocks; it lights itself up as it ages
+     * (addSmoothBlockEmission).
+     */
+    private static final class GlowSquidGlow extends GlowParticle {
+
+        GlowSquidGlow(World world, double x, double y, double z) {
+            super(world, x, y, z);
+            // Particle(level, x, y, z, xa, ya, za)
+            double xd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double yd = (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double zd = 0.5D - this.rand.nextDouble() + (this.rand.nextFloat() * 2.0F - 1.0F) * 0.4F;
+            double speed = (this.rand.nextFloat() + this.rand.nextFloat() + 1.0F) * 0.15F;
+            double dd = Math.sqrt(xd * xd + yd * yd + zd * zd);
+            this.motionX = xd / dd * speed * 0.4F;
+            this.motionY = yd / dd * speed * 0.4F + 0.1F;
+            this.motionZ = zd / dd * speed * 0.4F;
+            this.particleScale *= 0.75F;
+            this.noClip = true;
+            if (this.rand.nextBoolean()) {
+                this.particleRed = 0.6F;
+                this.particleGreen = 1.0F;
+                this.particleBlue = 0.8F;
+            } else {
+                this.particleRed = 0.08F;
+                this.particleGreen = 0.4F;
+                this.particleBlue = 0.4F;
+            }
+            this.particleAlpha = 1.0F;
+            this.motionY *= 0.2F;
+            this.motionX *= 0.1F;
+            this.motionZ *= 0.1F;
+            this.particleMaxAge = (int) (8.0D / (this.rand.nextDouble() * 0.8D + 0.2D));
+        }
+    }
+
+    /** WaxOnProvider, WaxOffProvider and ScrapeProvider of GlowParticle: speeds 0.01 of the given, 10 to 40 ticks. */
+    private static final class WaxGlow extends GlowParticle {
+
+        WaxGlow(World world, double x, double y, double z, double vx, double vy, double vz, int kind) {
+            super(world, x, y, z);
+            this.particleScale *= 0.75F;
+            this.noClip = true;
+            this.particleAlpha = 1.0F;
+            this.particleGravity = 0.0F;
+            if (kind == WAX_ON) {
+                this.particleRed = 0.91F;
+                this.particleGreen = 0.55F;
+                this.particleBlue = 0.08F;
+            } else if (kind == WAX_OFF) {
+                this.particleRed = 1.0F;
+                this.particleGreen = 0.9F;
+                this.particleBlue = 1.0F;
+            } else if (this.rand.nextBoolean()) {
+                this.particleRed = 0.29F;
+                this.particleGreen = 0.58F;
+                this.particleBlue = 0.51F;
+            } else {
+                this.particleRed = 0.43F;
+                this.particleGreen = 0.77F;
+                this.particleBlue = 0.62F;
+            }
+            double sideways = kind == SCRAPE ? 0.01D : 0.005D;
+            this.motionX = vx * sideways;
+            this.motionY = vy * 0.01D;
+            this.motionZ = vz * sideways;
+            this.particleMaxAge = this.rand.nextInt(30) + 10;
         }
     }
 }

@@ -368,6 +368,11 @@ public final class LegacyBiome extends BiomeGenBase {
         add(byCategory, "ambient", this.spawnableCaveCreatureList);
     }
 
+    /** The vanilla 1.7.10 mob of a 26.3 entity id (minecraft:zombie), or null: what a biome's or a structure's spawns name. */
+    static Class<? extends EntityLiving> vanillaMob(String id) {
+        return VANILLA_MOBS.get(strip(id));
+    }
+
     private static void add(JsonObject byCategory, String category, List<SpawnListEntry> to) {
         JsonArray list = byCategory.getAsJsonArray(category);
         if (list == null) {

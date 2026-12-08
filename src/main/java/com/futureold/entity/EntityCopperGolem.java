@@ -73,8 +73,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * client, saved as equipment.saddle); the weather state and its state are bytes of the DataWatcher. The chests it opens
  * are counted as opened by it (their lids, sounds and its waiting): 26.3's ContainerUser, here an open and a close of
  * the chest's inventory - vanilla's chest recounting its players every 10 s keeps it ({@link #openersOf},
- * MixinTileEntityChest). The wax and scrape particles (level events 3003 to 3005) are left out, as for the mod's copper
- * blocks. It counts in no category's limit (MobCategory.MISC). Natural spawns: none in 26.3 (oxidized statues in camps
+ * MixinTileEntityChest). The wax and scrape particles are level events 3003 to 3005 ({@code EffectParticles}). It counts in no category's limit (MobCategory.MISC). Natural spawns: none in 26.3 (oxidized statues in camps
  * are another mod's, docs/reverworld-integration.md).
  */
 public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, Preview {
@@ -754,6 +753,12 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
                 FutureOld.MOD_ID + ":item.honeycomb.wax_on",
                 1.0F,
                 1.0F);
+            this.worldObj.playAuxSFX(
+                com.futureold.client.EffectParticles.WAX_ON,
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ),
+                0);
             this.nextWeatheringTick = IGNORE_WEATHERING_TICK;
             if (!player.capabilities.isCreativeMode) {
                 itemStack.stackSize--;
@@ -766,6 +771,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
         if (itemStack != null && isAxe(itemStack)) {
             if (this.nextWeatheringTick == IGNORE_WEATHERING_TICK) {
                 playSound(FutureOld.MOD_ID + ":item.axe.scrape", 1.0F, 1.0F);
+                blockEvent(com.futureold.client.EffectParticles.WAX_OFF);
                 this.nextWeatheringTick = UNSET_WEATHERING_TICK;
                 damageAxe(itemStack, player);
                 return true;
@@ -773,6 +779,7 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
             Weather weatherState = getWeatherState();
             if (weatherState != Weather.UNAFFECTED) {
                 playSound(FutureOld.MOD_ID + ":item.axe.scrape", 1.0F, 1.0F);
+                blockEvent(com.futureold.client.EffectParticles.SCRAPE);
                 this.nextWeatheringTick = UNSET_WEATHERING_TICK;
                 setWeatherState(weatherState.previous());
                 damageAxe(itemStack, player);
@@ -780,6 +787,16 @@ public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, P
             }
         }
         return super.interact(player);
+    }
+
+    /** Level.levelEvent(this, type, blockPosition(), 0), seen by every client near. */
+    private void blockEvent(int type) {
+        this.worldObj.playAuxSFX(
+            type,
+            MathHelper.floor_double(this.posX),
+            MathHelper.floor_double(this.posY),
+            MathHelper.floor_double(this.posZ),
+            0);
     }
 
     private static boolean isAxe(ItemStack held) {

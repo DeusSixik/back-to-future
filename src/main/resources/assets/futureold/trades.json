@@ -921,6 +921,278 @@
      "xp": 10,
      "reputation_discount": 0.05,
      "id": "cartographer/2/glass_pane_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:taiga_village_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "village_taiga"
+       ],
+       "decoration": "village_taiga",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "swamp",
+      "snow",
+      "plains"
+     ],
+     "id": "cartographer/2/emerald_and_compass_village_taiga_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:swamp_hut_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "swamp_hut"
+       ],
+       "decoration": "swamp_hut",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "taiga",
+      "snow",
+      "jungle"
+     ],
+     "id": "cartographer/2/emerald_and_compass_explorer_swamp_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:snowy_village_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "village_snowy"
+       ],
+       "decoration": "village_snowy",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "taiga",
+      "swamp"
+     ],
+     "id": "cartographer/2/emerald_and_compass_village_snowy_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:savanna_village_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "village_savanna"
+       ],
+       "decoration": "village_savanna",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "plains",
+      "jungle",
+      "desert"
+     ],
+     "id": "cartographer/2/emerald_and_compass_village_savanna_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:plains_village_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "village_plains"
+       ],
+       "decoration": "village_plains",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "taiga",
+      "snow",
+      "savanna",
+      "desert"
+     ],
+     "id": "cartographer/2/emerald_and_compass_village_plains_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:jungle_pyramid_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "jungle_pyramid"
+       ],
+       "decoration": "jungle_temple",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "swamp",
+      "savanna",
+      "desert"
+     ],
+     "id": "cartographer/2/emerald_and_compass_explorer_jungle_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 8
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:desert_village_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "village_desert"
+       ],
+       "decoration": "village_desert",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 5,
+     "reputation_discount": 0.2,
+     "types": [
+      "savanna",
+      "jungle"
+     ],
+     "id": "cartographer/2/emerald_and_compass_village_desert_map"
     }
    ]
   },
@@ -941,6 +1213,74 @@
      "xp": 20,
      "reputation_discount": 0.05,
      "id": "cartographer/3/compass_emerald"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 13
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:ocean_monument_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "monument"
+       ],
+       "decoration": "monument",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "cartographer/3/emerald_and_compass_ocean_monument_map"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 12
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:buried_trial_chambers_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "trial_chambers"
+       ],
+       "decoration": "trial_chambers",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 10,
+     "reputation_discount": 0.2,
+     "id": "cartographer/3/emerald_and_compass_buried_trial_chambers_map"
     }
    ]
   },
@@ -1249,6 +1589,40 @@
      "xp": 30,
      "reputation_discount": 0.05,
      "id": "cartographer/5/emerald_globe_banner_pattern"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 14
+     },
+     "additional_wants": {
+      "item": "minecraft:compass:0",
+      "count": 1
+     },
+     "gives": {
+      "item": "futureold:woodland_mansion_map:0",
+      "count": 1
+     },
+     "modifiers": [
+      {
+       "type": "exploration_map",
+       "destination": [
+        "mansion"
+       ],
+       "decoration": "mansion",
+       "zoom": 2,
+       "search_radius": 100,
+       "skip_existing_chunks": true
+      },
+      {
+       "type": "require",
+       "component": "map_id"
+      }
+     ],
+     "max_uses": 12,
+     "xp": 30,
+     "reputation_discount": 0.2,
+     "id": "cartographer/5/emerald_and_compass_woodland_mansion_map"
     }
    ]
   },

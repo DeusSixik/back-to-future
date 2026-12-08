@@ -192,14 +192,18 @@ final class WorldGenRegion26 implements WorldGenLevel {
     /**
      * 26.3's WorldGenRegion.getBlockEntity over a proto chunk: the chunk's entity of the block, made on first use from
      * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
-     * chest's or a dispenser's loot table, a spawner's mob. Null for another block.
+     * container's loot table (a chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a structure
+     * template's data (a trial spawner's configs, a vault's config, a pot's sherds). Null for another block: the
+     * template's data of it is not kept.
      */
     @Override
     public com.futureold.worldgen.world.level.block.entity.@Nullable BlockEntity getBlockEntity(final BlockPos pos) {
         ChunkAccess chunk = getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
-        if (chunk == null) {
-            return null;
-        }
+        return chunk == null ? null : blockEntity(chunk, pos);
+    }
+
+    /** {@link #getBlockEntity} in a column (also a loaded world's: LiveLevel26). */
+    static com.futureold.worldgen.world.level.block.entity.@Nullable BlockEntity blockEntity(final ChunkAccess chunk, final BlockPos pos) {
         com.futureold.worldgen.world.level.block.entity.BlockEntity blockEntity = chunk.getBlockEntity(pos);
         if (blockEntity != null) {
             return blockEntity;
@@ -210,9 +214,17 @@ final class WorldGenRegion26 implements WorldGenLevel {
         } else if (state.is(Blocks.DISPENSER) || state.is(Blocks.DROPPER)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.DispenserBlockEntity(pos, state);
         } else if (state.is(Blocks.BARREL)) {
-            blockEntity = new com.futureold.worldgen.world.level.block.entity.RandomizableContainerBlockEntity(pos, state);
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.BarrelBlockEntity(pos, state);
+        } else if (state.is(Blocks.HOPPER)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.HopperBlockEntity(pos, state);
+        } else if (state.is(Blocks.DECORATED_POT)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.DecoratedPotBlockEntity(pos, state);
         } else if (state.is(Blocks.SPAWNER)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.SpawnerBlockEntity(pos, state);
+        } else if (state.is(Blocks.TRIAL_SPAWNER)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.TrialSpawnerBlockEntity(pos, state);
+        } else if (state.is(Blocks.VAULT)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.vault.VaultBlockEntity(pos, state);
         } else {
             return null;
         }

@@ -53,6 +53,15 @@ public abstract class MixinEntityItemFrame {
         }
     }
 
+    /** An explorer map (item/ItemExplorerMap) taken out of the frame loses the frame's mark, as a filled map. */
+    @Redirect(
+        method = "removeFrameFromMap",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;getItem()Lnet/minecraft/item/Item;", ordinal = 0))
+    private Item futureold$explorerMapAsMap(ItemStack stack) {
+        Item item = stack.getItem();
+        return item instanceof com.futureold.item.ItemExplorerMap ? net.minecraft.init.Items.filled_map : item;
+    }
+
     /** func_146065_b's dropped frame: ItemFrame.getFrameItemStack. */
     @Redirect(
         method = "func_146065_b",

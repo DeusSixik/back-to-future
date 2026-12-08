@@ -17,6 +17,7 @@ import com.futureold.worldgen.core.SectionPos;
 import com.futureold.worldgen.core.registries.Registries;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.resources.Identifier;
+import com.futureold.worldgen.world.entity.MobCategory;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.LevelHeightAccessor;
 import com.futureold.worldgen.world.level.StructureManager;
@@ -31,6 +32,7 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.SamplerContex
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
 import com.futureold.worldgen.world.level.levelgen.structure.Structure;
 import com.futureold.worldgen.world.level.levelgen.structure.StructureSet;
+import com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride;
 import com.futureold.worldgen.world.level.levelgen.structure.StructureStart;
 import com.futureold.worldgen.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import com.futureold.worldgen.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
@@ -54,10 +56,12 @@ import com.google.gson.JsonObject;
 public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
-    public static final List<String> PORTED_SETS = List.of("minecraft:strongholds", "minecraft:villages");
+    public static final List<String> PORTED_SETS = List.of("minecraft:strongholds", "minecraft:trial_chambers",
+        "minecraft:villages");
     /** The structures of those sets (to the mod's advancements: advancement/Structures). */
     public static final List<String> PORTED_STRUCTURES = List.of("minecraft:village_plains", "minecraft:village_desert",
-        "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold");
+        "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold",
+        "minecraft:trial_chambers");
 
     /** STRUCTURE_REFERENCES: the chunks around whose starts are looked at (26.3's range). */
     private static final int REFERENCE_RANGE = 8;
@@ -250,6 +254,21 @@ public final class Structures26 implements StructureManager.References {
         return false;
     }
 
+    /**
+     * /place structure's start (PlaceCommand.placeStructure): the structure generated in the chunk as
+     * {@link #tryGenerateStructure} does, whatever the biomes there (26.3's {@code b -> true}); invalid when it does not
+     * fit (a pool without a start, a village's height out of range). Not cached: it is not a start of the world.
+     */
+    public StructureStart generateAnywhere(Structure structure, ChunkPos chunkPos) {
+        Holder<Structure> holder = WorldgenRegistries.registry(Registries.STRUCTURE).get(Identifier.parse(name(structure)))
+            .orElseThrow(() -> new IllegalStateException("No structure " + name(structure)));
+        synchronized (BUILDING) {
+            return structure.generate(holder, generator, generator.biomeSource(),
+                state.randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED), state.randomState(),
+                state.getLevelSeed(), chunkPos, 0, height, b -> true);
+        }
+    }
+
     // ---- STRUCTURE_REFERENCES: ChunkGenerator.createReferences ----
 
     @Override
@@ -285,6 +304,38 @@ public final class Structures26 implements StructureManager.References {
     /** A structure manager over these starts (26.3's, of a region or level). */
     public StructureManager manager() {
         return new StructureManager(this);
+    }
+
+    // ---- natural spawning: the structure part of ChunkGenerator.getMobsAt ----
+
+    /**
+     * The spawn override of the category at the position (StructureSpawnOverride: the structure's own mobs, none in a
+     * trial chamber's pieces), or null where no structure overrides it (the biome's mobs). 26.3's getMobsAt over the
+     * starts reaching the chunk (its references).
+     */
+    public @Nullable StructureSpawnOverride spawnOverrideAt(MobCategory category, int x, int y, int z) {
+        List<StructureStart> found = startsReaching(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
+        if (found.isEmpty()) {
+            return null;
+        }
+        StructureManager structureManager = null;
+        for (StructureStart start : found) {
+            StructureSpawnOverride override = start.getStructure().spawnOverrides().get(category);
+            if (override == null) {
+                continue;
+            }
+            if (override.boundingBox() == StructureSpawnOverride.BoundingBoxType.PIECE) {
+                if (structureManager == null) {
+                    structureManager = manager();
+                }
+                if (structureManager.structureHasPieceAt(x, y, z, start)) {
+                    return override;
+                }
+            } else if (start.getBoundingBox().isInside(x, y, z)) {
+                return override;
+            }
+        }
+        return null;
     }
 
     // ---- NOISE: NoiseBasedChunkGenerator.doFill's Beardifier ----
@@ -326,10 +377,21 @@ public final class Structures26 implements StructureManager.References {
         return new BoundingBox(targetBlockX, minY, targetBlockZ, targetBlockX + 15, maxY, targetBlockZ + 15);
     }
 
-    // ---- ChunkGenerator.findNearestMapStructure (without references: the eye of ender and /locate make none) ----
+    // ---- ChunkGenerator.findNearestMapStructure ----
 
     /** The nearest of these structures (26.3's ids) to the position: its locate position and id, or null. */
     public @Nullable Pair<BlockPos, String> findNearestMapStructure(Set<String> wanted, BlockPos pos, int maxSearchRadius) {
+        return findNearestMapStructure(wanted, pos, maxSearchRadius, null);
+    }
+
+    /**
+     * findNearestMapStructure with skipKnownStructures (an explorer map's): 26.3 skips a start that cannot be
+     * referenced any more (tryAddReference: one map each). Starts are not kept here, so the starts already referenced
+     * are those {@code known} tests (its locate position and id; item/ExplorerMaps keeps them), null for none (/locate,
+     * the eye of ender); the caller adds the one found.
+     */
+    public @Nullable Pair<BlockPos, String> findNearestMapStructure(Set<String> wanted, BlockPos pos, int maxSearchRadius,
+        java.util.function.@Nullable BiPredicate<BlockPos, String> known) {
         Map<StructurePlacement, Set<Structure>> placementScans = new LinkedHashMap<>();
         for (Holder<StructureSet> set : state.possibleStructureSets()) {
             for (StructureSet.StructureSelectionEntry entry : set.value().structures()) {
@@ -351,7 +413,7 @@ public final class Structures26 implements StructureManager.References {
         for (Map.Entry<StructurePlacement, Set<Structure>> entry : placementScans.entrySet()) {
             StructurePlacement placement = entry.getKey();
             if (placement instanceof ConcentricRingsStructurePlacement rings) {
-                Pair<BlockPos, String> generating = getNearestGeneratedStructure(entry.getValue(), pos, rings);
+                Pair<BlockPos, String> generating = getNearestGeneratedStructure(entry.getValue(), pos, known, rings);
                 if (generating != null) {
                     double newDistanceSqr = pos.distSqr(generating.getFirst());
                     if (newDistanceSqr < distanceSqr) {
@@ -371,7 +433,7 @@ public final class Structures26 implements StructureManager.References {
                 boolean foundSomething = false;
                 for (Map.Entry<StructurePlacement, Set<Structure>> entry : randomSpreadEntries) {
                     Pair<BlockPos, String> structurePos = getNearestGeneratedStructure(entry.getValue(), chunkOriginX,
-                        chunkOriginZ, radius, state.getLevelSeed(), (RandomSpreadStructurePlacement) entry.getKey());
+                        chunkOriginZ, radius, known, state.getLevelSeed(), (RandomSpreadStructurePlacement) entry.getKey());
                     if (structurePos != null) {
                         foundSomething = true;
                         double newDistanceSqr = pos.distSqr(structurePos.getFirst());
@@ -390,7 +452,7 @@ public final class Structures26 implements StructureManager.References {
     }
 
     private @Nullable Pair<BlockPos, String> getNearestGeneratedStructure(Set<Structure> structures, BlockPos pos,
-        ConcentricRingsStructurePlacement rings) {
+        java.util.function.@Nullable BiPredicate<BlockPos, String> known, ConcentricRingsStructurePlacement rings) {
         List<ChunkPos> positions = state.getRingPositionsFor(rings);
         if (positions == null) {
             throw new IllegalStateException("Somehow tried to find structures for a placement that doesn't exist");
@@ -402,7 +464,7 @@ public final class Structures26 implements StructureManager.References {
                 SectionPos.sectionToBlockCoord(chunkPos.z(), 8));
             double distSqr = structurePos.distSqr(pos);
             if (closestPos == null || distSqr < closest) {
-                Pair<BlockPos, String> generating = getStructureGeneratingAt(structures, rings, chunkPos);
+                Pair<BlockPos, String> generating = getStructureGeneratingAt(structures, known, rings, chunkPos);
                 if (generating != null) {
                     closestPos = generating;
                     closest = distSqr;
@@ -413,7 +475,8 @@ public final class Structures26 implements StructureManager.References {
     }
 
     private @Nullable Pair<BlockPos, String> getNearestGeneratedStructure(Set<Structure> structures, int chunkOriginX,
-        int chunkOriginZ, int radius, long seed, RandomSpreadStructurePlacement config) {
+        int chunkOriginZ, int radius, java.util.function.@Nullable BiPredicate<BlockPos, String> known, long seed,
+        RandomSpreadStructurePlacement config) {
         int spacing = config.spacing();
         for (int x = -radius; x <= radius; x++) {
             boolean xEdge = x == -radius || x == radius;
@@ -423,7 +486,7 @@ public final class Structures26 implements StructureManager.References {
                     int sectorX = chunkOriginX + spacing * x;
                     int sectorZ = chunkOriginZ + spacing * z;
                     ChunkPos chunkTarget = config.getPotentialStructureChunk(seed, sectorX, sectorZ);
-                    Pair<BlockPos, String> generating = getStructureGeneratingAt(structures, config, chunkTarget);
+                    Pair<BlockPos, String> generating = getStructureGeneratingAt(structures, known, config, chunkTarget);
                     if (generating != null) {
                         return generating;
                     }
@@ -433,12 +496,17 @@ public final class Structures26 implements StructureManager.References {
         return null;
     }
 
-    // 26.3 asks its StructureCheck first; the start itself says the same
-    private @Nullable Pair<BlockPos, String> getStructureGeneratingAt(Set<Structure> structures, StructurePlacement config,
-        ChunkPos chunkTarget) {
+    // 26.3 asks its StructureCheck first; the start itself says the same. skipKnownStructures: a start already
+    // referenced is passed over (tryAddReference), the next structure of the chunk looked at
+    private @Nullable Pair<BlockPos, String> getStructureGeneratingAt(Set<Structure> structures,
+        java.util.function.@Nullable BiPredicate<BlockPos, String> known, StructurePlacement config, ChunkPos chunkTarget) {
         for (StructureStart start : startsIn(chunkTarget.x(), chunkTarget.z())) {
             if (structures.contains(start.getStructure())) {
-                return Pair.of(config.getLocatePos(start.getChunkPos()), name(start.getStructure()));
+                BlockPos locatePos = config.getLocatePos(start.getChunkPos());
+                String id = name(start.getStructure());
+                if (known == null || !known.test(locatePos, id)) {
+                    return Pair.of(locatePos, id);
+                }
             }
         }
         return null;

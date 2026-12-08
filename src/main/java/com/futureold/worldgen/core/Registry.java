@@ -24,7 +24,9 @@ import com.google.gson.JsonObject;
 
 /**
  * Shim of 26.3's {@code Registry}: entries by id. A built-in registry is filled by code ({@link #register}); a data
- * registry ({@link #data}) makes an entry for any id asked and reads its value from 26.3's data file on first use;
+ * registry ({@link #data}) makes an entry for an id asked that has a data file (none without: a jigsaw's pool that is
+ * an alias of a structure, placed by /place jigsaw without them, is "Empty or non-existent" as in 26.3) and reads its
+ * value from 26.3's data file on first use;
  * tags of both are read from 26.3's tag files ({@code tags/<registry>/}).
  */
 public class Registry<T> implements HolderGetter<T>, Iterable<T> {
@@ -36,6 +38,9 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
     private final Map<Object, Identifier> idOfValue = new ConcurrentHashMap<>();
     private final Map<T, Holder.Reference<T>> intrusiveHolders = new java.util.IdentityHashMap<>();
 
+    /** A data registry's: whether there is a data file of the id (26.3's registry has no entry for one without). */
+    private java.util.function.@Nullable Predicate<Identifier> exists;
+
     public Registry(ResourceKey<? extends Registry<T>> key, @Nullable Function<Identifier, T> loader) {
         this.key = key;
         this.loader = loader;
@@ -44,13 +49,15 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
     /** A registry whose entries are 26.3's data files of the registry's folder, read with the codec. */
     public static <T> Registry<T> data(ResourceKey<? extends Registry<T>> key, Codec<T> codec) {
         String folder = key.identifier().getPath();
-        return new Registry<>(key, id -> {
+        Registry<T> registry = new Registry<>(key, id -> {
             JsonElement json = DataPack.read(id.getNamespace(), folder + "/" + id.getPath() + ".json");
             if (json == null) {
                 throw new IllegalStateException("No data file for " + id + " in " + folder);
             }
             return codec.decodeJson(json).getOrThrow(m -> new IllegalStateException("Bad " + folder + " " + id + ": " + m));
         });
+        registry.exists = id -> DataPack.exists(id.getNamespace(), folder + "/" + id.getPath() + ".json");
+        return registry;
     }
 
     public ResourceKey<? extends Registry<T>> key() {
@@ -102,7 +109,7 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
 
     public Optional<Holder.Reference<T>> get(Identifier id) {
         Holder.Reference<T> ref = byId.get(id);
-        if (ref == null && loader != null) {
+        if (ref == null && loader != null && (exists == null || exists.test(id))) {
             ref = byId.computeIfAbsent(id, i -> new Holder.Reference<>(this, ResourceKey.create(key, i), () -> {
                 T v = loader.apply(i);
                 idOfValue.put(v, i);
@@ -147,7 +154,7 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
     }
 
     public boolean containsKey(Identifier id) {
-        return byId.containsKey(id) || loader != null;
+        return byId.containsKey(id) || loader != null && (exists == null || exists.test(id));
     }
 
     public Set<Identifier> keySet() {

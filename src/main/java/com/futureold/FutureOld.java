@@ -245,6 +245,7 @@ public class FutureOld {
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
+            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Spawns());
         }
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());
@@ -344,11 +345,12 @@ public class FutureOld {
         proxy.init();
     }
 
-    /** The server's commands: 26.3's /advancement and /locate. */
+    /** The server's commands: 26.3's /advancement, /locate and /place. */
     @Mod.EventHandler
     public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
         event.registerServerCommand(new com.futureold.advancement.AdvancementCommand());
         event.registerServerCommand(new com.futureold.command.LocateCommand());
+        event.registerServerCommand(new com.futureold.command.PlaceCommand());
     }
 
     /** The server stopped: the players' advancements saved and forgotten (another world has its own). */
@@ -370,6 +372,7 @@ public class FutureOld {
         com.futureold.block.RespawnAnchors.registerDispensing();
         com.futureold.entity.Arrows.registerDispensing();
         com.futureold.entity.ShearsDispensing.register();
+        com.futureold.block.Copper.registerDispenser();
         com.futureold.item.ItemWindCharge
             .registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":wind_charge"));
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)

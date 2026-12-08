@@ -10,8 +10,10 @@ import java.util.Map;
 import java.util.Random;
 
 import net.minecraft.enchantment.Enchantment;
+import net.minecraft.entity.Entity;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.WorldServer;
 
 import com.futureold.FutureOld;
 import com.futureold.content.Refs;
@@ -146,9 +148,11 @@ public final class Trades {
 
     /**
      * AbstractVillager.addOffersFromTradeSet: the set's number of offers, each of a trade at random (one trade once
-     * unless the set allows duplicates); a trade that makes no offer is dropped from the choice.
+     * unless the set allows duplicates); a trade that makes no offer is dropped from the choice. The merchant (or
+     * null) is the loot context's origin (an explorer map's: item/ExplorerMaps).
      */
-    public static void addOffersFromTradeSet(Random random, String villagerType, MerchantOffers offers, String key) {
+    public static void addOffersFromTradeSet(Random random, String villagerType, MerchantOffers offers, String key,
+        Entity merchant) {
         TradeSet set = set(key);
         if (set == null) {
             return;
@@ -159,7 +163,7 @@ public final class Trades {
         while (found < number && !potential.isEmpty()) {
             int roll = random.nextInt(potential.size());
             Trade trade = set.allow_duplicates ? potential.get(roll) : potential.remove(roll);
-            MerchantOffer offer = getOffer(trade, random, villagerType);
+            MerchantOffer offer = getOffer(trade, random, villagerType, merchant);
             if (offer == null) {
                 if (set.allow_duplicates) {
                     potential.remove(roll);
@@ -171,8 +175,10 @@ public final class Trades {
         }
     }
 
-    /** VillagerTrade.getOffer: the offer of a trade by a merchant of a villager type (null: none), or null. */
-    public static MerchantOffer getOffer(Trade t, Random random, String villagerType) {
+    /**
+     * VillagerTrade.getOffer: the offer of a trade by a merchant (or null) of a villager type (null: none), or null.
+     */
+    public static MerchantOffer getOffer(Trade t, Random random, String villagerType, Entity merchant) {
         if (t.types != null && (villagerType == null || !t.types.contains(villagerType))) {
             return null;
         }
@@ -182,7 +188,7 @@ public final class Trades {
         }
         Integer additionalTradeCost = null;
         for (JsonObject m : t.modifiers) {
-            Modified r = modify(m, result, random);
+            Modified r = modify(m, result, random, merchant);
             if (r == null) {
                 return null;
             }
@@ -245,7 +251,7 @@ public final class Trades {
     }
 
     /** One of the trade's item modifiers (LootItemFunction): the stack it makes, or null for a discarded trade. */
-    private static Modified modify(JsonObject m, ItemStack stack, Random random) {
+    private static Modified modify(JsonObject m, ItemStack stack, Random random, Entity merchant) {
         String type = m.get("type")
             .getAsString();
         boolean costs = m.has("cost") && m.get("cost")
@@ -287,6 +293,9 @@ public final class Trades {
                     case "enchantments":
                         ok = stack.isItemEnchanted();
                         break;
+                    case "map_id":
+                        ok = com.futureold.item.ExplorerMaps.hasMap(stack);
+                        break;
                     case "stored_enchantments": {
                         net.minecraft.nbt.NBTTagList l = stack.getItem() == Items.enchanted_book
                             ? Items.enchanted_book.func_92110_g(stack)
@@ -299,6 +308,29 @@ public final class Trades {
                         break;
                 }
                 return ok ? new Modified(stack, null) : null;
+            }
+            case "exploration_map": {
+                // ExplorationMapFunction: a map of the nearest structure from the merchant (none without an origin)
+                if (merchant == null || !(merchant.worldObj instanceof WorldServer)) {
+                    return new Modified(stack, null);
+                }
+                List<String> destination = strings(m, "destination");
+                ItemStack out = com.futureold.item.ExplorerMaps.explore(
+                    (WorldServer) merchant.worldObj,
+                    stack,
+                    merchant.posX,
+                    merchant.posY,
+                    merchant.posZ,
+                    destination,
+                    m.get("decoration")
+                        .getAsString(),
+                    m.get("zoom")
+                        .getAsInt(),
+                    m.get("search_radius")
+                        .getAsInt(),
+                    m.get("skip_existing_chunks")
+                        .getAsBoolean());
+                return new Modified(out, null);
             }
             case "set_random_dyes": {
                 // SetRandomDyesFunction: that many dyes of any of the 16 colors
