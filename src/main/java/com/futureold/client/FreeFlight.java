@@ -30,6 +30,9 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * <li>The player's yaw and pitch are the frame's forward direction (pitch stays in -90..90: over the top of a loop
  * the yaw turns half round and the roll with it), so the glide's physics, the server and other players see the
  * direction as before; the roll is the client's own, for its camera (orientCamera, MixinEntityRenderer).</li>
+ * <li>Sneak held: the frame rolls back to level and the camera's lean goes, eased over a few ticks. It does nothing
+ * else in the glide, as in 26.3 (the ground is skimmed with it too: entity/Elytra.skim; the server checks the move
+ * without backing off an edge: MixinNetHandlerPlayServer).</li>
  * <li>When the glide ends the camera's roll comes back to level over a few ticks.</li>
  * </ul>
  */
@@ -41,6 +44,8 @@ public final class FreeFlight {
     private static final float LEAN = 1.6F, LEAN_MAX = 22.0F;
     /** Degrees a tick of banking at a 90 degree roll and strength 1. */
     private static final double BANK_TURN = 3.5D;
+    /** Sneak's levelling: the share of the roll taken back a tick, and its degrees a tick the most. */
+    private static final double LEVEL_SHARE = 0.25D, LEVEL_MAX = 12.0D;
 
     /** On: the own player glides with free flight. */
     private static boolean active;
@@ -321,10 +326,16 @@ public final class FreeFlight {
         } else {
             rotateLocal(f, u, 0.0D, 0.0D, keyRate);
         }
+        boolean level = p.movementInput.sneak;
+        if (level) { // sneak levels the frame: its roll back toward 0
+            double roll = toAngles(f, u, p.rotationYaw)[2];
+            double step = Math.abs(roll) < 0.5D ? roll : Math.max(-LEVEL_MAX, Math.min(LEVEL_MAX, roll * LEVEL_SHARE));
+            rotateLocal(f, u, 0.0D, 0.0D, -step);
+        }
         normalize(f, u);
         apply(p, false);
         // the camera's lean into the mouse's turn
-        float target = mouseRoll ? 0.0F : (float) Math.max(-LEAN_MAX, Math.min(LEAN_MAX, tickYaw * LEAN));
+        float target = mouseRoll || level ? 0.0F : (float) Math.max(-LEAN_MAX, Math.min(LEAN_MAX, tickYaw * LEAN));
         tickYaw = 0.0D;
         lean += (target - lean) * 0.2F;
         sendRoll(toAngles(f, u, p.rotationYaw)[2], false);

@@ -177,12 +177,13 @@ public final class Elytra {
     private static final double SKIM_SPEED = 0.25D;
 
     /**
-     * Free flight's skimming (elytraControls=realistic, not 26.3's): a glider that touches the ground fast, not
-     * sneaking, flies on: the ground stops its fall but is not reported (the server ends a glide on the ground), so
-     * flying low and level does not stand the player up. Slower, or sneaking, it lands as in 26.3.
+     * Free flight's skimming (elytraControls=realistic, not 26.3's): a glider that touches the ground fast flies on:
+     * the ground stops its fall but is not reported (the server ends a glide on the ground), so flying low and level
+     * does not stand the player up. Slower, it lands as in 26.3. Sneak does not land it: in free flight it only levels
+     * the roll (client/FreeFlight), and it is often held low over the ground.
      */
     private static void skim(EntityPlayer p) {
-        if (!p.onGround || !com.futureold.ModConfig.elytraFreeFlight || p.isSneaking()) {
+        if (!p.onGround || !com.futureold.ModConfig.elytraFreeFlight) {
             return;
         }
         if (Math.sqrt(p.motionX * p.motionX + p.motionZ * p.motionZ) < SKIM_SPEED) {

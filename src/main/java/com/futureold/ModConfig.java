@@ -59,7 +59,7 @@ public final class ModConfig {
                 "elytraControls",
                 "client",
                 "vanilla",
-                "Elytra controls. vanilla: as 26.3's (yaw and pitch, the view never upside down). realistic: free flight, turning in the player's own frame (loops, rolls, upside down), the camera rolling with it; the elytra* settings below are for it.",
+                "Elytra controls. vanilla: as 26.3's (yaw and pitch, the view never upside down). realistic: free flight, turning in the player's own frame (loops, rolls, upside down), the camera rolling with it, sneak levelling it; the elytra* settings below are for it.",
                 new String[] { "vanilla", "realistic" }));
         // the first free flight's key, rolling by default
         config.getCategory("client")
