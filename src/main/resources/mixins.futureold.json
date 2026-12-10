@@ -179,6 +179,8 @@
     "early.client.MixinRenderPlayerRoll",
     "early.client.MixinSoundManager",
     "early.client.MixinSoundLibrary",
+    "early.client.MixinWorldClientMinecartSound",
+    "early.client.MixinEntityMinecartSound",
     "early.client.MixinMinecraft",
     "early.client.MixinEntityRendererLightmap",
     "early.client.MixinRendererLivingEntity",
