@@ -53,6 +53,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
  * trial_spawners.json: the tables the ported generation names). The items go in by NBT: the tile entity's own setters
  * would mark the chunk dirty through the world, which has not the chunk yet (and would make it again). Their
  * exploration maps are made when the chunk is in the world ({@link #explore(net.minecraft.world.WorldServer, Chunk)}).
+ * A mineshaft's chest minecart gets its loot the same way ({@link #loot}) when it is made (Entities26).
  */
 final class BlockEntities26 {
 
@@ -201,14 +202,20 @@ final class BlockEntities26 {
     }
 
     private static void explore(net.minecraft.world.WorldServer world, TileEntity te) {
-        if (!(te instanceof IInventory inventory)) {
-            return;
+        if (te instanceof IInventory inventory) {
+            explore(world, inventory, te.xCoord + 0.5D, te.yCoord + 0.5D, te.zCoord + 0.5D);
         }
+    }
+
+    /**
+     * The exploration maps of a container in the world (a tile entity's, a chest minecart's: Entities26) at its place
+     * (TrialSpawners.explore).
+     */
+    static void explore(net.minecraft.world.WorldServer world, IInventory inventory, double x, double y, double z) {
         for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (TrialSpawners.toExplore(stack)) {
-                inventory.setInventorySlotContents(slot,
-                    TrialSpawners.explore(world, stack, te.xCoord + 0.5D, te.yCoord + 0.5D, te.zCoord + 0.5D));
+                inventory.setInventorySlotContents(slot, TrialSpawners.explore(world, stack, x, y, z));
             }
         }
     }
@@ -232,8 +239,7 @@ final class BlockEntities26 {
             nbt.setLong("LootTableSeed", gen.lootSeed);
             te.readFromNBT(nbt);
         } else if (gen.lootTable != null && te instanceof IInventory inventory) {
-            Random random = new Random(gen.lootSeed);
-            ItemStack[] slots = fill(inventory.getSizeInventory(), TrialSpawners.roll(gen.lootTable, random), random);
+            ItemStack[] slots = loot(gen.lootTable, gen.lootSeed, inventory.getSizeInventory());
             NBTTagCompound nbt = new NBTTagCompound();
             te.writeToNBT(nbt);
             if (te instanceof BlockDecoratedPot.Tile) {
@@ -333,6 +339,15 @@ final class BlockEntities26 {
     private static NBTTagCompound item(NBTTagCompound tag) {
         ItemStack stack = Entities26.stack(tag.getString("id"), tag.hasKey("count") ? Math.max(1, tag.getInteger("count")) : 1);
         return stack == null ? null : stack.writeToNBT(new NBTTagCompound());
+    }
+
+    /**
+     * A container's loot (a chest's, a chest minecart's: Entities26), 26.3's LootTable.fill with the table's seed over
+     * an empty container of the size (TrialSpawners.roll over the generator's tables): its slots, null where empty.
+     */
+    static ItemStack[] loot(String table, long seed, int size) {
+        Random random = new Random(seed);
+        return fill(size, TrialSpawners.roll(table, random), random);
     }
 
     // LootTable.fill over an empty container of the size: its slots

@@ -20,9 +20,12 @@ public interface ServerLevelAccessor extends LevelAccessor {
     /** What 26.3 reaches through {@code getLevel()}: the level's seed and generator. */
     Level getLevel();
 
-    /** 26.3's: a structure's mob, kept in its chunk until the game makes it (platform/Entities26). */
+    /**
+     * 26.3's: a structure's mob with its passengers (generation's have none), kept in its chunk until the game makes it
+     * (platform/Entities26).
+     */
     default void addFreshEntityWithPassengers(final Entity entity) {
-        throw new UnsupportedOperationException("futureold: no mobs here");
+        this.addFreshEntity(entity);
     }
 
     /** 26.3's; the game's mob reads its own local difficulty when it is placed. */

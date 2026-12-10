@@ -8,7 +8,9 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityMinecartChest;
 import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
@@ -40,7 +42,8 @@ import com.futureold.worldgen.world.entity.Mob;
 
 /**
  * The mobs of a chunk of the world "Default (26.3)" that generation placed (a village's villagers, cats, animals, its
- * iron golem, an abandoned camp's cushions; ChunkAccess.addEntity, as 26.3's ProtoChunk keeps them as saved tags).
+ * iron golem, an abandoned camp's cushions, a mineshaft's chest minecarts; ChunkAccess.addEntity, as 26.3's ProtoChunk
+ * keeps them as saved tags).
  * 26.3 makes them when the chunk becomes full; here when it is in the world (ChunkEvent.Load,
  * {@link ChunkProvider26.Wake}): their finalizeSpawn reads the world around them, which before would make the chunk
  * again.
@@ -49,6 +52,9 @@ import com.futureold.worldgen.world.entity.Mob;
  * an armor stand and a cushion the mod's: {@link #MOD_ENTITIES}), its tag over its own; the one placed with
  * finalizeSpawn (StructureTemplate's finalizeEntities: Mob.FINALIZE_TAG) gets 1.7.10's onSpawnWithEgg, a villager only
  * 26.3's finalizeVillagerType (the mod's egg spawning makes it unemployed: a template's nitwit stays one).
+ * <p>
+ * A chest minecart is 1.7.10's; its loot table (26.3's {@code LootTable}, {@code LootTableSeed}) is rolled into it when
+ * it is made, as a chest's (BlockEntities26.loot), and its exploration maps made then (it is in the world).
  */
 final class Entities26 {
 
@@ -121,6 +127,10 @@ final class Entities26 {
         if (nbt.hasKey(Mob.FINALIZE_TAG)) {
             finalizeSpawn(e, nbt);
         }
+        if (e instanceof IInventory inventory && world instanceof net.minecraft.world.WorldServer server) {
+            // its loot's exploration maps, where it is
+            BlockEntities26.explore(server, inventory, e.posX, e.posY, e.posZ);
+        }
         return e;
     }
 
@@ -130,6 +140,9 @@ final class Entities26 {
         "minecraft:cushion", new String[] { "cushion", "color" });
 
     private static Entity create(World world, NBTTagCompound tag) {
+        if ("minecraft:chest_minecart".equals(tag.getString("id"))) {
+            return chestMinecart(world, tag);
+        }
         String[] mod = MOD_ENTITIES.get(tag.getString("id"));
         if (mod != null) {
             Entity e = EntityList.createEntityByName(FutureOld.MOD_ID + "." + mod[0], world);
@@ -149,6 +162,22 @@ final class Entities26 {
         Entity e = TrialSpawners.create(world, tag);
         equip(e, tag);
         return e;
+    }
+
+    /**
+     * 1.7.10's chest minecart of 26.3's (MineshaftPieces' createChest), its loot table rolled into it as a chest's
+     * (ContainerEntity.unpackChestVehicleLootTable: LootTable.fill with the seed).
+     */
+    private static Entity chestMinecart(World world, NBTTagCompound tag) {
+        EntityMinecartChest cart = new EntityMinecartChest(world);
+        if (tag.hasKey("LootTable", 8)) {
+            ItemStack[] slots = BlockEntities26.loot(tag.getString("LootTable"), tag.getLong("LootTableSeed"), cart.getSizeInventory());
+            for (int slot = 0; slot < slots.length; slot++) {
+                // 1.7.10's minecart keeps the stack (no world to tell, as a tile entity's setter would)
+                cart.setInventorySlotContents(slot, slots[slot]);
+            }
+        }
+        return cart;
     }
 
     /** 26.3's equipment (mainhand, feet, legs, chest, head) as 1.7.10's slots. */

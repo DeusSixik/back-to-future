@@ -2146,6 +2146,16 @@
    ]
   },
   {
+   "name": "buried_mineshaft_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "buried_mineshaft_map",
+     "tex": "buried_mineshaft_map"
+    }
+   ]
+  },
+  {
    "name": "trident",
    "variants": [
     {

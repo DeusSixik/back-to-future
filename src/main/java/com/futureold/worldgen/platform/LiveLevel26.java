@@ -302,8 +302,9 @@ public final class LiveLevel26 implements WorldGenLevel {
     }
 
     @Override
-    public void addFreshEntityWithPassengers(final com.futureold.worldgen.world.entity.Entity entity) {
+    public boolean addFreshEntity(final com.futureold.worldgen.world.entity.Entity entity) {
         getChunk(SectionPos.blockToSectionCoord(entity.getBlockX()), SectionPos.blockToSectionCoord(entity.getBlockZ())).addEntity(entity);
+        return true;
     }
 
     // ---- ticks: scheduled in the world by the commit ----

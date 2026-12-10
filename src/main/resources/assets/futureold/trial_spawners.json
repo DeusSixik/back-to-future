@@ -1073,7 +1073,17 @@
      },
      {
       "weight": 1,
-      "item": null
+      "item": "futureold:buried_mineshaft_map:0",
+      "explore": {
+       "destination": [
+        "mineshaft"
+       ],
+       "decoration": "mineshaft",
+       "zoom": 2,
+       "search_radius": 50,
+       "skip_existing_chunks": true
+      },
+      "require_map": true
      },
      {
       "weight": 1,
@@ -1110,6 +1120,189 @@
        "skip_existing_chunks": true
       },
       "require_map": true
+     }
+    ]
+   }
+  ],
+  "minecraft:chests/abandoned_mineshaft": [
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 20,
+      "item": "minecraft:golden_apple:0"
+     },
+     {
+      "weight": 1,
+      "item": "minecraft:golden_apple:1"
+     },
+     {
+      "weight": 30,
+      "item": "minecraft:name_tag:0"
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:book:0",
+      "random_enchantment": [
+       "aqua_affinity",
+       "bane_of_arthropods",
+       "binding_curse",
+       "blast_protection",
+       "breach",
+       "channeling",
+       "density",
+       "depth_strider",
+       "efficiency",
+       "feather_falling",
+       "fire_aspect",
+       "fire_protection",
+       "flame",
+       "fortune",
+       "frost_walker",
+       "impaling",
+       "infinity",
+       "knockback",
+       "looting",
+       "loyalty",
+       "luck_of_the_sea",
+       "lunge",
+       "lure",
+       "mending",
+       "multishot",
+       "piercing",
+       "power",
+       "projectile_protection",
+       "protection",
+       "punch",
+       "quick_charge",
+       "respiration",
+       "riptide",
+       "sharpness",
+       "silk_touch",
+       "smite",
+       "sweeping_edge",
+       "thorns",
+       "unbreaking",
+       "vanishing_curse"
+      ]
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:iron_pickaxe:0"
+     },
+     {
+      "weight": 5
+     }
+    ]
+   },
+   {
+    "rolls": 2,
+    "entries": [
+     {
+      "weight": 10,
+      "item": "minecraft:iron_ingot:0",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:gold_ingot:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:redstone:0",
+      "min": 4,
+      "max": 9
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:dye:4",
+      "min": 4,
+      "max": 9
+     },
+     {
+      "weight": 3,
+      "item": "minecraft:diamond:0",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:coal:0",
+      "min": 3,
+      "max": 8
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:bread:0",
+      "min": 1,
+      "max": 3
+     },
+     {
+      "weight": 15,
+      "item": "futureold:glow_berries:0",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:melon_seeds:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "minecraft:pumpkin_seeds:0",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "weight": 10,
+      "item": "futureold:beetroot_seeds:0",
+      "min": 2,
+      "max": 4
+     }
+    ],
+    "rolls_max": 4
+   },
+   {
+    "rolls": 3,
+    "entries": [
+     {
+      "weight": 20,
+      "item": "minecraft:rail:0",
+      "min": 4,
+      "max": 8
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:golden_rail:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:detector_rail:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 5,
+      "item": "minecraft:activator_rail:0",
+      "min": 1,
+      "max": 4
+     },
+     {
+      "weight": 15,
+      "item": "minecraft:torch:0",
+      "min": 1,
+      "max": 16
+     },
+     {
+      "weight": 10,
+      "item": "futureold:music_disc_bounce:0"
      }
     ]
    }

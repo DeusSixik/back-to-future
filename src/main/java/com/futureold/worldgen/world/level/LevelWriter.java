@@ -2,9 +2,13 @@ package com.futureold.worldgen.world.level;
 
 import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.world.entity.Entity;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-/** Shim of 26.3's {@code LevelWriter}: block writes (no entities; a breaker is any object, 26.3's Entity). */
+/**
+ * Shim of 26.3's {@code LevelWriter}: block writes (a breaker is any object, 26.3's Entity) and the entities
+ * generation places (a region keeps their saved tags in their chunk: platform/WorldGenRegion26, LiveLevel26).
+ */
 public interface LevelWriter {
 
     boolean setBlock(BlockPos pos, BlockState state, int updateFlags, int updateLimit);
@@ -27,5 +31,9 @@ public interface LevelWriter {
 
     default boolean setBlockAndUpdate(final BlockPos pos, final BlockState state) {
         return this.setBlock(pos, state, 3);
+    }
+
+    default boolean addFreshEntity(final Entity entity) {
+        return false;
     }
 }

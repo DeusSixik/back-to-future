@@ -244,15 +244,16 @@ final class WorldGenRegion26 implements WorldGenLevel {
 
     // ---- mobs: a structure's, kept in their chunk as 26.3's proto chunk keeps them (Entities26 in the game) ----
 
-    /** 26.3's WorldGenRegion.addFreshEntity (a template's mob has no passengers). */
+    /** 26.3's WorldGenRegion.addFreshEntity: a template's mob, a mineshaft's chest minecart. */
     @Override
-    public void addFreshEntityWithPassengers(final com.futureold.worldgen.world.entity.Entity entity) {
+    public boolean addFreshEntity(final com.futureold.worldgen.world.entity.Entity entity) {
         int xc = SectionPos.blockToSectionCoord(entity.getBlockX());
         int zc = SectionPos.blockToSectionCoord(entity.getBlockZ());
         ChunkAccess chunk = this.getChunk(xc, zc);
         if (chunk != null) {
             chunk.addEntity(entity);
         }
+        return true;
     }
 
     // ---- ticks: kept for the game (fluids through postProcessing, as 26.3 wakes them) ----

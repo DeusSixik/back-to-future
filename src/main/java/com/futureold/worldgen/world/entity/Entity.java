@@ -100,6 +100,12 @@ public class Entity {
         };
     }
 
+    public void setPos(final double x, final double y, final double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
     public void snapTo(final double x, final double y, final double z, final float yRot, final float xRot) {
         this.x = x;
         this.y = y;

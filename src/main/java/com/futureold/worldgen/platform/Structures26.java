@@ -57,8 +57,8 @@ public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
     public static final List<String> PORTED_SETS = List.of("minecraft:abandoned_camp", "minecraft:ancient_cities",
-        "minecraft:pillager_outposts", "minecraft:ruined_portals", "minecraft:strongholds", "minecraft:trail_ruins",
-        "minecraft:trial_chambers", "minecraft:villages");
+        "minecraft:mineshafts", "minecraft:pillager_outposts", "minecraft:ruined_portals", "minecraft:strongholds",
+        "minecraft:trail_ruins", "minecraft:trial_chambers", "minecraft:villages");
     /** The structures of those sets (to the mod's advancements: advancement/Structures). */
     public static final List<String> PORTED_STRUCTURES = List.of("minecraft:village_plains", "minecraft:village_desert",
         "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold",
@@ -73,7 +73,7 @@ public final class Structures26 implements StructureManager.References {
         "minecraft:abandoned_camp_savanna", "minecraft:abandoned_camp_snowy_taiga",
         "minecraft:abandoned_camp_sparse_jungle", "minecraft:abandoned_camp_swamp", "minecraft:abandoned_camp_taiga",
         "minecraft:abandoned_camp_windswept_forest", "minecraft:abandoned_camp_wooded_badlands",
-        "minecraft:ancient_city");
+        "minecraft:ancient_city", "minecraft:mineshaft", "minecraft:mineshaft_mesa");
 
     /** STRUCTURE_REFERENCES: the chunks around whose starts are looked at (26.3's range). */
     private static final int REFERENCE_RANGE = 8;

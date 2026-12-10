@@ -3,14 +3,17 @@ package com.futureold.worldgen.world.entity;
 import java.util.Optional;
 import java.util.Set;
 
+import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.nbt.CompoundTag;
 import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.world.level.ServerLevelAccessor;
 import com.futureold.worldgen.world.level.storage.TagValueInput;
 
 /**
- * Shim of 26.3's {@code EntityType}: a mob's id (26.3's), what generation names a spawner's mob by, and the entities of
- * a structure template ({@link #create}: their saved tags, which the game makes into its mobs).
+ * Shim of 26.3's {@code EntityType}: a mob's id (26.3's), what generation names a spawner's mob by, the entities of
+ * a structure template ({@link #create(TagValueInput, ServerLevelAccessor, EntitySpawnRequest)}: their saved tags, which
+ * the game makes into its mobs), and the few entities generation makes itself ({@link #create(ServerLevelAccessor.Level,
+ * EntitySpawnReason)}: a mineshaft's chest minecart).
  */
 public final class EntityType<T> {
 
@@ -23,13 +26,26 @@ public final class EntityType<T> {
     );
 
     private final String id;
+    private final @Nullable EntityFactory<T> factory;
 
-    private EntityType(final String id) {
+    private EntityType(final String id, final @Nullable EntityFactory<T> factory) {
         this.id = id;
+        this.factory = factory;
     }
 
+    /** A type generation only names (a spawner's mob). */
     public static <T> EntityType<T> of(final String id) {
-        return new EntityType<>(id);
+        return new EntityType<>(id, null);
+    }
+
+    /** A type generation makes (a mineshaft's chest minecart: its shim keeps what the game makes it with). */
+    public static <T> EntityType<T> of(final String id, final EntityFactory<T> factory) {
+        return new EntityType<>(id, factory);
+    }
+
+    /** 26.3's EntityType.create(level, reason): a new entity of the type, or null for one generation only names. */
+    public @Nullable T create(final ServerLevelAccessor.Level level, final EntitySpawnReason reason) {
+        return this.factory == null ? null : this.factory.create(this, level);
     }
 
     /** 26.3's id, e.g. minecraft:silverfish. */
@@ -51,5 +67,12 @@ public final class EntityType<T> {
     @Override
     public String toString() {
         return this.id;
+    }
+
+    /** 26.3's EntityType.EntityFactory. */
+    public interface EntityFactory<T> {
+
+        @Nullable
+        T create(EntityType<T> entityType, ServerLevelAccessor.Level level);
     }
 }
