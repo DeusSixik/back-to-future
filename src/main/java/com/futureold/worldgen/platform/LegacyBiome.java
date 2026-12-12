@@ -97,7 +97,7 @@ public final class LegacyBiome extends BiomeGenBase {
     public final String[] ambientParticles;
     public final float[] ambientChances;
 
-    private LegacyBiome(int id, String name, JsonObject json, int seaLevel) {
+    private LegacyBiome(int id, String name, JsonObject json, int seaLevel, int dimensionSky, int dimensionFog) {
         super(id);
         this.name26 = name;
         this.seaLevel = seaLevel;
@@ -119,8 +119,8 @@ public final class LegacyBiome extends BiomeGenBase {
         this.dryFoliage = color(effects.get("dry_foliage_color"), -1);
         this.grassModifier = effects.has("grass_color_modifier") ? effects.get("grass_color_modifier")
             .getAsString() : "none";
-        this.sky = color(attributes.get("minecraft:visual/sky_color"), defaultSky);
-        this.fog = color(attributes.get("minecraft:visual/fog_color"), defaultFog);
+        this.sky = color(attributes.get("minecraft:visual/sky_color"), dimensionSky);
+        this.fog = color(attributes.get("minecraft:visual/fog_color"), dimensionFog);
         this.waterFog = color(attributes.get("minecraft:visual/water_fog_color"), DEFAULT_WATER_FOG);
         this.waterFogEnd = number(attributes.get("minecraft:visual/water_fog_end_distance"), DEFAULT_WATER_FOG_END);
         this.spawningChance = number(attributes.get("minecraft:gameplay/creature_world_gen_spawn_probability"), 0.1F);
@@ -161,9 +161,9 @@ public final class LegacyBiome extends BiomeGenBase {
             defaultFog = color(a.get("minecraft:visual/fog_color"), defaultFog);
         }
         int next = FIRST_ID;
-        next = register("is_overworld", SEA_LEVEL, next);
-        next = register("is_nether", seaLevel("nether"), next);
-        register("is_end", seaLevel("end"), next);
+        next = register("is_overworld", SEA_LEVEL, "overworld", next);
+        next = register("is_nether", seaLevel("nether"), "the_nether", next);
+        register("is_end", seaLevel("end"), "the_end", next);
         ModConfig.saveIfChanged();
         FutureOld.LOGGER.info("26.3's biomes: {} (ids {})", ALL.size(), FIRST_ID + "…");
     }
@@ -177,7 +177,16 @@ public final class LegacyBiome extends BiomeGenBase {
     }
 
     /** The biomes of a tag of 26.3, by name, their ids from {@code next} by default; the next id after them. */
-    private static int register(String tag, int seaLevel, int next) {
+    private static int register(String tag, int seaLevel, String dimensionType, int next) {
+        // The sky and fog a biome does not set are its dimension's (EnvironmentAttributes: else black): the End's
+        // sky is black, not the overworld's blue
+        int dimensionSky = 0, dimensionFog = 0;
+        JsonElement dimension = DataPack.read("minecraft", "dimension_type/" + dimensionType + ".json");
+        if (dimension != null && dimension.getAsJsonObject().has("attributes")) {
+            JsonObject a = dimension.getAsJsonObject().getAsJsonObject("attributes");
+            dimensionSky = color(a.get("minecraft:visual/sky_color"), 0);
+            dimensionFog = color(a.get("minecraft:visual/fog_color"), 0);
+        }
         List<String> names = new ArrayList<>();
         for (JsonElement e : DataPack.read("minecraft", "tags/worldgen/biome/" + tag + ".json")
             .getAsJsonObject()
@@ -201,7 +210,7 @@ public final class LegacyBiome extends BiomeGenBase {
                         name));
             }
             JsonElement json = DataPack.read("minecraft", "worldgen/biome/" + name + ".json");
-            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject(), seaLevel);
+            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject(), seaLevel, dimensionSky, dimensionFog);
             ALL.add(b);
             BY_NAME.put(name, b);
             b.types();
