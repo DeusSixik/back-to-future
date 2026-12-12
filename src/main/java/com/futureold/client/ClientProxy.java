@@ -307,6 +307,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void snowyLeaves(int step) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> SnowyLeaves.setStep(step));
+    }
+
+    @Override
     public void elderCurse(boolean sound) {
         Minecraft.getMinecraft()
             .func_152344_a(() -> ElderGuardianCurse.start(sound));
@@ -857,6 +863,8 @@ public class ClientProxy extends CommonProxy {
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("piglin_head")), dragon);
         MinecraftForge.EVENT_BUS.register(dragon);
         MinecraftForge.EVENT_BUS.register(new FrostRender());
+        MinecraftForge.EVENT_BUS.register(new SnowyLeaves.Sprites());
+        MinecraftForge.EVENT_BUS.register(new DebugLines());
         RaidBars raidBars = new RaidBars();
         MinecraftForge.EVENT_BUS.register(raidBars);
         cpw.mods.fml.common.FMLCommonHandler.instance()

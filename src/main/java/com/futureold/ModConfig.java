@@ -21,6 +21,12 @@ public final class ModConfig {
      */
     public static int chunkFadeSteps = 15;
 
+    /**
+     * Bedrock's snowy leaves (client/SnowyLeaves): the leaves of cold biomes whiten while it snows; set in the video
+     * settings, kept here.
+     */
+    public static boolean snowyLeaves = true;
+
     /** Free flight on elytra (client/FreeFlight): loops, rolls, the camera rolled; elytraControls=realistic. */
     public static boolean elytraFreeFlight;
     /** Free flight: the mouse's left and right rolls (the strafing keys turn); false — it turns (the keys roll). */
@@ -34,6 +40,7 @@ public final class ModConfig {
 
     private static Configuration config;
     private static Property chunkFade;
+    private static Property snowy;
 
     private ModConfig() {}
 
@@ -51,6 +58,12 @@ public final class ModConfig {
             "How long in seconds chunks fade in when they are first rendered (0 to 2, by 0.05; 0: at once). Also in the video settings.",
             0.0,
             2.0);
+        snowy = config.get(
+            "client",
+            "snowyLeaves",
+            true,
+            "Bedrock's snowy leaves: while it snows, the leaves of cold biomes open to the sky whiten in eight steps, and green again after (only with fancy graphics). Also in the video settings.");
+        snowyLeaves = snowy.getBoolean(true);
         // the first switch, on by default
         config.getCategory("client")
             .remove("elytraFreeFlight");
@@ -132,9 +145,17 @@ public final class ModConfig {
         if (chunkFade == null) {
             return;
         }
+        boolean changed = false;
         double seconds = chunkFadeSteps / 20.0;
         if (chunkFade.getDouble() != seconds) {
             chunkFade.set(seconds);
+            changed = true;
+        }
+        if (snowy != null && snowy.getBoolean() != snowyLeaves) {
+            snowy.set(snowyLeaves);
+            changed = true;
+        }
+        if (changed) {
             config.save();
         }
     }

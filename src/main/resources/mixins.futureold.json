@@ -169,6 +169,8 @@
     "early.client.angelica.MixinCeleritasWorldRenderer",
     "early.client.angelica.MixinSodiumGameOptionPages",
     "early.client.angelica.MixinCeleritasBiomeColors",
+    "early.client.angelica.MixinCeleritasSnowyLeaves",
+    "early.client.MixinRenderBlocksSnowyLeaves",
     "early.client.MixinItemCompassIcons",
     "early.client.MixinRenderItemFrame",
     "early.client.MixinRenderBlocks",

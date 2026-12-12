@@ -217,6 +217,9 @@ public class FutureOld {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.futureold.entity.PortalPassengers());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.block.SnowyLeaves());
         com.futureold.entity.DeathLocations deaths = new com.futureold.entity.DeathLocations();
         MinecraftForge.EVENT_BUS.register(deaths);
         FMLCommonHandler.instance()

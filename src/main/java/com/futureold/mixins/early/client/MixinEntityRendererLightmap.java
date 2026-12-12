@@ -25,7 +25,7 @@ import com.futureold.client.DarknessClient;
  * used to the water (getWaterVision: client/WaterView). The End's flash adds its sky light (client/EndFlashes). Without
  * any of them vanilla's lightmap is left alone.
  * <p>
- * And the fog color darker by the darkness's blend (FogRenderer.computeFogColor: (1 - blend)²), last, after every
+ * And the fog color to Bedrock's weather gray in rain and snow (client/WorldFog), darker by the darkness's blend (FogRenderer.computeFogColor: (1 - blend)²), last, after every
  * change of it — ExtendedHeight's sky tint changes it at glClearColor, after Forge's FogColors: the frame's background
  * (where the sky dome is past the far plane) stayed the sky's blue — and the background cleared again with it.
  */
@@ -78,13 +78,17 @@ public abstract class MixinEntityRendererLightmap {
         return Math.max(32.0F, this.mc.gameSettings.renderDistanceChunks);
     }
 
+    /** Bedrock's weather fog's gray first (client/WorldFog), then the darkness. */
     @Inject(method = "updateFogColor", at = @At("RETURN"))
     private void futureold$darknessFog(float partial, CallbackInfo ci) {
+        float[] rgb = { this.fogColorRed, this.fogColorGreen, this.fogColorBlue };
+        com.futureold.client.WorldFog.weatherFogColor(rgb, this.mc.theWorld, partial);
         float b = DarknessClient.fogScale(partial);
-        if (b < 1.0F) {
-            this.fogColorRed *= b;
-            this.fogColorGreen *= b;
-            this.fogColorBlue *= b;
+        boolean changed = rgb[0] != this.fogColorRed || rgb[1] != this.fogColorGreen || rgb[2] != this.fogColorBlue;
+        if (b < 1.0F || changed) {
+            this.fogColorRed = rgb[0] * b;
+            this.fogColorGreen = rgb[1] * b;
+            this.fogColorBlue = rgb[2] * b;
             org.lwjgl.opengl.GL11.glClearColor(this.fogColorRed, this.fogColorGreen, this.fogColorBlue, 0.0F);
         }
     }

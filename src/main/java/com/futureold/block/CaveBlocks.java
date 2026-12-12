@@ -208,6 +208,11 @@ public final class CaveBlocks {
      * tinted with the foliage of the biome and, with bone meal, hang a propagule under them; the poplar's rustle beside
      * a log (26.3's AmbientLeavesBlockSoundPlayer).
      */
+    /** The mod's leaves tinted by the biome's foliage (the mangrove's): Bedrock's snow frosts them (client/SnowyLeaves). */
+    public static boolean isTintedLeaves(Block block) {
+        return block instanceof Leaves && ((Leaves) block).tint;
+    }
+
     private static final class Leaves extends Block implements IShearable, IGrowable {
 
         /** 26.3's LeavesBlock.DECAY_DISTANCE: kept up to 6 steps from a log. */

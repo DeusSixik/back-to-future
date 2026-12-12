@@ -23,7 +23,8 @@ import com.futureold.FutureOld;
  * a leaf drops from under leaves that have no full top face below them, by their own chance (oak, birch, jungle, acacia,
  * dark oak, mangrove, azalea 1 in 100, pale oak 2, cherry 10; spruce none), and drifts down, turning: the tinted ones
  * swirl in the leaves' color (vanilla's and the mangrove's — the biome's, the azaleas' — their own), the cherry's
- * flow away on the wind, the pale oak's and the poplars' swirl in their own sprites. Vanilla's leaves:
+ * flow away on the wind, the pale oak's and the poplars' swirl in their own sprites; the tinted ones are frosted as
+ * their leaves in Bedrock's snow (client/SnowyLeaves). Vanilla's leaves:
  * MixinBlockLeaves; the mod's: block/CaveBlocks.Leaves.
  */
 public final class FallingLeaves {
@@ -113,8 +114,9 @@ public final class FallingLeaves {
         if (setting == 2 || setting == 1 && world.rand.nextInt(3) == 0) {
             return;
         }
-        int rgb = color == -1 ? world.getBlock(x, y, z)
-            .colorMultiplier(world, x, y, z) : color;
+        Block block = world.getBlock(x, y, z);
+        // Bedrock's snowy leaves: the tinted ones' leaves as white as they are (client/SnowyLeaves)
+        int rgb = color == -1 ? SnowyLeaves.tint(world, block, x, y, z, block.colorMultiplier(world, x, y, z)) : color;
         // ParticleUtils.spawnParticleBelow
         mc.effectRenderer.addEffect(
             new Leaf(world, x + random.nextDouble(), y - 0.05D, z + random.nextDouble(), kind, rgb));

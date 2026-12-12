@@ -198,6 +198,9 @@ public class CommonProxy {
     /** An operation on a raid's boss bar (client: client/RaidBars; from the network thread). */
     public void raidBar(com.futureold.network.SignNet.RaidBar message) {}
 
+    /** The frost of the dimension's leaves came (client/SnowyLeaves). */
+    public void snowyLeaves(int step) {}
+
     /** The advancements the server tells of (client: advancement's ClientAdvancements). */
     public void advancements(com.futureold.network.SignNet.AdvancementsMsg message) {}
 }

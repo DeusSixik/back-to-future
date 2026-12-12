@@ -69,9 +69,50 @@ public final class SignNet {
         net.registerMessage(AdvancementsHandler.class, AdvancementsMsg.class, 23, Side.CLIENT);
         net.registerMessage(Biomes3DHandler.class, Biomes3DMsg.class, 24, Side.CLIENT);
         net.registerMessage(RaidBarHandler.class, RaidBar.class, 25, Side.CLIENT);
+        net.registerMessage(SnowyLeavesHandler.class, SnowyLeavesMsg.class, 26, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ Bedrock's snowy leaves: the phase of the
+    // dimension's frost (block/SnowyLeaves, client/SnowyLeaves)
+
+    /** The frost of the player's dimension's leaves, 0..8 (server). */
+    public static void sendSnowyLeaves(EntityPlayerMP player, int step) {
+        if (player.playerNetServerHandler != null) {
+            net.sendTo(new SnowyLeavesMsg(step), player);
+        }
+    }
+
+    public static final class SnowyLeavesMsg implements IMessage {
+
+        public int step;
+
+        public SnowyLeavesMsg() {}
+
+        SnowyLeavesMsg(int step) {
+            this.step = step;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.step = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeByte(this.step);
+        }
+    }
+
+    public static final class SnowyLeavesHandler implements IMessageHandler<SnowyLeavesMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(SnowyLeavesMsg m, MessageContext ctx) {
+            FutureOld.proxy.snowyLeaves(m.step);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ the raid's boss bar (26.3's

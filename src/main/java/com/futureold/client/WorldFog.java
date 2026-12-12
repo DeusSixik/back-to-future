@@ -25,14 +25,17 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * render distance): two fogs, the larger of them —
  * <ul>
  * <li>the environment's, spherical: from the dimension's fog_start_distance to fog_end_distance (0 to 1024; the
- * Nether 10 to 96), the faint blue haze over the whole world; rain pulls it in (start -160, end -256, not under 96)
- * as the camera's sky light and the biome's precipitation say, the dragon's fight to 10..96;</li>
+ * Nether 10 to 96), the faint blue haze over the whole world, the dragon's fight to 10..96. Rain and snow pull it in
+ * as Bedrock's do, not as 26.3's (-160 and -256, faint past 16 chunks): its weather fog (default_fog_setting.json
+ * "weather") from 0.23 to 0.7 of the render distance, of gray #666666, which covers the sky too — by 26.3's
+ * rainFogMultiplier (the rain eased, the camera's sky light, half where the biome has no precipitation);</li>
  * <li>the render distance's, cylindrical: over its last tenth (4 to 64 blocks).</li>
  * </ul>
  * Only where 1.7.10 gives its normal fog (RenderFogEvent: not in water, lava, powder snow or milk, not blind or in the
  * Darkness — those keep their own, as in 26.3's list). The terrain draws both by its program ({@link TerrainShader},
  * Angelica's patched one); the rest of the world has GL's one linear fog, set to the one of the two that closes first.
- * The sky keeps 1.7.10's.
+ * The sky keeps 1.7.10's fog; its color, and the fog's, go to the weather's gray ({@link #weatherFogColor},
+ * {@link #weatherSkyColor}).
  */
 public final class WorldFog {
 
@@ -43,21 +46,30 @@ public final class WorldFog {
     public static float renderStart;
     public static float renderEnd;
 
+    /** Bedrock's weather fog: its start and end in shares of the render distance, its gray. */
+    private static final float WEATHER_START = 0.23F;
+    private static final float WEATHER_END = 0.7F;
+    private static final float WEATHER_GRAY = 0x66 / 255.0F;
+
     private static float rainFogMultiplier;
+    /** The last fog set up is the open air's, the sky's included (the weather's colors). */
+    private static boolean openAir;
     private static long lastNanos;
 
     /** Every setup of the fog (canceled or not) starts as not this one. */
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public void onFogDensity(EntityViewRenderEvent.FogDensity event) {
         atmospheric = false;
+        openAir = false;
     }
 
     @SubscribeEvent
     public void onFog(EntityViewRenderEvent.RenderFogEvent event) {
-        if (event.fogMode < 0) {
+        if (event.entity == null || Darkness.of(event.entity) != null) {
             return;
         }
-        if (event.entity == null || Darkness.of(event.entity) != null) {
+        openAir = true;
+        if (event.fogMode < 0) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
@@ -70,13 +82,14 @@ public final class WorldFog {
         boolean nether = world.provider.isHellWorld;
         float start = nether ? 10.0F : 0.0F;
         float end = nether ? 96.0F : 1024.0F;
-        start += -160.0F * rainFogMultiplier;
-        end = Math.max(Math.min(96.0F, end), end + -256.0F * rainFogMultiplier);
+        float distance = mc.gameSettings.renderDistanceChunks * 16.0F;
+        float m = rainFogMultiplier;
+        start += (WEATHER_START * distance - start) * m;
+        end += (WEATHER_END * distance - end) * m;
         if (dragonFog(world)) {
             start = Math.min(start, 10.0F);
             end = Math.min(end, 96.0F);
         }
-        float distance = mc.gameSettings.renderDistanceChunks * 16.0F;
         float span = MathHelper.clamp_float(distance / 10.0F, 4.0F, 64.0F);
         envStart = start;
         envEnd = end;
@@ -110,6 +123,58 @@ public final class WorldFog {
         boolean rains = biome.getEnableSnow() || biome.canSpawnLightningBolt();
         float target = world.getRainStrength(partial) * skyLight * (rains ? 1.0F : 0.5F);
         rainFogMultiplier += (target - rainFogMultiplier) * Math.min(1.0F, deltaTicks * 0.2F);
+    }
+
+    /**
+     * The fog's color toward Bedrock's weather gray by the weather fog (EntityRenderer.updateFogColor's end,
+     * MixinEntityRendererLightmap), as dark as the day (1.7.10's fog color by the sun's angle). Only in the open air's
+     * fog (the frame before was it): water's and lava's keep theirs.
+     */
+    public static void weatherFogColor(float[] rgb, World world, float partial) {
+        float m = weather();
+        if (m <= 0.0F || world == null) {
+            return;
+        }
+        float gray = WEATHER_GRAY * daylight(world, partial);
+        for (int i = 0; i < 3; i++) {
+            rgb[i] += (gray - rgb[i]) * m;
+        }
+    }
+
+    /** The sky's color toward the weather fog's gray: Bedrock's weather fog ends before the sky (World.getSkyColor). */
+    public static void weatherSkyColor(Vec3 sky, World world, float partial) {
+        float m = weather();
+        if (m <= 0.0F || world == null) {
+            return;
+        }
+        double gray = WEATHER_GRAY * daylight(world, partial);
+        sky.xCoord += (gray - sky.xCoord) * m;
+        sky.yCoord += (gray - sky.yCoord) * m;
+        sky.zCoord += (gray - sky.zCoord) * m;
+    }
+
+    /** The weather fog now, 0..1: in the open air's fog only. */
+    private static float weather() {
+        return openAir ? rainFogMultiplier : 0.0F;
+    }
+
+    /** 1.7.10's daylight on the fog's color (WorldProvider.getFogColor): cos(angle * 2π) * 2 + 0.5, 0..1. */
+    private static float daylight(World world, float partial) {
+        float angle = world.getCelestialAngle(partial);
+        return MathHelper.clamp_float(MathHelper.cos(angle * (float) Math.PI * 2.0F) * 2.0F + 0.5F, 0.0F, 1.0F);
+    }
+
+    /** The F3 screen's line (ClientProxy.DebugLines). */
+    public static String debug() {
+        return String.format(
+            java.util.Locale.ROOT,
+            "[Fog] %s, weather fog (Bedrock) %.2f, environment %.0f..%.0f, render distance %.0f..%.0f",
+            atmospheric ? "open air" : "other",
+            rainFogMultiplier,
+            envStart,
+            envEnd,
+            renderStart,
+            renderEnd);
     }
 
     /** 26.3's boss overlay that makes world fog: the dragon's (its bar is up). */
