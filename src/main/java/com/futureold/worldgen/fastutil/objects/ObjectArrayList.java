@@ -15,4 +15,19 @@ public class ObjectArrayList<K> extends ArrayList<K> {
     public ObjectArrayList(Collection<? extends K> values) {
         super(values);
     }
+
+    @Override
+    public ObjectListIterator<K> iterator() {
+        return ObjectListIterator.of(super.listIterator());
+    }
+
+    @Override
+    public ObjectListIterator<K> listIterator() {
+        return ObjectListIterator.of(super.listIterator());
+    }
+
+    @Override
+    public ObjectListIterator<K> listIterator(int index) {
+        return ObjectListIterator.of(super.listIterator(index));
+    }
 }

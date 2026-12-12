@@ -103,8 +103,19 @@ public final class TrialSpawners {
         boolean requireMap;
         /** set_stew_effect: one of these on a suspicious stew. */
         List<Stew> stew;
+        /** set_name of the item's name (item_name): its translation key (item/ItemExplorerMap shows it). */
+        String itemName;
+        /** The entry's location_check: the biomes where the loot is (or not, inverted): {@link #where}, else {@link #explore}. */
+        Biomes biomes;
         String table;
         List<Pool> pools;
+    }
+
+    /** A location_check of biomes (26.3's names), or its inverse. */
+    private static final class Biomes {
+
+        List<String> ids;
+        boolean inverted;
     }
 
     /** SetStewEffectFunction's effect: 26.3's id, its duration uniform from, to (seconds, ticks if instantaneous). */
@@ -128,6 +139,8 @@ public final class TrialSpawners {
 
     /** A rolled map's exploration, to make where the loot is (its stack's tag): {@link #explore}. */
     private static final String EXPLORE = "futureold:explore";
+    /** A rolled stack's location_check, to test where the loot is (its stack's tag): {@link #explore}. */
+    private static final String WHERE = "futureold:where";
 
     /** Vanilla's spawner's renderer (its cage with inner faces, client/BlockRenderers.Cage); 0 (vanilla's) on a server. */
     public static int spawnerRenderType;
@@ -354,15 +367,30 @@ public final class TrialSpawners {
 
     /** LootTable.getRandomItems of a table (none for a table the mod has not). */
     public static List<ItemStack> roll(String table, Random random) {
+        return roll(table, random, null);
+    }
+
+    /**
+     * LootTable.getRandomItems of a table where the loot is: {@code biome} is 26.3's name of the biome there (the
+     * container's place, LootContext's origin), so an entry's location_check is tested before the entry is chosen,
+     * as 26.3's (one that fails is not in its pool's weights). Null when the place is not known: the test then goes
+     * with the stack to the place ({@link #explore}).
+     */
+    public static List<ItemStack> roll(String table, Random random, String biome) {
         List<ItemStack> out = new ArrayList<>();
         List<Pool> pools = data().loot.get(table);
         if (pools != null) {
-            rollPools(pools, random, out);
+            rollPools(pools, random, out, biome);
         }
         return out;
     }
 
-    private static void rollPools(List<Pool> pools, Random random, List<ItemStack> out) {
+    /** An entry's location_check at the biome (true when the biome is not known: {@link #roll(String, Random, String)}). */
+    private static boolean where(Entry e, String biome) {
+        return biome == null || e.biomes == null || e.biomes.ids == null || e.biomes.ids.contains(biome) != e.biomes.inverted;
+    }
+
+    private static void rollPools(List<Pool> pools, Random random, List<ItemStack> out, String biome) {
         for (Pool pool : pools) {
             if (pool.chance != null && random.nextFloat() >= pool.chance) {
                 continue;
@@ -373,16 +401,21 @@ public final class TrialSpawners {
             for (int i = 0; i < rolls; i++) {
                 int total = 0;
                 for (Entry e : pool.entries) {
-                    total += e.weight;
+                    if (where(e, biome)) {
+                        total += e.weight;
+                    }
                 }
                 if (total <= 0) {
                     continue;
                 }
                 int r = random.nextInt(total);
                 for (Entry e : pool.entries) {
+                    if (!where(e, biome)) {
+                        continue;
+                    }
                     r -= e.weight;
                     if (r < 0) {
-                        add(e, random, out);
+                        add(e, random, out, biome);
                         break;
                     }
                 }
@@ -390,16 +423,16 @@ public final class TrialSpawners {
         }
     }
 
-    private static void add(Entry e, Random random, List<ItemStack> out) {
+    private static void add(Entry e, Random random, List<ItemStack> out, String biome) {
         if (e.table != null) {
             List<Pool> pools = data().loot.get(e.table);
             if (pools != null) {
-                rollPools(pools, random, out);
+                rollPools(pools, random, out, biome);
             }
             return;
         }
         if (e.pools != null) {
-            rollPools(e.pools, random, out);
+            rollPools(e.pools, random, out, biome);
             return;
         }
         // set_count's uniform: Mth.nextInt(min, max)
@@ -475,6 +508,24 @@ public final class TrialSpawners {
             }
             stack.getTagCompound().setTag(EXPLORE, tag);
         }
+        if (e.itemName != null) {
+            com.futureold.item.ItemExplorerMap.setItemName(stack, e.itemName);
+        }
+        if (biome == null && e.biomes != null && e.biomes.ids != null) {
+            // 26.3 tests it before choosing the entry (one that fails is not in the pool's weights, as roll with the
+            // biome does); without the place, the test goes with the stack, which is taken away there if it fails
+            NBTTagCompound tag = new NBTTagCompound();
+            NBTTagList ids = new NBTTagList();
+            for (String id : e.biomes.ids) {
+                ids.appendTag(new NBTTagString(id));
+            }
+            tag.setTag("biomes", ids);
+            tag.setBoolean("inverted", e.biomes.inverted);
+            if (!stack.hasTagCompound()) {
+                stack.setTagCompound(new NBTTagCompound());
+            }
+            stack.getTagCompound().setTag(WHERE, tag);
+        }
         out.add(stack);
     }
 
@@ -482,10 +533,35 @@ public final class TrialSpawners {
      * The exploration_map of a rolled stack ({@link #roll}), made at a place (ExplorationMapFunction runs where the
      * loot is: 26.3 rolls a container's loot when it is first opened, the mod when its chunk is made, and makes its
      * maps when the chunk is in the world, which their search reads): the map of the nearest structure, the stack as
-     * it was without one, null if it is then discarded (filtered by map_id). Not one to explore: the stack.
+     * it was without one, null if it is then discarded (filtered by map_id) or its entry's location_check fails there.
+     * Not one to explore: the stack.
      */
     public static ItemStack explore(net.minecraft.world.WorldServer world, ItemStack stack, double x, double y, double z) {
-        if (stack == null || !stack.hasTagCompound() || !stack.getTagCompound().hasKey(EXPLORE, 10)) {
+        if (stack == null || !stack.hasTagCompound()) {
+            return stack;
+        }
+        if (stack.getTagCompound().hasKey(WHERE, 10)) {
+            // the entry's location_check (LocationCheck: the biome at the place)
+            NBTTagCompound where = stack.getTagCompound().getCompoundTag(WHERE);
+            stack.getTagCompound().removeTag(WHERE);
+            if (stack.getTagCompound().hasNoTags()) {
+                stack.setTagCompound(null);
+            }
+            String biome = com.futureold.advancement.Biomes26.name(world, MathHelper.floor_double(x),
+                MathHelper.floor_double(y), MathHelper.floor_double(z));
+            boolean in = false;
+            NBTTagList ids = where.getTagList("biomes", 8);
+            for (int i = 0; i < ids.tagCount(); i++) {
+                in |= ids.getStringTagAt(i).equals(biome);
+            }
+            if (in == where.getBoolean("inverted")) {
+                return null;
+            }
+            if (!stack.hasTagCompound()) {
+                return stack;
+            }
+        }
+        if (!stack.getTagCompound().hasKey(EXPLORE, 10)) {
             return stack;
         }
         NBTTagCompound tag = stack.getTagCompound().getCompoundTag(EXPLORE);
@@ -504,9 +580,10 @@ public final class TrialSpawners {
         return tag.getBoolean("require_map") && !com.futureold.item.ExplorerMaps.hasMap(out) ? null : out;
     }
 
-    /** Whether a rolled stack has a map to make ({@link #explore}). */
+    /** Whether a rolled stack has a map to make or a place to test ({@link #explore}). */
     public static boolean toExplore(ItemStack stack) {
-        return stack != null && stack.hasTagCompound() && stack.getTagCompound().hasKey(EXPLORE, 10);
+        return stack != null && stack.hasTagCompound()
+            && (stack.getTagCompound().hasKey(EXPLORE, 10) || stack.getTagCompound().hasKey(WHERE, 10));
     }
 
     /**

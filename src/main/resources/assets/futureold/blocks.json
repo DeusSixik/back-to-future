@@ -7823,6 +7823,27 @@
    "model": true
   },
   {
+   "name": "end_gateway",
+   "kind": "end_gateway",
+   "material": "rock_soft",
+   "sound": "futureold:stone",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "end_gateway",
+     "tex": [],
+     "hardness": -1.0,
+     "resistance": 3600000.0,
+     "tool": null,
+     "level": 0,
+     "light": 15,
+     "drop": "none"
+    }
+   ],
+   "opacity": 0
+  },
+  {
    "name": "end_rod",
    "kind": "end_rod",
    "material": "circuits",

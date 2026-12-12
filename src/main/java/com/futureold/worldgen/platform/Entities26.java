@@ -42,7 +42,9 @@ import com.futureold.worldgen.world.entity.Mob;
 
 /**
  * The mobs of a chunk of the world "Default (26.3)" that generation placed (a village's villagers, cats, animals, its
- * iron golem, an abandoned camp's cushions, a mineshaft's chest minecarts; ChunkAccess.addEntity, as 26.3's ProtoChunk
+ * iron golem, an abandoned camp's cushions, a mineshaft's chest minecarts, a swamp hut's witch and cat, an igloo's
+ * villager and zombie villager, a woodland mansion's evokers, vindicators and allays (a structure's raider is never a
+ * patrol leader); ChunkAccess.addEntity, as 26.3's ProtoChunk
  * keeps them as saved tags).
  * 26.3 makes them when the chunk becomes full; here when it is in the world (ChunkEvent.Load,
  * {@link ChunkProvider26.Wake}): their finalizeSpawn reads the world around them, which before would make the chunk
@@ -122,8 +124,16 @@ final class Entities26 {
         }
         NBTTagList pos = nbt.getTagList("Pos", 6);
         NBTTagList rot = nbt.getTagList("Rotation", 5);
-        e.setLocationAndAngles(pos.func_150309_d(0), pos.func_150309_d(1), pos.func_150309_d(2), rot.func_150308_e(0),
-            rot.func_150308_e(1));
+        if (!(e instanceof net.minecraft.entity.EntityHanging)) {
+            // (a frame is placed by the block it hangs on: itemFrame)
+            e.setLocationAndAngles(pos.func_150309_d(0), pos.func_150309_d(1), pos.func_150309_d(2), rot.func_150308_e(0),
+                rot.func_150308_e(1));
+        }
+        if (e instanceof net.minecraft.entity.item.EntityEnderCrystal) {
+            // 1.7.10's crystal is placed at the block that holds it (its posY a block up: entity/EndCrystal.at), 26.3's
+            // at its feet, on top of it
+            e.setLocationAndAngles(e.posX, pos.func_150309_d(1) - 1.0D, e.posZ, e.rotationYaw, e.rotationPitch);
+        }
         if (nbt.hasKey(Mob.FINALIZE_TAG)) {
             finalizeSpawn(e, nbt);
         }
@@ -143,6 +153,12 @@ final class Entities26 {
         if ("minecraft:chest_minecart".equals(tag.getString("id"))) {
             return chestMinecart(world, tag);
         }
+        if ("minecraft:end_crystal".equals(tag.getString("id"))) {
+            return endCrystal(world, tag);
+        }
+        if ("minecraft:item_frame".equals(tag.getString("id"))) {
+            return itemFrame(world, tag);
+        }
         String[] mod = MOD_ENTITIES.get(tag.getString("id"));
         if (mod != null) {
             Entity e = EntityList.createEntityByName(FutureOld.MOD_ID + "." + mod[0], world);
@@ -159,25 +175,118 @@ final class Entities26 {
             equip(e, tag);
             return e;
         }
-        Entity e = TrialSpawners.create(world, tag);
+        Entity e = TrialSpawners.create(world, offers(tag));
         equip(e, tag);
         return e;
+    }
+
+    /**
+     * A merchant's trades of 26.3 (a template's villager's {@code Offers}: the igloo's cleric) with their stacks
+     * ({@code buy}, {@code buyB}, {@code sell}: {id, count}) as 1.7.10's saved stacks, which the mod's villager reads;
+     * a trade of an item the game has not goes. The tag itself without trades.
+     */
+    private static NBTTagCompound offers(NBTTagCompound tag) {
+        if (!tag.hasKey("Offers", 10)) {
+            return tag;
+        }
+        NBTTagCompound out = (NBTTagCompound) tag.copy();
+        NBTTagList recipes = out.getCompoundTag("Offers").getTagList("Recipes", 10);
+        NBTTagList kept = new NBTTagList();
+        for (int i = 0; i < recipes.tagCount(); i++) {
+            NBTTagCompound recipe = recipes.getCompoundTagAt(i);
+            boolean ok = true;
+            for (String key : new String[] { "buy", "buyB", "sell" }) {
+                if (!recipe.hasKey(key, 10) || !recipe.getCompoundTag(key).hasKey("id", 8)) {
+                    continue;
+                }
+                NBTTagCompound item = recipe.getCompoundTag(key);
+                ItemStack stack = stack(item.getString("id"), item.hasKey("count") ? Math.max(1, item.getInteger("count")) : 1);
+                if (stack == null) {
+                    ok = false;
+                    break;
+                }
+                recipe.setTag(key, stack.writeToNBT(new NBTTagCompound()));
+            }
+            if (ok) {
+                kept.appendTag(recipe);
+            }
+        }
+        out.getCompoundTag("Offers").setTag("Recipes", kept);
+        return out;
     }
 
     /**
      * 1.7.10's chest minecart of 26.3's (MineshaftPieces' createChest), its loot table rolled into it as a chest's
      * (ContainerEntity.unpackChestVehicleLootTable: LootTable.fill with the seed).
      */
+    /** 26.3's name of the biome where a saved entity is (its "Pos"; the chunk is in the world). */
+    private static String biomeAt(World world, NBTTagCompound tag) {
+        NBTTagList pos = tag.getTagList("Pos", 6);
+        return com.futureold.advancement.Biomes26.name(world, net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(0)),
+            net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(1)), net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(2)));
+    }
+
     private static Entity chestMinecart(World world, NBTTagCompound tag) {
         EntityMinecartChest cart = new EntityMinecartChest(world);
         if (tag.hasKey("LootTable", 8)) {
-            ItemStack[] slots = BlockEntities26.loot(tag.getString("LootTable"), tag.getLong("LootTableSeed"), cart.getSizeInventory());
+            ItemStack[] slots = BlockEntities26.loot(tag.getString("LootTable"), tag.getLong("LootTableSeed"), cart.getSizeInventory(),
+                biomeAt(world, tag));
             for (int slot = 0; slot < slots.length; slot++) {
                 // 1.7.10's minecart keeps the stack (no world to tell, as a tile entity's setter would)
                 cart.setInventorySlotContents(slot, slots[slot]);
             }
         }
         return cart;
+    }
+
+    /**
+     * 1.7.10's end crystal of 26.3's (an End spike's: EndSpikeFeature), with what the mod's crystal adds read from the
+     * same keys (its beam target, base, invulnerability: mixins/early/MixinEntityEnderCrystal).
+     */
+    private static Entity endCrystal(World world, NBTTagCompound tag) {
+        net.minecraft.entity.item.EntityEnderCrystal crystal = new net.minecraft.entity.item.EntityEnderCrystal(world);
+        NBTTagCompound own = new NBTTagCompound();
+        crystal.writeToNBT(own);
+        for (String key : new String[] { "beam_target", "ShowBottom", "Invulnerable" }) {
+            if (tag.hasKey(key)) {
+                own.setTag(key, tag.getTag(key).copy());
+            } else {
+                own.removeTag(key);
+            }
+        }
+        crystal.readFromNBT(own);
+        return crystal;
+    }
+
+    /**
+     * 1.7.10's item frame of 26.3's (an End city ship's elytra: EndCityPieces): 26.3's "block_pos" is the frame's own
+     * block and "Facing" the side it faces (3D value), 1.7.10's frame is made on the block behind it with its side
+     * (0 south, 1 west, 2 north, 3 east); a frame on a floor or ceiling, which 1.7.10's has not, is not made.
+     */
+    private static Entity itemFrame(World world, NBTTagCompound tag) {
+        int[] pos = tag.getIntArray("block_pos");
+        int facing = tag.getByte("Facing");
+        int side = switch (facing) {
+            case 2 -> 2;
+            case 3 -> 0;
+            case 4 -> 1;
+            case 5 -> 3;
+            default -> -1;
+        };
+        if (pos.length != 3 || side < 0) {
+            return null;
+        }
+        int[][] step = { { 0, 1 }, { -1, 0 }, { 0, -1 }, { 1, 0 } };
+        net.minecraft.entity.item.EntityItemFrame frame = new net.minecraft.entity.item.EntityItemFrame(world,
+            pos[0] - step[side][0], pos[1], pos[2] - step[side][1], side);
+        if (tag.hasKey("Item", 10)) {
+            NBTTagCompound item = tag.getCompoundTag("Item");
+            ItemStack stack = stack(item.getString("id"), Math.max(1, item.getInteger("count")));
+            if (stack != null) {
+                frame.setDisplayedItem(stack);
+            }
+        }
+        return frame;
     }
 
     /** 26.3's equipment (mainhand, feet, legs, chest, head) as 1.7.10's slots. */
@@ -216,6 +325,14 @@ final class Entities26 {
             Villagers.setFinalized(v, tag.getBoolean("VillagerDataFinalized"));
             Villagers.finalizeType(v);
         } else if (e instanceof EntityLiving living) {
+            if (e instanceof com.futureold.entity.EntityModRaider raider && "STRUCTURE".equals(tag.getString(Mob.FINALIZE_TAG))) {
+                // a structure's raider (a woodland mansion's vindicator, evoker) is never a patrol leader
+                raider.setSpawnReason(com.futureold.entity.EntityModRaider.SpawnReason.STRUCTURE);
+            }
+            if (e instanceof com.futureold.entity.EntityDrowned drowned && "STRUCTURE".equals(tag.getString(Mob.FINALIZE_TAG))) {
+                // Drowned.finalizeSpawn's STRUCTURE (an ocean ruin's): it may ride a zombie nautilus
+                drowned.setStructureSpawn();
+            }
             living.onSpawnWithEgg(null);
             TrialSpawners.finishSpawn(e, tag);
         }

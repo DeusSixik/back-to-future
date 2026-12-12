@@ -56,9 +56,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 0 to 1 more a level of looting; not from babies.
  * <p>
  * Piglins hunt adults that may be hunted (not "CannotBeHunted"); a baby piglin may ride a baby one (its riders sit at
- * 1.49375, a baby's at its top: EntityType.passengerAttachments). 1.7.10's ways: the
- * respawn anchor is not in the mod; it spawns in 26.3's crimson forest only, which 1.7.10's Nether is not (hoglins.json
- * holds no 1.7.10 biome; Reverworld 2's crimson forest would add its spawns). The wiki's "does not attack the player
+ * 1.49375, a baby's at its top: EntityType.passengerAttachments). It spawns in the crimson forest (entity/spawn). The wiki's "does not attack the player
  * holding its lead" is not in 26.3's code (the lead only keeps it near).
  */
 public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, BrainMob, Behaviors.MeleeMob,
@@ -103,20 +101,6 @@ public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, B
         EntityRegistry.registerModEntity(EntityHoglin.class, "hoglin", 31, mod, 128, 3, true);
     }
 
-    /** The biome spawns of 26.3's natural_mob_spawns (hoglins.json), as monsters. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (biome != null) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityHoglin.class, s[0], s[1], s[2], EnumCreatureType.monster, biome);
-            }
-        }
-    }
-
     // ------------------------------------------------------------------ the hoglin's data
 
     public static final class Data {
@@ -130,7 +114,6 @@ public class EntityHoglin extends EntityModAnimal implements IMob, HoglinBase, B
         public String nylium;
         public String no_spawn_on;
         /** 1.7.10's biome id -> [weight, min, max] (monsters). */
-        public Map<String, int[]> spawns = Collections.emptyMap();
     }
 
     private static Data data;

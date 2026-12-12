@@ -16,7 +16,9 @@ public interface FeatureTypes {
       Registry.register(registry, "coral_tree", CoralTreeFeature.CODEC);
       Registry.register(registry, "delta_feature", DeltaFeature.CODEC);
       Registry.register(registry, "disk", DiskFeature.CODEC);
+      Registry.register(registry, "end_gateway", EndGatewayFeature.CODEC);
       Registry.register(registry, "end_island", EndIslandFeature.CODEC);
+      Registry.register(registry, "end_platform", EndPlatformFeature.CODEC);
       Registry.register(registry, "end_podium", EndPodiumFeature.CODEC);
       Registry.register(registry, "end_spike", EndSpikeFeature.CODEC);
       Registry.register(registry, "fallen_tree", FallenTreeFeature.CODEC);

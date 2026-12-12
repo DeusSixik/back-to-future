@@ -66,6 +66,12 @@ public class EntityZombieVillager extends EntityModZombie {
         EntityRegistry.registerModEntity(EntityZombieVillager.class, "zombie_villager", 66, mod, 128, 3, true);
     }
 
+    /** Monster.checkMonsterSpawnRules: no sky needed (not a surface monster as the husk). */
+    @Override
+    protected boolean needsSkyToSpawn() {
+        return false;
+    }
+
     /** initializeZombieVillagerData: plains, any profession, level 1. */
     @Override
     protected void entityInit() {

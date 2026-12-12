@@ -2156,6 +2156,56 @@
    ]
   },
   {
+   "name": "buried_treasure_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "buried_treasure_map",
+     "tex": "buried_treasure_map"
+    }
+   ]
+  },
+  {
+   "name": "abandoned_camp_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "abandoned_camp_map",
+     "tex": "abandoned_camp_map"
+    }
+   ]
+  },
+  {
+   "name": "buried_ancient_city_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "buried_ancient_city_map",
+     "tex": "buried_ancient_city_map"
+    }
+   ]
+  },
+  {
+   "name": "desert_pyramid_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "desert_pyramid_map",
+     "tex": "desert_pyramid_map"
+    }
+   ]
+  },
+  {
+   "name": "warm_ocean_ruins_map",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "warm_ocean_ruins_map",
+     "tex": "warm_ocean_ruins_map"
+    }
+   ]
+  },
+  {
    "name": "trident",
    "variants": [
     {

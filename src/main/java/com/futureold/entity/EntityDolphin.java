@@ -54,8 +54,9 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 8 away from guardians and does not answer their hits. Drops 0 or 1 cod (looting more; cooked if it burns), 1 to 3
  * experience; leashed or ridden it stays.
  * <p>
- * 1.7.10's ways: there are neither shipwrecks nor ocean ruins (dolphin_located), so a fed dolphin finds no treasure
- * (26.3's stuck: it forgets the fish); no bubble columns to breathe in; a player swims by Modern Poses' pose ("swim"
+ * 1.7.10's ways: a fed dolphin finds treasure (dolphin_located: shipwrecks, ocean ruins) only where the world's
+ * generators start those structures (command/StructureLocators: the world "Default (26.3)"), elsewhere it is stuck
+ * at once (it forgets the fish); no bubble columns to breathe in; a player swims by Modern Poses' pose ("swim"
  * is 26.3's isSwimming); the item in its mouth is drawn as 1.7.10's dropped item.
  */
 public class EntityDolphin extends EntityAgeable implements AiMob {
@@ -121,28 +122,11 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
         EntityRegistry.registerModEntity(EntityDolphin.class, "dolphin", 30, mod, 80, 3, true);
     }
 
-    /** The biome spawns of 26.3's natural_mob_spawns (dolphins.json), as water creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (biome != null && biome.getClass()
-                .getName()
-                .startsWith("net.minecraft.")) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityDolphin.class, s[0], s[1], s[2], EnumCreatureType.waterCreature, biome);
-            }
-        }
-    }
-
     public static final class Data {
 
         /** fishes (references). */
         public List<String> fishes = Collections.emptyList();
         /** 1.7.10's biome id -> [weight, min, max]. */
-        public Map<String, int[]> spawns = Collections.emptyMap();
     }
 
     private static Data data;
@@ -741,7 +725,8 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
     /**
      * DolphinSwimToTreasureGoal: given a fish, with 100 air, it looks for the nearest dolphin_located structure
      * (shipwrecks, ocean ruins) within 50 chunks and swims there by steps toward it (1.3), happy now and then; there
-     * or stuck, it forgets the fish. 1.7.10 has none of those structures: it is stuck at once.
+     * or stuck, it forgets the fish. Found as /locate finds them (command/StructureLocators: the world "Default
+     * (26.3)"); where none are generated it is stuck at once.
      */
     private final class SwimToTreasureGoal extends Goal {
 
@@ -787,9 +772,22 @@ public class EntityDolphin extends EntityAgeable implements AiMob {
             }
         }
 
-        /** ServerLevel.findNearestMapStructure(dolphin_located): none in 1.7.10's worlds. */
+        /**
+         * ServerLevel.findNearestMapStructure(dolphin_located, its block, 50, false): the structure's locate position
+         * (y 0, as 26.3's StructurePlacement.getLocatePos), or null.
+         */
         private int[] findTreasure() {
-            return null;
+            if (worldObj.isRemote) {
+                return null;
+            }
+            java.util.List<String> ids = com.futureold.command.LocateData.get().structure_tags.get("dolphin_located");
+            if (ids == null || ids.isEmpty()) {
+                return null;
+            }
+            com.futureold.command.StructureLocators.Found found = com.futureold.command.StructureLocators.nearest(
+                worldObj, new java.util.LinkedHashSet<>(ids), MathHelper.floor_double(posX), MathHelper.floor_double(posZ), 50,
+                null);
+            return found == null ? null : new int[] { found.x, 0, found.z };
         }
 
         @Override

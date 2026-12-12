@@ -43,8 +43,8 @@ import com.futureold.mixins.early.AccessorMapGenVillage;
  * The world's own 1.7.10 generators are found in its chunk provider (any of its fields, or lists, holding a
  * MapGenStructure: vanilla's overworld, flat and Nether ones, and another mod's that keeps vanilla's generators), and
  * named as 26.3's structures: a village by the biome it is in (has_structure/village_* of 26.3), mineshaft or
- * mineshaft_mesa, a temple as 1.7.10 chooses it, stronghold, fortress. Another mod's generator of its own (Reverworld 2,
- * docs/reverworld-integration.md) tells of its structures with {@link #register}. The world type "Default (26.3)"
+ * mineshaft_mesa, a temple as 1.7.10 chooses it, stronghold, fortress. Another mod's generator of its own tells of its
+ * structures with {@link #register}. The world type "Default (26.3)"
  * tells of its ported ones (worldgen/platform/Locate26.registerStructures).
  */
 public final class StructureLocators {

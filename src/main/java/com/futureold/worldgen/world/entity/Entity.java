@@ -114,6 +114,16 @@ public class Entity {
         this.setXRot(xRot);
     }
 
+    /** 26.3's: at the bottom centre of the block (an ocean ruin's drowned). */
+    public void snapTo(final com.futureold.worldgen.core.BlockPos spawnPos, final float yRot, final float xRot) {
+        this.snapTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, yRot, xRot);
+    }
+
+    /** 26.3's: the block it stands in (a woodland mansion's mob, for its local difficulty). */
+    public com.futureold.worldgen.core.BlockPos blockPosition() {
+        return com.futureold.worldgen.core.BlockPos.containing(this.getX(), this.getY(), this.getZ());
+    }
+
     /** A living entity's body; the game's mob turns its body with its yaw. */
     public void setYBodyRot(final float yBodyRot) {}
 

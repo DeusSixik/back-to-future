@@ -115,6 +115,7 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockBeehive.Tile.class, MOD_ID + ":beehive");
         GameRegistry.registerTileEntity(com.futureold.block.BlockCreakingHeart.Tile.class, MOD_ID + ":creaking_heart");
         GameRegistry.registerTileEntity(com.futureold.block.BlockConduit.Tile.class, MOD_ID + ":conduit");
+        GameRegistry.registerTileEntity(com.futureold.block.BlockEndGateway.Tile.class, MOD_ID + ":end_gateway");
         GameRegistry
             .registerTileEntity(com.futureold.block.BlockCopperGolemStatue.Tile.class, MOD_ID + ":copper_golem_statue");
         com.futureold.entity.EntityCat.register(this);
@@ -236,6 +237,22 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModMonster.SpawnRules());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityModSkeleton.WolfPrey());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Pois.Events());
+        // 26.3's natural spawning (in place of 1.7.10's SpawnerAnimals) and the overworld's custom spawners
+        com.futureold.entity.spawn.NaturalSpawner26 naturalSpawner = new com.futureold.entity.spawn.NaturalSpawner26();
+        MinecraftForge.EVENT_BUS.register(naturalSpawner);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(naturalSpawner);
+        com.futureold.entity.spawn.CustomSpawners26 customSpawners = new com.futureold.entity.spawn.CustomSpawners26();
+        MinecraftForge.EVENT_BUS.register(customSpawners);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(customSpawners);
+        com.futureold.entity.spawn.CustomSpawners26.Rest.Events rest = new com.futureold.entity.spawn.CustomSpawners26.Rest.Events();
+        MinecraftForge.EVENT_BUS.register(rest);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(rest);
         if (com.futureold.compat.Height.LOADED) {
             MinecraftForge.EVENT_BUS.register(new com.futureold.compat.HeightEvents());
             // the world type with 26.3's generator: its height needs ExtendedHeight
@@ -245,7 +262,6 @@ public class FutureOld {
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
-            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Spawns());
         }
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());
@@ -394,13 +410,6 @@ public class FutureOld {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        com.futureold.entity.EntityRabbit.addSpawns();
-        com.futureold.entity.EntityFrog.addSpawns();
-        com.futureold.entity.EntityLlama.addSpawns();
-        com.futureold.entity.EntityNautilus.addSpawns();
-        com.futureold.entity.EntityDolphin.addSpawns();
-        com.futureold.entity.EntityHoglin.addSpawns();
-        com.futureold.entity.MonsterSpawns.addSpawns();
         // 26.3's copper horse armor in the chests (vanilla's tables are filled by now)
         // (the nether fortress's: MixinNetherBridgePiece)
         com.futureold.item.ItemModHorseArmor.addLoot(

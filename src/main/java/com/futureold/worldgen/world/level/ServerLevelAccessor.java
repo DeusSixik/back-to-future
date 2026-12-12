@@ -17,6 +17,12 @@ public interface ServerLevelAccessor extends LevelAccessor {
     @Nullable
     BlockEntity getBlockEntity(BlockPos pos);
 
+    /** 26.3's BlockGetter.getBlockEntity(pos, type): the entity of the block if it is of the kind. */
+    default <T extends BlockEntity> java.util.Optional<T> getBlockEntity(final BlockPos pos,
+        final com.futureold.worldgen.world.level.block.entity.BlockEntityType<T> type) {
+        return type.of(this.getBlockEntity(pos));
+    }
+
     /** What 26.3 reaches through {@code getLevel()}: the level's seed and generator. */
     Level getLevel();
 

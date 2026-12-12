@@ -36,9 +36,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * The cave blocks of 26.3 that 1.7.10 cannot draw as they are, simplified as in Reverworld 2 (which places them):
+ * The cave blocks of 26.3 that 1.7.10 cannot draw as they are, simplified (world generation places them):
  * spikes, vines and roots are crossed planes, buds and lichen are drawn by the renderers of the client, a block of
- * lichen lies on one face only. Their metas are their state, as Reverworld 2's BlockTable expects.
+ * lichen lies on one face only. Their metas are their state.
  */
 public final class CaveBlocks {
 
@@ -203,8 +203,8 @@ public final class CaveBlocks {
 
     /**
      * Leaves; shears (and silk touch) take them whole. Placed ones never decay; those a tree grew (meta 1) do as 26.3's
-     * LeavesBlock, on a random tick, with no log within 6 steps through leaves. Azalea's drop nothing else (as in
-     * Reverworld 2), the new woods' drop 26.3's sticks and their sapling (when the mod has it). The mangrove's are
+     * LeavesBlock, on a random tick, with no log within 6 steps through leaves. Azalea's drop nothing else, the
+     * new woods' drop 26.3's sticks and their sapling (when the mod has it). The mangrove's are
      * tinted with the foliage of the biome and, with bone meal, hang a propagule under them; the poplar's rustle beside
      * a log (26.3's AmbientLeavesBlockSoundPlayer).
      */

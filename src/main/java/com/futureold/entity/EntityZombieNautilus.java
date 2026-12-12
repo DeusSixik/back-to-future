@@ -32,8 +32,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * spawns_coral_variant_zombie_nautilus (the warm ocean); saved as "variant". Killed by a player it drops 0 to 3
  * rotten flesh (and looting's).
  * <p>
- * It spawns under half the natural adult drowned holding tridents out of rivers (entity/EntityDrowned), the drowned
- * steering it with its own goals (getControllingPassenger); 1.7.10 has no ocean ruins, where 26.3 spawns it too.
+ * It spawns under half the natural adult drowned holding tridents out of rivers and those of ocean ruins (the world
+ * "Default (26.3)"; entity/EntityDrowned), the drowned steering it with its own goals (getControllingPassenger).
  */
 public class EntityZombieNautilus extends EntityModNautilus {
 

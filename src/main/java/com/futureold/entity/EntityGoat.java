@@ -60,7 +60,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * 1.7.10's ways: no world border to keep the ram within; the ram is 1.7.10's mob damage with the anger put back
  * ({@link NoAnger}); the sensor of items (NEAREST_ITEMS) is left out, as a goat never wants one (Mob.wantsToPickUp), so it
  * never sets anything; the eating sound plays twice as in 26.3 (Animal.mobInteract's and Goat.mobInteract's). Natural
- * spawns are another mod's (docs/reverworld-integration.md).
+ * spawns are not made.
  */
 public class EntityGoat extends EntityModAnimal
     implements BrainMob, Behaviors.LongJumper, Behaviors.Rammer, FallDamage {

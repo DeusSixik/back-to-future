@@ -56,8 +56,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * by half rides a new zombie nautilus.</li>
  * <li>Its spawn rules (checkDrownedSpawnRules): in water over water, dark enough, 1 in 15 in rivers
  * (more_frequent_drowned_spawns), else 1 in 40 deeper than 5 under the sea level; spawners and reinforcements need
- * no water below. It does not spawn naturally: 1.7.10's spawner puts no monster in water (IN_WATER is not
- * ported); it comes from zombies drowning, reinforcements, spawners and its egg.</li>
+ * no water below. Natural spawning: entity/spawn (IN_WATER); it comes
+ * from zombies drowning, reinforcements, spawners and its egg too.</li>
  * </ul>
  * Its sounds are its own, the water ones in water. It drops rotten flesh (0 to 2, looting adding) and, killed by a
  * player, by 11% (looting 13%, +2% a level) a copper ingot; its trident or fishing rod by 8.5% (looting +1% a level),
@@ -280,8 +280,18 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
     // ------------------------------------------------------------------ spawning
 
     /**
+     * A structure's (EntitySpawnReason.STRUCTURE: an ocean ruin's, platform/Entities26): set before finalizeSpawn, it
+     * may ride a zombie nautilus as a natural one, which then stays (setPersistenceRequired).
+     */
+    private boolean structureSpawn;
+
+    public void setStructureSpawn() {
+        this.structureSpawn = true;
+    }
+
+    /**
      * finalizeSpawn: the zombie's; then by 3% a nautilus shell in its empty off hand (a guaranteed drop); a natural
-     * adult with a trident out of rivers by half rides a new zombie nautilus.
+     * or structure's adult with a trident out of rivers by half rides a new zombie nautilus.
      */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
@@ -290,13 +300,16 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
             setOffhand(ModItems.stack("nautilus_shell", 1));
         }
         ItemStack held = getHeldItem();
-        if (this.spawnedNaturally && this.spawnReason == SpawnReason.NATURAL
+        if ((this.spawnedNaturally && this.spawnReason == SpawnReason.NATURAL || this.structureSpawn)
             && held != null
             && held.getItem() instanceof ItemTrident
             && this.rand.nextFloat() < 0.5F
             && !isBaby()
             && !isRiver()) {
             EntityZombieNautilus nautilus = new EntityZombieNautilus(this.worldObj);
+            if (this.structureSpawn) {
+                nautilus.func_110163_bv();
+            }
             nautilus.setLocationAndAngles(this.posX, this.posY, this.posZ, this.rotationYaw, 0.0F);
             nautilus.onSpawnWithEgg(null);
             this.worldObj.spawnEntityInWorld(nautilus);

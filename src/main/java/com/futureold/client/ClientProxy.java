@@ -497,6 +497,9 @@ public class ClientProxy extends CommonProxy {
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
             .register(new BlockMarkers());
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new AmbientParticles());
         SpyglassClient spyglass = new SpyglassClient();
         MinecraftForge.EVENT_BUS.register(spyglass);
         com.grihail.modernposes.api.ModernHands.registerHeldModel(
@@ -832,6 +835,8 @@ public class ClientProxy extends CommonProxy {
         }
         ConduitRender conduit = new ConduitRender();
         ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockConduit.Tile.class, conduit);
+        ClientRegistry.bindTileEntitySpecialRenderer(com.futureold.block.BlockEndGateway.Tile.class,
+            new EndGatewayRender());
         MinecraftForgeClient
             .registerItemRenderer(Item.getItemFromBlock(ModBlocks.get("conduit")), new ConduitRender.ItemShell());
         com.grihail.modernposes.api.ModernHands.registerHeldModel(

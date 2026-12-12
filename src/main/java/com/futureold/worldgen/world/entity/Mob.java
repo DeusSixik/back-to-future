@@ -16,9 +16,15 @@ public class Mob extends Entity {
     public static final String FINALIZE_TAG = "futureold:finalize_spawn";
 
     private @Nullable EntitySpawnReason finalizeReason;
+    private boolean persistenceRequired;
 
     protected Mob(final EntityType<?> type, final CompoundTag tag) {
         super(type, tag);
+    }
+
+    /** 26.3's: the mob does not despawn (a structure's witch and cat). */
+    public void setPersistenceRequired() {
+        this.persistenceRequired = true;
     }
 
     public @Nullable Object finalizeSpawn(
@@ -31,6 +37,9 @@ public class Mob extends Entity {
     @Override
     public CompoundTag save() {
         CompoundTag out = super.save();
+        if (this.persistenceRequired) {
+            out.putBoolean("PersistenceRequired", true);
+        }
         if (this.finalizeReason != null) {
             out.putString(FINALIZE_TAG, this.finalizeReason.name());
         }

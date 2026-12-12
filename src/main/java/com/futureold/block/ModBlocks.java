@@ -336,6 +336,8 @@ public final class ModBlocks {
                 return new BlockBarrier(spec, m);
             case "frosted_ice":
                 return new BlockFrostedIce(spec);
+            case "end_gateway":
+                return new BlockEndGateway(spec, m);
             case "falling":
                 return new BlockFallingCube(spec);
             case "pillar":
@@ -578,6 +580,9 @@ public final class ModBlocks {
                 return true;
             case "frosted_ice":
                 // Laid by Frost Walker (item/FrostWalker)
+                return true;
+            case "end_gateway":
+                // Put by the game only (DragonFight, its exits, generation)
                 return true;
             default:
                 return spec.name.equals("kelp_plant") || spec.name.equals("dragon_wall_head")

@@ -932,7 +932,7 @@ public class EntityStrider extends EntityModAnimal {
     }
 
     /**
-     * checkStriderSpawnRules: over the lava about it, air (natural spawning is another mod's: Reverworld 2); Mob's
+     * checkStriderSpawnRules: over the lava about it, air; Mob's
      * checkSpawnObstruction - nothing in its place.
      */
     @Override

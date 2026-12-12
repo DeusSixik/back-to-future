@@ -110,22 +110,6 @@ public class EntityNautilus extends EntityModNautilus {
         EntityRegistry.registerModEntity(EntityNautilus.class, "nautilus", 28, mod, 160, 3, true);
     }
 
-    /** The biome spawns of 26.3's natural_mob_spawns (nautiluses.json), as water creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (biome != null && biome.getClass()
-                .getName()
-                .startsWith("net.minecraft.")) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityNautilus.class, s[0], s[1], s[2], EnumCreatureType.waterCreature, biome);
-            }
-        }
-    }
-
     @Override
     protected Brain<EntityNautilus> brain() {
         return this.brain;

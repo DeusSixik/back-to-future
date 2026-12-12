@@ -345,7 +345,8 @@ public final class Trades {
                 return new Modified(ArmorTrims.applyDyes(stack, dyes), null);
             }
             case "set_stew_effect": {
-                // SetStewEffectFunction: one of the effects, its duration in seconds (none is instant)
+                // SetStewEffectFunction: one of the effects, its duration in seconds (ticks if instantaneous:
+                // saturation)
                 JsonArray effects = m.getAsJsonArray("effects");
                 if (effects.size() == 0) {
                     return new Modified(stack, null);
@@ -355,7 +356,9 @@ public final class Trades {
                 Spec.StewEffect s = new Spec.StewEffect();
                 s.id = e.get("id")
                     .getAsString();
-                s.duration = getInt(e.get("duration"), random, 0) * 20;
+                boolean instant = e.has("instant") && e.get("instant")
+                    .getAsBoolean();
+                s.duration = getInt(e.get("duration"), random, 0) * (instant ? 1 : 20);
                 ItemSuspiciousStew.setEffects(stack, Collections.singletonList(s));
                 return new Modified(stack, null);
             }

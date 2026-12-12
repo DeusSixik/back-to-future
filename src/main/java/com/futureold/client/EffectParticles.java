@@ -417,6 +417,12 @@ public final class EffectParticles {
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.phantom.bite", 0.3F,
                     random.nextFloat() * 0.1F + 0.9F, false);
                 return true;
+            case com.futureold.block.BlockEndGateway.SPAWN_EVENT:
+                // END_GATEWAY_SPAWN: an explosion emitter and the gateway's sound
+                world.spawnParticle("hugeexplosion", x + 0.5D, y + 0.5D, z + 0.5D, 0.0D, 0.0D, 0.0D);
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.end_gateway.spawn", 10.0F,
+                    (1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F) * 0.7F, false);
+                return true;
             case com.futureold.entity.DragonFight.GROWL:
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.ender_dragon.growl", 64.0F,
                     0.8F + random.nextFloat() * 0.3F, false);

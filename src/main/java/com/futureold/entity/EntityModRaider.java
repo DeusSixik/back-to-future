@@ -45,8 +45,8 @@ import cpw.mods.fml.common.eventhandler.Event;
  * goals: it picks up the ominous banner of its wave's fallen leader (ObtainRaidLeaderBannerGoal, then leading), walks
  * toward the raid's village recruiting the raiders within 16 (PathfindToRaidGoal), through it from home to home
  * (RaiderMoveThroughVillageGoal: beds, or 1.7.10's village's doors where there are none) and celebrates a lost raid
- * (RaiderCelebration: jumps, its sound). Patrols come from 26.3's PatrolSpawner, natural spawning that another mod does:
- * {@link #spawnPatrolMember} is its spawning of one member.
+ * (RaiderCelebration: jumps, its sound). Patrols come from 26.3's PatrolSpawner
+ * (entity/spawn/CustomSpawners26): {@link #spawnPatrolMember} is its spawning of one member.
  */
 public abstract class EntityModRaider extends EntityModMonster implements Raider {
 
@@ -58,6 +58,12 @@ public abstract class EntityModRaider extends EntityModMonster implements Raider
     }
 
     protected SpawnReason spawnReason = SpawnReason.OTHER;
+
+    /** The reason of the next onSpawnWithEgg (a structure's mob: worldgen/platform/Entities26). */
+    public void setSpawnReason(SpawnReason reason) {
+        this.spawnReason = reason;
+    }
+
     private int[] patrolTarget;
     private boolean patrolLeader;
     private boolean patrolling;

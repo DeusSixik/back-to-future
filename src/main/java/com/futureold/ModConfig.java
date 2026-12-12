@@ -43,7 +43,7 @@ public final class ModConfig {
             "respawnRingPillars",
             "dragon",
             false,
-            "Dragon respawn: rebuild 26.3's ring of ten pillars around 0,0 instead of the pillars already in the End.");
+            "Dragon respawn: rebuild 26.3's ring of ten pillars around 0,0 instead of the pillars already in the End (always the ring in a world \"Default (26.3)\": its End is 26.3's).");
         chunkFade = config.get(
             "client",
             "chunkFadeTime",
@@ -103,7 +103,7 @@ public final class ModConfig {
     }
 
     /**
-     * The 1.7.10 id of a biome of 26.3's overworld (worldgen/platform/LegacyBiome), section biomes26: kept in the
+     * The 1.7.10 id of a biome of 26.3's overworld, Nether or End (worldgen/platform/LegacyBiome), section biomes26: kept in the
      * world's chunks, so not to be changed for a world made.
      */
     public static int biomeId(String name, int fallback) {

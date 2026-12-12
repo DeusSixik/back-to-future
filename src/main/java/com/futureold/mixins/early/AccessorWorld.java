@@ -18,4 +18,8 @@ public interface AccessorWorld {
     /** World.unloadedEntityList: those of chunks unloaded, removed at the next entity update. */
     @Accessor("unloadedEntityList")
     java.util.List<net.minecraft.entity.Entity> futureold$unloadedEntityList();
+
+    /** World.activeChunkSet: the ticking chunks (MixinWorld: 26.3's), where natural spawning spawns (entity/spawn). */
+    @Accessor("activeChunkSet")
+    java.util.Set<net.minecraft.world.ChunkCoordIntPair> futureold$activeChunkSet();
 }

@@ -85,11 +85,41 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     private final Map<Long, java.util.List<com.futureold.worldgen.nbt.CompoundTag>> madeEntities = new ConcurrentHashMap<>();
     /** Per chunk assembled: the mobs to put into the world (1.7.10's tags), until it is in the world. */
     private final Map<Long, java.util.List<net.minecraft.nbt.NBTTagCompound>> entities = new ConcurrentHashMap<>();
+    /**
+     * The chunks made whose natural mobs of generation (NaturalSpawner.spawnMobsForChunkGeneration: 26.3's status
+     * SPAWN) are not spawned yet: spawned once the chunks next to them are in the world (Wake, entity/spawn).
+     */
+    private final java.util.Set<Long> toSpawn = ConcurrentHashMap.newKeySet();
 
     public ChunkProvider26(World world) {
+        this(world, Terrain26.Dimension.OVERWORLD);
+    }
+
+    /**
+     * The generator of a dimension of 26.3 (the Nether and the End of a world "Default (26.3)" too:
+     * mixins/early/MixinWorldProviderGenerator26). Their heights are 1.7.10's there, 0…255 as 26.3's.
+     */
+    public ChunkProvider26(World world, Terrain26.Dimension dimension) {
         this.world = world;
-        this.terrain = new Terrain26(world.getSeed());
+        this.terrain = new Terrain26(world.getSeed(), dimension);
         this.decorations = new Decorations26(terrain);
+    }
+
+    /**
+     * The generator of the Nether or the End of a world "Default (26.3)", or null in another world (its own 1.7.10's).
+     */
+    public static IChunkProvider forDimension(World world) {
+        if (!com.futureold.compat.Height.LOADED || WorldType26.INSTANCE == null
+            || world.getWorldInfo().getTerrainType() != WorldType26.INSTANCE) {
+            return null;
+        }
+        if (world.provider instanceof net.minecraft.world.WorldProviderHell) {
+            return new ChunkProvider26(world, Terrain26.Dimension.NETHER);
+        }
+        if (world.provider instanceof net.minecraft.world.WorldProviderEnd) {
+            return new ChunkProvider26(world, Terrain26.Dimension.END);
+        }
+        return null;
     }
 
     /** The world's chunks after FEATURES (its spawn is found in them, Spawn26). */
@@ -126,6 +156,18 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         } else {
             ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
             columns.put(key(ctx.cx(), ctx.cz()), chunk);
+        }
+        if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
+            // the Nether's and the End's biomes are the same at every height (their sources read no depth): the column's
+            int qy = com.futureold.worldgen.core.QuartPos.fromBlock(chunk.getMinY());
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    ctx.setBiome(x, z, net.minecraft.world.biome.BiomeGenBase.getBiomeGenArray()[Biomes3D.id(chunk.getNoiseBiome(
+                        com.futureold.worldgen.core.QuartPos.fromBlock((ctx.cx() << 4) + x), qy,
+                        com.futureold.worldgen.core.QuartPos.fromBlock((ctx.cz() << 4) + z))) & 255]);
+                }
+            }
+            return;
         }
         // 26.3's biomes by quarts (Biomes3D); a column's is the one at its top block
         byte[] quarts = Biomes3D.quarts(ctx.cx(), ctx.cz(), chunk::getNoiseBiome);
@@ -277,6 +319,13 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                     }
                 }
             }
+            if (!provider.toSpawn.isEmpty()) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        trySpawn(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
+                    }
+                }
+            }
             if (provider.toWake.isEmpty()) {
                 return;
             }
@@ -297,6 +346,24 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
          * the block change sent after it does not relight (the block is the same): dark patches at chunk edges, a hopper
          * dark by a lit bulb.
          */
+        /** The chunk's natural mobs of generation, once the chunks next to it are in the world (their blocks read, none made). */
+        private static void trySpawn(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
+            long k = key(cx, cz);
+            if (!provider.toSpawn.contains(k)) {
+                return;
+            }
+            net.minecraft.world.gen.ChunkProviderServer loaded = world.theChunkProviderServer;
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    if (!loaded.chunkExists(cx + dx, cz + dz)) {
+                        return;
+                    }
+                }
+            }
+            provider.toSpawn.remove(k);
+            com.futureold.entity.spawn.NaturalSpawner26.spawnsForChunkGeneration(world, cx, cz);
+        }
+
         private static void tryLight(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
             long k = key(cx, cz);
             if (!provider.toLight.containsKey(k)) {
@@ -329,7 +396,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
          * What is left to do of a chunk saved (as it unloads, or with the world): the fluids to tick and the blocks to
          * light (section y << 12 | local y << 8 | z << 4 | x), the mobs to put in (their tags).
          */
-        private static final String TO_WAKE = "futureold:ToWake", TO_LIGHT = "futureold:ToLight", ENTITIES = "futureold:Entities26";
+        private static final String TO_WAKE = "futureold:ToWake", TO_LIGHT = "futureold:ToLight", ENTITIES = "futureold:Entities26",
+            TO_SPAWN = "futureold:ToSpawn";
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onDataSave(net.minecraftforge.event.world.ChunkDataEvent.Save event) {
@@ -344,6 +412,9 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             boolean unloaded = !chunk.isChunkLoaded;
             save(level, TO_WAKE, unloaded ? provider.toWake.remove(k) : provider.toWake.get(k));
             save(level, TO_LIGHT, unloaded ? provider.toLight.remove(k) : provider.toLight.get(k));
+            if (unloaded ? provider.toSpawn.remove(k) : provider.toSpawn.contains(k)) {
+                level.setBoolean(TO_SPAWN, true);
+            }
             java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = unloaded ? provider.entities.remove(k) : provider.entities.get(k);
             if (mobs != null) {
                 net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
@@ -391,6 +462,9 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
             load(level, TO_WAKE, provider.toWake, k);
             load(level, TO_LIGHT, provider.toLight, k);
+            if (level.getBoolean(TO_SPAWN)) {
+                provider.toSpawn.add(k);
+            }
             if (level.hasKey(ENTITIES, 9)) {
                 net.minecraft.nbt.NBTTagList list = level.getTagList(ENTITIES, 10);
                 java.util.List<net.minecraft.nbt.NBTTagCompound> mobs = new java.util.ArrayList<>(list.tagCount());
@@ -571,6 +645,11 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     @Override
     public void onChunkAssembled(World world, Chunk chunk) {
         decorations.placed(chunk.xPosition, chunk.zPosition);
+        if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
+            // 0…255 there: ExtendedHeight's light is 1.7.10's, whose Nether lights its lava and glowstone by the
+            // chunk's relight checks (ChunkProviderHell)
+            chunk.resetRelightChecks();
+        }
         long k = key(chunk.xPosition, chunk.zPosition);
         // what is left to do when it is in the world becomes the chunk's now (Wake)
         Map<Integer, int[]> wake = madeWake.remove(k);
@@ -585,6 +664,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         if (mobs != null) {
             entities.put(k, Entities26.toNbt(mobs));
         }
+        toSpawn.add(k);
         Map<Integer, BlockEntities26.Gen> gens = blockEntities.remove(k);
         Map<Integer, int[]> withTiles = tiles.remove(k);
         if (withTiles != null) {
@@ -689,7 +769,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     @Override
     public String makeString() {
-        return "Default (26.3)";
+        return terrain.dimension() == Terrain26.Dimension.OVERWORLD ? "Default (26.3)"
+            : terrain.dimension() == Terrain26.Dimension.NETHER ? "Nether (26.3)" : "End (26.3)";
     }
 
     /**
@@ -701,6 +782,26 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
         List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> override = spawnOverride(type, x, y, z);
         return override != null ? override : ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
+    }
+
+    /**
+     * ChunkGenerator.getMobsAt's structure (entity/spawn/NaturalSpawner26): the spawn override of the category at the
+     * point (26.3's), or null.
+     */
+    public com.futureold.worldgen.world.level.levelgen.structure.StructureSpawnOverride spawnOverride26(
+        com.futureold.worldgen.world.entity.MobCategory category, int x, int y, int z) {
+        return terrain.structures().spawnOverrideAt(category, x, y, z);
+    }
+
+    /** StructureManager.getStructureAt(pos, structure).isValid(): a start of the structure (its id) whose box holds the point. */
+    public boolean inStructure(String structure, int x, int y, int z) {
+        Structures26 structures = terrain.structures();
+        for (com.futureold.worldgen.world.level.levelgen.structure.StructureStart start : structures.startsReaching(x >> 4, z >> 4)) {
+            if (structure.equals(structures.name(start.getStructure())) && start.getBoundingBox().isInside(x, y, z)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** A structure's mobs of the type at the point (a new list), or null where no structure overrides them. */
@@ -745,8 +846,8 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     /**
      * The mob of a structure's spawns (26.3's id): 1.7.10's, else the mod's by its spawn egg (an outpost's pillager:
-     * its own spawn rules and finalizeSpawn, a patrol leader at times, as 26.3's natural spawn). Biomes name only
-     * 1.7.10's (LegacyBiome): the mod's mobs spawn naturally by Reverworld 2, but a structure's are the structure's.
+     * its own spawn rules and finalizeSpawn, a patrol leader at times, as 26.3's natural spawn). (1.7.10's lists of
+     * getPossibleCreatures; 26.3's natural spawning reads 26.3's: entity/spawn/NaturalSpawner26.)
      */
     @SuppressWarnings("unchecked")
     private static Class<? extends net.minecraft.entity.EntityLiving> structureMob(String id) {
@@ -761,27 +862,6 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return c instanceof Class<?> k && net.minecraft.entity.EntityLiving.class.isAssignableFrom(k)
             ? (Class<? extends net.minecraft.entity.EntityLiving>) k
             : null;
-    }
-
-    /**
-     * Natural spawning in a structure's spawn override: what other mods add for the point (Forge's PotentialSpawns, after
-     * {@link #getPossibleCreatures}) goes too, as nothing but the structure's own spawns there in 26.3.
-     */
-    public static final class Spawns {
-
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOWEST)
-        public void onPotentialSpawns(net.minecraftforge.event.world.WorldEvent.PotentialSpawns event) {
-            World world = event.world;
-            if (world.isRemote || !(world instanceof net.minecraft.world.WorldServer server)
-                || !(server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 provider)) {
-                return;
-            }
-            List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> override = provider.spawnOverride(event.type, event.x, event.y, event.z);
-            if (override != null) {
-                event.list.clear();
-                event.list.addAll(override);
-            }
-        }
     }
 
     /** The eye of ender's stronghold (World.findClosestStructure "Stronghold"): 26.3's, Locate26.eyeOfEnder. */

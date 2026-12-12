@@ -113,17 +113,24 @@ public class TradingHandler extends TemplateRecipeHandler {
                             effect.id = e.getAsJsonObject()
                                 .get("id")
                                 .getAsString();
+                            boolean instant = e.getAsJsonObject()
+                                .has("instant")
+                                && e.getAsJsonObject()
+                                    .get("instant")
+                                    .getAsBoolean();
                             effect.duration = Trades.getInt(e.getAsJsonObject()
-                                .get("duration"), new java.util.Random(0), 0) * 20;
+                                .get("duration"), new java.util.Random(0), 0) * (instant ? 1 : 20);
                             ItemSuspiciousStew.setEffects(s, Collections.singletonList(effect));
                             out.add(s);
                         }
                         break;
                     case "set_random_potion":
-                        for (JsonElement d : m.getAsJsonArray("damages")) {
-                            ItemStack s = base.copy();
-                            s.setItemDamage(d.getAsInt());
-                            out.add(s);
+                        // the potions by name (item/ModPotions: 1.7.10's damage, or the mod's)
+                        for (JsonElement d : m.getAsJsonArray("potions")) {
+                            ItemStack s = com.futureold.item.ModPotions.withPotion(base.copy(), d.getAsString());
+                            if (s != null) {
+                                out.add(s);
+                            }
                         }
                         break;
                     default:

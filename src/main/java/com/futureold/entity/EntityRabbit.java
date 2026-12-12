@@ -125,23 +125,9 @@ public class EntityRabbit extends EntityModAnimal {
         this.ai.goalSelector.addGoal(11, new Goals.LookAtPlayer(this.ai, 10.0F));
     }
 
-    /** Registers the rabbit (its spawns are added in post-init: other mods' biomes are in by then). */
+    /** Registers the rabbit. */
     public static void register(Object mod) {
         EntityRegistry.registerModEntity(EntityRabbit.class, "rabbit", 7, mod, 128, 3, true);
-    }
-
-    /** The biome spawns of 26.3's natural_mob_spawns: 1.7.10's biomes of those spawning rabbits, as creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (vanilla(biome)) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityRabbit.class, s[0], s[1], s[2], EnumCreatureType.creature, biome);
-            }
-        }
     }
 
     /**
@@ -215,7 +201,6 @@ public class EntityRabbit extends EntityModAnimal {
         public List<String> spawnable_on = Collections.emptyList();
         public List<String> supports_crops = Collections.emptyList();
         /** 1.7.10's biome id -> [weight, min, max] of its rabbits; the biomes of white and of gold rabbits. */
-        public Map<String, int[]> spawns = Collections.emptyMap();
         public List<Integer> white = Collections.emptyList();
         public List<Integer> gold = Collections.emptyList();
     }

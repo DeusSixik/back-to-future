@@ -20,6 +20,10 @@ public final class Util {
 
     private Util() {}
 
+    public static int growByHalf(final int currentSize, final int minimalNewSize) {
+        return (int) Math.max(Math.min((long) currentSize + (currentSize >> 1), 2147483639L), minimalNewSize);
+    }
+
     /** 26.3's time source of Stopwatches (nanoseconds). */
     public static final com.google.common.base.Ticker TICKER = new com.google.common.base.Ticker() {
 

@@ -26,8 +26,8 @@ import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 
 /**
- * The client's renderers of the blocks 1.7.10 cannot draw: buds that grow out of any face, flat veins on a face (from
- * Reverworld 2), and chains.
+ * The client's renderers of the blocks 1.7.10 cannot draw: buds that grow out of any face, flat veins on a face, and
+ * chains.
  */
 public final class BlockRenderers {
 

@@ -59,8 +59,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * ticks back. Variants: lucy, wild, gold, cyan (spawning), blue (one baby in 1200). A water bucket takes it up (its
  * variant, age, age lock and hunting cooldown kept); let out of a bucket or named it stays.
  * <p>
- * Spawning: 26.3's lush caves only (in water over clay, groups of 4 to 6, a group's third and later ones babies), and
- * 1.7.10 has no such biome, so no natural spawns are added (docs/reverworld-integration.md). The wiki speaks of clay
+ * Spawning: 26.3's lush caves only (in water over clay, groups of 4 to 6, a group's third and later ones babies;
+ * natural spawning: entity/spawn; lush caves are only in the world "Default (26.3)"). The wiki speaks of clay
  * less than five blocks below; 26.3's checkAxolotlSpawnRules wants it just under the spawning place.
  * <p>
  * 1.7.10's ways: the killer of its target is the target's last damage source's (a mob of the mod's) or the target's
@@ -132,7 +132,7 @@ public class EntityAxolotl extends EntityModAnimal implements BrainMob, BucketMo
         addActivities();
     }
 
-    /** Registers the axolotl (no natural spawns: see the class's note). */
+    /** Registers the axolotl. */
     public static void register(Object mod) {
         EntityRegistry.registerModEntity(EntityAxolotl.class, "axolotl", 38, mod, 160, 3, true);
     }

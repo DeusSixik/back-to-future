@@ -112,7 +112,9 @@ public class Registry<T> implements HolderGetter<T>, Iterable<T> {
         if (ref == null && loader != null && (exists == null || exists.test(id))) {
             ref = byId.computeIfAbsent(id, i -> new Holder.Reference<>(this, ResourceKey.create(key, i), () -> {
                 T v = loader.apply(i);
-                idOfValue.put(v, i);
+                // a default for an id not in the port (air for a block) keeps its own id: overwritten, air would be
+                // named and tagged as the missing block (piston_head)
+                idOfValue.putIfAbsent(v, i);
                 return v;
             }));
         }

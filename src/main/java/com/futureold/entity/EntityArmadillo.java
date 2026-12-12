@@ -71,8 +71,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * The wiki has the land sound at 0.8 to 1.2 and poison unrolling it: 26.3's code plays the land sound at 1 (playSound
  * of its event alone) and its magic damage is not of panic_environmental_causes. 1.7.10's ways: no world border nor
  * NoAI; the state goes as a byte of the DataWatcher (its change, not onSyncedDataUpdated, starts the client's count);
- * the baby (0.39 high) sees water by 26.3's test ({@link Goals#touchesWater}), 1.7.10's leaving it out. Natural spawns
- * are another mod's (docs/reverworld-integration.md).
+ * the baby (0.39 high) sees water by 26.3's test ({@link Goals#touchesWater}), 1.7.10's leaving it out. Natural spawns:
+ * entity/spawn.
  */
 public class EntityArmadillo extends EntityModAnimal implements BrainMob {
 

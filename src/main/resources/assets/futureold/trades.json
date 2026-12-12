@@ -2001,27 +2001,33 @@
        "effects": [
         {
          "id": "night_vision",
-         "duration": 5
+         "duration": 5,
+         "instant": false
         },
         {
          "id": "jump_boost",
-         "duration": 8
+         "duration": 8,
+         "instant": false
         },
         {
          "id": "weakness",
-         "duration": 7
+         "duration": 7,
+         "instant": false
         },
         {
          "id": "blindness",
-         "duration": 6
+         "duration": 6,
+         "instant": false
         },
         {
          "id": "poison",
-         "duration": 14
+         "duration": 14,
+         "instant": false
         },
         {
          "id": "saturation",
-         "duration": 7
+         "duration": 7,
+         "instant": true
         }
        ]
       }

@@ -74,7 +74,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * are counted as opened by it (their lids, sounds and its waiting): 26.3's ContainerUser, here an open and a close of
  * the chest's inventory - vanilla's chest recounting its players every 10 s keeps it ({@link #openersOf},
  * MixinTileEntityChest). The wax and scrape particles are level events 3003 to 3005 ({@code EffectParticles}). It counts in no category's limit (MobCategory.MISC). Natural spawns: none in 26.3 (oxidized statues in camps
- * are another mod's, docs/reverworld-integration.md).
+ * are world generation's).
  */
 public class EntityCopperGolem extends EntityGolem implements AiMob, BrainMob, Preview {
 

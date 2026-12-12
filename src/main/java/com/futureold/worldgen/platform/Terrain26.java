@@ -55,8 +55,10 @@ import com.google.gson.JsonElement;
  * The overworld of 26.3 for a seed, as its chunk statuses BIOMES, NOISE, SURFACE and CARVERS: {@code ChunkGenerator.doCreateBiomes},
  * {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code doFill}, {@code buildSurface}, {@code generateCarvers} and {@code applyCarvingMask}, copied as
  * they are over the ported classes, until the ChunkGenerator stage ports those classes whole. A pure function of the
- * seed and the chunk, safe in any thread. The biome source is the one of 26.3's world preset "normal" for the
- * overworld; a biome of a neighbouring chunk (26.3's region keeps its chunks' biomes) is the same resolver's.
+ * seed and the chunk, safe in any thread. A dimension of 26.3's world preset "normal" ({@link Dimension}: the
+ * overworld, the Nether, the End): its generator's settings and biome source, its dimension type's height (the
+ * chunk's; the noise's is the settings'); a biome of a neighbouring chunk (26.3's region keeps its chunks' biomes) is
+ * the same resolver's.
  */
 public final class Terrain26 implements ChunkGenerator {
 
@@ -67,7 +69,23 @@ public final class Terrain26 implements ChunkGenerator {
 
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
+    /** A dimension of world_preset/normal.json (its generator, its dimension type). */
+    public enum Dimension {
+        OVERWORLD("minecraft:overworld"),
+        NETHER("minecraft:the_nether"),
+        END("minecraft:the_end");
+
+        public final String id;
+
+        Dimension(String id) {
+            this.id = id;
+        }
+    }
+
     private final long seed;
+    private final Dimension dimension;
+    /** The dimension type's min_y and height: a chunk's (26.3's proto chunk is the level's height). */
+    private final int levelMinY, levelHeight;
     private final NoiseGeneratorSettings settings;
     private final RandomState randomState;
     private final BiomeSource biomeSource;
@@ -82,10 +100,24 @@ public final class Terrain26 implements ChunkGenerator {
     private final java.util.concurrent.ConcurrentHashMap<Long, Holder<Biome>[]> chunkBiomes = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Terrain26(long seed) {
+        this(seed, Dimension.OVERWORLD);
+    }
+
+    public Terrain26(long seed, Dimension dimension) {
         this.seed = seed;
-        this.settings = WorldgenRegistries.registry(Registries.NOISE_SETTINGS).getValueOrThrow(NoiseGeneratorSettings.OVERWORLD);
+        this.dimension = dimension;
+        com.google.gson.JsonObject level = presetDimension(dimension);
+        com.google.gson.JsonObject generator = level.getAsJsonObject("generator");
+        com.google.gson.JsonObject type = DataPack.read("minecraft", "dimension_type/"
+            + com.futureold.worldgen.resources.Identifier.parse(level.get("type").getAsString()).getPath() + ".json").getAsJsonObject();
+        this.levelMinY = type.get("min_y").getAsInt();
+        this.levelHeight = type.get("height").getAsInt();
+        this.settings = WorldgenRegistries.registry(Registries.NOISE_SETTINGS).getValueOrThrow(
+            com.futureold.worldgen.resources.ResourceKey.create(Registries.NOISE_SETTINGS,
+                com.futureold.worldgen.resources.Identifier.parse(generator.get("settings").getAsString())));
         this.randomState = RandomState.create(WorldgenRegistries.registry(Registries.NOISE), seed, settings);
-        this.biomeSource = overworldBiomeSource();
+        this.biomeSource = BiomeSource.CODEC.decodeJson(generator.get("biome_source"))
+            .getOrThrow(m -> new IllegalStateException("Bad biome source: " + m));
         this.globalFluidPicker = createFluidPicker(settings);
         this.uncachedBiomeResolver = biomeSource.createUncachedResolver(randomState);
         this.possibleBiomes = biomeSource.possibleBiomes();
@@ -100,12 +132,24 @@ public final class Terrain26 implements ChunkGenerator {
         return structures;
     }
 
-    /** world_preset/normal.json: dimensions."minecraft:overworld".generator.biome_source. */
-    private static BiomeSource overworldBiomeSource() {
+    /** world_preset/normal.json: dimensions.<the dimension> (its type and generator: settings, biome_source). */
+    private static com.google.gson.JsonObject presetDimension(Dimension dimension) {
         JsonElement preset = DataPack.read("minecraft", "worldgen/world_preset/normal.json");
-        JsonElement source = preset.getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject("minecraft:overworld")
-            .getAsJsonObject("generator").get("biome_source");
-        return BiomeSource.CODEC.decodeJson(source).getOrThrow(m -> new IllegalStateException("Bad biome source: " + m));
+        return preset.getAsJsonObject().getAsJsonObject("dimensions").getAsJsonObject(dimension.id);
+    }
+
+    public Dimension dimension() {
+        return dimension;
+    }
+
+    /** The dimension type's min_y: a chunk's bottom. */
+    public int levelMinY() {
+        return levelMinY;
+    }
+
+    /** The dimension type's height: a chunk's. */
+    public int levelHeight() {
+        return levelHeight;
     }
 
     public NoiseGeneratorSettings settings() {
@@ -173,7 +217,7 @@ public final class Terrain26 implements ChunkGenerator {
     /** The chunk as 26.3 has it after SURFACE (then CARVERS). */
     public ChunkAccess buildTerrain(int chunkX, int chunkZ) {
         NoiseSettings noise = settings.noiseSettings();
-        ChunkAccess chunk = new ChunkAccess(new ChunkPos(chunkX, chunkZ), noise.minY(), noise.height());
+        ChunkAccess chunk = new ChunkAccess(new ChunkPos(chunkX, chunkZ), levelMinY, levelHeight);
         chunk.setBiomes(biomesOf(chunkX, chunkZ));
         ChunkPos pos = chunk.getPos();
         DensityVolume volume = new DensityVolume(16, noise.height(), 16, pos.getMinBlockX(), noise.minY(), pos.getMinBlockZ());
@@ -315,8 +359,7 @@ public final class Terrain26 implements ChunkGenerator {
         long key = (long) chunkX << 32 | chunkZ & 0xFFFFFFFFL;
         Holder<Biome>[] b = chunkBiomes.get(key);
         if (b == null) {
-            NoiseSettings noise = settings.noiseSettings();
-            ChunkAccess c = new ChunkAccess(new ChunkPos(chunkX, chunkZ), noise.minY(), noise.height());
+            ChunkAccess c = new ChunkAccess(new ChunkPos(chunkX, chunkZ), levelMinY, levelHeight);
             doCreateBiomes(c);
             b = c.biomes();
             if (chunkBiomes.size() > 16384) {

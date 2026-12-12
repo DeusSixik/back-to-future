@@ -57,8 +57,12 @@ public final class Structures26 implements StructureManager.References {
 
     /** 26.3's structure sets whose structures are ported (worldgen/structure_set/*), in the order of its registry (by id). */
     public static final List<String> PORTED_SETS = List.of("minecraft:abandoned_camp", "minecraft:ancient_cities",
-        "minecraft:mineshafts", "minecraft:pillager_outposts", "minecraft:ruined_portals", "minecraft:strongholds",
-        "minecraft:trail_ruins", "minecraft:trial_chambers", "minecraft:villages");
+        "minecraft:buried_treasures", "minecraft:desert_pyramids", "minecraft:end_cities", "minecraft:igloos",
+        "minecraft:jungle_temples", "minecraft:mineshafts", "minecraft:nether_complexes", "minecraft:nether_fossils",
+        "minecraft:ocean_monuments", "minecraft:ocean_ruins", "minecraft:pillager_outposts",
+        "minecraft:ruined_portals", "minecraft:shipwrecks", "minecraft:strongholds", "minecraft:swamp_huts",
+        "minecraft:trail_ruins", "minecraft:trial_chambers", "minecraft:villages",
+        "minecraft:woodland_mansions");
     /** The structures of those sets (to the mod's advancements: advancement/Structures). */
     public static final List<String> PORTED_STRUCTURES = List.of("minecraft:village_plains", "minecraft:village_desert",
         "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:stronghold",
@@ -73,7 +77,11 @@ public final class Structures26 implements StructureManager.References {
         "minecraft:abandoned_camp_savanna", "minecraft:abandoned_camp_snowy_taiga",
         "minecraft:abandoned_camp_sparse_jungle", "minecraft:abandoned_camp_swamp", "minecraft:abandoned_camp_taiga",
         "minecraft:abandoned_camp_windswept_forest", "minecraft:abandoned_camp_wooded_badlands",
-        "minecraft:ancient_city", "minecraft:mineshaft", "minecraft:mineshaft_mesa");
+        "minecraft:ancient_city", "minecraft:mineshaft", "minecraft:mineshaft_mesa", "minecraft:desert_pyramid",
+        "minecraft:jungle_pyramid", "minecraft:swamp_hut", "minecraft:igloo",
+        "minecraft:monument", "minecraft:ocean_ruin_cold", "minecraft:ocean_ruin_warm", "minecraft:shipwreck",
+        "minecraft:shipwreck_beached", "minecraft:buried_treasure", "minecraft:mansion", "minecraft:fortress",
+        "minecraft:bastion_remnant", "minecraft:nether_fossil", "minecraft:end_city");
 
     /** STRUCTURE_REFERENCES: the chunks around whose starts are looked at (26.3's range). */
     private static final int REFERENCE_RANGE = 8;
@@ -98,19 +106,23 @@ public final class Structures26 implements StructureManager.References {
 
     public Structures26(Terrain26 generator) {
         this.generator = generator;
+        // the level's height, as 26.3's structure context has its chunk's (the Nether's 0…255 over its noise's 0…127)
         this.height = new LevelHeightAccessor() {
 
             @Override
             public int getHeight() {
-                return generator.getGenDepth();
+                return generator.levelHeight();
             }
 
             @Override
             public int getMinY() {
-                return generator.getMinY();
+                return generator.levelMinY();
             }
         };
         List<Holder<StructureSet>> sets = new ArrayList<>();
+        // every dimension's generator has every set, as 26.3's: createForNormal keeps those with a structure whose
+        // biomes its biome source has (the Nether's ruined portal and complexes, the End's cities), and a start is
+        // tried in its biome only
         for (String id : PORTED_SETS) {
             sets.add(WorldgenRegistries.registry(Registries.STRUCTURE_SET).get(Identifier.parse(id))
                 .orElseThrow(() -> new IllegalStateException("No structure set " + id)));
@@ -200,7 +212,13 @@ public final class Structures26 implements StructureManager.References {
         if (found == null) {
             found = createStructures(new ChunkPos(chunkX, chunkZ));
             if (starts.size() > MAX_CACHED) {
-                starts.clear();
+                // the chunks without a start go; a start stays: its pieces keep what placing them learnt, as 26.3
+                // keeps them saved in the chunk (a scattered piece's ground height, HPos; which chests are placed), and
+                // made again, a pyramid half placed would find another height
+                starts.values().removeIf(List::isEmpty);
+                if (starts.size() > MAX_CACHED) {
+                    starts.clear();
+                }
             }
             starts.put(key, found);
         }

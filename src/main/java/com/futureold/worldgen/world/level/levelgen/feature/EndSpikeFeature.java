@@ -18,7 +18,15 @@ import com.futureold.worldgen.core.SectionPos;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.world.entity.EntitySpawnReason;
+import com.futureold.worldgen.world.entity.EntityTypes;
+import com.futureold.worldgen.world.entity.boss.enderdragon.EndCrystal;
+import com.futureold.worldgen.world.level.ServerLevelAccessor;
 import com.futureold.worldgen.world.level.WorldGenLevel;
+import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.block.FireBlock;
+import com.futureold.worldgen.world.level.block.IronBarsBlock;
+import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.dimension.DimensionType;
 import com.futureold.worldgen.world.phys.AABB;
@@ -58,10 +66,65 @@ public record EndSpikeFeature(List<EndSpikeFeature.EndSpike> spikes, boolean cry
 
       for (EndSpikeFeature.EndSpike spike : spikes) {
          if (spike.isCenterWithinChunk(origin)) {
+            this.placeSpike(level, random, spike);
          }
       }
 
       return true;
+   }
+
+   private void placeSpike(final ServerLevelAccessor level, final RandomSource random, final EndSpikeFeature.EndSpike spike) {
+      int radius = spike.getRadius();
+
+      for (BlockPos pos : BlockPos.betweenClosed(
+         new BlockPos(spike.getCenterX() - radius, level.getMinY(), spike.getCenterZ() - radius),
+         new BlockPos(spike.getCenterX() + radius, spike.getHeight() + 10, spike.getCenterZ() + radius)
+      )) {
+         if (pos.distToLowCornerSqr(spike.getCenterX(), pos.getY(), spike.getCenterZ()) <= radius * radius + 1 && pos.getY() < spike.getHeight()) {
+            this.setBlock(level, pos, Blocks.OBSIDIAN.defaultBlockState());
+         } else if (pos.getY() > 65) {
+            this.setBlock(level, pos, Blocks.AIR.defaultBlockState());
+         }
+      }
+
+      if (spike.isGuarded()) {
+         int start = -2;
+         int end = 2;
+         int yEnd = 3;
+         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+         for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+               for (int dy = 0; dy <= 3; dy++) {
+                  boolean isXSide = Mth.abs(dx) == 2;
+                  boolean isZSide = Mth.abs(dz) == 2;
+                  boolean top = dy == 3;
+                  if (isXSide || isZSide || top) {
+                     boolean xEdge = dx == -2 || dx == 2 || top;
+                     boolean zEdge = dz == -2 || dz == 2 || top;
+                     BlockState state = Blocks.IRON_BARS
+                        .defaultBlockState()
+                        .setValue(IronBarsBlock.NORTH, xEdge && dz != -2)
+                        .setValue(IronBarsBlock.SOUTH, xEdge && dz != 2)
+                        .setValue(IronBarsBlock.WEST, zEdge && dx != -2)
+                        .setValue(IronBarsBlock.EAST, zEdge && dx != 2);
+                     this.setBlock(level, pos.set(spike.getCenterX() + dx, spike.getHeight() + dy, spike.getCenterZ() + dz), state);
+                  }
+               }
+            }
+         }
+      }
+
+      EndCrystal endCrystal = EntityTypes.END_CRYSTAL.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+      if (endCrystal != null) {
+         endCrystal.setBeamTarget(this.crystalBeamTarget.orElse(null));
+         endCrystal.setPermanentlyInvulnerable(this.crystalInvulnerable);
+         endCrystal.snapTo(spike.getCenterX() + 0.5, spike.getHeight() + 1, spike.getCenterZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+         level.addFreshEntity(endCrystal);
+         BlockPos crystalPos = endCrystal.blockPosition();
+         this.setBlock(level, crystalPos.below(), Blocks.BEDROCK.defaultBlockState());
+         this.setBlock(level, crystalPos, FireBlock.getState(level, crystalPos));
+      }
    }
 
    public static class EndSpike {

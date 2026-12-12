@@ -17,7 +17,9 @@ import com.futureold.worldgen.platform.LegacyBiome;
  * camera blended as its EnvironmentAttributeProbe does (GaussianSampler: 6×6×6 quarts, kernel 1 4 6 4 1, by the
  * camera's place in its quart), each its own fog_color (26.3's biomes, LegacyBiome) or the overworld's. It is the
  * base 1.7.10's WorldProvider.getFogColor darkens by the time of day (World.getFogColor,
- * mixins/early/client/MixinWorldBiomeFog); the sky's color, sunrise and weather are mixed in after, as before.
+ * mixins/early/client/MixinWorldBiomeFog); the sky's color, sunrise and weather are mixed in after, as before. The
+ * Nether of such a world (26.3's biomes, ChunkProvider26) blends its biomes' fog_color the same way, with no time of day
+ * (26.3's Nether has none); its End's fog is 1.7.10's, which is 26.3's #181318.
  */
 public final class BiomeFog {
 
@@ -28,8 +30,16 @@ public final class BiomeFog {
 
     /** The fog's color now (World.getFogColor), or null for 1.7.10's. */
     public static Vec3 fogColor(World world, float partial) {
-        if (!Height.LOADED || !Biomes3D.is26(world)) {
+        if (!Height.LOADED) {
             return null;
+        }
+        boolean nether = false;
+        if (!Biomes3D.is26(world)) {
+            nether = world != null && world.provider instanceof net.minecraft.world.WorldProviderHell
+                && com.futureold.worldgen.platform.WorldType26.NAME.equals(world.getWorldInfo().getTerrainType().getWorldTypeName());
+            if (!nether) {
+                return null;
+            }
         }
         EntityLivingBase camera = Minecraft.getMinecraft().renderViewEntity;
         if (camera == null) {
@@ -50,7 +60,8 @@ public final class BiomeFog {
                         continue;
                     }
                     BiomeGenBase biome = Height.biome(world, (ix - 2 + x) << 2, (iy - 2 + y) << 2, (iz - 2 + z) << 2);
-                    int c = biome instanceof LegacyBiome ? ((LegacyBiome) biome).fog : LegacyBiome.defaultFog;
+                    // a column not known yet: 1.7.10's Nether fog (26.3's nether_wastes) or the overworld's
+                    int c = biome instanceof LegacyBiome ? ((LegacyBiome) biome).fog : nether ? 0x330808 : LegacyBiome.defaultFog;
                     r += w * (c >> 16 & 255);
                     g += w * (c >> 8 & 255);
                     b += w * (c & 255);
@@ -60,6 +71,10 @@ public final class BiomeFog {
         }
         if (total <= 0.0) {
             return null;
+        }
+        if (nether) {
+            double n = 255.0 * total;
+            return Vec3.createVectorHelper(r / n, g / n, b / n);
         }
         // WorldProvider.getFogColor's time of day on this color in place of its C0D8FF
         float day = MathHelper.clamp_float(

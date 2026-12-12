@@ -17,8 +17,8 @@ import com.futureold.mixins.early.AccessorChunkProviderGenerate;
 /**
  * 26.3's structures at a place (LocationPredicate's structures: inside a piece of the structure, as
  * StructureManager.getStructureWithPieceAt): 1.7.10's own that the mod finds (the nether fortress, the stronghold, by
- * their generators' pieces); another mod's generator tells of its own with {@link #register} (Reverworld 2:
- * docs/reverworld-integration.md).
+ * their generators' pieces); another mod's generator tells of its own with {@link #register}; the world
+ * type "Default (26.3)" of its ported ones (worldgen/platform/Locate26.registerStructures).
  */
 public final class Structures {
 

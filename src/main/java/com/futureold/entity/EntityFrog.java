@@ -121,23 +121,9 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         addActivities();
     }
 
-    /** Registers the frog (its spawns are added in post-init, with other mods' biomes in). */
+    /** Registers the frog. */
     public static void register(Object mod) {
         EntityRegistry.registerModEntity(EntityFrog.class, "frog", 8, mod, 160, 3, true);
-    }
-
-    /** The biome spawns of 26.3's natural_mob_spawns: 1.7.10's biomes of those spawning frogs, as creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (vanilla(biome)) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityFrog.class, s[0], s[1], s[2], EnumCreatureType.creature, biome);
-            }
-        }
     }
 
     private static boolean vanilla(BiomeGenBase biome) {
@@ -202,7 +188,6 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         public List<String> spawnable_on = Collections.emptyList();
         public List<String> prefer_jump_to = Collections.emptyList();
         /** 1.7.10's biome id -> [weight, min, max] of its frogs; the biomes of warm and of cold frogs. */
-        public Map<String, int[]> spawns = Collections.emptyMap();
         public List<Integer> warm = Collections.emptyList();
         public List<Integer> cold = Collections.emptyList();
         /** The froglight a magma cube eaten by a frog of each variant drops (references, in VARIANTS' order). */

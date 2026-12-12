@@ -73,8 +73,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * colors, potions), so the same item means that. Its vibration listener and the jukebox's are a set of the allays of
  * each world, told by the note block (Vibrations.onNote) and the jukebox (block/Jukebox). The advancements of a
  * delivery have no place here. It counts in the creatures' limit (MobCategory.CREATURE). Natural spawns: none in the
- * mod (26.3's pillager outposts and woodland mansions put them in cages: another mod's,
- * docs/reverworld-integration.md).
+ * mod (26.3's pillager outposts and woodland mansions put them in cages: the outposts of the
+ * world "Default (26.3)", worldgen/platform/Entities26).
  */
 public class EntityAllay extends EntityCreature implements AiMob, BrainMob, Sensor.ItemWanter {
 

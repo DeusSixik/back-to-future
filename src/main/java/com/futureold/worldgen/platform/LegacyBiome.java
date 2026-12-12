@@ -42,7 +42,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /**
- * A biome of 26.3's overworld as a 1.7.10 biome (26.3's biome → 1.7.10's, as {@link LegacyStates} for blocks): the
+ * A biome of 26.3's overworld, Nether or End as a 1.7.10 biome (26.3's biome → 1.7.10's, as {@link LegacyStates} for blocks): the
  * columns of a world "Default (26.3)" are these ({@link ChunkProvider26}), and so is a point in it
  * ({@link Biomes3D}). Read from 26.3's data (worldgen/biome/*.json and the overworld's dimension_type, both sides, no
  * registries): its climate — temperature with 26.3's height and FROZEN adjustment
@@ -50,16 +50,21 @@ import com.google.gson.JsonObject;
  * client's BiomeColors give them: grass (the colormap at the base temperature, or the biome's color, then its
  * modifier: dark forest, swamp), foliage and dry foliage, water and its fog (block/WaterLook), the sky (the biome's
  * sky_color for 1.7.10's sky, blended by Forge and ExtendedHeight) and the fog ({@code fog_color}: client/BiomeFog).
- * Mobs: 26.3's natural_mob_spawns of the mobs 1.7.10 has (the mod's own are another mod's to spawn).
+ * Mobs: 26.3's natural_mob_spawns of the mobs 1.7.10 has, for other mods (the natural spawning, entity/spawn, reads
+ * 26.3's own lists of all the mobs). The Nether's and
+ * the End's biomes (tags is_nether, is_end) are their dimensions' in the same world (ChunkProvider26 of the dimension),
+ * their columns' biomes: 26.3's sources there read no depth.
  * <p>
  * Ids: config/futureold.cfg, section {@code biomes26}, by default from {@link #FIRST_ID} (free in vanilla and the
- * mods next to it: HBM 80…126, Reverworld 2 168…173); an id another biome has stops the game with what to change.
+ * mods next to it: HBM 80…126); an id another biome has stops the game with what to change.
  */
 public final class LegacyBiome extends BiomeGenBase {
 
     public static final int FIRST_ID = 174;
     /** 26.3's sea level of the overworld (noise_settings overworld): the snow line is 17 above it. */
     private static final int SEA_LEVEL = 63;
+    /** The sea level of the biome's dimension (its noise settings'): Biome.getHeightAdjustedTemperature's. */
+    private final int seaLevel;
     /** 26.3's EnvironmentAttributes defaults and the overworld's dimension_type attributes. */
     public static int defaultSky = 0x78A7FF, defaultFog = 0xC0D8FF;
     private static final int DEFAULT_WATER_FOG = 0x050533;
@@ -85,10 +90,17 @@ public final class LegacyBiome extends BiomeGenBase {
     public final int sky;
     public final int fog;
     private final float spawningChance;
+    /**
+     * 26.3's visual/ambient_particles: the particle types (ash, white_ash, crimson_spore, warped_spore) and their
+     * chances, in turn (client/AmbientParticles).
+     */
+    public final String[] ambientParticles;
+    public final float[] ambientChances;
 
-    private LegacyBiome(int id, String name, JsonObject json) {
+    private LegacyBiome(int id, String name, JsonObject json, int seaLevel) {
         super(id);
         this.name26 = name;
+        this.seaLevel = seaLevel;
         setBiomeName(title(name));
         this.temperature26 = json.get("temperature")
             .getAsFloat();
@@ -112,6 +124,18 @@ public final class LegacyBiome extends BiomeGenBase {
         this.waterFog = color(attributes.get("minecraft:visual/water_fog_color"), DEFAULT_WATER_FOG);
         this.waterFogEnd = number(attributes.get("minecraft:visual/water_fog_end_distance"), DEFAULT_WATER_FOG_END);
         this.spawningChance = number(attributes.get("minecraft:gameplay/creature_world_gen_spawn_probability"), 0.1F);
+        JsonElement particles = attributes.get("minecraft:visual/ambient_particles");
+        if (particles != null && particles.isJsonObject() && particles.getAsJsonObject().has("argument")) {
+            particles = particles.getAsJsonObject().get("argument");
+        }
+        JsonArray list = particles != null && particles.isJsonArray() ? particles.getAsJsonArray() : new JsonArray();
+        this.ambientParticles = new String[list.size()];
+        this.ambientChances = new float[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            JsonObject p = list.get(i).getAsJsonObject();
+            this.ambientParticles[i] = strip(p.getAsJsonObject("particle").get("type").getAsString());
+            this.ambientChances[i] = p.get("probability").getAsFloat();
+        }
         // 1.7.10's climate: what its code (rain, snow, ice, the temperature categories) reads
         this.temperature = this.temperature26;
         this.rainfall = this.downfall26;
@@ -124,7 +148,10 @@ public final class LegacyBiome extends BiomeGenBase {
 
     // ------------------------------------------------------------------ the biomes
 
-    /** Pre-init (both sides), with ExtendedHeight: every biome of 26.3's tag is_overworld. */
+    /**
+     * Pre-init (both sides), with ExtendedHeight: every biome of 26.3's tag is_overworld, then of is_nether and is_end
+     * (after them: the overworld's ids stay those they had before).
+     */
     public static void register() {
         JsonElement dimension = DataPack.read("minecraft", "dimension_type/overworld.json");
         if (dimension != null) {
@@ -133,14 +160,33 @@ public final class LegacyBiome extends BiomeGenBase {
             defaultSky = color(a.get("minecraft:visual/sky_color"), defaultSky);
             defaultFog = color(a.get("minecraft:visual/fog_color"), defaultFog);
         }
+        int next = FIRST_ID;
+        next = register("is_overworld", SEA_LEVEL, next);
+        next = register("is_nether", seaLevel("nether"), next);
+        register("is_end", seaLevel("end"), next);
+        ModConfig.saveIfChanged();
+        FutureOld.LOGGER.info("26.3's biomes: {} (ids {})", ALL.size(), FIRST_ID + "…");
+    }
+
+    /** The sea level of 26.3's noise settings (nether 32, end 0). */
+    private static int seaLevel(String settings) {
+        return DataPack.read("minecraft", "worldgen/noise_settings/" + settings + ".json")
+            .getAsJsonObject()
+            .get("sea_level")
+            .getAsInt();
+    }
+
+    /** The biomes of a tag of 26.3, by name, their ids from {@code next} by default; the next id after them. */
+    private static int register(String tag, int seaLevel, int next) {
         List<String> names = new ArrayList<>();
-        for (JsonElement e : DataPack.read("minecraft", "tags/worldgen/biome/is_overworld.json")
+        for (JsonElement e : DataPack.read("minecraft", "tags/worldgen/biome/" + tag + ".json")
             .getAsJsonObject()
             .getAsJsonArray("values")) {
-            names.add(strip(e.getAsString()));
+            if (e.isJsonPrimitive() && !BY_NAME.containsKey(strip(e.getAsString()))) {
+                names.add(strip(e.getAsString()));
+            }
         }
         Collections.sort(names);
-        int next = FIRST_ID;
         for (String name : names) {
             int id = ModConfig.biomeId(name, next++);
             BiomeGenBase taken = id >= 0 && id < 256 ? BiomeGenBase.getBiomeGenArray()[id] : null;
@@ -155,13 +201,12 @@ public final class LegacyBiome extends BiomeGenBase {
                         name));
             }
             JsonElement json = DataPack.read("minecraft", "worldgen/biome/" + name + ".json");
-            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject());
+            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject(), seaLevel);
             ALL.add(b);
             BY_NAME.put(name, b);
             b.types();
         }
-        ModConfig.saveIfChanged();
-        FutureOld.LOGGER.info("26.3's overworld biomes: {} (ids {})", ALL.size(), FIRST_ID + "…");
+        return next;
     }
 
     public static List<LegacyBiome> all() {
@@ -192,10 +237,10 @@ public final class LegacyBiome extends BiomeGenBase {
 
     // ------------------------------------------------------------------ climate (26.3's Biome)
 
-    /** 26.3's Biome.getHeightAdjustedTemperature at a block (sea level 63): the FROZEN modifier, then the height. */
+    /** 26.3's Biome.getHeightAdjustedTemperature at a block (its dimension's sea level): the FROZEN modifier, then the height. */
     public float temperatureAt(int x, int y, int z) {
         float t = this.frozen ? frozen(x, z, this.temperature26) : this.temperature26;
-        int snowLevel = SEA_LEVEL + 17;
+        int snowLevel = this.seaLevel + 17;
         if (y > snowLevel) {
             float v = Noises.TEMPERATURE.get(x / 8.0F, z / 8.0F) * 8.0F;
             return t - (v + y - snowLevel) * 0.05F / 40.0F;
@@ -344,6 +389,13 @@ public final class LegacyBiome extends BiomeGenBase {
         VANILLA_MOBS.put("witch", EntityWitch.class);
         VANILLA_MOBS.put("bat", EntityBat.class);
         VANILLA_MOBS.put("squid", EntitySquid.class);
+        // the Nether's
+        VANILLA_MOBS.put("ghast", net.minecraft.entity.monster.EntityGhast.class);
+        VANILLA_MOBS.put("zombified_piglin", net.minecraft.entity.monster.EntityPigZombie.class);
+        VANILLA_MOBS.put("magma_cube", net.minecraft.entity.monster.EntityMagmaCube.class);
+        VANILLA_MOBS.put("blaze", net.minecraft.entity.monster.EntityBlaze.class);
+        // 1.7.10's wither skeleton is its skeleton, which the Nether makes one (entity/spawn/MobTypes26.finish)
+        VANILLA_MOBS.put("wither_skeleton", EntitySkeleton.class);
     }
 
     private void spawns(JsonElement e) {
@@ -414,6 +466,15 @@ public final class LegacyBiome extends BiomeGenBase {
     private void types() {
         List<BiomeDictionary.Type> t = new ArrayList<>();
         String n = this.name26;
+        if (tagged("is_nether")) {
+            t.add(BiomeDictionary.Type.NETHER);
+            if (n.endsWith("_forest")) {
+                t.add(BiomeDictionary.Type.FOREST);
+            }
+        }
+        if (tagged("is_end")) {
+            t.add(BiomeDictionary.Type.END);
+        }
         if (tagged("is_ocean") || tagged("is_deep_ocean")) {
             t.add(BiomeDictionary.Type.OCEAN);
             t.add(BiomeDictionary.Type.WATER);

@@ -315,7 +315,7 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
     /**
      * CreakingHeartDecorator (probability 1, PALE_OAK_CREAKING's: the pale garden's trees, not those grown from
      * saplings): a log of the tree with logs on all six sides, chosen at random, made a dormant natural heart.
-     * For the world's generator (docs/reverworld-integration.md).
+     * For the world's generator (the world "Default (26.3)" and another generating mod).
      */
     public static boolean decorateTree(World world, List<int[]> logs, Random random, float probability) {
         if (logs.isEmpty() || random.nextFloat() >= probability) {

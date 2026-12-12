@@ -164,7 +164,7 @@ final class BlockEntities26 {
             }
             Gen gen = gens == null ? null : gens.get(k);
             if (gen != null) {
-                apply(te, gen);
+                apply(te, gen, gen.lootTable == null ? null : biome(world, chunk, x, y, z));
             }
         }
     }
@@ -179,7 +179,7 @@ final class BlockEntities26 {
         if (te == null) {
             return;
         }
-        apply(te, gen);
+        apply(te, gen, gen.lootTable == null ? null : com.futureold.advancement.Biomes26.name(world, x, y, z));
         if (world instanceof net.minecraft.world.WorldServer server) {
             explore(server, te);
         }
@@ -220,7 +220,21 @@ final class BlockEntities26 {
         }
     }
 
-    private static void apply(TileEntity te, Gen gen) {
+    /**
+     * 26.3's name of the biome at a block of a chunk not yet in the world (its quarts, Biomes3D, or its column's):
+     * where a container's loot is rolled, for its entries' location_check (TrialSpawners.roll).
+     */
+    private static String biome(World world, Chunk chunk, int x, int y, int z) {
+        int wx = (chunk.xPosition << 4) + x, wz = (chunk.zPosition << 4) + z;
+        net.minecraft.world.biome.BiomeGenBase b = Biomes3D.at(world, wx, y, wz);
+        if (b == null) {
+            b = chunk.getBiomeGenForWorldCoords(x, z, world.getWorldChunkManager());
+        }
+        return com.futureold.advancement.Biomes26.name(b);
+    }
+
+    /** {@code biome}: 26.3's name of the biome at the block (a container's loot: TrialSpawners.roll), or null. */
+    private static void apply(TileEntity te, Gen gen, String biome) {
         if (gen.data != null || gen.ominous) {
             load(te, gen);
         }
@@ -239,7 +253,7 @@ final class BlockEntities26 {
             nbt.setLong("LootTableSeed", gen.lootSeed);
             te.readFromNBT(nbt);
         } else if (gen.lootTable != null && te instanceof IInventory inventory) {
-            ItemStack[] slots = loot(gen.lootTable, gen.lootSeed, inventory.getSizeInventory());
+            ItemStack[] slots = loot(gen.lootTable, gen.lootSeed, inventory.getSizeInventory(), biome);
             NBTTagCompound nbt = new NBTTagCompound();
             te.writeToNBT(nbt);
             if (te instanceof BlockDecoratedPot.Tile) {
@@ -265,7 +279,7 @@ final class BlockEntities26 {
 
     /** Keys of a template's data that are not the tile's (its place, its id; the loot table is rolled here). */
     private static final java.util.Set<String> NOT_LOADED = java.util.Set.of("id", "x", "y", "z", "LootTable", "LootTableSeed",
-        "components");
+        "components", "allow_op_features");
 
     /** The ominous banner's item_name (Raid.getOminousBannerInstance). */
     private static final String OMINOUS_BANNER = "block.minecraft.ominous_banner";
@@ -282,6 +296,16 @@ final class BlockEntities26 {
                     continue;
                 }
                 NBTBase value = data.getTag(key);
+                if ((key.equals("SpawnData") || key.equals("SpawnPotentials")) && te instanceof TileEntityMobSpawner) {
+                    // a spawner's mob (a woodland mansion's spider): 26.3's {entity: {id}} as 1.7.10's EntityId; 26.3's
+                    // weighted list would be read as entries without a mob
+                    String name = key.equals("SpawnData")
+                        ? TrialSpawners.entityName(data.getCompoundTag(key).getCompoundTag("entity").getString("id")) : null;
+                    if (name != null) {
+                        nbt.setString("EntityId", name);
+                    }
+                    continue;
+                }
                 if (key.equals("Items") && value instanceof NBTTagList list) {
                     // 26.3's container items: {Slot, id, count}
                     NBTTagList items = new NBTTagList();
@@ -307,6 +331,13 @@ final class BlockEntities26 {
                         layers.add(new BannerPatterns.Layer(pattern.substring(pattern.indexOf(':') + 1), Math.max(color, 0)));
                     }
                     BannerPatterns.write(nbt, layers);
+                    continue;
+                } else if ((key.equals("front_text") || key.equals("back_text")) && value instanceof NBTTagCompound text) {
+                    // a sign's side (the igloo's arrows): 26.3's {messages, color, has_glowing_text} as the tile's
+                    signText(te, nbt, key.equals("front_text"), text);
+                    continue;
+                } else if (key.equals("is_waxed") && te instanceof com.futureold.block.TileModSign) {
+                    nbt.setBoolean("Waxed", data.getBoolean(key));
                     continue;
                 } else if (key.equals("sherds") && value instanceof NBTTagCompound sides) {
                     // a decorated pot's sides: back, left, right, front, each an item
@@ -335,9 +366,80 @@ final class BlockEntities26 {
         te.readFromNBT(nbt);
     }
 
-    /** A 26.3 item stack ({id, count}) as 1.7.10's saved stack, or null for an item the game has not. */
+    /**
+     * A sign's side of 26.3 ({@code messages}: text components, here their plain text; {@code color};
+     * {@code has_glowing_text}) into its tile's tag: the mod's sign (both sides, color, glow), or 1.7.10's (the front's
+     * four lines).
+     */
+    private static void signText(TileEntity te, NBTTagCompound nbt, boolean front, NBTTagCompound text) {
+        NBTTagList messages = text.getTagList("messages", 10);
+        if (messages.tagCount() == 0) {
+            // a message as a string (a JSON component of older templates)
+            messages = text.getTagList("messages", 8);
+        }
+        String[] lines = { "", "", "", "" };
+        for (int i = 0; i < Math.min(4, messages.tagCount()); i++) {
+            lines[i] = messages.func_150303_d() == 10 ? messages.getCompoundTagAt(i).getString("text")
+                : plainText(messages.getStringTagAt(i));
+        }
+        if (te instanceof com.futureold.block.TileModSign) {
+            NBTTagCompound side = new NBTTagCompound();
+            for (int i = 0; i < 4; i++) {
+                side.setString("Line" + i, lines[i]);
+            }
+            int color = java.util.Arrays.asList(BannerPatterns.COLOR_NAMES).indexOf(text.getString("color"));
+            side.setByte("Color", (byte) (color < 0 ? com.futureold.block.TileModSign.BLACK : color));
+            side.setBoolean("Glowing", text.getBoolean("has_glowing_text"));
+            nbt.setTag(front ? "Front" : "Back", side);
+        } else if (front && te instanceof net.minecraft.tileentity.TileEntitySign) {
+            for (int i = 0; i < 4; i++) {
+                nbt.setString("Text" + (i + 1), lines[i].length() > 15 ? lines[i].substring(0, 15) : lines[i]);
+            }
+        }
+    }
+
+    /** A text component written as JSON ({"text": ...} or a quoted string): its text; anything else as it is. */
+    private static String plainText(String json) {
+        try {
+            com.google.gson.JsonElement e = new com.google.gson.JsonParser().parse(json);
+            if (e.isJsonPrimitive()) {
+                return e.getAsString();
+            }
+            if (e.isJsonObject() && e.getAsJsonObject().has("text")) {
+                return e.getAsJsonObject().get("text").getAsString();
+            }
+        } catch (RuntimeException ignored) {
+            // not JSON: the text itself
+        }
+        return json;
+    }
+
+    /**
+     * A 26.3 item stack ({id, count}) as 1.7.10's saved stack, or null for an item the game has not. A potion (its
+     * {@code potion_contents}: the igloo's splash potion of weakness) is the mod's (item/ModPotions).
+     */
     private static NBTTagCompound item(NBTTagCompound tag) {
-        ItemStack stack = Entities26.stack(tag.getString("id"), tag.hasKey("count") ? Math.max(1, tag.getInteger("count")) : 1);
+        int count = tag.hasKey("count") ? Math.max(1, tag.getInteger("count")) : 1;
+        String id = tag.getString("id");
+        String potion = tag.getCompoundTag("components").getCompoundTag("minecraft:potion_contents").getString("potion");
+        ItemStack stack = null;
+        if (!potion.isEmpty()) {
+            stack = com.futureold.item.ModPotions.make(id.substring(id.indexOf(':') + 1), potion.substring(potion.indexOf(':') + 1), count);
+        }
+        if (stack == null) {
+            stack = Entities26.stack(id, count);
+        }
+        if (stack != null) {
+            // its enchantments (a woodland mansion's iron axe with Efficiency): {name: level}; one the game has not goes
+            NBTTagCompound enchantments = tag.getCompoundTag("components").getCompoundTag("minecraft:enchantments");
+            for (Object k : enchantments.func_150296_c()) {
+                String name = (String) k;
+                net.minecraft.enchantment.Enchantment e = com.futureold.trade.Enchantments26.byName(name.substring(name.indexOf(':') + 1));
+                if (e != null) {
+                    com.futureold.trade.Enchantments26.enchant(stack, e, enchantments.getInteger(name));
+                }
+            }
+        }
         return stack == null ? null : stack.writeToNBT(new NBTTagCompound());
     }
 
@@ -345,9 +447,10 @@ final class BlockEntities26 {
      * A container's loot (a chest's, a chest minecart's: Entities26), 26.3's LootTable.fill with the table's seed over
      * an empty container of the size (TrialSpawners.roll over the generator's tables): its slots, null where empty.
      */
-    static ItemStack[] loot(String table, long seed, int size) {
+    static ItemStack[] loot(String table, long seed, int size, String biome) {
         Random random = new Random(seed);
-        return fill(size, TrialSpawners.roll(table, random), random);
+        // the biome where the container is: its entries' location_check is tested at the roll, as 26.3's
+        return fill(size, TrialSpawners.roll(table, random, biome), random);
     }
 
     // LootTable.fill over an empty container of the size: its slots

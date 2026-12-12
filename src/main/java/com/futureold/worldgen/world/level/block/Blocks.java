@@ -21,6 +21,7 @@ import com.futureold.worldgen.util.valueproviders.UniformInt;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.block.grower.TreeGrower;
+import com.futureold.worldgen.world.level.block.piston.PistonBaseBlock;
 import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.SolidDebugger;
@@ -33,6 +34,7 @@ import com.futureold.worldgen.world.level.material.Fluids;
 import com.futureold.worldgen.world.phys.AABB;
 
 public class Blocks {
+   private static final BlockBehaviour.StatePredicate NOT_EXTENDED_PISTON = (state, level, pos) -> !state.getValue(PistonBaseBlock.EXTENDED);
    private static final BlockBehaviour.StateArgumentPredicate<AABB> NEAR_PLANE_INTERSECTS_OUTLINE = (state, level, blockPos, nearPlaneBox) -> {
       for (AABB outlineBox : state.getOcclusionShape().toAabbs()) {
          if (outlineBox.move(blockPos).intersects(nearPlaneBox)) {
@@ -701,6 +703,7 @@ public class Blocks {
    public static final Block DETECTOR_RAIL = register(
       BlockItemIds.DETECTOR_RAIL, DetectorRailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F)
    );
+   public static final Block STICKY_PISTON = register(BlockItemIds.STICKY_PISTON, p -> new PistonBaseBlock(true, p), pistonProperties());
    public static final Block COBWEB = register(
       BlockItemIds.COBWEB,
       WebBlock::new,
@@ -824,6 +827,7 @@ public class Blocks {
          .offsetType(BlockBehaviour.OffsetType.XZ)
          
    );
+   public static final Block PISTON = register(BlockItemIds.PISTON, p -> new PistonBaseBlock(false, p), pistonProperties());
    public static final ColorCollection<Block> WOOL = ColorCollection.registerBlocks(
       BlockItemIds.WOOL,
       Blocks::register,
@@ -5537,6 +5541,15 @@ public class Blocks {
          .ignitedByLava()
          
          .isRedstoneConductor(Blocks::never);
+   }
+
+   private static BlockBehaviour.Properties pistonProperties() {
+      return BlockBehaviour.Properties.of()
+         
+         .strength(1.5F)
+         .isRedstoneConductor(Blocks::never)
+         .isSuffocating(NOT_EXTENDED_PISTON)
+         ;
    }
 
    private static BlockBehaviour.Properties buttonProperties() {

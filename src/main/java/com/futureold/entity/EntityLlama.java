@@ -141,22 +141,6 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         EntityRegistry.registerModEntity(EntityLlama.class, "llama", 25, mod, 160, 3, true);
     }
 
-    /** The biome spawns of 26.3's natural_mob_spawns (llamas.json), as creatures. */
-    public static void addSpawns() {
-        for (Map.Entry<String, int[]> e : data().spawns.entrySet()) {
-            int id = Integer.parseInt(e.getKey());
-            BiomeGenBase biome = id >= 0 && id < BiomeGenBase.getBiomeGenArray().length
-                ? BiomeGenBase.getBiomeGenArray()[id]
-                : null;
-            if (biome != null && biome.getClass()
-                .getName()
-                .startsWith("net.minecraft.")) {
-                int[] s = e.getValue();
-                EntityRegistry.addSpawn(EntityLlama.class, s[0], s[1], s[2], EnumCreatureType.creature, biome);
-            }
-        }
-    }
-
     // ------------------------------------------------------------------ the llama's data
 
     public static final class Data {
@@ -165,7 +149,6 @@ public class EntityLlama extends EntityModAnimal implements Goals.Mount, Goals.R
         public List<String> food = Collections.emptyList();
         public List<String> tempt = Collections.emptyList();
         /** 1.7.10's biome id -> [weight, min, max]. */
-        public Map<String, int[]> spawns = Collections.emptyMap();
     }
 
     private static Data data;

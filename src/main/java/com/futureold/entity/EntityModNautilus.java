@@ -101,7 +101,6 @@ public abstract class EntityModNautilus extends EntityModTamable implements Brai
         public List<String> taming = Collections.emptyList();
         public List<String> bucket_food = Collections.emptyList();
         /** 1.7.10's biome id -> [weight, min, max] (water creatures). */
-        public Map<String, int[]> spawns = Collections.emptyMap();
         /** spawns_coral_variant_zombie_nautilus: 1.7.10's biome ids. */
         public List<Integer> coral = Collections.emptyList();
     }

@@ -11,6 +11,5 @@
   "futureold:plant_1:1"
  ],
  "nylium": "futureold:cube_20:0",
- "no_spawn_on": "futureold:cube_33:0",
- "spawns": {}
+ "no_spawn_on": "futureold:cube_33:0"
 }

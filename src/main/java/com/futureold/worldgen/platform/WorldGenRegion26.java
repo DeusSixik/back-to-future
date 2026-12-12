@@ -194,7 +194,8 @@ final class WorldGenRegion26 implements WorldGenLevel {
      * the block (26.3 makes it from the dummy tag setBlock left), for the blocks whose entity generation writes into: a
      * container's loot table (a chest, a copper chest, a dispenser, a barrel, a hopper, a decorated pot), a spawner's mob, a brushable
      * block's loot table (suspicious sand and gravel), a structure template's data (a trial spawner's configs, a vault's
-     * config, a pot's sherds, a banner's patterns, a furnace's items, a head's rotation). Null for another block: the
+     * config, a pot's sherds, a banner's patterns, a furnace's or brewing stand's items, a head's rotation, a sign's
+     * text). Null for another block: the
      * template's data of it is not kept.
      */
     @Override
@@ -233,8 +234,13 @@ final class WorldGenRegion26 implements WorldGenLevel {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.BannerBlockEntity(pos, state);
         } else if (state.is(Blocks.FURNACE)) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.FurnaceBlockEntity(pos, state);
+        } else if (state.is(Blocks.END_GATEWAY)) {
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.TheEndGatewayBlockEntity(pos, state);
         } else if (state.getBlock() instanceof com.futureold.worldgen.world.level.block.AbstractSkullBlock) {
             blockEntity = new com.futureold.worldgen.world.level.block.entity.SkullBlockEntity(pos, state);
+        } else if (state.is(Blocks.BREWING_STAND) || state.getBlock() instanceof com.futureold.worldgen.world.level.block.SignBlock) {
+            // only a template's data (a brewing stand's items, a sign's text: the igloo's)
+            blockEntity = new com.futureold.worldgen.world.level.block.entity.BlockEntity(pos, state);
         } else {
             return null;
         }

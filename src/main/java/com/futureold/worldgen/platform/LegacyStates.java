@@ -109,7 +109,7 @@ public final class LegacyStates {
     /**
      * The 26.3 blocks of the flattening that 1.12's table has not: a potted plant (a flower pot, the plant by meta), the
      * empty flower pot, a water cauldron (1.7.10's cauldron keeps its level in meta) and the pumpkin without a face (1.7.10's meta 4: no side
-     * is its face; 1.12's pumpkin is 26.3's carved one).
+     * is its face; 1.12's pumpkin is 26.3's carved one), a stem attached to its fruit (1.7.10's ripe stem).
      */
     private static Legacy special(String id, Map<String, String> values) {
         if (id.startsWith("minecraft:potted_")) {
@@ -131,6 +131,10 @@ public final class LegacyStates {
         }
         if (id.equals("minecraft:pumpkin")) {
             return new Legacy(Blocks.pumpkin, 4);
+        }
+        if (id.equals("minecraft:attached_melon_stem") || id.equals("minecraft:attached_pumpkin_stem")) {
+            // a stem by its fruit (a woodland mansion's garden): 1.7.10's ripe stem (age 7) bends to the fruit beside it
+            return new Legacy(id.contains("melon") ? Blocks.melon_stem : Blocks.pumpkin_stem, 7);
         }
         return null;
     }

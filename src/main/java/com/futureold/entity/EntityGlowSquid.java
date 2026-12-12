@@ -16,7 +16,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * (glow_squid_ink) and loot (glow ink sacs). It glows: drawn lit by a block light of 15, which a hurt takes away for 5
  * s (DarkTicksRemaining: none while over 10, then growing back to 15), giving off glow particles all the time. It
  * spawns 33 under the sea's level or lower, in water in total darkness (Squids.canSpawnHere); 26.3 has it in the
- * caves of most of the overworld (BiomeDefaultFeatures.caveSpawns: weight 10, 4 to 6), which is Reverworld 2's.
+ * caves of most of the overworld (BiomeDefaultFeatures.caveSpawns: weight 10, 4 to 6), not made.
  * <p>
  * 1.7.10's ways: the light it is drawn by is its getBrightnessForRender (GlowSquidRenderer.getBlockLightLevel).
  */

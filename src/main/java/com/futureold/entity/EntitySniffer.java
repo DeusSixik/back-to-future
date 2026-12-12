@@ -63,8 +63,8 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * <p>
  * 1.7.10's ways: the state goes as a byte of the DataWatcher (its change starts the client's animations and resizes
  * it, as onSyncedDataUpdated); no world border; the digging sound's entity event 63 starts it on the client
- * (client/SnifferSound). Natural spawns: none in 26.3 either (its eggs come from warm ocean ruins' suspicious sand,
- * docs/reverworld-integration.md).
+ * (client/SnifferSound). Natural spawns: none in 26.3 either (its eggs come from warm ocean ruins' suspicious sand:
+ * the world "Default (26.3)").
  */
 public class EntitySniffer extends EntityModAnimal implements BrainMob {
 

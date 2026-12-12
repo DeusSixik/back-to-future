@@ -8,7 +8,6 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.village.Village;
 import net.minecraft.village.VillageDoorInfo;
-import net.minecraft.world.SpawnerAnimals;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -18,9 +17,9 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * 26.3's CatSpawner, the overworld's (with mob spawning on): once a minute, at a random player's height 8 to 31 away
- * from them (where a creature could stand), a cat near a village with more than 4 homes within 48 and fewer than 5
- * cats within 48 (8 up and down), or in a swamp hut with no cat within 16 (kept). 1.7.10's homes are the village's
- * doors; a swamp hut is where the world spawns its witches alone. As in 26.3, the cat's coat is chosen before it is
+ * from them (where a creature could stand), a cat near a village (CustomSpawners26.isCloseToVillage) with more than 4
+ * homes within 48 (occupied beds of entity/Pois; in 1.7.10's village with fewer, its doors) and fewer than 5 cats
+ * within 48 (8 up and down), or in a swamp hut with no cat within 16 (kept). As in 26.3, the cat's coat is chosen before it is
  * put in its place.
  */
 public final class CatSpawner {
@@ -53,23 +52,33 @@ public final class CatSpawner {
         x += MathHelper.floor_double(player.posX);
         int y = MathHelper.floor_double(player.posY);
         z += MathHelper.floor_double(player.posZ);
-        if (!world.checkChunksExist(x - 10, y, z - 10, x + 10, y, z + 10)
-            || !SpawnerAnimals.canCreatureTypeSpawnAtLocation(EnumCreatureType.creature, world, x, y, z)) {
+        for (int cx = (x - 10) >> 4; cx <= (x + 10) >> 4; cx++) {
+            for (int cz = (z - 10) >> 4; cz <= (z + 10) >> 4; cz++) {
+                if (!world.theChunkProviderServer.chunkExists(cx, cz)) {
+                    return;
+                }
+            }
+        }
+        if (!com.futureold.entity.spawn.MobTypes26.isSpawnPositionOk(com.futureold.entity.spawn.MobTypes26.get("cat"), world, x, y, z)) {
             return;
         }
-        Village village = world.villageCollectionObj.findNearestVillage(x, y, z, 32);
-        if (village != null) {
-            spawnInVillage(world, village, x, y, z);
+        if (com.futureold.entity.spawn.CustomSpawners26.isCloseToVillage(world, x, y, z)) {
+            spawnInVillage(world, x, y, z);
         } else if (inSwampHut(world, x, y, z)) {
             spawnInHut(world, x, y, z);
         }
     }
 
-    private static void spawnInVillage(World world, Village village, int x, int y, int z) {
-        int homes = 0;
-        for (VillageDoorInfo door : village.getVillageDoorInfoList()) {
-            if (door.getDistanceSquared(x, y, z) <= 48 * 48) {
-                homes++;
+    private static void spawnInVillage(World world, int x, int y, int z) {
+        int homes = Pois.inRange(world, x, y, z, 48, t -> t == Pois.HOME, Pois.Occupancy.IS_OCCUPIED).size();
+        Village village = world.villageCollectionObj == null ? null : world.villageCollectionObj.findNearestVillage(x, y, z, 32);
+        if (homes <= 4 && village != null) {
+            // 1.7.10's village: its doors are its homes
+            homes = 0;
+            for (VillageDoorInfo door : village.getVillageDoorInfoList()) {
+                if (door.getDistanceSquared(x, y, z) <= 48 * 48) {
+                    homes++;
+                }
             }
         }
         if (homes > 4 && cats(world, x, y, z, 48).size() < 5) {
@@ -99,10 +108,17 @@ public final class CatSpawner {
         world.spawnEntityInWorld(cat);
     }
 
-    /** In a swamp hut (cats_spawn_in): where the world spawns only witches (1.7.10's scattered feature's list). */
+    /**
+     * In a swamp hut (cats_spawn_in): 26.3's in the world "Default (26.3)", else where the world spawns only witches
+     * (1.7.10's scattered feature's list).
+     */
     public static boolean inSwampHut(World world, int x, int y, int z) {
         if (world.isRemote) {
             return false;
+        }
+        if (world instanceof WorldServer server
+            && server.theChunkProviderServer.currentChunkProvider instanceof com.futureold.worldgen.platform.ChunkProvider26 p) {
+            return p.inStructure("minecraft:swamp_hut", x, y, z);
         }
         List<?> spawns = world.getChunkProvider()
             .getPossibleCreatures(EnumCreatureType.monster, x, y, z);
