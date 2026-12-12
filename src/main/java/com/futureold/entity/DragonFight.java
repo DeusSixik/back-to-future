@@ -678,6 +678,11 @@ public class DragonFight extends WorldSavedData {
 
     /** onCrystalDestroyed: one of the respawn's four stops it. */
     public static void onCrystalDestroyed(EntityEnderCrystal crystal) {
+        for (Object o : crystal.worldObj.loadedEntityList) {
+            if (o instanceof EntityDragon && !((EntityDragon) o).isDead) {
+                DragonAi.of((EntityDragon) o).onCrystalDestroyed(crystal);
+            }
+        }
         DragonFight fight = get(crystal.worldObj);
         if (fight != null && fight.respawnStage != NONE && fight.respawnCrystalIds.contains(crystal.getUniqueID())) {
             fight.abortRespawnSequence();

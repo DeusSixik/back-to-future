@@ -80,6 +80,17 @@ public class EntityDragonFireball extends EntityFireball implements IEntityAddit
         setDead();
     }
 
+    /** Not a redirectable_projectile (26.3's isPickable): nothing hits it, not even the next fireball. */
+    @Override
+    public boolean canBeCollidedWith() {
+        return false;
+    }
+
+    @Override
+    public float getCollisionBorderSize() {
+        return 0.0F;
+    }
+
     /** shouldBurn: no fire on it. */
     @Override
     @SideOnly(Side.CLIENT)
