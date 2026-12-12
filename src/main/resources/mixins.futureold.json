@@ -157,6 +157,8 @@
     "early.client.MixinBlockLeavesFalling",
     "early.client.MixinWorldRendererFade",
     "early.client.MixinRenderGlobalEndFlash",
+    "early.client.MixinRenderSoulFlame",
+    "early.client.MixinItemRendererSoulFlame",
     "early.client.MixinRenderGlobalFade",
     "early.client.MixinTileEntityRendererDispatcherFade",
     "early.client.MixinGameSettingsChunkFade",

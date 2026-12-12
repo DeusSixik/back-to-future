@@ -223,8 +223,10 @@ public abstract class MixinEntityArrow extends Entity implements Arrows.Tippable
     private void futureold$tick(CallbackInfo ci) {
         if (this.worldObj.isRemote) {
             Arrows.particles((EntityArrow) (Object) this, this.inGround, this.ticksInGround);
+            com.futureold.entity.ProjectileFire.tick((EntityArrow) (Object) this);
         } else {
             Arrows.decay((EntityArrow) (Object) this, this.inGround, this.ticksInGround);
+            com.futureold.entity.ProjectileFire.tick((EntityArrow) (Object) this);
         }
     }
 

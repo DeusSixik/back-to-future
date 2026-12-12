@@ -62,6 +62,14 @@ public abstract class MixinEntity implements Stuck {
         }
     }
 
+    /** The fire the entity is in, for the color of its flame on the client (entity/ProjectileFire; not 26.3). */
+    @Inject(method = "onEntityUpdate", at = @At("TAIL"))
+    private void futureold$flameKind(CallbackInfo ci) {
+        if (this.worldObj != null && this.worldObj.isRemote) {
+            com.futureold.entity.ProjectileFire.entityTick((Entity) (Object) this);
+        }
+    }
+
     /** In milk as in water: swimming, its drag, no fall damage, no fire (vanilla's handleWaterMovement). */
     @Inject(method = "handleWaterMovement", at = @At("RETURN"), cancellable = true)
     private void futureold$milk(CallbackInfoReturnable<Boolean> cir) {

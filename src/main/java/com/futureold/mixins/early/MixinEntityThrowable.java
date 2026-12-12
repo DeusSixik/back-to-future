@@ -6,13 +6,15 @@ import net.minecraft.util.MovingObjectPosition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.block.BlockTarget;
 
 /**
  * A target hit by a thrown thing or a fireball learns of it (26.3's onProjectileHit; arrows tell it themselves); a
- * breeze turns a thrown thing back unhit (entity/WindCharges).
+ * breeze turns a thrown thing back unhit (entity/WindCharges); through fire or lava it burns (entity/ProjectileFire).
  */
 @Mixin(EntityThrowable.class)
 public abstract class MixinEntityThrowable {
@@ -31,5 +33,10 @@ public abstract class MixinEntityThrowable {
         }
         BlockTarget.projectileHit(self, hit);
         onImpact(hit);
+    }
+
+    @Inject(method = "onUpdate", at = @At("TAIL"))
+    private void futureold$fire(CallbackInfo ci) {
+        com.futureold.entity.ProjectileFire.tick((EntityThrowable) (Object) this);
     }
 }
