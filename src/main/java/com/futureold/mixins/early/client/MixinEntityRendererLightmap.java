@@ -22,7 +22,8 @@ import com.futureold.client.DarknessClient;
  * 26.3's darkness in the light (LightmapRenderStateExtractor and lightmap.fsh): while the own player's darkness
  * blends in, the lightmap is vanilla's with its colors made darker by the pulsing scale before the gamma, and the gamma
  * lowered by the blend. Conduit power with no night vision brightens it as night vision would by the eyes' getting
- * used to the water (getWaterVision: client/WaterView). Without either vanilla's lightmap is left alone.
+ * used to the water (getWaterVision: client/WaterView). The End's flash adds its sky light (client/EndFlashes). Without
+ * any of them vanilla's lightmap is left alone.
  * <p>
  * And the fog color darker by the darkness's blend (FogRenderer.computeFogColor: (1 - blend)²), last, after every
  * change of it — ExtendedHeight's sky tint changes it at glClearColor, after Forge's FogColors: the frame's background
@@ -104,7 +105,8 @@ public abstract class MixinEntityRendererLightmap {
         float waterVision = !nightVision && com.futureold.entity.ConduitPower.has(this.mc.thePlayer)
             ? com.futureold.client.WaterView.waterVision()
             : 0.0F;
-        if (blend <= 0.0F && waterVision <= 0.0F) {
+        float flash = com.futureold.client.EndFlashes.skyFactor(partial);
+        if (blend <= 0.0F && waterVision <= 0.0F && flash <= 0.0F) {
             return;
         }
         ci.cancel();
@@ -138,6 +140,10 @@ public abstract class MixinEntityRendererLightmap {
                 r = 0.22F + block * 0.75F;
                 g = 0.28F + blockG * 0.75F;
                 b = 0.25F + blockB * 0.75F;
+                // The End's flash: its sky light color by the sky factor, as at sky light 15 (none kept here)
+                r += com.futureold.client.EndFlashes.SKY_R * flash;
+                g += com.futureold.client.EndFlashes.SKY_G * flash;
+                b += com.futureold.client.EndFlashes.SKY_B * flash;
             }
             if (nightVision || waterVision > 0.0F) {
                 float nv = nightVision ? getNightVisionBrightness(this.mc.thePlayer, partial) : waterVision;

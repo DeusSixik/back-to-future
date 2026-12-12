@@ -113,8 +113,8 @@ public final class WorldFog {
     }
 
     /** 26.3's boss overlay that makes world fog: the dragon's (its bar is up). */
-    private static boolean dragonFog(World world) {
-        if (BossStatus.statusBarTime <= 0 || BossStatus.bossName == null) {
+    public static boolean dragonFog(World world) {
+        if (world == null || BossStatus.statusBarTime <= 0 || BossStatus.bossName == null) {
             return false;
         }
         for (Object o : world.loadedEntityList) {

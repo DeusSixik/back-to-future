@@ -9917,6 +9917,19 @@
    "entity/itemframe/rotate_item4"
   ]
  },
+ "weather.end_flash": {
+  "category": "weather",
+  "sounds": [
+   "ambient/weather/end_flash1",
+   "ambient/weather/end_flash2",
+   "ambient/weather/end_flash3",
+   "ambient/weather/end_flash4",
+   "ambient/weather/end_flash5",
+   "ambient/weather/end_flash6",
+   "ambient/weather/end_flash7",
+   "ambient/weather/end_flash8"
+  ]
+ },
  "block.firefly_bush.idle": {
   "category": "ambient",
   "sounds": [
