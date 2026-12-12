@@ -307,6 +307,14 @@ public class BlockEndGateway extends BlockContainer {
         /** TeleportTransition: a pearl at rest with no look, others keep theirs (Relative.DELTA, ROTATION). */
         private static void teleport(Entity entity, double x, double y, double z) {
             if (entity instanceof EntityEnderPearl) {
+                // PLACE_PORTAL_TICKET and the pearl's ticket: 1.7.10 ticks an entity only with the chunks within 32
+                // blocks loaded, so they are loaded (else the pearl hangs at the far exit and never lands)
+                int cx = MathHelper.floor_double(x) >> 4, cz = MathHelper.floor_double(z) >> 4;
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        entity.worldObj.getChunkFromChunkCoords(cx + dx, cz + dz);
+                    }
+                }
                 entity.motionX = entity.motionY = entity.motionZ = 0.0D;
                 entity.setLocationAndAngles(x, y, z, 0.0F, 0.0F);
             } else if (entity instanceof EntityPlayerMP player) {
