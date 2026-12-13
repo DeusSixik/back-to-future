@@ -163,6 +163,7 @@
     "early.MixinSlotMerchantResultAdvancements"
   ],
   "client": [
+    "early.client.MixinMusicTicker",
     "early.client.MixinWorldBiomeFog",
     "early.client.MixinGuiAchievement",
     "early.client.MixinEntityAngles",

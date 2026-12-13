@@ -38,6 +38,12 @@ public final class ModConfig {
     /** Free flight: the rush of air past blocks (client/FlightWind), times the players' volume (0: none). */
     public static double elytraWindVolume = 1.0D;
 
+    /**
+     * 26.3's Music Frequency (Options.musicFrequency, client/Music26): at most so many minutes between songs — 20
+     * default, 10 frequent, 0 constant (5 seconds).
+     */
+    public static int musicFrequency = 20;
+
     private static Configuration config;
     private static Property chunkFade;
     private static Property snowy;
@@ -109,6 +115,13 @@ public final class ModConfig {
             0.0,
             2.0)
             .getDouble(1.0);
+        String frequency = config.getString(
+            "musicFrequency",
+            "client",
+            "default",
+            "How often music plays, as 26.3's Music Frequency. default: a song at most every 20 minutes; frequent: at most every 10; constant: one after another.",
+            new String[] { "default", "frequent", "constant" });
+        musicFrequency = "constant".equals(frequency) ? 0 : "frequent".equals(frequency) ? 10 : 20;
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
         if (config.hasChanged()) {
             config.save();
