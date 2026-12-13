@@ -1262,7 +1262,7 @@
      "resistance": 3.5,
      "tool": "pickaxe",
      "level": 0,
-     "light": 13
+     "light": 0
     }
    ],
    "model": true
@@ -1649,7 +1649,7 @@
      "resistance": 2.0,
      "tool": "axe",
      "level": 0,
-     "light": 1,
+     "light": 0,
      "item": "campfire",
      "drop": {
       "item": "minecraft:coal:1",
@@ -2050,7 +2050,7 @@
      "resistance": 0.5,
      "tool": null,
      "level": 0,
-     "light": 3,
+     "light": 0,
      "drop": {
       "item": "futureold:candle_1:1",
       "min": 1,
@@ -4416,6 +4416,35 @@
      "resistance": 3.0,
      "tool": "pickaxe",
      "level": 2,
+     "light": 0,
+     "drop": {
+      "item": "minecraft:redstone:0",
+      "min": 4,
+      "max": 5,
+      "fortune": "uniform"
+     },
+     "xp": [
+      1,
+      5
+     ],
+     "silk": true,
+     "special": "redstone_ore"
+    },
+    {
+     "meta": 7,
+     "id": "deepslate_redstone_ore",
+     "tex": [
+      "deepslate_redstone_ore",
+      "deepslate_redstone_ore",
+      "deepslate_redstone_ore",
+      "deepslate_redstone_ore",
+      "deepslate_redstone_ore",
+      "deepslate_redstone_ore"
+     ],
+     "hardness": 4.5,
+     "resistance": 3.0,
+     "tool": "pickaxe",
+     "level": 2,
      "light": 9,
      "drop": {
       "item": "minecraft:redstone:0",
@@ -4427,7 +4456,9 @@
       1,
       5
      ],
-     "silk": true
+     "silk": true,
+     "special": "redstone_ore",
+     "base": 6
     }
    ]
   },
@@ -17494,7 +17525,7 @@
      "resistance": 3.5,
      "tool": "pickaxe",
      "level": 0,
-     "light": 13
+     "light": 0
     }
    ],
    "model": true
@@ -17611,7 +17642,7 @@
      "resistance": 2.0,
      "tool": "axe",
      "level": 0,
-     "light": 10,
+     "light": 0,
      "item": "soul_campfire",
      "drop": {
       "item": "futureold:cube_46:0",

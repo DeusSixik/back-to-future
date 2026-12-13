@@ -93,6 +93,11 @@ public final class Spec {
         public List<String> hangs;
         /** Saplings and the propagule: the tags their tree's growth reads (replaceable, keep_below...). */
         public Map<String, List<String>> tree;
+        /**
+         * A state of the variant of this meta kept in a meta of its own (the lit deepslate redstone ore): no item, the
+         * variant's name, item and references; its own light. Null for a variant.
+         */
+        public Integer base;
     }
 
     public static final class DropSpec {

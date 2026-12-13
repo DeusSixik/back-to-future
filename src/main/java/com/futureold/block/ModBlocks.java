@@ -315,6 +315,10 @@ public final class ModBlocks {
     private static void index(Block block, Spec.BlockSpec spec) {
         SPECS.put(block, spec);
         for (Spec.VariantSpec v : spec.variants) {
+            if (v.base != null) {
+                // a state's own row: the block is its variant's meta
+                continue;
+            }
             META_BY_ID.put(
                 v.id,
                 block instanceof HasVariants ? ((HasVariants) block).variants()

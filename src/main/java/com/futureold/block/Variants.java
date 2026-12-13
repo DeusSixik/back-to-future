@@ -90,14 +90,34 @@ public final class Variants {
         }
     }
 
+    /**
+     * The variant of a meta: the 26.3 block it is (its item, its references). A state kept in a meta of its own (a row
+     * with {@code base}: the lit deepslate redstone ore) is its variant's.
+     */
     public int index(int meta) {
-        return (meta >> this.shift) & this.mask;
+        int i = (meta >> this.shift) & this.mask;
+        Spec.VariantSpec v = this.variants[i];
+        return v != null && v.base != null ? v.base : i;
     }
 
-    /** The variant of a meta; metas no variant uses fall back to the first. */
+    /**
+     * The row of a meta: its variant's, or the own row of a state kept in a meta of its own (its light, special); metas
+     * no row uses fall back to the first.
+     */
     public Spec.VariantSpec get(int meta) {
-        Spec.VariantSpec v = this.variants[index(meta)];
+        Spec.VariantSpec v = this.variants[(meta >> this.shift) & this.mask];
         return v != null ? v : this.spec.variants.get(0);
+    }
+
+    /** The meta of the state kept in a meta of its own whose variant is that of a meta, with its state; -1 if none. */
+    public int stateRow(int meta) {
+        int index = index(meta);
+        for (Spec.VariantSpec v : this.spec.variants) {
+            if (v.base != null && v.base == index) {
+                return withVariant(v.meta, state(meta));
+            }
+        }
+        return -1;
     }
 
     /** The part of a meta that is the block's state, not its variant. */
@@ -140,7 +160,9 @@ public final class Variants {
 
     public void subBlocks(Item item, List<ItemStack> list) {
         for (Spec.VariantSpec v : this.spec.variants) {
-            list.add(new ItemStack(item, 1, v.meta << this.shift));
+            if (v.base == null) {
+                list.add(new ItemStack(item, 1, v.meta << this.shift));
+            }
         }
     }
 

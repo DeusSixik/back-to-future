@@ -44,7 +44,7 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         this.variants = new Variants(spec);
         this.glazed = spec.kind.equals("glazed");
         for (Spec.VariantSpec v : spec.variants) {
-            if ("budding".equals(v.special)) {
+            if ("budding".equals(v.special) || "redstone_ore".equals(v.special)) {
                 setTickRandomly(true);
             }
         }
@@ -89,7 +89,9 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
     @Override
     public void updateTick(World world, int x, int y, int z, Random random) {
         int meta = world.getBlockMetadata(x, y, z);
-        if ("budding".equals(this.variants.get(meta).special)) {
+        if (RedstoneOre.is(this.variants, meta)) {
+            RedstoneOre.randomTick(world, x, y, z, this, this.variants, meta);
+        } else if ("budding".equals(this.variants.get(meta).special)) {
             CaveBlocks.growBud(world, x, y, z, random);
         } else if (this.variants.get(meta).dead != null) {
             if (!Water.nextTo(world, x, y, z)) {
@@ -112,7 +114,15 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public void randomDisplayTick(World world, int x, int y, int z, Random random) {
-        String s = this.variants.get(world.getBlockMetadata(x, y, z)).special;
+        int meta = world.getBlockMetadata(x, y, z);
+        if (RedstoneOre.is(this.variants, meta)) {
+            // 26.3's animateTick of a lit redstone ore
+            if (RedstoneOre.lit(this.variants, meta)) {
+                RedstoneOre.particles(world, x, y, z);
+            }
+            return;
+        }
+        String s = this.variants.get(meta).special;
         boolean tear = "crying_obsidian".equals(s);
         if (!tear && !"wet_sponge".equals(s) || tear && random.nextInt(5) != 0) {
             return;
@@ -141,6 +151,43 @@ public class BlockCube extends Block implements ModBlocks.HasVariants, IGrowable
         double py = oy == 0 ? random.nextDouble() : 0.5D + oy * 0.6D;
         double pz = oz == 0 ? random.nextDouble() : 0.5D + oz * 0.6D;
         com.futureold.FutureOld.proxy.dripKind(world, x + px, y + py, z + pz, tear ? 2 : 0);
+    }
+
+    // ------------------------------------------------------------------ redstone ore (block/RedstoneOre)
+
+    /** 26.3's attack. */
+    @Override
+    public void onBlockClicked(World world, int x, int y, int z, EntityPlayer player) {
+        if (RedstoneOre.is(this.variants, world.getBlockMetadata(x, y, z))) {
+            RedstoneOre.interact(world, x, y, z, this, this.variants);
+        }
+    }
+
+    /** 26.3's stepOn, not stepping carefully: 1.7.10 calls it at a step, but not of a player sneaking. */
+    @Override
+    public void onEntityWalking(World world, int x, int y, int z, Entity entity) {
+        if (RedstoneOre.is(this.variants, world.getBlockMetadata(x, y, z))) {
+            RedstoneOre.interact(world, x, y, z, this, this.variants);
+        }
+    }
+
+    /**
+     * 26.3's useItemOn: dust on the client, lit on the server. 26.3 lets the item act only when it places a block (a
+     * BlockItem); 1.7.10's items that place one are not all ItemBlock (redstone, repeaters, signs, doors...), so an
+     * item always acts, as on 1.7.10's redstone ore; only an empty hand takes the click (and swings).
+     */
+    @Override
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
+        float hitY, float hitZ) {
+        if (!RedstoneOre.is(this.variants, world.getBlockMetadata(x, y, z))) {
+            return false;
+        }
+        if (world.isRemote) {
+            RedstoneOre.particles(world, x, y, z);
+        } else {
+            RedstoneOre.interact(world, x, y, z, this, this.variants);
+        }
+        return player.getHeldItem() == null;
     }
 
     boolean isMud(int meta) {
