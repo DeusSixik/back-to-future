@@ -1892,7 +1892,7 @@
    "trades": [
     {
      "wants": {
-      "item": "minecraft:pumpkin:0",
+      "item": "minecraft:pumpkin:4",
       "count": 6
      },
      "gives": {
@@ -6523,7 +6523,7 @@
       "count": 1
      },
      "gives": {
-      "item": "minecraft:pumpkin:0",
+      "item": "minecraft:pumpkin:4",
       "count": 1
      },
      "max_uses": 4,

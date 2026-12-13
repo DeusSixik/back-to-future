@@ -65,6 +65,7 @@ public class FutureOld {
         com.futureold.entity.DolphinsGrace.register();
         com.futureold.entity.ConduitPower.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.ConduitPower.BreakSpeed());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.ContainerLocks.Events());
         com.futureold.entity.Glowing.register();
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
         com.futureold.entity.Omens.register();
@@ -87,6 +88,9 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.TileModSign.class, MOD_ID + ":sign");
         GameRegistry.registerTileEntity(com.futureold.block.BlockBarrel.Tile.class, MOD_ID + ":barrel");
         GameRegistry.registerTileEntity(com.futureold.block.BlockPotentSulfur.Tile.class, MOD_ID + ":potent_sulfur");
+        // 26.3's uncarved pumpkin is the pumpkin item of damage 4 (MixinBlockPumpkin): picked and listed by damage
+        net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.pumpkin)
+            .setHasSubtypes(true);
         GameRegistry.registerTileEntity(com.futureold.block.BlockCrafter.Tile.class, MOD_ID + ":crafter");
         GameRegistry.registerTileEntity(com.futureold.block.BlockCopperChest.Tile.class, MOD_ID + ":copper_chest");
         GameRegistry.registerTileEntity(com.futureold.block.BlockShulkerBox.Tile.class, MOD_ID + ":shulker_box");

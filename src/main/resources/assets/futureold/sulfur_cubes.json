@@ -193,6 +193,7 @@
     "minecraft:lit_pumpkin:0",
     "minecraft:melon_block:0",
     "minecraft:pumpkin:0",
+    "minecraft:pumpkin:4",
     "minecraft:sponge:0"
    ],
    "buoyant": false,
@@ -1213,6 +1214,7 @@
   "minecraft:planks:4",
   "minecraft:planks:5",
   "minecraft:pumpkin:0",
+  "minecraft:pumpkin:4",
   "minecraft:quartz_block:0",
   "minecraft:quartz_block:1",
   "minecraft:quartz_block:2",

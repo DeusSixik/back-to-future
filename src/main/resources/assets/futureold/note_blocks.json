@@ -670,7 +670,7 @@
    "minecraft:skull:3"
   ],
   "didgeridoo": [
-   "minecraft:pumpkin:0"
+   "minecraft:pumpkin:4"
   ],
   "dragon": [
    "futureold:dragon_head:0",
@@ -1098,6 +1098,7 @@
    "minecraft:mycelium:0",
    "minecraft:nether_wart:0",
    "minecraft:piston:0",
+   "minecraft:pumpkin:0",
    "minecraft:rail:0",
    "minecraft:red_flower:0",
    "minecraft:red_flower:1",

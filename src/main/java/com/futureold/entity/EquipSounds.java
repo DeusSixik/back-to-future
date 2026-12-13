@@ -64,7 +64,7 @@ public final class EquipSounds {
             }
         }
         // The heads and the carved pumpkin (1.7.10's pumpkin): Equippable(HEAD), the generic sound
-        if (slot == 4 && (item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin)
+        if (slot == 4 && (item == Items.skull || item == Item.getItemFromBlock(Blocks.pumpkin) && stack.getItemDamage() != 4
             || item.isValidArmor(stack, 0, e))) {
             return FutureOld.MOD_ID + ":item.armor.equip_generic";
         }

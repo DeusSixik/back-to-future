@@ -13725,6 +13725,20 @@
    "ui/hud/hud_bubble"
   ]
  },
+ "block.pumpkin.carve": {
+  "category": "block",
+  "sounds": [
+   "block/pumpkin/carve1",
+   "block/pumpkin/carve2"
+  ]
+ },
+ "block.chest.locked": {
+  "category": "block",
+  "sounds": [
+   "block/chest/close_locked",
+   "block/chest/open_locked"
+  ]
+ },
  "block.honey_block.slide": {
   "category": "block",
   "sounds": [

@@ -4466,6 +4466,19 @@
   },
   {
    "pattern": [
+    "A",
+    "B"
+   ],
+   "key": {
+    "A": "minecraft:pumpkin:0",
+    "B": "minecraft:torch:0"
+   },
+   "result": "minecraft:lit_pumpkin:0",
+   "count": 1,
+   "replaces": true
+  },
+  {
+   "pattern": [
     "# #",
     "###"
    ],
@@ -9889,12 +9902,20 @@
   },
   {
    "ingredients": [
-    "minecraft:pumpkin:0",
+    "minecraft:pumpkin:4",
     "minecraft:sugar:0",
     "ore:futureold:eggs"
    ],
    "result": "minecraft:pumpkin_pie:0",
    "count": 1,
+   "replaces": true
+  },
+  {
+   "ingredients": [
+    "minecraft:pumpkin:4"
+   ],
+   "result": "minecraft:pumpkin_seeds:0",
+   "count": 4,
    "replaces": true
   },
   {
