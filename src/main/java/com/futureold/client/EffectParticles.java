@@ -398,6 +398,32 @@ public final class EffectParticles {
                 return true;
             case 2001:
                 return potShatters(world, x, y, z, data);
+            case 1000:
+                // 1.7.10's random.click for all three: 26.3's dispenser sounds
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.dispenser.dispense", 1.0F,
+                    1.0F, false);
+                return true;
+            case 1001:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.dispenser.fail", 1.0F, 1.2F,
+                    false);
+                return true;
+            case 1002:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.dispenser.launch", 1.0F,
+                    1.2F, false);
+                return true;
+            case com.futureold.block.OpenSounds.EVENT: {
+                // a door, trapdoor or gate: its set's sound, by whether the server saw it open (block/OpenSounds)
+                if (data != com.futureold.block.OpenSounds.OPEN && data != com.futureold.block.OpenSounds.CLOSED) {
+                    return false;
+                }
+                String sound = com.futureold.block.OpenSounds
+                    .sound(world, x, y, z, data == com.futureold.block.OpenSounds.OPEN);
+                if (sound == null) {
+                    return false;
+                }
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1.0F, random.nextFloat() * 0.1F + 0.9F, false);
+                return true;
+            }
             case 1009:
                 // 1.7.10's ghast fireball at 2.0: its blaze and fire charge dispensers are 26.3's 1018 (BLAZE_SHOOT)
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.blaze.shoot", 2.0F,

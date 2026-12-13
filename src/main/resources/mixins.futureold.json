@@ -104,6 +104,15 @@
     "early.MixinEntity",
     "early.MixinEntityLivingBase",
     "early.MixinEntityLivingBaseFall",
+    "early.MixinWorldOpenSounds",
+    "early.MixinBlockTripWireHookSounds",
+    "early.MixinBlockRedstoneComparatorSounds",
+    "early.MixinBlockRedstoneTorchSounds",
+    "early.MixinBlockLiquidSounds",
+    "early.MixinTileEntityEnderChestSounds",
+    "early.MixinTileEntityBeaconSounds",
+    "early.MixinContainerEnchantmentSounds",
+    "early.MixinTileEntityBrewingStandSounds",
     "early.MixinEntityLivingBaseSounds",
     "early.MixinEntityLivingSounds",
     "early.MixinEntityHorseSounds",
@@ -175,6 +184,7 @@
     "early.MixinSlotMerchantResultAdvancements"
   ],
   "client": [
+    "early.client.MixinBlockFurnaceSounds",
     "early.client.MixinEntityLivingBaseSoundsClient",
     "early.client.MixinRenderSnowMan",
     "early.client.MixinMusicTicker",

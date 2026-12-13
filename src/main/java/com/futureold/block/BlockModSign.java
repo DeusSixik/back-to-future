@@ -266,7 +266,9 @@ public class BlockModSign extends BlockContainer implements ModBlocks.HasVariant
         }
         TileModSign sign = (TileModSign) te;
         if (sign.waxed) {
-            sound(world, x, y, z, "block.sign.waxed_interact_fail");
+            // HangingSignBlockEntity.getSignInteractionFailedSoundEvent: the hanging ones' own
+            sound(world, x, y, z,
+                isHanging() ? "block.hanging_sign.waxed_interact_fail" : "block.sign.waxed_interact_fail");
             return true;
         }
         int meta = world.getBlockMetadata(x, y, z);
