@@ -2,6 +2,7 @@ package com.futureold.mixins.early.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.entity.EntityLivingBase;
 
@@ -17,7 +18,8 @@ import com.futureold.client.ParticleOrder;
 
 /**
  * The particles in the camera's medium drawn again after the water (client/ParticleOrder), right before the
- * translucent entities, with the same light, fog and state as vanilla's call before it. {@code require = 0}: if
+ * translucent entities, with the same light, fog and state as vanilla's call before it, and the rain and snow after
+ * them (skipped before the water, as 26.3's weather pass after the translucent one). {@code require = 0}: if
  * another mod changed renderWorld so that this point is gone, every particle stays before the water, as vanilla's.
  */
 @Mixin(EntityRenderer.class)
@@ -82,6 +84,17 @@ public abstract class MixinEntityRenderer {
         }
     }
 
+    @Shadow
+    protected abstract void renderRainSnow(float partial);
+
+    /** The rain and snow: vanilla's call before the water skipped when they are drawn after it (client/ParticleOrder). */
+    @Inject(method = "renderRainSnow", at = @At("HEAD"), cancellable = true)
+    private void futureold$weatherAfterWater(float partial, CallbackInfo ci) {
+        if (ParticleOrder.skipWeather()) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "renderWorld", at = @At("HEAD"))
     private void futureold$frame(float partial, long finish, CallbackInfo ci) {
         ParticleOrder.beginFrame(this.mc.renderViewEntity);
@@ -107,6 +120,19 @@ public abstract class MixinEntityRenderer {
         this.mc.effectRenderer.renderParticles(view, partial);
         disableLightmap(partial);
         ParticleOrder.endAfter();
+        if (ParticleOrder.weatherAfter()) {
+            // the state vanilla's call had: no depth written, faces culled, the world's fog (set above)
+            GL11.glDepthMask(false);
+            GL11.glEnable(GL11.GL_CULL_FACE);
+            ParticleOrder.weather(true);
+            try {
+                renderRainSnow(partial);
+            } finally {
+                ParticleOrder.weather(false);
+            }
+            OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+            GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+        }
         // back to what the translucent entities expect: no depth written, no blend, their light
         GL11.glDepthMask(false);
         GL11.glDisable(GL11.GL_BLEND);

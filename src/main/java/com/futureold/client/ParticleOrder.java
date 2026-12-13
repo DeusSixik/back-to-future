@@ -24,6 +24,11 @@ import com.futureold.compat.Waterlog;
  * The particles themselves draw as before. Until the call after the water is known to run (another mod may have
  * changed EntityRenderer.renderWorld), or with {@code -Dfutureold.particleOrder=false}, every particle is drawn before
  * it, as vanilla's.
+ * <p>
+ * The rain and snow (EntityRenderer.renderRainSnow) too: 1.7.10 drew them before the water, so a lake or ice under the
+ * falling snow was drawn over its flakes, which looked lying on it. As 26.3's weather pass after the translucent one,
+ * they are drawn after the water and those particles, when the camera is in the air; from under the water, before it,
+ * as vanilla's (the surface between still covers them).
  */
 public final class ParticleOrder {
 
@@ -72,6 +77,23 @@ public final class ParticleOrder {
 
     public static void endAfter() {
         after = false;
+    }
+
+    /** Drawing the weather after the water now (its own call is not skipped). */
+    private static boolean weatherNow;
+
+    /** Whether vanilla's call of the weather, before the water, is skipped: it is drawn after it this frame. */
+    public static boolean skipWeather() {
+        return ON && hooked && !cameraInWater && !weatherNow;
+    }
+
+    /** Whether the weather is drawn in the call after the water (it was skipped before it). */
+    public static boolean weatherAfter() {
+        return ON && hooked && !cameraInWater;
+    }
+
+    public static void weather(boolean now) {
+        weatherNow = now;
     }
 
     /** Under the water's surface at a place (as Entity.isInsideOfMaterial), or in a waterlogged block. */
