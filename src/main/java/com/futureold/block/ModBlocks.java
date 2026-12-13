@@ -334,7 +334,7 @@ public final class ModBlocks {
         switch (spec.kind) {
             case "cube":
             case "glazed":
-                return new BlockCube(spec, m);
+                return BlockPotentSulfur.is(spec) ? new BlockPotentSulfur(spec, m) : new BlockCube(spec, m);
             case "lodestone":
                 return new BlockLodestone(spec, m);
             case "barrier":

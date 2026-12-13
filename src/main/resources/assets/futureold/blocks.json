@@ -6298,7 +6298,84 @@
      "resistance": 6.0,
      "tool": "pickaxe",
      "level": 0,
-     "light": 0
+     "light": 0,
+     "special": "potent_sulfur"
+    },
+    {
+     "meta": 1,
+     "id": "potent_sulfur",
+     "tex": [
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur"
+     ],
+     "hardness": 1.5,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "potent_sulfur:wet",
+     "base": 0
+    },
+    {
+     "meta": 2,
+     "id": "potent_sulfur",
+     "tex": [
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur"
+     ],
+     "hardness": 1.5,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "potent_sulfur:dormant",
+     "base": 0
+    },
+    {
+     "meta": 3,
+     "id": "potent_sulfur",
+     "tex": [
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur"
+     ],
+     "hardness": 1.5,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "potent_sulfur:erupting",
+     "base": 0
+    },
+    {
+     "meta": 4,
+     "id": "potent_sulfur",
+     "tex": [
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur",
+      "potent_sulfur"
+     ],
+     "hardness": 1.5,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "special": "potent_sulfur:continuous",
+     "base": 0
     }
    ]
   },

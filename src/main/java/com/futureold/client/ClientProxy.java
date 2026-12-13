@@ -448,6 +448,21 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
+    @Override
+    public void sulfurBubble(World world, double x, double y, double z) {
+        SulfurParticles.bubble(world, x, y, z);
+    }
+
+    @Override
+    public void noxiousGasCloud(World world, double x, double y, double z) {
+        SulfurParticles.gasCloud(world, x, y, z);
+    }
+
+    @Override
+    public void geyser(World world, double x, double y, double z, int waterBlocks) {
+        SulfurParticles.geyser(world, x, y, z, waterBlocks);
+    }
+
     /**
      * BreakingItemParticle.SulfurCubeProvider: an item particle (1.7.10's breaking one: gravity 1, half size, a bit of
      * the sprite) of the sulfur_cube_goo sprite (an item icon, item/ItemSulfurCubeBucket's).

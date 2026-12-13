@@ -105,6 +105,15 @@ public class CommonProxy {
     /** A soul or copper torch's flame, of its sprite (client). */
     public void torchFlame(World world, double x, double y, double z, IIcon icon) {}
 
+    /** ParticleTypes.SULFUR_BUBBLES, always visible (client). */
+    public void sulfurBubble(World world, double x, double y, double z) {}
+
+    /** ParticleTypes.NOXIOUS_GAS_CLOUD at a potent sulfur's gas source (client). */
+    public void noxiousGasCloud(World world, double x, double y, double z) {}
+
+    /** ParticleTypes.GEYSER over so many water blocks (client). */
+    public void geyser(World world, double x, double y, double z, int waterBlocks) {}
+
     /** ParticleTypes.SULFUR_CUBE_GOO (client). */
     public void sulfurCubeGoo(World world, double x, double y, double z) {}
 

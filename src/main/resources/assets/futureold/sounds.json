@@ -13461,6 +13461,119 @@
    "ambient/weather/rain4"
   ]
  },
+ "block.potent_sulfur.noxious_gas": {
+  "category": "ambient",
+  "sounds": [
+   "block/potent_sulfur/noxious_gas/ambient1",
+   "block/potent_sulfur/noxious_gas/ambient2",
+   "block/potent_sulfur/noxious_gas/ambient3",
+   "block/potent_sulfur/noxious_gas/ambient4",
+   "block/potent_sulfur/noxious_gas/ambient5",
+   "block/potent_sulfur/noxious_gas/ambient6",
+   "block/potent_sulfur/noxious_gas/ambient7",
+   "block/potent_sulfur/noxious_gas/ambient8",
+   "block/potent_sulfur/noxious_gas/ambient9",
+   "block/potent_sulfur/noxious_gas/ambient10",
+   "block/potent_sulfur/noxious_gas/ambient11",
+   "block/potent_sulfur/noxious_gas/ambient12",
+   "block/potent_sulfur/noxious_gas/ambient13",
+   "block/potent_sulfur/noxious_gas/ambient14"
+  ]
+ },
+ "block.potent_sulfur.geyser_eruption": {
+  "category": "block",
+  "sounds": [
+   "block/potent_sulfur/sulfur_spring/eruption1",
+   "block/potent_sulfur/sulfur_spring/eruption2",
+   "block/potent_sulfur/sulfur_spring/eruption3",
+   "block/potent_sulfur/sulfur_spring/eruption4",
+   "block/potent_sulfur/sulfur_spring/eruption5",
+   "block/potent_sulfur/sulfur_spring/eruption6",
+   "block/potent_sulfur/sulfur_spring/eruption7",
+   "block/potent_sulfur/sulfur_spring/eruption8"
+  ]
+ },
+ "block.potent_sulfur.geyser_eruption_active": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active1",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active2",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active3",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active4",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active5",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active6",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active7",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/sulfur_spring/eruption_active8",
+    "volume": 2.0
+   }
+  ]
+ },
+ "block.potent_sulfur.geyser_continuous_eruption": {
+  "category": "block",
+  "sounds": [
+   "block/potent_sulfur/geyser_continuous/eruption1",
+   "block/potent_sulfur/geyser_continuous/eruption2",
+   "block/potent_sulfur/geyser_continuous/eruption3",
+   "block/potent_sulfur/geyser_continuous/eruption4",
+   "block/potent_sulfur/geyser_continuous/eruption5",
+   "block/potent_sulfur/geyser_continuous/eruption6"
+  ]
+ },
+ "block.potent_sulfur.geyser_continuous_eruption_active": {
+  "category": "block",
+  "sounds": [
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active1",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active2",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active3",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active4",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active5",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active6",
+    "volume": 2.0
+   },
+   {
+    "name": "block/potent_sulfur/geyser_continuous/eruption_active7",
+    "volume": 2.0
+   }
+  ]
+ },
  "block.honey_block.slide": {
   "category": "block",
   "sounds": [
