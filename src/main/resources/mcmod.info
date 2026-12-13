@@ -10,7 +10,7 @@
 		"updateUrl": "",
 		"authorList": ["Grihail"],
 		"credits": "Textures, sounds and names: Minecraft 26.3 by Mojang",
-		"logoFile": "",
+		"logoFile": "pack.png",
 		"screenshots": [],
 		"parent": "",
 		"requiredMods": ["unimixins", "modernposes"],
