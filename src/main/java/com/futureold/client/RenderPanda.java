@@ -49,7 +49,6 @@ public class RenderPanda extends RenderLiving {
         ModelPanda model = entity.isChild() ? this.baby : this.adult;
         model.partialTicks = partial;
         this.mainModel = model;
-        this.shadowSize = entity.isChild() ? 0.45F : 0.9F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

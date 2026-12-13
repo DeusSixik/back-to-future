@@ -183,6 +183,10 @@ public final class Copper {
             if (te instanceof net.minecraft.inventory.IInventory) {
                 // Not dropped by breakBlock as the old block goes
                 net.minecraft.inventory.IInventory inv = (net.minecraft.inventory.IInventory) te;
+                if (te instanceof LootContainers.Holder h) {
+                    // its loot not rolled yet goes with the saved tag (clearing the slots would roll it here)
+                    h.futureold$setLootTable(null);
+                }
                 for (int i = 0; i < inv.getSizeInventory(); i++) {
                     inv.setInventorySlotContents(i, null);
                 }

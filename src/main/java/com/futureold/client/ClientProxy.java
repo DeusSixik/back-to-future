@@ -796,6 +796,17 @@ public class ClientProxy extends CommonProxy {
         // 1.7.10's pig with 26.3's variants and models (entity/Pigs)
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityPig.class, new RenderPig26());
+        // 1.7.10's ocelot with 26.3's models (entity/Ocelots)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityOcelot.class, new RenderOcelot26());
+        // 1.7.10's cow and mooshroom with 26.3's variants, models and mushrooms (entity/Cows, entity/Mooshrooms)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityCow.class, new RenderCow26());
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityMooshroom.class, new RenderMooshroom26());
+        // 1.7.10's sheep with 26.3's models, wool and undercoat layers (entity/Sheeps)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntitySheep.class, new RenderSheep26());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityShulkerBullet.class, new RenderShulkerBullet());
         RenderingRegistry.registerEntityRenderingHandler(

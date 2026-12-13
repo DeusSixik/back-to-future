@@ -52,7 +52,6 @@ public class RenderLlama extends RenderLiving {
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         this.mainModel = entity.isChild() ? this.baby : this.adult;
-        this.shadowSize = entity.isChild() ? 0.35F : 0.7F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

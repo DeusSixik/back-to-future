@@ -58,7 +58,7 @@ public class RenderNautilus extends RenderLiving {
             this.shadowSize = 0.7F;
         } else {
             this.mainModel = entity.isChild() ? this.baby : this.adult;
-            this.shadowSize = entity.isChild() ? 0.35F : 0.7F;
+            this.shadowSize = 0.7F;
         }
         super.doRender(entity, x, y, z, yaw, partial);
     }

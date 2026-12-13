@@ -105,6 +105,8 @@ public final class WolfArmor {
                 return;
             }
             ItemStack armor = get(wolf);
+            // player_interacted_with_entity: the cancelled event keeps 1.7.10's interactWith from firing it
+            ItemStack used = held.copy();
             boolean done = false;
             if (held.getItem() == Items.shears && armor != null && !player.isSneaking()) {
                 if (!wolf.worldObj.isRemote) {
@@ -137,6 +139,9 @@ public final class WolfArmor {
                 done = true;
             }
             if (done) {
+                if (!wolf.worldObj.isRemote) {
+                    com.futureold.advancement.Triggers.interactedWithEntity(player, used, wolf);
+                }
                 if (held.stackSize <= 0) {
                     player.destroyCurrentEquippedItem();
                 }

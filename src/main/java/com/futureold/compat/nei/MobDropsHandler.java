@@ -219,6 +219,23 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                     com.futureold.entity.Pigs.setVariant(pig, v);
                     list.add(mob(name, pig, kindName(kinds[v - 1]), ours, loot));
                 }
+            } else if (entity instanceof net.minecraft.entity.passive.EntityMooshroom) {
+                // 26.3's brown mooshroom (entity/Mooshrooms), its look
+                net.minecraft.entity.passive.EntityMooshroom brown = (net.minecraft.entity.passive.EntityMooshroom) create(
+                    name,
+                    world);
+                com.futureold.entity.Mooshrooms.setVariant(brown, com.futureold.entity.Mooshrooms.BROWN);
+                list.add(mob(name, brown, kindName("brown_mooshroom"), ours, loot));
+            } else if (entity instanceof net.minecraft.entity.passive.EntityCow) {
+                // 26.3's variants (entity/Cows): the warm and the cold one, their looks
+                String[] kinds = { "warm_cow", "cold_cow" };
+                for (int v = 1; v <= kinds.length; v++) {
+                    net.minecraft.entity.passive.EntityCow cow = (net.minecraft.entity.passive.EntityCow) create(
+                        name,
+                        world);
+                    com.futureold.entity.Cows.setVariant(cow, v);
+                    list.add(mob(name, cow, kindName(kinds[v - 1]), ours, loot));
+                }
             } else if (entity instanceof EntityHorse) {
                 String[] kinds = { "donkey", "mule", "zombie_horse", "skeleton_horse" };
                 for (int t = 1; t <= kinds.length; t++) {

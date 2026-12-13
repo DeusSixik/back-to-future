@@ -55,7 +55,6 @@ public class RenderBee extends RenderLiving {
         ModelBee model = entity.isChild() ? this.baby : this.adult;
         model.partial = partial;
         this.mainModel = model;
-        this.shadowSize = entity.isChild() ? 0.2F : 0.4F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

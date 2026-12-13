@@ -1115,6 +1115,7 @@
     "minecraft:item_frame:0",
     "futureold:glow_item_frame:0",
     "minecraft:painting:0",
+    "@paintings",
     "minecraft:bookshelf:0",
     "futureold:chiseled_bookshelf:0",
     "futureold:item_shelf_2:0",

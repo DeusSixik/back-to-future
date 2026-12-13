@@ -34,7 +34,6 @@ public class RenderSniffer extends RenderLiving {
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         this.mainModel = entity.isChild() ? this.baby : this.adult;
-        this.shadowSize = entity.isChild() ? 1.1F * 0.5F : 1.1F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

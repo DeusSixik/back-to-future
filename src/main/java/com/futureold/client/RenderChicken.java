@@ -45,7 +45,6 @@ public class RenderChicken extends RenderLiving {
         EntityChicken chicken = (EntityChicken) entity;
         this.mainModel = chicken.isChild() ? this.baby
             : Chickens.variant(chicken) == TemperatureVariants.COLD ? this.cold : this.normal;
-        this.shadowSize = chicken.isChild() ? 0.15F : 0.3F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

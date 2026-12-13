@@ -178,6 +178,11 @@ public final class Predicates {
             String wood = com.futureold.entity.EntityModBoat.TYPES[b.type];
             return wood + (b.chest ? "_chest" : "") + (wood.equals("bamboo") ? "_raft" : "_boat");
         }
+        if (e instanceof net.minecraft.entity.boss.EntityDragonPart
+            && ((net.minecraft.entity.boss.EntityDragonPart) e).entityDragonObj instanceof Entity) {
+            // EnderDragonPart: its dragon's type
+            return typeOf((Entity) ((net.minecraft.entity.boss.EntityDragonPart) e).entityDragonObj);
+        }
         String id = EntityTags.typeId(e);
         if (id == null) {
             String name = net.minecraft.entity.EntityList.getEntityString(e);
@@ -396,6 +401,10 @@ public final class Predicates {
         double bestSq = Double.MAX_VALUE;
         for (Object o : player.worldObj.getEntitiesWithinAABBExcludingEntity(player, box)) {
             Entity t = (Entity) o;
+            if (!t.canBeCollidedWith()) {
+                // EntitySelector.CAN_BE_PICKED: not items, orbs, seats
+                continue;
+            }
             float r = t.getCollisionBorderSize();
             AxisAlignedBB tb = t.boundingBox.expand(r, r, r);
             MovingObjectPosition hit = tb.calculateIntercept(eye, end);

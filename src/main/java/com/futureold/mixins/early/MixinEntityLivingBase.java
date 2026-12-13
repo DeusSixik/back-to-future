@@ -77,7 +77,7 @@ public abstract class MixinEntityLivingBase {
 
     /**
      * EntityTypes' eye height of 1.7.10's mobs that 26.3 changed: the chicken's (entity/Chickens), a piglet's
-     * (entity/Pigs), the villager's.
+     * (entity/Pigs), the cow's (entity/Cows), the sheep's (entity/Sheeps), the villager's.
      */
     @Inject(method = "getEyeHeight", at = @At("HEAD"), cancellable = true)
     private void futureold$eyeHeight(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
@@ -87,6 +87,13 @@ public abstract class MixinEntityLivingBase {
         } else if ((Object) this instanceof net.minecraft.entity.passive.EntityPig) {
             cir.setReturnValue(
                 com.futureold.entity.Pigs.eyeHeight((net.minecraft.entity.passive.EntityPig) (Object) this));
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntityCow) {
+            // a cow's and a mooshroom's 1.3, their calf's 0.69 (entity/Cows)
+            cir.setReturnValue(
+                com.futureold.entity.Cows.eyeHeight((net.minecraft.entity.passive.EntityCow) (Object) this));
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntitySheep) {
+            cir.setReturnValue(
+                com.futureold.entity.Sheeps.eyeHeight((net.minecraft.entity.passive.EntitySheep) (Object) this));
         } else if ((Object) this instanceof net.minecraft.entity.passive.EntityVillager) {
             // the villager's 1.62, its baby's 0.63
             // the sleeping pose's 0.2

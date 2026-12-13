@@ -9,13 +9,45 @@ import net.minecraft.tileentity.TileEntity;
 
 /**
  * 27 slots of a container (barrel, copper chest, shulker box), saved as vanilla's chests are ("Items", by "Slot"), and
- * how many players have it open (the block's event 1 tells the clients, for lids and sounds).
+ * how many players have it open (the block's event 1 tells the clients, for lids and sounds). A loot table structure
+ * generation gave it is kept until its slots are first used or a player opens it (26.3's
+ * RandomizableContainerBlockEntity: {@link LootContainers}).
  */
-public abstract class TileInventory extends TileEntity implements IInventory {
+public abstract class TileInventory extends TileEntity implements IInventory, LootContainers.Holder {
 
     protected ItemStack[] items = new ItemStack[27];
     /** Players looking inside now (server; the clients learn it from the block event). */
     public int viewers;
+    /** The loot table not rolled yet (26.3's id), and its seed: {@link LootContainers}. */
+    private String lootTable;
+    private long lootSeed;
+
+    @Override
+    public String futureold$lootTable() {
+        return this.lootTable;
+    }
+
+    @Override
+    public void futureold$setLootTable(String table) {
+        this.lootTable = table;
+    }
+
+    @Override
+    public long futureold$lootSeed() {
+        return this.lootSeed;
+    }
+
+    @Override
+    public void futureold$setLootSeed(long seed) {
+        this.lootSeed = seed;
+    }
+
+    /** unpackLootTable(null) before a slot is read or changed, as 26.3's getItem, removeItem, setItem, isEmpty. */
+    private void unpack() {
+        if (this.lootTable != null) {
+            LootContainers.unpack(this, null);
+        }
+    }
 
     /** The name the GUI shows (the block's). */
     protected abstract String name();
@@ -27,11 +59,13 @@ public abstract class TileInventory extends TileEntity implements IInventory {
 
     @Override
     public ItemStack getStackInSlot(int slot) {
+        unpack();
         return this.items[slot];
     }
 
     @Override
     public ItemStack decrStackSize(int slot, int count) {
+        unpack();
         ItemStack s = this.items[slot];
         if (s == null) {
             return null;
@@ -48,6 +82,7 @@ public abstract class TileInventory extends TileEntity implements IInventory {
 
     @Override
     public ItemStack getStackInSlotOnClosing(int slot) {
+        unpack();
         ItemStack s = this.items[slot];
         this.items[slot] = null;
         return s;
@@ -55,6 +90,7 @@ public abstract class TileInventory extends TileEntity implements IInventory {
 
     @Override
     public void setInventorySlotContents(int slot, ItemStack stack) {
+        unpack();
         this.items[slot] = stack;
         if (stack != null && stack.stackSize > getInventoryStackLimit()) {
             stack.stackSize = getInventoryStackLimit();
@@ -145,6 +181,7 @@ public abstract class TileInventory extends TileEntity implements IInventory {
     }
 
     public boolean isEmpty() {
+        unpack();
         for (ItemStack s : this.items) {
             if (s != null) {
                 return false;
@@ -157,12 +194,14 @@ public abstract class TileInventory extends TileEntity implements IInventory {
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         writeItems(tag);
+        LootContainers.write(this, tag);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         readItems(tag);
+        LootContainers.read(this, tag);
     }
 
 }

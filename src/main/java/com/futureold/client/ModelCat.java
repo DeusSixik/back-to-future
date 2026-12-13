@@ -3,6 +3,7 @@ package com.futureold.client;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 
 import org.lwjgl.opengl.GL11;
@@ -13,7 +14,8 @@ import com.futureold.entity.EntityCat;
  * 26.3's AdultCatModel (AdultFelineModel's mesh, scaled to 0.8) and BabyCatModel (BabyFelineModel's), with their
  * animation: a crouching or running cat holds its tail out, a sitting one sits up, a lying one rolls onto its side
  * (the renderer turns it) with its legs and tail stretched, a relaxing one looks up. The collar is the same mesh grown
- * a little.
+ * a little. The ocelot's AdultOcelotModel and BabyOcelotModel are the same meshes unscaled, never sitting or lying
+ * (client/RenderOcelot26).
  */
 public class ModelCat extends ModelBase {
 
@@ -35,13 +37,23 @@ public class ModelCat extends ModelBase {
     private final float[][] defaults;
     /** The cat's pose's partial tick (the renderer sets it). */
     float partial;
+    /** The pose of the feline drawn (FelineRenderState): the cat's, an ocelot's none. */
+    private boolean sitting;
+    private float lieDown;
+    private float lieDownTail;
+    private float relax;
 
     /**
      * @param collar the collar's copy: the adult's mesh grown by 0.01 (CubeDeformation), the baby's scaled to 1.01
      */
     public ModelCat(boolean baby, boolean collar) {
+        this(baby, collar, false);
+    }
+
+    /** @param ocelot the ocelot's models: the adult's mesh not scaled to 0.8 (AdultOcelotModel) */
+    public ModelCat(boolean baby, boolean collar, boolean ocelot) {
         this.baby = baby;
-        float scale = baby ? collar ? 1.01F : 1.0F : 0.8F;
+        float scale = baby ? collar ? 1.01F : 1.0F : ocelot ? 1.0F : 0.8F;
         this.rootScale = scale;
         this.rootY = 24.016F * (1.0F - scale);
         if (!baby) {
@@ -145,7 +157,19 @@ public class ModelCat extends ModelBase {
     public void render(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float headYaw,
         float headPitch, float scale) {
         resetPose();
-        EntityCat cat = (EntityCat) entity;
+        EntityLivingBase cat = (EntityLivingBase) entity;
+        if (entity instanceof EntityCat) {
+            EntityCat c = (EntityCat) entity;
+            this.sitting = c.isInSittingPose();
+            this.lieDown = c.getLieDownAmount(this.partial);
+            this.lieDownTail = c.getLieDownAmountTail(this.partial);
+            this.relax = c.getRelaxStateOneAmount(this.partial);
+        } else {
+            this.sitting = false;
+            this.lieDown = 0.0F;
+            this.lieDownTail = 0.0F;
+            this.relax = 0.0F;
+        }
         if (this.baby) {
             setupBabyAnim(cat, limbSwing, limbSwingAmount, headYaw, headPitch);
         } else {
@@ -165,7 +189,7 @@ public class ModelCat extends ModelBase {
         return from + a * MathHelper.wrapAngleTo180_float(to - from);
     }
 
-    private void setupWalk(EntityCat cat, float pos, float speed, boolean sitting) {
+    private void setupWalk(EntityLivingBase cat, float pos, float speed, boolean sitting) {
         if (sitting) {
             return;
         }
@@ -189,7 +213,7 @@ public class ModelCat extends ModelBase {
     }
 
     /** The crouching or running tail, and the head (both models alike). */
-    private void setupTailAndHead(EntityCat cat, float ageScale, float headYaw, float headPitch) {
+    private void setupTailAndHead(EntityLivingBase cat, float ageScale, float headYaw, float headPitch) {
         if (cat.isSneaking()) {
             this.body.rotationPointY += 1.0F * ageScale;
             this.head.rotationPointY += 2.0F * ageScale;
@@ -209,9 +233,9 @@ public class ModelCat extends ModelBase {
     }
 
     /** AdultFelineModel.setupAnim. */
-    private void setupAdultAnim(EntityCat cat, float pos, float speed, float headYaw, float headPitch) {
+    private void setupAdultAnim(EntityLivingBase cat, float pos, float speed, float headYaw, float headPitch) {
         float ageScale = 1.0F;
-        boolean sitting = cat.isInSittingPose();
+        boolean sitting = this.sitting;
         setupTailAndHead(cat, ageScale, headYaw, headPitch);
         if (!sitting) {
             this.body.rotateAngleX = PI / 2;
@@ -242,7 +266,7 @@ public class ModelCat extends ModelBase {
             this.rightHindLeg.rotationPointY += 3.0F * ageScale;
             this.rightHindLeg.rotationPointZ -= 4.0F * ageScale;
         }
-        float lieDown = cat.getLieDownAmount(this.partial);
+        float lieDown = this.lieDown;
         if (lieDown > 0.0F) {
             this.head.rotateAngleZ = rotLerp(lieDown, this.head.rotateAngleZ, -1.2707963F);
             this.head.rotateAngleY = rotLerp(lieDown, this.head.rotateAngleY, 1.2707963F);
@@ -255,20 +279,20 @@ public class ModelCat extends ModelBase {
             this.rightHindLeg.rotateAngleZ = -0.5F;
             this.rightHindLeg.rotationPointX += 0.8F * ageScale;
             this.rightHindLeg.rotationPointY += 2.0F * ageScale;
-            float tail = cat.getLieDownAmountTail(this.partial);
+            float tail = this.lieDownTail;
             this.tail1.rotateAngleX = rotLerp(tail, this.tail1.rotateAngleX, 0.8F);
             this.tail2.rotateAngleX = rotLerp(tail, this.tail2.rotateAngleX, -0.4F);
         }
-        float relax = cat.getRelaxStateOneAmount(this.partial);
+        float relax = this.relax;
         if (relax > 0.0F) {
             this.head.rotateAngleX = rotLerp(relax, this.head.rotateAngleX, -0.58177644F);
         }
     }
 
     /** BabyFelineModel.setupAnim. */
-    private void setupBabyAnim(EntityCat cat, float pos, float speed, float headYaw, float headPitch) {
+    private void setupBabyAnim(EntityLivingBase cat, float pos, float speed, float headYaw, float headPitch) {
         float ageScale = 0.5F;
-        boolean sitting = cat.isInSittingPose();
+        boolean sitting = this.sitting;
         setupTailAndHead(cat, ageScale, headYaw, headPitch);
         setupWalk(cat, pos, speed, sitting);
         if (sitting) {
@@ -281,7 +305,7 @@ public class ModelCat extends ModelBase {
             this.leftHindLeg.rotationPointZ -= 0.9F;
             this.rightHindLeg.rotationPointZ -= 0.9F;
         }
-        float lieDown = cat.getLieDownAmount(this.partial);
+        float lieDown = this.lieDown;
         if (lieDown > 0.0F) {
             this.body.rotationPointX++;
             this.head.rotateAngleX = rotLerp(lieDown, this.head.rotateAngleX, PI / 18);
@@ -304,7 +328,7 @@ public class ModelCat extends ModelBase {
             this.rightHindLeg.rotationPointZ += 0.5F;
             this.leftHindLeg.rotationPointX++;
             this.leftHindLeg.rotationPointZ--;
-            float tail = cat.getLieDownAmountTail(this.partial);
+            float tail = this.lieDownTail;
             this.tail1.rotateAngleX = this.tail1.rotateAngleX + rotLerp(tail, this.tail1.rotateAngleX, -PI / 6);
             this.tail1.rotateAngleY = this.tail1.rotateAngleY + rotLerp(tail, this.tail1.rotateAngleY, 0.0F);
             this.tail1.rotateAngleZ = this.tail1.rotateAngleZ + rotLerp(tail, this.tail1.rotateAngleZ, -PI / 18);
@@ -312,7 +336,7 @@ public class ModelCat extends ModelBase {
             this.tail1.rotationPointY += 0.5F;
             this.tail1.rotationPointZ -= 0.25F;
         }
-        float relax = cat.getRelaxStateOneAmount(this.partial);
+        float relax = this.relax;
         if (relax > 0.0F) {
             this.head.rotateAngleX = rotLerp(relax, this.head.rotateAngleX, -0.58177644F);
         }

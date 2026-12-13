@@ -186,6 +186,10 @@ public final class CreativeOrder {
                             }
                         }
                         break;
+                    case "@paintings":
+                        // 26.3's generatePresetPaintings: a painting of each placeable variant (entity/Paintings)
+                        add.addAll(com.futureold.entity.Paintings.creativeStacks());
+                        break;
                     case "@ominous_vault":
                         // The vault's item of damage 1 (block/BlockVault)
                         net.minecraft.block.Block vault = com.futureold.block.ModBlocks.get("vault");

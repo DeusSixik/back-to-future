@@ -69,6 +69,8 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Glowing.Ticks());
         com.futureold.entity.Omens.register();
         com.futureold.entity.HeroOfTheVillage.register();
+        // 26.3's paintings as 1.7.10's arts (EntityPainting.EnumArt), before any is loaded or sent
+        com.futureold.entity.Paintings.register();
         com.futureold.entity.PotionEffects26.register();
         // 26.3's colors of 1.7.10's effects, before any potion's color is cached
         com.futureold.entity.VanillaEffects.colors();

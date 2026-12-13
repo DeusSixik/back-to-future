@@ -48,14 +48,16 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
  * 26.3's block, as its tile's. Not through the tiles' setters (TrialSpawner.setConfigs, Vault.setOminous): they mark
  * the tile changed through the world, which would make the chunk again.
  * <p>
- * A container's loot is rolled then, as 26.3 rolls it when the container is first opened (LootTable.fill with the
- * table's seed: shuffled into random slots, stacks split), from the generator's tables (block/TrialSpawners.roll,
- * trial_spawners.json: the tables the ported generation names). The items go in by NBT: the tile entity's own setters
- * would mark the chunk dirty through the world, which has not the chunk yet (and would make it again). Their
- * exploration maps are made when the chunk is in the world ({@link #explore(net.minecraft.world.WorldServer, Chunk)}).
- * A mineshaft's chest minecart gets its loot the same way ({@link #loot}) when it is made (Entities26).
+ * A container's loot table and seed go into its tile entity by NBT (26.3's "LootTable", "LootTableSeed"), and are
+ * rolled as 26.3 rolls them, when the container is first opened or its slots used (block/LootContainers: LootTable.fill
+ * with the table's seed, shuffled into random slots, stacks split — {@link #loot} — over the generator's tables,
+ * block/TrialSpawners.roll, trial_spawners.json; the player opening it gets player_generates_container_loot). By NBT:
+ * the tile entity's own setters would mark the chunk dirty through the world, which has not the chunk yet (and would
+ * make it again). A container that keeps no table (a decorated pot) gets its loot rolled here; its exploration maps
+ * are made when the chunk is in the world ({@link #explore(net.minecraft.world.WorldServer, Chunk)}). A mineshaft's
+ * chest minecart keeps its table the same way (Entities26).
  */
-final class BlockEntities26 {
+public final class BlockEntities26 {
 
     private BlockEntities26() {}
 
@@ -212,6 +214,10 @@ final class BlockEntities26 {
      * (TrialSpawners.explore).
      */
     static void explore(net.minecraft.world.WorldServer world, IInventory inventory, double x, double y, double z) {
+        if (com.futureold.block.LootContainers.pending(inventory)) {
+            // its loot not rolled yet: reading its slots would roll it (block/LootContainers, which explores then)
+            return;
+        }
         for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (TrialSpawners.toExplore(stack)) {
@@ -244,9 +250,10 @@ final class BlockEntities26 {
                 spawner.func_145881_a().setEntityName(name);
             }
         }
-        if (gen.lootTable != null && te instanceof BlockBrushable.Tile) {
-            // suspicious sand or gravel: its table (archaeology.json) is rolled at the first stroke, as 26.3's; by NBT,
-            // not setLootTable (it marks the chunk through the world)
+        if (gen.lootTable != null && (te instanceof BlockBrushable.Tile || te instanceof com.futureold.block.LootContainers.Holder)) {
+            // suspicious sand or gravel: its table (archaeology.json) is rolled at the first stroke, as 26.3's; a
+            // chest, barrel, dispenser...: when it is first opened or used (block/LootContainers); by NBT, not
+            // setLootTable (it marks the chunk through the world)
             NBTTagCompound nbt = new NBTTagCompound();
             te.writeToNBT(nbt);
             nbt.setString("LootTable", gen.lootTable);
@@ -444,10 +451,11 @@ final class BlockEntities26 {
     }
 
     /**
-     * A container's loot (a chest's, a chest minecart's: Entities26), 26.3's LootTable.fill with the table's seed over
-     * an empty container of the size (TrialSpawners.roll over the generator's tables): its slots, null where empty.
+     * A container's loot (a chest's, a chest minecart's: block/LootContainers; a decorated pot's), 26.3's LootTable.fill
+     * with the table's seed over an empty container of the size (TrialSpawners.roll over the generator's tables): its
+     * slots, null where empty.
      */
-    static ItemStack[] loot(String table, long seed, int size, String biome) {
+    public static ItemStack[] loot(String table, long seed, int size, String biome) {
         Random random = new Random(seed);
         // the biome where the container is: its entries' location_check is tested at the roll, as 26.3's
         return fill(size, TrialSpawners.roll(table, random, biome), random);

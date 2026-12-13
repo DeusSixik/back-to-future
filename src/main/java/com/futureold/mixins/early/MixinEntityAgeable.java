@@ -21,7 +21,8 @@ import com.futureold.entity.AgeLock;
 public abstract class MixinEntityAgeable implements AgeLock.Lockable {
 
     /**
-     * A chicken's and a pig's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens, entity/Pigs).
+     * A chicken's, a pig's and a cow's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens,
+     * entity/Pigs, entity/Cows).
      */
     @Inject(method = "setScaleForAge", at = @At("HEAD"), cancellable = true)
     private void futureold$chickenSize(boolean child, CallbackInfo ci) {
@@ -30,6 +31,10 @@ public abstract class MixinEntityAgeable implements AgeLock.Lockable {
             ci.cancel();
         } else if ((Object) this instanceof net.minecraft.entity.passive.EntityPig) {
             com.futureold.entity.Pigs.resize((net.minecraft.entity.passive.EntityPig) (Object) this, child);
+            ci.cancel();
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntityCow) {
+            // a cow's and a mooshroom's, and their adult's 26.3 size (entity/Cows)
+            com.futureold.entity.Cows.resize((net.minecraft.entity.passive.EntityCow) (Object) this, child);
             ci.cancel();
         }
     }

@@ -14,7 +14,7 @@ import com.futureold.block.BlockBanner;
 import com.futureold.entity.Wolves;
 
 /**
- * 26.3's WolfRenderer for 1.7.10's wolf: the adult's or the pup's model (shadow 0.5, halved for a pup), its variant's
+ * 26.3's WolfRenderer for 1.7.10's wolf: the adult's or the pup's model (shadow 0.5, halved for a pup by 1.7.10's renderShadow), its variant's
  * texture (WolfVariant: wild, tame or angry, the pup's own), darker while wet (getModelTint by getWetShade: 0.75 up to
  * 1 as it shakes), then WolfArmorLayer (client/WolfArmorRender) and WolfCollarLayer: a tame wolf's collar in its dye's
  * color, the pup's its own.
@@ -53,7 +53,6 @@ public class RenderWolf26 extends RenderLiving {
         ModelWolf26 model = entity.isChild() ? this.baby : this.adult;
         model.partial = partial;
         this.mainModel = model;
-        this.shadowSize = entity.isChild() ? 0.25F : 0.5F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

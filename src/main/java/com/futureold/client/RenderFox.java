@@ -45,7 +45,6 @@ public class RenderFox extends RenderLiving {
         ModelFox model = entity.isChild() ? this.baby : this.adult;
         model.partialTicks = partial;
         this.mainModel = model;
-        this.shadowSize = entity.isChild() ? 0.2F : 0.4F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

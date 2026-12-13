@@ -43,7 +43,6 @@ public class RenderCamel extends RenderLiving {
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         boolean baby = entity.isChild() && !(entity instanceof EntityCamelHusk);
         this.mainModel = baby ? this.baby : this.adult;
-        this.shadowSize = entity.isChild() ? 0.35F : 0.7F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

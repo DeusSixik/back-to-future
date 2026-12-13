@@ -13,7 +13,7 @@ import com.futureold.entity.TemperatureVariants;
 
 /**
  * 26.3's PigRenderer for 1.7.10's pig: its variant's model (PigModel, the cold one's ColdPigModel, a piglet's
- * BabyPigModel) and texture (the piglet's its own), shadow 0.7 (halved for a piglet), and the saddle layer
+ * BabyPigModel) and texture (the piglet's its own), shadow 0.7 (halved for a piglet by 1.7.10's renderShadow), and the saddle layer
  * (SimpleEquipmentLayer PIG_SADDLE: the adult PigModel grown by 0.5, whatever the variant; a piglet wears none).
  */
 public class RenderPig26 extends RenderLiving {
@@ -48,7 +48,6 @@ public class RenderPig26 extends RenderLiving {
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         EntityPig pig = (EntityPig) entity;
         this.mainModel = pig.isChild() ? this.baby : Pigs.variant(pig) == TemperatureVariants.COLD ? this.cold : this.normal;
-        this.shadowSize = pig.isChild() ? 0.35F : 0.7F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

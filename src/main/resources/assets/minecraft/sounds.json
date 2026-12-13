@@ -588,29 +588,29 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/cow/hurt1",
-      "mob/cow/hurt2",
-      "mob/cow/hurt3"
+      "futureold:mob/cow/hurt1",
+      "futureold:mob/cow/hurt2",
+      "futureold:mob/cow/hurt3"
     ]
   },
   "mob.cow.say": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/cow/say1",
-      "mob/cow/say2",
-      "mob/cow/say3",
-      "mob/cow/say4"
+      "futureold:mob/cow/say1",
+      "futureold:mob/cow/say2",
+      "futureold:mob/cow/say3",
+      "futureold:mob/cow/say4"
     ]
   },
   "mob.cow.step": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/cow/step1",
-      "mob/cow/step2",
-      "mob/cow/step3",
-      "mob/cow/step4"
+      "futureold:mob/cow/step1",
+      "futureold:mob/cow/step2",
+      "futureold:mob/cow/step3",
+      "futureold:mob/cow/step4"
     ]
   },
   "mob.creeper.death": {

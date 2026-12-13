@@ -55,8 +55,8 @@ import com.futureold.worldgen.world.entity.Mob;
  * finalizeSpawn (StructureTemplate's finalizeEntities: Mob.FINALIZE_TAG) gets 1.7.10's onSpawnWithEgg, a villager only
  * 26.3's finalizeVillagerType (the mod's egg spawning makes it unemployed: a template's nitwit stays one).
  * <p>
- * A chest minecart is 1.7.10's; its loot table (26.3's {@code LootTable}, {@code LootTableSeed}) is rolled into it when
- * it is made, as a chest's (BlockEntities26.loot), and its exploration maps made then (it is in the world).
+ * A chest minecart is 1.7.10's; it keeps its loot table (26.3's {@code LootTable}, {@code LootTableSeed}) until it is
+ * first opened or its slots used, as a chest (block/LootContainers, which makes its exploration maps then).
  */
 final class Entities26 {
 
@@ -216,26 +216,12 @@ final class Entities26 {
     }
 
     /**
-     * 1.7.10's chest minecart of 26.3's (MineshaftPieces' createChest), its loot table rolled into it as a chest's
-     * (ContainerEntity.unpackChestVehicleLootTable: LootTable.fill with the seed).
+     * 1.7.10's chest minecart of 26.3's (MineshaftPieces' createChest), keeping its loot table and seed until it is
+     * first opened or used (ContainerEntity.unpackChestVehicleLootTable: block/LootContainers).
      */
-    /** 26.3's name of the biome where a saved entity is (its "Pos"; the chunk is in the world). */
-    private static String biomeAt(World world, NBTTagCompound tag) {
-        NBTTagList pos = tag.getTagList("Pos", 6);
-        return com.futureold.advancement.Biomes26.name(world, net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(0)),
-            net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(1)), net.minecraft.util.MathHelper.floor_double(pos.func_150309_d(2)));
-    }
-
     private static Entity chestMinecart(World world, NBTTagCompound tag) {
         EntityMinecartChest cart = new EntityMinecartChest(world);
-        if (tag.hasKey("LootTable", 8)) {
-            ItemStack[] slots = BlockEntities26.loot(tag.getString("LootTable"), tag.getLong("LootTableSeed"), cart.getSizeInventory(),
-                biomeAt(world, tag));
-            for (int slot = 0; slot < slots.length; slot++) {
-                // 1.7.10's minecart keeps the stack (no world to tell, as a tile entity's setter would)
-                cart.setInventorySlotContents(slot, slots[slot]);
-            }
-        }
+        com.futureold.block.LootContainers.read((com.futureold.block.LootContainers.Holder) cart, tag);
         return cart;
     }
 

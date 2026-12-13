@@ -40,7 +40,6 @@ public class RenderStrider extends RenderLiving {
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         this.mainModel = entity.isChild() ? this.baby : this.adult;
-        this.shadowSize = entity.isChild() ? 0.25F : 0.5F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 

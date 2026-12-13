@@ -12,7 +12,6 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
-import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.init.Items;
@@ -31,8 +30,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 /**
  * 26.3's hunters of turtles among 1.7.10's mobs (those of the mod have it in their goals): babies on land
  * (Turtle.BABY_ON_LAND_SELECTOR) are targets of zombies and zombie villagers (5, in sight), skeletons and wither
- * skeletons (3, in sight), and untamed wolves (6) and ocelots (1, not tamed: 1.7.10's tamed ocelot is the cat); zombies
- * also stamp on turtle eggs (ZombieAttackTurtleEggGoal, 4).
+ * skeletons (3, in sight), and untamed wolves (6); zombies also stamp on turtle eggs (ZombieAttackTurtleEggGoal, 4).
+ * The ocelot runs 26.3's goals (entity/Ocelots).
  * <p>
  * 1.7.10's ways: its target tasks look every 3 ticks, so 26.3's random interval of 10 (a try every 2 ticks one time in
  * 5) is 1.7.10's chance of 3 (a target about as soon); the egg goal is ported onto 1.7.10's navigator, its waits in
@@ -62,9 +61,6 @@ public final class TurtlePredators {
         } else if (e instanceof EntityWolf) {
             EntityWolf wolf = (EntityWolf) e;
             wolf.targetTasks.addTask(6, new NonTamed(wolf));
-        } else if (e instanceof EntityOcelot) {
-            EntityOcelot ocelot = (EntityOcelot) e;
-            ocelot.targetTasks.addTask(1, new NonTamed(ocelot));
         }
     }
 

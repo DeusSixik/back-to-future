@@ -63,7 +63,6 @@ public class RenderVillager26 extends RenderLiving {
         boolean isUnhappy = unhappy(e) > 0;
         this.adult.unhappy = this.adultNoHat.unhappy = this.baby.unhappy = this.babyNoHat.unhappy = isUnhappy;
         this.mainModel = model;
-        this.shadowSize = e.isChild() ? 0.25F : 0.5F;
         super.doRender(e, x, y, z, yaw, partial);
     }
 

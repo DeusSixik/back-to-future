@@ -115,6 +115,8 @@ public class BlockShulkerBox extends BlockContainer implements ModBlocks.HasVari
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hx, float hy,
         float hz) {
         if (!world.isRemote && canOpen(world, x, y, z)) {
+            // its loot for the player first (createMenu: unpackLootTable)
+            LootContainers.opened((IInventory) world.getTileEntity(x, y, z), player);
             player.openGui(FutureOld.instance, GUI, world, x, y, z);
             com.futureold.entity.PiglinAi.angerNearbyPiglins(player, true);
         }

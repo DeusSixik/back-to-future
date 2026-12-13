@@ -32,7 +32,8 @@ public class RenderTurtle extends RenderLiving {
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         this.mainModel = entity.isChild() ? this.baby : this.adult;
-        this.shadowSize = entity.isChild() ? 0.7F * EntityTurtle.BABY_SCALE * 0.83F : 0.7F;
+        // 1.7.10's renderShadow halves a child's shadow itself: undo that half of the age scale
+        this.shadowSize = entity.isChild() ? 0.7F * EntityTurtle.BABY_SCALE * 0.83F * 2.0F : 0.7F;
         super.doRender(entity, x, y, z, yaw, partial);
     }
 
