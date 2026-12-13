@@ -171,10 +171,10 @@
     "category": "block",
     "replace": true,
     "sounds": [
-      "dig/gravel1",
-      "dig/gravel2",
-      "dig/gravel3",
-      "dig/gravel4"
+      "futureold:dig/gravel1",
+      "futureold:dig/gravel2",
+      "futureold:dig/gravel3",
+      "futureold:dig/gravel4"
     ]
   },
   "dig.sand": {
@@ -191,10 +191,10 @@
     "category": "block",
     "replace": true,
     "sounds": [
-      "dig/snow1",
-      "dig/snow2",
-      "dig/snow3",
-      "dig/snow4"
+      "futureold:dig/snow1",
+      "futureold:dig/snow2",
+      "futureold:dig/snow3",
+      "futureold:dig/snow4"
     ]
   },
   "dig.stone": {
@@ -1932,21 +1932,21 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "step/gravel1",
-      "step/gravel2",
-      "step/gravel3",
-      "step/gravel4"
+      "futureold:step/gravel1",
+      "futureold:step/gravel2",
+      "futureold:step/gravel3",
+      "futureold:step/gravel4"
     ]
   },
   "step.ladder": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "step/ladder1",
-      "step/ladder2",
-      "step/ladder3",
-      "step/ladder4",
-      "step/ladder5"
+      "futureold:step/ladder1",
+      "futureold:step/ladder2",
+      "futureold:step/ladder3",
+      "futureold:step/ladder4",
+      "futureold:step/ladder5"
     ]
   },
   "step.sand": {
@@ -1964,10 +1964,10 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "step/snow1",
-      "step/snow2",
-      "step/snow3",
-      "step/snow4"
+      "futureold:step/snow1",
+      "futureold:step/snow2",
+      "futureold:step/snow3",
+      "futureold:step/snow4"
     ]
   },
   "step.stone": {

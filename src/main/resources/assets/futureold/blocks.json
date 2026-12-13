@@ -1473,7 +1473,7 @@
    "name": "bulb_0",
    "kind": "bulb",
    "material": "iron",
-   "sound": "futureold:copper",
+   "sound": "futureold:copper_bulb",
    "opaque": true,
    "variants": [
     {
@@ -1542,7 +1542,7 @@
    "name": "bulb_1",
    "kind": "bulb",
    "material": "iron",
-   "sound": "futureold:copper",
+   "sound": "futureold:copper_bulb",
    "opaque": true,
    "variants": [
     {
@@ -3847,7 +3847,7 @@
    "name": "cube_0",
    "kind": "cube",
    "material": "rock",
-   "sound": "futureold:amethyst_block",
+   "sound": "futureold:amethyst",
    "opaque": true,
    "variants": [
     {
@@ -9190,7 +9190,7 @@
    "name": "glow_lichen",
    "kind": "face",
    "material": "vine",
-   "sound": "futureold:vine",
+   "sound": "futureold:glow_lichen",
    "opaque": true,
    "variants": [
     {
@@ -9836,7 +9836,7 @@
    "name": "iron_trapdoor",
    "kind": "trapdoor",
    "material": "iron",
-   "sound": "futureold:metal",
+   "sound": "futureold:iron",
    "opaque": true,
    "variants": [
     {
@@ -15634,7 +15634,7 @@
    "name": "shulker_0",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15669,7 +15669,7 @@
    "name": "shulker_1",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15704,7 +15704,7 @@
    "name": "shulker_2",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15739,7 +15739,7 @@
    "name": "shulker_3",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15774,7 +15774,7 @@
    "name": "shulker_4",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15809,7 +15809,7 @@
    "name": "shulker_5",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15844,7 +15844,7 @@
    "name": "shulker_6",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15879,7 +15879,7 @@
    "name": "shulker_7",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {
@@ -15914,7 +15914,7 @@
    "name": "shulker_8",
    "kind": "shulker",
    "material": "rock_soft",
-   "sound": "stone",
+   "sound": "futureold:stone",
    "opaque": true,
    "variants": [
     {

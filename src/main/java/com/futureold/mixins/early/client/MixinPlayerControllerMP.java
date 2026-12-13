@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.futureold.entity.EntityLlama;
@@ -18,6 +19,8 @@ import com.futureold.entity.EntityLlama;
  * <p>
  * The inventory key on a llama, a nautilus or a camel (from either place) opens its inventory (26.3: a vehicle with a custom inventory screen): 1.7.10 asks the
  * server for it (action 7, MixinNetHandlerPlayServer) only on a horse.
+ * <p>
+ * Mining a block plays its type's hit sound (26.3's SoundType.getHitSound; 1.7.10 played the step: block/ModSounds).
  */
 @Mixin(PlayerControllerMP.class)
 public abstract class MixinPlayerControllerMP {
@@ -51,5 +54,12 @@ public abstract class MixinPlayerControllerMP {
             || vehicle instanceof com.futureold.entity.EntityCamel) {
             cir.setReturnValue(true);
         }
+    }
+
+    @Redirect(
+        method = "onPlayerDamageBlock",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block$SoundType;getStepResourcePath()Ljava/lang/String;"))
+    private String futureold$hitSound(net.minecraft.block.Block.SoundType type) {
+        return com.futureold.block.ModSounds.hit(type);
     }
 }

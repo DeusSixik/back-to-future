@@ -103,6 +103,7 @@
     "early.MixinBlockWall",
     "early.MixinEntity",
     "early.MixinEntityLivingBase",
+    "early.MixinEntityLivingBaseFall",
     "early.MixinCombatTracker",
     "early.MixinEntityCreeper",
     "early.MixinBrewingIngredientSlot",

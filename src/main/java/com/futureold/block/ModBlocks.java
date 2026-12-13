@@ -121,6 +121,7 @@ public final class ModBlocks {
 
     /** Call in pre-init. */
     public static void register() {
+        ModSounds.applyVanilla();
         Map<String, Spec.BlockSpec> slabs = new HashMap<>();
         for (Spec.BlockSpec spec : Spec.blocks()) {
             if (spec.kind.equals("slab")) {

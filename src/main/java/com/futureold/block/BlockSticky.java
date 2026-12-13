@@ -77,14 +77,8 @@ public class BlockSticky extends BlockModelCube {
         } else {
             world.playSoundAtEntity(entity, FutureOld.MOD_ID + ":block.honey_block.slide", 1.0F, 1.0F);
         }
+        // its fall sound: the landing's, with the fifth of the damage (MixinEntityLivingBaseFall)
         entity.fallDistance *= 0.2F;
-        if (!world.isRemote && MathHelper.ceiling_float_int(entity.fallDistance - 3.0F) > 0) {
-            world.playSoundAtEntity(
-                entity,
-                FutureOld.MOD_ID + ":block.honey_block.fall",
-                this.stepSound.getVolume() * 0.5F,
-                this.stepSound.getPitch() * 0.75F);
-        }
     }
 
     // ------------------------------------------------------------------ sliding down honey's sides

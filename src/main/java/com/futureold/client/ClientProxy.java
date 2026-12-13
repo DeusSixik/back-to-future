@@ -893,6 +893,7 @@ public class ClientProxy extends CommonProxy {
             .register(new EndFlashes());
         MinecraftForge.EVENT_BUS.register(new WorldFog());
         MinecraftForge.EVENT_BUS.register(new BoatView());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.ModSounds.Silence());
         WaterView water = new WaterView();
         MinecraftForge.EVENT_BUS.register(water);
         FMLCommonHandler.instance()
