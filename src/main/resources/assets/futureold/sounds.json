@@ -11372,6 +11372,434 @@
    "mob/chicken/plop"
   ]
  },
+ "entity.wolf.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/bark1",
+   "mob/wolf/classic/bark2",
+   "mob/wolf/classic/bark3"
+  ]
+ },
+ "entity.wolf.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/death"
+  ]
+ },
+ "entity.wolf.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/growl1",
+   "mob/wolf/classic/growl2",
+   "mob/wolf/classic/growl3"
+  ]
+ },
+ "entity.wolf.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/hurt1",
+   "mob/wolf/classic/hurt2",
+   "mob/wolf/classic/hurt3"
+  ]
+ },
+ "entity.wolf.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/panting"
+  ]
+ },
+ "entity.wolf.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/classic/whine"
+  ]
+ },
+ "entity.wolf_puglin.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/bark1",
+   "mob/wolf/puglin/bark2",
+   "mob/wolf/puglin/bark3"
+  ]
+ },
+ "entity.wolf_puglin.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/death"
+  ]
+ },
+ "entity.wolf_puglin.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/growl1",
+   "mob/wolf/puglin/growl2",
+   "mob/wolf/puglin/growl3"
+  ]
+ },
+ "entity.wolf_puglin.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/hurt1",
+   "mob/wolf/puglin/hurt2",
+   "mob/wolf/puglin/hurt3"
+  ]
+ },
+ "entity.wolf_puglin.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/panting"
+  ]
+ },
+ "entity.wolf_puglin.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/puglin/whine"
+  ]
+ },
+ "entity.wolf_sad.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/bark1",
+   "mob/wolf/sad/bark2",
+   "mob/wolf/sad/bark3"
+  ]
+ },
+ "entity.wolf_sad.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/death"
+  ]
+ },
+ "entity.wolf_sad.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/growl1",
+   "mob/wolf/sad/growl2",
+   "mob/wolf/sad/growl3"
+  ]
+ },
+ "entity.wolf_sad.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/hurt1",
+   "mob/wolf/sad/hurt2",
+   "mob/wolf/sad/hurt3"
+  ]
+ },
+ "entity.wolf_sad.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/panting"
+  ]
+ },
+ "entity.wolf_sad.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/sad/whine"
+  ]
+ },
+ "entity.wolf_angry.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/bark1",
+   "mob/wolf/angry/bark2",
+   "mob/wolf/angry/bark3"
+  ]
+ },
+ "entity.wolf_angry.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/death"
+  ]
+ },
+ "entity.wolf_angry.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/growl1",
+   "mob/wolf/angry/growl2",
+   "mob/wolf/angry/growl3"
+  ]
+ },
+ "entity.wolf_angry.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/hurt1",
+   "mob/wolf/angry/hurt2",
+   "mob/wolf/angry/hurt3"
+  ]
+ },
+ "entity.wolf_angry.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/panting"
+  ]
+ },
+ "entity.wolf_angry.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/angry/whine"
+  ]
+ },
+ "entity.wolf_grumpy.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/bark1",
+   "mob/wolf/grumpy/bark2",
+   "mob/wolf/grumpy/bark3"
+  ]
+ },
+ "entity.wolf_grumpy.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/death"
+  ]
+ },
+ "entity.wolf_grumpy.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/growl1",
+   "mob/wolf/grumpy/growl2",
+   "mob/wolf/grumpy/growl3"
+  ]
+ },
+ "entity.wolf_grumpy.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/hurt1",
+   "mob/wolf/grumpy/hurt2",
+   "mob/wolf/grumpy/hurt3"
+  ]
+ },
+ "entity.wolf_grumpy.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/panting"
+  ]
+ },
+ "entity.wolf_grumpy.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/grumpy/whine"
+  ]
+ },
+ "entity.wolf_big.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/bark1",
+   "mob/wolf/big/bark2",
+   "mob/wolf/big/bark3"
+  ]
+ },
+ "entity.wolf_big.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/death"
+  ]
+ },
+ "entity.wolf_big.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/growl1",
+   "mob/wolf/big/growl2",
+   "mob/wolf/big/growl3"
+  ]
+ },
+ "entity.wolf_big.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/hurt1",
+   "mob/wolf/big/hurt2",
+   "mob/wolf/big/hurt3"
+  ]
+ },
+ "entity.wolf_big.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/panting"
+  ]
+ },
+ "entity.wolf_big.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/big/whine"
+  ]
+ },
+ "entity.wolf_cute.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/bark1",
+   "mob/wolf/cute/bark2",
+   "mob/wolf/cute/bark3"
+  ]
+ },
+ "entity.wolf_cute.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/death"
+  ]
+ },
+ "entity.wolf_cute.growl": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/growl1",
+   "mob/wolf/cute/growl2",
+   "mob/wolf/cute/growl3"
+  ]
+ },
+ "entity.wolf_cute.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/hurt1",
+   "mob/wolf/cute/hurt2",
+   "mob/wolf/cute/hurt3"
+  ]
+ },
+ "entity.wolf_cute.pant": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/panting"
+  ]
+ },
+ "entity.wolf_cute.whine": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/cute/whine"
+  ]
+ },
+ "entity.baby_wolf.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/ambient1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient4",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient5",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient6",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient7",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/ambient8",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_wolf.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/death",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_wolf.growl": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/angry1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/angry2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/angry3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/angry4",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_wolf.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/hurt1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/hurt2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/hurt3",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_wolf.pant": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/pant1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/pant2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/pant3",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_wolf.whine": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/wolf/baby/whine1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/wolf/baby/whine2",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.wolf.step": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/step1",
+   "mob/wolf/step2",
+   "mob/wolf/step3",
+   "mob/wolf/step4",
+   "mob/wolf/step5"
+  ]
+ },
+ "entity.baby_wolf.step": {
+  "category": "player",
+  "sounds": [
+   "mob/wolf/baby/step1",
+   "mob/wolf/baby/step2",
+   "mob/wolf/baby/step3",
+   "mob/wolf/baby/step4",
+   "mob/wolf/baby/step5"
+  ]
+ },
  "item.book.page_turn": {
   "category": "player",
   "sounds": [

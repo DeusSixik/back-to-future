@@ -790,6 +790,9 @@ public class ClientProxy extends CommonProxy {
             .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityChicken.class, new RenderChicken());
         RenderingRegistry
             .registerEntityRenderingHandler(net.minecraft.entity.projectile.EntityEgg.class, new RenderEgg());
+        // 1.7.10's wolf with 26.3's variants, models, collar and armor layer (entity/Wolves)
+        RenderingRegistry
+            .registerEntityRenderingHandler(net.minecraft.entity.passive.EntityWolf.class, new RenderWolf26());
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityShulkerBullet.class, new RenderShulkerBullet());
         RenderingRegistry.registerEntityRenderingHandler(

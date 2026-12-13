@@ -1307,41 +1307,41 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/bark1",
-      "mob/wolf/classic/bark2",
-      "mob/wolf/classic/bark3"
+      "futureold:mob/wolf/classic/bark1",
+      "futureold:mob/wolf/classic/bark2",
+      "futureold:mob/wolf/classic/bark3"
     ]
   },
   "mob.wolf.death": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/death"
+      "futureold:mob/wolf/classic/death"
     ]
   },
   "mob.wolf.growl": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/growl1",
-      "mob/wolf/classic/growl2",
-      "mob/wolf/classic/growl3"
+      "futureold:mob/wolf/classic/growl1",
+      "futureold:mob/wolf/classic/growl2",
+      "futureold:mob/wolf/classic/growl3"
     ]
   },
   "mob.wolf.hurt": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/hurt1",
-      "mob/wolf/classic/hurt2",
-      "mob/wolf/classic/hurt3"
+      "futureold:mob/wolf/classic/hurt1",
+      "futureold:mob/wolf/classic/hurt2",
+      "futureold:mob/wolf/classic/hurt3"
     ]
   },
   "mob.wolf.panting": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/panting"
+      "futureold:mob/wolf/classic/panting"
     ]
   },
   "mob.wolf.shake": {
@@ -1355,18 +1355,18 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/step1",
-      "mob/wolf/step2",
-      "mob/wolf/step3",
-      "mob/wolf/step4",
-      "mob/wolf/step5"
+      "futureold:mob/wolf/step1",
+      "futureold:mob/wolf/step2",
+      "futureold:mob/wolf/step3",
+      "futureold:mob/wolf/step4",
+      "futureold:mob/wolf/step5"
     ]
   },
   "mob.wolf.whine": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/wolf/classic/whine"
+      "futureold:mob/wolf/classic/whine"
     ]
   },
   "mob.zombie.death": {

@@ -361,7 +361,7 @@ public final class Predicates {
         }
     }
 
-    /** A mob's variant by 26.3's name: the mod's cat and frog; 1.7.10's wolf is the pale one. */
+    /** A mob's variant by 26.3's name: the mod's cat and frog, 1.7.10's wolf's (entity/Wolves). */
     static String variant(Entity e, String kind) {
         switch (kind) {
             case "cat":
@@ -369,7 +369,8 @@ public final class Predicates {
             case "frog":
                 return e instanceof EntityFrog ? EntityFrog.VARIANTS[((EntityFrog) e).getVariant()] : null;
             case "wolf":
-                return e instanceof EntityWolf ? "pale" : null;
+                return e instanceof EntityWolf ? com.futureold.entity.Wolves.VARIANTS[com.futureold.entity.Wolves.variant((EntityWolf) e)]
+                    : null;
             default:
                 return null;
         }

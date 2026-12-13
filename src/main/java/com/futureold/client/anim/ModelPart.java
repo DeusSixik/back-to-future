@@ -55,6 +55,15 @@ public class ModelPart {
         return this;
     }
 
+    /** A mirrored cube grown by the deformation on each side. */
+    public ModelPart boxMirrored(int u, int v, float x, float y, float z, int w, int h, int d, float inflate) {
+        this.cubes.mirror = true;
+        this.cubes.setTextureOffset(u, v)
+            .addBox(x, y, z, w, h, d, inflate);
+        this.cubes.mirror = false;
+        return this;
+    }
+
     /** A cube grown by the deformation on each side (CubeDeformation). */
     public ModelPart box(int u, int v, float x, float y, float z, int w, int h, int d, float inflate) {
         this.cubes.setTextureOffset(u, v)

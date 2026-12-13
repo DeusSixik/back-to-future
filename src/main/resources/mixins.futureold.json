@@ -196,8 +196,6 @@
     "early.client.AccessorRendererLivingEntity",
     "early.client.MixinItemArmor",
     "early.client.MixinRenderHorse",
-    "early.client.MixinRenderWolf",
-    "early.client.AccessorModelWolf",
     "early.client.MixinItemRecord",
     "early.client.MixinChannelJavaSound",
     "early.client.MixinPlayerControllerMP",

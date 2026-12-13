@@ -27,7 +27,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * It takes the hurt the wolf would (all of it, a use a point; not what bypasses_wolf_armor names), cracking at 95, 69
  * and 32 percent of its uses left (a sound, scute pieces) and breaking at the end; the wolf then sounds its armor's
  * damage, not its hurt. It drops when the wolf dies. Kept in the wolf's save (body_armor_item) and its watcher (21) for
- * the clients, which draw it (MixinRenderWolf).
+ * the clients, which draw it (client/WolfArmorRender).
  */
 public final class WolfArmor {
 
