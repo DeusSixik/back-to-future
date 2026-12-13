@@ -187,9 +187,6 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
         public List<String> food = Collections.emptyList();
         public List<String> spawnable_on = Collections.emptyList();
         public List<String> prefer_jump_to = Collections.emptyList();
-        /** 1.7.10's biome id -> [weight, min, max] of its frogs; the biomes of warm and of cold frogs. */
-        public List<Integer> warm = Collections.emptyList();
-        public List<Integer> cold = Collections.emptyList();
         /** The froglight a magma cube eaten by a frog of each variant drops (references, in VARIANTS' order). */
         public List<String> froglights = Collections.emptyList();
         /** The slime ball (a reference). */
@@ -682,8 +679,8 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
     }
 
     /** The frog_variant spawn conditions: spawns_warm/cold_variant_frogs (TemperatureVariants). */
-    private static int variantOf(BiomeGenBase biome) {
-        return TemperatureVariants.of(biome, data().warm, data().cold);
+    private int variantHere() {
+        return TemperatureVariants.at(this, "spawns_warm_variant_frogs", "spawns_cold_variant_frogs");
     }
 
     /** AgeableMobGroupData: how many of the group spawned. */
@@ -698,10 +695,7 @@ public class EntityFrog extends EntityModAnimal implements BrainMob, Behaviors.L
      */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
-        setVariant(
-            variantOf(
-                this.worldObj
-                    .getBiomeGenForCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ))));
+        setVariant(variantHere());
         initMemories();
         groupData = super.onSpawnWithEgg(groupData);
         if (!(groupData instanceof GroupData)) {

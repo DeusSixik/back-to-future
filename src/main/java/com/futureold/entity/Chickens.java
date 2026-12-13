@@ -10,7 +10,6 @@ import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.MathHelper;
 
 import com.futureold.FutureOld;
 import com.futureold.block.Vibrations;
@@ -48,12 +47,10 @@ public final class Chickens {
 
     private Chickens() {}
 
-    /** chickens.json: chicken_food, the farm animals' warm and cold biomes (1.7.10 ids), the variants' eggs. */
+    /** chickens.json: chicken_food, the variants' eggs. */
     public static final class Data {
 
         public List<String> food = Collections.emptyList();
-        public List<Integer> warm = Collections.emptyList();
-        public List<Integer> cold = Collections.emptyList();
         public List<String> eggs = Collections.emptyList();
     }
 
@@ -115,9 +112,7 @@ public final class Chickens {
      * tags, else temperate), sounds at random. Not on breeding or hatching (26.3 makes those chickens without it).
      */
     public static void finalizeSpawn(EntityChicken c) {
-        int x = MathHelper.floor_double(c.posX);
-        int z = MathHelper.floor_double(c.posZ);
-        setVariant(c, TemperatureVariants.of(c.worldObj.getBiomeGenForCoords(x, z), data().warm, data().cold));
+        setVariant(c, TemperatureVariants.farmAnimalAt(c));
         setSoundVariant(c, c.getRNG().nextInt(SOUND_VARIANTS.length));
     }
 

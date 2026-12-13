@@ -68,6 +68,7 @@
     "early.MixinBlockJukebox",
     "early.MixinEntityWolf",
     "early.MixinEntityChicken",
+    "early.MixinEntityPig",
     "early.MixinEntityVillager",
     "early.MixinEntityWitch",
     "early.MixinEntityZombie",

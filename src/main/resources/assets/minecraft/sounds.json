@@ -1031,27 +1031,27 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/pig/death"
+      "futureold:mob/pig/death"
     ]
   },
   "mob.pig.say": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/pig/say1",
-      "mob/pig/say2",
-      "mob/pig/say3"
+      "futureold:mob/pig/say1",
+      "futureold:mob/pig/say2",
+      "futureold:mob/pig/say3"
     ]
   },
   "mob.pig.step": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/pig/step1",
-      "mob/pig/step2",
-      "mob/pig/step3",
-      "mob/pig/step4",
-      "mob/pig/step5"
+      "futureold:mob/pig/step1",
+      "futureold:mob/pig/step2",
+      "futureold:mob/pig/step3",
+      "futureold:mob/pig/step4",
+      "futureold:mob/pig/step5"
     ]
   },
   "mob.sheep.say": {

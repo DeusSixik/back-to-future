@@ -20,11 +20,16 @@ import com.futureold.entity.AgeLock;
 @Mixin(EntityAgeable.class)
 public abstract class MixinEntityAgeable implements AgeLock.Lockable {
 
-    /** A chicken's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens). */
+    /**
+     * A chicken's and a pig's baby size is 26.3's BABY_DIMENSIONS, not half the adult's (entity/Chickens, entity/Pigs).
+     */
     @Inject(method = "setScaleForAge", at = @At("HEAD"), cancellable = true)
     private void futureold$chickenSize(boolean child, CallbackInfo ci) {
         if ((Object) this instanceof EntityChicken) {
             com.futureold.entity.Chickens.resize((EntityChicken) (Object) this, child);
+            ci.cancel();
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntityPig) {
+            com.futureold.entity.Pigs.resize((net.minecraft.entity.passive.EntityPig) (Object) this, child);
             ci.cancel();
         }
     }

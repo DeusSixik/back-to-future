@@ -11800,6 +11800,205 @@
    "mob/wolf/baby/step5"
   ]
  },
+ "entity.pig.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/say1",
+   "mob/pig/say2",
+   "mob/pig/say3"
+  ]
+ },
+ "entity.pig.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/say1",
+   "mob/pig/say2",
+   "mob/pig/say3"
+  ]
+ },
+ "entity.pig.death": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/death"
+  ]
+ },
+ "entity.pig.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/eat1",
+   "mob/pig/eat2"
+  ]
+ },
+ "entity.pig_mini.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/mini/ambient1",
+   "mob/pig/mini/ambient2",
+   "mob/pig/mini/ambient3",
+   "mob/pig/mini/ambient4",
+   "mob/pig/mini/ambient5",
+   "mob/pig/mini/ambient6"
+  ]
+ },
+ "entity.pig_mini.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/mini/hurt1",
+   "mob/pig/mini/hurt2",
+   "mob/pig/mini/hurt3"
+  ]
+ },
+ "entity.pig_mini.death": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/mini/death"
+  ]
+ },
+ "entity.pig_mini.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/mini/eat1",
+   "mob/pig/mini/eat2"
+  ]
+ },
+ "entity.pig_big.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/big/ambient1",
+   "mob/pig/big/ambient2",
+   "mob/pig/big/ambient3",
+   "mob/pig/big/ambient4",
+   "mob/pig/big/ambient5",
+   "mob/pig/big/ambient6",
+   {
+    "name": "mob/pig/big/ambient7",
+    "weight": 2
+   },
+   {
+    "name": "mob/pig/big/ambient8",
+    "weight": 2
+   },
+   "mob/pig/big/ambient9"
+  ]
+ },
+ "entity.pig_big.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/big/hit1",
+   "mob/pig/big/hit2",
+   "mob/pig/big/hit3"
+  ]
+ },
+ "entity.pig_big.death": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/big/death"
+  ]
+ },
+ "entity.pig_big.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/big/eat1",
+   "mob/pig/big/eat2"
+  ]
+ },
+ "entity.baby_pig.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pig/baby_pig/ambient1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/ambient2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/ambient3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/ambient4",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/ambient5",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/ambient6",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_pig.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pig/baby_pig/hit1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/hit2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/hit3",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_pig.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pig/baby_pig/death",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_pig.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/baby_pig/eat1",
+   "mob/pig/baby_pig/eat2"
+  ]
+ },
+ "entity.pig.step": {
+  "category": "player",
+  "sounds": [
+   "mob/pig/step1",
+   "mob/pig/step2",
+   "mob/pig/step3",
+   "mob/pig/step4",
+   "mob/pig/step5"
+  ]
+ },
+ "entity.baby_pig.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/pig/baby_pig/step1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/step2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/step3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/step4",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/pig/baby_pig/step5",
+    "pitch": 0.75
+   }
+  ]
+ },
  "item.book.page_turn": {
   "category": "player",
   "sounds": [

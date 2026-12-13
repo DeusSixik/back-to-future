@@ -211,6 +211,14 @@ public class MobDropsHandler extends TemplateRecipeHandler {
                     com.futureold.entity.Chickens.setVariant(chicken, v);
                     list.add(mob(name, chicken, kindName(kinds[v - 1]), ours, loot));
                 }
+            } else if (entity instanceof EntityPig) {
+                // 26.3's variants (entity/Pigs): the warm and the cold one, their looks
+                String[] kinds = { "warm_pig", "cold_pig" };
+                for (int v = 1; v <= kinds.length; v++) {
+                    EntityPig pig = (EntityPig) create(name, world);
+                    com.futureold.entity.Pigs.setVariant(pig, v);
+                    list.add(mob(name, pig, kindName(kinds[v - 1]), ours, loot));
+                }
             } else if (entity instanceof EntityHorse) {
                 String[] kinds = { "donkey", "mule", "zombie_horse", "skeleton_horse" };
                 for (int t = 1; t <= kinds.length; t++) {

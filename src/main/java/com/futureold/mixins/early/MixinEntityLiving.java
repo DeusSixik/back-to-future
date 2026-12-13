@@ -30,14 +30,16 @@ import com.futureold.item.ModItems;
 public abstract class MixinEntityLiving {
 
     /**
-     * finalizeSpawn of 1.7.10's mobs with 26.3's variants: the chicken's (entity/Chickens), the wolf's with its
-     * pack's (entity/Wolves; the group's data goes on to the pack's next wolf).
+     * finalizeSpawn of 1.7.10's mobs with 26.3's variants: the chicken's (entity/Chickens), the pig's
+     * (entity/Pigs), the wolf's with its pack's (entity/Wolves; the group's data goes on to the pack's next wolf).
      */
     @Inject(method = "onSpawnWithEgg", at = @At("RETURN"), cancellable = true)
     private void futureold$variants(net.minecraft.entity.IEntityLivingData data,
         CallbackInfoReturnable<net.minecraft.entity.IEntityLivingData> cir) {
         if ((Object) this instanceof net.minecraft.entity.passive.EntityChicken) {
             com.futureold.entity.Chickens.finalizeSpawn((net.minecraft.entity.passive.EntityChicken) (Object) this);
+        } else if ((Object) this instanceof net.minecraft.entity.passive.EntityPig) {
+            com.futureold.entity.Pigs.finalizeSpawn((net.minecraft.entity.passive.EntityPig) (Object) this);
         } else if ((Object) this instanceof EntityWolf) {
             cir.setReturnValue(com.futureold.entity.Wolves.finalizeSpawn((EntityWolf) (Object) this, cir.getReturnValue()));
         }
