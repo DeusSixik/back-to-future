@@ -34,7 +34,7 @@ public abstract class MixinItemEnderPearl {
         }
         player.getEntityData()
             .setLong(FUTUREOLD$COOLDOWN, now + 20);
-        world.playSoundAtEntity(player, "random.bow", 0.5F, 0.4F / (world.rand.nextFloat() * 0.4F + 0.8F));
+        world.playSoundAtEntity(player, FutureOld.MOD_ID + ":entity.ender_pearl.throw", 0.5F, 0.4F / (world.rand.nextFloat() * 0.4F + 0.8F));
         if (!world.isRemote) {
             world.spawnEntityInWorld(new EntityEnderPearl(world, player));
         }

@@ -391,11 +391,16 @@ public final class Fireworks {
             return stack;
         }
 
-        /** LevelEvent 1004, the rocket's shooting sound: random.bow at 1.2 (1.7.10's 1002). */
+        /** LevelEvent 1004, the rocket's shooting sound (VanillaSounds.FIREWORK_SHOOT: 1.7.10 takes 1004). */
         @Override
         protected void playDispenseSound(IBlockSource source) {
             source.getWorld()
-                .playAuxSFX(1002, source.getXInt(), source.getYInt(), source.getZInt(), 0);
+                .playAuxSFX(
+                    com.futureold.entity.VanillaSounds.FIREWORK_SHOOT,
+                    source.getXInt(),
+                    source.getYInt(),
+                    source.getZInt(),
+                    0);
         }
     }
 

@@ -221,7 +221,7 @@
     "category": "block",
     "replace": true,
     "sounds": [
-      "fire/fire"
+      "futureold:fire/fire"
     ]
   },
   "fire.ignite": {
@@ -804,33 +804,33 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/horse/donkey/angry1",
-      "mob/horse/donkey/angry2"
+      "futureold:mob/horse/donkey/angry1",
+      "futureold:mob/horse/donkey/angry2"
     ]
   },
   "mob.horse.donkey.death": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/horse/donkey/death"
+      "futureold:mob/horse/donkey/death"
     ]
   },
   "mob.horse.donkey.hit": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/horse/donkey/hit1",
-      "mob/horse/donkey/hit2",
-      "mob/horse/donkey/hit3"
+      "futureold:mob/horse/donkey/hit1",
+      "futureold:mob/horse/donkey/hit2",
+      "futureold:mob/horse/donkey/hit3"
     ]
   },
   "mob.horse.donkey.idle": {
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/horse/donkey/idle1",
-      "mob/horse/donkey/idle2",
-      "mob/horse/donkey/idle3"
+      "futureold:mob/horse/donkey/idle1",
+      "futureold:mob/horse/donkey/idle2",
+      "futureold:mob/horse/donkey/idle3"
     ]
   },
   "mob.horse.gallop": {
@@ -866,7 +866,7 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/horse/jump"
+      "futureold:mob/horse/jump"
     ]
   },
   "mob.horse.land": {
@@ -1058,9 +1058,9 @@
     "category": "neutral",
     "replace": true,
     "sounds": [
-      "mob/sheep/say1",
-      "mob/sheep/say2",
-      "mob/sheep/say3"
+      "futureold:mob/sheep/say1",
+      "futureold:mob/sheep/say2",
+      "futureold:mob/sheep/say3"
     ]
   },
   "mob.sheep.shear": {
@@ -1448,7 +1448,7 @@
     "category": "hostile",
     "replace": true,
     "sounds": [
-      "mob/zombie/woodbreak"
+      "futureold:mob/zombie/woodbreak"
     ]
   },
   "mob.zombiepig.zpig": {

@@ -286,4 +286,39 @@ public abstract class MixinEntity implements Stuck {
             cir.setReturnValue(egg);
         }
     }
+
+    /** SkeletonHorse.playSwimSound's volume (entity/VanillaSounds); the swim sound is moveEntity's first. */
+    @Redirect(
+        method = "moveEntity",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;playSound(Ljava/lang/String;FF)V", ordinal = 0))
+    private void futureold$swimVolume(Entity self, String sound, float volume, float pitch) {
+        self.playSound(sound, com.futureold.entity.VanillaSounds.swimVolume(self, sound, volume), pitch);
+    }
+
+    /** SkeletonHorse.getSwimSound (entity/VanillaSounds). */
+    @Inject(method = "getSwimSound", at = @At("HEAD"), cancellable = true)
+    private void futureold$swimSound(CallbackInfoReturnable<String> cir) {
+        String s = com.futureold.entity.VanillaSounds.swim((Entity) (Object) this);
+        if (s != null) {
+            cir.setReturnValue(s);
+        }
+    }
+
+    /**
+     * Entity.lavaHurt: a hurt from lava is heard (ItemEntity's every 10 ticks: 1.7.10's item already plays its fizz
+     * there, as this — VanillaSounds.Events).
+     */
+    @Redirect(
+        method = "setOnFireFromLava",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/Entity;attackEntityFrom(Lnet/minecraft/util/DamageSource;F)Z"))
+    private boolean futureold$lavaHurt(Entity self, net.minecraft.util.DamageSource source, float amount) {
+        boolean hurt = self.attackEntityFrom(source, amount);
+        if (hurt && !self.worldObj.isRemote && !(self instanceof net.minecraft.entity.item.EntityItem)) {
+            self.worldObj.playSoundEffect(self.posX, self.posY, self.posZ,
+                com.futureold.FutureOld.MOD_ID + ":entity.generic.burn", 0.4F, 2.0F + self.worldObj.rand.nextFloat() * 0.4F);
+        }
+        return hurt;
+    }
 }

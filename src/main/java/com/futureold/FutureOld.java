@@ -362,6 +362,7 @@ public class FutureOld {
             .bus()
             .register(water);
         MinecraftForge.EVENT_BUS.register(ModBlocks.get("powder_snow"));
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.VanillaSounds.Events());
         MinecraftForge.EVENT_BUS.register(Item.itemRegistry.getObject(MOD_ID + ":powder_snow_bucket"));
         proxy.init();
     }

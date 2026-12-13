@@ -11304,6 +11304,771 @@
    }
   ]
  },
+ "entity.baby_horse.ambient": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/ambient1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient2",
+    "pitch": 0.75,
+    "weight": 2
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient3",
+    "pitch": 0.75,
+    "weight": 3
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient4",
+    "pitch": 0.75,
+    "weight": 3
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient5",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient6",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient7",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/ambient8",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_horse.angry": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/angry",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_horse.breathe": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/baby_horse/ambient3"
+  ]
+ },
+ "entity.baby_horse.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/death",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.baby_horse.eat": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/eat1",
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/horse/baby_horse/eat2",
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/horse/baby_horse/eat3",
+    "pitch": 1.25
+   },
+   {
+    "name": "mob/horse/baby_horse/eat4",
+    "pitch": 1.25
+   },
+   "mob/horse/baby_horse/eat5"
+  ]
+ },
+ "entity.baby_horse.hurt": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/hurt1",
+    "pitch": 0.5
+   },
+   {
+    "name": "mob/horse/baby_horse/hurt2",
+    "pitch": 0.5
+   },
+   {
+    "name": "mob/horse/baby_horse/hurt3",
+    "pitch": 0.5
+   }
+  ]
+ },
+ "entity.baby_horse.step": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/baby_horse/step1",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/step2",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/step3",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/step4",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/step5",
+    "pitch": 0.75
+   },
+   {
+    "name": "mob/horse/baby_horse/step6",
+    "pitch": 0.75
+   }
+  ]
+ },
+ "entity.donkey.chest": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/plop"
+  ]
+ },
+ "entity.donkey.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/eat1",
+   "mob/horse/eat2",
+   "mob/horse/eat3",
+   "mob/horse/eat4",
+   "mob/horse/eat5"
+  ]
+ },
+ "entity.donkey.jump": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/jump"
+  ]
+ },
+ "entity.horse.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/eat1",
+   "mob/horse/eat2",
+   "mob/horse/eat3",
+   "mob/horse/eat4",
+   "mob/horse/eat5"
+  ]
+ },
+ "entity.zombie_horse.angry": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/zombie/angry"
+  ]
+ },
+ "entity.zombie_horse.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/eat1",
+   "mob/horse/eat2",
+   "mob/horse/eat3",
+   "mob/horse/eat4",
+   "mob/horse/eat5"
+  ]
+ },
+ "entity.mule.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/donkey/idle1",
+   "mob/horse/donkey/idle2",
+   "mob/horse/donkey/idle3"
+  ]
+ },
+ "entity.mule.angry": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/donkey/angry1",
+   "mob/horse/donkey/angry2"
+  ]
+ },
+ "entity.mule.chest": {
+  "category": "player",
+  "sounds": [
+   "mob/chicken/plop"
+  ]
+ },
+ "entity.mule.death": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/donkey/death"
+  ]
+ },
+ "entity.mule.eat": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/eat1",
+   "mob/horse/eat2",
+   "mob/horse/eat3",
+   "mob/horse/eat4",
+   "mob/horse/eat5"
+  ]
+ },
+ "entity.mule.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/donkey/hit1",
+   "mob/horse/donkey/hit2",
+   "mob/horse/donkey/hit3"
+  ]
+ },
+ "entity.mule.jump": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/jump"
+  ]
+ },
+ "entity.skeleton_horse.ambient_water": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/skeleton/water/idle1",
+   "mob/horse/skeleton/water/idle2",
+   "mob/horse/skeleton/water/idle3",
+   "mob/horse/skeleton/water/idle4",
+   "mob/horse/skeleton/water/idle5"
+  ]
+ },
+ "entity.skeleton_horse.gallop_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/skeleton/water/gallop1",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/horse/skeleton/water/gallop2",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/horse/skeleton/water/gallop3",
+    "volume": 0.45
+   },
+   {
+    "name": "mob/horse/skeleton/water/gallop4",
+    "volume": 0.45
+   }
+  ]
+ },
+ "entity.skeleton_horse.jump_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/skeleton/water/jump",
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.skeleton_horse.step_water": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/skeleton/water/soft1",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/horse/skeleton/water/soft2",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/horse/skeleton/water/soft3",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/horse/skeleton/water/soft4",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/horse/skeleton/water/soft5",
+    "volume": 0.6
+   },
+   {
+    "name": "mob/horse/skeleton/water/soft6",
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.skeleton_horse.swim": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "liquid/swim9",
+    "volume": 0.4
+   },
+   {
+    "name": "liquid/swim10",
+    "volume": 0.4
+   },
+   {
+    "name": "liquid/swim11",
+    "volume": 0.4
+   },
+   {
+    "name": "liquid/swim12",
+    "volume": 0.4
+   },
+   {
+    "name": "liquid/swim14",
+    "volume": 0.6
+   },
+   {
+    "name": "liquid/swim15",
+    "volume": 0.6
+   },
+   {
+    "name": "liquid/swim16",
+    "volume": 0.6
+   },
+   {
+    "name": "liquid/swim17",
+    "volume": 0.6
+   }
+  ]
+ },
+ "entity.slime.death": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/big1",
+   "mob/slime/big2",
+   "mob/slime/big3",
+   "mob/slime/big4"
+  ]
+ },
+ "entity.slime.death_small": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/small1",
+   "mob/slime/small2",
+   "mob/slime/small3",
+   "mob/slime/small4",
+   "mob/slime/small5"
+  ]
+ },
+ "entity.slime.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/big1",
+   "mob/slime/big2",
+   "mob/slime/big3",
+   "mob/slime/big4"
+  ]
+ },
+ "entity.slime.hurt_small": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/small1",
+   "mob/slime/small2",
+   "mob/slime/small3",
+   "mob/slime/small4",
+   "mob/slime/small5"
+  ]
+ },
+ "entity.slime.jump": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/big1",
+   "mob/slime/big2",
+   "mob/slime/big3",
+   "mob/slime/big4"
+  ]
+ },
+ "entity.slime.jump_small": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/small1",
+   "mob/slime/small2",
+   "mob/slime/small3",
+   "mob/slime/small4",
+   "mob/slime/small5"
+  ]
+ },
+ "entity.magma_cube.death": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/big1",
+   "mob/slime/big2",
+   "mob/slime/big3",
+   "mob/slime/big4"
+  ]
+ },
+ "entity.magma_cube.death_small": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/small1",
+   "mob/slime/small2",
+   "mob/slime/small3",
+   "mob/slime/small4",
+   "mob/slime/small5"
+  ]
+ },
+ "entity.magma_cube.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/big1",
+   "mob/slime/big2",
+   "mob/slime/big3",
+   "mob/slime/big4"
+  ]
+ },
+ "entity.magma_cube.hurt_small": {
+  "category": "player",
+  "sounds": [
+   "mob/slime/small1",
+   "mob/slime/small2",
+   "mob/slime/small3",
+   "mob/slime/small4",
+   "mob/slime/small5"
+  ]
+ },
+ "entity.witch.ambient": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/ambient1",
+   "entity/witch/ambient2",
+   "entity/witch/ambient3",
+   "entity/witch/ambient4",
+   "entity/witch/ambient5",
+   {
+    "name": "entity/witch/ambient5",
+    "pitch": 0.9
+   }
+  ]
+ },
+ "entity.witch.death": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/death1",
+   "entity/witch/death2",
+   "entity/witch/death3"
+  ]
+ },
+ "entity.witch.drink": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/drink1",
+   "entity/witch/drink2",
+   "entity/witch/drink3",
+   "entity/witch/drink4"
+  ]
+ },
+ "entity.witch.hurt": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/hurt1",
+   "entity/witch/hurt2",
+   "entity/witch/hurt3"
+  ]
+ },
+ "entity.witch.throw": {
+  "category": "player",
+  "sounds": [
+   "entity/witch/throw1",
+   "entity/witch/throw2",
+   "entity/witch/throw3"
+  ]
+ },
+ "entity.wither_skeleton.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/wither_skeleton/idle1",
+   "mob/wither_skeleton/idle2",
+   "mob/wither_skeleton/idle3"
+  ]
+ },
+ "entity.wither_skeleton.death": {
+  "category": "player",
+  "sounds": [
+   "mob/wither_skeleton/death1",
+   "mob/wither_skeleton/death2"
+  ]
+ },
+ "entity.wither_skeleton.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/wither_skeleton/hurt1",
+   "mob/wither_skeleton/hurt2",
+   "mob/wither_skeleton/hurt3",
+   "mob/wither_skeleton/hurt4"
+  ]
+ },
+ "entity.wither_skeleton.step": {
+  "category": "player",
+  "sounds": [
+   "mob/wither_skeleton/step1",
+   "mob/wither_skeleton/step2",
+   "mob/wither_skeleton/step3",
+   "mob/wither_skeleton/step4"
+  ]
+ },
+ "entity.snow_golem.death": {
+  "category": "player",
+  "sounds": [
+   "entity/snowman/death1",
+   "entity/snowman/death2",
+   "entity/snowman/death3"
+  ]
+ },
+ "entity.snow_golem.hurt": {
+  "category": "player",
+  "sounds": [
+   "entity/snowman/hurt1",
+   "entity/snowman/hurt2",
+   "entity/snowman/hurt3"
+  ]
+ },
+ "entity.snow_golem.shear": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/shear"
+  ]
+ },
+ "entity.snow_golem.shoot": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.sheep.death": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/say1",
+   "mob/sheep/say2",
+   "mob/sheep/say3"
+  ]
+ },
+ "entity.sheep.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/say1",
+   "mob/sheep/say2",
+   "mob/sheep/say3"
+  ]
+ },
+ "entity.spider.hurt": {
+  "category": "player",
+  "sounds": [
+   "mob/spider/say1",
+   "mob/spider/say2",
+   "mob/spider/say3",
+   "mob/spider/say4"
+  ]
+ },
+ "entity.skeleton.shoot": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.blaze.burn": {
+  "category": "player",
+  "sounds": [
+   "fire/fire"
+  ]
+ },
+ "entity.blaze.shoot": {
+  "category": "player",
+  "sounds": [
+   "mob/ghast/fireball4"
+  ]
+ },
+ "entity.ender_dragon.ambient": {
+  "category": "player",
+  "sounds": [
+   "mob/enderdragon/growl1",
+   "mob/enderdragon/growl2",
+   "mob/enderdragon/growl3",
+   "mob/enderdragon/growl4"
+  ]
+ },
+ "entity.iron_golem.damage": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/irongolem/damage1",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/irongolem/damage1",
+    "volume": 0.8,
+    "pitch": 0.8
+   },
+   {
+    "name": "mob/irongolem/damage2",
+    "volume": 0.8
+   },
+   {
+    "name": "mob/irongolem/damage2",
+    "volume": 0.8,
+    "pitch": 0.8
+   }
+  ]
+ },
+ "entity.iron_golem.repair": {
+  "category": "player",
+  "sounds": [
+   "mob/irongolem/repair"
+  ]
+ },
+ "entity.mooshroom.shear": {
+  "category": "player",
+  "sounds": [
+   "mob/sheep/shear"
+  ]
+ },
+ "entity.pig.saddle": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "mob/horse/leather",
+    "volume": 0.5
+   }
+  ]
+ },
+ "entity.wither.break_block": {
+  "category": "player",
+  "sounds": [
+   "mob/zombie/woodbreak"
+  ]
+ },
+ "entity.lightning_bolt.impact": {
+  "category": "player",
+  "sounds": [
+   "random/explode1",
+   "random/explode2",
+   "random/explode3",
+   "random/explode4"
+  ]
+ },
+ "entity.generic.burn": {
+  "category": "player",
+  "sounds": [
+   "random/fizz"
+  ]
+ },
+ "entity.egg.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.snowball.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.ender_pearl.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.experience_bottle.throw": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.ender_eye.launch": {
+  "category": "player",
+  "sounds": [
+   "entity/endereye/endereye_launch1",
+   "entity/endereye/endereye_launch2"
+  ]
+ },
+ "entity.ender_eye.death": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/endereye/dead1",
+    "volume": 1.3
+   },
+   {
+    "name": "entity/endereye/dead2",
+    "volume": 1.3
+   }
+  ]
+ },
+ "entity.fishing_bobber.throw": {
+  "category": "player",
+  "sounds": [
+   "entity/bobber/castfast"
+  ]
+ },
+ "entity.fishing_bobber.retrieve": {
+  "category": "player",
+  "sounds": [
+   {
+    "name": "entity/bobber/retrieve1",
+    "pitch": 2.4
+   },
+   {
+    "name": "entity/bobber/retrieve2",
+    "pitch": 2.4
+   }
+  ]
+ },
+ "entity.firework_rocket.shoot": {
+  "category": "player",
+  "sounds": [
+   "random/bow"
+  ]
+ },
+ "entity.minecart.inside.underwater": {
+  "category": "player",
+  "sounds": [
+   "minecart/inside_underwater1",
+   "minecart/inside_underwater2",
+   "minecart/inside_underwater3"
+  ]
+ },
+ "entity.player.hurt_drown": {
+  "category": "player",
+  "sounds": [
+   "entity/player/hurt/drown1",
+   "entity/player/hurt/drown2",
+   "entity/player/hurt/drown3",
+   "entity/player/hurt/drown4"
+  ]
+ },
+ "entity.player.hurt_on_fire": {
+  "category": "player",
+  "sounds": [
+   "entity/player/hurt/fire_hurt1",
+   "entity/player/hurt/fire_hurt2",
+   "entity/player/hurt/fire_hurt3"
+  ]
+ },
+ "entity.player.hurt_sweet_berry_bush": {
+  "category": "player",
+  "sounds": [
+   "entity/player/hurt/berrybush_hurt1",
+   "entity/player/hurt/berrybush_hurt2"
+  ]
+ },
+ "entity.player.teleport": {
+  "category": "player",
+  "sounds": [
+   "mob/endermen/portal",
+   "mob/endermen/portal2"
+  ]
+ },
  "block.honey_block.slide": {
   "category": "block",
   "sounds": [

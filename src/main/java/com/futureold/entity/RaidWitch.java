@@ -112,6 +112,20 @@ public final class RaidWitch {
      * Witch.performRangedAttack at a raider (not drinking): a splash potion of healing at 4 health or less, else of
      * regeneration (1.7.10's 16389, 16385), thrown as 1.7.10's witch throws; the target left. True if so.
      */
+    /** Witch.performRangedAttack's sound, after the potion is thrown. */
+    public static void witchThrow(EntityWitch witch) {
+        witch.worldObj.playSoundEffect(witch.posX, witch.posY, witch.posZ,
+            com.futureold.FutureOld.MOD_ID + ":entity.witch.throw", 1.0F, 0.8F + witch.getRNG()
+                .nextFloat() * 0.4F);
+    }
+
+    /** Witch.aiStep's sound when it starts drinking a potion. */
+    public static void witchDrink(EntityWitch witch) {
+        witch.worldObj.playSoundEffect(witch.posX, witch.posY, witch.posZ,
+            com.futureold.FutureOld.MOD_ID + ":entity.witch.drink", 1.0F, 0.8F + witch.getRNG()
+                .nextFloat() * 0.4F);
+    }
+
     public static boolean throwAtRaider(EntityWitch witch, EntityLivingBase target) {
         if (!(target instanceof Raider)) {
             return false;
@@ -125,6 +139,7 @@ public final class RaidWitch {
             float dist = MathHelper.sqrt_double(dx * dx + dz * dz);
             potion.setThrowableHeading(dx, dy + dist * 0.2F, dz, dist <= 2.0F ? 0.45F : 0.75F, 8.0F);
             witch.worldObj.spawnEntityInWorld(potion);
+            witchThrow(witch);
             witch.setAttackTarget(null);
         }
         return true;

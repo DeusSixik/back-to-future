@@ -59,6 +59,25 @@ public abstract class MixinEntityWitch extends EntityMob implements Raider, Raid
         }
     }
 
+    /** Witch.aiStep: starting to drink a potion is heard. */
+    @Inject(
+        method = "onLivingUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/monster/EntityWitch;setAggressive(Z)V", ordinal = 1))
+    private void futureold$drink(CallbackInfo ci) {
+        RaidWitch.witchDrink((EntityWitch) (Object) this);
+    }
+
+    /** Witch.performRangedAttack: the throw is heard. */
+    @Inject(
+        method = "attackEntityWithRangedAttack",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/World;spawnEntityInWorld(Lnet/minecraft/entity/Entity;)Z",
+            shift = At.Shift.AFTER))
+    private void futureold$throw(EntityLivingBase target, float power, CallbackInfo ci) {
+        RaidWitch.witchThrow((EntityWitch) (Object) this);
+    }
+
     @Inject(method = "attackEntityWithRangedAttack", at = @At("HEAD"), cancellable = true)
     private void futureold$healRaider(EntityLivingBase target, float power, CallbackInfo ci) {
         if (RaidWitch.throwAtRaider((EntityWitch) (Object) this, target)) {

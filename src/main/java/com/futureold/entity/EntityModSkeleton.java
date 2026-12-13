@@ -152,7 +152,7 @@ public abstract class EntityModSkeleton extends EntityModMonster {
         double distanceToTarget = Math.sqrt(xd * xd + zd * zd);
         arrow.setThrowableHeading(xd, yd + distanceToTarget * 0.2F, zd, 1.6F, 14 - difficulty * 4);
         this.worldObj.spawnEntityInWorld(arrow);
-        playSound("random.bow", 1.0F, 1.0F / (getRNG().nextFloat() * 0.4F + 0.8F));
+        playSound(com.futureold.FutureOld.MOD_ID + ":entity.skeleton.shoot", 1.0F, 1.0F / (getRNG().nextFloat() * 0.4F + 0.8F));
     }
 
     /** getArrow's own part (a parched's weakness). */

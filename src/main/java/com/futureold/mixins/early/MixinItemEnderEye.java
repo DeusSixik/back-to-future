@@ -1,6 +1,7 @@
 package com.futureold.mixins.early;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemEnderEye;
 import net.minecraft.item.ItemStack;
@@ -16,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * 26.3's EnderEyeItem.useOn: an eye put in a frame is heard and smokes for those near (level event 1503; 1.7.10 made
  * its smoke on the server only, where no one sees it), and a portal made is heard by everyone (global event 1038, a
- * sound from their way to it); what stood in the portal's place is broken first (destroyBlock, dropping).
+ * sound from their way to it); what stood in the portal's place is broken first (destroyBlock, dropping). An eye
+ * thrown (EnderEyeItem.use) is heard as its launch, not twice as a bow.
  */
 @Mixin(ItemEnderEye.class)
 public abstract class MixinItemEnderEye {
@@ -61,6 +63,23 @@ public abstract class MixinItemEnderEye {
         }
         return world.setBlock(x, y, z, block, meta, flags);
     }
+
+    @Redirect(
+        method = "onItemRightClick",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/World;playSoundAtEntity(Lnet/minecraft/entity/Entity;Ljava/lang/String;FF)V"))
+    private void futureold$launch(World world, Entity player, String name, float volume, float pitch) {
+        world.playSoundAtEntity(player, com.futureold.FutureOld.MOD_ID + ":entity.ender_eye.launch", 1.0F,
+            0.33F + world.rand.nextFloat() * 0.17F);
+    }
+
+    @Redirect(
+        method = "onItemRightClick",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/World;playAuxSFXAtEntity(Lnet/minecraft/entity/player/EntityPlayer;IIIII)V"))
+    private void futureold$noBow(World world, EntityPlayer player, int type, int x, int y, int z, int data) {}
 
     @Inject(method = "onItemUse", at = @At("RETURN"))
     private void futureold$portalSpawn(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,

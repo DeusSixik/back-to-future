@@ -757,9 +757,11 @@ public class ClientProxy extends CommonProxy {
         RenderNautilus nautilus = new RenderNautilus();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityNautilus.class, nautilus);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityZombieNautilus.class, nautilus);
+        RidingEntitySound.Starter riding = new RidingEntitySound.Starter();
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()
-            .register(new RidingEntitySound.Starter());
+            .register(riding);
+        MinecraftForge.EVENT_BUS.register(riding);
         RenderingRegistry
             .registerEntityRenderingHandler(com.futureold.entity.EntityLlamaSpit.class, new RenderLlamaSpit());
         RenderingRegistry.registerEntityRenderingHandler(

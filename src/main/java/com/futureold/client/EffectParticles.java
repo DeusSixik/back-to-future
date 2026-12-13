@@ -398,6 +398,19 @@ public final class EffectParticles {
                 return true;
             case 2001:
                 return potShatters(world, x, y, z, data);
+            case 1009:
+                // 1.7.10's ghast fireball at 2.0: its blaze and fire charge dispensers are 26.3's 1018 (BLAZE_SHOOT)
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.blaze.shoot", 2.0F,
+                    (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, false);
+                return true;
+            case com.futureold.entity.VanillaSounds.FIREWORK_SHOOT:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.firework_rocket.shoot", 1.0F,
+                    1.2F, false);
+                return true;
+            case com.futureold.entity.VanillaSounds.WITHER_BREAK_BLOCK:
+                world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":entity.wither.break_block", 2.0F,
+                    (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F, false);
+                return true;
             case 1503:
                 // END_PORTAL_FRAME_FILL: its sound and 16 smoke over the eye
                 world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, FutureOld.MOD_ID + ":block.end_portal_frame.fill", 1.0F,

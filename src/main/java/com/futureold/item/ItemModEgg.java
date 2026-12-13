@@ -39,7 +39,7 @@ public class ItemModEgg extends ItemEgg {
         if (!player.capabilities.isCreativeMode) {
             stack.stackSize--;
         }
-        world.playSoundAtEntity(player, "random.bow", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
+        world.playSoundAtEntity(player, com.futureold.FutureOld.MOD_ID + ":entity.egg.throw", 0.5F, 0.4F / (itemRand.nextFloat() * 0.4F + 0.8F));
         if (!world.isRemote) {
             EntityEgg egg = new EntityEgg(world, player);
             Chickens.setEggVariant(egg, this.variant);
