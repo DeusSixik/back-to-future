@@ -299,6 +299,10 @@ public class BlockModPlant extends BlockBush implements ModBlocks.HasVariants, I
                         z + random.nextDouble() * 10.0D - 5.0D);
                 }
                 break;
+            case "dry_short":
+            case "dry_tall":
+                com.futureold.client.AmbientSounds26.dryGrass(world, x, y, z, random);
+                break;
             case "eyeblossom":
                 if (Eyeblossom.isOpen(this.variants.get(meta).id) && random.nextInt(700) == 0
                     && "pale_moss_block".equals(ModBlocks.idAt(world, x, y - 1, z))) {

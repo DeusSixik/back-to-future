@@ -105,6 +105,7 @@
     "early.MixinEntityLivingBase",
     "early.MixinEntityLivingBaseFall",
     "early.MixinWorldOpenSounds",
+    "early.MixinWorldMoodSound",
     "early.MixinBlockTripWireHookSounds",
     "early.MixinBlockRedstoneComparatorSounds",
     "early.MixinBlockRedstoneTorchSounds",
@@ -185,6 +186,8 @@
   ],
   "client": [
     "early.client.MixinBlockFurnaceSounds",
+    "early.client.MixinBlockDesertSounds",
+    "early.client.MixinEntityRendererRainSound",
     "early.client.MixinEntityLivingBaseSoundsClient",
     "early.client.MixinRenderSnowMan",
     "early.client.MixinMusicTicker",
