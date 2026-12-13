@@ -53,7 +53,6 @@ public final class Elytra {
 
     /** Server: ticks of gliding (26.3's fallFlyTicks) and the chest item of the last tick, per player. */
     private static final Map<EntityPlayer, int[]> TICKS = new WeakHashMap<>();
-    private static final Map<EntityPlayer, Item> CHEST = new WeakHashMap<>();
 
     private Elytra() {}
 
@@ -333,7 +332,7 @@ public final class Elytra {
         }
     }
 
-    /** Server, every player tick: LivingEntity.updateFallFlying (the glide's end, the elytra's wear), equip sound. */
+    /** Server, every player tick: LivingEntity.updateFallFlying (the glide's end, the elytra's wear). */
     public static final class Ticks {
 
         @SubscribeEvent
@@ -342,7 +341,6 @@ public final class Elytra {
             if (event.phase != TickEvent.Phase.START || p.worldObj.isRemote) {
                 return;
             }
-            equipSound(p);
             int[] ticks = TICKS.computeIfAbsent(p, k -> new int[1]);
             if (!isFlying(p)) {
                 ticks[0] = 0;
@@ -357,20 +355,6 @@ public final class Elytra {
             ticks[0]++;
             if (ticks[0] % 20 == 0) {
                 glider(p).damageItem(1, p);
-            }
-        }
-
-        /**
-         * 26.3 plays the elytra's equip sound (item.armor.equip_elytra) whenever they come into the chest slot
-         * (LivingEntity.onEquipItem), not on the player's first tick.
-         */
-        private static void equipSound(EntityPlayer p) {
-            ItemStack chest = p.getEquipmentInSlot(3);
-            Item now = chest == null ? null : chest.getItem();
-            boolean known = CHEST.containsKey(p);
-            Item before = CHEST.put(p, now);
-            if (known && now != before && now instanceof ItemElytra) {
-                p.worldObj.playSoundAtEntity(p, FutureOld.MOD_ID + ":item.armor.equip_elytra", 1.0F, 1.0F);
             }
         }
     }

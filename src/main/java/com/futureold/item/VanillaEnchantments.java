@@ -115,8 +115,16 @@ public final class VanillaEnchantments {
             }
             float damage = 1.0F + (attacker instanceof EntityLivingBase ? ((EntityLivingBase) attacker).getRNG()
                 : victim.getRNG()).nextFloat() * 4.0F;
-            attacker.attackEntityFrom(DamageSource.causeThornsDamage(victim), damage);
-            attacker.playSound("damage.thorns", 0.5F, 1.0F);
+            // LivingEntity.playSecondaryHurtSound: enchant.thorns.hit at the attacker when it took the damage
+            if (attacker.attackEntityFrom(DamageSource.causeThornsDamage(victim), damage)) {
+                attacker.worldObj.playSoundEffect(
+                    attacker.posX,
+                    attacker.posY,
+                    attacker.posZ,
+                    com.futureold.FutureOld.MOD_ID + ":enchant.thorns.hit",
+                    1.0F,
+                    1.0F);
+            }
             s.damageItem(2, victim);
             if (s.stackSize <= 0) {
                 // a player's armor inventory or a mob's equipment, as the array itself

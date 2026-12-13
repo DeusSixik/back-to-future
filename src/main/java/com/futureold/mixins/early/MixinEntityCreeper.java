@@ -52,7 +52,7 @@ public abstract class MixinEntityCreeper {
             return;
         }
         EntityCreeper self = (EntityCreeper) (Object) this;
-        self.worldObj.playSoundAtEntity(self, "mob.ghast.fireball", 1.0F, self.getRNG().nextFloat() * 0.4F + 0.8F);
+        self.worldObj.playSoundAtEntity(self, com.futureold.FutureOld.MOD_ID + ":item.firecharge.use", 1.0F, self.getRNG().nextFloat() * 0.4F + 0.8F);
         player.swingItem();
         if (!self.worldObj.isRemote) {
             self.func_146079_cb();

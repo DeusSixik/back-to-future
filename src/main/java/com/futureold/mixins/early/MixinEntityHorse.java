@@ -109,6 +109,63 @@ public abstract class MixinEntityHorse {
         }
     }
 
+    @Shadow
+    private net.minecraft.inventory.AnimalChest horseChest;
+
+    @Shadow
+    public abstract int func_110241_cb();
+
+    /**
+     * Entity.interact's shears (Mob.attemptToShearEquipment): not ridden, not sneaking, they take off its body armor,
+     * else its saddle (EquipmentSlot order), not one with Curse of Binding unless in creative; it drops, with its
+     * shearing sound.
+     */
+    @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
+    private void futureold$shearEquipment(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
+        EntityHorse horse = (EntityHorse) (Object) this;
+        ItemStack held = player.inventory.getCurrentItem();
+        if (held == null || held.getItem() != net.minecraft.init.Items.shears || horse.riddenByEntity != null
+            || player.isSneaking()) {
+            return;
+        }
+        for (int slot : new int[] { 1, 0 }) {
+            ItemStack worn = this.horseChest.getStackInSlot(slot);
+            if (worn == null || com.futureold.item.ModEnchantments.BINDING_CURSE != null
+                && net.minecraft.enchantment.EnchantmentHelper
+                    .getEnchantmentLevel(com.futureold.item.ModEnchantments.BINDING_CURSE.effectId, worn) > 0
+                && !player.capabilities.isCreativeMode) {
+                continue;
+            }
+            if (!horse.worldObj.isRemote) {
+                held.damageItem(1, player);
+                this.horseChest.setInventorySlotContents(slot, null);
+                com.futureold.block.Vibrations.emit(horse.worldObj, horse.posX, horse.posY, horse.posZ, 6, player);
+                horse.entityDropItem(worn.copy(), (float) horse.getMountedYOffset());
+                horse.playSound(
+                    FutureOld.MOD_ID + (slot == 1 ? ":item.horse_armor.unequip" : ":item.saddle.unequip"),
+                    1.0F,
+                    1.0F);
+            }
+            cir.setReturnValue(true);
+            return;
+        }
+    }
+
+    /**
+     * onInventoryChanged's armor sound: 26.3's equip sound of horse armor (onEquipItem), at full volume, only for armor
+     * put on, not taken off.
+     */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "onInventoryChanged",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/passive/EntityHorse;playSound(Ljava/lang/String;FF)V"))
+    private void futureold$armorSound(EntityHorse horse, String name, float volume, float pitch) {
+        if (!"mob.horse.armor".equals(name)) {
+            horse.playSound(name, volume, pitch);
+        } else if (func_110241_cb() != 0) {
+            horse.playSound(name, 1.0F, pitch);
+        }
+    }
+
     /** interact's horse armor branch, past the earlier ones (spawn egg, untamed undead, sneaking, ridden). */
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
     private void futureold$interact(EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {

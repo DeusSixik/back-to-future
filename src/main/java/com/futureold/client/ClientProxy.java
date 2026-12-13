@@ -914,6 +914,9 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(new AmbientSounds26());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new AirBubbleSounds());
         WaterView water = new WaterView();
         MinecraftForge.EVENT_BUS.register(water);
         FMLCommonHandler.instance()

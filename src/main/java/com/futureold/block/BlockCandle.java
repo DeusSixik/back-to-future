@@ -208,9 +208,10 @@ public class BlockCandle extends Block implements ModBlocks.HasVariants, BakedMo
                 x + 0.5D,
                 y + 0.5D,
                 z + 0.5D,
-                flint ? "fire.ignite" : "mob.ghast.fireball",
+                flint ? "fire.ignite" : FutureOld.MOD_ID + ":item.firecharge.use",
                 1.0F,
-                world.rand.nextFloat() * 0.4F + 0.8F);
+                flint ? world.rand.nextFloat() * 0.4F + 0.8F
+                    : (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F + 1.0F);
             if (!player.capabilities.isCreativeMode) {
                 if (flint) {
                     held.damageItem(1, player);

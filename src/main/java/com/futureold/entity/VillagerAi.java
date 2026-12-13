@@ -1690,8 +1690,8 @@ public final class VillagerAi {
                 ItemStack meal = Villagers.findItem(body, Items.dye, 15);
                 if (meal != null && ItemDye.func_150919_a(meal, level, p[0], p[1], p[2])) {
                     Villagers.cleanInventory(body);
-                    // level event 1505: bone meal's particles
-                    level.playAuxSFX(2005, p[0], p[1], p[2], 0);
+                    // level event 1505: bone meal's particles and sound
+                    com.futureold.item.BoneMealSounds.grown(level, 2005, p[0], p[1], p[2], 0);
                     this.cropPos = pickNextTarget(level, body);
                     setCurrentCropAsTarget(body);
                     this.nextWorkCycleTime = timestamp + 40L;

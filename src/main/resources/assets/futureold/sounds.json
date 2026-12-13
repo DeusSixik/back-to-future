@@ -13574,6 +13574,157 @@
    }
   ]
  },
+ "item.armor.equip_leather": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_leather1",
+   "item/armor/equip_leather2",
+   "item/armor/equip_leather3",
+   "item/armor/equip_leather4",
+   "item/armor/equip_leather5",
+   "item/armor/equip_leather6"
+  ]
+ },
+ "item.armor.equip_chain": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_chain1",
+   "item/armor/equip_chain2",
+   "item/armor/equip_chain3",
+   "item/armor/equip_chain4",
+   "item/armor/equip_chain5",
+   "item/armor/equip_chain6"
+  ]
+ },
+ "item.armor.equip_iron": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_iron1",
+   "item/armor/equip_iron2",
+   "item/armor/equip_iron3",
+   "item/armor/equip_iron4",
+   "item/armor/equip_iron5",
+   "item/armor/equip_iron6"
+  ]
+ },
+ "item.armor.equip_gold": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_gold1",
+   "item/armor/equip_gold2",
+   "item/armor/equip_gold3",
+   "item/armor/equip_gold4",
+   "item/armor/equip_gold5",
+   "item/armor/equip_gold6"
+  ]
+ },
+ "item.armor.equip_diamond": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_diamond1",
+   "item/armor/equip_diamond2",
+   "item/armor/equip_diamond3",
+   "item/armor/equip_diamond4",
+   "item/armor/equip_diamond5",
+   "item/armor/equip_diamond6"
+  ]
+ },
+ "item.armor.equip_generic": {
+  "category": "player",
+  "sounds": [
+   "item/armor/equip_generic1",
+   "item/armor/equip_generic2",
+   "item/armor/equip_generic3",
+   "item/armor/equip_generic4",
+   "item/armor/equip_generic5",
+   "item/armor/equip_generic6"
+  ]
+ },
+ "item.horse_armor.unequip": {
+  "category": "player",
+  "sounds": [
+   "mob/horse/armor_unequip"
+  ]
+ },
+ "item.bone_meal.use": {
+  "category": "player",
+  "sounds": [
+   "item/bonemeal/bonemeal1",
+   {
+    "name": "item/bonemeal/bonemeal1",
+    "pitch": 0.9
+   },
+   {
+    "name": "item/bonemeal/bonemeal1",
+    "pitch": 1.1
+   },
+   "item/bonemeal/bonemeal2",
+   {
+    "name": "item/bonemeal/bonemeal2",
+    "pitch": 0.9
+   },
+   {
+    "name": "item/bonemeal/bonemeal2",
+    "pitch": 1.1
+   },
+   "item/bonemeal/bonemeal3",
+   {
+    "name": "item/bonemeal/bonemeal3",
+    "pitch": 0.9
+   },
+   {
+    "name": "item/bonemeal/bonemeal3",
+    "pitch": 1.1
+   },
+   "item/bonemeal/bonemeal4",
+   {
+    "name": "item/bonemeal/bonemeal4",
+    "pitch": 0.9
+   },
+   {
+    "name": "item/bonemeal/bonemeal4",
+    "pitch": 1.1
+   },
+   "item/bonemeal/bonemeal5",
+   {
+    "name": "item/bonemeal/bonemeal5",
+    "pitch": 0.9
+   },
+   {
+    "name": "item/bonemeal/bonemeal5",
+    "pitch": 1.1
+   }
+  ]
+ },
+ "item.firecharge.use": {
+  "category": "player",
+  "sounds": [
+   "mob/ghast/fireball4"
+  ]
+ },
+ "enchant.thorns.hit": {
+  "category": "block",
+  "sounds": [
+   "enchant/thorns/hit1",
+   "enchant/thorns/hit2",
+   "enchant/thorns/hit3",
+   "enchant/thorns/hit4"
+  ]
+ },
+ "ui.cartography_table.take_result": {
+  "category": "block",
+  "sounds": [
+   "ui/cartography_table/drawmap1",
+   "ui/cartography_table/drawmap2",
+   "ui/cartography_table/drawmap3"
+  ]
+ },
+ "ui.hud.bubble_pop": {
+  "category": "block",
+  "sounds": [
+   "ui/hud/hud_bubble"
+  ]
+ },
  "block.honey_block.slide": {
   "category": "block",
   "sounds": [

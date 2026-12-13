@@ -1,7 +1,5 @@
 package com.futureold.item;
 
-import java.util.Map;
-import java.util.WeakHashMap;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,8 +22,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * 15, not burning (item/FireResistant). Toughness and knockback resistance work through entity/Armor (26.3's
  * formulas). Mended with the material's ingot (tags repairs_copper_armor, repairs_netherite_armor). On the body:
  * 26.3's entity/equipment/humanoid[_leggings] texture of the material. Right-click swaps it with what is worn there (26.3's equippable swap; vanilla's armor only goes on
- * an empty slot), and it sounds item.armor.equip_copper whenever it comes into its slot ({@link Sounds}; 1.7.10's
- * armor has no equip sounds).
+ * an empty slot), and it sounds item.armor.equip_copper whenever it comes into its slot (entity/EquipSounds).
  */
 public class ItemModArmor extends ItemArmor {
 
@@ -120,24 +117,12 @@ public class ItemModArmor extends ItemArmor {
      */
     public static final class Sounds {
 
-        private static final Map<EntityPlayer, Item[]> WORN = new WeakHashMap<>();
-
         @SubscribeEvent
         public void onPlayerTick(TickEvent.PlayerTickEvent event) {
             EntityPlayer p = event.player;
             if (event.phase != TickEvent.Phase.START || p.worldObj.isRemote) {
                 return;
             }
-            Item[] before = WORN.get(p);
-            Item[] now = new Item[4];
-            for (int i = 0; i < 4; i++) {
-                ItemStack s = p.getCurrentArmor(i);
-                now[i] = s == null ? null : s.getItem();
-                if (before != null && now[i] != before[i] && now[i] instanceof ItemModArmor) {
-                    p.worldObj.playSoundAtEntity(p, ((ItemModArmor) now[i]).equipSound(), 1.0F, 1.0F);
-                }
-            }
-            WORN.put(p, now);
             turtleHelmetTick(p);
         }
 

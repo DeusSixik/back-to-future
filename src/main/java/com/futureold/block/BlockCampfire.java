@@ -260,7 +260,7 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
                         x + 0.5D,
                         y + 0.5D,
                         z + 0.5D,
-                        "mob.ghast.fireball",
+                        FutureOld.MOD_ID + ":item.firecharge.use",
                         1.0F,
                         (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F + 1.0F);
                     if (!player.capabilities.isCreativeMode) {

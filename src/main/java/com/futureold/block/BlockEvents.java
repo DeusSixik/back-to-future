@@ -165,7 +165,7 @@ public final class BlockEvents {
                 Waterlog.setWaterlogged(world, px, py, pz);
             }
         }
-        world.playAuxSFX(2005, wx, wy, wz, 0);
+        com.futureold.item.BoneMealSounds.grown(world, 2005, wx, wy, wz, 0);
         if (!player.capabilities.isCreativeMode) {
             held.stackSize--;
         }
