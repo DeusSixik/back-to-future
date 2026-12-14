@@ -150,6 +150,11 @@ public final class TrialSpawners {
 
     private TrialSpawners() {}
 
+    /** Reads the tables at start-up, not at the first vault, spawner or chest that rolls one (a tick's spike). */
+    public static void preload() {
+        data();
+    }
+
     private static Data data() {
         if (data == null) {
             try (InputStream in = TrialSpawners.class.getResourceAsStream("/assets/futureold/trial_spawners.json")) {

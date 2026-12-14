@@ -431,6 +431,10 @@ public class FutureOld {
         com.futureold.item.ItemModHorseArmor.addLoot(
             ModItems.stack("copper_horse_armor", 1)
                 .getItem());
+        // the loot data read now, not in a tick (the first vault or loot chest stalled the server for 0.7 s)
+        com.futureold.block.TrialSpawners.preload();
+        com.futureold.item.ModPotions.data();
+        com.futureold.item.ArmorTrims.data();
     }
 
 }
