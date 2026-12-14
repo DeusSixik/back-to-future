@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.LevelEvent (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.LevelEvent (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.lang.annotation.ElementType;
@@ -9,8 +9,6 @@ import java.lang.annotation.Target;
 public class LevelEvent {
    public static final int SOUND_DISPENSER_DISPENSE = 1000;
    public static final int SOUND_DISPENSER_FAIL = 1001;
-   public static final int SOUND_DISPENSER_PROJECTILE_LAUNCH = 1002;
-   public static final int SOUND_FIREWORK_SHOOT = 1004;
    public static final int SOUND_EXTINGUISH_FIRE = 1009;
    public static final int SOUND_PLAY_JUKEBOX_SONG = 1010;
    public static final int SOUND_STOP_JUKEBOX_SONG = 1011;
@@ -48,10 +46,13 @@ public class LevelEvent {
    public static final int SOUND_SKELETON_TO_STRAY = 1048;
    public static final int SOUND_CRAFTER_CRAFT = 1049;
    public static final int SOUND_CRAFTER_FAIL = 1050;
-   public static final int SOUND_WIND_CHARGE_SHOOT = 1051;
    public static final int SOUND_SULFUR_SPIKE_LAND = 1052;
    public static final int SOUND_SPELL_POTION_SPLASH = 1053;
    public static final int SOUND_INSTANT_POTION_SPLASH = 1054;
+   public static final int SOUND_ICICLE_LAND = 1055;
+   public static final int SOUND_ZOMBIE_TO_FROSTBITE = 1056;
+   public static final int SOUND_FROSTBITE_TO_ZOMBIE = 1057;
+   public static final int SOUND_DROWNED_TO_ZOMBIE = 1058;
    public static final int COMPOSTER_FILL = 1500;
    public static final int LAVA_FIZZ = 1501;
    public static final int REDSTONE_TORCH_BURNOUT = 1502;

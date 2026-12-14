@@ -266,6 +266,18 @@
      },
      "trigger": "location"
     },
+    "minecraft:ice_caves": {
+     "conditions": {
+      "player": {
+       "location": {
+        "biomes": [
+         "ice_caves"
+        ]
+       }
+      }
+     },
+     "trigger": "location"
+    },
     "minecraft:ice_spikes": {
      "conditions": {
       "player": {
@@ -856,6 +868,9 @@
     ],
     [
      "minecraft:deep_dark"
+    ],
+    [
+     "minecraft:ice_caves"
     ]
    ],
    "rewards": {
@@ -1862,6 +1877,16 @@
      },
      "trigger": "player_killed_entity"
     },
+    "minecraft:frostbite": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frostbite"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
     "minecraft:ghast": {
      "conditions": {
       "entity": {
@@ -2171,6 +2196,7 @@
      "minecraft:enderman",
      "minecraft:endermite",
      "minecraft:evoker",
+     "minecraft:frostbite",
      "minecraft:ghast",
      "minecraft:guardian",
      "minecraft:hoglin",
@@ -2329,6 +2355,16 @@
       "entity": {
        "type": [
         "evoker"
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    },
+    "minecraft:frostbite": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frostbite"
        ]
       }
      },
@@ -2667,6 +2703,9 @@
     ],
     [
      "minecraft:evoker"
+    ],
+    [
+     "minecraft:frostbite"
     ],
     [
      "minecraft:ghast"
@@ -3346,7 +3385,7 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-     "item": "minecraft:map:0"
+     "item": "futureold:buried_treasure_map:0"
     },
     "show_toast": false,
     "title": "advancements.adventure.root.title"
@@ -4458,6 +4497,51 @@
    "requirements": [
     [
      "walk_on_powder_snow_with_leather_boots"
+    ]
+   ]
+  },
+  {
+   "criteria": {
+    "kill_frostbite_with_ice_ball": {
+     "conditions": {
+      "entity": {
+       "type": [
+        "frostbite"
+       ]
+      },
+      "killing_blow": {
+       "direct_entity": {
+        "type": [
+         "ice_ball"
+        ]
+       },
+       "tags": [
+        {
+         "expected": true,
+         "id": "is_projectile"
+        }
+       ]
+      }
+     },
+     "trigger": "player_killed_entity"
+    }
+   },
+   "display": {
+    "announce_to_chat": true,
+    "description": "advancements.adventure.what_goes_around_comes_around.description",
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+     "item": "futureold:ice_ball:0"
+    },
+    "show_toast": true,
+    "title": "advancements.adventure.what_goes_around_comes_around.title"
+   },
+   "id": "minecraft:adventure/what_goes_around_comes_around",
+   "parent": "minecraft:adventure/kill_a_mob",
+   "requirements": [
+    [
+     "kill_frostbite_with_ice_ball"
     ]
    ]
   },
@@ -7529,6 +7613,7 @@
        "darkness": {},
        "dolphins_grace": {},
        "fire_resistance": {},
+       "freezing": {},
        "glowing": {},
        "haste": {},
        "hero_of_the_village": {},
@@ -7588,6 +7673,7 @@
      "conditions": {
       "effects": {
        "fire_resistance": {},
+       "freezing": {},
        "infested": {},
        "invisibility": {},
        "jump_boost": {},

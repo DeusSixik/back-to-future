@@ -166,6 +166,26 @@ public final class Monsters {
             MathHelper.floor_double(mob.posZ));
     }
 
+    /**
+     * 26.4's checkColdVariantSpawnRules' sky (the stray's, the frostbite's): none needed in a biome of
+     * spawns_cold_variants_underground (the ice caves), else the sky seen from the highest powder snow above its place
+     * (or the place).
+     */
+    public static boolean coldVariantSeesSky(EntityLiving mob) {
+        int x = MathHelper.floor_double(mob.posX);
+        int y = MathHelper.floor_double(mob.boundingBox.minY);
+        int z = MathHelper.floor_double(mob.posZ);
+        if (com.futureold.entity.spawn.BiomeSpawns26
+            .biomeTag(mob.worldObj, x, y, z, "spawns_cold_variants_underground")) {
+            return true;
+        }
+        int check = y;
+        do {
+            check++;
+        } while (mob.worldObj.getBlock(x, check, z) instanceof com.futureold.block.BlockPowderSnow);
+        return mob.worldObj.canBlockSeeTheSky(x, check - 1, z);
+    }
+
     /** Mob.finalizeSpawn: the follow range's random spawn bonus (triangle 0 +- 0.11485, of the base). */
     public static void followRangeBonus(EntityLiving mob) {
         IAttributeInstance range = mob.getEntityAttribute(SharedMonsterAttributes.followRange);

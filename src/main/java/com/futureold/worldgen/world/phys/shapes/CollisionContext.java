@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.CollisionContext (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.CollisionContext (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
 import com.futureold.worldgen.core.BlockPos;

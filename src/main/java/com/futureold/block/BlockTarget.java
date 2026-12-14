@@ -76,7 +76,7 @@ public class BlockTarget extends Block {
 
     /**
      * A projectile's hit (MixinEntityThrowable, MixinEntityFireball): on a target, it tells it; it breaks a chorus
-     * flower, shatters a decorated pot and rings a bell.
+     * flower, shatters a decorated pot, rings a bell and (a trident) breaks an icicle.
      */
     public static void projectileHit(Entity projectile, MovingObjectPosition hit) {
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) {
@@ -95,6 +95,7 @@ public class BlockTarget extends Block {
         if (b instanceof BlockBell && !projectile.worldObj.isRemote) {
             BlockBell.projectileHit(projectile.worldObj, hit, projectile);
         }
+        CaveBlocks.projectileHit(projectile.worldObj, hit.blockX, hit.blockY, hit.blockZ, projectile);
     }
 
     /** 26.3's onProjectileHit: a hit at a place of a face. */

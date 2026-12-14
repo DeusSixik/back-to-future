@@ -1,9 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.blockpredicates;
 
 import com.futureold.worldgen.serialization.Codec;
 import java.util.List;
 import java.util.function.BiPredicate;
+import com.futureold.worldgen.advancements.predicates.StatePropertiesPredicate;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.Directional;
@@ -15,7 +16,9 @@ import com.futureold.worldgen.tags.TagKey;
 import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.block.Block;
 import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.levelgen.Heightmap;
 import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
+import com.futureold.worldgen.world.level.material.FlowingFluid;
 import com.futureold.worldgen.world.level.material.Fluid;
 import com.futureold.worldgen.world.level.material.Fluids;
 
@@ -23,6 +26,8 @@ public interface BlockPredicate extends BiPredicate<LevelAccessor, BlockPos> {
    Codec<BlockPredicate> CODEC = BuiltInRegistries.BLOCK_PREDICATE_TYPE.byNameCodec().dispatch(BlockPredicate::type, BlockPredicateType::codec);
    BlockPredicate ONLY_IN_AIR_PREDICATE = matchesTag(BlockTags.AIR);
    BlockPredicate ONLY_IN_AIR_OR_WATER_PREDICATE = anyOf(ONLY_IN_AIR_PREDICATE, matchesBlocks(Blocks.WATER));
+   StatePropertiesPredicate FLUID_SOURCE_BLOCK = StatePropertiesPredicate.Builder.properties().hasProperty(FlowingFluid.SOURCE, true).build();
+   StatePropertiesPredicate ANY_FLUID_STATE = StatePropertiesPredicate.EMPTY;
 
    BlockPredicateType<?> type();
 
@@ -75,15 +80,23 @@ public interface BlockPredicate extends BiPredicate<LevelAccessor, BlockPos> {
    }
 
    static BlockPredicate matchesFluids(final Directional directional, final Fluid... fluids) {
-      return matchesFluids(directional.getStep(), List.of(fluids));
+      return matchesFluids(directional.getStep(), List.of(fluids), ANY_FLUID_STATE);
    }
 
-   static BlockPredicate matchesFluids(final Vec3i offset, final List<Fluid> fluids) {
-      return new MatchingFluidsPredicate(offset, HolderSet.direct(Fluid::builtInRegistryHolder, fluids));
+   static BlockPredicate matchesSourceFluids(final Directional directional, final Fluid... fluids) {
+      return matchesFluids(directional.getStep(), List.of(fluids), FLUID_SOURCE_BLOCK);
+   }
+
+   static BlockPredicate matchesFluids(final Vec3i offset, final List<Fluid> fluids, final StatePropertiesPredicate stateProperties) {
+      return new MatchingFluidsPredicate(offset, HolderSet.direct(Fluid::builtInRegistryHolder, fluids), stateProperties);
    }
 
    static BlockPredicate matchesFluids(final Fluid... fluids) {
-      return matchesFluids(Vec3i.ZERO, List.of(fluids));
+      return matchesFluids(Vec3i.ZERO, List.of(fluids), ANY_FLUID_STATE);
+   }
+
+   static BlockPredicate matchesSourceFluids(final Fluid... fluids) {
+      return matchesFluids(Vec3i.ZERO, List.of(fluids), FLUID_SOURCE_BLOCK);
    }
 
    static BlockPredicate not(final BlockPredicate predicate) {
@@ -115,7 +128,7 @@ public interface BlockPredicate extends BiPredicate<LevelAccessor, BlockPos> {
    }
 
    static BlockPredicate noFluid() {
-      return matchesFluids(Vec3i.ZERO, List.of(Fluids.EMPTY));
+      return matchesFluids(Vec3i.ZERO, List.of(Fluids.EMPTY), ANY_FLUID_STATE);
    }
 
    static BlockPredicate insideWorld(final Vec3i offset) {
@@ -136,5 +149,9 @@ public interface BlockPredicate extends BiPredicate<LevelAccessor, BlockPos> {
 
    static BlockPredicate volumeMatch(final Vec3i min, final Vec3i max, final BlockPredicate match) {
       return new VolumeMatchPredicate(min, max, match);
+   }
+
+   static BlockPredicate belowHeightmap(final Heightmap.Types heightmap) {
+      return new BelowHeightmapPredicate(heightmap);
    }
 }

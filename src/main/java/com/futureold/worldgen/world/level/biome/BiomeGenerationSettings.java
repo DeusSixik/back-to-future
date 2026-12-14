@@ -1,9 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.BiomeGenerationSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.BiomeGenerationSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.futureold.worldgen.guava.Suppliers;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.logging.LogUtils;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
@@ -110,7 +109,7 @@ public class BiomeGenerationSettings {
 
       private void addFeatureStepsUpTo(final int index) {
          while (this.features.size() <= index) {
-            this.features.add(Lists.newArrayList());
+            this.features.add(new ArrayList<>());
          }
       }
 

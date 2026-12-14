@@ -585,7 +585,7 @@ public final class VillagerAi {
     }
 
     /**
-     * VillagerHostilesSensor: the nearest visible hostile within its distance: a drowned, a husk, a vex, a zombie or
+     * VillagerHostilesSensor: the nearest visible hostile within its distance: a drowned, a frostbite, a husk, a vex, a zombie or
      * zombie villager 8 (1.7.10's zombies, not zombified piglins), a vindicator or a zoglin 10, an evoker or a ravager
      * 12, a pillager 15 (the illusioner, 12, is not in the mod).
      */
@@ -601,7 +601,7 @@ public final class VillagerAi {
             if (e instanceof EntityZoglin || e instanceof EntityVindicator) {
                 return 10.0F;
             }
-            if (e instanceof EntityVex || e instanceof EntityDrowned || e instanceof EntityHusk
+            if (e instanceof EntityVex || e instanceof EntityDrowned || e instanceof EntityHusk || e instanceof EntityFrostbite
                 || e instanceof EntityZombieVillager || e instanceof EntityZombie && !(e instanceof EntityPigZombie)) {
                 return 8.0F;
             }

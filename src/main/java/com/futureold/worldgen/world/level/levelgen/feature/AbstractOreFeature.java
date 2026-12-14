@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.AbstractOreFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.AbstractOreFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.datafixers.util.Function3;
@@ -51,21 +51,11 @@ public abstract class AbstractOreFeature implements Feature {
       return this.discardChanceOnAirExposure;
    }
 
-   public boolean canPlaceOre(
-      final BlockState state,
-      final Function<BlockPos, BlockState> blockGetter,
-      final RandomSource random,
-      final BlockReplacement targetState,
-      final BlockPos.MutableBlockPos orePos
-   ) {
-      if (!targetState.target().test(state, orePos, random)) {
-         return false;
-      } else {
-         return shouldSkipAirCheck(random, this.discardChanceOnAirExposure) ? true : !isAdjacentToAir(blockGetter, orePos);
-      }
+   public boolean checkAirExposure(final Function<BlockPos, BlockState> blockGetter, final RandomSource random, final BlockPos.MutableBlockPos orePos) {
+      return shouldSkipAirCheck(random, this.discardChanceOnAirExposure) ? true : !isAdjacentToAir(blockGetter, orePos);
    }
 
-   public static boolean isAdjacentToAir(final Function<BlockPos, BlockState> blockGetter, final BlockPos pos) {
+   private static boolean isAdjacentToAir(final Function<BlockPos, BlockState> blockGetter, final BlockPos pos) {
       return checkNeighbors(blockGetter, pos, BlockBehaviour.BlockStateBase::isAir);
    }
 

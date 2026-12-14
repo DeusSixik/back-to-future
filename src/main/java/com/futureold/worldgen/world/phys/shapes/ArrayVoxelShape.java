@@ -1,11 +1,11 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.ArrayVoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.ArrayVoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
 import com.futureold.worldgen.fastutil.doubles.DoubleArrayList;
 import com.futureold.worldgen.fastutil.doubles.DoubleList;
 import java.util.Arrays;
 import com.futureold.worldgen.core.Direction;
-import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.util.DevUtil;
 
 public class ArrayVoxelShape extends VoxelShape {
    private final DoubleList xs;
@@ -31,7 +31,7 @@ public class ArrayVoxelShape extends VoxelShape {
          this.ys = ys;
          this.zs = zs;
       } else {
-         throw (IllegalArgumentException)Util.pauseInIde(
+         throw (IllegalArgumentException)DevUtil.pauseInIde(
             new IllegalArgumentException("Lengths of point arrays must be consistent with the size of the VoxelShape.")
          );
       }

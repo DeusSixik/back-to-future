@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.AbstractCandleBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.AbstractCandleBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -21,7 +21,7 @@ public abstract class AbstractCandleBlock extends Block {
    protected abstract Iterable<Vec3> getParticleOffsets(final BlockState state);
 
    public static boolean isLit(final BlockState state) {
-      return state.hasProperty(LIT) && (state.is(BlockTags.CANDLES) || state.is(BlockTags.CANDLE_CAKES)) && state.getValue(LIT);
+      return state.getValueOrElse(LIT, false) && (state.is(BlockTags.CANDLES) || state.is(BlockTags.CANDLE_CAKES));
    }
 
    protected boolean canBeLit(final BlockState state) {

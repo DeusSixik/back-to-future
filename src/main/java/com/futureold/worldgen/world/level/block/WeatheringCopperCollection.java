@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.WeatheringCopperCollection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.WeatheringCopperCollection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.collect.ImmutableList;
@@ -11,7 +11,7 @@ import java.util.function.Function;
 import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
 import com.futureold.worldgen.commons.TriFunction;
 
-public record WeatheringCopperCollection<T>(WeatheringCopperCollection.ByState<T> weathering, WeatheringCopperCollection.ByState<T> waxed) {
+public record WeatheringCopperCollection<T>(WeatheringCopperCollection.ByState<T> weathering, WeatheringCopperCollection.ByState<T> waxed) implements Group<T> {
    public static final WeatheringCopperCollection.ByState<WeatheringCopper.WeatherState> STATES = new WeatheringCopperCollection.ByState<>(
       WeatheringCopper.WeatherState.UNAFFECTED,
       WeatheringCopper.WeatherState.EXPOSED,
@@ -60,12 +60,14 @@ public record WeatheringCopperCollection<T>(WeatheringCopperCollection.ByState<T
       );
    }
 
+   @Override
    public List<T> asList() {
       Builder<T> builder = ImmutableList.builder();
       this.forEach(builder::add);
       return builder.build();
    }
 
+   @Override
    public void forEach(final Consumer<T> consumer) {
       this.weathering.forEach(consumer);
       this.waxed.forEach(consumer);

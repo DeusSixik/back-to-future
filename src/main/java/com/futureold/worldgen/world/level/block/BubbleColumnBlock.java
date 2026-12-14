@@ -1,10 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.BubbleColumnBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.BubbleColumnBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.tags.BlockTags;
-import com.futureold.worldgen.tags.FluidTags;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.LevelAccessor;
@@ -32,7 +31,7 @@ public class BubbleColumnBlock extends Block implements BucketPickup {
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return Fluids.WATER.getSource(false);
+      return Fluids.WATER.getSource();
    }
 
    public static void updateColumn(final Block bubbleColumn, final LevelAccessor level, final BlockPos occupyAt, final BlockState belowState) {
@@ -58,15 +57,7 @@ public class BubbleColumnBlock extends Block implements BucketPickup {
    }
 
    private static boolean canOccupy(final Block bubbleColumn, final BlockState occupyState) {
-      if (occupyState.is(bubbleColumn)) {
-         return true;
-      }
-
-      FluidState occupyFluid = occupyState.getFluidState();
-      return occupyFluid.is(FluidTags.BUBBLE_COLUMN_CAN_OCCUPY)
-         && occupyState.getBlock() instanceof LiquidBlock
-         && occupyFluid.isSource()
-         && occupyFluid.getAmount() >= 8;
+      return occupyState.is(bubbleColumn) ? true : occupyState.getBlock() instanceof LiquidBlock && LiquidBlock.shouldBubbleColumnOccupy(occupyState);
    }
 
    private static BlockState getColumnState(final Block bubbleColumn, final BlockState belowState, final BlockState occupyState) {

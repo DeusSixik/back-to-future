@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.CubeVoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.CubeVoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
 import com.futureold.worldgen.fastutil.doubles.DoubleList;
@@ -18,6 +18,6 @@ public final class CubeVoxelShape extends VoxelShape {
    @Override
    protected int findIndex(final Direction.Axis axis, final double coord) {
       int size = this.shape.getSize(axis);
-      return Mth.floor(Mth.clamp(coord * size, -1.0, size));
+      return Mth.floor(Math.clamp(coord * size, -1.0, size));
    }
 }

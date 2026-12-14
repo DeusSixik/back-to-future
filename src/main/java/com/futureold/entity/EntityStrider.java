@@ -75,7 +75,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * player gets on with a use (not while its eyes are in lava, not sneaking, not with its food); the player holding a
  * warped fungus on a stick steers it (getControllingPassenger): it walks ahead always (getRiddenInput), turned to
  * the player's look, at its speed times 0.55 (0.35 cold) and the boost's (ItemBasedSteering: the stick's use boosts
- * it 140 to 980 ticks, up to 2.15 times at the half), stepping up a block. Riders bob with its walk; they get off by
+ * it 140 to 700 ticks, up to 2.15 times at the half; saved with it), stepping up a block. Riders bob with its walk; they get off by
  * the side of their look, not into lava ({@link #dismountLocation}).
  * <p>
  * finalizeSpawn: a grown one, one in 30 (monsters spawning), saddled with a zombified piglin on it holding a warped
@@ -629,6 +629,7 @@ public class EntityStrider extends EntityModAnimal {
         this.prevRotationYaw = this.renderYawOffset = this.rotationYawHead = this.rotationYaw;
         if (this.boosting && this.boostTime++ > boostTimeTotal()) {
             this.boosting = false;
+            this.dataWatcher.updateObject(DATA_BOOST_TIME, 0);
         }
     }
 
@@ -649,14 +650,14 @@ public class EntityStrider extends EntityModAnimal {
             : 1.0F;
     }
 
-    /** boost (ItemSteerable): not while boosting; 140 to 980 ticks of it. */
+    /** boost (ItemSteerable): not while boosting; 140 to 700 ticks of it. */
     public boolean boost() {
         if (this.boosting) {
             return false;
         }
         this.boosting = true;
         this.boostTime = 0;
-        this.dataWatcher.updateObject(DATA_BOOST_TIME, this.rand.nextInt(841) + 140);
+        this.dataWatcher.updateObject(DATA_BOOST_TIME, this.rand.nextInt(561) + 140);
         return true;
     }
 
@@ -994,6 +995,12 @@ public class EntityStrider extends EntityModAnimal {
             equipment.setTag("saddle", getSaddle().writeToNBT(new NBTTagCompound()));
         }
         tag.setTag("equipment", equipment);
+        // ItemBasedSteering.save: "item_based_steering"
+        NBTTagCompound steering = new NBTTagCompound();
+        steering.setBoolean("boosting", this.boosting);
+        steering.setInteger("boost_time", this.boostTime);
+        steering.setInteger("boost_time_total", boostTimeTotal());
+        tag.setTag("item_based_steering", steering);
     }
 
     @Override
@@ -1001,6 +1008,11 @@ public class EntityStrider extends EntityModAnimal {
         super.readEntityFromNBT(tag);
         NBTTagCompound equipment = tag.getCompoundTag("equipment");
         setSaddle(equipment.hasKey("saddle") ? ItemStack.loadItemStackFromNBT(equipment.getCompoundTag("saddle")) : null);
+        // ItemBasedSteering.load: no total unless boosting
+        NBTTagCompound steering = tag.getCompoundTag("item_based_steering");
+        this.boosting = steering.getBoolean("boosting");
+        this.boostTime = steering.getInteger("boost_time");
+        this.dataWatcher.updateObject(DATA_BOOST_TIME, this.boosting ? steering.getInteger("boost_time_total") : 0);
     }
 
     // ------------------------------------------------------------------ goals and navigation

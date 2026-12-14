@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.templatesystem.CappedProcessor (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.templatesystem.CappedProcessor (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.templatesystem;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -8,6 +8,7 @@ import com.futureold.worldgen.fastutil.ints.IntIterator;
 import java.util.List;
 import java.util.stream.IntStream;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.util.DevUtil;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.util.valueproviders.IntProvider;
@@ -51,7 +52,7 @@ public class CappedProcessor implements StructureProcessor {
    ) {
       if (this.limit.maxInclusive() != 0 && !processedBlockInfoList.isEmpty()) {
          if (originalBlockInfoList.size() != processedBlockInfoList.size()) {
-            Util.logAndPauseIfInIde(
+            DevUtil.logAndPauseIfInIde(
                "Original block info list not in sync with processed list, skipping processing. Original size: "
                   + originalBlockInfoList.size()
                   + ", Processed size: "

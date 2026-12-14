@@ -120,6 +120,26 @@ public final class ExtraCodecs {
         return intRangeWithMessage(minInclusive, maxInclusive, n -> "Value must be within range [" + minInclusive + ";" + maxInclusive + "]: " + n);
     }
 
+    /** 26.4's: an object of one field, its key choosing the value's codec (read only, as the shim). */
+    public static <K, V> Codec<V> singleKeyDispatch(final Codec<K> keyCodec, final Function<V, K> keyGetter, final Function<K, Codec<V>> valueCodecGetter) {
+        return input -> {
+            if (input == null || !input.isJsonObject()) {
+                return DataResult.error(() -> "Not a map: " + input);
+            }
+            java.util.Set<java.util.Map.Entry<String, com.google.gson.JsonElement>> entries = input.getAsJsonObject().entrySet();
+            if (entries.size() != 1) {
+                return DataResult.error(() -> "Expected one field, got " + entries.size() + " in " + input);
+            }
+            java.util.Map.Entry<String, com.google.gson.JsonElement> entry = entries.iterator().next();
+            return keyCodec.decodeJson(new com.google.gson.JsonPrimitive(entry.getKey()))
+                .flatMap(key -> valueCodecGetter.apply(key).decodeJson(entry.getValue()));
+        };
+    }
+
+    public static Codec<Float> floatRange(final float minInclusive, final float maxInclusive) {
+        return floatRangeMinInclusiveWithMessage(minInclusive, maxInclusive, n -> "Value must be within range [" + minInclusive + ";" + maxInclusive + "]: " + n);
+    }
+
     private static Codec<Integer> intRangeWithMessage(final int minInclusive, final int maxInclusive, final Function<Integer, String> error) {
         return Codec.INT
             .validate(

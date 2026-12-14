@@ -13,9 +13,9 @@ import com.futureold.worldgen.nbt.NbtIo;
 import com.futureold.worldgen.resources.Identifier;
 
 /**
- * Shim of 26.3's {@code StructureTemplateManager}: the structure templates of 26.3's jar (its {@code data/<namespace>/
+ * Shim of 26.4's {@code StructureTemplateManager}: the structure templates of 26.3's jar (its {@code data/<namespace>/
  * structure/*.nbt}, copied by tools/worldgen/data.py into the mod's resources). The same for every world; a template
- * is read once. Members are 26.3's (getOrCreate, get, readStructure).
+ * is read once. Members are 26.4's (getOrEmpty, get, readStructure).
  */
 public final class StructureTemplateManager {
 
@@ -28,15 +28,8 @@ public final class StructureTemplateManager {
 
     private StructureTemplateManager() {}
 
-    public StructureTemplate getOrCreate(final Identifier id) {
-        Optional<StructureTemplate> cachedTemplate = this.get(id);
-        if (cachedTemplate.isPresent()) {
-            return cachedTemplate.get();
-        }
-
-        StructureTemplate template = new StructureTemplate();
-        this.structureRepository.put(id, Optional.of(template));
-        return template;
+    public StructureTemplate getOrEmpty(final Identifier id) {
+        return this.get(id).orElse(StructureTemplate.EMPTY);
     }
 
     public Optional<StructureTemplate> get(final Identifier id) {
@@ -60,8 +53,6 @@ public final class StructureTemplateManager {
 
     // 26.3 updates an older template's data first (DataFixTypes.STRUCTURE); the jar's are of 26.3's version
     public StructureTemplate readStructure(final CompoundTag tag) {
-        StructureTemplate structureTemplate = new StructureTemplate();
-        structureTemplate.load(BuiltInRegistries.BLOCK, tag);
-        return structureTemplate;
+        return StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
     }
 }

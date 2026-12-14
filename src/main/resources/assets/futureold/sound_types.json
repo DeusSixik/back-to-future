@@ -27,7 +27,7 @@
    "hit": "block.shelf.hit",
    "fall": "block.shelf.fall"
   },
-  "amethyst": {
+  "amethyst_block": {
    "volume": 1.0,
    "pitch": 1.0,
    "break": "block.amethyst_block.break",
@@ -180,14 +180,14 @@
    "hit": "block.sand.hit",
    "fall": "block.sand.fall"
   },
-  "glass": {
+  "blue_ice": {
    "volume": 1.0,
    "pitch": 1.0,
-   "break": "block.glass.break",
-   "step": "block.glass.step",
-   "place": "block.glass.place",
-   "hit": "block.glass.hit",
-   "fall": "block.glass.fall"
+   "break": "block.blue_ice.break",
+   "step": "block.blue_ice.step",
+   "place": "block.blue_ice.place",
+   "hit": "block.blue_ice.hit",
+   "fall": "block.blue_ice.fall"
   },
   "bone_block": {
    "volume": 1.0,
@@ -215,6 +215,15 @@
    "place": "block.coral_block.place",
    "hit": "block.coral_block.hit",
    "fall": "block.coral_block.fall"
+  },
+  "brittle_ice": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.brittle_ice.break",
+   "step": "block.brittle_ice.step",
+   "place": "block.brittle_ice.place",
+   "hit": "block.brittle_ice.hit",
+   "fall": "block.brittle_ice.fall"
   },
   "grass": {
    "volume": 1.0,
@@ -342,6 +351,15 @@
    "hit": "block.nether_bricks.hit",
    "fall": "block.nether_bricks.fall"
   },
+  "packed_ice": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.packed_ice.break",
+   "step": "block.packed_ice.step",
+   "place": "block.packed_ice.place",
+   "hit": "block.packed_ice.hit",
+   "fall": "block.packed_ice.fall"
+  },
   "resin_bricks": {
    "volume": 1.0,
    "pitch": 1.0,
@@ -350,6 +368,15 @@
    "place": "block.resin_bricks.place",
    "hit": "block.resin_bricks.hit",
    "fall": "block.resin_bricks.fall"
+  },
+  "chiseled_soulshale": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.chiseled_soulshale.break",
+   "step": "block.chiseled_soulshale.step",
+   "place": "block.chiseled_soulshale.place",
+   "hit": "block.chiseled_soulshale.hit",
+   "fall": "block.chiseled_soulshale.fall"
   },
   "sulfur": {
    "volume": 1.0,
@@ -567,6 +594,15 @@
    "hit": "block.frogspawn.hit",
    "fall": "block.frogspawn.fall"
   },
+  "frosted_ice": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.frosted_ice.break",
+   "step": "block.frosted_ice.step",
+   "place": "block.frosted_ice.place",
+   "hit": "block.frosted_ice.hit",
+   "fall": "block.frosted_ice.fall"
+  },
   "gilded_blackstone": {
    "volume": 1.0,
    "pitch": 1.0,
@@ -612,6 +648,24 @@
    "hit": "block.honey_block.hit",
    "fall": "block.honey_block.fall"
   },
+  "ice_crystal": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.ice_crystal.break",
+   "step": "block.ice_crystal.step",
+   "place": "block.ice_crystal.place",
+   "hit": "block.ice_crystal.hit",
+   "fall": "block.ice_crystal.fall"
+  },
+  "icicle": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.icicle.break",
+   "step": "block.icicle.step",
+   "place": "block.icicle.place",
+   "hit": "block.icicle.hit",
+   "fall": "block.icicle.fall"
+  },
   "iron": {
    "volume": 1.0,
    "pitch": 1.0,
@@ -621,12 +675,12 @@
    "hit": "block.iron.hit",
    "fall": "block.iron.fall"
   },
-  "medium_amethyst_bud": {
+  "large_amethyst_bud": {
    "volume": 1.0,
    "pitch": 1.0,
-   "break": "block.medium_amethyst_bud.break",
+   "break": "block.large_amethyst_bud.break",
    "step": "block.amethyst_cluster.step",
-   "place": "block.medium_amethyst_bud.place",
+   "place": "block.large_amethyst_bud.place",
    "hit": "block.amethyst_cluster.hit",
    "fall": "block.amethyst_cluster.fall"
   },
@@ -657,12 +711,12 @@
    "hit": "block.mangrove_roots.hit",
    "fall": "block.mangrove_roots.fall"
   },
-  "large_amethyst_bud": {
+  "medium_amethyst_bud": {
    "volume": 1.0,
    "pitch": 1.0,
-   "break": "block.large_amethyst_bud.break",
+   "break": "block.medium_amethyst_bud.break",
    "step": "block.amethyst_cluster.step",
-   "place": "block.large_amethyst_bud.place",
+   "place": "block.medium_amethyst_bud.place",
    "hit": "block.amethyst_cluster.hit",
    "fall": "block.amethyst_cluster.fall"
   },
@@ -900,6 +954,15 @@
    "hit": "block.sculk_vein.hit",
    "fall": "block.sculk_vein.fall"
   },
+  "glass": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.glass.break",
+   "step": "block.glass.step",
+   "place": "block.glass.place",
+   "hit": "block.glass.hit",
+   "fall": "block.glass.fall"
+  },
   "slime_block": {
    "volume": 1.0,
    "pitch": 1.0,
@@ -953,6 +1016,24 @@
    "place": "block.metal.place",
    "hit": "block.metal.hit",
    "fall": "block.metal.fall"
+  },
+  "snow": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.snow.break",
+   "step": "block.snow.step",
+   "place": "block.snow.place",
+   "hit": "block.snow.hit",
+   "fall": "block.snow.fall"
+  },
+  "fire": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.fire.extinguish",
+   "step": "block.wool.step",
+   "place": "block.wool.place",
+   "hit": "block.wool.hit",
+   "fall": "block.wool.fall"
   },
   "soul_soil": {
    "volume": 1.0,
@@ -1053,15 +1134,6 @@
    "hit": "block.gravel.hit",
    "fall": "block.gravel.fall"
   },
-  "snow": {
-   "volume": 1.0,
-   "pitch": 1.0,
-   "break": "block.snow.break",
-   "step": "block.snow.step",
-   "place": "block.snow.place",
-   "hit": "block.snow.hit",
-   "fall": "block.snow.fall"
-  },
   "ladder": {
    "volume": 1.0,
    "pitch": 1.0,
@@ -1070,6 +1142,15 @@
    "place": "block.ladder.place",
    "hit": "block.ladder.hit",
    "fall": "block.ladder.fall"
+  },
+  "ice": {
+   "volume": 1.0,
+   "pitch": 1.0,
+   "break": "block.ice.break",
+   "step": "block.ice.step",
+   "place": "block.ice.place",
+   "hit": "block.ice.hit",
+   "fall": "block.ice.fall"
   },
   "empty": {
    "volume": 1.0,
@@ -1195,7 +1276,7 @@
   "minecraft:end_portal_frame": "glass",
   "minecraft:farmland": "gravel",
   "minecraft:fence": "wood",
-  "minecraft:fire": "wool",
+  "minecraft:fire": "fire",
   "minecraft:glass": "glass",
   "minecraft:glass_pane": "glass",
   "minecraft:glowstone": "glass",
@@ -1205,7 +1286,7 @@
   "minecraft:gravel": "gravel",
   "minecraft:hay_block": "grass",
   "minecraft:hopper": "metal",
-  "minecraft:ice": "glass",
+  "minecraft:ice": "ice",
   "minecraft:iron_bars": "iron",
   "minecraft:iron_block": "iron",
   "minecraft:jukebox": "wood",
@@ -1226,7 +1307,7 @@
   "minecraft:nether_wart": "nether_wart",
   "minecraft:netherrack": "netherrack",
   "minecraft:noteblock": "wood",
-  "minecraft:packed_ice": "glass",
+  "minecraft:packed_ice": "packed_ice",
   "minecraft:planks": "wood",
   "minecraft:portal": "glass",
   "minecraft:potatoes": "crop",

@@ -21,13 +21,15 @@ import com.futureold.block.Jukebox;
 /**
  * The jukebox's tile as 26.3's JukeboxBlockEntity (block/Jukebox): its song's time (ticks_since_song_started, kept
  * in the save: a song resumes counting, silent, as 26.3's setSongWithoutPlaying), its tick, its one slot for hoppers
- * (a disc goes into an empty jukebox and plays; taken out it stops).
+ * (a disc goes into an empty jukebox and plays; taken out it stops), 26.4's playlist_position under a chest.
  */
 @Mixin(BlockJukebox.TileEntityJukebox.class)
 public abstract class MixinTileEntityJukebox extends TileEntity implements Jukebox.State, IInventory {
 
     @Unique
     private long futureold$ticks = -1L;
+    @Unique
+    private int futureold$playlistPos = -1;
 
     @Shadow
     public abstract ItemStack func_145856_a();
@@ -43,6 +45,17 @@ public abstract class MixinTileEntityJukebox extends TileEntity implements Jukeb
     @Override
     public void futureold$setTicks(long ticks) {
         this.futureold$ticks = ticks;
+        markDirty();
+    }
+
+    @Override
+    public int futureold$playlistPos() {
+        return this.futureold$playlistPos;
+    }
+
+    @Override
+    public void futureold$setPlaylistPos(int pos) {
+        this.futureold$playlistPos = pos;
         markDirty();
     }
 
@@ -66,6 +79,9 @@ public abstract class MixinTileEntityJukebox extends TileEntity implements Jukeb
         if (this.futureold$ticks >= 0L) {
             tag.setLong("ticks_since_song_started", this.futureold$ticks);
         }
+        if (this.futureold$playlistPos >= 0) {
+            tag.setInteger("playlist_position", this.futureold$playlistPos);
+        }
     }
 
     @Inject(method = "readFromNBT", at = @At("RETURN"))
@@ -73,6 +89,7 @@ public abstract class MixinTileEntityJukebox extends TileEntity implements Jukeb
         this.futureold$ticks = tag.hasKey("ticks_since_song_started") && func_145856_a() != null
             ? tag.getLong("ticks_since_song_started")
             : -1L;
+        this.futureold$playlistPos = tag.hasKey("playlist_position") ? tag.getInteger("playlist_position") : -1;
     }
 
     // ContainerSingleItem, for hoppers

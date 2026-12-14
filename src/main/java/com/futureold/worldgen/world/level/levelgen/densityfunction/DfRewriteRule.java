@@ -1,15 +1,13 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction;
 
 import com.futureold.worldgen.core.Direction;
-import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.ConstantFunction;
-import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.GradientFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.SliceFunction;
 
 @FunctionalInterface
 public interface DfRewriteRule {
-   DfRewriteRule INLINE_REFERENCE = function -> function instanceof DensityFunctions.HolderHolder(Holder<DensityFunction> holder) ? holder.value() : function;
+   DfRewriteRule INLINE_REFERENCE = function -> function instanceof DensityFunctions.HolderHolder holder ? holder.function().value() : function;
    DfRewriteRule SLICE_UNIFORM_AXES = new DfRewriteRule.SliceUniformAxes(7);
 
    static DfRewriteRule sequence(final DfRewriteRule... rules) {
@@ -71,7 +69,7 @@ public interface DfRewriteRule {
       }
 
       private static boolean shouldSkip(final DensityFunction function) {
-         return function instanceof ConstantFunction || function instanceof GradientFunction;
+         return function instanceof ConstantFunction;
       }
    }
 }

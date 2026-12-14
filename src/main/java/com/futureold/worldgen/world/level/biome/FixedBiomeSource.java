@@ -1,7 +1,6 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.FixedBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.FixedBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
-import com.google.common.collect.Sets;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.MapCodec;
 import java.util.Set;
@@ -9,13 +8,12 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.LevelReader;
 import com.futureold.worldgen.world.level.levelgen.RandomState;
 import com.futureold.worldgen.annotations.Nullable;
 
-public class FixedBiomeSource extends BiomeSource implements BiomeResolver {
+public class FixedBiomeSource extends BiomeSource implements NoiseBiomeResolver {
    public static final MapCodec<FixedBiomeSource> CODEC = Biome.CODEC.fieldOf("biome").xmap(FixedBiomeSource::new, s -> s.biome).stable();
    private final Holder<Biome> biome;
 
@@ -34,7 +32,7 @@ public class FixedBiomeSource extends BiomeSource implements BiomeResolver {
    }
 
    @Override
-   public BiomeResolver createResolver(final Climate.Sampler sampler) {
+   public NoiseBiomeResolver createResolver(final Climate.Sampler sampler) {
       return this;
    }
 
@@ -74,11 +72,11 @@ public class FixedBiomeSource extends BiomeSource implements BiomeResolver {
       final RandomState randomState,
       final LevelReader level
    ) {
-      return allowed.test(this.biome) ? Pair.of(origin.atY(Mth.clamp(origin.getY(), level.getMinY() + 1, level.getMaxY() + 1)), this.biome) : null;
+      return allowed.test(this.biome) ? Pair.of(origin.atY(Math.clamp(origin.getY(), level.getMinY() + 1, level.getMaxY() + 1)), this.biome) : null;
    }
 
    @Override
    public Set<Holder<Biome>> getBiomesWithin(final int x, final int y, final int z, final int radius) {
-      return Sets.newHashSet(Set.of(this.biome));
+      return Set.of(this.biome);
    }
 }

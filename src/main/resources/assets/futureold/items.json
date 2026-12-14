@@ -1036,6 +1036,16 @@
    ]
   },
   {
+   "name": "frostbite_spawn_egg",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "frostbite_spawn_egg",
+     "tex": "frostbite_spawn_egg"
+    }
+   ]
+  },
+  {
    "name": "spruce_boat",
    "variants": [
     {
@@ -2952,6 +2962,16 @@
      "meta": 0,
      "id": "black_bundle",
      "tex": "black_bundle"
+    }
+   ]
+  },
+  {
+   "name": "ice_ball",
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ice_ball",
+     "tex": "ice_ball"
     }
    ]
   }

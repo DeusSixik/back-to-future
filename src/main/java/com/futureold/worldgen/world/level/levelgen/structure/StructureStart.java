@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.StructureStart (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.StructureStart (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure;
 
 import com.futureold.worldgen.logging.LogUtils;
@@ -14,8 +14,6 @@ import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.logging.Logger;
 
 public final class StructureStart {
-   public static final String INVALID_START_ID = "INVALID";
-   public static final StructureStart INVALID_START = new StructureStart(null, new ChunkPos(0, 0), 0, new PiecesContainer(List.of()));
    private static final Logger LOGGER = LogUtils.getLogger();
    private final Structure structure;
    private final PiecesContainer pieceContainer;
@@ -64,16 +62,16 @@ public final class StructureStart {
       }
    }
 
-   public boolean isValid() {
-      return !this.pieceContainer.isEmpty();
-   }
-
    public ChunkPos getChunkPos() {
       return this.chunkPos;
    }
 
    public boolean canBeReferenced() {
       return this.references < this.getMaxReferences();
+   }
+
+   public void setReferences(final int references) {
+      this.references = references;
    }
 
    public void addReference() {

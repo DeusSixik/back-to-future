@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.data.worldgen.features.CaveFeatures (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.data.worldgen.features.CaveFeatures (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.data.worldgen.features;
 
 import java.util.List;
@@ -29,7 +29,9 @@ public class CaveFeatures {
    public static final ResourceKey<Feature> FOSSIL_DIAMONDS = FeatureUtils.createKey("fossil_diamonds");
    public static final ResourceKey<Feature> DRIPSTONE_CLUSTER = FeatureUtils.createKey("dripstone_cluster");
    public static final ResourceKey<Feature> SULFUR_SPIKE_CLUSTER = FeatureUtils.createKey("sulfur_spike_cluster");
+   public static final ResourceKey<Feature> ICICLE_CLUSTER = FeatureUtils.createKey("icicle_cluster");
    public static final ResourceKey<Feature> LARGE_DRIPSTONE = FeatureUtils.createKey("large_dripstone");
+   public static final ResourceKey<Feature> LARGE_ICICLE = FeatureUtils.createKey("large_icicle");
    public static final ResourceKey<Feature> POINTED_DRIPSTONE = FeatureUtils.createKey("pointed_dripstone");
    public static final ResourceKey<Feature> SULFUR_SPIKE = FeatureUtils.createKey("sulfur_spike");
    public static final ResourceKey<Feature> UNDERWATER_MAGMA = FeatureUtils.createKey("underwater_magma");
@@ -41,6 +43,9 @@ public class CaveFeatures {
    public static final ResourceKey<Feature> MOSS_VEGETATION = FeatureUtils.createKey("moss_vegetation");
    public static final ResourceKey<Feature> MOSS_PATCH = FeatureUtils.createKey("moss_patch");
    public static final ResourceKey<Feature> MOSS_PATCH_BONEMEAL = FeatureUtils.createKey("moss_patch_bonemeal");
+   public static final ResourceKey<Feature> SNOW_LAYER = FeatureUtils.createKey("snow_layer");
+   public static final ResourceKey<Feature> ICE_CRYSTAL = FeatureUtils.createKey("ice_crystal");
+   public static final ResourceKey<Feature> ICE_CREVASSE = FeatureUtils.createKey("ice_crevasse");
    public static final ResourceKey<Feature> DRIPLEAF = FeatureUtils.createKey("dripleaf");
    public static final ResourceKey<Feature> CLAY_WITH_DRIPLEAVES = FeatureUtils.createKey("clay_with_dripleaves");
    public static final ResourceKey<Feature> CLAY_POOL_WITH_DRIPLEAVES = FeatureUtils.createKey("clay_pool_with_dripleaves");

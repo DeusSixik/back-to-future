@@ -14,8 +14,9 @@ import com.futureold.client.TrimRender;
 import com.futureold.compat.Cpm;
 
 /**
- * A vanilla zombie or skeleton converting (into a drowned, a stray: entity/VanillaConversions) shakes
- * (LivingEntityRenderer.setupRotations: isShaking).
+ * A vanilla zombie or skeleton converting (into a drowned, a stray: entity/VanillaConversions) shakes, and so does
+ * any living thing fully frozen (block/BlockPowderSnow) (LivingEntityRenderer.setupRotations: isShaking, isFullyFrozen
+ * for all).
  * <p>
  * An armor's trim drawn over it (26.3's EquipmentLayerRenderer: the trim after the armor's layers): in the armor
  * passes of every body that wears armor (players, mobs, the armor stand), after the pass, or after leather's overlay.
@@ -33,7 +34,8 @@ public abstract class MixinRendererLivingEntity {
         ordinal = 1)
     private float futureold$shake(float yaw, EntityLivingBase e, float age) {
         return com.futureold.entity.VanillaConversions.isConverting(e)
-            ? yaw + (float) (Math.cos(net.minecraft.util.MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F)
+            || com.futureold.block.BlockPowderSnow.fullyFrozen(e)
+                ? yaw + (float) (Math.cos(net.minecraft.util.MathHelper.floor_float(age) * 3.25F) * Math.PI * 0.4F)
             : yaw;
     }
     @Unique

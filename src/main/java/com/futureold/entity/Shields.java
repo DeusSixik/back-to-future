@@ -36,6 +36,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * look, flat), except 26.3's bypasses_shield. Damage of 3 or more wears it by 1 + the damage. An axe in the attacker's
  * hand knocks it down for 5 seconds. While 26.3's invulnerable time runs after a hit a second hit is stopped without a
  * sound. The stopped hit does not push the player, and an arrow bounces off (1.7.10's for an attack that did nothing).
+ * A hit of no damage is stopped only from a weapon of knocks_back_players_even_with_zero_damage (a snowball), without
+ * the stat and the wear (26.4's applyItemBlocking).
  */
 public final class Shields {
 
@@ -71,6 +73,15 @@ public final class Shields {
 
     /** The explosion going on: where its damage comes from (1.7.10's source does not say). */
     private static Explosion explosion;
+
+    /**
+     * DamageSource.getWeaponItem in the item tag knocks_back_players_even_with_zero_damage (a snowball): a thrown
+     * projectile's weapon is its item, and 1.7.10's snowball, a vanilla one's or a snow golem's, is the snowball's.
+     * Such a hit of no damage still hurts a player (Player.hurtServer, MixinEntityPlayer), so it knocks them back.
+     */
+    public static boolean knocksBackPlayers(DamageSource source) {
+        return source.getSourceOfDamage() instanceof net.minecraft.entity.projectile.EntitySnowball;
+    }
 
     public static boolean onCooldown(EntityPlayer p) {
         Long until = COOLDOWN.get(p);
@@ -152,7 +163,7 @@ public final class Shields {
     @SubscribeEvent
     public void onAttack(LivingAttackEvent event) {
         if (!(event.entityLiving instanceof EntityPlayer) || event.entityLiving.worldObj.isRemote
-            || event.ammount <= 0.0F) {
+            || event.ammount <= 0.0F && !knocksBackPlayers(event.source)) {
             return;
         }
         EntityPlayer p = (EntityPlayer) event.entityLiving;
@@ -168,7 +179,9 @@ public final class Shields {
         event.setCanceled(true);
         // hurtServer's entity_hurt_player of a blow all blocked
         com.futureold.advancement.Triggers.entityHurtPlayer(p, event.source, event.ammount, 0.0F, true);
-        wear(p, shield, event.ammount);
+        if (event.ammount > 0.0F) {
+            wear(p, shield, event.ammount);
+        }
         if (p.hurtResistantTime <= p.maxHurtResistantTime / 2) {
             p.hurtResistantTime = p.maxHurtResistantTime;
             p.worldObj.playSoundEffect(

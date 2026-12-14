@@ -341,6 +341,8 @@ public final class ModBlocks {
                 return new BlockBarrier(spec, m);
             case "frosted_ice":
                 return new BlockFrostedIce(spec);
+            case "brittle_ice":
+                return new BlockBrittleIce(spec);
             case "end_gateway":
                 return new BlockEndGateway(spec, m);
             case "falling":

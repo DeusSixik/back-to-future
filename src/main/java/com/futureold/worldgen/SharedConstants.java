@@ -13,6 +13,7 @@ public final class SharedConstants {
 
     public static final boolean DEBUG_ORE_VEINS = false;
     public static final boolean DEBUG_LARGE_DRIPSTONE = false;
+    public static final boolean DEBUG_LARGE_SPELEOTHEM = false;
     public static final boolean DEBUG_CALCULATE_SOLID = false;
     public static final boolean DEBUG_FEATURE_COUNT = false;
     public static final boolean DEBUG_DISABLE_LIQUID_SPREADING = false;

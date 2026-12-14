@@ -47,10 +47,14 @@ public class BlockSoulFire extends BlockFire {
         return base(world, x, y - 1, z);
     }
 
+    /**
+     * updateShape to air: destroyed (destroyBlock), heard as its sound type's breaking, 26.4's block.fire.extinguish (no
+     * particles: MixinBlockFireParticles).
+     */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         if (!canBlockStay(world, x, y, z)) {
-            world.setBlockToAir(x, y, z);
+            world.func_147480_a(x, y, z, false);
         }
     }
 

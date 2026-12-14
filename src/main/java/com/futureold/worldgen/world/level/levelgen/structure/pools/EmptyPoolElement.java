@@ -1,9 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.EmptyPoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pools.EmptyPoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pools;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Vec3i;
 import com.futureold.worldgen.util.RandomSource;
@@ -21,7 +22,7 @@ public class EmptyPoolElement extends StructurePoolElement {
    public static final EmptyPoolElement INSTANCE = new EmptyPoolElement();
 
    private EmptyPoolElement() {
-      super(StructureTemplatePool.Projection.TERRAIN_MATCHING);
+      super(StructureTemplatePool.Projection.TERRAIN_MATCHING, Optional.empty());
    }
 
    @Override

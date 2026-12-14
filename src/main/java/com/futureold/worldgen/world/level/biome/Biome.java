@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.Biome (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.Biome (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -6,11 +6,20 @@ import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.futureold.worldgen.fastutil.longs.Long2FloatLinkedOpenHashMap;
+import com.futureold.worldgen.fastutil.objects.ObjectOpenHashSet;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.HolderSet;
+import com.futureold.worldgen.core.Registry;
 import com.futureold.worldgen.core.registries.Registries;
 import com.futureold.worldgen.core.registries.codec.RegistryCodecs;
+import com.futureold.worldgen.resources.ResourceKey;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.StringRepresentable;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.attribute.EnvironmentAttributeMap;
@@ -21,6 +30,8 @@ import com.futureold.worldgen.world.level.block.LiquidBlock;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.levelgen.LegacyRandomSource;
 import com.futureold.worldgen.world.level.levelgen.WorldgenRandom;
+import com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature;
+import com.futureold.worldgen.world.level.levelgen.placement.PlacementModifier;
 import com.futureold.worldgen.world.level.levelgen.synth.Noise;
 import com.futureold.worldgen.world.level.levelgen.synth.NoiseStack;
 import com.futureold.worldgen.world.level.levelgen.synth.SimplexNoise;
@@ -65,6 +76,7 @@ public final class Biome {
    private static final int TEMPERATURE_CACHE_SIZE = 1024;
    private final Biome.ClimateSettings climateSettings;
    private final BiomeGenerationSettings generationSettings;
+   private static final InclusiveRange<Integer> ALLOWED_FEATURE_DOMAIN_XZ = new InclusiveRange<>(-16, 31);
    private final EnvironmentAttributeMap attributes;
    private final BiomeSpecialEffects specialEffects;
    private final ThreadLocal<Long2FloatLinkedOpenHashMap> temperatureCache = ThreadLocal.withInitial(() -> {
@@ -75,6 +87,60 @@ public final class Biome {
       map.defaultReturnValue(Float.NaN);
       return map;
    });
+
+   public static void validateRegistry(final Registry<Biome> registry, final Map<ResourceKey<?>, Exception> loadingErrors) {
+      record PlacementError(Holder<PlacedFeature> feature, int stepIndex, int featureIndex, InclusiveRange<Integer> domain) {
+      }
+
+      List<PlacementError> placementErrors = new ArrayList<>();
+      Set<Holder<PlacedFeature>> visited = new ObjectOpenHashSet();
+      registry.listElements()
+         .forEach(
+            biome -> {
+               List<HolderSet<PlacedFeature>> steps = biome.value().generationSettings.features();
+
+               for (int stepIndex = 0; stepIndex < steps.size(); stepIndex++) {
+                  int featureIndex = 0;
+
+                  for (Holder<PlacedFeature> feature : steps.get(stepIndex)) {
+                     if (!visited.add(feature)) {
+                        featureIndex++;
+                     } else {
+                        InclusiveRange<Integer> domain = getFeaturePlacementDomainInChunk(feature);
+                        if (!ALLOWED_FEATURE_DOMAIN_XZ.contains(domain)) {
+                           placementErrors.add(new PlacementError(feature, stepIndex, featureIndex, domain));
+                        }
+
+                        featureIndex++;
+                     }
+                  }
+               }
+
+               if (!placementErrors.isEmpty()) {
+                  String description = placementErrors.stream()
+                     .map(error -> error.feature.getRegisteredName() + " (features[" + error.stepIndex + "][" + error.featureIndex + "]) has " + error.domain)
+                     .collect(Collectors.joining(", "));
+                  loadingErrors.put(
+                     biome.key(),
+                     new IllegalStateException(
+                        "Placement(s) cover too large domain in XZ plane, must be at most " + ALLOWED_FEATURE_DOMAIN_XZ + ": " + description
+                     )
+                  );
+                  placementErrors.clear();
+               }
+            }
+         );
+   }
+
+   private static InclusiveRange<Integer> getFeaturePlacementDomainInChunk(final Holder<PlacedFeature> feature) {
+      InclusiveRange<Integer> domain = new InclusiveRange<>(0, 0);
+
+      for (PlacementModifier modifier : feature.value().placement()) {
+         domain = modifier.modifyXzDomain(domain);
+      }
+
+      return domain;
+   }
 
    private Biome(
       final Biome.ClimateSettings climateSettings,
@@ -141,7 +207,7 @@ public final class Biome {
       if (level.isInsideBuildHeight(pos.getY()) && level.getBrightness(LightLayer.BLOCK, pos) < 10) {
          BlockState blockState = level.getBlockState(pos);
          FluidState fluidState = level.getFluidState(pos);
-         if (fluidState.is(Fluids.WATER) && blockState.getBlock() instanceof LiquidBlock) {
+         if (fluidState.isSourceOfType(Fluids.WATER) && blockState.getBlock() instanceof LiquidBlock) {
             if (!checkNeighbors) {
                return true;
             }

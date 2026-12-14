@@ -1,7 +1,6 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.BonemealableBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.BonemealableBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
-import java.util.List;
 import java.util.Optional;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
@@ -12,11 +11,11 @@ public interface BonemealableBlock {
    boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source);
 
    static boolean hasSpreadableNeighbourPos(final LevelReader level, final BlockPos pos, final BlockState blockToPlace) {
-      return getSpreadableNeighbourPos(Direction.Plane.HORIZONTAL.stream().toList(), level, pos, blockToPlace).isPresent();
+      return getSpreadableNeighbourPos(Direction.Plane.HORIZONTAL, level, pos, blockToPlace).isPresent();
    }
 
    private static Optional<BlockPos> getSpreadableNeighbourPos(
-      final List<Direction> directions, final LevelReader level, final BlockPos pos, final BlockState blockToPlace
+      final Iterable<Direction> directions, final LevelReader level, final BlockPos pos, final BlockState blockToPlace
    ) {
       for (Direction direction : directions) {
          BlockPos neighbourPos = pos.relative(direction);

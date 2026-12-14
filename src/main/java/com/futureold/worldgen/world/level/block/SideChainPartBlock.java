@@ -1,14 +1,14 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SideChainPartBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SideChainPartBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
+import java.util.LinkedList;
 import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.properties.SideChainPart;
@@ -31,7 +31,7 @@ public interface SideChainPartBlock {
       }
 
       SideChainPartBlock.Neighbors neighbors = this.getNeighbors(level, pos, this.getFacing(state));
-      List<BlockPos> results = new LinkedList<>();
+      List<BlockPos> results = new LinkedList<>() /* futureold: as 26.3 */;
       results.add(pos);
       this.addBlocksConnectingTowards(neighbors::left, SideChainPart.LEFT, results::addFirst);
       this.addBlocksConnectingTowards(neighbors::right, SideChainPart.RIGHT, results::addLast);

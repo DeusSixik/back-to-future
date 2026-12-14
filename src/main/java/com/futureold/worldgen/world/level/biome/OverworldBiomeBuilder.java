@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.OverworldBiomeBuilder (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.OverworldBiomeBuilder (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.futureold.worldgen.datafixers.util.Pair;
@@ -833,7 +833,14 @@ public final class OverworldBiomeBuilder {
 
    private void addUndergroundBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
       this.addUndergroundBiome(
-         biomes, this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(0.8F, 1.0F), this.FULL_RANGE, this.FULL_RANGE, 0.0F, Biomes.DRIPSTONE_CAVES
+         biomes,
+         this.FULL_RANGE,
+         Climate.Parameter.span(-1.0F, 0.7F),
+         Climate.Parameter.span(0.8F, 1.0F),
+         this.FULL_RANGE,
+         this.FULL_RANGE,
+         0.0F,
+         Biomes.DRIPSTONE_CAVES
       );
       this.addUndergroundBiome(
          biomes, this.FULL_RANGE, Climate.Parameter.span(0.7F, 1.0F), this.FULL_RANGE, this.FULL_RANGE, this.FULL_RANGE, 0.0F, Biomes.LUSH_CAVES
@@ -841,7 +848,7 @@ public final class OverworldBiomeBuilder {
       this.addUndergroundBiome(
          biomes,
          this.FULL_RANGE,
-         this.FULL_RANGE,
+         Climate.Parameter.span(-1.0F, 0.7F),
          Climate.Parameter.span(this.coastContinentalness, this.inlandContinentalness),
          Climate.Parameter.span(this.erosions[5], this.erosions[6]),
          Climate.Parameter.span(-1.1F, -0.85F),
@@ -857,6 +864,16 @@ public final class OverworldBiomeBuilder {
          this.FULL_RANGE,
          0.0F,
          Biomes.DEEP_DARK
+      );
+      this.addUndergroundBiome(
+         biomes,
+         Climate.Parameter.span(-1.0F, -0.8F),
+         Climate.Parameter.span(-1.0F, 0.7F),
+         Climate.Parameter.span(this.deepOceanContinentalness, this.oceanContinentalness),
+         this.FULL_RANGE,
+         Climate.Parameter.span(0.5F, 1.1F),
+         0.0F,
+         Biomes.ICE_CAVES
       );
    }
 

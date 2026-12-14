@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.OffsetPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.OffsetPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Consumer;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.valueproviders.ConstantInt;
 import com.futureold.worldgen.util.valueproviders.IntProvider;
@@ -53,6 +54,13 @@ public record OffsetPlacement(IntProvider x, IntProvider y, IntProvider z) imple
    @Override
    public void modify(final PlacementContext context, final RandomSource random, final BlockPos origin, final Consumer<BlockPos> output) {
       output.accept(origin.offset(this.x.sample(random), this.y.sample(random), this.z.sample(random)));
+   }
+
+   @Override
+   public InclusiveRange<Integer> modifyXzDomain(final InclusiveRange<Integer> inputDomain) {
+      int minOffset = Math.min(this.x.minInclusive(), this.z.minInclusive());
+      int maxOffset = Math.max(this.x.maxInclusive(), this.z.maxInclusive());
+      return new InclusiveRange<>(inputDomain.minInclusive() + minOffset, inputDomain.maxInclusive() + maxOffset);
    }
 
    @Override

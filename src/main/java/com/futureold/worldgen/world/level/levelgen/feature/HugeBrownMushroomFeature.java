@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.HugeBrownMushroomFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.HugeBrownMushroomFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -49,17 +49,13 @@ public record HugeBrownMushroomFeature(
                boolean east = maxX || zEdge && dx == this.foliageRadius - 1;
                boolean north = minZ || xEdge && dz == 1 - this.foliageRadius;
                boolean south = maxZ || xEdge && dz == this.foliageRadius - 1;
-               BlockState state = this.capProvider.value().getState(level, random, origin);
-               if (state.hasProperty(HugeMushroomBlock.WEST)
-                  && state.hasProperty(HugeMushroomBlock.EAST)
-                  && state.hasProperty(HugeMushroomBlock.NORTH)
-                  && state.hasProperty(HugeMushroomBlock.SOUTH)) {
-                  state = state.setValue(HugeMushroomBlock.WEST, west)
-                     .setValue(HugeMushroomBlock.EAST, east)
-                     .setValue(HugeMushroomBlock.NORTH, north)
-                     .setValue(HugeMushroomBlock.SOUTH, south);
-               }
-
+               BlockState state = this.capProvider
+                  .value()
+                  .getState(level, random, origin)
+                  .trySetValue(HugeMushroomBlock.WEST, west)
+                  .trySetValue(HugeMushroomBlock.EAST, east)
+                  .trySetValue(HugeMushroomBlock.NORTH, north)
+                  .trySetValue(HugeMushroomBlock.SOUTH, south);
                this.placeMushroomBlock(level, blockPos, state);
             }
          }

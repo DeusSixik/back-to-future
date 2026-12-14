@@ -1,12 +1,13 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.PlacementModifierTypes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.PlacementModifierTypes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.WritableRegistry;
 import com.futureold.worldgen.world.level.levelgen.feature.CuboidPlacement;
 
 public interface PlacementModifierTypes {
-   static MapCodec<? extends PlacementModifier> bootstrap(final Registry<MapCodec<? extends PlacementModifier>> registry) {
+   static void bootstrap(final WritableRegistry<MapCodec<? extends PlacementModifier>> registry) {
       Registry.register(registry, "block_predicate_filter", BlockPredicateFilter.CODEC);
       Registry.register(registry, "rarity_filter", RarityFilter.CODEC);
       Registry.register(registry, "random_chance", RandomChancePlacement.CODEC);
@@ -24,6 +25,6 @@ public interface PlacementModifierTypes {
       Registry.register(registry, "in_square", InSquarePlacement.CODEC);
       Registry.register(registry, "offset", OffsetPlacement.CODEC);
       Registry.register(registry, "randomly_selected", RandomlySelectedPlacement.CODEC);
-      return Registry.register(registry, "fixed_placement", FixedPlacement.CODEC);
+      Registry.register(registry, "fixed_placement", FixedPlacement.CODEC);
    }
 }

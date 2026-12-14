@@ -1,10 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.heightproviders.ConstantHeight (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.heightproviders.ConstantHeight (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.heightproviders;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
 
 public class ConstantHeight extends HeightProvider {
    public static final ConstantHeight ZERO = new ConstantHeight(VerticalAnchor.absolute(0));
@@ -24,8 +23,8 @@ public class ConstantHeight extends HeightProvider {
    }
 
    @Override
-   public int sample(final RandomSource random, final WorldGenerationContext context) {
-      return this.value.resolveY(context);
+   public int sample(final RandomSource random, final VerticalAnchor.Context anchorContext) {
+      return this.value.resolveY(anchorContext);
    }
 
    @Override

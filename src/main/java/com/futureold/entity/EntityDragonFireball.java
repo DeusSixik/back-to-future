@@ -1,14 +1,14 @@
 package com.futureold.entity;
 
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.EntityDragonPart;
 import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+
+import com.futureold.compat.Height;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
@@ -18,8 +18,9 @@ import io.netty.buffer.ByteBuf;
 
 /**
  * 26.3's DragonFireball (MixinEntityDragon shoots it): a fireball that doesn't burn, trailing dragon's breath
- * (MixinEntityFireball), which where it hits (not its dragon) leaves the dragon's breath: a cloud of instant damage II
- * of radius 3 growing to 7 in 30 s, on the first one hit within 4 blocks, with its burst of breath and sound.
+ * (MixinEntityFireball), which where it hits leaves the dragon's breath: a cloud of instant damage II of radius 3
+ * growing to 7 in 30 s, on the first one hit within 4 blocks, with its burst of breath and sound. It passes through its
+ * dragon's parts in its first 25 ticks (1.7.10's EntityFireball, for 26.3's leftOwner), then hits them as anything.
  */
 public class EntityDragonFireball extends EntityFireball implements IEntityAdditionalSpawnData {
 
@@ -39,17 +40,19 @@ public class EntityDragonFireball extends EntityFireball implements IEntityAddit
         EntityRegistry.registerModEntity(EntityDragonFireball.class, "dragon_fireball", 12, mod, 64, 10, true);
     }
 
-    /** ownedBy: its dragon, or a part of it. */
-    private boolean ownedBy(Entity e) {
-        return e != null && this.shootingEntity != null
-            && (e == this.shootingEntity
-                || e instanceof EntityDragonPart && ((EntityDragonPart) e).entityDragonObj == this.shootingEntity);
+    /** AbstractHurtingProjectile.killIfTooHigh: more than 30 blocks above the world, it's gone. */
+    @Override
+    public void onUpdate() {
+        if (!this.worldObj.isRemote && MathHelper.floor_double(this.posY) > Height.maxY(this.worldObj) + 30) {
+            setDead();
+            return;
+        }
+        super.onUpdate();
     }
 
     @Override
     protected void onImpact(MovingObjectPosition hit) {
-        if (hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && ownedBy(hit.entityHit)
-            || this.worldObj.isRemote) {
+        if (this.worldObj.isRemote) {
             return;
         }
         EntityAreaEffectCloud cloud = new EntityAreaEffectCloud(this.worldObj, this.posX, this.posY, this.posZ);

@@ -65,14 +65,22 @@ public final class FrostWalker {
         }
     }
 
-    /** ReplaceDisk.apply: radius clamp(3 + (level - 1), 0, 16), height 1, offset (0, -1, 0). */
+    /** Radius clamp(3 + (level - 1), 0, 16). */
     private static void freeze(EntityLivingBase e, int level) {
+        freezeDisk(e, MathHelper.clamp_float(3.0F + (level - 1), 0.0F, 16.0F));
+    }
+
+    /**
+     * ReplaceDisk.apply of frosted ice (age 0): height 1, offset (0, -1, 0), the predicate below, a block_place event
+     * each. Also the cold sulfur cube's (entity/EntitySulfurCube, radius from sulfur_cubes.json).
+     */
+    public static void freezeDisk(EntityLivingBase e, float radius) {
         Block ice = ModBlocks.get("frosted_ice");
         if (ice == null) {
             return;
         }
         World w = e.worldObj;
-        int dist = (int) MathHelper.clamp_float(3.0F + (level - 1), 0.0F, 16.0F);
+        int dist = (int) radius;
         int cx = MathHelper.floor_double(e.posX);
         int y = MathHelper.floor_double(e.posY) - 1;
         int cz = MathHelper.floor_double(e.posZ);

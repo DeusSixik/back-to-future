@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.CandleBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.CandleBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.fastutil.ints.Int2ObjectMap;
@@ -83,7 +83,7 @@ public class CandleBlock extends AbstractCandleBlock implements SimpleWaterlogge
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override
@@ -98,7 +98,7 @@ public class CandleBlock extends AbstractCandleBlock implements SimpleWaterlogge
 
    @Override
    public boolean placeLiquid(final LevelAccessor level, final BlockPos pos, final BlockState state, final FluidState fluidState) {
-      if (!state.getValue(WATERLOGGED) && fluidState.is(Fluids.WATER)) {
+      if (!state.getValue(WATERLOGGED) && fluidState.isSourceOfType(Fluids.WATER)) {
          BlockState newState = state.setValue(WATERLOGGED, true);
          if (state.getValue(LIT)) {
          } else {

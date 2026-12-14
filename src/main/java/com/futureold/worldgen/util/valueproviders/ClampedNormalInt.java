@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.util.valueproviders.ClampedNormalInt (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.valueproviders.ClampedNormalInt (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util.valueproviders;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -34,7 +34,7 @@ public record ClampedNormalInt(float mean, float deviation, int minInclusive, in
    }
 
    public static int sample(final RandomSource random, final float mean, final float deviation, final float minInclusive, final float maxInclusive) {
-      return (int)Mth.clamp(Mth.normal(random, mean, deviation), minInclusive, maxInclusive);
+      return (int)Math.clamp(Mth.normal(random, mean, deviation), minInclusive, maxInclusive);
    }
 
    @Override

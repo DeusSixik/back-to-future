@@ -22,11 +22,14 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * <li>a zombie (Zombie: not a zombie villager nor a zombified piglin) with its eyes under water 600 ticks
  * ("InWaterTime") shakes 300 ("DrownedConversionTime") and becomes a drowned (its sound, event 1040), its leader and
  * reinforcement attributes rolled (Zombie.handleAttributes by conversion); the mod's husk drowns into such a zombie;</li>
- * <li>a skeleton (not a wither skeleton) in powder snow 140 ticks ("FreezingTime") shakes 300
- * ("StrayConversionTime") and becomes a stray (event 1048); it does not freeze (Skeleton.canFreeze).</li>
+ * <li>26.4: such a zombie in powder snow without leather armor on (isWearingFreezeImmuneWearables) 140 ticks
+ * ("FreezingTime") shakes 300 ("FrostbiteConversionTime") and becomes a frostbite (event 1056), its attributes rolled
+ * as the drowned's; the mod's husk and drowned freeze into such a zombie (EntityModZombie);</li>
+ * <li>a skeleton (not a wither skeleton) in powder snow 140 ticks ("FreezingTime") without leather armor on (26.4)
+ * shakes 300 ("StrayConversionTime") and becomes a stray (event 1048); it does not freeze (Skeleton.canFreeze).</li>
  * </ul>
  * Each keeps its equipment, name and effects (ConversionParams.single: entity/Conversion). The times are kept in the
- * mob's Forge data, the shaking in its watcher (drawn by MixinRendererLivingEntity).
+ * mob's Forge data, the shaking in its watcher (a bit a tracker; drawn by MixinRendererLivingEntity).
  */
 public final class VanillaConversions {
 
@@ -34,39 +37,55 @@ public final class VanillaConversions {
     private static final int DATA_CONVERTING = 26;
     private static final String AFFLICTION = FutureOld.MOD_ID + ":ConversionAffliction";
     private static final String CONVERSION = FutureOld.MOD_ID + ":ConversionTime";
+    private static final String FREEZE_AFFLICTION = FutureOld.MOD_ID + ":FreezingTime";
+    private static final String FREEZE_CONVERSION = FutureOld.MOD_ID + ":FrostbiteConversionTime";
+    private static final Kind[] ZOMBIE = { Kind.DROWNING, Kind.ZOMBIE_FREEZING };
+    private static final Kind[] SKELETON = { Kind.FREEZING };
+    private static final Kind[] NONE = {};
 
-    /** The kind that converts (the drowning zombie, the freezing skeleton), or null. */
+    /** A tracker (the drowning zombie, the freezing zombie, the freezing skeleton): its times, its bit, its data. */
     private enum Kind {
-        DROWNING(600, 300), FREEZING(140, 300);
 
-        final int afflictionTime, conversionTime;
+        DROWNING(600, 300, 1, AFFLICTION, CONVERSION), FREEZING(140, 300, 1, AFFLICTION, CONVERSION),
+        ZOMBIE_FREEZING(140, 300, 2, FREEZE_AFFLICTION, FREEZE_CONVERSION);
 
-        Kind(int afflictionTime, int conversionTime) {
+        final int afflictionTime, conversionTime, bit;
+        final String afflictionKey, conversionKey;
+
+        Kind(int afflictionTime, int conversionTime, int bit, String afflictionKey, String conversionKey) {
             this.afflictionTime = afflictionTime;
             this.conversionTime = conversionTime;
+            this.bit = bit;
+            this.afflictionKey = afflictionKey;
+            this.conversionKey = conversionKey;
         }
     }
 
-    private static Kind kind(Entity e) {
+    private static Kind[] kinds(Entity e) {
         if (e instanceof EntityZombie && !(e instanceof EntityPigZombie) && !((EntityZombie) e).isVillager()) {
-            return Kind.DROWNING;
+            return ZOMBIE;
         }
         if (e instanceof EntitySkeleton && ((EntitySkeleton) e).getSkeletonType() == 0) {
-            return Kind.FREEZING;
+            return SKELETON;
         }
-        return null;
+        return NONE;
     }
 
     /** Skeleton.canFreeze: false (it converts instead). */
     public static boolean cannotFreeze(Entity e) {
-        return kind(e) == Kind.FREEZING;
+        return kinds(e) == SKELETON;
     }
 
     /** isShaking, on both sides. */
     public static boolean isConverting(Entity e) {
-        return (e instanceof EntityZombie || e instanceof EntitySkeleton) && kind(e) != null
+        return (e instanceof EntityZombie || e instanceof EntitySkeleton) && kinds(e).length > 0
             && e.getDataWatcher()
                 .getWatchableObjectByte(DATA_CONVERTING) != 0;
+    }
+
+    private static boolean isConverting(Entity e, Kind kind) {
+        return (e.getDataWatcher()
+            .getWatchableObjectByte(DATA_CONVERTING) & kind.bit) != 0;
     }
 
     @SubscribeEvent
@@ -81,55 +100,73 @@ public final class VanillaConversions {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         Entity e = event.entityLiving;
-        Kind kind = kind(e);
-        if (kind == null || e.worldObj.isRemote || !e.isEntityAlive()) {
+        if (e.worldObj.isRemote) {
             return;
         }
-        EntityLiving mob = (EntityLiving) e;
-        NBTTagCompound data = e.getEntityData();
-        boolean afflicted = kind == Kind.DROWNING ? e.isInsideOfMaterial(Material.water) : BlockPowderSnow.wasIn(e);
-        boolean converting = isConverting(e);
-        if (!converting && data.hasKey(CONVERSION) && data.getInteger(CONVERSION) >= 0) {
+        for (Kind kind : kinds(e)) {
+            if (!e.isEntityAlive()) {
+                return;
+            }
+            tick((EntityLiving) e, kind);
+        }
+    }
+
+    private static void tick(EntityLiving mob, Kind kind) {
+        NBTTagCompound data = mob.getEntityData();
+        boolean afflicted = kind == Kind.DROWNING ? mob.isInsideOfMaterial(Material.water)
+            : BlockPowderSnow.wasIn(mob) && !BlockPowderSnow.wearsFreezeImmune(mob);
+        boolean converting = isConverting(mob, kind);
+        if (!converting && data.hasKey(kind.conversionKey) && data.getInteger(kind.conversionKey) >= 0) {
             // read from a save (readAdditionalSaveData: startConversion)
-            setConverting(e, true);
+            setConverting(mob, kind, true);
             converting = true;
         }
         if (afflicted) {
             if (converting) {
-                int time = data.getInteger(CONVERSION) - 1;
-                data.setInteger(CONVERSION, time);
+                int time = data.getInteger(kind.conversionKey) - 1;
+                data.setInteger(kind.conversionKey, time);
                 if (time < 0) {
                     convert(mob, kind);
                 }
             } else {
-                int time = (data.hasKey(AFFLICTION) ? data.getInteger(AFFLICTION) : 0) + 1;
-                data.setInteger(AFFLICTION, time);
+                int time = (data.hasKey(kind.afflictionKey) ? data.getInteger(kind.afflictionKey) : 0) + 1;
+                data.setInteger(kind.afflictionKey, time);
                 if (time >= kind.afflictionTime) {
-                    data.setInteger(CONVERSION, kind.conversionTime);
-                    setConverting(e, true);
+                    data.setInteger(kind.conversionKey, kind.conversionTime);
+                    setConverting(mob, kind, true);
                 }
             }
         } else {
-            data.setInteger(AFFLICTION, -1);
-            data.setInteger(CONVERSION, -1);
-            setConverting(e, false);
+            data.setInteger(kind.afflictionKey, -1);
+            data.setInteger(kind.conversionKey, -1);
+            setConverting(mob, kind, false);
         }
     }
 
-    private static void setConverting(Entity e, boolean converting) {
+    private static void setConverting(Entity e, Kind kind, boolean converting) {
+        int b = e.getDataWatcher()
+            .getWatchableObjectByte(DATA_CONVERTING);
         e.getDataWatcher()
-            .updateObject(DATA_CONVERTING, (byte) (converting ? 1 : 0));
+            .updateObject(DATA_CONVERTING, (byte) (converting ? b | kind.bit : b & ~kind.bit));
     }
 
     /** ConversionTracker.doConversion: ConversionParams.single, then the post step and the level event's sound. */
     private static void convert(EntityLiving mob, Kind kind) {
-        EntityLiving to = kind == Kind.DROWNING ? new EntityDrowned(mob.worldObj) : new EntityStray(mob.worldObj);
+        EntityLiving to = kind == Kind.DROWNING ? new EntityDrowned(mob.worldObj)
+            : kind == Kind.ZOMBIE_FREEZING ? new EntityFrostbite(mob.worldObj) : new EntityStray(mob.worldObj);
         Conversion.single(mob, to, true);
-        if (kind == Kind.DROWNING) {
+        if (kind != Kind.FREEZING) {
             EntityModZombie.handleAttributes(
                 to,
                 Monsters.specialMultiplier(to.worldObj, to.posX, to.posZ),
                 EntityModZombie.SpawnReason.CONVERSION);
+        }
+        if (kind == Kind.ZOMBIE_FREEZING) {
+            // level event 1056: pitch 0.9 to 1
+            EntityModZombie
+                .playSoundAt(to, "entity.zombie.converted_to_frostbite", to.getRNG()
+                    .nextFloat() * 0.1F + 0.9F);
+            return;
         }
         String sound = kind == Kind.DROWNING ? "entity.zombie.converted_to_drowned" : "entity.skeleton.converted_to_stray";
         to.worldObj.playSoundEffect(

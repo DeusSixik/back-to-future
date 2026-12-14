@@ -1,6 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.RandomState (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.RandomState (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
+import com.google.common.annotations.VisibleForTesting;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -12,14 +13,16 @@ import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.VisibleForDebug;
+import com.futureold.worldgen.world.level.LevelHeightAccessor;
 import com.futureold.worldgen.world.level.biome.Climate;
-import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityBufferPool;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunctionCompiler;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySampler;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySamplerSet;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.SamplerContext;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.op.upscale.Upscaler;
 import com.futureold.worldgen.world.level.levelgen.material.MaterialSystem;
 import com.futureold.worldgen.world.level.levelgen.synth.BlendedNoise;
 import com.futureold.worldgen.world.level.levelgen.synth.Noise;
@@ -32,6 +35,7 @@ public final class RandomState {
    private final PositionalRandomFactory random;
    private final HolderGetter<NormalNoise> noises;
    private final NoiseRouter router;
+   private final VerticalAnchor.Context verticalAnchors;
    private final MaterialSystem materialSystem;
    private final Map<ResourceKey<NormalNoise>, Noise> noiseInstances;
    private final Map<Identifier, PositionalRandomFactory> positionalRandoms;
@@ -39,39 +43,45 @@ public final class RandomState {
    private final ReentrantLock densityBufferPoolLock = new ReentrantLock();
    private final List<DensityBufferPool> densityBufferPools = new ArrayList<>(16);
 
-   public static RandomState create(final HolderGetter<NormalNoise> noises, final long seed, final NoiseGeneratorSettings settings) {
-      return create(noises, seed, settings.useLegacyRandomSource(), settings.defaultBlock(), settings.seaLevel(), settings.noiseRouter());
+   @VisibleForTesting
+   public static RandomState createForTesting(final HolderGetter<NormalNoise> noises, final long seed, final NoiseGeneratorSettings generatorSettings) {
+      NoiseSettings noiseSettings = generatorSettings.noiseSettings();
+      VerticalAnchor.Context verticalAnchors = new VerticalAnchor.Context(noiseSettings.minY(), noiseSettings.height(), generatorSettings.seaLevel());
+      return new RandomState(noises, seed, generatorSettings.useLegacyRandomSource(), generatorSettings.noiseRouter(), verticalAnchors);
    }
 
-   public static RandomState create(
-      final HolderGetter<NormalNoise> noises,
-      final long seed,
-      final boolean useLegacyRandom,
-      final BlockState defaultBlock,
-      final int seaLevel,
-      final NoiseRouter noiseRouter
+   public static RandomState createForGenerator(
+      final HolderGetter<NormalNoise> noises, final long seed, final ChunkGenerator generator, final LevelHeightAccessor heightAccessor
    ) {
-      return new RandomState(noises, seed, useLegacyRandom, defaultBlock, seaLevel, noiseRouter);
+      VerticalAnchor.Context verticalAnchors = VerticalAnchor.Context.from(generator, heightAccessor);
+      if (generator instanceof com.futureold.worldgen.platform.Terrain26 noiseGenerator /* futureold: the noise generator */) {
+         NoiseGeneratorSettings settings = noiseGenerator.settings();
+         return new RandomState(noises, seed, settings.useLegacyRandomSource(), settings.noiseRouter(), verticalAnchors);
+      } else {
+         return new RandomState(noises, seed, false, NoiseRouterData.none(), verticalAnchors);
+      }
    }
 
-   private RandomState(
+   public RandomState(
       final HolderGetter<NormalNoise> noises,
       final long seed,
       final boolean useLegacyRandom,
-      final BlockState defaultBlock,
-      final int seaLevel,
-      final NoiseRouter router
+      final NoiseRouter router,
+      final VerticalAnchor.Context verticalAnchors
    ) {
       WorldgenRandom.Algorithm randomAlgorithm = useLegacyRandom ? WorldgenRandom.Algorithm.LEGACY : WorldgenRandom.Algorithm.XOROSHIRO;
       this.seed = seed;
       this.random = randomAlgorithm.newInstance(seed).forkPositional();
       this.noises = noises;
       this.router = router;
+      this.verticalAnchors = verticalAnchors;
       this.noiseInstances = new ConcurrentHashMap<>();
       this.positionalRandoms = new ConcurrentHashMap<>();
-      this.materialSystem = new MaterialSystem(this, defaultBlock, seaLevel, router.chunkSurfaceLevel(), this.random);
+      this.materialSystem = new MaterialSystem(this, verticalAnchors.seaLevel(), router.chunkSurfaceLevel(), this.random);
       this.densityFunctionCompiler = new DensityFunctionCompiler(
          new DensityFunction.CompileContext() {
+            private final Upscaler.Cache upscalerCache = new Upscaler.Cache();
+
             private RandomSource newLegacyInstance(final long seedOffset) {
                return new LegacyRandomSource(seed + seedOffset);
             }
@@ -95,6 +105,16 @@ public final class RandomState {
             @Override
             public RandomSource createEndIslandRandom() {
                return new LegacyRandomSource(seed);
+            }
+
+            @Override
+            public Upscaler.Cache upscalerCache() {
+               return this.upscalerCache;
+            }
+
+            @Override
+            public VerticalAnchor.Context verticalAnchors() {
+               return verticalAnchors;
             }
          }
       );
@@ -126,7 +146,7 @@ public final class RandomState {
       return this.positionalRandoms.computeIfAbsent(name, key -> this.random.fromHashOf(name).forkPositional());
    }
 
-   public MaterialSystem surfaceSystem() {
+   public MaterialSystem materialSystem() {
       return this.materialSystem;
    }
 
@@ -177,5 +197,9 @@ public final class RandomState {
    @Deprecated
    public long seed() {
       return this.seed;
+   }
+
+   public VerticalAnchor.Context verticalAnchors() {
+      return this.verticalAnchors;
    }
 }

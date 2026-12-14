@@ -3,13 +3,16 @@ package com.futureold.mixins.early;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.ChunkCoordinates;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -17,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockStrawBed;
 import com.futureold.block.RespawnAnchors;
+import com.futureold.entity.Shields;
 import com.futureold.item.ItemBundle;
 import com.futureold.item.ItemHoneyBottle;
 
@@ -26,7 +30,9 @@ import com.futureold.item.ItemHoneyBottle;
  * being emptied stays in use when its stack is replaced by the server's copy (26.3's LivingEntity.updatingUsingItem
  * keeps using the same item; 1.7.10 stops when the stack is another object). The straw bed (block/BlockStrawBed):
  * one lies in it lower (getSleepHeight), and its sleeper's waking (LivingEntity.stopSleeping: onStopSleeping) takes it
- * away and sets no spawn point (its rule's can_set_spawn never; the anchor stays).
+ * away and sets no spawn point (its rule's can_set_spawn never; the anchor stays). A hit of no damage from a weapon of
+ * knocks_back_players_even_with_zero_damage (a snowball, Shields.knocksBackPlayers) still hurts the player, so it
+ * knocks them back (26.4's Player.hurtServer; 1.7.10 gave up on any hit of 0).
  */
 @Mixin(EntityPlayer.class)
 public abstract class MixinEntityPlayer {
@@ -61,6 +67,21 @@ public abstract class MixinEntityPlayer {
                 this.itemInUse = held;
             }
         }
+    }
+
+    /** attackEntityFrom's source knocks back with no damage (from its head to its check of 0). */
+    @Unique
+    private boolean futureold$zeroKnock;
+
+    @Inject(method = "attackEntityFrom", at = @At("HEAD"))
+    private void futureold$zeroKnockSource(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+        this.futureold$zeroKnock = Shields.knocksBackPlayers(source);
+    }
+
+    /** The third 0 of attackEntityFrom is its "amount == 0: return false" (after the health's and peaceful's). */
+    @ModifyConstant(method = "attackEntityFrom", constant = @Constant(floatValue = 0.0F, ordinal = 2))
+    private float futureold$zeroKnock(float zero) {
+        return this.futureold$zeroKnock ? -1.0F : zero;
     }
 
     /** Waking up from a straw bed (wakeUpPlayer, from its head to its return). */

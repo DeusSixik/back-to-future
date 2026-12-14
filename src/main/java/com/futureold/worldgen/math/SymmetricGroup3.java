@@ -1,7 +1,8 @@
-// Ported from Minecraft 26.3: com.mojang.math.SymmetricGroup3 (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: com.mojang.math.SymmetricGroup3 (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.math;
 
 import java.util.Arrays;
+import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.joml.Vector3i;
 
@@ -16,7 +17,7 @@ public enum SymmetricGroup3 {
    private final int p0;
    private final int p1;
    private final int p2;
-   private static final SymmetricGroup3[][] CAYLEY_TABLE = (SymmetricGroup3[][])Util.make(() -> {
+   private static final SymmetricGroup3[][] CAYLEY_TABLE = Util.make(() -> {
       SymmetricGroup3[] values = values();
       SymmetricGroup3[][] table = new SymmetricGroup3[values.length][values.length];
 
@@ -32,7 +33,7 @@ public enum SymmetricGroup3 {
 
       return table;
    });
-   private static final SymmetricGroup3[] INVERSE_TABLE = (SymmetricGroup3[])Util.make(() -> {
+   private static final SymmetricGroup3[] INVERSE_TABLE = Util.make(() -> {
       SymmetricGroup3[] values = values();
       return Arrays.stream(values).map(f -> Arrays.stream(values()).filter(s -> f.compose(s) == P123).findAny().get()).toArray(SymmetricGroup3[]::new);
    });
@@ -60,8 +61,8 @@ public enum SymmetricGroup3 {
       };
    }
 
-   public com.futureold.worldgen.core.Direction.Axis permuteAxis(final com.futureold.worldgen.core.Direction.Axis axis) {
-      return com.futureold.worldgen.core.Direction.Axis.VALUES[this.permute(axis.ordinal())];
+   public Direction.Axis permuteAxis(final Direction.Axis axis) {
+      return Direction.Axis.VALUES[this.permute(axis.ordinal())];
    }
 
    public Vector3i permuteVector(final Vector3i v) {

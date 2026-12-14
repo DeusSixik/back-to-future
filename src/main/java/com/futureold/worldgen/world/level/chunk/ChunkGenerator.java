@@ -22,27 +22,27 @@ public interface ChunkGenerator {
     }
 
     /**
-     * 26.3's (NoiseBasedChunkGenerator's): the height of the first block of the column the heightmap's predicate stops
-     * at, from the noise alone (platform/Terrain26). The structures that stand on the surface need it (villages).
+     * 26.4's (NoiseBasedChunkGenerator's): the column from the noise alone (platform/Terrain26). The structures that
+     * stand on the surface need it (villages; ruined portals stand on 3 of 4 corners).
      */
-    default int getBaseHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
-        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
-        throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseHeight is not ported yet");
-    }
-
-    /** 26.3's (NoiseBasedChunkGenerator's): the column from the noise alone (ruined portals stand on 3 of 4 corners). */
-    default com.futureold.worldgen.world.level.NoiseColumn getBaseColumn(final int x, final int z,
+    default com.futureold.worldgen.world.level.levelgen.NoiseColumn getBaseColumn(final int x, final int z,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
         throw new UnsupportedOperationException("futureold: NoiseBasedChunkGenerator.getBaseColumn is not ported yet");
     }
 
+    // 26.4's ChunkGenerator.getFirstFreeHeight
     default int getFirstFreeHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
-        return this.getBaseHeight(x, z, type, heightAccessor, randomState);
+        com.futureold.worldgen.world.level.levelgen.NoiseColumn baseColumn = this.getBaseColumn(x, z, heightAccessor, randomState);
+
+        return switch (type) {
+            case WORLD_SURFACE, WORLD_SURFACE_WG -> baseColumn.topBlockY() + 1;
+            default -> baseColumn.findTopSolidBlockY() + 1;
+        };
     }
 
     default int getFirstOccupiedHeight(final int x, final int z, final com.futureold.worldgen.world.level.levelgen.Heightmap.Types type,
         final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final com.futureold.worldgen.world.level.levelgen.RandomState randomState) {
-        return this.getBaseHeight(x, z, type, heightAccessor, randomState) - 1;
+        return this.getFirstFreeHeight(x, z, type, heightAccessor, randomState) - 1;
     }
 }

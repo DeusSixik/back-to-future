@@ -1,10 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.stateproviders;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.util.ExtraCodecs;
@@ -58,7 +58,7 @@ public class DualNoiseProvider extends NoiseProvider {
    public BlockState getState(final LevelAccessor level, final RandomSource random, final BlockPos pos) {
       double varietyNoise = this.getSlowNoiseValue(pos);
       int localVariety = (int)Mth.clampedMap(varietyNoise, -1.0, 1.0, this.variety.minInclusive().intValue(), this.variety.maxInclusive() + 1);
-      List<BlockState> possibleStates = Lists.newArrayListWithCapacity(localVariety);
+      List<BlockState> possibleStates = new ArrayList<>(localVariety);
 
       for (int i = 0; i < localVariety; i++) {
          possibleStates.add(this.getRandomState(this.states, this.getSlowNoiseValue(pos.offset(i * 54545, 0, i * 34234))));

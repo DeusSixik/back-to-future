@@ -1369,6 +1369,35 @@
    "water": true
   },
   {
+   "name": "brittle_ice",
+   "kind": "brittle_ice",
+   "material": "packed_ice",
+   "sound": "futureold:brittle_ice",
+   "opaque": false,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "brittle_ice",
+     "tex": [
+      "brittle_ice_0",
+      "brittle_ice_1",
+      "brittle_ice_2",
+      "brittle_ice_3"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "drop": "none",
+     "silk": true
+    }
+   ],
+   "slip": 0.98,
+   "pass": 1,
+   "opacity": 1
+  },
+  {
    "name": "brown_banner",
    "kind": "banner",
    "material": "wood",
@@ -1606,6 +1635,30 @@
      "light": 8
     }
    ]
+  },
+  {
+   "name": "calcite_stairs",
+   "kind": "stairs",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "calcite_stairs",
+     "tex": [
+      "calcite",
+      "calcite",
+      "calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
   },
   {
    "name": "calibrated_sculk_sensor",
@@ -3847,7 +3900,7 @@
    "name": "cube_0",
    "kind": "cube",
    "material": "rock",
-   "sound": "futureold:amethyst",
+   "sound": "futureold:amethyst_block",
    "opaque": true,
    "variants": [
     {
@@ -6383,7 +6436,7 @@
    "name": "cube_4",
    "kind": "cube",
    "material": "packed_ice",
-   "sound": "futureold:glass",
+   "sound": "futureold:blue_ice",
    "opaque": true,
    "variants": [
     {
@@ -6966,6 +7019,101 @@
    ]
   },
   {
+   "name": "cube_51",
+   "kind": "cube",
+   "material": "rock",
+   "sound": "futureold:packed_ice",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "chiseled_packed_ice",
+     "tex": [
+      "chiseled_packed_ice",
+      "chiseled_packed_ice",
+      "chiseled_packed_ice",
+      "chiseled_packed_ice",
+      "chiseled_packed_ice",
+      "chiseled_packed_ice"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 1,
+     "id": "packed_ice_bricks",
+     "tex": [
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
+   "name": "cube_52",
+   "kind": "cube",
+   "material": "rock_soft",
+   "sound": "futureold:chiseled_soulshale",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "chiseled_soulshale",
+     "tex": [
+      "chiseled_soulshale",
+      "chiseled_soulshale",
+      "chiseled_soulshale",
+      "chiseled_soulshale",
+      "chiseled_soulshale",
+      "chiseled_soulshale"
+     ],
+     "hardness": 2.0,
+     "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
+   "name": "cube_53",
+   "kind": "cube",
+   "material": "rock",
+   "sound": "futureold:snow",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snow_bricks",
+     "tex": [
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "shovel",
+     "level": 0,
+     "light": 0
+    }
+   ]
+  },
+  {
    "name": "cube_6",
    "kind": "cube",
    "material": "rock",
@@ -6982,6 +7130,40 @@
       "calcite",
       "calcite",
       "calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 1,
+     "id": "polished_calcite",
+     "tex": [
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 2,
+     "id": "polished_calcite_bricks",
+     "tex": [
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks"
      ],
      "hardness": 0.75,
      "resistance": 0.75,
@@ -8546,7 +8728,7 @@
    "name": "frosted_ice",
    "kind": "frosted_ice",
    "material": "packed_ice",
-   "sound": "futureold:glass",
+   "sound": "futureold:frosted_ice",
    "opaque": false,
    "variants": [
     {
@@ -9918,6 +10100,56 @@
    "model": true
   },
   {
+   "name": "ice_crystal",
+   "kind": "bud",
+   "material": "packed_ice",
+   "sound": "futureold:ice_crystal",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "ice_crystal",
+     "tex": [
+      "ice_crystal"
+     ],
+     "hardness": 1.5,
+     "resistance": 1.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 4,
+     "item": "ice_crystal"
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "icicle",
+   "kind": "icicle",
+   "material": "rock_soft",
+   "sound": "futureold:icicle",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "icicle",
+     "tex": [
+      "icicle_tip",
+      "icicle_tip_merge",
+      "icicle_frustum",
+      "icicle_middle",
+      "icicle_base"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0,
+     "item": "icicle"
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "iron_chain",
    "kind": "chain",
    "material": "iron",
@@ -10598,7 +10830,7 @@
    "name": "large_amethyst_bud",
    "kind": "bud",
    "material": "rock_soft",
-   "sound": "futureold:medium_amethyst_bud",
+   "sound": "futureold:large_amethyst_bud",
    "opaque": true,
    "variants": [
     {
@@ -11606,7 +11838,7 @@
    "name": "medium_amethyst_bud",
    "kind": "bud",
    "material": "rock_soft",
-   "sound": "futureold:large_amethyst_bud",
+   "sound": "futureold:medium_amethyst_bud",
    "opaque": true,
    "variants": [
     {
@@ -12132,6 +12364,30 @@
     }
    ],
    "model": true
+  },
+  {
+   "name": "packed_ice_brick_stairs",
+   "kind": "stairs",
+   "material": "rock",
+   "sound": "futureold:packed_ice",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "packed_ice_brick_stairs",
+     "tex": [
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
   },
   {
    "name": "pale_hanging_moss",
@@ -13172,6 +13428,28 @@
    "fire": [
     5,
     5
+   ]
+  },
+  {
+   "name": "pillar_19",
+   "kind": "pillar",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "calcite_pillar",
+     "tex": [
+      "calcite_pillar_top",
+      "calcite_pillar_side"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
    ]
   },
   {
@@ -14541,6 +14819,54 @@
      ],
      "hardness": 2.0,
      "resistance": 6.0,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "polished_calcite_brick_stairs",
+   "kind": "stairs",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "polished_calcite_brick_stairs",
+     "tex": [
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "polished_calcite_stairs",
+   "kind": "stairs",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "polished_calcite_stairs",
+     "tex": [
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
      "tool": "pickaxe",
      "level": 0,
      "light": 0
@@ -17101,6 +17427,106 @@
    "water": true
   },
   {
+   "name": "slab_24",
+   "kind": "slab",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "calcite_slab",
+     "tex": [
+      "calcite",
+      "calcite",
+      "calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 1,
+     "id": "polished_calcite_brick_slab",
+     "tex": [
+      "polished_calcite_bricks",
+      "polished_calcite_bricks",
+      "polished_calcite_bricks"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 2,
+     "id": "polished_calcite_slab",
+     "tex": [
+      "polished_calcite",
+      "polished_calcite",
+      "polished_calcite_slab_side"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "slab_25",
+   "kind": "slab",
+   "material": "rock",
+   "sound": "futureold:packed_ice",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "packed_ice_brick_slab",
+     "tex": [
+      "packed_ice_bricks",
+      "packed_ice_bricks",
+      "packed_ice_bricks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "slab_26",
+   "kind": "slab",
+   "material": "rock",
+   "sound": "futureold:snow",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snow_brick_slab",
+     "tex": [
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "shovel",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "slab_3",
    "kind": "slab",
    "material": "wood",
@@ -17703,6 +18129,30 @@
    "model": true
   },
   {
+   "name": "snow_brick_stairs",
+   "kind": "stairs",
+   "material": "rock",
+   "sound": "futureold:snow",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snow_brick_stairs",
+     "tex": [
+      "snow_bricks",
+      "snow_bricks",
+      "snow_bricks"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "shovel",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
    "name": "soul_campfire",
    "kind": "campfire",
    "material": "wood",
@@ -17741,7 +18191,7 @@
    "name": "soul_fire",
    "kind": "soul_fire",
    "material": "fire",
-   "sound": "futureold:wool",
+   "sound": "futureold:fire",
    "opaque": true,
    "variants": [
     {
@@ -18808,6 +19258,96 @@
      "hardness": 1.5,
      "resistance": 6.0,
      "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "wall_13",
+   "kind": "wall",
+   "material": "rock",
+   "sound": "futureold:calcite",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "calcite_wall",
+     "tex": [
+      "calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 1,
+     "id": "polished_calcite_brick_wall",
+     "tex": [
+      "polished_calcite_bricks"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    },
+    {
+     "meta": 2,
+     "id": "polished_calcite_wall",
+     "tex": [
+      "polished_calcite"
+     ],
+     "hardness": 0.75,
+     "resistance": 0.75,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "wall_14",
+   "kind": "wall",
+   "material": "rock",
+   "sound": "futureold:packed_ice",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "packed_ice_brick_wall",
+     "tex": [
+      "packed_ice_bricks"
+     ],
+     "hardness": 0.5,
+     "resistance": 0.5,
+     "tool": "pickaxe",
+     "level": 0,
+     "light": 0
+    }
+   ],
+   "water": true
+  },
+  {
+   "name": "wall_15",
+   "kind": "wall",
+   "material": "rock",
+   "sound": "futureold:snow",
+   "opaque": true,
+   "variants": [
+    {
+     "meta": 0,
+     "id": "snow_brick_wall",
+     "tex": [
+      "snow_bricks"
+     ],
+     "hardness": 0.6,
+     "resistance": 0.6,
+     "tool": "shovel",
      "level": 0,
      "light": 0
     }

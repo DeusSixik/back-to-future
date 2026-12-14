@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.DensityFunctionCompiler (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.DensityFunctionCompiler (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -8,6 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Function;
 import com.futureold.worldgen.util.Interval;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.ConstantFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.CacheFunction;
 
 public class DensityFunctionCompiler {
@@ -33,11 +34,16 @@ public class DensityFunctionCompiler {
       return this.samplers.computeIfAbsent(function, this.optimizeAndCompile);
    }
 
+   private DensityFunction preprocessFunction(final DensityFunction function) {
+      return function; /* futureold: no Tracy profiler */
+   }
+
    private DensitySampler optimizeAndCompile(final DensityFunction function) {
+      DensityFunction preprocessedFunction = this.preprocessFunction(function);
       this.compileLock.lock();
 
       try {
-         DensityFunction optimizedFunction = this.optimizerRule.rewrite(function);
+         DensityFunction optimizedFunction = this.optimizerRule.rewrite(preprocessedFunction);
          return optimizedFunction.compileSampler(this.context);
       } finally {
          this.compileLock.unlock();
@@ -75,6 +81,11 @@ public class DensityFunctionCompiler {
       @Override
       public MapCodec<DensityFunctionCompiler.PreparedCache> codec() {
          throw new UnsupportedOperationException("PreparedCache should never be encoded");
+      }
+
+      @Override
+      public String getDebugName() {
+         return "cache";
       }
    }
 }

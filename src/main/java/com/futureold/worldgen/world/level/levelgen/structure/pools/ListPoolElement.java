@@ -1,10 +1,11 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.ListPoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pools.ListPoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pools;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import com.futureold.worldgen.core.BlockPos;
@@ -15,18 +16,22 @@ import com.futureold.worldgen.world.level.WorldGenLevel;
 import com.futureold.worldgen.world.level.block.Rotation;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
+import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public class ListPoolElement extends StructurePoolElement {
    public static final MapCodec<ListPoolElement> CODEC = RecordCodecBuilder.mapCodec(
-      i -> i.group(StructurePoolElement.CODEC.listOf().fieldOf("elements").forGetter(e -> e.elements), projectionCodec()).apply(i, ListPoolElement::new)
+      i -> i.group(StructurePoolElement.CODEC.listOf().fieldOf("elements").forGetter(e -> e.elements), projectionCodec(), cornerConstraintCodec())
+         .apply(i, ListPoolElement::new)
    );
    private final List<StructurePoolElement> elements;
 
-   public ListPoolElement(final List<StructurePoolElement> elements, final StructureTemplatePool.Projection projection) {
-      super(projection);
+   public ListPoolElement(
+      final List<StructurePoolElement> elements, final StructureTemplatePool.Projection projection, final Optional<CornerConstraint> cornerConstraint
+   ) {
+      super(projection, cornerConstraint);
       if (elements.isEmpty()) {
          throw new IllegalArgumentException("Elements are empty");
       }

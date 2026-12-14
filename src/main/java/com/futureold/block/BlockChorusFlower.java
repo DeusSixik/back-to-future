@@ -29,7 +29,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * air above, it grows up (over end stone, air, or a short enough stalk of chorus plant, the place it leaves becoming
  * plant) or else branches out sideways into older flowers, or dies; growing and dying sound. It stays on end stone or a
  * chorus plant, or in the air beside exactly one plant; else it breaks a tick later (giving nothing: its loot table
- * gives it only to what breaks it). What 26.3 calls impact projectiles (arrows, snowballs, eggs, fireballs) break it.
+ * gives it only to what breaks it). What 26.3 calls impact projectiles (arrows, snowballs, ice balls, eggs, fireballs) break it.
  */
 public class BlockChorusFlower extends Block implements BakedModels.Holder {
 
@@ -227,6 +227,7 @@ public class BlockChorusFlower extends Block implements BakedModels.Holder {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockChorusFlower)
             || !(projectile instanceof EntityArrow || projectile instanceof EntitySnowball
                 || projectile instanceof EntityEgg
+                || projectile instanceof com.futureold.entity.EntityIceBall
                 || projectile instanceof EntityFireball
                 || projectile instanceof com.futureold.entity.EntityModFirework)) {
             return;

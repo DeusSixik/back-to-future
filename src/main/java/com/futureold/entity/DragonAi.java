@@ -1,8 +1,11 @@
 package com.futureold.entity;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -11,7 +14,6 @@ import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityDragonPart;
 import net.minecraft.entity.item.EntityEnderCrystal;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Blocks;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -49,6 +51,9 @@ public final class DragonAi {
 
     /** DATA_PHASE. */
     public static final int DATA_PHASE = 16;
+
+    /** #cannot_hurt_perching_ender_dragon by 1.7.10's damage types and the mod's (wind_charge: by its entity). */
+    private static final Set<String> CANNOT_HURT_PERCHING = new HashSet<>(Arrays.asList("arrow", "thrown", "trident"));
 
     public static final int HOLDING_PATTERN = 0, STRAFE_PLAYER = 1, LANDING_APPROACH = 2, LANDING = 3, TAKEOFF = 4,
         SITTING_FLAMING = 5, SITTING_SCANNING = 6, SITTING_ATTACKING = 7, CHARGING_PLAYER = 8, DYING = 9, HOVERING = 10;
@@ -202,7 +207,7 @@ public final class DragonAi {
         if (horizontalDist > 0.0D) {
             ydd = MathHelper.clamp_double(ydd / horizontalDist, -max, max);
         }
-        d.motionY += ydd * 0.01D;
+        d.motionY += ydd * 0.1D;
         d.rotationYaw = MathHelper.wrapAngleTo180_float(d.rotationYaw);
         Vec3 aim = Vec3.createVectorHelper(xdd, target.yCoord - d.posY, zdd)
             .normalize();
@@ -783,12 +788,17 @@ public final class DragonAi {
             return true;
         }
 
-        /** Arrows and wind charges bounce off, set burning for a second. */
+        /**
+         * #cannot_hurt_perching_ender_dragon (arrow, thrown, trident, wind_charge — the mod's wind charges deal 1.7.10's
+         * "mob" kind, so by their entity) bounces off, its entity set burning for a second.
+         */
         @Override
         float onHurt(DamageSource source, float damage) {
             Entity direct = source.getSourceOfDamage();
-            if (direct instanceof EntityArrow || direct instanceof EntityWindCharge) {
-                direct.setFire(1);
+            if (CANNOT_HURT_PERCHING.contains(source.getDamageType()) || direct instanceof EntityAbstractWindCharge) {
+                if (direct != null) {
+                    direct.setFire(1);
+                }
                 return 0.0F;
             }
             return damage;

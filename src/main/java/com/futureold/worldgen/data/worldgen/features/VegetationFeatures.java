@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.data.worldgen.features.VegetationFeatures (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.data.worldgen.features.VegetationFeatures (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.data.worldgen.features;
 
 import com.futureold.worldgen.core.CompositeDirection;
@@ -107,10 +107,10 @@ public class VegetationFeatures {
             BlockPredicate.ONLY_IN_AIR_PREDICATE,
             BlockPredicate.wouldSurvive(block),
             BlockPredicate.anyOf(
-               BlockPredicate.matchesFluids(CompositeDirection.EAST_DOWN, Fluids.WATER, Fluids.FLOWING_WATER),
-               BlockPredicate.matchesFluids(CompositeDirection.WEST_DOWN, Fluids.WATER, Fluids.FLOWING_WATER),
-               BlockPredicate.matchesFluids(CompositeDirection.SOUTH_DOWN, Fluids.WATER, Fluids.FLOWING_WATER),
-               BlockPredicate.matchesFluids(CompositeDirection.NORTH_DOWN, Fluids.WATER, Fluids.FLOWING_WATER)
+               BlockPredicate.matchesFluids(CompositeDirection.EAST_DOWN, Fluids.WATER),
+               BlockPredicate.matchesFluids(CompositeDirection.WEST_DOWN, Fluids.WATER),
+               BlockPredicate.matchesFluids(CompositeDirection.SOUTH_DOWN, Fluids.WATER),
+               BlockPredicate.matchesFluids(CompositeDirection.NORTH_DOWN, Fluids.WATER)
             )
          )
       );

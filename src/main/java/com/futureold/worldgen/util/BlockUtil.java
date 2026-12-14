@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.util.BlockUtil (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.BlockUtil (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -139,12 +139,12 @@ public class BlockUtil {
    }
 
    public static int clampedPackDifferenceInPosition(final BlockPos pos, final BlockPos testPos, final int xRadius, final int yRadius, final int zRadius) {
-      int clampedXRadius = Mth.clamp(xRadius, 0, 127);
-      int clampedYRadius = Mth.clamp(yRadius, 0, 127);
-      int clampedZRadius = Mth.clamp(zRadius, 0, 127);
-      int xDiff = Mth.clamp(testPos.getX() - pos.getX(), -127, 127);
-      int yDiff = Mth.clamp(testPos.getY() - pos.getY(), -127, 127);
-      int zDiff = Mth.clamp(testPos.getZ() - pos.getZ(), -127, 127);
+      int clampedXRadius = Math.clamp(xRadius, 0, 127);
+      int clampedYRadius = Math.clamp(yRadius, 0, 127);
+      int clampedZRadius = Math.clamp(zRadius, 0, 127);
+      int xDiff = Math.clamp(testPos.getX() - pos.getX(), -127, 127);
+      int yDiff = Math.clamp(testPos.getY() - pos.getY(), -127, 127);
+      int zDiff = Math.clamp(testPos.getZ() - pos.getZ(), -127, 127);
       return packDifferenceInPositionInternal(clampedXRadius, clampedYRadius, clampedZRadius, xDiff, yDiff, zDiff);
    }
 

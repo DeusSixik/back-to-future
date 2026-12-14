@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.state.properties.Property (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.state.properties.Property (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block.state.properties;
 
 import com.futureold.worldgen.guava.MoreObjects;
@@ -94,7 +94,7 @@ public abstract class Property<T extends Comparable<T>> {
 
    public <U, S extends StateHolder<?, S>> DataResult<S> parseValue(final DynamicOps<U> ops, final S state, final U value) {
       DataResult<T> parsed = this.codec.parse(ops, value);
-      return parsed.map(v -> state.setValue(this, v)).setPartial(state);
+      return parsed.map(v -> state.setValue(this, (T)v)).setPartial(state);
    }
 
    public record Value<T extends Comparable<T>>(Property<T> property, T value) {

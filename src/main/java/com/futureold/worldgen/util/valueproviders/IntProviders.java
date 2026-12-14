@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.util.valueproviders.IntProviders (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.valueproviders.IntProviders (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util.valueproviders;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.WritableRegistry;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 
 public class IntProviders {
@@ -37,7 +38,7 @@ public class IntProviders {
       }
    }
 
-   public static MapCodec<? extends IntProvider> bootstrap(final Registry<MapCodec<? extends IntProvider>> registry) {
+   public static void bootstrap(final WritableRegistry<MapCodec<? extends IntProvider>> registry) {
       Registry.register(registry, "constant", ConstantInt.MAP_CODEC);
       Registry.register(registry, "uniform", UniformInt.MAP_CODEC);
       Registry.register(registry, "biased_to_bottom", BiasedToBottomInt.MAP_CODEC);
@@ -45,6 +46,6 @@ public class IntProviders {
       Registry.register(registry, "clamped", ClampedInt.MAP_CODEC);
       Registry.register(registry, "weighted_list", WeightedListInt.MAP_CODEC);
       Registry.register(registry, "clamped_normal", ClampedNormalInt.MAP_CODEC);
-      return Registry.register(registry, "trapezoid", TrapezoidInt.MAP_CODEC);
+      Registry.register(registry, "trapezoid", TrapezoidInt.MAP_CODEC);
    }
 }

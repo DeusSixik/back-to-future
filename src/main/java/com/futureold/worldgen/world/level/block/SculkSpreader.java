@@ -1,8 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SculkSpreader (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SculkSpreader (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
@@ -43,6 +42,7 @@ public class SculkSpreader {
    private final int noGrowthRadius;
    private final int chargeDecayRate;
    private final int additionalDecayRate;
+   private final boolean canPlaceShriekers;
    private List<SculkSpreader.ChargeCursor> cursors = new ArrayList<>();
 
    public SculkSpreader(
@@ -53,16 +53,33 @@ public class SculkSpreader {
       final int chargeDecayRate,
       final int additionalDecayRate
    ) {
+      this(isWorldGeneration, replaceableBlocks, growthSpawnCost, noGrowthRadius, chargeDecayRate, additionalDecayRate, true);
+   }
+
+   public SculkSpreader(
+      final boolean isWorldGeneration,
+      final TagKey<Block> replaceableBlocks,
+      final int growthSpawnCost,
+      final int noGrowthRadius,
+      final int chargeDecayRate,
+      final int additionalDecayRate,
+      final boolean canPlaceShriekers
+   ) {
       this.isWorldGeneration = isWorldGeneration;
       this.replaceableBlocks = replaceableBlocks;
       this.growthSpawnCost = growthSpawnCost;
       this.noGrowthRadius = noGrowthRadius;
       this.chargeDecayRate = chargeDecayRate;
       this.additionalDecayRate = additionalDecayRate;
+      this.canPlaceShriekers = canPlaceShriekers;
    }
 
    public static SculkSpreader createLevelSpreader() {
-      return new SculkSpreader(false, BlockTags.SCULK_REPLACEABLE, 10, 4, 10, 5);
+      return createLevelSpreader(true);
+   }
+
+   public static SculkSpreader createLevelSpreader(final boolean canPlaceShriekers) {
+      return new SculkSpreader(false, BlockTags.SCULK_REPLACEABLE, 10, 4, 10, 5, canPlaceShriekers);
    }
 
    public static SculkSpreader createWorldGenSpreader() {
@@ -91,6 +108,10 @@ public class SculkSpreader {
 
    public boolean isWorldGeneration() {
       return this.isWorldGeneration;
+   }
+
+   public boolean canPlaceShriekers() {
+      return this.canPlaceShriekers;
    }
 
    @VisibleForTesting
@@ -180,7 +201,7 @@ public class SculkSpreader {
       private int updateDelay;
       private int decayDelay;
       private @Nullable Set<Direction> facings;
-      private static final Codec<Set<Direction>> DIRECTION_SET = Direction.CODEC.listOf().xmap(l -> Sets.newEnumSet(l, Direction.class), Lists::newArrayList);
+      private static final Codec<Set<Direction>> DIRECTION_SET = Direction.CODEC.listOf().xmap(l -> Sets.newEnumSet(l, Direction.class), ArrayList::new);
       public static final Codec<SculkSpreader.ChargeCursor> CODEC = RecordCodecBuilder.create(
          i -> i.group(
                BlockPos.CODEC.fieldOf("pos").forGetter(SculkSpreader.ChargeCursor::getPos),

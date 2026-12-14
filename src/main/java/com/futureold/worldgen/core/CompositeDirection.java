@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.core.CompositeDirection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.core.CompositeDirection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.core;
 
 import com.google.common.annotations.VisibleForTesting;

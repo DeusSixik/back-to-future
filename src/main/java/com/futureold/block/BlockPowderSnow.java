@@ -43,7 +43,10 @@ import cpw.mods.fml.relauncher.SideOnly;
  * see {@link Stuck}); who wears leather boots walks on it and climbs out of it, and so do silverfish; it takes falls
  * without damage; a burning thing puts itself out in it and melts it. Living things in it freeze: after 140 ticks
  * frozen they take 1 freeze damage every 2 seconds (5 for freeze_hurts_extra_types: blazes, magma cubes, striders),
- * and slow down while they stand; leather armor keeps the cold out. The client draws the frost over the screen and frozen hearts.
+ * and slow down while frozen at all (26.4: not only standing); leather armor keeps the cold out, and so does burning
+ * (26.4's canFreeze; catching fire thaws at once: igniteForTicks' clearFreeze). 26.4's freezing effect freezes them a
+ * tick more each tick, as the snow, and makes the damage 1.5 (entity/Freezing). Fully frozen they shiver
+ * (MixinRendererLivingEntity). The client draws the frost over the screen and frozen hearts.
  */
 public class BlockPowderSnow extends Block {
 
@@ -165,7 +168,9 @@ public class BlockPowderSnow extends Block {
         int fx = MathHelper.floor_double(e.posX);
         int fy = MathHelper.floor_double(e.boundingBox.minY);
         int fz = MathHelper.floor_double(e.posZ);
-        if (!(e instanceof EntityLivingBase) || world.getBlock(fx, fy, fz) == this) {
+        // the frostbite is not stuck in it (Frostbite.makeStuckInBlock)
+        if ((!(e instanceof EntityLivingBase) || world.getBlock(fx, fy, fz) == this)
+            && !(e instanceof com.futureold.entity.EntityFrostbite)) {
             ((Stuck) e).futureold$stick(0.9D, 1.5D, 0.9D);
             e.fallDistance = 0.0F;
         }
@@ -215,11 +220,11 @@ public class BlockPowderSnow extends Block {
     }
 
     /**
-     * 26.3's canFreeze: not freeze_immune_entity_types (nor a skeleton, which turns into a stray: Skeleton.canFreeze),
-     * no piece of freeze_immune_wearables (leather armor) on.
+     * 26.4's canFreeze: not immune_to_freezing (entity/Freezing.immune; nor a skeleton, which turns into a stray:
+     * Skeleton.canFreeze), not on fire, no piece of freeze_immune_wearables (leather armor) on.
      */
     static boolean canFreeze(EntityLivingBase e) {
-        if (com.futureold.entity.EntityTags.is(e, "freeze_immune_entity_types")
+        if (com.futureold.entity.Freezing.immune(e) || e.isBurning()
             || com.futureold.entity.VanillaConversions.cannotFreeze(e)
             || e instanceof com.futureold.entity.EntitySulfurCube
                 && ((com.futureold.entity.EntitySulfurCube) e).hasBodyItem()) {
@@ -228,15 +233,23 @@ public class BlockPowderSnow extends Block {
         if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.disableDamage) {
             return false;
         }
+        return !wearsFreezeImmune(e);
+    }
+
+    /**
+     * LivingEntity.isWearingFreezeImmuneWearables: a piece of freeze_immune_wearables (leather armor) on (26.4: it
+     * also keeps zombies and skeletons in powder snow from converting, entity/VanillaConversions, EntityModZombie).
+     */
+    public static boolean wearsFreezeImmune(EntityLivingBase e) {
         for (int slot = 1; slot <= 4; slot++) {
             ItemStack s = e.getEquipmentInSlot(slot);
             if (s != null && (s.getItem() == Items.leather_boots || s.getItem() == Items.leather_leggings
                 || s.getItem() == Items.leather_chestplate
                 || s.getItem() == Items.leather_helmet)) {
-                return false;
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
     /** The entity taking freeze damage on the server just now. */
@@ -256,7 +269,10 @@ public class BlockPowderSnow extends Block {
         }
     }
 
-    /** The frost of a tick: up by 1 in powder snow, down by 2 out of it; the slowness; the damage. */
+    /**
+     * The frost of a tick: up by 1 in powder snow and 1 under the freezing effect, down by 2 out of both; the slowness;
+     * the damage.
+     */
     private static java.lang.reflect.Field jumpingField;
 
     /** EntityLivingBase.isJumping (protected), the jump key of a player or a mob's will to jump. */
@@ -288,8 +304,21 @@ public class BlockPowderSnow extends Block {
             e.fallDistance = 0.0F;
         }
         boolean can = canFreeze(e);
+        // 26.4's freezing effect (FreezingMobEffect.applyEffectTick: freezeForTicks(1)) and the snow (InsideBlockEffectType
+        // .FREEZE) each add a tick; LivingEntity.aiStep takes 2 off out of both, or when it cannot freeze
+        boolean effect = com.futureold.entity.Freezing.has(e);
         int was = ticksFrozen(e);
-        int now = in && can ? Math.min(TICKS_TO_FREEZE, was + 1) : Math.max(0, was - 2);
+        int now = was;
+        if (can) {
+            now = Math.min(TICKS_TO_FREEZE, now + (in ? 1 : 0) + (effect ? 1 : 0));
+        }
+        if (!can || !in && !effect) {
+            now = Math.max(0, now - 2);
+        }
+        // Entity.igniteForTicks: catching fire clears the frost (and burning it cannot freeze)
+        if (e.isBurning()) {
+            now = 0;
+        }
         if (now != was) {
             e.getEntityData()
                 .setInteger(FROZEN, now);
@@ -300,15 +329,17 @@ public class BlockPowderSnow extends Block {
             if (old != null) {
                 speed.removeModifier(old);
             }
-            if (now > 0 && e.onGround) {
+            if (now > 0) {
                 speed.applyModifier(
                     new AttributeModifier(SLOW, "Powder snow slow", -0.05D * now / TICKS_TO_FREEZE, 0).setSaved(false));
             }
         }
         if (!e.worldObj.isRemote && e.ticksExisted % 40 == 0 && now >= TICKS_TO_FREEZE && can) {
             boolean extra = com.futureold.entity.EntityTags.is(e, "freeze_hurts_extra_types");
+            // 26.4: 1.5 under the freezing effect (FreezingMobEffect.DAMAGE_VALUE), times 5 for the extra types
+            float damage = effect ? 1.5F : 1.0F;
             hurting = e;
-            e.attackEntityFrom(FREEZE, extra ? 5.0F : 1.0F);
+            e.attackEntityFrom(FREEZE, extra ? damage * 5.0F : damage);
             hurting = null;
         }
     }

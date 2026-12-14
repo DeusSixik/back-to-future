@@ -1,9 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.BigDripleafBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.BigDripleafBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
-import com.google.common.collect.Maps;
 import com.futureold.worldgen.fastutil.objects.Object2IntArrayMap;
 import com.futureold.worldgen.fastutil.objects.Object2IntMap;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
 import com.futureold.worldgen.core.BlockPos;
@@ -42,7 +42,7 @@ public class BigDripleafBlock extends HorizontalDirectionalBlock implements Simp
    private static final int MAX_GEN_HEIGHT = 5;
    private static final int ENTITY_DETECTION_MIN_Y = 11;
    private static final int LOWEST_LEAF_TOP = 13;
-   private static final Map<Tilt, VoxelShape> SHAPE_LEAF = Maps.newEnumMap(
+   private static final Map<Tilt, VoxelShape> SHAPE_LEAF = new EnumMap<>(
       Map.of(
          Tilt.NONE,
          Block.column(16.0, 11.0, 15.0),
@@ -108,7 +108,7 @@ public class BigDripleafBlock extends HorizontalDirectionalBlock implements Simp
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override

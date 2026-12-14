@@ -1,11 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.state.StateHolder (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.state.StateHolder (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block.state;
 
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import java.util.Collection;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -98,11 +97,12 @@ public abstract class StateHolder<O, S> {
       return Optional.ofNullable(this.getNullableValue(property));
    }
 
-   public <T extends Comparable<T>> T getValueOrElse(final Property<T> property, final T defaultValue) {
-      return Objects.requireNonNullElse(this.getNullableValue(property), defaultValue);
+   public <T extends Comparable<T>> @Nullable T getValueOrElse(final Property<T> property, final @Nullable T defaultValue) {
+      T value = this.getNullableValue(property);
+      return value != null ? value : defaultValue;
    }
 
-   public <T extends Comparable<T>, V extends T> S setValue(final Property<T> property, final V value) {
+   public <T extends Comparable<T>> S setValue(final Property<T> property, final T value) {
       int index = this.valueIndex(property);
       if (index == -1) {
          throw new IllegalArgumentException("Cannot set property " + property + " as it does not exist in " + this.owner);
@@ -111,13 +111,13 @@ public abstract class StateHolder<O, S> {
       }
    }
 
-   public <T extends Comparable<T>, V extends T> S trySetValue(final Property<T> property, final V value) {
+   public <T extends Comparable<T>> S trySetValue(final Property<T> property, final T value) {
       int index = this.valueIndex(property);
       return (S)(index == -1 ? this : this.setValueInternal(property, index, value));
    }
 
-   private <T extends Comparable<T>, V extends T> S setValueInternal(final Property<T> property, final int propertyIndex, final V value) {
-      int valueIndex = property.getInternalIndex((T)value);
+   private <T extends Comparable<T>> S setValueInternal(final Property<T> property, final int propertyIndex, final T value) {
+      int valueIndex = property.getInternalIndex(value);
       if (valueIndex < 0) {
          throw new IllegalArgumentException("Cannot set property " + property + " to " + value + " on " + this.owner + ", it is not an allowed value");
       } else {

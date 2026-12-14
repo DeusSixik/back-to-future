@@ -1,9 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.trunkplacers.BendingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.trunkplacers.BendingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.trunkplacers;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import com.futureold.worldgen.core.BlockPos;
@@ -56,7 +56,7 @@ public class BendingTrunkPlacer extends TrunkPlacer {
       BlockPos.MutableBlockPos pos = origin.mutable();
       BlockPos belowPos = pos.below();
       placeBelowTrunkBlock(level, trunkSetter, random, belowPos, tree);
-      List<FoliagePlacer.FoliageAttachment> foliagePoints = Lists.newArrayList();
+      List<FoliagePlacer.FoliageAttachment> foliagePoints = new ArrayList<>();
 
       for (int i = 0; i <= logHeight; i++) {
          if (i + 1 >= logHeight + random.nextInt(2)) {

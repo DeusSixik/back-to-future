@@ -1,10 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.OceanMonumentPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.OceanMonumentPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.fastutil.objects.ObjectArrayList;
 import com.futureold.worldgen.fastutil.objects.ObjectListIterator;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import com.futureold.worldgen.core.BlockPos;
@@ -176,7 +176,7 @@ public class OceanMonumentPieces {
       private static final int TOP_POSITION = 61;
       private OceanMonumentPieces.RoomDefinition sourceRoom;
       private OceanMonumentPieces.RoomDefinition coreRoom;
-      private final List<OceanMonumentPieces.OceanMonumentPiece> childPieces = Lists.newArrayList();
+      private final List<OceanMonumentPieces.OceanMonumentPiece> childPieces = new ArrayList<>();
 
       public MonumentBuilding(final RandomSource random, final int west, final int north, final Direction direction) {
          super(StructurePieceType.OCEAN_MONUMENT_BUILDING, direction, 0, makeBoundingBox(west, 39, north, direction, 58, 23, 58));
@@ -185,7 +185,7 @@ public class OceanMonumentPieces {
          this.sourceRoom.claimed = true;
          this.childPieces.add(new OceanMonumentPieces.OceanMonumentEntryRoom(direction, this.sourceRoom));
          this.childPieces.add(new OceanMonumentPieces.OceanMonumentCoreRoom(direction, this.coreRoom));
-         List<OceanMonumentPieces.MonumentRoomFitter> fitters = Lists.newArrayList();
+         List<OceanMonumentPieces.MonumentRoomFitter> fitters = new ArrayList<>();
          fitters.add(new OceanMonumentPieces.FitDoubleXYRoom());
          fitters.add(new OceanMonumentPieces.FitDoubleYZRoom());
          fitters.add(new OceanMonumentPieces.FitDoubleZRoom());

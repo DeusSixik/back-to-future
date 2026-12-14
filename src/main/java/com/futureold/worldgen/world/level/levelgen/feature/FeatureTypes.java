@@ -1,11 +1,12 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.FeatureTypes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.FeatureTypes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.WritableRegistry;
 
 public interface FeatureTypes {
-   static MapCodec<? extends Feature> bootstrap(final Registry<MapCodec<? extends Feature>> registry) {
+   static void bootstrap(final WritableRegistry<MapCodec<? extends Feature>> registry) {
       Registry.register(registry, "bamboo", BambooFeature.CODEC);
       Registry.register(registry, "block_blob", BlockBlobFeature.CODEC);
       Registry.register(registry, "block_column", BlockColumnFeature.CODEC);
@@ -14,6 +15,7 @@ public interface FeatureTypes {
       Registry.register(registry, "chorus_plant", ChorusPlantFeature.CODEC);
       Registry.register(registry, "coral_claw", CoralClawFeature.CODEC);
       Registry.register(registry, "coral_tree", CoralTreeFeature.CODEC);
+      Registry.register(registry, "crevasse", CrevasseFeature.CODEC);
       Registry.register(registry, "delta_feature", DeltaFeature.CODEC);
       Registry.register(registry, "disk", DiskFeature.CODEC);
       Registry.register(registry, "end_gateway", EndGatewayFeature.CODEC);
@@ -31,7 +33,7 @@ public interface FeatureTypes {
       Registry.register(registry, "huge_red_mushroom", HugeRedMushroomFeature.CODEC);
       Registry.register(registry, "iceberg", IcebergFeature.CODEC);
       Registry.register(registry, "lake", LakeFeature.CODEC);
-      Registry.register(registry, "large_dripstone", LargeDripstoneFeature.CODEC);
+      Registry.register(registry, "large_speleothem", LargeSpeleothemFeature.CODEC);
       Registry.register(registry, "monster_room", MonsterRoomFeature.CODEC);
       Registry.register(registry, "multiface_growth", MultifaceGrowthFeature.CODEC);
       Registry.register(registry, "netherrack_replace_blobs", ReplaceBlobsFeature.CODEC);
@@ -62,6 +64,6 @@ public interface FeatureTypes {
       Registry.register(registry, "vines", VinesFeature.CODEC);
       Registry.register(registry, "void_start_platform", VoidStartPlatformFeature.CODEC);
       Registry.register(registry, "waterlogged_vegetation_patch", WaterloggedVegetationPatchFeature.CODEC);
-      return Registry.register(registry, "weighted_random_selector", WeightedRandomSelectorFeature.CODEC);
+      Registry.register(registry, "weighted_random_selector", WeightedRandomSelectorFeature.CODEC);
    }
 }

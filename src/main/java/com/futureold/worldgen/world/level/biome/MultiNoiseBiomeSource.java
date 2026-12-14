@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.MultiNoiseBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.MultiNoiseBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -6,8 +6,8 @@ import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.Lifecycle;
 import com.futureold.worldgen.serialization.MapCodec;
-import java.util.List;
 import java.util.Optional;
+import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
@@ -60,12 +60,12 @@ public class MultiNoiseBiomeSource extends BiomeSource {
    }
 
    @Override
-   public BiomeResolver createResolver(final Climate.Sampler sampler) {
+   public NoiseBiomeResolver createResolver(final Climate.Sampler sampler) {
       return (quartX, quartY, quartZ) -> this.getNoiseBiome(sampler.sample(quartX, quartY, quartZ));
    }
 
    @Override
-   public BiomeResolver createResolverForChunk(
+   public NoiseBiomeResolver createResolverForChunk(
       final Climate.Sampler sampler,
       final int minQuartX,
       final int minQuartY,
@@ -103,7 +103,7 @@ public class MultiNoiseBiomeSource extends BiomeSource {
    }
 
    @Override
-   public void addDebugInfo(final List<String> result, final BlockPos feetPos, final Climate.Sampler sampler) {
+   public void addDebugInfo(final BiConsumer<String, String> addFact, final BlockPos feetPos, final Climate.Sampler sampler) {
       int quartX = QuartPos.fromBlock(feetPos.getX());
       int quartY = QuartPos.fromBlock(feetPos.getY());
       int quartZ = QuartPos.fromBlock(feetPos.getZ());
@@ -115,17 +115,10 @@ public class MultiNoiseBiomeSource extends BiomeSource {
       float weirdness = Climate.unquantizeCoord(sampleQuantized.weirdness());
       double peaksAndValleys = NoiseRouterData.peaksAndValleys(weirdness);
       OverworldBiomeBuilder biomeBuilder = new OverworldBiomeBuilder();
-      result.add(
-         "Biome builder PV: "
-            + OverworldBiomeBuilder.getDebugStringForPeaksAndValleys(peaksAndValleys)
-            + " C: "
-            + biomeBuilder.getDebugStringForContinentalness(continentalness)
-            + " E: "
-            + biomeBuilder.getDebugStringForErosion(erosion)
-            + " T: "
-            + biomeBuilder.getDebugStringForTemperature(temperature)
-            + " H: "
-            + biomeBuilder.getDebugStringForHumidity(humidity)
-      );
+      addFact.accept("(BB) Peaks/Valleys", OverworldBiomeBuilder.getDebugStringForPeaksAndValleys(peaksAndValleys));
+      addFact.accept("(BB) Continents", biomeBuilder.getDebugStringForContinentalness(continentalness));
+      addFact.accept("(BB) Erosion", biomeBuilder.getDebugStringForErosion(erosion));
+      addFact.accept("(BB) Temperature", biomeBuilder.getDebugStringForTemperature(temperature));
+      addFact.accept("(BB) Humidity", biomeBuilder.getDebugStringForHumidity(humidity));
    }
 }

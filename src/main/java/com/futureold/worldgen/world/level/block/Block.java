@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.Block (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.Block (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.cache.CacheBuilder;
@@ -18,13 +18,13 @@ import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import com.futureold.worldgen.SharedConstants;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.IdMapper;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.tags.BlockTags;
+import com.futureold.worldgen.util.DevUtil;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.ItemLike;
 import com.futureold.worldgen.world.level.LevelAccessor;
@@ -191,7 +191,7 @@ public class Block extends BlockBehaviour implements ItemLike {
       this.createBlockStateDefinition(builder);
       this.stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
       this.registerDefaultState(this.stateDefinition.any());
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (DevUtil.IS_RUNNING_IN_IDE) {
          String className = this.getClass().getSimpleName();
          if (!className.endsWith("Block")) {
             LOGGER.error("Block classes should end with Block and {} doesn't.", className);
@@ -357,7 +357,7 @@ public class Block extends BlockBehaviour implements ItemLike {
    }
 
    private static <S extends StateHolder<?, S>, T extends Comparable<T>> S setValueHelper(final S state, final Property<T> property, final Object value) {
-      return state.setValue(property, (T) value); // futureold: typed cast
+      return state.setValue(property, (T)value);
    }
 
    @Deprecated

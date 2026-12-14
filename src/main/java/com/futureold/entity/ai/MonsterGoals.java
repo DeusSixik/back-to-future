@@ -69,6 +69,12 @@ public final class MonsterGoals {
             this.zombie = (Monster) ai.owner;
         }
 
+        /** 26.4's ZombieAttackGoal with its own attack interval. */
+        public ZombieAttack(MobAi ai, double speedModifier, boolean trackTarget, int attackInterval) {
+            super(ai, speedModifier, trackTarget, attackInterval);
+            this.zombie = (Monster) ai.owner;
+        }
+
         @Override
         public void start() {
             super.start();

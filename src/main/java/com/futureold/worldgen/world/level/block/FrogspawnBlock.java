@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.FrogspawnBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.FrogspawnBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -6,7 +6,6 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.tags.FluidTags;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.LevelReader;
@@ -62,14 +61,17 @@ public class FrogspawnBlock extends Block {
    }
 
    private static boolean mayPlaceOn(final BlockGetter level, final BlockPos pos) {
-      FluidState fluidState = level.getFluidState(pos);
       FluidState fluidAbove = level.getFluidState(pos.above());
-      return (fluidState.is(FluidTags.SUPPORTS_FROGSPAWN) || level.getBlockState(pos).is(BlockTags.SUPPORTS_FROGSPAWN)) && fluidAbove.is(Fluids.EMPTY);
+      return supportsFrogSpawn(level, pos) && fluidAbove.is(Fluids.EMPTY);
+   }
+
+   public static boolean supportsFrogSpawn(final BlockGetter level, final BlockPos pos) {
+      return level.getFluidState(pos).isSourceOfType(FluidTags.SUPPORTS_FROGSPAWN) || level.getBlockState(pos).is(BlockTags.SUPPORTS_FROGSPAWN);
    }
 
    private double getRandomTadpolePositionOffset(final RandomSource random) {
       double tadpoleHitboxCenter = 0.2F;
-      return Mth.clamp(random.nextDouble(), 0.2F, 0.7999999970197678);
+      return Math.clamp(random.nextDouble(), 0.2F, 0.7999999970197678);
    }
 
    @VisibleForTesting

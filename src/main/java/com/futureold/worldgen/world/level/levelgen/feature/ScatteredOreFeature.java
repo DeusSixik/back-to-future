@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.ScatteredOreFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.ScatteredOreFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -37,8 +37,10 @@ public class ScatteredOreFeature extends AbstractOreFeature {
          BlockState blockState = level.getBlockState(targetPos);
 
          for (BlockReplacement targetState : this.targetStates) {
-            if (this.canPlaceOre(blockState, level::getBlockState, random, targetState, targetPos)) {
-               level.setBlock(targetPos, targetState.state(), 2);
+            if (targetState.target().test(blockState, targetPos, random)) {
+               if (this.checkAirExposure(level::getBlockState, random, targetPos)) {
+                  level.setBlock(targetPos, targetState.state(), 2);
+               }
                break;
             }
          }

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -53,7 +53,7 @@ public class MineshaftStructure extends Structure {
       int seaLevel = chunkGenerator.getSeaLevel();
       if (this.type == MineshaftStructure.Type.MESA) {
          BlockPos center = builder.getBoundingBox().getCenter();
-         int surfaceHeight = chunkGenerator.getBaseHeight(
+         int surfaceHeight = chunkGenerator.getFirstFreeHeight(
             center.getX(), center.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()
          );
          int targetYForCenter = surfaceHeight <= seaLevel ? seaLevel : Mth.randomBetweenInclusive(random, seaLevel, surfaceHeight);

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.references.BlockItemIds (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.references.BlockItemIds (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.references;
 
 import com.futureold.worldgen.world.level.block.ColorCollection;
@@ -20,6 +20,18 @@ public class BlockItemIds {
    public static final BlockItemId COBBLED_DEEPSLATE = BlockItemId.create("cobbled_deepslate");
    public static final BlockItemId POLISHED_DEEPSLATE = BlockItemId.create("polished_deepslate");
    public static final BlockItemId CALCITE = BlockItemId.create("calcite");
+   public static final BlockItemId CALCITE_PILLAR = BlockItemId.create("calcite_pillar");
+   public static final BlockItemId CALCITE_SLAB = BlockItemId.create("calcite_slab");
+   public static final BlockItemId CALCITE_STAIRS = BlockItemId.create("calcite_stairs");
+   public static final BlockItemId CALCITE_WALL = BlockItemId.create("calcite_wall");
+   public static final BlockItemId POLISHED_CALCITE = BlockItemId.create("polished_calcite");
+   public static final BlockItemId POLISHED_CALCITE_SLAB = BlockItemId.create("polished_calcite_slab");
+   public static final BlockItemId POLISHED_CALCITE_STAIRS = BlockItemId.create("polished_calcite_stairs");
+   public static final BlockItemId POLISHED_CALCITE_WALL = BlockItemId.create("polished_calcite_wall");
+   public static final BlockItemId POLISHED_CALCITE_BRICKS = BlockItemId.create("polished_calcite_bricks");
+   public static final BlockItemId POLISHED_CALCITE_BRICK_SLAB = BlockItemId.create("polished_calcite_brick_slab");
+   public static final BlockItemId POLISHED_CALCITE_BRICK_STAIRS = BlockItemId.create("polished_calcite_brick_stairs");
+   public static final BlockItemId POLISHED_CALCITE_BRICK_WALL = BlockItemId.create("polished_calcite_brick_wall");
    public static final BlockItemId TUFF = BlockItemId.create("tuff");
    public static final BlockItemId TUFF_SLAB = BlockItemId.create("tuff_slab");
    public static final BlockItemId TUFF_STAIRS = BlockItemId.create("tuff_stairs");
@@ -332,6 +344,10 @@ public class BlockItemIds {
    public static final BlockItemId SNOW = BlockItemId.create("snow");
    public static final BlockItemId ICE = BlockItemId.create("ice");
    public static final BlockItemId SNOW_BLOCK = BlockItemId.create("snow_block");
+   public static final BlockItemId SNOW_BRICKS = BlockItemId.create("snow_bricks");
+   public static final BlockItemId SNOW_BRICK_SLAB = BlockItemId.create("snow_brick_slab");
+   public static final BlockItemId SNOW_BRICK_STAIRS = BlockItemId.create("snow_brick_stairs");
+   public static final BlockItemId SNOW_BRICK_WALL = BlockItemId.create("snow_brick_wall");
    public static final BlockItemId CACTUS = BlockItemId.create("cactus");
    public static final BlockItemId CACTUS_FLOWER = BlockItemId.create("cactus_flower");
    public static final BlockItemId CLAY = BlockItemId.create("clay");
@@ -408,6 +424,7 @@ public class BlockItemIds {
    public static final BlockItemId SCULK_VEIN = BlockItemId.create("sculk_vein");
    public static final BlockItemId SCULK_CATALYST = BlockItemId.create("sculk_catalyst");
    public static final BlockItemId SCULK_SHRIEKER = BlockItemId.create("sculk_shrieker");
+   public static final BlockItemId CHISELED_SOULSHALE = BlockItemId.create("chiseled_soulshale");
    public static final BlockItemId ENCHANTING_TABLE = BlockItemId.create("enchanting_table");
    public static final BlockItemId END_PORTAL_FRAME = BlockItemId.create("end_portal_frame");
    public static final BlockItemId END_STONE = BlockItemId.create("end_stone");
@@ -467,6 +484,11 @@ public class BlockItemIds {
    public static final BlockItemId HAY_BLOCK = BlockItemId.create("hay_block");
    public static final BlockItemId TERRACOTTA = BlockItemId.create("terracotta");
    public static final BlockItemId PACKED_ICE = BlockItemId.create("packed_ice");
+   public static final BlockItemId PACKED_ICE_BRICKS = BlockItemId.create("packed_ice_bricks");
+   public static final BlockItemId PACKED_ICE_BRICK_SLAB = BlockItemId.create("packed_ice_brick_slab");
+   public static final BlockItemId PACKED_ICE_BRICK_STAIRS = BlockItemId.create("packed_ice_brick_stairs");
+   public static final BlockItemId PACKED_ICE_BRICK_WALL = BlockItemId.create("packed_ice_brick_wall");
+   public static final BlockItemId CHISELED_PACKED_ICE = BlockItemId.create("chiseled_packed_ice");
    public static final BlockItemId DIRT_PATH = BlockItemId.create("dirt_path");
    public static final BlockItemId SUNFLOWER = BlockItemId.create("sunflower");
    public static final BlockItemId LILAC = BlockItemId.create("lilac");
@@ -528,6 +550,7 @@ public class BlockItemIds {
    public static final BlockItemId DEAD_FIRE_CORAL_FAN = BlockItemId.create("dead_fire_coral_fan");
    public static final BlockItemId DEAD_HORN_CORAL_FAN = BlockItemId.create("dead_horn_coral_fan");
    public static final BlockItemId BLUE_ICE = BlockItemId.create("blue_ice");
+   public static final BlockItemId BRITTLE_ICE = BlockItemId.create("brittle_ice");
    public static final BlockItemId CONDUIT = BlockItemId.create("conduit");
    public static final BlockItemId POLISHED_GRANITE_STAIRS = BlockItemId.create("polished_granite_stairs");
    public static final BlockItemId SMOOTH_RED_SANDSTONE_STAIRS = BlockItemId.create("smooth_red_sandstone_stairs");
@@ -748,6 +771,8 @@ public class BlockItemIds {
    public static final BlockItemId MEDIUM_AMETHYST_BUD = BlockItemId.create("medium_amethyst_bud");
    public static final BlockItemId LARGE_AMETHYST_BUD = BlockItemId.create("large_amethyst_bud");
    public static final BlockItemId AMETHYST_CLUSTER = BlockItemId.create("amethyst_cluster");
+   public static final BlockItemId ICE_CRYSTAL = BlockItemId.create("ice_crystal");
+   public static final BlockItemId ICICLE = BlockItemId.create("icicle");
    public static final BlockItemId POINTED_DRIPSTONE = BlockItemId.create("pointed_dripstone");
    public static final BlockItemId SULFUR_SPIKE = BlockItemId.create("sulfur_spike");
    public static final BlockItemId OCHRE_FROGLIGHT = BlockItemId.create("ochre_froglight");

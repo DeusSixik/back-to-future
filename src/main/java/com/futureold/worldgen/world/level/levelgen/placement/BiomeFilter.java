@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.BiomeFilter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.BiomeFilter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -22,7 +22,7 @@ public class BiomeFilter implements PlacementFilter {
    public boolean shouldPlace(final PlacementContext context, final RandomSource random, final BlockPos origin) {
       PlacedFeature feature = context.topFeature()
          .orElseThrow(() -> new IllegalStateException("Tried to biome check an unregistered feature, or a feature that should not restrict the biome"));
-      Holder<Biome> biome = context.getLevel().getBiome(origin);
+      Holder<Biome> biome = context.level().getBiome(origin);
       return context.generator().getBiomeGenerationSettings(biome).hasFeature(feature);
    }
 

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -7,6 +7,7 @@ import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Consumer;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.WorldGenLevel;
 import com.futureold.worldgen.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -38,7 +39,7 @@ public record EnvironmentScanPlacement(Direction directionOfSearch, BlockPredica
    @Override
    public void modify(final PlacementContext context, final RandomSource random, final BlockPos origin, final Consumer<BlockPos> output) {
       BlockPos.MutableBlockPos pos = origin.mutable();
-      WorldGenLevel level = context.getLevel();
+      WorldGenLevel level = context.level();
       if (this.allowedSearchCondition.test(level, pos)) {
          for (int i = 0; i < this.maxSteps; i++) {
             if (this.targetCondition.test(level, pos)) {
@@ -62,6 +63,11 @@ public record EnvironmentScanPlacement(Direction directionOfSearch, BlockPredica
 
          return;
       }
+   }
+
+   @Override
+   public InclusiveRange<Integer> modifyXzDomain(final InclusiveRange<Integer> inputDomain) {
+      return inputDomain;
    }
 
    @Override

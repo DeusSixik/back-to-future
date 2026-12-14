@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.state.StateDefinition (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.state.StateDefinition (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block.state;
 
 import com.futureold.worldgen.guava.MoreObjects;
@@ -6,7 +6,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSortedMap;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
@@ -179,7 +178,7 @@ public class StateDefinition<O, S extends StateHolder<O, S>> {
 
    public static class Builder<O, S extends StateHolder<O, S>> {
       private final O owner;
-      private final Map<String, Property<?>> properties = Maps.newHashMap();
+      private final Map<String, Property<?>> properties = new HashMap<>();
 
       public Builder(final O owner) {
          this.owner = owner;

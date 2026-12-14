@@ -207,9 +207,9 @@ public final class Chickens {
         return FutureOld.MOD_ID + ":entity." + set + "." + event;
     }
 
-    /** playStepSound: CHICKEN_STEP for both adult sets, CHICKEN_STEP_BABY for a baby, at 0.15. */
+    /** playStepSound: its set's step_sound (entity.chicken_picky.step for the picky), at 0.15. */
     public static void step(EntityChicken c) {
-        c.playSound(FutureOld.MOD_ID + (c.isChild() ? ":entity.baby_chicken.step" : ":entity.chicken.step"), 0.15F, 1.0F);
+        c.playSound(sound(c, "step"), 0.15F, 1.0F);
     }
 
     /** getDefaultDimensions: EntityTypes.CHICKEN's, a baby's BABY_DIMENSIONS (not half of them). */

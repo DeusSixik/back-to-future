@@ -202,12 +202,19 @@ public final class Goals {
         private int ticksUntilNextPathRecalculation;
         private int ticksUntilNextAttack;
         private long lastCanUseCheck;
+        private final int attackInterval;
 
         public MeleeAttack(MobAi ai, double speedModifier, boolean followingTargetEvenIfNotSeen) {
+            this(ai, speedModifier, followingTargetEvenIfNotSeen, 20);
+        }
+
+        /** 26.4's MeleeAttackGoal with its own attack interval (the frostbite's 30). */
+        public MeleeAttack(MobAi ai, double speedModifier, boolean followingTargetEvenIfNotSeen, int attackInterval) {
             this.ai = ai;
             this.mob = ai.mob;
             this.speedModifier = speedModifier;
             this.followingTargetEvenIfNotSeen = followingTargetEvenIfNotSeen;
+            this.attackInterval = attackInterval;
             setFlags(MOVE | LOOK);
         }
 
@@ -309,9 +316,9 @@ public final class Goals {
             }
         }
 
-        /** resetAttackCooldown: a second until the next. */
+        /** resetAttackCooldown: its interval (a second) until the next. */
         protected void resetAttackCooldown() {
-            this.ticksUntilNextAttack = adjustedTickDelay(20);
+            this.ticksUntilNextAttack = adjustedTickDelay(this.attackInterval);
         }
 
         /** isTimeToAttack: the wait over. */
@@ -331,9 +338,9 @@ public final class Goals {
             return this.ticksUntilNextAttack;
         }
 
-        /** MeleeAttackGoal.getAttackInterval: a second. */
+        /** MeleeAttackGoal.getAttackInterval: its interval (a second). */
         protected int getAttackInterval() {
-            return adjustedTickDelay(20);
+            return adjustedTickDelay(this.attackInterval);
         }
     }
 
@@ -2458,8 +2465,8 @@ public final class Goals {
         private int attackTime = -1;
         private final double speedModifier;
         private int seeTime;
-        private final int attackIntervalMin;
-        private final int attackIntervalMax;
+        private final java.util.function.IntSupplier attackIntervalMin;
+        private final java.util.function.IntSupplier attackIntervalMax;
         private final float attackRadius;
         private final float attackRadiusSqr;
 
@@ -2469,6 +2476,12 @@ public final class Goals {
 
         public RangedAttack(MobAi ai, double speedModifier, int attackIntervalMin, int attackIntervalMax,
             float attackRadius) {
+            this(ai, speedModifier, () -> attackIntervalMin, () -> attackIntervalMax, attackRadius);
+        }
+
+        /** 26.4's: the intervals asked each time (the frostbite's by difficulty). */
+        public RangedAttack(MobAi ai, double speedModifier, java.util.function.IntSupplier attackIntervalMin,
+            java.util.function.IntSupplier attackIntervalMax, float attackRadius) {
             this.ai = ai;
             this.rangedAttackMob = (RangedAttacker) ai.mob;
             this.speedModifier = speedModifier;
@@ -2517,7 +2530,7 @@ public final class Goals {
             } else {
                 this.seeTime = 0;
             }
-            if (!(targetDistSqr > this.attackRadiusSqr) && this.seeTime >= 5) {
+            if (!(targetDistSqr > this.attackRadiusSqr) && this.seeTime >= 5 && stopWhenInRange()) {
                 this.ai.navigation.stop();
             } else {
                 this.ai.navigation.moveTo(this.target, this.speedModifier);
@@ -2530,13 +2543,20 @@ public final class Goals {
                 float dist = (float) Math.sqrt(targetDistSqr) / this.attackRadius;
                 float power = MathHelper.clamp_float(dist, 0.1F, 1.0F);
                 this.rangedAttackMob.performRangedAttack(this.target, power);
-                this.attackTime = MathHelper
-                    .floor_float(dist * (this.attackIntervalMax - this.attackIntervalMin) + this.attackIntervalMin);
+                this.attackTime = MathHelper.floor_float(
+                    dist * (this.attackIntervalMax.getAsInt() - this.attackIntervalMin.getAsInt())
+                        + this.attackIntervalMin.getAsInt());
             } else if (this.attackTime < 0) {
                 double t = Math.sqrt(targetDistSqr) / this.attackRadius;
-                this.attackTime = MathHelper
-                    .floor_double(this.attackIntervalMin + t * (this.attackIntervalMax - this.attackIntervalMin));
+                this.attackTime = MathHelper.floor_double(
+                    this.attackIntervalMin.getAsInt()
+                        + t * (this.attackIntervalMax.getAsInt() - this.attackIntervalMin.getAsInt()));
             }
+        }
+
+        /** 26.4's stopWhenInRange: stopping within the radius once it has seen the target 5 ticks. */
+        protected boolean stopWhenInRange() {
+            return true;
         }
     }
 

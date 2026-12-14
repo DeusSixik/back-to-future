@@ -23,6 +23,7 @@
  ],
  "avoids": [
   "futureold:cube_22:10",
+  "futureold:icicle:0",
   "futureold:plant_0:5",
   "futureold:pointed_dripstone:0",
   "futureold:sulfur_spike:0",

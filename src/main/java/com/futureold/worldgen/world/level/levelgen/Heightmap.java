@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.Heightmap (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.Heightmap (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.logging.LogUtils;
@@ -7,12 +7,10 @@ import com.futureold.worldgen.fastutil.objects.ObjectArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.util.BitStorage;
-import com.futureold.worldgen.util.ByIdMap;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.SimpleBitStorage;
 import com.futureold.worldgen.util.StringRepresentable;
@@ -34,6 +32,11 @@ public class Heightmap {
       this.chunk = chunk;
       int heightBits = Mth.ceillog2(chunk.getHeight() + 1);
       this.data = new SimpleBitStorage(heightBits, 256);
+   }
+
+   public static void copyHeightmap(final ChunkAccess chunk, final Heightmap.Types fromType, final Heightmap.Types toType) {
+      Heightmap from = chunk.getOrCreateHeightmapUnprimed(fromType);
+      chunk.setHeightmap(toType, from.getRawData());
    }
 
    public static void primeHeightmaps(final ChunkAccess chunk, final Set<Heightmap.Types> types) {
@@ -156,7 +159,6 @@ public class Heightmap {
       );
 
       public static final Codec<Heightmap.Types> CODEC = StringRepresentable.fromEnum(Heightmap.Types::values);
-      private static final IntFunction<Heightmap.Types> BY_ID = ByIdMap.continuous(t -> t.id, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
       private final int id;
       private final String serializationKey;
       private final Heightmap.Usage usage;

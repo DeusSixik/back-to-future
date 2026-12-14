@@ -2546,6 +2546,50 @@
   },
   {
    "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:cube_6:0"
+   },
+   "result": "futureold:pillar_19:0",
+   "count": 2
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:0"
+   },
+   "result": "futureold:slab_24:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:0"
+   },
+   "result": "futureold:calcite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:0"
+   },
+   "result": "futureold:wall_13:0",
+   "count": 6
+  },
+  {
+   "pattern": [
     " # ",
     "#X#"
    ],
@@ -2789,6 +2833,17 @@
     "#": "minecraft:stone_slab:6"
    },
    "result": "futureold:cube_11:0",
+   "count": 1
+  },
+  {
+   "pattern": [
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": "futureold:slab_25:0"
+   },
+   "result": "futureold:cube_51:0",
    "count": 1
   },
   {
@@ -5583,6 +5638,50 @@
   },
   {
    "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_51:1"
+   },
+   "result": "futureold:slab_25:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_51:1"
+   },
+   "result": "futureold:packed_ice_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_51:1"
+   },
+   "result": "futureold:wall_14:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:packed_ice:0"
+   },
+   "result": "futureold:cube_51:1",
+   "count": 4
+  },
+  {
+   "pattern": [
     "##"
    ],
    "key": {
@@ -5962,6 +6061,94 @@
     "#": "futureold:cube_22:14"
    },
    "result": "futureold:wall_0:8",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "SS",
+    "SS"
+   ],
+   "key": {
+    "S": "futureold:cube_6:0"
+   },
+   "result": "futureold:cube_6:1",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:2"
+   },
+   "result": "futureold:slab_24:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:2"
+   },
+   "result": "futureold:polished_calcite_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:2"
+   },
+   "result": "futureold:wall_13:1",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "futureold:cube_6:1"
+   },
+   "result": "futureold:cube_6:2",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:1"
+   },
+   "result": "futureold:slab_24:2",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:1"
+   },
+   "result": "futureold:polished_calcite_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_6:1"
+   },
+   "result": "futureold:wall_13:2",
    "count": 6
   },
   {
@@ -7107,6 +7294,50 @@
    },
    "result": "futureold:snout_armor_trim_smithing_template:0",
    "count": 2
+  },
+  {
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_53:0"
+   },
+   "result": "futureold:slab_26:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "#  ",
+    "## ",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_53:0"
+   },
+   "result": "futureold:snow_brick_stairs:0",
+   "count": 4
+  },
+  {
+   "pattern": [
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": "futureold:cube_53:0"
+   },
+   "result": "futureold:wall_15:0",
+   "count": 6
+  },
+  {
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": "minecraft:snow:0"
+   },
+   "result": "futureold:cube_53:0",
+   "count": 4
   },
   {
    "pattern": [
@@ -11739,6 +11970,26 @@
    "count": 1
   },
   {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:pillar_19:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:slab_24:0",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:calcite_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:wall_13:0",
+   "count": 1
+  },
+  {
    "input": "futureold:cube_8:1",
    "result": "futureold:cube_8:0",
    "count": 1
@@ -11766,6 +12017,16 @@
   {
    "input": "minecraft:nether_brick:0",
    "result": "futureold:cube_11:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_51:1",
+   "result": "futureold:cube_51:0",
+   "count": 1
+  },
+  {
+   "input": "minecraft:packed_ice:0",
+   "result": "futureold:cube_51:0",
    "count": 1
   },
   {
@@ -12499,6 +12760,41 @@
    "count": 1
   },
   {
+   "input": "futureold:cube_51:1",
+   "result": "futureold:slab_25:0",
+   "count": 2
+  },
+  {
+   "input": "minecraft:packed_ice:0",
+   "result": "futureold:slab_25:0",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_51:1",
+   "result": "futureold:packed_ice_brick_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "minecraft:packed_ice:0",
+   "result": "futureold:packed_ice_brick_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_51:1",
+   "result": "futureold:wall_14:0",
+   "count": 1
+  },
+  {
+   "input": "minecraft:packed_ice:0",
+   "result": "futureold:wall_14:0",
+   "count": 1
+  },
+  {
+   "input": "minecraft:packed_ice:0",
+   "result": "futureold:cube_51:1",
+   "count": 1
+  },
+  {
    "input": "futureold:cube_22:12",
    "result": "futureold:slab_11:5",
    "count": 2
@@ -12626,6 +12922,96 @@
   {
    "input": "futureold:cube_22:14",
    "result": "futureold:wall_0:8",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:slab_24:1",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:2",
+   "result": "futureold:slab_24:1",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:slab_24:1",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:polished_calcite_brick_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:2",
+   "result": "futureold:polished_calcite_brick_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:polished_calcite_brick_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:wall_13:1",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:2",
+   "result": "futureold:wall_13:1",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:wall_13:1",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:cube_6:2",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:cube_6:2",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:cube_6:1",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:slab_24:2",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:slab_24:2",
+   "count": 2
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:polished_calcite_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:polished_calcite_stairs:0",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:0",
+   "result": "futureold:wall_13:2",
+   "count": 1
+  },
+  {
+   "input": "futureold:cube_6:1",
+   "result": "futureold:wall_13:2",
    "count": 1
   },
   {

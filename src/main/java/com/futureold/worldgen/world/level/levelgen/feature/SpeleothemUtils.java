@@ -1,17 +1,21 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.SpeleothemUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.SpeleothemUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
+import com.futureold.worldgen.serialization.Codec;
 import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.HolderSet;
 import com.futureold.worldgen.util.Mth;
+import com.futureold.worldgen.util.StringRepresentable;
 import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.WorldGenLevel;
 import com.futureold.worldgen.world.level.block.Block;
 import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.PointedDripstoneBlock;
 import com.futureold.worldgen.world.level.block.state.BlockState;
+import com.futureold.worldgen.world.level.block.state.properties.BlockStateProperties;
 import com.futureold.worldgen.world.level.block.state.properties.SpeleothemThickness;
 
 public class SpeleothemUtils {
@@ -77,6 +81,32 @@ public class SpeleothemUtils {
       }
    }
 
+   protected static void buildBaseToTipColumn(
+      final Direction direction,
+      final int totalLength,
+      final boolean mergedTip,
+      final Consumer<BlockState> consumer,
+      final Block pointedBlock,
+      final SpeleothemUtils.BaseBlockTransformer baseBlockTransformer
+   ) {
+      for (int remainingLength = totalLength; remainingLength > 0; remainingLength--) {
+         boolean isColumnBase = remainingLength == totalLength;
+         SpeleothemThickness thickness;
+         if (remainingLength == 2) {
+            thickness = SpeleothemThickness.FRUSTUM;
+         } else if (remainingLength == 1) {
+            thickness = mergedTip ? SpeleothemThickness.TIP_MERGE : SpeleothemThickness.TIP;
+         } else if (isColumnBase) {
+            thickness = SpeleothemThickness.BASE;
+         } else {
+            thickness = SpeleothemThickness.MIDDLE;
+         }
+
+         BlockState state = createPointedBlock(direction, thickness, pointedBlock);
+         consumer.accept(isColumnBase ? baseBlockTransformer.transform(state) : state);
+      }
+   }
+
    protected static void growSpeleothem(
       final LevelAccessor level,
       final BlockPos startPos,
@@ -87,6 +117,20 @@ public class SpeleothemUtils {
       final Block pointedBlock,
       final HolderSet<Block> replaceableBlocks
    ) {
+      growSpeleothem(level, startPos, tipDirection, height, mergedTip, baseBlock, pointedBlock, replaceableBlocks, SpeleothemUtils.BaseBlockTransformer.NONE);
+   }
+
+   protected static void growSpeleothem(
+      final LevelAccessor level,
+      final BlockPos startPos,
+      final Direction tipDirection,
+      final int height,
+      final boolean mergedTip,
+      final Block baseBlock,
+      final Block pointedBlock,
+      final HolderSet<Block> replaceableBlocks,
+      final SpeleothemUtils.BaseBlockTransformer baseBlockTransformer
+   ) {
       if (isBase(level.getBlockState(startPos.relative(tipDirection.getOpposite())), baseBlock, replaceableBlocks)) {
          BlockPos.MutableBlockPos pos = startPos.mutable();
          buildBaseToTipColumn(tipDirection, height, mergedTip, state -> {
@@ -96,7 +140,7 @@ public class SpeleothemUtils {
 
             level.setBlock(pos, state, 2);
             pos.move(tipDirection);
-         }, pointedBlock);
+         }, pointedBlock, baseBlockTransformer);
       }
    }
 
@@ -134,5 +178,28 @@ public class SpeleothemUtils {
 
    public static boolean isEmptyOrWaterOrLava(final BlockState state) {
       return state.isAir() || state.is(Blocks.WATER) || state.is(Blocks.LAVA);
+   }
+
+   public enum BaseBlockTransformer implements StringRepresentable {
+      NONE("none", UnaryOperator.identity()),
+      SET_ATTACHED("set_attached", state -> state.trySetValue(BlockStateProperties.ATTACHED, true));
+
+      public static final Codec<SpeleothemUtils.BaseBlockTransformer> CODEC = StringRepresentable.fromEnum(SpeleothemUtils.BaseBlockTransformer::values);
+      private final String name;
+      private final UnaryOperator<BlockState> transformer;
+
+      BaseBlockTransformer(final String name, final UnaryOperator<BlockState> transformer) {
+         this.name = name;
+         this.transformer = transformer;
+      }
+
+      public BlockState transform(final BlockState state) {
+         return this.transformer.apply(state);
+      }
+
+      @Override
+      public String getSerializedName() {
+         return this.name;
+      }
    }
 }

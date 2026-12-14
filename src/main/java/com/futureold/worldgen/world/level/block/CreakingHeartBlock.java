@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.CreakingHeartBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.CreakingHeartBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -45,8 +45,8 @@ public class CreakingHeartBlock extends BaseEntityBlock {
       Direction.Axis axis = state.getValue(AXIS);
 
       for (Direction dir : axis.getDirections()) {
-         BlockState neigbour = level.getBlockState(pos.relative(dir));
-         if (!neigbour.is(BlockTags.PALE_OAK_LOGS) || neigbour.getValue(AXIS) != axis) {
+         BlockState neighbour = level.getBlockState(pos.relative(dir));
+         if (!neighbour.is(BlockTags.PALE_OAK_LOGS) || neighbour.getValueOrElse(AXIS, axis) != axis) {
             return false;
          }
       }

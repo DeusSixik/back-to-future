@@ -16,7 +16,7 @@ import com.futureold.entity.VanillaSounds;
 public abstract class MixinEntityWither {
 
     @ModifyArg(
-        method = "onLivingUpdate",
+        method = "updateAITasks",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/World;playAuxSFXAtEntity(Lnet/minecraft/entity/player/EntityPlayer;IIIII)V"),

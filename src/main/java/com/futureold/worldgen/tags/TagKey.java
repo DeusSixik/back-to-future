@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.tags.TagKey (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.tags.TagKey (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.tags;
 
 import com.google.common.collect.Interner;
@@ -29,8 +29,9 @@ public record TagKey<T>(ResourceKey<? extends Registry<T>> registry, Identifier 
          );
    }
 
-   public static <T> TagKey<T> create(final ResourceKey<? extends Registry<T>> registry, final Identifier location) {
-      return (TagKey<T>)VALUES.intern(new TagKey<>(registry, location));
+   public static <T> TagKey<T> create(final ResourceKey<? extends Registry<? extends T>> registry, final Identifier location) {
+      ResourceKey<? extends Registry<T>> castAway = (ResourceKey<? extends Registry<T>>)registry;
+      return (TagKey<T>)VALUES.intern(new TagKey<>(castAway, location));
    }
 
    public boolean isFor(final ResourceKey<? extends Registry<?>> registry) {

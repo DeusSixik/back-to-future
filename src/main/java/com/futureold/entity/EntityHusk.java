@@ -24,7 +24,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 /**
  * 26.3's Husk: a zombie (EntityModZombie) of the desert that does not burn by day, whose barehanded hits make the
  * target hungry (7 s per point of regional difficulty, floored) and that drowns into a zombie (1.7.10's, with the
- * conversion sound); a baby's eyes are at 0.825. Its sounds are its own, its texture 26.3's (adults drawn 1.0625 times
+ * conversion sound), and in 26.4 freezes into one in powder snow too (the same sound); a baby's eyes are at 0.825. Its sounds are its own, its texture 26.3's (adults drawn 1.0625 times
  * as large: client/RenderModZombie). It drops rotten flesh (0 to 2, looting adding), and killed by a player, by 2.5%
  * (looting I 3.5%, +1% a level) an iron ingot, a carrot or a potato (baked if it burned or the weapon has fire aspect).
  * Riding a camel husk it drops 0 to 1 rabbit's foot (looting adding). One in 10 natural spawns (the first of its pack
@@ -57,6 +57,18 @@ public class EntityHusk extends EntityModZombie {
     @Override
     protected EntityLiving createDrowned() {
         return new EntityZombie(this.worldObj);
+    }
+
+    /** 26.4's convertsToWhenFreezing: a zombie too. */
+    @Override
+    protected EntityLiving createFrozen() {
+        return new EntityZombie(this.worldObj);
+    }
+
+    /** 26.4's getFreezingConversionSound: level event 1041 as well. */
+    @Override
+    protected void playFreezingConversionSound() {
+        playConversionSound();
     }
 
     /** Level event 1041: the husk's conversion sound (volume 2, pitch 0.8 to 1.2). */

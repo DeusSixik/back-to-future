@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.material.EmptyFluid (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.material.EmptyFluid (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.material;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -12,9 +12,12 @@ import com.futureold.worldgen.world.phys.shapes.Shapes;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
 
 public class EmptyFluid extends Fluid {
+   protected EmptyFluid(final Fluid.Properties properties) {
+      super(properties);
+   }
 
    @Override
-   public boolean canBeReplacedWith(final FluidState state, final BlockGetter level, final BlockPos pos, final Fluid other, final Direction direction) {
+   public boolean canBeReplacedWith(final FluidState state, final BlockGetter level, final BlockPos pos, final FluidState other, final Direction direction) {
       return true;
    }
 
@@ -34,11 +37,6 @@ public class EmptyFluid extends Fluid {
    }
 
    @Override
-   protected float getExplosionResistance() {
-      return 0.0F;
-   }
-
-   @Override
    public float getHeight(final FluidState fluidState, final BlockGetter level, final BlockPos pos) {
       return 0.0F;
    }
@@ -55,6 +53,11 @@ public class EmptyFluid extends Fluid {
 
    @Override
    public boolean isSource(final FluidState fluidState) {
+      return false;
+   }
+
+   @Override
+   public boolean isFalling(final FluidState fluidState) {
       return false;
    }
 

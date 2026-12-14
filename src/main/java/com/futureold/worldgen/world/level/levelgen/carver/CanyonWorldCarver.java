@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.carver.CanyonWorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.carver.CanyonWorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.carver;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -11,7 +11,7 @@ import com.futureold.worldgen.util.valueproviders.FloatProvider;
 import com.futureold.worldgen.util.valueproviders.FloatProviders;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.chunk.CarverOutput;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.heightproviders.HeightProvider;
 
 public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvider verticalRotation, CanyonWorldCarver.Shape shape) implements WorldCarver {
@@ -32,11 +32,15 @@ public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvid
 
    @Override
    public boolean carve(
-      final WorldGenerationContext context, final RandomSource random, final ChunkPos chunkPos, final ChunkPos sourceChunkPos, final CarverOutput output
+      final VerticalAnchor.Context verticalAnchorContext,
+      final RandomSource random,
+      final ChunkPos chunkPos,
+      final ChunkPos sourceChunkPos,
+      final CarverOutput output
    ) {
       int maxDistance = (this.getRange() * 2 - 1) * 16;
       double x = sourceChunkPos.getBlockX(random.nextInt(16));
-      int y = this.y.sample(random, context);
+      int y = this.y.sample(random, verticalAnchorContext);
       double z = sourceChunkPos.getBlockZ(random.nextInt(16));
       float horizontalRotation = random.nextFloat() * (float) (Math.PI * 2);
       float verticalRotation = this.verticalRotation.sample(random);
@@ -44,12 +48,12 @@ public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvid
       float thickness = this.shape.thickness().sample(random);
       int distance = (int)(maxDistance * this.shape.distanceFactor().sample(random));
       int initialStep = 0;
-      this.doCarve(context, chunkPos, random.nextLong(), x, y, z, thickness, horizontalRotation, verticalRotation, 0, distance, yScale, output);
+      this.doCarve(verticalAnchorContext, chunkPos, random.nextLong(), x, y, z, thickness, horizontalRotation, verticalRotation, 0, distance, yScale, output);
       return true;
    }
 
    private void doCarve(
-      final WorldGenerationContext context,
+      final VerticalAnchor.Context context,
       final ChunkPos chunkPos,
       final long tunnelSeed,
       double x,
@@ -97,8 +101,8 @@ public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvid
       }
    }
 
-   private float[] initWidthFactors(final WorldGenerationContext context, final RandomSource random) {
-      int depth = context.getGenDepth();
+   private float[] initWidthFactors(final VerticalAnchor.Context context, final RandomSource random) {
+      int depth = context.height();
       float[] widthFactorPerHeight = new float[depth];
       float widthFactor = 1.0F;
 
@@ -120,9 +124,9 @@ public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvid
    }
 
    private boolean shouldSkip(
-      final WorldGenerationContext context, final float[] widthFactorPerHeight, final double xd, final double yd, final double zd, final int y
+      final VerticalAnchor.Context context, final float[] widthFactorPerHeight, final double xd, final double yd, final double zd, final int y
    ) {
-      int yIndex = y - context.getMinGenY();
+      int yIndex = y - context.minY();
       return (xd * xd + zd * zd) * widthFactorPerHeight[yIndex - 1] + yd * yd / 6.0 >= 1.0;
    }
 

@@ -1864,6 +1864,10 @@
       ]
      },
      {
+      "weight": 3,
+      "item": "futureold:cube_52:0"
+     },
+     {
       "weight": 4,
       "item": "futureold:material:65",
       "min": 1,
@@ -4808,6 +4812,16 @@
       "item": "minecraft:golden_apple:0"
      }
     ]
+   },
+   {
+    "rolls": 1,
+    "entries": [
+     {
+      "weight": 1,
+      "item": "futureold:music_disc_flurry:0"
+     }
+    ],
+    "chance": 0.3
    }
   ],
   "minecraft:chests/jungle_temple": [

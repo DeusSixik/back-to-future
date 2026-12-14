@@ -1,18 +1,19 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.Shapes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.Shapes (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.collect.Maps;
 import com.google.common.math.DoubleMath;
 import com.google.common.math.IntMath;
 import com.futureold.worldgen.math.OctahedralGroup;
 import com.futureold.worldgen.fastutil.doubles.DoubleArrayList;
 import com.futureold.worldgen.fastutil.doubles.DoubleList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
 import com.futureold.worldgen.core.AxisCycle;
 import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.util.DevUtil;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.block.state.properties.AttachFace;
 import com.futureold.worldgen.world.phys.AABB;
@@ -139,7 +140,7 @@ public final class Shapes {
 
    public static VoxelShape joinUnoptimized(final VoxelShape first, final VoxelShape second, final BooleanOp op) {
       if (op.apply(false, false)) {
-         throw (IllegalArgumentException)Util.pauseInIde(new IllegalArgumentException());
+         throw (IllegalArgumentException)DevUtil.pauseInIde(new IllegalArgumentException());
       }
 
       if (first == second) {
@@ -175,7 +176,7 @@ public final class Shapes {
 
    public static boolean joinIsNotEmpty(final VoxelShape first, final VoxelShape second, final BooleanOp op) {
       if (op.apply(false, false)) {
-         throw (IllegalArgumentException)Util.pauseInIde(new IllegalArgumentException());
+         throw (IllegalArgumentException)DevUtil.pauseInIde(new IllegalArgumentException());
       }
 
       boolean firstEmpty = first.isEmpty();
@@ -378,7 +379,7 @@ public final class Shapes {
    }
 
    public static Map<Direction.Axis, VoxelShape> rotateHorizontalAxis(final VoxelShape zAxis, final Vec3 rotationCenter) {
-      return Maps.newEnumMap(Map.of(Direction.Axis.Z, zAxis, Direction.Axis.X, rotate(zAxis, OctahedralGroup.BLOCK_ROT_Y_90, rotationCenter)));
+      return new EnumMap<>(Map.of(Direction.Axis.Z, zAxis, Direction.Axis.X, rotate(zAxis, OctahedralGroup.BLOCK_ROT_Y_90, rotationCenter)));
    }
 
    public static Map<Direction.Axis, VoxelShape> rotateAllAxis(final VoxelShape north) {
@@ -386,7 +387,7 @@ public final class Shapes {
    }
 
    public static Map<Direction.Axis, VoxelShape> rotateAllAxis(final VoxelShape north, final Vec3 rotationCenter) {
-      return Maps.newEnumMap(
+      return new EnumMap<>(
          Map.of(
             Direction.Axis.Z,
             north,
@@ -407,7 +408,7 @@ public final class Shapes {
    }
 
    public static Map<Direction, VoxelShape> rotateHorizontal(final VoxelShape north, final OctahedralGroup initial, final Vec3 rotationCenter) {
-      return Maps.newEnumMap(
+      return new EnumMap<>(
          Map.of(
             Direction.NORTH,
             rotate(north, initial),
@@ -430,7 +431,7 @@ public final class Shapes {
    }
 
    public static Map<Direction, VoxelShape> rotateAll(final VoxelShape north, final OctahedralGroup initial, final Vec3 rotationCenter) {
-      return Maps.newEnumMap(
+      return new EnumMap<>(
          Map.of(
             Direction.NORTH,
             rotate(north, initial),

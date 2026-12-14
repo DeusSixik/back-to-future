@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.CheckerboardColumnBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.CheckerboardColumnBiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.HolderSet;
 
-public class CheckerboardColumnBiomeSource extends BiomeSource implements BiomeResolver {
+public class CheckerboardColumnBiomeSource extends BiomeSource implements NoiseBiomeResolver {
    public static final MapCodec<CheckerboardColumnBiomeSource> CODEC = RecordCodecBuilder.mapCodec(
       i -> i.group(Biome.LIST_CODEC.fieldOf("biomes").forGetter(s -> s.allowedBiomes), Codec.intRange(0, 62).optionalFieldOf("scale", 2).forGetter(s -> s.size))
          .apply(i, CheckerboardColumnBiomeSource::new)
@@ -29,7 +29,7 @@ public class CheckerboardColumnBiomeSource extends BiomeSource implements BiomeR
    }
 
    @Override
-   public BiomeResolver createResolver(final Climate.Sampler sampler) {
+   public NoiseBiomeResolver createResolver(final Climate.Sampler sampler) {
       return this;
    }
 

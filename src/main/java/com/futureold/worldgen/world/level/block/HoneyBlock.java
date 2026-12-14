@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.HoneyBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.HoneyBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.phys.shapes.CollisionContext;
+import com.futureold.worldgen.world.phys.shapes.Shapes;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
 
 public class HoneyBlock extends HalfTransparentBlock {
@@ -22,6 +23,11 @@ public class HoneyBlock extends HalfTransparentBlock {
    @Override
    protected VoxelShape getCollisionShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
       return SHAPE;
+   }
+
+   @Override
+   protected VoxelShape getBlockSupportShape(final BlockState state, final BlockGetter level, final BlockPos pos) {
+      return Shapes.block();
    }
 
    private static double getOldDeltaY(final double deltaY) {

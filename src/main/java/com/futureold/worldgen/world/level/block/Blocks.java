@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.Blocks (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.Blocks (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.Iterator;
@@ -44,6 +44,10 @@ public class Blocks {
 
       return false;
    };
+   private static final BlockBehaviour.StateArgumentPredicate<AABB> NEAR_PLANE_INTERSECTS_BOUNDS = (state, level, blockPos, nearPlaneBox) -> {
+      AABB bounds = state.getShape(level, blockPos).bounds();
+      return bounds.move(blockPos).intersects(nearPlaneBox);
+   };
    public static final Block AIR = register(BlockItemIds.AIR, AirBlock::new, BlockBehaviour.Properties.of().replaceable().noCollision().noLootTable().air());
    public static final Block STONE = register(
       BlockItemIds.STONE,
@@ -74,9 +78,13 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
    );
    public static final Block GRASS_BLOCK = register(
-      BlockItemIds.GRASS_BLOCK, GrassBlock::new, BlockBehaviour.Properties.of().randomTicks().strength(0.6F)
+      BlockItemIds.GRASS_BLOCK,
+      GrassBlock::new,
+      BlockBehaviour.Properties.of().randomTicks().strength(0.6F)
    );
-   public static final Block DIRT = register(BlockItemIds.DIRT, BlockBehaviour.Properties.of().strength(0.5F));
+   public static final Block DIRT = register(
+      BlockItemIds.DIRT, BlockBehaviour.Properties.of().strength(0.5F)
+   );
    public static final Block COARSE_DIRT = register(
       BlockItemIds.COARSE_DIRT, BlockBehaviour.Properties.of().strength(0.5F)
    );
@@ -89,19 +97,39 @@ public class Blocks {
    );
    public static final Block OAK_PLANKS = register(
       BlockItemIds.OAK_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
+         .ignitedByLava()
    );
    public static final Block SPRUCE_PLANKS = register(
       BlockItemIds.SPRUCE_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
+         .ignitedByLava()
    );
    public static final Block BIRCH_PLANKS = register(
       BlockItemIds.BIRCH_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
+         .ignitedByLava()
    );
    public static final Block JUNGLE_PLANKS = register(
       BlockItemIds.JUNGLE_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
+         .ignitedByLava()
    );
    public static final Block ACACIA_PLANKS = register(
       BlockItemIds.ACACIA_PLANKS,
@@ -137,7 +165,12 @@ public class Blocks {
    );
    public static final Block PALE_OAK_PLANKS = register(
       BlockItemIds.PALE_OAK_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
+         .ignitedByLava()
    );
    public static final Block MANGROVE_PLANKS = register(
       BlockItemIds.MANGROVE_PLANKS,
@@ -178,27 +211,57 @@ public class Blocks {
    public static final Block OAK_SAPLING = register(
       BlockItemIds.OAK_SAPLING,
       p -> new SaplingBlock(TreeGrower.OAK, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block SPRUCE_SAPLING = register(
       BlockItemIds.SPRUCE_SAPLING,
       p -> new SaplingBlock(TreeGrower.SPRUCE, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block BIRCH_SAPLING = register(
       BlockItemIds.BIRCH_SAPLING,
       p -> new SaplingBlock(TreeGrower.BIRCH, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block JUNGLE_SAPLING = register(
       BlockItemIds.JUNGLE_SAPLING,
       p -> new SaplingBlock(TreeGrower.JUNGLE, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block ACACIA_SAPLING = register(
       BlockItemIds.ACACIA_SAPLING,
       p -> new SaplingBlock(TreeGrower.ACACIA, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block CHERRY_SAPLING = register(
       BlockItemIds.CHERRY_SAPLING,
@@ -214,12 +277,24 @@ public class Blocks {
    public static final Block DARK_OAK_SAPLING = register(
       BlockItemIds.DARK_OAK_SAPLING,
       p -> new SaplingBlock(TreeGrower.DARK_OAK, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block PALE_OAK_SAPLING = register(
       BlockItemIds.PALE_OAK_SAPLING,
       p -> new SaplingBlock(TreeGrower.PALE_OAK, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block MANGROVE_PROPAGULE = register(
       BlockItemIds.MANGROVE_PROPAGULE,
@@ -236,7 +311,13 @@ public class Blocks {
    public static final Block POPLAR_SAPLING = register(
       BlockItemIds.POPLAR_SAPLING,
       p -> new SaplingBlock(TreeGrower.POPLAR, p),
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block BEDROCK = register(
       BlockItemIds.BEDROCK,
@@ -258,7 +339,7 @@ public class Blocks {
          
          .noLootTable()
          .liquid()
-         
+         .noSound()
    );
    public static final Block LAVA = register(
       BlockIds.LAVA,
@@ -273,7 +354,7 @@ public class Blocks {
          
          .noLootTable()
          .liquid()
-         
+         .noSound()
    );
    public static final Block SAND = register(
       BlockItemIds.SAND,
@@ -350,7 +431,9 @@ public class Blocks {
          .strength(3.0F, 3.0F)
          
    );
-   public static final Block OAK_LOG = register(BlockItemIds.OAK_LOG, RotatedPillarBlock::new, logProperties());
+   public static final Block OAK_LOG = register(
+      BlockItemIds.OAK_LOG, RotatedPillarBlock::new, logProperties()
+   );
    public static final Block SPRUCE_LOG = register(
       BlockItemIds.SPRUCE_LOG, RotatedPillarBlock::new, logProperties()
    );
@@ -370,7 +453,9 @@ public class Blocks {
       BlockItemIds.DARK_OAK_LOG, RotatedPillarBlock::new, logProperties()
    );
    public static final Block PALE_OAK_LOG = register(
-      BlockItemIds.PALE_OAK_LOG, RotatedPillarBlock::new, logProperties()
+      BlockItemIds.PALE_OAK_LOG,
+      RotatedPillarBlock::new,
+      logProperties()
    );
    public static final Block MANGROVE_LOG = register(
       BlockItemIds.MANGROVE_LOG, RotatedPillarBlock::new, logProperties()
@@ -459,7 +544,12 @@ public class Blocks {
    public static final Block ACACIA_WOOD = register(
       BlockItemIds.ACACIA_WOOD,
       RotatedPillarBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F)
+         
+         .ignitedByLava()
    );
    public static final Block CHERRY_WOOD = register(
       BlockItemIds.CHERRY_WOOD,
@@ -474,12 +564,22 @@ public class Blocks {
    public static final Block DARK_OAK_WOOD = register(
       BlockItemIds.DARK_OAK_WOOD,
       RotatedPillarBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F)
+         
+         .ignitedByLava()
    );
    public static final Block MANGROVE_WOOD = register(
       BlockItemIds.MANGROVE_WOOD,
       RotatedPillarBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F)
+         
+         .ignitedByLava()
    );
    public static final Block POPLAR_WOOD = register(
       BlockItemIds.POPLAR_WOOD,
@@ -509,7 +609,12 @@ public class Blocks {
    public static final Block STRIPPED_ACACIA_WOOD = register(
       BlockItemIds.STRIPPED_ACACIA_WOOD,
       RotatedPillarBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F)
+         
+         .ignitedByLava()
    );
    public static final Block STRIPPED_CHERRY_WOOD = register(
       BlockItemIds.STRIPPED_CHERRY_WOOD,
@@ -524,7 +629,12 @@ public class Blocks {
    public static final Block STRIPPED_DARK_OAK_WOOD = register(
       BlockItemIds.STRIPPED_DARK_OAK_WOOD,
       RotatedPillarBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F)
+         
+         .ignitedByLava()
    );
    public static final Block STRIPPED_PALE_OAK_WOOD = register(
       BlockItemIds.STRIPPED_PALE_OAK_WOOD,
@@ -549,11 +659,15 @@ public class Blocks {
          
          .ignitedByLava()
    );
-   public static final Block OAK_LEAVES = register(BlockItemIds.OAK_LEAVES, p -> new TintedParticleLeavesBlock(0.01F, p), leavesProperties());
+   public static final Block OAK_LEAVES = register(
+      BlockItemIds.OAK_LEAVES, p -> new TintedParticleLeavesBlock(0.01F, p), leavesProperties()
+   );
    public static final Block SPRUCE_LEAVES = register(
       BlockItemIds.SPRUCE_LEAVES, p -> new LeavesBlock(p), leavesProperties()
    );
-   public static final Block BIRCH_LEAVES = register(BlockItemIds.BIRCH_LEAVES, p -> new TintedParticleLeavesBlock(0.01F, p), leavesProperties());
+   public static final Block BIRCH_LEAVES = register(
+      BlockItemIds.BIRCH_LEAVES, p -> new TintedParticleLeavesBlock(0.01F, p), leavesProperties()
+   );
    public static final Block JUNGLE_LEAVES = register(
       BlockItemIds.JUNGLE_LEAVES, p -> new TintedParticleLeavesBlock(0.01F, p), leavesProperties()
    );
@@ -593,7 +707,9 @@ public class Blocks {
          
          .isRedstoneConductor(Blocks::never)
    );
-   public static final Block MANGROVE_LEAVES = register(BlockItemIds.MANGROVE_LEAVES, p -> new MangroveLeavesBlock(0.01F, p), leavesProperties());
+   public static final Block MANGROVE_LEAVES = register(
+      BlockItemIds.MANGROVE_LEAVES, p -> new MangroveLeavesBlock(0.01F, p), leavesProperties()
+   );
    public static final Block RED_POPLAR_LEAVES = register(
       BlockItemIds.RED_POPLAR_LEAVES,
       p -> new UntintedParticleLeavesBlock(0.01F, p),
@@ -623,7 +739,9 @@ public class Blocks {
       BlockItemIds.SPONGE, SpongeBlock::new, BlockBehaviour.Properties.of().strength(0.6F)
    );
    public static final Block WET_SPONGE = register(
-      BlockItemIds.WET_SPONGE, WetSpongeBlock::new, BlockBehaviour.Properties.of().strength(0.6F)
+      BlockItemIds.WET_SPONGE,
+      WetSpongeBlock::new,
+      BlockBehaviour.Properties.of().strength(0.6F)
    );
    public static final Block GLASS = register(
       BlockItemIds.GLASS,
@@ -1119,12 +1237,7 @@ public class Blocks {
    public static final Block CRIMSON_SHELF = register(
       BlockItemIds.CRIMSON_SHELF,
       ShelfBlock::new,
-      BlockBehaviour.Properties.of()
-         
-         .instrument(NoteBlockInstrument.BASS)
-         
-         .ignitedByLava()
-         .strength(2.0F, 3.0F)
+      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
    );
    public static final Block DARK_OAK_SHELF = register(
       BlockItemIds.DARK_OAK_SHELF,
@@ -1199,12 +1312,7 @@ public class Blocks {
    public static final Block WARPED_SHELF = register(
       BlockItemIds.WARPED_SHELF,
       ShelfBlock::new,
-      BlockBehaviour.Properties.of()
-         
-         .instrument(NoteBlockInstrument.BASS)
-         
-         .ignitedByLava()
-         .strength(2.0F, 3.0F)
+      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
    );
    public static final Block MOSSY_COBBLESTONE = register(
       BlockItemIds.MOSSY_COBBLESTONE,
@@ -1224,11 +1332,7 @@ public class Blocks {
       p -> new TorchBlock(p),
       BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(state -> 14)
    );
-   public static final Block WALL_TORCH = register(
-      BlockIds.WALL_TORCH,
-      p -> new WallTorchBlock(p),
-      wallVariant(TORCH, true).noCollision().instabreak().lightLevel(state -> 14)
-   );
+   public static final Block WALL_TORCH = register(BlockIds.WALL_TORCH, p -> new WallTorchBlock(p), wallVariant(TORCH, true));
    public static final Block FIRE = register(
       BlockIds.FIRE,
       FireBlock::new,
@@ -1237,8 +1341,9 @@ public class Blocks {
          .replaceable()
          .noCollision()
          .instabreak()
-         .lightLevel(state -> 15)
+         .lightLevel(var0 -> 15)
          
+         .noTerrainParticles()
          
    );
    public static final Block SOUL_FIRE = register(
@@ -1249,8 +1354,9 @@ public class Blocks {
          .replaceable()
          .noCollision()
          .instabreak()
-         .lightLevel(state -> 10)
+         .lightLevel(var0 -> 10)
          
+         .noTerrainParticles()
          
    );
    public static final Block SPAWNER = register(
@@ -1267,7 +1373,11 @@ public class Blocks {
    public static final Block CREAKING_HEART = register(
       BlockItemIds.CREAKING_HEART,
       CreakingHeartBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).strength(10.0F)
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASEDRUM)
+         .strength(10.0F)
+         
    );
    public static final Block OAK_STAIRS = registerLegacyStair(BlockItemIds.OAK_STAIRS, OAK_PLANKS);
    public static final Block CHEST = register(
@@ -1434,7 +1544,7 @@ public class Blocks {
    );
    public static final Block OAK_DOOR = register(
       BlockItemIds.OAK_DOOR,
-      p -> new DoorBlock(BlockSetType.OAK, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -1452,115 +1562,23 @@ public class Blocks {
       BlockItemIds.RAIL, RailBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.7F)
    );
    public static final Block COBBLESTONE_STAIRS = registerLegacyStair(BlockItemIds.COBBLESTONE_STAIRS, COBBLESTONE);
-   public static final Block OAK_WALL_SIGN = register(
-      BlockIds.OAK_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.OAK, p),
-      wallVariant(OAK_SIGN, true).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).ignitedByLava()
-   );
-   public static final Block SPRUCE_WALL_SIGN = register(
-      BlockIds.SPRUCE_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.SPRUCE, p),
-      wallVariant(SPRUCE_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
-   public static final Block BIRCH_WALL_SIGN = register(
-      BlockIds.BIRCH_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.BIRCH, p),
-      wallVariant(BIRCH_SIGN, true).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).ignitedByLava()
-   );
-   public static final Block ACACIA_WALL_SIGN = register(
-      BlockIds.ACACIA_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.ACACIA, p),
-      wallVariant(ACACIA_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
-   public static final Block CHERRY_WALL_SIGN = register(
-      BlockIds.CHERRY_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.CHERRY, p),
-      wallVariant(CHERRY_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
-   public static final Block JUNGLE_WALL_SIGN = register(
-      BlockIds.JUNGLE_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.JUNGLE, p),
-      wallVariant(JUNGLE_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
+   public static final Block OAK_WALL_SIGN = register(BlockIds.OAK_WALL_SIGN, p -> new WallSignBlock(WoodType.OAK, p), wallVariant(OAK_SIGN, true));
+   public static final Block SPRUCE_WALL_SIGN = register(BlockIds.SPRUCE_WALL_SIGN, p -> new WallSignBlock(WoodType.SPRUCE, p), wallVariant(SPRUCE_SIGN, true));
+   public static final Block BIRCH_WALL_SIGN = register(BlockIds.BIRCH_WALL_SIGN, p -> new WallSignBlock(WoodType.BIRCH, p), wallVariant(BIRCH_SIGN, true));
+   public static final Block ACACIA_WALL_SIGN = register(BlockIds.ACACIA_WALL_SIGN, p -> new WallSignBlock(WoodType.ACACIA, p), wallVariant(ACACIA_SIGN, true));
+   public static final Block CHERRY_WALL_SIGN = register(BlockIds.CHERRY_WALL_SIGN, p -> new WallSignBlock(WoodType.CHERRY, p), wallVariant(CHERRY_SIGN, true));
+   public static final Block JUNGLE_WALL_SIGN = register(BlockIds.JUNGLE_WALL_SIGN, p -> new WallSignBlock(WoodType.JUNGLE, p), wallVariant(JUNGLE_SIGN, true));
    public static final Block DARK_OAK_WALL_SIGN = register(
-      BlockIds.DARK_OAK_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.DARK_OAK, p),
-      wallVariant(DARK_OAK_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.DARK_OAK_WALL_SIGN, p -> new WallSignBlock(WoodType.DARK_OAK, p), wallVariant(DARK_OAK_SIGN, true)
    );
    public static final Block PALE_OAK_WALL_SIGN = register(
-      BlockIds.PALE_OAK_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.PALE_OAK, p),
-      wallVariant(PALE_OAK_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.PALE_OAK_WALL_SIGN, p -> new WallSignBlock(WoodType.PALE_OAK, p), wallVariant(PALE_OAK_SIGN, true)
    );
    public static final Block MANGROVE_WALL_SIGN = register(
-      BlockIds.MANGROVE_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.MANGROVE, p),
-      wallVariant(MANGROVE_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.MANGROVE_WALL_SIGN, p -> new WallSignBlock(WoodType.MANGROVE, p), wallVariant(MANGROVE_SIGN, true)
    );
-   public static final Block POPLAR_WALL_SIGN = register(
-      BlockIds.POPLAR_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.POPLAR, p),
-      wallVariant(POPLAR_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
-   public static final Block BAMBOO_WALL_SIGN = register(
-      BlockIds.BAMBOO_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.BAMBOO, p),
-      wallVariant(BAMBOO_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
-   );
+   public static final Block POPLAR_WALL_SIGN = register(BlockIds.POPLAR_WALL_SIGN, p -> new WallSignBlock(WoodType.POPLAR, p), wallVariant(POPLAR_SIGN, true));
+   public static final Block BAMBOO_WALL_SIGN = register(BlockIds.BAMBOO_WALL_SIGN, p -> new WallSignBlock(WoodType.BAMBOO, p), wallVariant(BAMBOO_SIGN, true));
    public static final Block OAK_HANGING_SIGN = register(
       BlockItemIds.OAK_HANGING_SIGN,
       p -> new CeilingHangingSignBlock(WoodType.OAK, p),
@@ -1687,138 +1705,48 @@ public class Blocks {
          .ignitedByLava()
    );
    public static final Block OAK_WALL_HANGING_SIGN = register(
-      BlockIds.OAK_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.OAK, p),
-      wallVariant(OAK_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.OAK_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.OAK, p), wallVariant(OAK_HANGING_SIGN, true)
    );
    public static final Block SPRUCE_WALL_HANGING_SIGN = register(
-      BlockIds.SPRUCE_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.SPRUCE, p),
-      wallVariant(SPRUCE_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.SPRUCE_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.SPRUCE, p), wallVariant(SPRUCE_HANGING_SIGN, true)
    );
    public static final Block BIRCH_WALL_HANGING_SIGN = register(
-      BlockIds.BIRCH_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.BIRCH, p),
-      wallVariant(BIRCH_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.BIRCH_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.BIRCH, p), wallVariant(BIRCH_HANGING_SIGN, true)
    );
    public static final Block ACACIA_WALL_HANGING_SIGN = register(
-      BlockIds.ACACIA_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.ACACIA, p),
-      wallVariant(ACACIA_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.ACACIA_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.ACACIA, p), wallVariant(ACACIA_HANGING_SIGN, true)
    );
    public static final Block CHERRY_WALL_HANGING_SIGN = register(
-      BlockIds.CHERRY_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.CHERRY, p),
-      wallVariant(CHERRY_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.CHERRY_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.CHERRY, p), wallVariant(CHERRY_HANGING_SIGN, true)
    );
    public static final Block JUNGLE_WALL_HANGING_SIGN = register(
-      BlockIds.JUNGLE_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.JUNGLE, p),
-      wallVariant(JUNGLE_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.JUNGLE_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.JUNGLE, p), wallVariant(JUNGLE_HANGING_SIGN, true)
    );
    public static final Block DARK_OAK_WALL_HANGING_SIGN = register(
-      BlockIds.DARK_OAK_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.DARK_OAK, p),
-      wallVariant(DARK_OAK_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.DARK_OAK_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.DARK_OAK, p), wallVariant(DARK_OAK_HANGING_SIGN, true)
    );
    public static final Block PALE_OAK_WALL_HANGING_SIGN = register(
-      BlockIds.PALE_OAK_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.PALE_OAK, p),
-      wallVariant(PALE_OAK_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.PALE_OAK_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.PALE_OAK, p), wallVariant(PALE_OAK_HANGING_SIGN, true)
    );
    public static final Block MANGROVE_WALL_HANGING_SIGN = register(
-      BlockIds.MANGROVE_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.MANGROVE, p),
-      wallVariant(MANGROVE_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.MANGROVE_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.MANGROVE, p), wallVariant(MANGROVE_HANGING_SIGN, true)
    );
    public static final Block POPLAR_WALL_HANGING_SIGN = register(
-      BlockIds.POPLAR_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.POPLAR, p),
-      wallVariant(POPLAR_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.POPLAR_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.POPLAR, p), wallVariant(POPLAR_HANGING_SIGN, true)
    );
    public static final Block CRIMSON_WALL_HANGING_SIGN = register(
-      BlockIds.CRIMSON_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.CRIMSON, p),
-      wallVariant(CRIMSON_HANGING_SIGN, true).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F)
+      BlockIds.CRIMSON_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.CRIMSON, p), wallVariant(CRIMSON_HANGING_SIGN, true)
    );
    public static final Block WARPED_WALL_HANGING_SIGN = register(
-      BlockIds.WARPED_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.WARPED, p),
-      wallVariant(WARPED_HANGING_SIGN, true).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F)
+      BlockIds.WARPED_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.WARPED, p), wallVariant(WARPED_HANGING_SIGN, true)
    );
    public static final Block BAMBOO_WALL_HANGING_SIGN = register(
-      BlockIds.BAMBOO_WALL_HANGING_SIGN,
-      p -> new WallHangingSignBlock(WoodType.BAMBOO, p),
-      wallVariant(BAMBOO_HANGING_SIGN, true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         .ignitedByLava()
+      BlockIds.BAMBOO_WALL_HANGING_SIGN, p -> new WallHangingSignBlock(WoodType.BAMBOO, p), wallVariant(BAMBOO_HANGING_SIGN, true)
    );
    public static final Block LEVER = register(
-      BlockItemIds.LEVER, LeverBlock::new, BlockBehaviour.Properties.of().noCollision().strength(0.5F)
+      BlockItemIds.LEVER,
+      LeverBlock::new,
+      BlockBehaviour.Properties.of().noCollision().strength(0.5F)
    );
    public static final Block STONE_PRESSURE_PLATE = register(
       BlockItemIds.STONE_PRESSURE_PLATE,
@@ -1838,7 +1766,7 @@ public class Blocks {
    );
    public static final Block OAK_PRESSURE_PLATE = register(
       BlockItemIds.OAK_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.OAK, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1850,7 +1778,7 @@ public class Blocks {
    );
    public static final Block SPRUCE_PRESSURE_PLATE = register(
       BlockItemIds.SPRUCE_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.SPRUCE, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1862,7 +1790,7 @@ public class Blocks {
    );
    public static final Block BIRCH_PRESSURE_PLATE = register(
       BlockItemIds.BIRCH_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.BIRCH, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1874,7 +1802,7 @@ public class Blocks {
    );
    public static final Block JUNGLE_PRESSURE_PLATE = register(
       BlockItemIds.JUNGLE_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.JUNGLE, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1886,7 +1814,7 @@ public class Blocks {
    );
    public static final Block ACACIA_PRESSURE_PLATE = register(
       BlockItemIds.ACACIA_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.ACACIA, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1910,7 +1838,7 @@ public class Blocks {
    );
    public static final Block DARK_OAK_PRESSURE_PLATE = register(
       BlockItemIds.DARK_OAK_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.DARK_OAK, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1922,7 +1850,7 @@ public class Blocks {
    );
    public static final Block PALE_OAK_PRESSURE_PLATE = register(
       BlockItemIds.PALE_OAK_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.PALE_OAK, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1934,7 +1862,7 @@ public class Blocks {
    );
    public static final Block MANGROVE_PRESSURE_PLATE = register(
       BlockItemIds.MANGROVE_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.MANGROVE, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1946,7 +1874,7 @@ public class Blocks {
    );
    public static final Block POPLAR_PRESSURE_PLATE = register(
       BlockItemIds.POPLAR_PRESSURE_PLATE,
-      p -> new PressurePlateBlock(BlockSetType.POPLAR, p),
+      p -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .forceSolidOn()
@@ -1970,7 +1898,7 @@ public class Blocks {
    );
    public static final Block REDSTONE_ORE = register(
       BlockItemIds.REDSTONE_ORE,
-      RedStoneOreBlock::new,
+      p -> new RedStoneOreBlock(UniformInt.of(1, 5), p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASEDRUM)
@@ -1981,7 +1909,7 @@ public class Blocks {
    );
    public static final Block DEEPSLATE_REDSTONE_ORE = register(
       BlockItemIds.DEEPSLATE_REDSTONE_ORE,
-      RedStoneOreBlock::new,
+      p -> new RedStoneOreBlock(UniformInt.of(1, 5), p),
       BlockBehaviour.Properties.ofLegacyCopy(REDSTONE_ORE).strength(4.5F, 3.0F)
    );
    public static final Block REDSTONE_TORCH = register(
@@ -1989,11 +1917,7 @@ public class Blocks {
       RedstoneTorchBlock::new,
       BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(litBlockEmission(7))
    );
-   public static final Block REDSTONE_WALL_TORCH = register(
-      BlockIds.REDSTONE_WALL_TORCH,
-      RedstoneWallTorchBlock::new,
-      wallVariant(REDSTONE_TORCH, true).noCollision().instabreak().lightLevel(litBlockEmission(7))
-   );
+   public static final Block REDSTONE_WALL_TORCH = register(BlockIds.REDSTONE_WALL_TORCH, RedstoneWallTorchBlock::new, wallVariant(REDSTONE_TORCH, true));
    public static final Block STONE_BUTTON = register(BlockItemIds.STONE_BUTTON, p -> new ButtonBlock(BlockSetType.STONE, 20, p), buttonProperties());
    public static final Block SNOW = register(
       BlockItemIds.SNOW,
@@ -2006,7 +1930,7 @@ public class Blocks {
          .strength(0.1F)
          .requiresCorrectToolForDrops()
          
-         .isViewBlocking((state, level, pos, aabb) -> state.getValue(SnowLayerBlock.LAYERS) >= 8)
+         .isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS)
          
    );
    public static final Block ICE = register(
@@ -2025,6 +1949,13 @@ public class Blocks {
    public static final Block SNOW_BLOCK = register(
       BlockItemIds.SNOW_BLOCK, BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(0.2F)
    );
+   public static final Block SNOW_BRICKS = register(
+      BlockItemIds.SNOW_BRICKS,
+      BlockBehaviour.Properties.of().friction(0.6F).requiresCorrectToolForDrops().strength(0.6F)
+   );
+   public static final Block SNOW_BRICK_SLAB = registerSlab(BlockItemIds.SNOW_BRICK_SLAB, SNOW_BRICKS);
+   public static final Block SNOW_BRICK_STAIRS = registerStair(BlockItemIds.SNOW_BRICK_STAIRS, SNOW_BRICKS);
+   public static final Block SNOW_BRICK_WALL = registerWall(BlockItemIds.SNOW_BRICK_WALL, SNOW_BRICKS);
    public static final Block CACTUS = register(
       BlockItemIds.CACTUS,
       CactusBlock::new,
@@ -2042,17 +1973,29 @@ public class Blocks {
          
    );
    public static final Block CLAY = register(
-      BlockItemIds.CLAY, BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.FLUTE).strength(0.6F)
+      BlockItemIds.CLAY,
+      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.FLUTE).strength(0.6F)
    );
    public static final Block SUGAR_CANE = register(
       BlockItemIds.SUGAR_CANE,
       SugarCaneBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block JUKEBOX = register(
       BlockItemIds.JUKEBOX,
       JukeboxBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 6.0F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 6.0F)
+         
+         .ignitedByLava()
    );
    public static final Block OAK_FENCE = register(
       BlockItemIds.OAK_FENCE,
@@ -2118,9 +2061,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(state -> 10)
    );
    public static final Block SOUL_WALL_TORCH = register(
-      BlockIds.SOUL_WALL_TORCH,
-      p -> new WallTorchBlock(p),
-      wallVariant(SOUL_TORCH, true).noCollision().instabreak().lightLevel(state -> 10)
+      BlockIds.SOUL_WALL_TORCH, p -> new WallTorchBlock(p), wallVariant(SOUL_TORCH, true)
    );
    public static final Block COPPER_TORCH = register(
       BlockItemIds.COPPER_TORCH,
@@ -2128,9 +2069,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().noCollision().instabreak().lightLevel(state -> 14)
    );
    public static final Block COPPER_WALL_TORCH = register(
-      BlockIds.COPPER_WALL_TORCH,
-      p -> new WallTorchBlock(p),
-      wallVariant(COPPER_TORCH, true).noCollision().instabreak().lightLevel(state -> 14)
+      BlockIds.COPPER_WALL_TORCH, p -> new WallTorchBlock(p), wallVariant(COPPER_TORCH, true)
    );
    public static final Block GLOWSTONE = register(
       BlockItemIds.GLOWSTONE,
@@ -2175,7 +2114,9 @@ public class Blocks {
          
    );
    public static final Block CAKE = register(
-      BlockItemIds.CAKE, CakeBlock::new, BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F)
+      BlockItemIds.CAKE,
+      CakeBlock::new,
+      BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F)
    );
    public static final Block REPEATER = register(
       BlockItemIds.REPEATER, RepeaterBlock::new, BlockBehaviour.Properties.of().instabreak()
@@ -2196,7 +2137,7 @@ public class Blocks {
    );
    public static final Block OAK_TRAPDOOR = register(
       BlockItemIds.OAK_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.OAK, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2207,7 +2148,7 @@ public class Blocks {
    );
    public static final Block SPRUCE_TRAPDOOR = register(
       BlockItemIds.SPRUCE_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.SPRUCE, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2218,7 +2159,7 @@ public class Blocks {
    );
    public static final Block BIRCH_TRAPDOOR = register(
       BlockItemIds.BIRCH_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.BIRCH, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2229,7 +2170,7 @@ public class Blocks {
    );
    public static final Block JUNGLE_TRAPDOOR = register(
       BlockItemIds.JUNGLE_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.JUNGLE, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2240,7 +2181,7 @@ public class Blocks {
    );
    public static final Block ACACIA_TRAPDOOR = register(
       BlockItemIds.ACACIA_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.ACACIA, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2262,7 +2203,7 @@ public class Blocks {
    );
    public static final Block DARK_OAK_TRAPDOOR = register(
       BlockItemIds.DARK_OAK_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.DARK_OAK, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2273,7 +2214,7 @@ public class Blocks {
    );
    public static final Block PALE_OAK_TRAPDOOR = register(
       BlockItemIds.PALE_OAK_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.PALE_OAK, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2284,7 +2225,7 @@ public class Blocks {
    );
    public static final Block MANGROVE_TRAPDOOR = register(
       BlockItemIds.MANGROVE_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.MANGROVE, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2295,7 +2236,7 @@ public class Blocks {
    );
    public static final Block POPLAR_TRAPDOOR = register(
       BlockItemIds.POPLAR_TRAPDOOR,
-      p -> new TrapDoorBlock(BlockSetType.POPLAR, p),
+      p -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -2369,7 +2310,12 @@ public class Blocks {
    public static final Block RED_MUSHROOM_BLOCK = register(
       BlockItemIds.RED_MUSHROOM_BLOCK,
       HugeMushroomBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.2F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(0.2F)
+         
+         .ignitedByLava()
    );
    public static final Block MUSHROOM_STEM = register(
       BlockItemIds.MUSHROOM_STEM,
@@ -2559,7 +2505,12 @@ public class Blocks {
    public static final Block NETHER_WART = register(
       BlockItemIds.NETHER_WART,
       NetherWartBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         
+         
    );
    public static final Block ENCHANTING_TABLE = register(
       BlockItemIds.ENCHANTING_TABLE,
@@ -2570,6 +2521,7 @@ public class Blocks {
          .requiresCorrectToolForDrops()
          .lightLevel(state -> 7)
          .strength(5.0F, 1200.0F)
+         .isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS)
    );
    public static final Block BREWING_STAND = register(
       BlockItemIds.BREWING_STAND,
@@ -2615,6 +2567,7 @@ public class Blocks {
          .lightLevel(state -> 1)
          .strength(-1.0F, 3600000.0F)
          .noLootTable()
+         .isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS)
    );
    public static final Block END_STONE = register(
       BlockItemIds.END_STONE,
@@ -2674,7 +2627,9 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).strength(22.5F, 600.0F).lightLevel(state -> 7)
    );
    public static final Block TRIPWIRE_HOOK = register(
-      BlockItemIds.TRIPWIRE_HOOK, TripWireHookBlock::new, BlockBehaviour.Properties.of().noCollision()
+      BlockItemIds.TRIPWIRE_HOOK,
+      TripWireHookBlock::new,
+      BlockBehaviour.Properties.of().noCollision()
    );
    public static final Block TRIPWIRE = register(
       BlockItemIds.TRIPWIRE, p -> new TripWireBlock(TRIPWIRE_HOOK, p), BlockBehaviour.Properties.of().noCollision()
@@ -2753,23 +2708,41 @@ public class Blocks {
    public static final Block CARROTS = register(
       BlockItemIds.CARROT_CROP,
       CarrotBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block POTATOES = register(
       BlockItemIds.POTATO_CROP,
       PotatoBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
-   public static final Block OAK_BUTTON = register(BlockItemIds.OAK_BUTTON, p -> new ButtonBlock(BlockSetType.OAK, 30, p), buttonProperties());
-   public static final Block SPRUCE_BUTTON = register(BlockItemIds.SPRUCE_BUTTON, p -> new ButtonBlock(BlockSetType.SPRUCE, 30, p), buttonProperties());
-   public static final Block BIRCH_BUTTON = register(BlockItemIds.BIRCH_BUTTON, p -> new ButtonBlock(BlockSetType.BIRCH, 30, p), buttonProperties());
-   public static final Block JUNGLE_BUTTON = register(BlockItemIds.JUNGLE_BUTTON, p -> new ButtonBlock(BlockSetType.JUNGLE, 30, p), buttonProperties());
-   public static final Block ACACIA_BUTTON = register(BlockItemIds.ACACIA_BUTTON, p -> new ButtonBlock(BlockSetType.ACACIA, 30, p), buttonProperties());
+   public static final Block OAK_BUTTON = register(BlockItemIds.OAK_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
+   public static final Block SPRUCE_BUTTON = register(BlockItemIds.SPRUCE_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
+   public static final Block BIRCH_BUTTON = register(BlockItemIds.BIRCH_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
+   public static final Block JUNGLE_BUTTON = register(BlockItemIds.JUNGLE_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
+   public static final Block ACACIA_BUTTON = register(BlockItemIds.ACACIA_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
    public static final Block CHERRY_BUTTON = register(BlockItemIds.CHERRY_BUTTON, p -> new ButtonBlock(BlockSetType.CHERRY, 30, p), buttonProperties());
-   public static final Block DARK_OAK_BUTTON = register(BlockItemIds.DARK_OAK_BUTTON, p -> new ButtonBlock(BlockSetType.DARK_OAK, 30, p), buttonProperties());
-   public static final Block PALE_OAK_BUTTON = register(BlockItemIds.PALE_OAK_BUTTON, p -> new ButtonBlock(BlockSetType.PALE_OAK, 30, p), buttonProperties());
-   public static final Block MANGROVE_BUTTON = register(BlockItemIds.MANGROVE_BUTTON, p -> new ButtonBlock(BlockSetType.MANGROVE, 30, p), buttonProperties());
-   public static final Block POPLAR_BUTTON = register(BlockItemIds.POPLAR_BUTTON, p -> new ButtonBlock(BlockSetType.POPLAR, 30, p), buttonProperties());
+   public static final Block DARK_OAK_BUTTON = register(
+      BlockItemIds.DARK_OAK_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties()
+   );
+   public static final Block PALE_OAK_BUTTON = register(
+      BlockItemIds.PALE_OAK_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties()
+   );
+   public static final Block MANGROVE_BUTTON = register(
+      BlockItemIds.MANGROVE_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties()
+   );
+   public static final Block POPLAR_BUTTON = register(BlockItemIds.POPLAR_BUTTON, p -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, p), buttonProperties());
    public static final Block BAMBOO_BUTTON = register(BlockItemIds.BAMBOO_BUTTON, p -> new ButtonBlock(BlockSetType.BAMBOO, 30, p), buttonProperties());
    public static final Block SKELETON_SKULL = register(
       BlockItemIds.SKELETON_SKULL,
@@ -2779,7 +2752,7 @@ public class Blocks {
    public static final Block SKELETON_WALL_SKULL = register(
       BlockIds.SKELETON_WALL_SKULL,
       p -> new WallSkullBlock(SkullBlock.Types.SKELETON, p),
-      wallVariant(SKELETON_SKULL, true).strength(1.0F)
+      wallVariant(SKELETON_SKULL, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block WITHER_SKELETON_SKULL = register(
       BlockItemIds.WITHER_SKELETON_SKULL,
@@ -2787,7 +2760,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.WITHER_SKELETON).strength(1.0F).noOcclusion()
    );
    public static final Block WITHER_SKELETON_WALL_SKULL = register(
-      BlockIds.WITHER_SKELETON_WALL_SKULL, WitherWallSkullBlock::new, wallVariant(WITHER_SKELETON_SKULL, true).strength(1.0F)
+      BlockIds.WITHER_SKELETON_WALL_SKULL, WitherWallSkullBlock::new, wallVariant(WITHER_SKELETON_SKULL, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block ZOMBIE_HEAD = register(
       BlockItemIds.ZOMBIE_HEAD,
@@ -2795,9 +2768,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.ZOMBIE).strength(1.0F).noOcclusion()
    );
    public static final Block ZOMBIE_WALL_HEAD = register(
-      BlockIds.ZOMBIE_WALL_HEAD,
-      p -> new WallSkullBlock(SkullBlock.Types.ZOMBIE, p),
-      wallVariant(ZOMBIE_HEAD, true).strength(1.0F)
+      BlockIds.ZOMBIE_WALL_HEAD, p -> new WallSkullBlock(SkullBlock.Types.ZOMBIE, p), wallVariant(ZOMBIE_HEAD, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block PLAYER_HEAD = register(
       BlockItemIds.PLAYER_HEAD,
@@ -2805,7 +2776,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.CUSTOM_HEAD).strength(1.0F).noOcclusion()
    );
    public static final Block PLAYER_WALL_HEAD = register(
-      BlockIds.PLAYER_WALL_HEAD, PlayerWallHeadBlock::new, wallVariant(PLAYER_HEAD, true).strength(1.0F)
+      BlockIds.PLAYER_WALL_HEAD, PlayerWallHeadBlock::new, wallVariant(PLAYER_HEAD, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block CREEPER_HEAD = register(
       BlockItemIds.CREEPER_HEAD,
@@ -2815,7 +2786,7 @@ public class Blocks {
    public static final Block CREEPER_WALL_HEAD = register(
       BlockIds.CREEPER_WALL_HEAD,
       p -> new WallSkullBlock(SkullBlock.Types.CREEPER, p),
-      wallVariant(CREEPER_HEAD, true).strength(1.0F)
+      wallVariant(CREEPER_HEAD, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block DRAGON_HEAD = register(
       BlockItemIds.DRAGON_HEAD,
@@ -2823,9 +2794,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.DRAGON).strength(1.0F).noOcclusion()
    );
    public static final Block DRAGON_WALL_HEAD = register(
-      BlockIds.DRAGON_WALL_HEAD,
-      p -> new WallSkullBlock(SkullBlock.Types.DRAGON, p),
-      wallVariant(DRAGON_HEAD, true).strength(1.0F)
+      BlockIds.DRAGON_WALL_HEAD, p -> new WallSkullBlock(SkullBlock.Types.DRAGON, p), wallVariant(DRAGON_HEAD, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block PIGLIN_HEAD = register(
       BlockItemIds.PIGLIN_HEAD,
@@ -2833,7 +2802,7 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.PIGLIN).strength(1.0F).noOcclusion()
    );
    public static final Block PIGLIN_WALL_HEAD = register(
-      BlockIds.PIGLIN_WALL_HEAD, PiglinWallSkullBlock::new, wallVariant(PIGLIN_HEAD, true).strength(1.0F)
+      BlockIds.PIGLIN_WALL_HEAD, PiglinWallSkullBlock::new, wallVariant(PIGLIN_HEAD, true).instrument(NoteBlock.DEFAULT_INSTRUMENT)
    );
    public static final Block ANVIL = register(
       BlockItemIds.ANVIL,
@@ -3045,8 +3014,27 @@ public class Blocks {
    );
    public static final Block PACKED_ICE = register(
       BlockItemIds.PACKED_ICE,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.CHIME).friction(0.98F).strength(0.5F)
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.CHIME)
+         .friction(0.98F)
+         .strength(0.5F)
+         
    );
+   public static final Block PACKED_ICE_BRICKS = register(
+      BlockItemIds.PACKED_ICE_BRICKS,
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.CHIME)
+         .requiresCorrectToolForDrops()
+         .friction(0.6F)
+         .strength(0.5F)
+         
+   );
+   public static final Block PACKED_ICE_BRICK_SLAB = registerSlab(BlockItemIds.PACKED_ICE_BRICK_SLAB, PACKED_ICE_BRICKS);
+   public static final Block PACKED_ICE_BRICK_STAIRS = registerStair(BlockItemIds.PACKED_ICE_BRICK_STAIRS, PACKED_ICE_BRICKS);
+   public static final Block PACKED_ICE_BRICK_WALL = registerWall(BlockItemIds.PACKED_ICE_BRICK_WALL, PACKED_ICE_BRICKS);
+   public static final Block CHISELED_PACKED_ICE = register(BlockItemIds.CHISELED_PACKED_ICE, BlockBehaviour.Properties.ofFullCopy(PACKED_ICE_BRICKS));
    public static final Block SUNFLOWER = register(
       BlockItemIds.SUNFLOWER,
       TallFlowerBlock::new,
@@ -3135,17 +3123,7 @@ public class Blocks {
          .ignitedByLava()
    );
    public static final ColorCollection<Block> WALL_BANNER = ColorCollection.registerBlocks(
-      BlockIds.WALL_BANNER,
-      Blocks::register,
-      WallBannerBlock::new,
-      color -> wallVariant(BANNER.pick(color), true)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASS)
-         .noCollision()
-         .strength(1.0F)
-         
-         .ignitedByLava()
+      BlockIds.WALL_BANNER, Blocks::register, WallBannerBlock::new, color -> wallVariant(BANNER.pick(color), true)
    );
    public static final Block RED_SANDSTONE = register(
       BlockItemIds.RED_SANDSTONE,
@@ -3411,7 +3389,7 @@ public class Blocks {
    );
    public static final Block SPRUCE_DOOR = register(
       BlockItemIds.SPRUCE_DOOR,
-      p -> new DoorBlock(BlockSetType.SPRUCE, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3422,7 +3400,7 @@ public class Blocks {
    );
    public static final Block BIRCH_DOOR = register(
       BlockItemIds.BIRCH_DOOR,
-      p -> new DoorBlock(BlockSetType.BIRCH, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3433,7 +3411,7 @@ public class Blocks {
    );
    public static final Block JUNGLE_DOOR = register(
       BlockItemIds.JUNGLE_DOOR,
-      p -> new DoorBlock(BlockSetType.JUNGLE, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3444,7 +3422,7 @@ public class Blocks {
    );
    public static final Block ACACIA_DOOR = register(
       BlockItemIds.ACACIA_DOOR,
-      p -> new DoorBlock(BlockSetType.ACACIA, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3466,7 +3444,7 @@ public class Blocks {
    );
    public static final Block DARK_OAK_DOOR = register(
       BlockItemIds.DARK_OAK_DOOR,
-      p -> new DoorBlock(BlockSetType.DARK_OAK, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3477,7 +3455,7 @@ public class Blocks {
    );
    public static final Block PALE_OAK_DOOR = register(
       BlockItemIds.PALE_OAK_DOOR,
-      p -> new DoorBlock(BlockSetType.PALE_OAK, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3488,7 +3466,7 @@ public class Blocks {
    );
    public static final Block MANGROVE_DOOR = register(
       BlockItemIds.MANGROVE_DOOR,
-      p -> new DoorBlock(BlockSetType.MANGROVE, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3499,7 +3477,7 @@ public class Blocks {
    );
    public static final Block POPLAR_DOOR = register(
       BlockItemIds.POPLAR_DOOR,
-      p -> new DoorBlock(BlockSetType.POPLAR, p),
+      p -> new DoorBlock(BlockSetType.DEFAULT_WOOD, p),
       BlockBehaviour.Properties.of()
          
          .instrument(NoteBlockInstrument.BASS)
@@ -3575,12 +3553,24 @@ public class Blocks {
    public static final Block TORCHFLOWER_CROP = register(
       BlockItemIds.TORCHFLOWER_CROP,
       TorchflowerCropBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block PITCHER_CROP = register(
       BlockItemIds.PITCHER_CROP,
       PitcherCropBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block PITCHER_PLANT = register(
       BlockItemIds.PITCHER_PLANT,
@@ -3597,7 +3587,13 @@ public class Blocks {
    public static final Block BEETROOTS = register(
       BlockItemIds.BEETROOT_CROP,
       BeetrootBlock::new,
-      BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .randomTicks()
+         .instabreak()
+         
+         
    );
    public static final Block DIRT_PATH = register(
       BlockItemIds.DIRT_PATH,
@@ -3636,6 +3632,20 @@ public class Blocks {
          .noOcclusion()
          
          .isRedstoneConductor(Blocks::never)
+   );
+   public static final Block BRITTLE_ICE = register(
+      BlockIds.BRITTLE_ICE,
+      BrittleIceBlock::new,
+      BlockBehaviour.Properties.of()
+         
+         .friction(0.98F)
+         .strength(0.5F)
+         
+         .noOcclusion()
+         .instrument(NoteBlockInstrument.CHIME)
+         
+         .isRedstoneConductor(Blocks::never)
+         
    );
    public static final Block MAGMA_BLOCK = register(
       BlockItemIds.MAGMA_BLOCK,
@@ -3718,7 +3728,11 @@ public class Blocks {
       BlockItemIds.CONCRETE_POWDER,
       Blocks::register,
       (color, p) -> new ConcretePowderBlock(CONCRETE.pick(color), p),
-      color -> BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.SNARE).strength(0.5F)
+      color -> BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.SNARE)
+         .strength(0.5F)
+         
    );
    public static final Block KELP = register(
       BlockItemIds.KELP,
@@ -3924,7 +3938,12 @@ public class Blocks {
    public static final Block BUBBLE_CORAL = register(
       BlockItemIds.BUBBLE_CORAL,
       p -> new CoralPlantBlock(DEAD_BUBBLE_CORAL, p),
-      BlockBehaviour.Properties.of().noCollision().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .instabreak()
+         
+         
    );
    public static final Block FIRE_CORAL = register(
       BlockItemIds.FIRE_CORAL,
@@ -3934,7 +3953,12 @@ public class Blocks {
    public static final Block HORN_CORAL = register(
       BlockItemIds.HORN_CORAL,
       p -> new CoralPlantBlock(DEAD_HORN_CORAL, p),
-      BlockBehaviour.Properties.of().noCollision().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .instabreak()
+         
+         
    );
    public static final Block DEAD_TUBE_CORAL_FAN = register(
       BlockItemIds.DEAD_TUBE_CORAL_FAN,
@@ -4004,7 +4028,12 @@ public class Blocks {
    public static final Block BUBBLE_CORAL_FAN = register(
       BlockItemIds.BUBBLE_CORAL_FAN,
       p -> new CoralFanBlock(DEAD_BUBBLE_CORAL_FAN, p),
-      BlockBehaviour.Properties.of().noCollision().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .instabreak()
+         
+         
    );
    public static final Block FIRE_CORAL_FAN = register(
       BlockItemIds.FIRE_CORAL_FAN,
@@ -4014,97 +4043,42 @@ public class Blocks {
    public static final Block HORN_CORAL_FAN = register(
       BlockItemIds.HORN_CORAL_FAN,
       p -> new CoralFanBlock(DEAD_HORN_CORAL_FAN, p),
-      BlockBehaviour.Properties.of().noCollision().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .instabreak()
+         
+         
    );
    public static final Block DEAD_TUBE_CORAL_WALL_FAN = register(
-      BlockIds.DEAD_TUBE_CORAL_WALL_FAN,
-      BaseCoralWallFanBlock::new,
-      wallVariant(DEAD_TUBE_CORAL_FAN, false)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASEDRUM)
-         .requiresCorrectToolForDrops()
-         .noCollision()
-         .instabreak()
+      BlockIds.DEAD_TUBE_CORAL_WALL_FAN, BaseCoralWallFanBlock::new, wallVariant(DEAD_TUBE_CORAL_FAN, false)
    );
    public static final Block DEAD_BRAIN_CORAL_WALL_FAN = register(
-      BlockIds.DEAD_BRAIN_CORAL_WALL_FAN,
-      BaseCoralWallFanBlock::new,
-      wallVariant(DEAD_BRAIN_CORAL_FAN, false)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASEDRUM)
-         .requiresCorrectToolForDrops()
-         .noCollision()
-         .instabreak()
+      BlockIds.DEAD_BRAIN_CORAL_WALL_FAN, BaseCoralWallFanBlock::new, wallVariant(DEAD_BRAIN_CORAL_FAN, false)
    );
    public static final Block DEAD_BUBBLE_CORAL_WALL_FAN = register(
-      BlockIds.DEAD_BUBBLE_CORAL_WALL_FAN,
-      BaseCoralWallFanBlock::new,
-      wallVariant(DEAD_BUBBLE_CORAL_FAN, false)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASEDRUM)
-         .requiresCorrectToolForDrops()
-         .noCollision()
-         .instabreak()
+      BlockIds.DEAD_BUBBLE_CORAL_WALL_FAN, BaseCoralWallFanBlock::new, wallVariant(DEAD_BUBBLE_CORAL_FAN, false)
    );
    public static final Block DEAD_FIRE_CORAL_WALL_FAN = register(
-      BlockIds.DEAD_FIRE_CORAL_WALL_FAN,
-      BaseCoralWallFanBlock::new,
-      wallVariant(DEAD_FIRE_CORAL_FAN, false)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASEDRUM)
-         .requiresCorrectToolForDrops()
-         .noCollision()
-         .instabreak()
+      BlockIds.DEAD_FIRE_CORAL_WALL_FAN, BaseCoralWallFanBlock::new, wallVariant(DEAD_FIRE_CORAL_FAN, false)
    );
    public static final Block DEAD_HORN_CORAL_WALL_FAN = register(
-      BlockIds.DEAD_HORN_CORAL_WALL_FAN,
-      BaseCoralWallFanBlock::new,
-      wallVariant(DEAD_HORN_CORAL_FAN, false)
-         
-         .forceSolidOn()
-         .instrument(NoteBlockInstrument.BASEDRUM)
-         .requiresCorrectToolForDrops()
-         .noCollision()
-         .instabreak()
+      BlockIds.DEAD_HORN_CORAL_WALL_FAN, BaseCoralWallFanBlock::new, wallVariant(DEAD_HORN_CORAL_FAN, false)
    );
    public static final Block TUBE_CORAL_WALL_FAN = register(
-      BlockIds.TUBE_CORAL_WALL_FAN,
-      p -> new CoralWallFanBlock(DEAD_TUBE_CORAL_WALL_FAN, p),
-      wallVariant(TUBE_CORAL_FAN, false).noCollision().instabreak()
+      BlockIds.TUBE_CORAL_WALL_FAN, p -> new CoralWallFanBlock(DEAD_TUBE_CORAL_WALL_FAN, p), wallVariant(TUBE_CORAL_FAN, false)
    );
    public static final Block BRAIN_CORAL_WALL_FAN = register(
-      BlockIds.BRAIN_CORAL_WALL_FAN,
-      p -> new CoralWallFanBlock(DEAD_BRAIN_CORAL_WALL_FAN, p),
-      wallVariant(BRAIN_CORAL_FAN, false).noCollision().instabreak()
+      BlockIds.BRAIN_CORAL_WALL_FAN, p -> new CoralWallFanBlock(DEAD_BRAIN_CORAL_WALL_FAN, p), wallVariant(BRAIN_CORAL_FAN, false)
    );
    public static final Block BUBBLE_CORAL_WALL_FAN = register(
-      BlockIds.BUBBLE_CORAL_WALL_FAN,
-      p -> new CoralWallFanBlock(DEAD_BUBBLE_CORAL_WALL_FAN, p),
-      wallVariant(BUBBLE_CORAL_FAN, false)
-         
-         .noCollision()
-         .instabreak()
-         
-         
+      BlockIds.BUBBLE_CORAL_WALL_FAN, p -> new CoralWallFanBlock(DEAD_BUBBLE_CORAL_WALL_FAN, p), wallVariant(BUBBLE_CORAL_FAN, false)
    );
    public static final Block FIRE_CORAL_WALL_FAN = register(
-      BlockIds.FIRE_CORAL_WALL_FAN,
-      p -> new CoralWallFanBlock(DEAD_FIRE_CORAL_WALL_FAN, p),
-      wallVariant(FIRE_CORAL_FAN, false).noCollision().instabreak()
+      BlockIds.FIRE_CORAL_WALL_FAN, p -> new CoralWallFanBlock(DEAD_FIRE_CORAL_WALL_FAN, p), wallVariant(FIRE_CORAL_FAN, false)
    );
    public static final Block HORN_CORAL_WALL_FAN = register(
-      BlockIds.HORN_CORAL_WALL_FAN,
-      p -> new CoralWallFanBlock(DEAD_HORN_CORAL_WALL_FAN, p),
-      wallVariant(HORN_CORAL_FAN, false)
-         
-         .noCollision()
-         .instabreak()
-         
-         
+      BlockIds.HORN_CORAL_WALL_FAN, p -> new CoralWallFanBlock(DEAD_HORN_CORAL_WALL_FAN, p), wallVariant(HORN_CORAL_FAN, false)
    );
    public static final Block SEA_PICKLE = register(
       BlockItemIds.SEA_PICKLE,
@@ -4174,14 +4148,7 @@ public class Blocks {
    public static final Block BUBBLE_COLUMN = register(
       BlockIds.BUBBLE_COLUMN,
       BubbleColumnBlock::new,
-      BlockBehaviour.Properties.of()
-         
-         .replaceable()
-         .noCollision()
-         .noLootTable()
-         
-         .liquid()
-         
+      BlockBehaviour.Properties.of().replaceable().noCollision().noLootTable().liquid().noSound()
    );
    public static final Block POLISHED_GRANITE_STAIRS = registerLegacyStair(BlockItemIds.POLISHED_GRANITE_STAIRS, POLISHED_GRANITE);
    public static final Block SMOOTH_RED_SANDSTONE_STAIRS = registerLegacyStair(BlockItemIds.SMOOTH_RED_SANDSTONE_STAIRS, SMOOTH_RED_SANDSTONE);
@@ -4297,7 +4264,12 @@ public class Blocks {
    public static final Block STONECUTTER = register(
       BlockItemIds.STONECUTTER,
       StonecutterBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.5F)
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASEDRUM)
+         .requiresCorrectToolForDrops()
+         .strength(3.5F)
+         .isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS)
    );
    public static final Block BELL = register(
       BlockItemIds.BELL,
@@ -4369,7 +4341,12 @@ public class Blocks {
    public static final Block SWEET_BERRY_BUSH = register(
       BlockItemIds.SWEET_BERRY_CROP,
       SweetBerryBushBlock::new,
-      BlockBehaviour.Properties.of().randomTicks().noCollision()
+      BlockBehaviour.Properties.of()
+         
+         .randomTicks()
+         .noCollision()
+         
+         
    );
    public static final Block WARPED_STEM = register(BlockItemIds.WARPED_STEM, RotatedPillarBlock::new, netherStemProperties());
    public static final Block STRIPPED_WARPED_STEM = register(
@@ -4459,7 +4436,8 @@ public class Blocks {
       BlockBehaviour.Properties.of().instabreak().noCollision()
    );
    public static final Block SHROOMLIGHT = register(
-      BlockItemIds.SHROOMLIGHT, BlockBehaviour.Properties.of().strength(1.0F).lightLevel(state -> 15)
+      BlockItemIds.SHROOMLIGHT,
+      BlockBehaviour.Properties.of().strength(1.0F).lightLevel(state -> 15)
    );
    public static final Block WEEPING_VINES = register(
       BlockItemIds.WEEPING_VINES,
@@ -4491,7 +4469,12 @@ public class Blocks {
    public static final Block TWISTING_VINES_PLANT = register(
       BlockIds.TWISTING_VINES_PLANT,
       TwistingVinesPlantBlock::new,
-      BlockBehaviour.Properties.of().noCollision().instabreak()
+      BlockBehaviour.Properties.of()
+         
+         .noCollision()
+         .instabreak()
+         
+         
    );
    public static final Block CRIMSON_ROOTS = register(
       BlockItemIds.CRIMSON_ROOTS,
@@ -4507,7 +4490,11 @@ public class Blocks {
    );
    public static final Block CRIMSON_PLANKS = register(
       BlockItemIds.CRIMSON_PLANKS,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(2.0F, 3.0F)
+         
    );
    public static final Block WARPED_PLANKS = register(
       BlockItemIds.WARPED_PLANKS,
@@ -4625,20 +4612,9 @@ public class Blocks {
       BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).forceSolidOn().noCollision().strength(1.0F)
    );
    public static final Block CRIMSON_WALL_SIGN = register(
-      BlockIds.CRIMSON_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.CRIMSON, p),
-      wallVariant(CRIMSON_SIGN, true)
-         
-         .instrument(NoteBlockInstrument.BASS)
-         .forceSolidOn()
-         .noCollision()
-         .strength(1.0F)
+      BlockIds.CRIMSON_WALL_SIGN, p -> new WallSignBlock(WoodType.CRIMSON, p), wallVariant(CRIMSON_SIGN, true)
    );
-   public static final Block WARPED_WALL_SIGN = register(
-      BlockIds.WARPED_WALL_SIGN,
-      p -> new WallSignBlock(WoodType.WARPED, p),
-      wallVariant(WARPED_SIGN, true).instrument(NoteBlockInstrument.BASS).forceSolidOn().noCollision().strength(1.0F)
-   );
+   public static final Block WARPED_WALL_SIGN = register(BlockIds.WARPED_WALL_SIGN, p -> new WallSignBlock(WoodType.WARPED, p), wallVariant(WARPED_SIGN, true));
    public static final Block STRUCTURE_BLOCK = register(
       BlockItemIds.STRUCTURE_BLOCK,
       StructureBlock::new,
@@ -4666,7 +4642,12 @@ public class Blocks {
    public static final Block BEE_NEST = register(
       BlockItemIds.BEE_NEST,
       BeehiveBlock::new,
-      BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).ignitedByLava()
+      BlockBehaviour.Properties.of()
+         
+         .instrument(NoteBlockInstrument.BASS)
+         .strength(0.3F)
+         
+         .ignitedByLava()
    );
    public static final Block BEEHIVE = register(
       BlockItemIds.BEEHIVE,
@@ -4676,14 +4657,24 @@ public class Blocks {
    public static final Block HONEY_BLOCK = register(
       BlockItemIds.HONEY_BLOCK,
       HoneyBlock::new,
-      BlockBehaviour.Properties.of().speedFactor(0.4F).jumpFactor(0.5F).noOcclusion()
+      BlockBehaviour.Properties.of()
+         
+         .speedFactor(0.4F)
+         .jumpFactor(0.5F)
+         .noOcclusion()
+         
+         
    );
    public static final Block HONEYCOMB_BLOCK = register(
       BlockItemIds.HONEYCOMB_BLOCK, BlockBehaviour.Properties.of().strength(0.6F)
    );
    public static final Block NETHERITE_BLOCK = register(
       BlockItemIds.NETHERITE_BLOCK,
-      BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(50.0F, 1200.0F)
+      BlockBehaviour.Properties.of()
+         
+         .requiresCorrectToolForDrops()
+         .strength(50.0F, 1200.0F)
+         
    );
    public static final Block ANCIENT_DEBRIS = register(
       BlockItemIds.ANCIENT_DEBRIS,
@@ -4806,6 +4797,19 @@ public class Blocks {
       AmethystBlock::new,
       BlockBehaviour.Properties.of().strength(1.5F).requiresCorrectToolForDrops()
    );
+   public static final Block ICE_CRYSTAL = register(
+      BlockItemIds.ICE_CRYSTAL,
+      IceCrystalBlock::new,
+      BlockBehaviour.Properties.of()
+         
+         
+         .instrument(NoteBlockInstrument.CHIME)
+         .strength(1.5F, 1.5F)
+         .lightLevel(state -> 4)
+         
+         .isRedstoneConductor(Blocks::never)
+         .noOcclusion()
+   );
    public static final Block BUDDING_AMETHYST = register(
       BlockItemIds.BUDDING_AMETHYST,
       BuddingAmethystBlock::new,
@@ -4856,7 +4860,9 @@ public class Blocks {
    public static final Block TUFF_SLAB = registerSlab(BlockItemIds.TUFF_SLAB, TUFF);
    public static final Block TUFF_STAIRS = registerLegacyStair(BlockItemIds.TUFF_STAIRS, TUFF);
    public static final Block TUFF_WALL = registerWall(BlockItemIds.TUFF_WALL, TUFF);
-   public static final Block POLISHED_TUFF = register(BlockItemIds.POLISHED_TUFF, BlockBehaviour.Properties.ofLegacyCopy(TUFF));
+   public static final Block POLISHED_TUFF = register(
+      BlockItemIds.POLISHED_TUFF, BlockBehaviour.Properties.ofLegacyCopy(TUFF)
+   );
    public static final Block POLISHED_TUFF_SLAB = registerSlab(BlockItemIds.POLISHED_TUFF_SLAB, POLISHED_TUFF);
    public static final Block POLISHED_TUFF_STAIRS = registerLegacyStair(BlockItemIds.POLISHED_TUFF_STAIRS, POLISHED_TUFF);
    public static final Block POLISHED_TUFF_WALL = registerWall(BlockItemIds.POLISHED_TUFF_WALL, POLISHED_TUFF);
@@ -4876,7 +4882,9 @@ public class Blocks {
          .strength(1.5F, 6.0F)
    );
    public static final Block POTENT_SULFUR = register(
-      BlockItemIds.POTENT_SULFUR, PotentSulfurBlock::new, BlockBehaviour.Properties.ofFullCopy(SULFUR)
+      BlockItemIds.POTENT_SULFUR,
+      PotentSulfurBlock::new,
+      BlockBehaviour.Properties.ofFullCopy(SULFUR)
    );
    public static final Block SULFUR_SLAB = registerSlab(BlockItemIds.SULFUR_SLAB, SULFUR);
    public static final Block SULFUR_STAIRS = registerStair(BlockItemIds.SULFUR_STAIRS, SULFUR);
@@ -4920,6 +4928,18 @@ public class Blocks {
          .requiresCorrectToolForDrops()
          .strength(0.75F)
    );
+   public static final Block CALCITE_PILLAR = register(BlockItemIds.CALCITE_PILLAR, RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(CALCITE));
+   public static final Block CALCITE_SLAB = registerSlab(BlockItemIds.CALCITE_SLAB, CALCITE);
+   public static final Block CALCITE_STAIRS = registerStair(BlockItemIds.CALCITE_STAIRS, CALCITE);
+   public static final Block CALCITE_WALL = registerWall(BlockItemIds.CALCITE_WALL, CALCITE);
+   public static final Block POLISHED_CALCITE = register(BlockItemIds.POLISHED_CALCITE, BlockBehaviour.Properties.ofFullCopy(CALCITE));
+   public static final Block POLISHED_CALCITE_SLAB = registerSlab(BlockItemIds.POLISHED_CALCITE_SLAB, POLISHED_CALCITE);
+   public static final Block POLISHED_CALCITE_STAIRS = registerStair(BlockItemIds.POLISHED_CALCITE_STAIRS, POLISHED_CALCITE);
+   public static final Block POLISHED_CALCITE_WALL = registerWall(BlockItemIds.POLISHED_CALCITE_WALL, POLISHED_CALCITE);
+   public static final Block POLISHED_CALCITE_BRICKS = register(BlockItemIds.POLISHED_CALCITE_BRICKS, BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE));
+   public static final Block POLISHED_CALCITE_BRICK_SLAB = registerSlab(BlockItemIds.POLISHED_CALCITE_BRICK_SLAB, POLISHED_CALCITE_BRICKS);
+   public static final Block POLISHED_CALCITE_BRICK_STAIRS = registerStair(BlockItemIds.POLISHED_CALCITE_BRICK_STAIRS, POLISHED_CALCITE_BRICKS);
+   public static final Block POLISHED_CALCITE_BRICK_WALL = registerWall(BlockItemIds.POLISHED_CALCITE_BRICK_WALL, POLISHED_CALCITE_BRICKS);
    public static final Block TINTED_GLASS = register(
       BlockItemIds.TINTED_GLASS,
       TintedGlassBlock::new,
@@ -4943,7 +4963,7 @@ public class Blocks {
    );
    public static final Block SCULK_SENSOR = register(
       BlockItemIds.SCULK_SENSOR,
-      SculkSensorBlock::new,
+      p -> new SculkSensorBlock(ConstantInt.of(5), p),
       BlockBehaviour.Properties.of()
          
          .strength(1.5F)
@@ -4952,7 +4972,7 @@ public class Blocks {
          .emissiveRendering(state -> SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE)
    );
    public static final Block CALIBRATED_SCULK_SENSOR = register(
-      BlockItemIds.CALIBRATED_SCULK_SENSOR, CalibratedSculkSensorBlock::new, BlockBehaviour.Properties.ofLegacyCopy(SCULK_SENSOR)
+      BlockItemIds.CALIBRATED_SCULK_SENSOR, p -> new CalibratedSculkSensorBlock(ConstantInt.of(5), p), BlockBehaviour.Properties.ofLegacyCopy(SCULK_SENSOR)
    );
    public static final Block SCULK = register(
       BlockItemIds.SCULK, SculkBlock::new, BlockBehaviour.Properties.of().strength(0.2F)
@@ -4970,13 +4990,17 @@ public class Blocks {
    );
    public static final Block SCULK_CATALYST = register(
       BlockItemIds.SCULK_CATALYST,
-      SculkCatalystBlock::new,
+      p -> new SculkCatalystBlock(ConstantInt.of(5), p),
       BlockBehaviour.Properties.of().strength(3.0F, 3.0F).lightLevel(state -> 6)
    );
    public static final Block SCULK_SHRIEKER = register(
       BlockItemIds.SCULK_SHRIEKER,
-      SculkShriekerBlock::new,
+      p -> new SculkShriekerBlock(ConstantInt.of(5), p),
       BlockBehaviour.Properties.of().strength(3.0F, 3.0F)
+   );
+   public static final Block CHISELED_SOULSHALE = register(
+      BlockItemIds.CHISELED_SOULSHALE,
+      BlockBehaviour.Properties.of().strength(2.0F, 6.0F)
    );
    public static final WeatheringCopperCollection<Block> COPPER_BLOCK = WeatheringCopperCollection.registerBlocks(
       BlockItemIds.COPPER_BLOCK, Blocks::register, (var0, p) -> new Block(p), WeatheringCopperFullBlock::new, state -> {
@@ -5023,7 +5047,7 @@ public class Blocks {
       Blocks::register,
       (var0, p) -> new SlabBlock(p),
       WeatheringCopperSlabBlock::new,
-      state -> BlockBehaviour.Properties.ofFullCopy(CUT_COPPER.weathering().pick(state)).isViewBlocking(NEAR_PLANE_INTERSECTS_OUTLINE)
+      state -> BlockBehaviour.Properties.ofFullCopy(CUT_COPPER.weathering().pick(state)).isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS)
    );
    public static final WeatheringCopperCollection<Block> COPPER_DOOR = WeatheringCopperCollection.registerBlocks(
       BlockItemIds.COPPER_DOOR,
@@ -5128,6 +5152,22 @@ public class Blocks {
          .requiresCorrectToolForDrops()
          .strength(1.5F, 1.0F)
    );
+   public static final Block ICICLE = register(
+      BlockItemIds.ICICLE,
+      p -> new IcicleBlock(PACKED_ICE.defaultBlockState(), p),
+      BlockBehaviour.Properties.of()
+         
+         .forceSolidOn()
+         .instrument(NoteBlockInstrument.CHIME)
+         .noOcclusion()
+         
+         .randomTicks()
+         .strength(0.5F, 0.5F)
+         .dynamicShape()
+         
+         .isRedstoneConductor(Blocks::never)
+         .noOcclusion()
+   );
    public static final Block POINTED_DRIPSTONE = register(
       BlockItemIds.POINTED_DRIPSTONE,
       p -> new PointedDripstoneBlock(DRIPSTONE_BLOCK.defaultBlockState(), p),
@@ -5230,7 +5270,12 @@ public class Blocks {
    public static final Block LEAF_LITTER = register(
       BlockItemIds.LEAF_LITTER,
       LeafLitterBlock::new,
-      BlockBehaviour.Properties.of().replaceable().noCollision()
+      BlockBehaviour.Properties.of()
+         
+         .replaceable()
+         .noCollision()
+         
+         
    );
    public static final Block MOSS_BLOCK = register(
       BlockItemIds.MOSS_BLOCK,
@@ -5240,7 +5285,12 @@ public class Blocks {
    public static final Block BIG_DRIPLEAF = register(
       BlockItemIds.BIG_DRIPLEAF,
       BigDripleafBlock::new,
-      BlockBehaviour.Properties.of().forceSolidOff().strength(0.1F)
+      BlockBehaviour.Properties.of()
+         
+         .forceSolidOff()
+         .strength(0.1F)
+         
+         
    );
    public static final Block BIG_DRIPLEAF_STEM = register(
       BlockIds.BIG_DRIPLEAF_STEM,
@@ -5430,7 +5480,12 @@ public class Blocks {
    public static final Block PALE_MOSS_BLOCK = register(
       BlockItemIds.PALE_MOSS_BLOCK,
       p -> new BonemealableFeaturePlacerBlock(VegetationFeatures.PALE_MOSS_PATCH_BONEMEAL, p),
-      BlockBehaviour.Properties.of().ignitedByLava().strength(0.1F)
+      BlockBehaviour.Properties.of()
+         .ignitedByLava()
+         
+         .strength(0.1F)
+         
+         
    );
    public static final Block PALE_MOSS_CARPET = register(
       BlockItemIds.PALE_MOSS_CARPET,
@@ -5585,18 +5640,18 @@ public class Blocks {
    }
 
    private static Block registerSlab(final BlockItemId id, final Block base) {
-      return register(id, SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_OUTLINE));
+      return register(id, SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS));
    }
 
    private static Block registerSlab(final BlockItemId id, final Block base, final float destroyTime) {
-      return register(id, SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_OUTLINE).destroyTime(destroyTime));
+      return register(id, SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS).destroyTime(destroyTime));
    }
 
    private static Block registerSlab(final BlockItemId id, final Block base, final float destroyTime, final float explosionResistance) {
       return register(
          id,
          SlabBlock::new,
-         BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_OUTLINE).strength(destroyTime, explosionResistance)
+         BlockBehaviour.Properties.ofLegacyCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_BOUNDS).strength(destroyTime, explosionResistance)
       );
    }
 
@@ -5605,7 +5660,7 @@ public class Blocks {
    }
 
    private static BlockBehaviour.Properties wallVariant(final Block standingBlock, final boolean copyName) {
-      BlockBehaviour.Properties wallProperties = BlockBehaviour.Properties.of();
+      BlockBehaviour.Properties wallProperties = BlockBehaviour.Properties.ofFullCopy(standingBlock);
       if (copyName) {
          wallProperties = wallProperties;
       }

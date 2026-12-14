@@ -1,7 +1,6 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
@@ -1488,7 +1487,7 @@ public class NetherFortressPieces {
       private NetherFortressPieces.@Nullable PieceWeight previousPiece;
       private final List<NetherFortressPieces.PieceWeight> availableBridgePieces = new ArrayList<>();
       private final List<NetherFortressPieces.PieceWeight> availableCastlePieces = new ArrayList<>();
-      public final List<StructurePiece> pendingChildren = Lists.newArrayList();
+      public final List<StructurePiece> pendingChildren = new ArrayList<>();
 
       public StartPiece(final RandomSource random, final int west, final int north) {
          super(west, north, getRandomHorizontalDirection(random));

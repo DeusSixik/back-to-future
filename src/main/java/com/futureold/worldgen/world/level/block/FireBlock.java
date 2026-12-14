@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.FireBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.FireBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.fastutil.objects.Object2IntMap;
@@ -123,15 +123,11 @@ public class FireBlock extends BaseFireBlock {
    }
 
    private int getBurnOdds(final BlockState state) {
-      return state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED)
-         ? 0
-         : this.burnOdds.getInt(state.getBlock());
+      return state.getValueOrElse(BlockStateProperties.WATERLOGGED, false) ? 0 : this.burnOdds.getInt(state.getBlock());
    }
 
    private int getIgniteOdds(final BlockState state) {
-      return state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED)
-         ? 0
-         : this.igniteOdds.getInt(state.getBlock());
+      return state.getValueOrElse(BlockStateProperties.WATERLOGGED, false) ? 0 : this.igniteOdds.getInt(state.getBlock());
    }
 
    private BlockState getStateWithAge(final LevelReader level, final BlockPos pos, final int age) {

@@ -1,10 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.trunkplacers.UpwardsBranchingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.trunkplacers.UpwardsBranchingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.trunkplacers;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import com.futureold.worldgen.core.BlockPos;
@@ -69,7 +69,7 @@ public class UpwardsBranchingTrunkPlacer extends TrunkPlacer {
       final BlockPos origin,
       final TreeFeature tree
    ) {
-      List<FoliagePlacer.FoliageAttachment> attachments = Lists.newArrayList();
+      List<FoliagePlacer.FoliageAttachment> attachments = new ArrayList<>();
       BlockPos.MutableBlockPos logPos = new BlockPos.MutableBlockPos();
 
       for (int heightPos = 0; heightPos < treeHeight; heightPos++) {

@@ -1,13 +1,13 @@
-// Ported from Minecraft 26.3: net.minecraft.util.SequencedPriorityIterator (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.SequencedPriorityIterator (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util;
 
 import com.google.common.collect.AbstractIterator;
-import com.google.common.collect.Queues;
 import com.futureold.worldgen.fastutil.ints.Int2ObjectMap;
 import com.futureold.worldgen.fastutil.ints.Int2ObjectMaps;
 import com.futureold.worldgen.fastutil.ints.Int2ObjectOpenHashMap;
 import com.futureold.worldgen.fastutil.ints.Int2ObjectMap.Entry;
 import com.futureold.worldgen.fastutil.objects.ObjectIterator;
+import java.util.ArrayDeque;
 import java.util.Deque;
 import com.futureold.worldgen.annotations.Nullable;
 
@@ -21,7 +21,7 @@ public final class SequencedPriorityIterator<T> extends AbstractIterator<T> {
       if (priority == this.highestPrio && this.highestPrioQueue != null) {
          this.highestPrioQueue.addLast(data);
       } else {
-         Deque<T> queue = (Deque<T>)this.queuesByPriority.computeIfAbsent(priority, order -> Queues.newArrayDeque());
+         Deque<T> queue = (Deque<T>)this.queuesByPriority.computeIfAbsent(priority, order -> new ArrayDeque());
          queue.addLast(data);
          if (priority >= this.highestPrio) {
             this.highestPrioQueue = queue;

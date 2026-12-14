@@ -110,6 +110,7 @@ public class FutureOld {
         GameRegistry.registerTileEntity(com.futureold.block.BlockBell.Tile.class, MOD_ID + ":bell");
         GameRegistry.registerTileEntity(com.futureold.block.BlockLectern.Tile.class, MOD_ID + ":lectern");
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBrittleIce.Steps());
         com.futureold.network.SignNet.register();
         com.futureold.advancement.AdvancementEvents.register();
         EntityFallingSpike.register(this);
@@ -212,6 +213,9 @@ public class FutureOld {
         com.futureold.entity.EntityParrot.register(this);
         com.futureold.entity.EntityPanda.register(this);
         com.futureold.entity.EntitySulfurCube.register(this);
+        com.futureold.entity.EntityIceBall.register(this);
+        com.futureold.entity.EntityFrostbite.register(this);
+        MinecraftForge.EVENT_BUS.register(new com.futureold.entity.Freezing.Events());
         GameRegistry.registerTileEntity(com.futureold.block.TrialSpawner.class, MOD_ID + ":trial_spawner");
         GameRegistry.registerTileEntity(com.futureold.block.Vault.class, MOD_ID + ":vault");
         com.futureold.entity.EntityOminousItemSpawner.register(this);
@@ -402,6 +406,7 @@ public class FutureOld {
         com.futureold.block.Copper.registerDispenser();
         com.futureold.item.ItemWindCharge
             .registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":wind_charge"));
+        com.futureold.item.ItemIceBall.registerDispensing((Item) Item.itemRegistry.getObject(MOD_ID + ":ice_ball"));
         // fishing's treasure (gameplay/fishing/treasure: the nautilus shell among its equal entries)
         net.minecraftforge.common.FishingHooks.addTreasure(
             new net.minecraft.util.WeightedRandomFishable(ModItems.stack("nautilus_shell", 1), 1));

@@ -46,6 +46,9 @@ import cpw.mods.fml.relauncher.SideOnly;
  * of looking (InfestedMobEffect).</li>
  * <li>luck (beneficial, 5882118) and bad luck (harmful, 12624973): the luck attribute 1 up or down a level, which only
  * fishing's loot asks ({@link #luck}); the potion of luck has no brewing (as in 26.3).</li>
+ * <li>freezing (harmful, 10415854; 26.4's FreezingMobEffect): each tick the mob freezes a tick more, as in powder
+ * snow, and frozen it takes 1.5 a hurt (entity/Freezing, block/BlockPowderSnow); its particle is 26.4's freezing
+ * (client/FreezingParticle), not a swirl: a mob's is sent to the clients that see it.</li>
  * </ul>
  * 26.3 runs onMobRemoved when the killed mob is removed: in 1.7.10 that is the end of its dying (onDeathUpdate's
  * setDead, MixinEntityLivingBase). 26.3's particles of each effect (INFESTED, ITEM_SLIME, ITEM_COBWEB, SMALL_GUST) are
@@ -60,6 +63,7 @@ public final class PotionEffects26 extends Potion {
     public static Potion INFESTED;
     public static Potion LUCK;
     public static Potion UNLUCK;
+    public static Potion FREEZING;
 
     /** OozingMobEffect: maxEntityCramming's default. */
     private static final int MAX_ENTITY_CRAMMING = 24;
@@ -95,6 +99,7 @@ public final class PotionEffects26 extends Potion {
         // after the others: ids are saved with the effects
         LUCK = make(false, 5882118, "luck");
         UNLUCK = make(true, 12624973, "unluck");
+        FREEZING = make(true, 10415854, "freezing");
     }
 
     /** One of these by 26.3's name (or the mod's other effects'), or null. */
@@ -114,6 +119,8 @@ public final class PotionEffects26 extends Potion {
                 return LUCK;
             case "unluck":
                 return UNLUCK;
+            case "freezing":
+                return FREEZING;
             case "levitation":
                 return Levitation.LEVITATION;
             case "hero_of_the_village":
@@ -164,9 +171,12 @@ public final class PotionEffects26 extends Potion {
         return e.motionY <= 0.0D && slowFalling(e) ? Math.min(gravity, 0.01D) : gravity;
     }
 
-    /** Whether an effect is one a mob's clients move it by (levitation's, slow falling's). */
+    /**
+     * Whether an effect is one a mob's clients must know (sent by Levitation.sync): one they move it by (levitation's,
+     * slow falling's), or freezing, by which they freeze it and show its particles (entity/Freezing).
+     */
     public static boolean moves(int id) {
-        return SLOW_FALLING != null && id == SLOW_FALLING.id;
+        return SLOW_FALLING != null && id == SLOW_FALLING.id || FREEZING != null && id == FREEZING.id;
     }
 
     // ------------------------------------------------------------------ killed

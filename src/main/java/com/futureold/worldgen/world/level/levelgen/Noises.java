@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.Noises (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.Noises (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.core.Holder;
@@ -60,6 +60,7 @@ public class Noises {
    public static final ResourceKey<NormalNoise> ICEBERG_PILLAR = createKey("iceberg_pillar");
    public static final ResourceKey<NormalNoise> ICEBERG_PILLAR_ROOF = createKey("iceberg_pillar_roof");
    public static final ResourceKey<NormalNoise> ICEBERG_SURFACE = createKey("iceberg_surface");
+   public static final ResourceKey<NormalNoise> ICE_CAVE_GRADIENT = createKey("ice_cave_gradient");
    public static final ResourceKey<NormalNoise> SULFUR_CAVE_GRADIENT = createKey("sulfur_cave_gradient");
    public static final ResourceKey<NormalNoise> SWAMP = createKey("surface_swamp");
    public static final ResourceKey<NormalNoise> CALCITE = createKey("calcite");

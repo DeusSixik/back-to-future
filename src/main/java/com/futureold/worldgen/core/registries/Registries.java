@@ -10,7 +10,7 @@ import com.futureold.worldgen.world.level.levelgen.feature.treedecorators.TreeDe
 import com.futureold.worldgen.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature;
 import com.futureold.worldgen.world.level.levelgen.placement.PlacementModifier;
-import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.RuleTestType;
+import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import com.futureold.worldgen.core.Registry;
 import com.futureold.worldgen.resources.Identifier;
@@ -51,7 +51,7 @@ public final class Registries {
         "worldgen/placement_modifier_type"
     );
     public static final ResourceKey<Registry<RootPlacerType<?>>> ROOT_PLACER_TYPE = createRegistryKey("worldgen/root_placer_type");
-    public static final ResourceKey<Registry<RuleTestType<?>>> RULE_TEST = createRegistryKey("rule_test");
+    public static final ResourceKey<Registry<MapCodec<? extends RuleTest>>> RULE_TEST_TYPE = createRegistryKey("rule_test_type");
     public static final ResourceKey<Registry<TreeDecoratorType<?>>> TREE_DECORATOR_TYPE = createRegistryKey("worldgen/tree_decorator_type");
     public static final ResourceKey<Registry<TrunkPlacerType<?>>> TRUNK_PLACER_TYPE = createRegistryKey("worldgen/trunk_placer_type");
     public static final ResourceKey<Registry<BlockStateProvider>> BLOCK_STATE_PROVIDER = createRegistryKey("worldgen/block_state_provider");

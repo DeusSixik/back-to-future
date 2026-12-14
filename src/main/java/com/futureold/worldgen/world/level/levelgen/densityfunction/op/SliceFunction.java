@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.op.SliceFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.op;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -82,19 +82,11 @@ public record SliceFunction(Direction.Axis axis, int coordinate, DensityFunction
             DensityVolume inputVolume = new DensityVolume(
                1, volume.sizeY(), volume.sizeZ(), this.x, volume.minBlockY(), volume.minBlockZ(), volume.stepBlockX(), volume.stepBlockY(), volume.stepBlockZ()
             );
+            int sliceSize = inputVolume.size();
+            this.input.sampleVolume(context, outputBuffer.slice(sliceSize), inputVolume);
 
-            try (ScopedDensityBuffer inputBuffer = context.acquireBuffer(inputVolume)) {
-               this.input.sampleVolume(context, inputBuffer, inputVolume);
-               int index = 0;
-
-               for (int z = 0; z < volume.sizeZ(); z++) {
-                  for (int x = 0; x < volume.sizeX(); x++) {
-                     for (int y = 0; y < volume.sizeY(); y++) {
-                        outputBuffer.set(index, inputBuffer.get(inputVolume.indexUnchecked(0, y, z)));
-                        index++;
-                     }
-                  }
-               }
+            for (int i = sliceSize; i < volume.size(); i += sliceSize) {
+               outputBuffer.copyFrom(outputBuffer, 0, i, sliceSize);
             }
          }
       }
@@ -114,21 +106,10 @@ public record SliceFunction(Direction.Axis axis, int coordinate, DensityFunction
             DensityVolume inputVolume = new DensityVolume(
                1, volume.sizeY(), 1, this.x, volume.minBlockY(), this.z, volume.stepBlockX(), volume.stepBlockY(), volume.stepBlockZ()
             );
+            this.input.sampleVolume(context, outputBuffer.slice(volume.sizeY()), inputVolume);
 
-            try (ScopedDensityBuffer inputBuffer = context.acquireBuffer(inputVolume)) {
-               this.input.sampleVolume(context, inputBuffer, inputVolume);
-
-               for (int y = 0; y < volume.sizeY(); y++) {
-                  float input = inputBuffer.get(inputVolume.indexUnchecked(0, y, 0));
-                  int index = volume.indexUnchecked(0, y, 0);
-
-                  for (int z = 0; z < volume.sizeZ(); z++) {
-                     for (int x = 0; x < volume.sizeX(); x++) {
-                        outputBuffer.set(index, input);
-                        index += volume.sizeY();
-                     }
-                  }
-               }
+            for (int i = volume.sizeY(); i < volume.size(); i += volume.sizeY()) {
+               outputBuffer.copyFrom(outputBuffer, 0, i, volume.sizeY());
             }
          }
       }
@@ -152,11 +133,9 @@ public record SliceFunction(Direction.Axis axis, int coordinate, DensityFunction
             try (ScopedDensityBuffer inputBuffer = context.acquireBuffer(inputVolume)) {
                this.input.sampleVolume(context, inputBuffer, inputVolume);
 
-               for (int z = 0; z < volume.sizeZ(); z++) {
-                  for (int x = 0; x < volume.sizeX(); x++) {
-                     float input = inputBuffer.get(inputVolume.indexUnchecked(x, 0, z));
-                     outputBuffer.setRange(volume.indexUnchecked(x, 0, z), volume.sizeY(), input);
-                  }
+               for (int i = 0; i < inputVolume.size(); i++) {
+                  float input = inputBuffer.get(i);
+                  outputBuffer.setRange(i * volume.sizeY(), volume.sizeY(), input);
                }
             }
          }
@@ -180,14 +159,14 @@ public record SliceFunction(Direction.Axis axis, int coordinate, DensityFunction
 
             try (ScopedDensityBuffer inputBuffer = context.acquireBuffer(inputVolume)) {
                this.input.sampleVolume(context, inputBuffer, inputVolume);
-               int index = 0;
+               int outputIndex = 0;
 
-               for (int z = 0; z < volume.sizeZ(); z++) {
-                  for (int x = 0; x < volume.sizeX(); x++) {
-                     for (int y = 0; y < volume.sizeY(); y++) {
-                        outputBuffer.set(index, inputBuffer.get(inputVolume.indexUnchecked(x, y, 0)));
-                        index++;
-                     }
+               for (int x = 0; x < volume.sizeX(); x++) {
+                  int inputIndex = x * volume.sizeY();
+
+                  for (int z = 0; z < volume.sizeZ(); z++) {
+                     outputBuffer.copyFrom(inputBuffer, inputIndex, outputIndex, volume.sizeY());
+                     outputIndex += volume.sizeY();
                   }
                }
             }

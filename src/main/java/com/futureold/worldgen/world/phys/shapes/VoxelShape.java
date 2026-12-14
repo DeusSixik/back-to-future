@@ -1,17 +1,17 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.VoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.VoxelShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
-import com.google.common.collect.Lists;
 import com.google.common.math.DoubleMath;
 import com.futureold.worldgen.fastutil.doubles.DoubleList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import com.futureold.worldgen.core.AxisCycle;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.Vec3i;
+import com.futureold.worldgen.util.DevUtil;
 import com.futureold.worldgen.util.Mth;
-import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.phys.AABB;
 import com.futureold.worldgen.world.phys.Vec3;
 import com.futureold.worldgen.commons.MutableObject;
@@ -37,7 +37,7 @@ public abstract class VoxelShape {
 
    public AABB bounds() {
       if (this.isEmpty()) {
-         throw (UnsupportedOperationException)Util.pauseInIde(new UnsupportedOperationException("No bounds for empty shape."));
+         throw (UnsupportedOperationException)DevUtil.pauseInIde(new UnsupportedOperationException("No bounds for empty shape."));
       } else {
          return new AABB(
             this.min(Direction.Axis.X),
@@ -127,7 +127,7 @@ public abstract class VoxelShape {
    }
 
    public List<AABB> toAabbs() {
-      List<AABB> list = Lists.newArrayList();
+      List<AABB> list = new ArrayList<>();
       this.forAllBoxes((x1, y1, z1, x2, y2, z2) -> list.add(new AABB(x1, y1, z1, x2, y2, z2)));
       return list;
    }
@@ -161,9 +161,9 @@ public abstract class VoxelShape {
 
       MutableObject<Vec3> closest = new MutableObject();
       this.forAllBoxes((x1, y1, z1, x2, y2, z2) -> {
-         double x = Mth.clamp(point.x(), x1, x2);
-         double y = Mth.clamp(point.y(), y1, y2);
-         double z = Mth.clamp(point.z(), z1, z2);
+         double x = Math.clamp(point.x(), x1, x2);
+         double y = Math.clamp(point.y(), y1, y2);
+         double z = Math.clamp(point.z(), z1, z2);
          Vec3 currentClosest = (Vec3)closest.get();
          if (currentClosest == null || point.distanceToSqr(x, y, z) < point.distanceToSqr(currentClosest)) {
             closest.setValue(new Vec3(x, y, z));

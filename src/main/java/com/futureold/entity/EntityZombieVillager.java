@@ -163,6 +163,11 @@ public class EntityZombieVillager extends EntityModZombie {
     }
 
     @Override
+    protected boolean convertsWhenFreezing() {
+        return false;
+    }
+
+    @Override
     protected EntityLiving createDrowned() {
         return null;
     }

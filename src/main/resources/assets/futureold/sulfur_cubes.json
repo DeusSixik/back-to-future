@@ -113,6 +113,79 @@
    }
   },
   {
+   "id": "cold",
+   "items": [
+    "futureold:cube_4:0"
+   ],
+   "buoyant": false,
+   "modifiers": [
+    {
+     "attribute": "knockback_resistance",
+     "amount": 0.5,
+     "operation": 0,
+     "id": "cold_add_knockback_resistance"
+    },
+    {
+     "attribute": "explosion_knockback_resistance",
+     "amount": 0.5,
+     "operation": 0,
+     "id": "cold_add_explosion_knockback_resistance"
+    },
+    {
+     "attribute": "bounciness",
+     "amount": 0.10000000149011612,
+     "operation": 0,
+     "id": "cold_add_bounciness"
+    },
+    {
+     "attribute": "friction_modifier",
+     "amount": -0.9499999992549419,
+     "operation": 2,
+     "id": "cold_mul_friction_modifier"
+    },
+    {
+     "attribute": "air_drag_modifier",
+     "amount": -0.9900000002235174,
+     "operation": 2,
+     "id": "cold_mul_air_drag_modifier"
+    }
+   ],
+   "knockback": {
+    "horizontal": 0.6625,
+    "vertical": 0.09
+   },
+   "sounds": {
+    "hit": "entity.sulfur_cube.fast_sliding.hit",
+    "push": "entity.sulfur_cube.fast_sliding.push",
+    "push_cooldown": 1.0,
+    "push_threshold": 0.05
+   },
+   "location_effects": [
+    {
+     "type": "replace_disk",
+     "block": "futureold:frosted_ice:0",
+     "radius": 3.0,
+     "height": 1.0,
+     "offset": [
+      0,
+      -1,
+      0
+     ],
+     "predicate": [
+      "air_above",
+      "water",
+      "water_source",
+      "unobstructed"
+     ],
+     "game_event": "block_place",
+     "requirements": [
+      "on_ground",
+      "not_riding"
+     ]
+    }
+   ]
+  },
+  {
    "id": "explosive",
    "items": [
     "minecraft:tnt:0"
@@ -243,7 +316,9 @@
   {
    "id": "fast_sliding",
    "items": [
-    "futureold:cube_4:0",
+    "futureold:cube_51:0",
+    "futureold:cube_51:1",
+    "futureold:cube_53:0",
     "minecraft:packed_ice:0",
     "minecraft:snow:0"
    ],
@@ -609,7 +684,10 @@
     "futureold:cube_38:0",
     "futureold:cube_43:0",
     "futureold:cube_45:0",
+    "futureold:cube_52:0",
     "futureold:cube_6:0",
+    "futureold:cube_6:1",
+    "futureold:cube_6:2",
     "futureold:cube_8:0",
     "futureold:cube_8:1",
     "futureold:cube_8:2",
@@ -632,6 +710,7 @@
     "futureold:glazed_3:3",
     "futureold:observer:0",
     "futureold:pillar_13:0",
+    "futureold:pillar_19:0",
     "futureold:pillar_2:0",
     "futureold:pillar_2:1",
     "futureold:pillar_7:0",
@@ -1056,12 +1135,18 @@
   "futureold:cube_48:7",
   "futureold:cube_49:0",
   "futureold:cube_4:0",
+  "futureold:cube_51:0",
+  "futureold:cube_51:1",
+  "futureold:cube_52:0",
+  "futureold:cube_53:0",
   "futureold:cube_5:0",
   "futureold:cube_5:1",
   "futureold:cube_5:2",
   "futureold:cube_5:3",
   "futureold:cube_5:4",
   "futureold:cube_6:0",
+  "futureold:cube_6:1",
+  "futureold:cube_6:2",
   "futureold:cube_7:0",
   "futureold:cube_8:0",
   "futureold:cube_8:1",
@@ -1147,6 +1232,7 @@
   "futureold:pillar_17:3",
   "futureold:pillar_18:0",
   "futureold:pillar_18:1",
+  "futureold:pillar_19:0",
   "futureold:pillar_1:0",
   "futureold:pillar_1:1",
   "futureold:pillar_2:0",

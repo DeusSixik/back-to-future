@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.util.valueproviders.FloatProviders (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.valueproviders.FloatProviders (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util.valueproviders;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.WritableRegistry;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 
 public class FloatProviders {
@@ -39,10 +40,10 @@ public class FloatProviders {
       );
    }
 
-   public static MapCodec<? extends FloatProvider> bootstrap(final Registry<MapCodec<? extends FloatProvider>> registry) {
+   public static void bootstrap(final WritableRegistry<MapCodec<? extends FloatProvider>> registry) {
       Registry.register(registry, "constant", ConstantFloat.MAP_CODEC);
       Registry.register(registry, "uniform", UniformFloat.MAP_CODEC);
       Registry.register(registry, "clamped_normal", ClampedNormalFloat.MAP_CODEC);
-      return Registry.register(registry, "trapezoid", TrapezoidFloat.MAP_CODEC);
+      Registry.register(registry, "trapezoid", TrapezoidFloat.MAP_CODEC);
    }
 }

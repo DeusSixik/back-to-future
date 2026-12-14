@@ -14,9 +14,7 @@ import com.futureold.worldgen.core.HolderSet;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.QuartPos;
-import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.registries.Registries;
-import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.world.level.chunk.CarvingMask;
 import com.futureold.worldgen.world.level.levelgen.LegacyRandomSource;
 import com.futureold.worldgen.world.level.levelgen.RandomSupport;
@@ -25,7 +23,6 @@ import com.futureold.worldgen.world.level.levelgen.carver.WorldCarver;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.biome.BiomeManager;
-import com.futureold.worldgen.world.level.biome.BiomeResolver;
 import com.futureold.worldgen.world.level.biome.BiomeSource;
 import com.futureold.worldgen.world.level.biome.Climate;
 import com.futureold.worldgen.world.level.block.Blocks;
@@ -41,20 +38,22 @@ import com.futureold.worldgen.world.level.levelgen.NoiseGeneratorSettings;
 import com.futureold.worldgen.world.level.levelgen.NoiseSettings;
 import com.futureold.worldgen.world.level.levelgen.NoiseSpawnFinder;
 import com.futureold.worldgen.world.level.levelgen.RandomState;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
-import com.futureold.worldgen.world.level.levelgen.blending.Blender;
+import com.futureold.worldgen.world.level.levelgen.Beardifier;
+import com.futureold.worldgen.world.level.levelgen.ChunkTerrainBuilder;
+import com.futureold.worldgen.world.level.levelgen.NoiseColumn;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
+import com.futureold.worldgen.world.level.biome.NoiseBiomeResolver;
+import com.futureold.worldgen.world.level.LevelHeightAccessor;
+import com.futureold.worldgen.util.context.ContextMap;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityBufferPool;
-import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySampler;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityVolume;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.SamplerContext;
-import com.futureold.worldgen.world.level.levelgen.densityfunction.ScopedDensityBuffer;
-import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 import com.google.gson.JsonElement;
 
 /**
- * The overworld of 26.3 for a seed, as its chunk statuses BIOMES, NOISE, SURFACE and CARVERS: {@code ChunkGenerator.doCreateBiomes},
- * {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code doFill}, {@code buildSurface}, {@code generateCarvers} and {@code applyCarvingMask}, copied as
- * they are over the ported classes, until the ChunkGenerator stage ports those classes whole. A pure function of the
+ * The overworld of 26.3 for a seed, as its chunk statuses BIOMES and NOISE (26.4: noise, surface and carvers in one pass):
+ * {@code ChunkGenerator.doCreateBiomes}, {@code NoiseBasedChunkGenerator}'s {@code createFluidPicker}, {@code buildTerrain},
+ * {@code generateCarvingMask} and {@code getBaseColumn}, copied as they are over the ported classes, until the ChunkGenerator stage ports those classes whole. A pure function of the
  * seed and the chunk, safe in any thread. A dimension of 26.3's world preset "normal" ({@link Dimension}: the
  * overworld, the Nether, the End): its generator's settings and biome source, its dimension type's height (the
  * chunk's; the noise's is the settings'); a biome of a neighbouring chunk (26.3's region keeps its chunks' biomes) is
@@ -90,7 +89,7 @@ public final class Terrain26 implements ChunkGenerator {
     private final RandomState randomState;
     private final BiomeSource biomeSource;
     private final Aquifer.FluidPicker globalFluidPicker;
-    private final BiomeResolver uncachedBiomeResolver;
+    private final NoiseBiomeResolver uncachedBiomeResolver;
     private final Set<Holder<Biome>> possibleBiomes;
     private final Structures26 structures;
     /**
@@ -115,7 +114,8 @@ public final class Terrain26 implements ChunkGenerator {
         this.settings = WorldgenRegistries.registry(Registries.NOISE_SETTINGS).getValueOrThrow(
             com.futureold.worldgen.resources.ResourceKey.create(Registries.NOISE_SETTINGS,
                 com.futureold.worldgen.resources.Identifier.parse(generator.get("settings").getAsString())));
-        this.randomState = RandomState.create(WorldgenRegistries.registry(Registries.NOISE), seed, settings);
+        this.randomState = RandomState.createForGenerator(WorldgenRegistries.registry(Registries.NOISE), seed, this,
+            LevelHeightAccessor.create(levelMinY, levelHeight));
         this.biomeSource = BiomeSource.CODEC.decodeJson(generator.get("biome_source"))
             .getOrThrow(m -> new IllegalStateException("Bad biome source: " + m));
         this.globalFluidPicker = createFluidPicker(settings);
@@ -204,7 +204,7 @@ public final class Terrain26 implements ChunkGenerator {
 
     /** The biome at a block, as 26.3's level gives it (the noise biome, zoomed by BiomeManager). */
     public Holder<Biome> biomeAt(int x, int y, int z) {
-        return new BiomeManager(this::noiseBiome, BiomeManager.obfuscateSeed(seed)).getBiome(new BlockPos(x, y, z));
+        return new BiomeManager(this::noiseBiome, BiomeManager.obfuscateSeed(seed)).getBiome(x, y, z);
     }
 
     /** WorldGenRegion's noise biome outside the chunk: the uncached resolver, at the height a chunk keeps. */
@@ -214,65 +214,91 @@ public final class Terrain26 implements ChunkGenerator {
         return uncachedBiomeResolver.getNoiseBiome(quartX, Math.max(quartMinY, Math.min(quartMaxY, quartY)), quartZ);
     }
 
-    /** The chunk as 26.3 has it after SURFACE (then CARVERS). */
+    /**
+     * The chunk as 26.4 has it after NOISE (NoiseBasedChunkGenerator.buildTerrain: noise, surface and carvers in one
+     * pass), then its heightmaps (ChunkStatusTasks.generateNoise: FINAL_HEIGHTMAPS primed, the surfaces copied to the
+     * _WG ones).
+     */
     public ChunkAccess buildTerrain(int chunkX, int chunkZ) {
-        NoiseSettings noise = settings.noiseSettings();
         ChunkAccess chunk = new ChunkAccess(new ChunkPos(chunkX, chunkZ), levelMinY, levelHeight);
         chunk.setBiomes(biomesOf(chunkX, chunkZ));
-        ChunkPos pos = chunk.getPos();
-        DensityVolume volume = new DensityVolume(16, noise.height(), 16, pos.getMinBlockX(), noise.minY(), pos.getMinBlockZ());
-        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, structures.beardifier(pos), settings, globalFluidPicker, Blender.empty(), volume)) {
-            doFill(noiseChunk, chunk);
-            MaterialRule materialRule = settings.materialRule().value();
-            buildSurface(chunk, noiseChunk, materialRule);
-            generateCarvers(chunk, noiseChunk, materialRule);
+        // ChunkGenerator.createBiomes: the chunk's per-block biomes, the zoom of its noise biomes and its region's
+        chunk.setBiomeZoom(new BiomeManager(regionBiomes(chunk), BiomeManager.obfuscateSeed(seed)));
+        NoiseSettings noiseSettings = settings.noiseSettings().clampToHeightAccessor(chunk.getHeightAccessorForGeneration());
+        if (noiseSettings.height() > 0 && !SharedConstants.debugVoidTerrain(chunk.getPos())) {
+            ChunkPos pos = chunk.getPos();
+            DensityVolume volume = new DensityVolume(16, noiseSettings.height(), 16, pos.getMinBlockX(), noiseSettings.minY(), pos.getMinBlockZ());
+            ContextMap chunkSamplerFields = ContextMap.builder().set(Beardifier.CONTEXT_KEY, structures.beardifier(pos)).build();
+            try (NoiseChunk noiseChunk = createNoiseChunk(volume, chunkSamplerFields)) {
+                CarvingMask carvingMask = this.generateCarvingMask(chunk, chunk.getHeightAccessorForGeneration(), randomState.verticalAnchors());
+                // every biome of the source as the possible ones (26.4: those of the 3x3 chunks; a larger set only
+                // keeps more rules in play, it does not change what they place)
+                ChunkTerrainBuilder terrainBuilder = new ChunkTerrainBuilder(
+                    randomState, noiseChunk.cachingSamplers(), noiseChunk.volumeWithBlocks(), settings.materialRule().value(), chunk, possibleBiomes
+                );
+                terrainBuilder.fillChunk(chunk, noiseChunk, carvingMask);
+            }
         }
         chunk.terrainDone();
+        Heightmap.primeHeightmaps(chunk, FINAL_HEIGHTMAPS);
+        Heightmap.copyHeightmap(chunk, Heightmap.Types.WORLD_SURFACE, Heightmap.Types.WORLD_SURFACE_WG);
+        Heightmap.copyHeightmap(chunk, Heightmap.Types.OCEAN_FLOOR, Heightmap.Types.OCEAN_FLOOR_WG);
         return chunk;
     }
 
-    // NoiseBasedChunkGenerator.generateCarvers (the carver biome of a source chunk kept like ChunkAccess.carverBiome)
-    private void generateCarvers(final ChunkAccess chunk, final NoiseChunk noiseChunk, final MaterialRule materialRule) {
-        if (!SharedConstants.DEBUG_DISABLE_CARVERS && !SharedConstants.debugVoidTerrain(chunk.getPos())) {
-            BiomeResolver biomeResolver = this.uncachedBiomeResolver;
-            WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(RandomSupport.generateUniqueSeed()));
-            int range = 8;
-            ChunkPos pos = chunk.getPos();
-            WorldGenerationContext context = new WorldGenerationContext(this, chunk.getHeightAccessorForGeneration());
-            int protectedBlocksOnTop = chunk.isUpgrading() ? 0 : 7;
-            int maxY = context.getMinGenY() + context.getGenDepth() - 1 - protectedBlocksOnTop;
-            CarvingMask mask = new CarvingMask(context.getMinGenY() + 1, maxY);
+    // ChunkStatus.FINAL_HEIGHTMAPS
+    private static final java.util.EnumSet<Heightmap.Types> FINAL_HEIGHTMAPS = java.util.EnumSet.of(
+        Heightmap.Types.OCEAN_FLOOR, Heightmap.Types.WORLD_SURFACE, Heightmap.Types.MOTION_BLOCKING, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES
+    );
 
-            for (int dx = -8; dx <= 8; dx++) {
-                for (int dz = -8; dz <= 8; dz++) {
-                    ChunkPos sourcePos = new ChunkPos(pos.x() + dx, pos.z() + dz);
-                    Iterable<Holder<WorldCarver>> carvers = carverBiome(biomeResolver, sourcePos).getGenerationSettings().getCarvers();
-                    int index = 0;
+    // NoiseBasedChunkGenerator.createNoiseChunk
+    private NoiseChunk createNoiseChunk(final DensityVolume chunkVolume, final ContextMap chunkSamplerFields) {
+        return new NoiseChunk(randomState, chunkVolume, chunkSamplerFields, settings.noiseRouter().finalDensity(), settings.aquifers().orElse(null),
+            this.globalFluidPicker);
+    }
 
-                    for (Holder<WorldCarver> carverHolder : carvers) {
-                        WorldCarver carver = carverHolder.value();
-                        random.setLargeFeatureSeed(randomState.seed() + index, sourcePos.x(), sourcePos.z());
-                        if (carver.isStartChunk(random)) {
-                            carver.carve(context, random, chunk.getPos(), sourcePos, mask);
-                        }
+    // NoiseBasedChunkGenerator.generateCarvingMask (the carver biome of a source chunk kept like ChunkAccess.carverBiome;
+    // no blender)
+    private CarvingMask generateCarvingMask(final ChunkAccess chunk, final LevelHeightAccessor heightAccessor,
+        final VerticalAnchor.Context verticalAnchorContext) {
+        if (SharedConstants.DEBUG_DISABLE_CARVERS) {
+            return null;
+        }
 
-                        index++;
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(RandomSupport.generateUniqueSeed()));
+        int range = 8;
+        ChunkPos pos = chunk.getPos();
+        int protectedBlocksOnTop = chunk.isUpgrading() ? 0 : 7;
+        int minY = Math.max(verticalAnchorContext.minY(), heightAccessor.getMinY()) + 1;
+        int maxY = Math.min(verticalAnchorContext.maxY(), heightAccessor.getMaxY()) - protectedBlocksOnTop;
+        CarvingMask mask = new CarvingMask(minY, maxY);
+
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                ChunkPos sourcePos = new ChunkPos(pos.x() + dx, pos.z() + dz);
+                Iterable<Holder<WorldCarver>> carvers = carverBiome(this.uncachedBiomeResolver, sourcePos).getGenerationSettings().getCarvers();
+                int index = 0;
+
+                for (Holder<WorldCarver> carverHolder : carvers) {
+                    WorldCarver carver = carverHolder.value();
+                    random.setLargeFeatureSeed(randomState.seed() + index, sourcePos.x(), sourcePos.z());
+                    if (carver.isStartChunk(random)) {
+                        carver.carve(verticalAnchorContext, random, chunk.getPos(), sourcePos, mask);
                     }
+
+                    index++;
                 }
             }
-
-            if (!mask.isEmpty()) {
-                BiomeManager correctBiomeManager = new BiomeManager(biomeResolver, BiomeManager.obfuscateSeed(seed));
-                this.applyCarvingMask(chunk, mask, randomState, materialRule, context, noiseChunk, correctBiomeManager::getBiome, null);
-            }
         }
+
+        return mask.isEmpty() ? null : mask;
     }
 
     /** Carver biomes of source chunks, as each chunk keeps its own (ChunkAccess.carverBiome): a pure function. */
     private final java.util.concurrent.ConcurrentHashMap<Long, Biome> carverBiomes = new java.util.concurrent.ConcurrentHashMap<>();
 
     // NoiseBasedChunkGenerator.getBiomeGenerationSettingsForCarver
-    private Biome carverBiome(final BiomeResolver biomeResolver, final ChunkPos sourcePos) {
+    private Biome carverBiome(final NoiseBiomeResolver biomeResolver, final ChunkPos sourcePos) {
         long key = (long) sourcePos.x() << 32 | sourcePos.z() & 0xFFFFFFFFL;
         Biome b = carverBiomes.get(key);
         if (b == null) {
@@ -285,73 +311,6 @@ public final class Terrain26 implements ChunkGenerator {
             carverBiomes.put(key, b);
         }
         return b;
-    }
-
-    // NoiseBasedChunkGenerator.applyCarvingMask
-    private void applyCarvingMask(
-        final ChunkAccess chunk,
-        final CarvingMask mask,
-        final RandomState randomState,
-        final MaterialRule materialRule,
-        final WorldGenerationContext context,
-        final NoiseChunk noiseChunk,
-        final java.util.function.Function<BlockPos, Holder<Biome>> biomeGetter,
-        final CarvingMask.Filter filter
-    ) {
-        ChunkPos chunkPos = chunk.getPos();
-        BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
-        BlockPos.MutableBlockPos helperPos = new BlockPos.MutableBlockPos();
-        Aquifer aquifer = noiseChunk.aquifer();
-        mask.visit(
-            (x, z, bottomY, topY) -> {
-                boolean hasGrass = false;
-                int worldX = chunkPos.getBlockX(x);
-                int worldZ = chunkPos.getBlockZ(z);
-
-                for (int worldY = topY; worldY >= bottomY; worldY--) {
-                    if (filter == null || filter.test(x, worldY, z)) {
-                        blockPos.set(worldX, worldY, worldZ);
-                        BlockState blockState = chunk.getBlockState(blockPos);
-                        if (!blockState.is(BlockTags.UNCARVABLE)) {
-                            if (blockState.is(Blocks.GRASS_BLOCK) || blockState.is(Blocks.MYCELIUM)) {
-                                hasGrass = true;
-                            }
-
-                            BlockState state = aquifer.computeSubstance(worldX, worldY, worldZ, 0.0);
-                            if (state != null) {
-                                chunk.setBlockState(blockPos, state);
-                                if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
-                                    chunk.markPosForPostProcessing(blockPos);
-                                }
-
-                                if (hasGrass) {
-                                    helperPos.setWithOffset(blockPos, Direction.DOWN);
-                                    if (chunk.getBlockState(helperPos).is(Blocks.DIRT)) {
-                                        randomState.surfaceSystem()
-                                            .topMaterial(
-                                                materialRule,
-                                                randomState,
-                                                context,
-                                                biomeGetter,
-                                                chunk,
-                                                noiseChunk.cachingSamplers(),
-                                                helperPos,
-                                                !state.getFluidState().isEmpty()
-                                            )
-                                            .ifPresent(topMaterial -> {
-                                                chunk.setBlockState(helperPos, topMaterial);
-                                                if (!topMaterial.getFluidState().isEmpty()) {
-                                                    chunk.markPosForPostProcessing(helperPos);
-                                                }
-                                            });
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        );
     }
 
     /** The chunk's noise biomes (made by doCreateBiomes once). */
@@ -377,7 +336,7 @@ public final class Terrain26 implements ChunkGenerator {
         try {
             Climate.Sampler climateSampler = randomState.createClimateSampler(SamplerContext.builder().enableCaches().useBufferArena(bufferPool).build());
             ChunkPos pos = protoChunk.getPos();
-            BiomeResolver biomeResolver = this.biomeSource
+            NoiseBiomeResolver biomeResolver = this.biomeSource
                 .createResolverForChunk(
                     climateSampler,
                     QuartPos.fromBlock(pos.getMinBlockX()),
@@ -393,22 +352,11 @@ public final class Terrain26 implements ChunkGenerator {
         }
     }
 
-    // NoiseBasedChunkGenerator.buildSurface, with the region's biome manager (this chunk's biomes, the others' by the
-    // resolver) and every biome of the source as the possible ones (26.3: those of the 3×3 chunks; a larger set only
-    // keeps more rules in play, it does not change what they place)
-    private void buildSurface(final ChunkAccess protoChunk, final NoiseChunk noiseChunk, final MaterialRule materialRule) {
-        if (!SharedConstants.debugVoidTerrain(protoChunk.getPos()) && !SharedConstants.DEBUG_DISABLE_SURFACE) {
-            BiomeManager biomeManager = new BiomeManager(regionBiomes(protoChunk), BiomeManager.obfuscateSeed(seed));
-            WorldGenerationContext context = new WorldGenerationContext(this, protoChunk.getHeightAccessorForGeneration());
-            randomState.surfaceSystem().buildSurface(randomState, biomeManager, context, protoChunk, noiseChunk, materialRule, possibleBiomes);
-        }
-    }
-
     /**
      * The noise biomes around a chunk as its region has them: the chunk's own, and its neighbours' quarts (BiomeManager
      * looks one quart out) made once each by the resolver, kept in an array (a quart ring 6×6 around, every height).
      */
-    private BiomeResolver regionBiomes(final ChunkAccess chunk) {
+    private NoiseBiomeResolver regionBiomes(final ChunkAccess chunk) {
         final int ownX = chunk.getPos().x();
         final int ownZ = chunk.getPos().z();
         @SuppressWarnings("unchecked")
@@ -437,104 +385,21 @@ public final class Terrain26 implements ChunkGenerator {
         };
     }
 
-    // ---- NoiseBasedChunkGenerator.getBaseHeight: a column from the noise alone (structures on the surface: villages) ----
+    // ---- NoiseBasedChunkGenerator.getBaseColumn: a column from the noise alone (structures on the surface: villages,
+    // ruined portals; ChunkGenerator.getFirstFreeHeight reads it) ----
 
     @Override
-    public int getBaseHeight(final int x, final int z, final Heightmap.Types type, final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
-        final RandomState randomState) {
-        return this.iterateNoiseColumn(heightAccessor, randomState, x, z, null, type.isOpaque()).orElse(heightAccessor.getMinY());
-    }
-
-    // NoiseBasedChunkGenerator.getBaseColumn (ruined portals)
-    @Override
-    public com.futureold.worldgen.world.level.NoiseColumn getBaseColumn(final int x, final int z,
-        final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor, final RandomState randomState) {
-        com.futureold.worldgen.commons.MutableObject<com.futureold.worldgen.world.level.NoiseColumn> result =
-            new com.futureold.worldgen.commons.MutableObject<>();
-        this.iterateNoiseColumn(heightAccessor, randomState, x, z, result, null);
-        return result.get();
-    }
-
-    // NoiseBasedChunkGenerator.iterateNoiseColumn
-    private java.util.OptionalInt iterateNoiseColumn(final com.futureold.worldgen.world.level.LevelHeightAccessor heightAccessor,
-        final RandomState randomState, final int blockX, final int blockZ,
-        final com.futureold.worldgen.commons.MutableObject<com.futureold.worldgen.world.level.NoiseColumn> columnReference,
-        final java.util.function.Predicate<BlockState> tester) { // either may be null
+    public NoiseColumn getBaseColumn(final int blockX, final int blockZ, final LevelHeightAccessor heightAccessor, final RandomState randomState) {
         NoiseSettings noiseSettings = this.settings.noiseSettings().clampToHeightAccessor(heightAccessor);
         if (noiseSettings.height() <= 0) {
-            return java.util.OptionalInt.empty();
+            return new NoiseColumn(noiseSettings.minY(), 0);
         }
 
         DensityVolume volume = new DensityVolume(1, noiseSettings.height(), 1, blockX, noiseSettings.minY(), blockZ);
-        BlockState[] writeTo;
-        if (columnReference == null) {
-            writeTo = null;
-        } else {
-            writeTo = new BlockState[volume.sizeY()];
-            columnReference.setValue(new com.futureold.worldgen.world.level.NoiseColumn(volume.minBlockY(), writeTo));
-        }
 
-        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, null, this.settings, this.globalFluidPicker, Blender.empty(), volume)) {
-            Aquifer aquifer = noiseChunk.aquifer();
-            BlockState defaultState = this.settings.defaultBlock();
-            DensitySampler.Bound finalDensity = noiseChunk.cachingSamplers().get(this.settings.noiseRouter().finalDensity());
-
-            try (ScopedDensityBuffer densityBuffer = finalDensity.sampleVolume(noiseChunk.volume())) {
-                for (int y = volume.sizeY() - 1; y >= 0; y--) {
-                    float density = densityBuffer.get(volume.indexUnchecked(0, y, 0));
-                    int blockY = volume.blockY(y);
-                    BlockState baseState = aquifer.computeSubstance(blockX, blockY, blockZ, density);
-                    BlockState state = baseState == null ? defaultState : baseState;
-                    if (writeTo != null) {
-                        writeTo[y] = state;
-                    }
-
-                    if (tester != null && tester.test(state)) {
-                        return java.util.OptionalInt.of(blockY + 1);
-                    }
-                }
-            }
-        }
-
-        return java.util.OptionalInt.empty();
-    }
-
-    // NoiseBasedChunkGenerator.doFill (the section writes as ChunkAccess.setBlockState)
-    private void doFill(final NoiseChunk noiseChunk, final ChunkAccess chunk) {
-        Heightmap oceanFloor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        Heightmap worldSurface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
-        Aquifer aquifer = noiseChunk.aquifer();
-        BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
-        DensityVolume volume = noiseChunk.volume();
-        DensitySampler.Bound finalDensity = noiseChunk.cachingSamplers().get(this.settings.noiseRouter().finalDensity());
-
-        try (ScopedDensityBuffer densityBuffer = finalDensity.sampleVolume(volume)) {
-            for (int z = 0; z < volume.sizeZ(); z++) {
-                int blockZ = volume.blockZ(z);
-
-                for (int x = 0; x < volume.sizeX(); x++) {
-                    int blockX = volume.blockX(x);
-
-                    for (int y = volume.sizeY() - 1; y >= 0; y--) {
-                        int blockY = volume.blockY(y);
-                        float density = densityBuffer.get(volume.indexUnchecked(x, y, z));
-                        BlockState state = aquifer.computeSubstance(blockX, blockY, blockZ, density);
-                        if (state == null) {
-                            state = this.settings.defaultBlock();
-                        }
-
-                        if (state != AIR) {
-                            chunk.setBlockStateRaw(x, blockY, z, state);
-                            oceanFloor.update(x, blockY, z, state);
-                            worldSurface.update(x, blockY, z, state);
-                            if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
-                                blockPos.set(blockX, blockY, blockZ);
-                                chunk.markPosForPostProcessing(blockPos);
-                            }
-                        }
-                    }
-                }
-            }
+        try (NoiseChunk noiseChunk = new NoiseChunk(randomState, volume, ContextMap.EMPTY, settings.noiseRouter().finalDensity(),
+            settings.aquifers().orElse(null), this.globalFluidPicker)) {
+            return noiseChunk.prepareColumn(0, 0);
         }
     }
 

@@ -1,10 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.core.IdMapper (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.core.IdMapper (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.core;
 
 import com.google.common.collect.Iterators;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.fastutil.objects.Reference2IntMap;
 import com.futureold.worldgen.fastutil.objects.Reference2IntOpenHashMap;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
@@ -20,7 +20,7 @@ public class IdMapper<T> implements IdMap<T> {
    }
 
    public IdMapper(final int expectedSize) {
-      this.idToT = Lists.newArrayListWithExpectedSize(expectedSize);
+      this.idToT = new ArrayList<>(expectedSize);
       this.tToId = new Reference2IntOpenHashMap(expectedSize);
       this.tToId.defaultReturnValue(-1);
    }

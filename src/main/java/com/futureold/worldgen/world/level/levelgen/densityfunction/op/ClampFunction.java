@@ -1,11 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.op.ClampFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.op.ClampFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.op;
 
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.futureold.worldgen.util.Interval;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityBuffer;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunctions;
@@ -33,7 +32,15 @@ public record ClampFunction(DensityFunction input, float min, float max) impleme
 
    @Override
    public DensitySampler compileSampler(final DensityFunction.CompileContext context) {
-      return new ClampFunction.Sampler(this.input.compileSampler(context), this.min, this.max);
+      Interval inputRange = this.input.range();
+      DensitySampler input = this.input.compileSampler(context);
+      if (this.min <= inputRange.min() && this.max >= inputRange.max()) {
+         return input;
+      } else if (this.max >= inputRange.max()) {
+         return new BinaryFunction.ConstMaxSampler(input, this.min);
+      } else {
+         return this.min <= inputRange.min() ? new BinaryFunction.ConstMinSampler(input, this.max) : new ClampFunction.Sampler(input, this.min, this.max);
+      }
    }
 
    @Override
@@ -63,13 +70,13 @@ public record ClampFunction(DensityFunction input, float min, float max) impleme
          this.input.sampleVolume(context, outputBuffer, volume);
 
          for (int i = 0; i < outputBuffer.size(); i++) {
-            outputBuffer.set(i, Mth.clamp(outputBuffer.get(i), this.min, this.max));
+            outputBuffer.set(i, Math.clamp(outputBuffer.get(i), this.min, this.max));
          }
       }
 
       @Override
       public float sampleValue(final SamplerContext context, final int blockX, final int blockY, final int blockZ) {
-         return Mth.clamp(this.input.sampleValue(context, blockX, blockY, blockZ), this.min, this.max);
+         return Math.clamp(this.input.sampleValue(context, blockX, blockY, blockZ), this.min, this.max);
       }
    }
 }

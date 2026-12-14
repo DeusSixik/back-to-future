@@ -91,6 +91,20 @@
     "duration": 6000,
     "amplifier": 0
    }
+  ],
+  "freezing": [
+   {
+    "effect": "freezing",
+    "duration": 900,
+    "amplifier": 0
+   }
+  ],
+  "long_freezing": [
+   {
+    "effect": "freezing",
+    "duration": 1800,
+    "amplifier": 0
+   }
   ]
  },
  "damage": {
@@ -148,6 +162,13 @@
   {
    "input": "lingering_potion",
    "input_potion": "awkward",
+   "reagent": "futureold:ice_ball:0",
+   "output": "lingering_potion",
+   "output_potion": "freezing"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "awkward",
    "reagent": "futureold:material:59",
    "output": "lingering_potion",
    "output_potion": "slow_falling"
@@ -172,6 +193,13 @@
    "reagent": "futureold:turtle_helmet:0",
    "output": "lingering_potion",
    "output_potion": "turtle_master"
+  },
+  {
+   "input": "lingering_potion",
+   "input_potion": "freezing",
+   "reagent": "minecraft:redstone:0",
+   "output": "lingering_potion",
+   "output_potion": "long_freezing"
   },
   {
    "input": "lingering_potion",
@@ -218,6 +246,13 @@
   {
    "input": "potion",
    "input_potion": "awkward",
+   "reagent": "futureold:ice_ball:0",
+   "output": "potion",
+   "output_potion": "freezing"
+  },
+  {
+   "input": "potion",
+   "input_potion": "awkward",
    "reagent": "futureold:material:59",
    "output": "potion",
    "output_potion": "slow_falling"
@@ -245,10 +280,31 @@
   },
   {
    "input": "potion",
+   "input_potion": "freezing",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "freezing"
+  },
+  {
+   "input": "potion",
+   "input_potion": "freezing",
+   "reagent": "minecraft:redstone:0",
+   "output": "potion",
+   "output_potion": "long_freezing"
+  },
+  {
+   "input": "potion",
    "input_potion": "infested",
    "reagent": "minecraft:gunpowder:0",
    "output": "splash_potion",
    "output_potion": "infested"
+  },
+  {
+   "input": "potion",
+   "input_potion": "long_freezing",
+   "reagent": "minecraft:gunpowder:0",
+   "output": "splash_potion",
+   "output_potion": "long_freezing"
   },
   {
    "input": "potion",
@@ -358,6 +414,13 @@
   {
    "input": "splash_potion",
    "input_potion": "awkward",
+   "reagent": "futureold:ice_ball:0",
+   "output": "splash_potion",
+   "output_potion": "freezing"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "awkward",
    "reagent": "futureold:material:59",
    "output": "splash_potion",
    "output_potion": "slow_falling"
@@ -382,6 +445,13 @@
    "reagent": "futureold:turtle_helmet:0",
    "output": "splash_potion",
    "output_potion": "turtle_master"
+  },
+  {
+   "input": "splash_potion",
+   "input_potion": "freezing",
+   "reagent": "minecraft:redstone:0",
+   "output": "splash_potion",
+   "output_potion": "long_freezing"
   },
   {
    "input": "splash_potion",
@@ -487,6 +557,8 @@
   "wind_charged",
   "weaving",
   "oozing",
-  "infested"
+  "infested",
+  "freezing",
+  "long_freezing"
  ]
 }

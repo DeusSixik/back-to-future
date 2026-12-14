@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.NoiseGeneratorSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.NoiseGeneratorSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -16,7 +16,6 @@ import com.futureold.worldgen.world.level.levelgen.material.rule.MaterialRule;
 
 public record NoiseGeneratorSettings(
    NoiseSettings noiseSettings,
-   BlockState defaultBlock,
    BlockState defaultFluid,
    NoiseRouter noiseRouter,
    Holder<MaterialRule> materialRule,
@@ -30,7 +29,6 @@ public record NoiseGeneratorSettings(
    public static final Codec<NoiseGeneratorSettings> DIRECT_CODEC = RecordCodecBuilder.create(
       i -> i.group(
             NoiseSettings.CODEC.fieldOf("noise").forGetter(NoiseGeneratorSettings::noiseSettings),
-            BlockState.CODEC.fieldOf("default_block").forGetter(NoiseGeneratorSettings::defaultBlock),
             BlockState.CODEC.fieldOf("default_fluid").forGetter(NoiseGeneratorSettings::defaultFluid),
             NoiseRouter.CODEC.fieldOf("noise_router").forGetter(NoiseGeneratorSettings::noiseRouter),
             MaterialRule.HOLDER_CODEC.fieldOf("material_rule").forGetter(NoiseGeneratorSettings::materialRule),

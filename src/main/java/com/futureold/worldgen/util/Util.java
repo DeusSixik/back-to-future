@@ -166,6 +166,22 @@ public final class Util {
         return v -> lookup.getOrDefault(v, -1);
     }
 
+    public static <T, R> java.util.function.Function<T, R> memoize(final java.util.function.Function<T, R> function) {
+        return new java.util.function.Function<T, R>() {
+            private final Map<T, R> cache = new java.util.concurrent.ConcurrentHashMap<>();
+
+            @Override
+            public R apply(final T arg) {
+                return this.cache.computeIfAbsent(arg, function);
+            }
+
+            @Override
+            public String toString() {
+                return "memoize/1[function=" + function + ", size=" + this.cache.size() + "]";
+            }
+        };
+    }
+
     public static <T extends Throwable> T pauseInIde(final T t) {
         return t;
     }

@@ -1709,7 +1709,23 @@
     "category": "block",
     "replace": true,
     "sounds": [
-      "futureold:random/fizz"
+      {
+        "name": "futureold:random/fizz",
+        "volume": 0.5,
+        "pitch": 1.85
+      },
+      {
+        "name": "futureold:random/fizz",
+        "volume": 0.5,
+        "pitch": 1.95,
+        "weight": 3
+      },
+      {
+        "name": "futureold:random/fizz",
+        "volume": 0.5,
+        "pitch": 2.0,
+        "weight": 10
+      }
     ]
   },
   "game.tnt.primed": {

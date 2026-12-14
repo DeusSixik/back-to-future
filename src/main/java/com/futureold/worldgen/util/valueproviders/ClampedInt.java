@@ -1,11 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.util.valueproviders.ClampedInt (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.valueproviders.ClampedInt (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util.valueproviders;
 
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 
 public record ClampedInt(IntProvider source, int minInclusive, int maxInclusive) implements IntProvider {
@@ -29,7 +28,7 @@ public record ClampedInt(IntProvider source, int minInclusive, int maxInclusive)
 
    @Override
    public int sample(final RandomSource random) {
-      return Mth.clamp(this.source.sample(random), this.minInclusive, this.maxInclusive);
+      return Math.clamp(this.source.sample(random), this.minInclusive, this.maxInclusive);
    }
 
    @Override

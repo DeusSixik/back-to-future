@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.FossilFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.FossilFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -61,8 +61,8 @@ public record FossilFeature(
       Rotation rotation = Rotation.getRandom(random);
       int fossilIndex = random.nextInt(this.fossilStructures().size());
       StructureTemplateManager structureTemplateManager = level.getLevel().getServer().getStructureTemplateManager();
-      StructureTemplate fossilBase = structureTemplateManager.getOrCreate(this.fossilStructures().get(fossilIndex));
-      StructureTemplate fossilOverlay = structureTemplateManager.getOrCreate(this.overlayStructures().get(fossilIndex));
+      StructureTemplate fossilBase = structureTemplateManager.getOrEmpty(this.fossilStructures().get(fossilIndex));
+      StructureTemplate fossilOverlay = structureTemplateManager.getOrEmpty(this.overlayStructures().get(fossilIndex));
       ChunkPos chunkPos = ChunkPos.containing(origin);
       BoundingBox boundingBox = new BoundingBox(
          chunkPos.getMinBlockX() - 16,

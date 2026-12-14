@@ -541,6 +541,7 @@ public final class MobTypes26 {
         reg("ender_dragon", MO, 16.0F, 8.0F, "fireImmune", null);
         reg("evoker", MO, 0.6F, 1.95F, "notInPeaceful", null);
         reg("fox", C, 0.6F, 0.7F, "", "fox_immune_to");
+        reg("frostbite", MO, 0.6F, 1.95F, "notInPeaceful", null);
         reg("frog", C, 0.5F, 0.5F, "", null);
         reg("ghast", MO, 4.0F, 4.0F, "fireImmune notInPeaceful", null);
         reg("happy_ghast", C, 4.0F, 4.0F, "", null);
@@ -640,6 +641,7 @@ public final class MobTypes26 {
         place("endermite", G, false, MOB);
         place("ender_dragon", G, false, (w, x, y, z, r) -> mobRules(w, x, y, z, t("ender_dragon")));
         place("frog", G, false, MOB);
+        place("frostbite", G, false, MOB);
         place("ghast", G, false, (w, x, y, z, r) -> r.nextInt(20) == 0 && mobRules(w, x, y, z, t("ghast")));
         place("happy_ghast", G, false, MOB);
         place("giant", G, false, monster(t("giant")));

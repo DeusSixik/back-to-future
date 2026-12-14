@@ -629,6 +629,15 @@ public class MobDropsHandler extends TemplateRecipeHandler {
             m.special(held);
             m.special(new Drop(mod("nautilus_shell")).when("held_offhand"));
         }
+        if (e instanceof com.futureold.entity.EntityFrostbite) {
+            // populateDefaultEquipmentSlots' ice ball, at 1.7.10's equipment drop chance (8.5%, +1% a level of
+            // looting, killed by a player)
+            Drop held = new Drop(mod("ice_ball")).when("held");
+            held.chance = 0.085D;
+            held.player = true;
+            held.looting = true;
+            m.special(held);
+        }
         if (e instanceof com.futureold.entity.EntityPiglin) {
             // finalizeSpawn's weapon (a crossbow, a golden sword or spear) and golden armor, at 1.7.10's equipment drop
             // chance; what it admires in its off hand always (a guaranteed drop); its inventory (gold nuggets, loved

@@ -1,9 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.trunkplacers;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.OptionalInt;
 import java.util.function.BiConsumer;
@@ -37,7 +37,7 @@ public class ForkingTrunkPlacer extends TrunkPlacer {
       final TreeFeature tree
    ) {
       placeBelowTrunkBlock(level, trunkSetter, random, origin.below(), tree);
-      List<FoliagePlacer.FoliageAttachment> attachments = Lists.newArrayList();
+      List<FoliagePlacer.FoliageAttachment> attachments = new ArrayList<>();
       Direction leanDirection = Direction.Plane.HORIZONTAL.getRandomDirection(random);
       int leanHeight = treeHeight - random.nextInt(4) - 1;
       int leanSteps = 3 - random.nextInt(3);

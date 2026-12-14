@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.WeatheringCopper (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.WeatheringCopper (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.guava.Suppliers;
@@ -8,10 +8,8 @@ import com.google.common.collect.ImmutableBiMap.Builder;
 import com.futureold.worldgen.serialization.Codec;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-import com.futureold.worldgen.util.ByIdMap;
 import com.futureold.worldgen.util.StringRepresentable;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
@@ -79,17 +77,22 @@ public interface WeatheringCopper extends ChangeOverTimeBlock<WeatheringCopper.W
    }
 
    enum WeatherState implements StringRepresentable {
-      UNAFFECTED("unaffected"),
-      EXPOSED("exposed"),
-      WEATHERED("weathered"),
-      OXIDIZED("oxidized");
+      UNAFFECTED(0, "unaffected"),
+      EXPOSED(1, "exposed"),
+      WEATHERED(2, "weathered"),
+      OXIDIZED(3, "oxidized");
 
-      public static final IntFunction<WeatheringCopper.WeatherState> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.CLAMP);
       public static final Codec<WeatheringCopper.WeatherState> CODEC = StringRepresentable.fromEnum(WeatheringCopper.WeatherState::values);
+      private final int id;
       private final String name;
 
-      WeatherState(final String name) {
+      WeatherState(final int id, final String name) {
+         this.id = id;
          this.name = name;
+      }
+
+      public int getId() {
+         return this.id;
       }
 
       @Override
@@ -101,14 +104,6 @@ public interface WeatheringCopper extends ChangeOverTimeBlock<WeatheringCopper.W
          for (WeatheringCopper.WeatherState weatherState : values()) {
             consumer.accept(weatherState);
          }
-      }
-
-      public WeatheringCopper.WeatherState next() {
-         return BY_ID.apply(this.ordinal() + 1);
-      }
-
-      public WeatheringCopper.WeatherState previous() {
-         return BY_ID.apply(this.ordinal() - 1);
       }
    }
 }

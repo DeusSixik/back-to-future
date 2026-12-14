@@ -126,4 +126,19 @@ public abstract class MixinWorld {
         net.minecraft.block.Block b = world.getBlock(x, y, z);
         return b instanceof com.futureold.block.BlockSoulFire ? Blocks.fire : b;
     }
+
+    /**
+     * The punch's sound: 26.4's destroying of fire (level event 2001, its sound type's breaking, block.fire.extinguish,
+     * without particles), not 1.7.10's fizz (event 1004; 26.3's fire extinguish event).
+     */
+    @org.spongepowered.asm.mixin.injection.Redirect(
+        method = "extinguishFire",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/World;playAuxSFXAtEntity(Lnet/minecraft/entity/player/EntityPlayer;IIIII)V"))
+    private void futureold$extinguishSound(World world, net.minecraft.entity.player.EntityPlayer player, int type, int x,
+        int y, int z, int data) {
+        world.playAuxSFXAtEntity(player, 2001, x, y, z,
+            net.minecraft.block.Block.getIdFromBlock(world.getBlock(x, y, z)) + (world.getBlockMetadata(x, y, z) << 12));
+    }
 }

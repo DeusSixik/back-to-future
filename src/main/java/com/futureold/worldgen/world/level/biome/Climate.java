@@ -1,9 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.Climate (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.Climate (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
@@ -124,7 +123,7 @@ public class Climate {
       }
 
       public long distance(final long target) {
-         long above = target - this.max;
+         long above = target - this.max + 1L;
          long below = this.min - target;
          return above > 0L ? above : Math.max(below, 0L);
       }
@@ -146,7 +145,44 @@ public class Climate {
                   )
                   .listOf()
             )
+            .validate(Climate.ParameterList::validate)
             .xmap(Climate.ParameterList::new, Climate.ParameterList::values);
+      }
+
+      private static <T> DataResult<List<Pair<Climate.ParameterPoint, T>>> validate(final List<Pair<Climate.ParameterPoint, T>> values) {
+         for (int firstIndex = 0; firstIndex < values.size(); firstIndex++) {
+            Pair<Climate.ParameterPoint, T> first = values.get(firstIndex);
+            Climate.ParameterPoint firstParameters = (Climate.ParameterPoint)first.getFirst();
+            T firstValue = (T)first.getSecond();
+
+            for (int secondIndex = firstIndex + 1; secondIndex < values.size(); secondIndex++) {
+               Pair<Climate.ParameterPoint, T> second = values.get(secondIndex);
+               Climate.ParameterPoint secondParameters = (Climate.ParameterPoint)second.getFirst();
+               T secondValue = (T)second.getSecond();
+               if (!firstValue.equals(secondValue)
+                  && firstParameters.offset() == secondParameters.offset()
+                  && allNoiseParametersOverlap(firstParameters, secondParameters)) {
+                  int firstEntry = firstIndex;
+                  int secondEntry = secondIndex;
+                  return DataResult.error(() -> "Entries " + firstEntry + " and " + secondEntry + " overlap in all noise parameters");
+               }
+            }
+         }
+
+         return DataResult.success(values);
+      }
+
+      private static boolean allNoiseParametersOverlap(final Climate.ParameterPoint first, final Climate.ParameterPoint second) {
+         return parametersOverlap(first.temperature(), second.temperature())
+            && parametersOverlap(first.humidity(), second.humidity())
+            && parametersOverlap(first.continentalness(), second.continentalness())
+            && parametersOverlap(first.erosion(), second.erosion())
+            && parametersOverlap(first.depth(), second.depth())
+            && parametersOverlap(first.weirdness(), second.weirdness());
+      }
+
+      private static boolean parametersOverlap(final Climate.Parameter first, final Climate.Parameter second) {
+         return first.equals(second) || Math.max(first.min(), second.min()) < Math.min(first.max(), second.max());
       }
 
       public ParameterList(final List<Pair<Climate.ParameterPoint, T>> values) {
@@ -335,15 +371,15 @@ public class Climate {
       }
 
       private static <T> List<Climate.RTree.SubTree<T>> bucketize(final List<? extends Climate.RTree.Node<T>> nodes, final int childrenPerNode) {
-         List<Climate.RTree.SubTree<T>> buckets = Lists.newArrayList();
-         List<Climate.RTree.Node<T>> children = Lists.newArrayList();
+         List<Climate.RTree.SubTree<T>> buckets = new ArrayList<>();
+         List<Climate.RTree.Node<T>> children = new ArrayList<>();
          int expectedChildrenCount = (int)Math.pow(childrenPerNode, Math.floor(Math.log(nodes.size() - 0.01) / Math.log(childrenPerNode)));
 
          for (Climate.RTree.Node<T> child : nodes) {
             children.add(child);
             if (children.size() >= expectedChildrenCount) {
                buckets.add(new Climate.RTree.SubTree<>(children));
-               children = Lists.newArrayList();
+               children = new ArrayList<>();
             }
          }
 
@@ -370,7 +406,7 @@ public class Climate {
          }
 
          int dimensions = 7;
-         List<Climate.Parameter> bounds = Lists.newArrayList();
+         List<Climate.Parameter> bounds = new ArrayList<>();
 
          for (int d = 0; d < 7; d++) {
             bounds.add(null);

@@ -142,13 +142,6 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
 
     @Override
     public void onUpdate() {
-        // AbstractWindCharge.tick: too high, it bursts
-        if (!this.worldObj.isRemote
-            && MathHelper.floor_double(this.posY) > Height.maxY(this.worldObj) + 30) {
-            explode(this.posX, this.posY, this.posZ);
-            setDead();
-            return;
-        }
         // Projectile.tick
         if (!this.hasBeenShot) {
             Vibrations.emit(this.worldObj, this.posX, this.posY, this.posZ, 3, getOwner());
@@ -163,6 +156,13 @@ public abstract class EntityAbstractWindCharge extends EntityFireball implements
         boolean loaded = this.worldObj.getChunkProvider()
             .chunkExists(MathHelper.floor_double(this.posX) >> 4, MathHelper.floor_double(this.posZ) >> 4);
         if (!this.worldObj.isRemote && (owner != null && owner.isDead || !loaded)) {
+            setDead();
+            return;
+        }
+        // killIfTooHigh (AbstractWindCharge.killFromHeight): too high, it bursts
+        if (!this.worldObj.isRemote
+            && MathHelper.floor_double(this.posY) > Height.maxY(this.worldObj) + 30) {
+            explode(this.posX, this.posY, this.posZ);
             setDead();
             return;
         }

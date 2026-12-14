@@ -25,6 +25,21 @@ public interface LevelReader extends CollisionGetter {
 
     int getHeight(Heightmap.Types type, int x, int z);
 
+    default boolean anyHeightMatches(
+        final Heightmap.Types type, final int minX, final int minZ, final int maxX, final int maxZ, final int requiredMinY, final int requiredMaxY
+    ) {
+        for (int xprobe = minX; xprobe <= maxX; xprobe++) {
+            for (int zprobe = minZ; zprobe <= maxZ; zprobe++) {
+                int height = this.getHeight(type, xprobe, zprobe);
+                if (height >= requiredMinY && height <= requiredMaxY) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     default int getHeight(final Heightmap.Types type, final BlockPos pos) {
         return this.getHeight(type, pos.getX(), pos.getZ());
     }

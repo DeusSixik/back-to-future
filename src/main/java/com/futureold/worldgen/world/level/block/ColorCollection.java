@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.ColorCollection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.ColorCollection (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.collect.ImmutableList;
@@ -14,7 +14,7 @@ import com.futureold.worldgen.commons.TriFunction;
 
 public record ColorCollection<T>(
    T white, T orange, T magenta, T lightBlue, T yellow, T lime, T pink, T gray, T lightGray, T cyan, T purple, T blue, T brown, T green, T red, T black
-) {
+) implements Group<T> {
    public static final ColorCollection<DyeColor> VALUES = new ColorCollection<>(
       DyeColor.WHITE,
       DyeColor.ORANGE,
@@ -62,12 +62,14 @@ public record ColorCollection<T>(
       return zipMap(NAMES, ids, (color, id) -> color + "_" + id);
    }
 
+   @Override
    public List<T> asList() {
       Builder<T> builder = ImmutableList.builder();
       this.forEach(builder::add);
       return builder.build();
    }
 
+   @Override
    public void forEach(final Consumer<T> consumer) {
       consumer.accept(this.white);
       consumer.accept(this.orange);

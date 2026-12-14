@@ -479,7 +479,9 @@ public final class EffectParticles {
                 return true;
             case com.futureold.block.Jukebox.NOTE:
                 // JukeboxSongPlayer.spawnMusicParticles: a note 1.2 over the jukebox's middle, its color random
-                world.spawnParticle("note", x + 0.5D, y + 1.2D, z + 0.5D, data / 24.0D, 0.0D, 0.0D);
+                // (data & 3), a block higher under a chest (26.4's shouldEmitParticlesHigher, data & 4)
+                world.spawnParticle("note", x + 0.5D, y + 1.2D + ((data & 4) != 0 ? 1.0D : 0.0D), z + 0.5D,
+                    (data & 3) / 24.0D, 0.0D, 0.0D);
                 return true;
             case com.futureold.item.ItemTotem.TOTEM_EVENT: {
                 // ClientPacketListener's entity event 35: totem particles out of it for 30 ticks, its sound, and the

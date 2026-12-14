@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.KelpBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.KelpBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -9,7 +9,6 @@ import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.block.state.BlockBehaviour;
 import com.futureold.worldgen.world.level.block.state.BlockState;
-import com.futureold.worldgen.world.level.material.Fluid;
 import com.futureold.worldgen.world.level.material.FluidState;
 import com.futureold.worldgen.world.level.material.Fluids;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
@@ -38,7 +37,7 @@ public class KelpBlock extends GrowingPlantHeadBlock implements LiquidBlockConta
    }
 
    @Override
-   public boolean canPlaceLiquid(final BlockGetter level, final BlockPos pos, final BlockState state, final Fluid type) {
+   public boolean canPlaceLiquid(final BlockGetter level, final BlockPos pos, final BlockState state, final FluidState fluidState) {
       return false;
    }
 
@@ -54,6 +53,6 @@ public class KelpBlock extends GrowingPlantHeadBlock implements LiquidBlockConta
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return Fluids.WATER.getSource(false);
+      return Fluids.WATER.getSource();
    }
 }

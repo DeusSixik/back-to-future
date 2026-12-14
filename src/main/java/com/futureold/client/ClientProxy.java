@@ -483,6 +483,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void freezingParticle(World world, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new FreezingParticle(world, x, y, z));
+    }
+
+    @Override
     public void torchFlame(World world, double x, double y, double z, IIcon icon) {
         Minecraft.getMinecraft().effectRenderer.addEffect(new TorchFlame(world, x, y, z, icon));
     }
@@ -627,6 +632,12 @@ public class ClientProxy extends CommonProxy {
         RenderWindCharge windCharge = new RenderWindCharge();
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityWindCharge.class, windCharge);
         RenderingRegistry.registerEntityRenderingHandler(com.futureold.entity.EntityBreezeWindCharge.class, windCharge);
+        // 26.4's ice ball: its item's sprite facing the camera (ThrownItemRenderer)
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityIceBall.class,
+            new net.minecraft.client.renderer.entity.RenderSnowball(
+                (net.minecraft.item.Item) net.minecraft.item.Item.itemRegistry
+                    .getObject(com.futureold.FutureOld.MOD_ID + ":ice_ball")));
         ElderGuardianCurse.Ticks curse = new ElderGuardianCurse.Ticks();
         MinecraftForge.EVENT_BUS.register(curse);
         cpw.mods.fml.common.FMLCommonHandler.instance()
@@ -711,6 +722,21 @@ public class ClientProxy extends CommonProxy {
                     ModelHumanoid26.babyZombie(0.25F),
                     "textures/entity/zombie/drowned_outer_layer.png",
                     "textures/entity/zombie/drowned_outer_layer_baby.png"));
+        // FrostbiteRenderer (26.4): HumanoidModel's custom left arm and leg as the drowned's, the baby zombie's model,
+        // the outer layer only on adults (FrostbiteOuterLayer)
+        RenderingRegistry.registerEntityRenderingHandler(
+            com.futureold.entity.EntityFrostbite.class,
+            new RenderModMonster(
+                ModelHumanoid26.drowned(0.0F),
+                ModelHumanoid26.babyZombie(),
+                ModelHumanoid26.Kind.ZOMBIE,
+                "textures/entity/zombie/frostbite.png",
+                "textures/entity/zombie/frostbite_baby.png",
+                1.0F).withOuterLayer(
+                    ModelHumanoid26.drowned(0.25F),
+                    null,
+                    "textures/entity/zombie/frostbite_outer_layer.png",
+                    null));
         RenderCamel camel = new RenderCamel();
         RenderingRegistry.registerEntityRenderingHandler(
             com.futureold.entity.EntityPiglin.class,

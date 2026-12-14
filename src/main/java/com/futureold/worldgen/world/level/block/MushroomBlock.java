@@ -1,7 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.MushroomBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.MushroomBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
+import com.google.common.annotations.VisibleForTesting;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.world.level.BlockGetter;
@@ -29,20 +31,32 @@ public class MushroomBlock extends VegetationBlock implements BonemealableBlock 
    }
 
    @Override
-   protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-      return state.isSolidRender();
+   protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+      return canSupportCenter(level, pos);
    }
 
-   @Override
-   protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
-      BlockPos belowPos = pos.below();
-      BlockState below = level.getBlockState(belowPos);
-      return below.is(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT) ? true : level.getRawBrightness(pos, 0) < 13 && this.mayPlaceOn(below, level, belowPos);
+   @VisibleForTesting
+   public static boolean canSpreadTo(final LevelReader level, final BlockPos pos) {
+      if (!level.isEmptyBlock(pos)) {
+         return false;
+      } else {
+         BlockPos belowPos = pos.below();
+         BlockState below = level.getBlockState(belowPos);
+         if (below.is(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT)) {
+            return true;
+         } else {
+            return level.getRawBrightness(pos, 0) >= 13 ? false : canSupportCenter(level, pos);
+         }
+      }
    }
 
    @Override
    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {{
          return false;
       }
+   }
+
+   protected static boolean canSupportCenter(final LevelReader level, final BlockPos pos) {
+      return canSupportCenter(level, pos.below(), Direction.UP);
    }
 }

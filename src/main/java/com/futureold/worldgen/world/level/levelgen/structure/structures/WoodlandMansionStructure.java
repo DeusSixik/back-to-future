@@ -1,8 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.MapCodec;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import com.futureold.worldgen.core.BlockPos;
@@ -46,7 +46,7 @@ public class WoodlandMansionStructure extends Structure {
    private void generatePieces(
       final StructurePiecesBuilder builder, final Structure.GenerationContext context, final BlockPos startPos, final Rotation rotation
    ) {
-      List<WoodlandMansionPieces.WoodlandMansionPiece> wmPieces = Lists.newLinkedList();
+      List<WoodlandMansionPieces.WoodlandMansionPiece> wmPieces = new ArrayList<>();
       WoodlandMansionPieces.generateMansion(com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager.INSTANCE /* futureold: the mod's templates */, startPos, rotation, wmPieces, context.random());
       wmPieces.forEach(builder::addPiece);
    }

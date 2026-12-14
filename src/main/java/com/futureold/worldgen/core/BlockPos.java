@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.core.BlockPos (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.core.BlockPos (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.core;
 
 import com.google.common.collect.AbstractIterator;
@@ -219,10 +219,13 @@ public class BlockPos extends Vec3i {
    }
 
    public Vec3 clampLocationWithin(final Vec3 location) {
+      double x = this.getX();
+      double y = this.getY();
+      double z = this.getZ();
       return new Vec3(
-         Mth.clamp(location.x, this.getX() + 1.0E-5F, this.getX() + 1.0 - 1.0E-5F),
-         Mth.clamp(location.y, this.getY() + 1.0E-5F, this.getY() + 1.0 - 1.0E-5F),
-         Mth.clamp(location.z, this.getZ() + 1.0E-5F, this.getZ() + 1.0 - 1.0E-5F)
+         Math.clamp(location.x, x + 1.0E-5F, x + 1.0 - 1.0E-5F),
+         Math.clamp(location.y, y + 1.0E-5F, y + 1.0 - 1.0E-5F),
+         Math.clamp(location.z, z + 1.0E-5F, z + 1.0 - 1.0E-5F)
       );
    }
 
@@ -410,6 +413,35 @@ public class BlockPos extends Vec3i {
             Vec3i step = steps[stepIndex];
             this.index++;
             return this.cursor.set(startX + step.getX(), startY + y * yDirection, startZ + step.getZ());
+         }
+      };
+   }
+
+   public static Iterable<BlockPos> horizontalRays(final BlockPos origin, final int distance) {
+      return horizontalRays(origin, 1, distance);
+   }
+
+   public static Iterable<BlockPos> horizontalAtDistance(final BlockPos origin, final int distance) {
+      return horizontalRays(origin, distance, distance);
+   }
+
+   private static Iterable<BlockPos> horizontalRays(final BlockPos origin, final int minDistance, final int maxDistance) {
+      Direction[] directions = Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
+      int rayLength = Math.max(maxDistance - minDistance + 1, 0);
+      int stepCount = directions.length * rayLength;
+      return () -> new AbstractIterator<BlockPos>() {
+         private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+         private int index;
+
+         protected BlockPos computeNext() {
+            if (this.index == stepCount) {
+               return (BlockPos)this.endOfData();
+            }
+
+            Direction direction = directions[this.index / rayLength];
+            int distance = minDistance + this.index % rayLength;
+            this.index++;
+            return this.cursor.setWithOffset(origin, direction.getStepX() * distance, 0, direction.getStepZ() * distance);
          }
       };
    }
@@ -676,9 +708,9 @@ public class BlockPos extends Vec3i {
 
       public BlockPos.MutableBlockPos clamp(final Direction.Axis axis, final int minimum, final int maximum) {
          return switch (axis) {
-            case X -> this.set(Mth.clamp(this.getX(), minimum, maximum), this.getY(), this.getZ());
-            case Y -> this.set(this.getX(), Mth.clamp(this.getY(), minimum, maximum), this.getZ());
-            case Z -> this.set(this.getX(), this.getY(), Mth.clamp(this.getZ(), minimum, maximum));
+            case X -> this.set(Math.clamp(this.getX(), minimum, maximum), this.getY(), this.getZ());
+            case Y -> this.set(this.getX(), Math.clamp(this.getY(), minimum, maximum), this.getZ());
+            case Z -> this.set(this.getX(), this.getY(), Math.clamp(this.getZ(), minimum, maximum));
          };
       }
 

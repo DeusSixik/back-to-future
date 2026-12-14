@@ -24,21 +24,23 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * 26.3's frosted ice (FrostedIceBlock over IceBlock), which Frost Walker lays on water (item/FrostWalker): ice of age 0
- * to 3 (the meta), slippery 0.98, glass's sound, strength 0.5, dimming the light by 1, no item and nothing dropped (its
- * loot table is empty). It melts by scheduled ticks, not random ones:
+ * to 3 (the meta), slippery 0.98, its own sound (26.4's), strength 0.5, dimming the light by 1, no item and nothing
+ * dropped (its loot table is empty). It melts by scheduled ticks, not random ones:
  * <ul>
  * <li>placed, a tick in 60 to 120; on a tick, 1 time in 3 or with fewer than 4 frosted ice neighbours, if the light (in
  * the End the block light only, else the brighter of the block and the sky's) is over 11 - age - 1, it ages by one (at
  * age 3 it melts) - and once it melted, each frosted ice neighbour ages too, those that do not melt ticking again in 20
- * to 40; else a tick in 20 to 40;</li>
+ * to 40; else a tick in 20 to 40; aging is a block change vibration (26.4's CrackingIceBlock.slightlyMelt);</li>
  * <li>a frosted ice block gone (neighborChanged of a neighbour that was frosted ice: {@link #breakBlock}, as 1.7.10
  * tells its neighbours the new block, not the old one), each frosted ice neighbour with fewer than 2 such neighbours
  * melts;</li>
- * <li>melting (IceBlock.melt): water (in the Nether, where water evaporates, air), its block_destroy game event;</li>
+ * <li>melting (IceBlock.melt): its block_destroy game event, then water (air in the Nether, where water evaporates);
+ * </li>
  * <li>broken by a player (IceBlock.playerDestroy): without Silk Touch water where the block under it blocks motion or is
  * a liquid (ice_melts_when_destroyed_above), air in the Nether.</li>
  * </ul>
- * Only polar bears spawn on it (isValidSpawn); 1.7.10 does not say which creature asks, so none does.
+ * Only polar bears spawn on it (isValidSpawn); 1.7.10 does not say which creature asks, so none does. Its ambient sound
+ * over water (26.4's IceBlock.animateTick) is MixinBlockDesertSounds'.
  */
 public class BlockFrostedIce extends BlockIce implements ModBlocks.HasVariants {
 
@@ -65,6 +67,17 @@ public class BlockFrostedIce extends BlockIce implements ModBlocks.HasVariants {
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
         return this.variants.icon(0, Math.min(meta & 3, 3));
+    }
+
+    /** 26.4's IceBlock.skipRendering: no face against face_occluding_ice_blocks (ice, brittle ice, frosted ice). */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
+        Block b = world.getBlock(x, y, z);
+        if (b == Blocks.ice || b instanceof BlockBrittleIce || b instanceof BlockFrostedIce) {
+            return false;
+        }
+        return super.shouldSideBeRendered(world, x, y, z, side);
     }
 
     @Override
@@ -96,26 +109,27 @@ public class BlockFrostedIce extends BlockIce implements ModBlocks.HasVariants {
         world.scheduleBlockUpdate(x, y, z, this, nextInt(random, 20, 40));
     }
 
-    /** Ages by one; at age 3 melts instead (true). */
+    /** Ages by one, with a block change vibration; at age 3 melts instead (true). */
     private boolean slightlyMelt(World world, int x, int y, int z) {
         int age = world.getBlockMetadata(x, y, z) & 3;
         if (age < 3) {
             world.setBlockMetadataWithNotify(x, y, z, age + 1, 2);
+            Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 11, null);
             return false;
         }
         melt(world, x, y, z);
         return true;
     }
 
-    /** IceBlock.melt: water (and its own neighbour update), or air where water evaporates. */
+    /** IceBlock.melt: a block destroy vibration, then water (and its neighbour update), or air in the Nether. */
     private void melt(World world, int x, int y, int z) {
+        Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 12, null);
         if (world.provider.isHellWorld) {
             world.setBlockToAir(x, y, z);
             return;
         }
         world.setBlock(x, y, z, Blocks.water);
         world.notifyBlockOfNeighborChange(x, y, z, Blocks.water);
-        Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, 12, null);
     }
 
     /** neighborChanged of the neighbours of a frosted ice block that is gone: those with fewer than 2 such melt. */

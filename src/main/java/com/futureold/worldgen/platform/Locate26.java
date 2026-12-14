@@ -79,7 +79,7 @@ public final class Locate26 {
                 }
                 com.futureold.worldgen.world.level.levelgen.structure.Structure structure = terrain.structures().byName(id);
                 return structure != null
-                    && terrain.structures().manager().getStructureWithPieceAt(x, y, z, structure).isValid();
+                    && terrain.structures().manager().getStructureWithPieceAt(x, y, z, structure) != null;
             });
         }
     }

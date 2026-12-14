@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.Vec2 (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.Vec2 (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -14,8 +14,6 @@ public class Vec2 {
    public static final Vec2 NEG_UNIT_X = new Vec2(-1.0F, 0.0F);
    public static final Vec2 UNIT_Y = new Vec2(0.0F, 1.0F);
    public static final Vec2 NEG_UNIT_Y = new Vec2(0.0F, -1.0F);
-   public static final Vec2 MAX = new Vec2(Float.MAX_VALUE, Float.MAX_VALUE);
-   public static final Vec2 MIN = new Vec2(Float.MIN_VALUE, Float.MIN_VALUE);
    public static final Codec<Vec2> CODEC = Codec.FLOAT
       .listOf()
       .comapFlatMap(input -> Util.fixedSize(input, 2).map(floats -> new Vec2((Float)floats.get(0), (Float)floats.get(1))), vec -> List.of(vec.x, vec.y));

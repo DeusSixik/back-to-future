@@ -1,7 +1,9 @@
 package com.futureold.entity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBed;
@@ -28,6 +30,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.scoreboard.ScorePlayerTeam;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -46,6 +49,7 @@ import com.futureold.entity.ai.GroundPathNavigation;
 import com.futureold.entity.ai.LookControl;
 import com.futureold.entity.ai.MobAi;
 import com.futureold.entity.ai.MoveControl;
+import com.futureold.item.FrostWalker;
 import com.futureold.item.ModItems;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
@@ -66,9 +70,11 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * by their speed. TNT makes it explosive: fire, a burning arrow, a redstone signal at it, flint and steel or a fire
  * charge light it (120 ticks), an explosion lights it short (15 to 44); lit it cannot be hurt and blows up with power 3
  * (blocks only with mobGriefing), leaving nothing. A magma block makes it hot: what it pushes and the players that push
- * it take sulfur_cube_hot. Shears take the block out (and it picks nothing up for 100 ticks); an empty bucket takes up
- * an adult (item/ItemSulfurCubeBucket, with its block). An adult dying (not of its own explosion) splits into two small
- * ones; it drops its block and 1 or 2 experience.
+ * it take sulfur_cube_hot. Blue ice makes it cold (26.4): moving on the ground, not riding, it freezes the water under
+ * it into frosted ice, as Frost Walker (its archetype's location based effects, SulfurCube.onChangedBlock). Shears take
+ * the block out (and it picks nothing up for 100 ticks); lit, it takes and gives up no block (26.4). An empty bucket
+ * takes up an adult (item/ItemSulfurCubeBucket, with its block). An adult dying (not of its own explosion) splits into
+ * two small ones (from a bucket, as it is: 26.4); it drops its block and 1 or 2 experience.
  * <p>
  * Its moves are 26.3's travel on the server only (the client sees where it is): Entity.move's restitution after
  * collisions (its bounciness, the block's - a slime block, a bed, a shelf mushroom; none on honey - with gravity and
@@ -118,6 +124,10 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
     private final List<SulfurCubes.ContactDamage> contactDamages = new ArrayList<>();
     /** The block the server last applied (collectEquipmentChanges' lastEquipmentItems of the body). */
     private ItemStack appliedBody;
+    /** SulfurCube.activeLocationDependentEffects (26.4). */
+    private final Set<SulfurCubes.LocationEffect> activeLocationEffects = new HashSet<>();
+    /** LivingEntity.lastPos: the block it was last in (on the server). */
+    private ChunkCoordinates lastPos;
     /** LivingEntity.jumping (its jump control's), and noJumpDelay. */
     private boolean jumping;
     private int noJumpDelay;
@@ -275,7 +285,7 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         ItemStack previous = this.appliedBody;
         this.dataWatcher.updateObject(DATA_BODY, stack == null ? null : stack.copy());
         if (!this.worldObj.isRemote && !ItemStack.areItemStacksEqual(previous, stack)) {
-            bodyChanged(stack);
+            bodyChanged(previous, stack);
             if (stack != null) {
                 // SulfurCubeLookControl's turn at once, not on its next tick: 1.7.10's tracker keeps a turn of an
                 // entity's first tick as sent without sending it, so one let out of a bucket would stay turned as it
@@ -288,9 +298,11 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     /**
      * collectEquipmentChanges of the body: holding a block it has no goals and no speed, else its goals again; the old
-     * block's archetype modifiers off, the new one's on (buoyant, explosion, contact damage, knockback, sounds).
+     * block's archetype modifiers off, the new one's on (buoyant, explosion, contact damage, knockback, sounds); the
+     * active location based effects off (replace_disk has nothing to undo), those of the archetypes the old block had
+     * not run at once if their requirements hold (26.4).
      */
-    private void bodyChanged(ItemStack current) {
+    private void bodyChanged(ItemStack previous, ItemStack current) {
         if (current != null) {
             this.ai.goalSelector.removeAllGoals(g -> true);
             this.ai.setSpeed(0.0F);
@@ -335,6 +347,50 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
         // maxUpStep: none while it holds one
         this.stepHeight = current != null ? 0.0F : 0.6F;
+        this.activeLocationEffects.clear();
+        List<SulfurCubes.Archetype> previousArchetypes = SulfurCubes.archetypes(previous);
+        for (SulfurCubes.Archetype a : SulfurCubes.archetypes(current)) {
+            if (previousArchetypes.contains(a)) {
+                continue;
+            }
+            for (SulfurCubes.LocationEffect e : a.location_effects) {
+                if (locationEffectRequirementsHold()) {
+                    applyLocationEffect(e);
+                    this.activeLocationEffects.add(e);
+                }
+            }
+        }
+    }
+
+    /**
+     * SulfurCube.onChangedBlock (26.4): each location based effect of the held block's archetypes runs when its
+     * requirements hold (each time, not only when it becomes active), and is no longer active when they do not.
+     */
+    private void onChangedBlock() {
+        for (SulfurCubes.Archetype a : SulfurCubes.archetypes(getBodyItem())) {
+            for (SulfurCubes.LocationEffect e : a.location_effects) {
+                if (locationEffectRequirementsHold()) {
+                    applyLocationEffect(e);
+                    this.activeLocationEffects.add(e);
+                } else {
+                    // onDeactivated: replace_disk has nothing to undo
+                    this.activeLocationEffects.remove(e);
+                }
+            }
+        }
+    }
+
+    /** The cold archetype's requirements: on the ground and not riding. */
+    private boolean locationEffectRequirementsHold() {
+        return this.onGround && this.ridingEntity == null;
+    }
+
+    /** ReplaceDisk.apply: a mob's only with mobGriefing. */
+    private void applyLocationEffect(SulfurCubes.LocationEffect e) {
+        if (this.worldObj.getGameRules()
+            .getGameRuleBooleanValue("mobGriefing")) {
+            FrostWalker.freezeDisk(this, e.radius);
+        }
     }
 
     /** The archetype's explosion: the server's (collectEquipmentChanges), worked out of the block on the client. */
@@ -359,11 +415,11 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
     }
 
     /**
-     * equipItem: an adult takes one of the stack (what it held, unless it is the same, comes out over it); its absorb
+     * equipItem: an adult (not lit, 26.4) takes one of the stack (what it held, unless it is the same, comes out over it); its absorb
      * sound. True if it took it.
      */
     public boolean equipItem(ItemStack held) {
-        if (isChild()) {
+        if (isChild() || isPrimed()) {
             return false;
         }
         if (hasBodyItem()) {
@@ -385,8 +441,8 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
     }
 
     /** spawnAtLocation at getAttachments().getAverage(PASSENGER): its top. */
-    private void spawnAtTop(ItemStack stack) {
-        entityDropItem(stack, this.height);
+    private EntityItem spawnAtTop(ItemStack stack) {
+        return entityDropItem(stack, this.height);
     }
 
     /** canHoldItem: nothing held, swallowable, an adult. */
@@ -394,19 +450,19 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         return !hasBodyItem() && isSwallowableItem(stack) && !isChild();
     }
 
+    /** readyForShearing: holding a block, not lit (26.4). */
     public boolean readyForShearing() {
-        return hasBodyItem();
+        return hasBodyItem() && !isPrimed();
     }
 
-    /** shear: the block out over it, its eject sound; nothing picked up for 100 ticks. */
+    /** shear: the block out over it; if it came out (26.4), its eject sound and nothing picked up for 100 ticks. */
     public void shear() {
         ItemStack stack = getBodyItem();
         setBody(null);
-        if (stack != null) {
-            spawnAtTop(stack);
+        if (stack != null && spawnAtTop(stack) != null) {
+            playSound(sound("entity.sulfur_cube.eject"), 1.0F, 1.0F);
+            this.pickupTimer = PICKUP_TIMER_DURATION;
         }
-        playSound(sound("entity.sulfur_cube.eject"), 1.0F, 1.0F);
-        this.pickupTimer = PICKUP_TIMER_DURATION;
     }
 
     /**
@@ -560,6 +616,15 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     // ------------------------------------------------------------------ ticking
 
+    /** LivingEntity.checkFallDamage: landing after a fall runs onChangedBlock too (on the server). */
+    @Override
+    protected void fall(float distance) {
+        if (!this.worldObj.isRemote && distance > 0.0F) {
+            onChangedBlock();
+        }
+        super.fall(distance);
+    }
+
     @Override
     public void onUpdate() {
         if (this.worldObj.isRemote) {
@@ -651,6 +716,17 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
 
     @Override
     public void onLivingUpdate() {
+        // LivingEntity.baseTick: onChangedBlock when its block changes
+        if (!this.worldObj.isRemote) {
+            ChunkCoordinates pos = new ChunkCoordinates(
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ));
+            if (!pos.equals(this.lastPos)) {
+                this.lastPos = pos;
+                onChangedBlock();
+            }
+        }
         super.onLivingUpdate();
         pickUpLoot();
         // AgeableMob: the particles of a baby fed to grow
@@ -1057,7 +1133,8 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
             double vz = pz * playerSpeed;
             this.velocityChanged = true;
             float threshold = this.soundSettings.push_threshold;
-            if (vx * vx + vy * vy + vz * vz > threshold * threshold && this.pushSoundCooldown <= 0) {
+            if (this.soundSettings.push != null && vx * vx + vy * vy + vz * vz > threshold * threshold
+                && this.pushSoundCooldown <= 0) {
                 this.pushSoundCooldown = (int) (this.soundSettings.push_cooldown * 20.0F);
                 playSound(sound(this.soundSettings.push), 1.0F, 1.0F);
             }
@@ -1254,7 +1331,9 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         this.motionX -= horizontal[0] * horizontalPower;
         this.motionY += verticalPower * 1.2D;
         this.motionZ -= horizontal[2] * horizontalPower;
-        playSound(sound(this.soundSettings.hit), 1.0F, 1.0F);
+        if (this.soundSettings.hit != null) {
+            playSound(sound(this.soundSettings.hit), 1.0F, 1.0F);
+        }
     }
 
     /** Vec3.normalize: none under 1e-5 long. */
@@ -1311,9 +1390,27 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         if (canExplode() && igniter) {
             if (!this.worldObj.isRemote) {
                 primeTime(false);
+                // FlintAndSteelItem.playSound / FireChargeItem.playSound at its block (26.4)
+                int bx = MathHelper.floor_double(this.posX);
+                int by = MathHelper.floor_double(this.posY);
+                int bz = MathHelper.floor_double(this.posZ);
                 if (held.getItem() == Items.flint_and_steel) {
+                    this.worldObj.playSoundEffect(
+                        bx + 0.5D,
+                        by + 0.5D,
+                        bz + 0.5D,
+                        "fire.ignite",
+                        1.0F,
+                        this.rand.nextFloat() * 0.4F + 0.8F);
                     held.damageItem(1, player);
                 } else {
+                    this.worldObj.playSoundEffect(
+                        bx + 0.5D,
+                        by + 0.5D,
+                        bz + 0.5D,
+                        FutureOld.MOD_ID + ":item.firecharge.use",
+                        1.0F,
+                        (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
                     usePlayerItem(player, held);
                 }
                 player.addStat(StatList.objectUseStats[net.minecraft.item.Item.getIdFromItem(held.getItem())], 1);
@@ -1427,6 +1524,8 @@ public class EntitySulfurCube extends EntityAgeable implements AiMob, BucketMob 
         }
         to.hurtResistantTime = this.hurtResistantTime;
         to.timeUntilPortal = this.timeUntilPortal;
+        // Bucketable (26.4): from a bucket, never despawning
+        to.setFromBucket(fromBucket());
         if (team != null) {
             this.worldObj.getScoreboard()
                 .func_151392_a(to.getUniqueID()

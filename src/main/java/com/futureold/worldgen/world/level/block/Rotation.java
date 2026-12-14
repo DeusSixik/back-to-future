@@ -1,12 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.Rotation (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.Rotation (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.math.OctahedralGroup;
 import com.futureold.worldgen.serialization.Codec;
 import java.util.List;
-import java.util.function.IntFunction;
 import com.futureold.worldgen.core.Direction;
-import com.futureold.worldgen.util.ByIdMap;
 import com.futureold.worldgen.util.ExtraCodecs;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.StringRepresentable;
@@ -18,7 +16,6 @@ public enum Rotation implements StringRepresentable {
    CLOCKWISE_180(2, "180", OctahedralGroup.ROT_180_FACE_XZ),
    COUNTERCLOCKWISE_90(3, "counterclockwise_90", OctahedralGroup.ROT_90_Y_POS);
 
-   public static final IntFunction<Rotation> BY_ID = ByIdMap.continuous(Rotation::getIndex, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
    public static final Codec<Rotation> CODEC = StringRepresentable.fromEnum(Rotation::values);
    @Deprecated
    public static final Codec<Rotation> LEGACY_CODEC = ExtraCodecs.legacyEnum(Rotation::valueOf);

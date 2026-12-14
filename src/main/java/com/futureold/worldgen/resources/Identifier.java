@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.resources.Identifier (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.resources.Identifier (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.resources;
 
 import com.futureold.worldgen.serialization.Codec;

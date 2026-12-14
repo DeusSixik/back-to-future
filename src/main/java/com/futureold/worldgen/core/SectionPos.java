@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.core.SectionPos (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.core.SectionPos (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.core;
 
 import java.util.Spliterators.AbstractSpliterator;

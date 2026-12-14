@@ -100,9 +100,9 @@ public class EntityParrot extends EntityModTamable {
 
     static {
         for (String id : new String[] { "blaze", "bogged", "breeze", "camel_husk", "creaking", "creeper", "drowned",
-            "elder_guardian", "ender_dragon", "endermite", "evoker", "ghast", "guardian", "hoglin", "husk", "illusioner",
-            "magma_cube", "parched", "phantom", "piglin", "piglin_brute", "pillager", "ravager", "shulker", "silverfish",
-            "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton",
+            "elder_guardian", "ender_dragon", "endermite", "evoker", "frostbite", "ghast", "guardian", "hoglin", "husk",
+            "illusioner", "magma_cube", "parched", "phantom", "piglin", "piglin_brute", "pillager", "ravager", "shulker",
+            "silverfish", "skeleton", "slime", "spider", "stray", "vex", "vindicator", "warden", "witch", "wither", "wither_skeleton",
             "zoglin", "zombie", "zombie_horse", "zombie_nautilus", "zombie_villager" }) {
             MOB_SOUND_MAP.put(id, FutureOld.MOD_ID + ":entity.parrot.imitate." + id);
         }

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
 import com.google.common.collect.ImmutableList;
@@ -7,7 +7,6 @@ import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.QuartPos;
@@ -17,13 +16,11 @@ import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.LevelHeightAccessor;
-import com.futureold.worldgen.world.level.NoiseColumn;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.block.Mirror;
 import com.futureold.worldgen.world.level.block.Rotation;
-import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
-import com.futureold.worldgen.world.level.levelgen.Heightmap;
+import com.futureold.worldgen.world.level.levelgen.NoiseColumn;
 import com.futureold.worldgen.world.level.levelgen.RandomState;
 import com.futureold.worldgen.world.level.levelgen.WorldgenRandom;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
@@ -101,7 +98,7 @@ public class RuinedPortalStructure extends Structure {
          templateLocation = Identifier.withDefaultNamespace(STRUCTURE_LOCATION_PORTALS[random.nextInt(STRUCTURE_LOCATION_PORTALS.length)]);
       }
 
-      StructureTemplate template = com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager.INSTANCE /* futureold: the mod's templates */.getOrCreate(templateLocation);
+      StructureTemplate template = com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager.INSTANCE /* futureold: the mod's templates */.getOrEmpty(templateLocation);
       Rotation rotation = Util.getRandom(Rotation.values(), random);
       Mirror mirror = random.nextFloat() < 0.5F ? Mirror.NONE : Mirror.FRONT_BACK;
       BlockPos pivot = new BlockPos(template.getSize().getX() / 2, 0, template.getSize().getZ() / 2);
@@ -111,7 +108,7 @@ public class RuinedPortalStructure extends Structure {
       BlockPos basePosition = context.chunkPos().getWorldPosition();
       BoundingBox boundingBox = template.getBoundingBox(basePosition, rotation, pivot, mirror);
       BlockPos center = boundingBox.getCenter();
-      int surfaceY = chunkGenerator.getBaseHeight(
+      int surfaceY = chunkGenerator.getFirstFreeHeight(
             center.getX(), center.getZ(), RuinedPortalPiece.getHeightMapType(setup.placement()), heightAccessor, randomState
          )
          - 1;
@@ -127,7 +124,7 @@ public class RuinedPortalStructure extends Structure {
                   setup.canBeCold()
                      && isCold(
                         origin,
-                        context.biomeResolver()
+                        context.noiseBiomeResolver()
                            .getNoiseBiome(QuartPos.fromBlock(origin.getX()), QuartPos.fromBlock(origin.getY()), QuartPos.fromBlock(origin.getZ())),
                         chunkGenerator.getSeaLevel()
                      ),
@@ -206,20 +203,16 @@ public class RuinedPortalStructure extends Structure {
          new BlockPos(boundingBox.minX(), 0, boundingBox.maxZ()),
          new BlockPos(boundingBox.maxX(), 0, boundingBox.maxZ())
       );
-      List<NoiseColumn> columns = bottomCorners.stream()
-         .map(p -> generator.getBaseColumn(p.getX(), p.getZ(), heightAccessor, randomState))
-         .collect(Collectors.toList());
-      Heightmap.Types heightmap = verticalPlacement == RuinedPortalPiece.VerticalPlacement.ON_OCEAN_FLOOR
-         ? Heightmap.Types.OCEAN_FLOOR_WG
-         : Heightmap.Types.WORLD_SURFACE_WG;
+      List<NoiseColumn> columns = bottomCorners.stream().map(p -> generator.getBaseColumn(p.getX(), p.getZ(), heightAccessor, randomState)).toList();
+      boolean onOceanFloor = verticalPlacement == RuinedPortalPiece.VerticalPlacement.ON_OCEAN_FLOOR;
 
       int projectedY;
       for (projectedY = newY; projectedY > minY; projectedY--) {
          int cornersOnSolidGround = 0;
 
          for (NoiseColumn column : columns) {
-            BlockState blockState = column.getBlock(projectedY);
-            if (heightmap.isOpaque().test(blockState)) {
+            boolean matches = onOceanFloor ? column.isSolid(projectedY) : !column.isEmpty(projectedY);
+            if (matches) {
                if (++cornersOnSolidGround == 3) {
                   return projectedY;
                }

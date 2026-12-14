@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.BlockPredicateFilter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.BlockPredicateFilter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -18,7 +18,7 @@ public record BlockPredicateFilter(BlockPredicate predicate) implements Placemen
 
    @Override
    public boolean shouldPlace(final PlacementContext context, final RandomSource random, final BlockPos origin) {
-      return this.predicate.test(context.getLevel(), origin);
+      return this.predicate.test(context.level(), origin);
    }
 
    @Override

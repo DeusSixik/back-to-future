@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.CaveVines (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.CaveVines (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.function.ToIntFunction;
@@ -12,7 +12,7 @@ public interface CaveVines {
    BooleanProperty BERRIES = BlockStateProperties.BERRIES;
 
    static boolean hasGlowBerries(final BlockState state) {
-      return state.hasProperty(BERRIES) && state.getValue(BERRIES);
+      return state.getValueOrElse(BERRIES, false);
    }
 
    static ToIntFunction<BlockState> emission(final int lightEmission) {

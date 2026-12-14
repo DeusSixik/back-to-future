@@ -23,6 +23,7 @@
   "Silverfish",
   "futureold.endermite",
   "futureold.fox",
+  "futureold.frostbite",
   "futureold.rabbit"
  ],
  "cannot_be_pushed_onto_boats": [
@@ -68,6 +69,7 @@
   "Zombie",
   "futureold.bogged",
   "futureold.breeze",
+  "futureold.frostbite",
   "futureold.husk",
   "futureold.stray"
  ],
@@ -87,11 +89,24 @@
   "futureold.turtle",
   "futureold.zombie_nautilus"
  ],
- "freeze_immune_entity_types": [
+ "immune_to_freezing": [
+  "PigZombie",
+  "Skeleton",
   "SnowMan",
   "WitherBoss",
+  "Zombie",
+  "futureold.bogged",
+  "futureold.camel_husk",
+  "futureold.drowned",
+  "futureold.frostbite",
+  "futureold.husk",
+  "futureold.parched",
+  "futureold.phantom",
   "futureold.polar_bear",
-  "futureold.stray"
+  "futureold.stray",
+  "futureold.zoglin",
+  "futureold.zombie_nautilus",
+  "futureold.zombie_villager"
  ],
  "illager_friends": [
   "futureold.evoker",
@@ -116,5 +131,9 @@
   "Blaze",
   "LavaSlime",
   "futureold.strider"
+ ],
+ "does_not_break_brittle_ice": [
+  "futureold.frostbite",
+  "futureold.stray"
  ]
 }

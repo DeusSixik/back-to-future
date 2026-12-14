@@ -103,6 +103,7 @@
     "early.MixinBlockWall",
     "early.MixinEntity",
     "early.MixinEntityLivingBase",
+    "early.MixinEntityLivingBasePotionColor",
     "early.MixinEntityLivingBaseFall",
     "early.MixinWorldOpenSounds",
     "early.MixinWorldMoodSound",
@@ -110,6 +111,7 @@
     "early.MixinBlockRedstoneComparatorSounds",
     "early.MixinBlockRedstoneTorchSounds",
     "early.MixinBlockLiquidSounds",
+    "early.MixinBlockLiquidBrittleIce",
     "early.MixinTileEntityEnderChestSounds",
     "early.MixinTileEntityBeaconSounds",
     "early.MixinContainerEnchantmentSounds",
@@ -178,6 +180,8 @@
     "early.MixinArmorProperties",
     "early.MixinEntityItem",
     "early.MixinBlockFire",
+    "early.MixinBlockSnow",
+    "early.MixinBlockMushroom",
     "early.MixinBlockCactus",
     "early.MixinMobSpawnerBaseLogic",
     "early.MixinBlockMobSpawner",
@@ -235,6 +239,7 @@
     "early.client.MixinRenderManager",
     "early.client.MixinItemMonsterPlacer",
     "early.client.MixinBlockCommandBlockIcons",
+    "early.client.MixinBlockJukeboxIcons",
     "early.client.MixinRenderLiving",
     "early.client.MixinRenderGlobal",
     "early.client.MixinItemPotionIcons",
@@ -265,7 +270,9 @@
     "early.client.AccessorInventoryEffectRenderer",
     "early.client.MixinBlockLiquid",
     "early.client.MixinItemBlockSnow",
-    "early.client.MixinBlockFarmland"
+    "early.client.MixinBlockFarmland",
+    "early.client.MixinBlockBreakable",
+    "early.client.MixinBlockFireParticles"
   ],
   "server": []
 }

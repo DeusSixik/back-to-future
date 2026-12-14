@@ -106,6 +106,7 @@ public class ItemModSpawnEgg extends Item {
             case "stray":
             case "bogged":
             case "drowned":
+            case "frostbite":
             case "piglin":
             case "piglin_brute":
             case "goat":

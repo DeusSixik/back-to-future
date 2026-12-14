@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.biome.BiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.biome.BiomeSource (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.biome;
 
 import com.futureold.worldgen.guava.Suppliers;
@@ -6,8 +6,8 @@ import com.google.common.collect.ImmutableSet;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
-import java.util.List;
 import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -69,7 +69,7 @@ public abstract class BiomeSource {
          return null;
       }
 
-      BiomeResolver resolver = this.createCachingResolver(randomState);
+      NoiseBiomeResolver resolver = this.createCachingResolver(randomState);
       int sampleRadius = Math.floorDiv(searchRadius, sampleResolutionHorizontal);
       int[] sampleYs = Mth.outFromOrigin(origin.getY(), level.getMinY() + 1, level.getMaxY() + 1, sampleResolutionVertical).toArray();
 
@@ -106,7 +106,7 @@ public abstract class BiomeSource {
       int noiseCenterZ = QuartPos.fromBlock(originZ);
       int noiseRadius = QuartPos.fromBlock(searchRadius);
       int noiseY = QuartPos.fromBlock(originY);
-      BiomeResolver resolver = this.createCachingResolver(randomState);
+      NoiseBiomeResolver resolver = this.createCachingResolver(randomState);
       Pair<BlockPos, Holder<Biome>> result = null;
       int found = 0;
       int startRadius = findClosest ? 0 : noiseRadius;
@@ -151,18 +151,18 @@ public abstract class BiomeSource {
       return result;
    }
 
-   public final BiomeResolver createUncachedResolver(final RandomState randomState) {
+   public final NoiseBiomeResolver createUncachedResolver(final RandomState randomState) {
       return this.createResolver(randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED));
    }
 
-   public final BiomeResolver createCachingResolver(final RandomState randomState) {
+   public final NoiseBiomeResolver createCachingResolver(final RandomState randomState) {
       SamplerContext context = SamplerContext.builder().enableCaches().build();
       return this.createResolver(randomState.createClimateSampler(context));
    }
 
-   public abstract BiomeResolver createResolver(Climate.Sampler sampler);
+   public abstract NoiseBiomeResolver createResolver(Climate.Sampler sampler);
 
-   public BiomeResolver createResolverForChunk(
+   public NoiseBiomeResolver createResolverForChunk(
       final Climate.Sampler sampler,
       final int minQuartX,
       final int minQuartY,
@@ -174,6 +174,6 @@ public abstract class BiomeSource {
       return this.createResolver(sampler);
    }
 
-   public void addDebugInfo(final List<String> result, final BlockPos feetPos, final Climate.Sampler sampler) {
+   public void addDebugInfo(final BiConsumer<String, String> addFact, final BlockPos feetPos, final Climate.Sampler sampler) {
    }
 }

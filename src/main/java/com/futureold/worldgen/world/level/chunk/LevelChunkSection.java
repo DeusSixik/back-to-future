@@ -19,6 +19,11 @@ public final class LevelChunkSection {
         this.baseZ = chunk.getPos().getMinBlockZ();
     }
 
+    /** 26.4's lock while generation writes (one thread writes a generated column here). */
+    public void acquire() {}
+
+    public void release() {}
+
     public BlockState getBlockState(int x, int y, int z) {
         return chunk.getBlockState(baseX + x, baseY + y, baseZ + z);
     }

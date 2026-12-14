@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.NoiseRouterData (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.NoiseRouterData (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.fastutil.floats.FloatList;
@@ -235,7 +235,7 @@ public class NoiseRouterData {
 
    private static DensityFunction postProcess(final DensityFunction slide, final int cellSizeXz, final int cellSizeY) {
       DensityFunction blended = DensityFunctions.blendDensity(slide);
-      return DensityFunctions.interpolated(DensityFunctions.mul(blended, DensityFunctions.constant(0.64F)), cellSizeXz, cellSizeY).squeeze();
+      return DensityFunctions.linearUpscale(DensityFunctions.mul(blended, DensityFunctions.constant(0.64F)), cellSizeXz, cellSizeY).squeeze();
    }
 
    protected static NoiseRouter overworld(final HolderGetter<DensityFunction> functions, final OverworldFunctionSet<ResourceKey<DensityFunction>> functionNames) {
@@ -416,7 +416,7 @@ public class NoiseRouterData {
       final int cellSizeXz,
       final int cellSizeY
    ) {
-      return DensityFunctions.interpolated(
+      return DensityFunctions.linearUpscale(
          DensityFunctions.rangeChoice(y, minYInclusive, maxYInclusive + 1, whenInRange, DensityFunctions.constant(whenOutOfRange)), cellSizeXz, cellSizeY
       );
    }

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.data.worldgen.placement.PlacementUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.data.worldgen.placement.PlacementUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.data.worldgen.placement;
 
 import java.util.List;

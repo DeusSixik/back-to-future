@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.JigsawStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.JigsawStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -17,7 +17,7 @@ import com.futureold.worldgen.util.ExtraCodecs;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.dimension.DimensionType;
 import com.futureold.worldgen.world.level.levelgen.Heightmap;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.heightproviders.HeightProvider;
 import com.futureold.worldgen.world.level.levelgen.structure.Structure;
 import com.futureold.worldgen.world.level.levelgen.structure.StructureType;
@@ -146,7 +146,7 @@ public final class JigsawStructure extends Structure {
    @Override
    public Optional<Structure.GenerationStub> findGenerationPoint(final Structure.GenerationContext context) {
       ChunkPos chunkPos = context.chunkPos();
-      int height = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+      int height = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
       BlockPos startPos = new BlockPos(chunkPos.getMinBlockX(), height, chunkPos.getMinBlockZ());
       return JigsawPlacement.addPieces(
          context,

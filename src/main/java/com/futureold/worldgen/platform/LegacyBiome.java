@@ -1,7 +1,9 @@
 package com.futureold.worldgen.platform;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -56,7 +58,8 @@ import com.google.gson.JsonObject;
  * their columns' biomes: 26.3's sources there read no depth.
  * <p>
  * Ids: config/futureold.cfg, section {@code biomes26}, by default from {@link #FIRST_ID} (free in vanilla and the
- * mods next to it: HBM 80…126); an id another biome has stops the game with what to change.
+ * mods next to it: HBM 80…126); an id another biome has stops the game with what to change. Biomes of later versions
+ * ({@link #ADDED}) take theirs after all the others, so that no default id moves.
  */
 public final class LegacyBiome extends BiomeGenBase {
 
@@ -69,6 +72,12 @@ public final class LegacyBiome extends BiomeGenBase {
     public static int defaultSky = 0x78A7FF, defaultFog = 0xC0D8FF;
     private static final int DEFAULT_WATER_FOG = 0x050533;
     private static final float DEFAULT_WATER_FOG_END = 96.0F;
+
+    /**
+     * Biomes of versions after the first port (26.3), in the order they came: their default ids follow the End's, so
+     * the others' stay (a config written before has only theirs).
+     */
+    private static final List<String> ADDED = Arrays.asList("ice_caves");
 
     private static final List<LegacyBiome> ALL = new ArrayList<>();
     private static final Map<String, LegacyBiome> BY_NAME = new HashMap<>();
@@ -161,9 +170,12 @@ public final class LegacyBiome extends BiomeGenBase {
             defaultFog = color(a.get("minecraft:visual/fog_color"), defaultFog);
         }
         int next = FIRST_ID;
-        next = register("is_overworld", SEA_LEVEL, "overworld", next);
-        next = register("is_nether", seaLevel("nether"), "the_nether", next);
-        register("is_end", seaLevel("end"), "the_end", next);
+        next = register("is_overworld", SEA_LEVEL, "overworld", next, false);
+        next = register("is_nether", seaLevel("nether"), "the_nether", next, false);
+        next = register("is_end", seaLevel("end"), "the_end", next, false);
+        next = register("is_overworld", SEA_LEVEL, "overworld", next, true);
+        next = register("is_nether", seaLevel("nether"), "the_nether", next, true);
+        register("is_end", seaLevel("end"), "the_end", next, true);
         ModConfig.saveIfChanged();
         FutureOld.LOGGER.info("26.3's biomes: {} (ids {})", ALL.size(), FIRST_ID + "…");
     }
@@ -176,8 +188,11 @@ public final class LegacyBiome extends BiomeGenBase {
             .getAsInt();
     }
 
-    /** The biomes of a tag of 26.3, by name, their ids from {@code next} by default; the next id after them. */
-    private static int register(String tag, int seaLevel, String dimensionType, int next) {
+    /**
+     * The biomes of a tag of 26.3, by name (or, {@code added}, those of {@link #ADDED} in its order), their ids from
+     * {@code next} by default; the next id after them.
+     */
+    private static int register(String tag, int seaLevel, String dimensionType, int next, boolean added) {
         // The sky and fog a biome does not set are its dimension's (EnvironmentAttributes: else black): the End's
         // sky is black, not the overworld's blue
         int dimensionSky = 0, dimensionFog = 0;
@@ -191,11 +206,16 @@ public final class LegacyBiome extends BiomeGenBase {
         for (JsonElement e : DataPack.read("minecraft", "tags/worldgen/biome/" + tag + ".json")
             .getAsJsonObject()
             .getAsJsonArray("values")) {
-            if (e.isJsonPrimitive() && !BY_NAME.containsKey(strip(e.getAsString()))) {
+            if (e.isJsonPrimitive() && !BY_NAME.containsKey(strip(e.getAsString()))
+                && ADDED.contains(strip(e.getAsString())) == added) {
                 names.add(strip(e.getAsString()));
             }
         }
-        Collections.sort(names);
+        if (added) {
+            names.sort(Comparator.comparingInt(ADDED::indexOf));
+        } else {
+            Collections.sort(names);
+        }
         for (String name : names) {
             int id = ModConfig.biomeId(name, next++);
             BiomeGenBase taken = id >= 0 && id < 256 ? BiomeGenBase.getBiomeGenArray()[id] : null;

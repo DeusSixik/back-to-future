@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.AABB (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.AABB (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys;
 
 import java.util.List;
@@ -437,8 +437,29 @@ public class AABB {
    }
 
    public static AABB ofSize(final Vec3 center, final double sizeX, final double sizeY, final double sizeZ) {
+      return ofRadius(center, sizeX / 2.0, sizeY / 2.0, sizeZ / 2.0);
+   }
+
+   public static AABB ofRadius(final Vec3 center, final double xAdd, final double yAdd, final double zAdd) {
+      return sizedAround(center, xAdd, yAdd, zAdd, xAdd, yAdd, zAdd);
+   }
+
+   public static AABB sizedAround(
+      final Vec3 center,
+      final double negativeSizeX,
+      final double negativeSizeY,
+      final double negativeSizeZ,
+      final double positiveSizeX,
+      final double positiveSizeY,
+      final double positiveSizeZ
+   ) {
       return new AABB(
-         center.x - sizeX / 2.0, center.y - sizeY / 2.0, center.z - sizeZ / 2.0, center.x + sizeX / 2.0, center.y + sizeY / 2.0, center.z + sizeZ / 2.0
+         center.x - negativeSizeX,
+         center.y - negativeSizeY,
+         center.z - negativeSizeZ,
+         center.x + positiveSizeX,
+         center.y + positiveSizeY,
+         center.z + positiveSizeZ
       );
    }
 

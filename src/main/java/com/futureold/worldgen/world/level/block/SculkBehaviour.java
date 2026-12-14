@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SculkBehaviour (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SculkBehaviour (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.Collection;
@@ -19,7 +19,7 @@ public interface SculkBehaviour {
          if (facings == null) {
             return ((SculkVeinBlock)Blocks.SCULK_VEIN).getSameSpaceSpreader().spreadAll(level.getBlockState(pos), level, pos, postProcess) > 0L;
          } else if (!facings.isEmpty()) {
-            return !state.isAir() && !state.getFluidState().is(Fluids.WATER) ? false : SculkVeinBlock.regrow(level, pos, state, facings);
+            return !state.isAir() && !state.getFluidState().isSourceOfType(Fluids.WATER) ? false : SculkVeinBlock.regrow(level, pos, state, facings);
          } else {
             return SculkBehaviour.super.attemptSpreadVein(level, pos, state, facings, postProcess);
          }

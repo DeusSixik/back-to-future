@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.LeavesBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.LeavesBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.OptionalInt;
@@ -78,7 +78,7 @@ public class LeavesBlock extends Block implements SimpleWaterloggedBlock {
       }
 
       int distanceFromNeighbor = getDistanceAt(neighbourState) + 1;
-      if (distanceFromNeighbor != 1 || state.getValue(DISTANCE) != distanceFromNeighbor) {
+      if (state.getValue(DISTANCE) != distanceFromNeighbor) {
          ticks.scheduleTick(pos, this, 1);
       }
 
@@ -107,14 +107,15 @@ public class LeavesBlock extends Block implements SimpleWaterloggedBlock {
    public static OptionalInt getOptionalDistanceAt(final BlockState state) {
       if (state.is(BlockTags.PREVENTS_NEARBY_LEAF_DECAY)) {
          return OptionalInt.of(0);
-      } else {
-         return state.hasProperty(DISTANCE) ? OptionalInt.of(state.getValue(DISTANCE)) : OptionalInt.empty();
       }
+
+      Integer distance = state.getValueOrElse(DISTANCE, null);
+      return distance != null ? OptionalInt.of(distance) : OptionalInt.empty();
    }
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override

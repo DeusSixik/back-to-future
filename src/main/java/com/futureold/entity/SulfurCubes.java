@@ -123,6 +123,8 @@ public final class SulfurCubes {
         public Sounds sounds;
         public Explosion explosion;
         public ContactDamage contact_damage;
+        /** location_based_effects (26.4): run by SulfurCube.onChangedBlock while it holds the archetype's block. */
+        public List<LocationEffect> location_effects = new ArrayList<>();
         /** Its modifiers as 1.7.10's (transient: not saved). */
         transient List<AttributeModifier> built;
     }
@@ -148,7 +150,18 @@ public final class SulfurCubes {
         }
     }
 
-    /** SoundSettings (the sounds' 26.3 names). */
+    /**
+     * The one location based effect 26.4 has (the generator checks): the cold archetype's replace_disk of frosted ice
+     * (age 0) under it, Frost Walker's (item/FrostWalker.freezeDisk: height 1, offset (0, -1, 0), air above, water
+     * source, unobstructed, block_place), on the ground and not riding; its radius here.
+     */
+    public static final class LocationEffect {
+
+        public String type;
+        public float radius;
+    }
+
+    /** SoundSettings (the sounds' 26.3 names; since 26.4 either may be missing: null, no sound). */
     public static final class Sounds {
 
         public String hit;

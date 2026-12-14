@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.blockpredicates;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -22,6 +22,7 @@ public interface BlockPredicateType<P extends BlockPredicate> {
    BlockPredicateType<UnobstructedPredicate> UNOBSTRUCTED = register("unobstructed", UnobstructedPredicate.CODEC);
    BlockPredicateType<HeightRangePredicate> HEIGHT_RANGE = register("height_range", HeightRangePredicate.CODEC);
    BlockPredicateType<VolumeMatchPredicate> VOLUME_MATCH = register("volume_match", VolumeMatchPredicate.CODEC);
+   BlockPredicateType<BelowHeightmapPredicate> BELOW_HEIGHTMAP = register("below_heightmap", BelowHeightmapPredicate.CODEC);
 
    MapCodec<P> codec();
 

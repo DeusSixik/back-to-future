@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.NoiseRouter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.NoiseRouter (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.futureold.worldgen.world.level.biome.Climate;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySamplerSet;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.DfRewriteRule;
 
 public record NoiseRouter(
    DensityFunction temperature,
@@ -30,6 +31,19 @@ public record NoiseRouter(
          )
          .apply(i, NoiseRouter::new)
    );
+
+   public NoiseRouter rewrite(final DfRewriteRule rule) {
+      return new NoiseRouter(
+         rule.rewrite(this.temperature),
+         rule.rewrite(this.vegetation),
+         rule.rewrite(this.continents),
+         rule.rewrite(this.erosion),
+         rule.rewrite(this.depth),
+         rule.rewrite(this.ridges),
+         rule.rewrite(this.chunkSurfaceLevel),
+         rule.rewrite(this.finalDensity)
+      );
+   }
 
    public Climate.Sampler createClimateSampler(final DensitySamplerSet densitySamplers) {
       return new Climate.Sampler(

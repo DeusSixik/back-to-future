@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SculkVeinBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SculkVeinBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.Collection;
@@ -164,7 +164,7 @@ public class SculkVeinBlock extends MultifaceSpreadeableBlock implements SculkBe
             }
 
             FluidState fluidState = existingState.getFluidState();
-            if (!fluidState.isEmpty() && !fluidState.is(Fluids.WATER)) {
+            if (!fluidState.isEmpty() && !fluidState.isSourceOfType(Fluids.WATER)) {
                return false;
             } else {
                return existingState.is(BlockTags.FIRE)

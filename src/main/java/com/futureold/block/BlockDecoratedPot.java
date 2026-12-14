@@ -278,6 +278,7 @@ public class BlockDecoratedPot extends Block implements ITileEntityProvider {
         if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockDecoratedPot)
             || !(projectile instanceof EntityArrow || projectile instanceof EntitySnowball
                 || projectile instanceof EntityEgg
+                || projectile instanceof com.futureold.entity.EntityIceBall
                 || projectile instanceof EntityFireball
                 || projectile instanceof com.futureold.entity.EntityModFirework)) {
             return;

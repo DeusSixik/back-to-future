@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.carver.WorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.carver.WorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.carver;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -13,7 +13,7 @@ import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.chunk.CarverOutput;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 
 public interface WorldCarver {
    Codec<WorldCarver> DIRECT_CODEC = BuiltInRegistries.CARVER_TYPE.byNameCodec().dispatch(WorldCarver::codec, Function.identity());
@@ -67,7 +67,7 @@ public interface WorldCarver {
       }
    }
 
-   boolean carve(WorldGenerationContext context, RandomSource random, ChunkPos chunkPos, ChunkPos sourceChunkPos, CarverOutput output);
+   boolean carve(VerticalAnchor.Context verticalAnchorContext, RandomSource random, ChunkPos chunkPos, ChunkPos sourceChunkPos, CarverOutput output);
 
    boolean isStartChunk(RandomSource random);
 

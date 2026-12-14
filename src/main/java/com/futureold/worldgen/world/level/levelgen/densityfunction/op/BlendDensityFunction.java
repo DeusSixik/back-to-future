@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.op.BlendDensityFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.op.BlendDensityFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.op;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -51,11 +51,11 @@ public record BlendDensityFunction(DensityFunction input) implements DensityFunc
          if (blender != null && !blender.isEmpty()) {
             int index = 0;
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-               int blockZ = volume.blockZ(z);
+            for (int x = 0; x < volume.sizeX(); x++) {
+               int blockX = volume.blockX(x);
 
-               for (int x = 0; x < volume.sizeX(); x++) {
-                  int blockX = volume.blockX(x);
+               for (int z = 0; z < volume.sizeZ(); z++) {
+                  int blockZ = volume.blockZ(z);
 
                   for (int y = 0; y < volume.sizeY(); y++) {
                      int blockY = volume.blockY(y);

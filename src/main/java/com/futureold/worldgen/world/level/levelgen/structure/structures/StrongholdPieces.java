@@ -1,8 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.Codec;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
@@ -70,7 +70,7 @@ public class StrongholdPieces {
    private static final StrongholdPieces.SmoothStoneSelector SMOOTH_STONE_SELECTOR = new StrongholdPieces.SmoothStoneSelector();
 
    public static void resetPieces() {
-      currentPieces = Lists.newArrayList();
+      currentPieces = new ArrayList<>();
 
       for (StrongholdPieces.PieceWeight piece : STRONGHOLD_PIECE_WEIGHTS) {
          piece.placeCount = 0;
@@ -1162,7 +1162,7 @@ public class StrongholdPieces {
    public static class StartPiece extends StrongholdPieces.StairsDown {
       public StrongholdPieces.@Nullable PieceWeight previousPiece;
       public StrongholdPieces.@Nullable PortalRoom portalRoomPiece;
-      public final List<StructurePiece> pendingChildren = Lists.newArrayList();
+      public final List<StructurePiece> pendingChildren = new ArrayList<>();
 
       public StartPiece(final RandomSource random, final int west, final int north) {
          super(StructurePieceType.STRONGHOLD_START, 0, west, north, getRandomHorizontalDirection(random));

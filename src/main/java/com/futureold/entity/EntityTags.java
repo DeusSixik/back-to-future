@@ -21,8 +21,8 @@ import com.google.gson.reflect.TypeToken;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * 26.3's entity type tags the mod follows, by 1.7.10's entity names (entity_tags.json; freeze_immune_entity_types: block/
- * BlockPowderSnow, sensitive_to_impaling: item/Tridents): fall_damage_immune takes no
+ * 26.3's entity type tags the mod follows, by 1.7.10's entity names (entity_tags.json; immune_to_freezing: entity/Freezing,
+ * block/BlockPowderSnow, sensitive_to_impaling: item/Tridents): fall_damage_immune takes no
  * fall damage (LivingEntity.causeFallDamage does nothing for them).
  */
 public final class EntityTags {

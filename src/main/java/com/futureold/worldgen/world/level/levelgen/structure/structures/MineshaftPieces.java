@@ -1,7 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
@@ -914,7 +914,7 @@ public class MineshaftPieces {
    }
 
    public static class MineShaftRoom extends MineshaftPieces.MineShaftPiece {
-      private final List<BoundingBox> childEntranceBoxes = Lists.newLinkedList();
+      private final List<BoundingBox> childEntranceBoxes = new ArrayList<>();
 
       public MineShaftRoom(final int genDepth, final RandomSource random, final int west, final int north, final MineshaftStructure.Type type) {
          super(

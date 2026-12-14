@@ -8,9 +8,9 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.QuartPos;
 import com.futureold.worldgen.core.SectionPos;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.world.level.biome.Biome;
 import com.futureold.worldgen.world.level.biome.BiomeResolver;
+import com.futureold.worldgen.world.level.biome.NoiseBiomeResolver;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.LevelHeightAccessor;
 import com.futureold.worldgen.world.level.block.Blocks;
@@ -20,9 +20,10 @@ import com.futureold.worldgen.world.level.levelgen.Heightmap;
 /**
  * Shim of 26.3's {@code ChunkAccess} for generation: a column of 16×16 block states over the world's height (one
  * array per section, made at the first non-air block), its heightmaps, and the positions 26.3 marks for post
- * processing (fluids to wake). The heightmap methods are 26.3's.
+ * processing (fluids to wake). The heightmap methods are 26.3's. Biomes are the noise biomes (quarts, as 26.3 kept
+ * them); 26.4's per-block biome ({@link #getBiome}) is their zoom, which the generator gives ({@link #setBiomeZoom}).
  */
-public class ChunkAccess implements LevelHeightAccessor {
+public class ChunkAccess implements LevelHeightAccessor, BiomeResolver {
 
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
@@ -177,6 +178,10 @@ public class ChunkAccess implements LevelHeightAccessor {
         return sectionIndex == -1 ? this.getMinY() : SectionPos.sectionToBlockCoord(this.getSectionYFromSectionIndex(sectionIndex));
     }
 
+    public void setHeightmap(final Heightmap.Types key, final long[] data) {
+        this.getOrCreateHeightmapUnprimed(key).setRawData(this, key, data);
+    }
+
     public Heightmap getOrCreateHeightmapUnprimed(final Heightmap.Types type) {
         return this.heightmaps.computeIfAbsent(type, k -> new Heightmap(this, k));
     }
@@ -202,7 +207,7 @@ public class ChunkAccess implements LevelHeightAccessor {
     public Holder<Biome> getNoiseBiome(final int quartX, final int quartY, final int quartZ) {
         int quartMinY = QuartPos.fromBlock(this.getMinY());
         int quartMaxY = quartMinY + QuartPos.fromBlock(this.getHeight()) - 1;
-        int clampedQuartY = Mth.clamp(quartY, quartMinY, quartMaxY);
+        int clampedQuartY = Math.max(quartMinY, Math.min(quartMaxY, quartY));
         int sectionIndex = this.getSectionIndex(QuartPos.toBlock(clampedQuartY));
         return this.biomes[sectionIndex << 6 | (quartX & 3) << 4 | (clampedQuartY & 3) << 2 | (quartZ & 3)];
     }
@@ -218,7 +223,7 @@ public class ChunkAccess implements LevelHeightAccessor {
     }
 
     @SuppressWarnings("unchecked")
-    public void fillBiomesFromNoise(final BiomeResolver biomeResolver) {
+    public void fillBiomesFromNoise(final NoiseBiomeResolver biomeResolver) {
         ChunkPos pos = this.getPos();
         int quartMinX = QuartPos.fromBlock(pos.getMinBlockX());
         int quartMinZ = QuartPos.fromBlock(pos.getMinBlockZ());
@@ -238,9 +243,38 @@ public class ChunkAccess implements LevelHeightAccessor {
         }
     }
 
+    /** The biomes of blocks (26.4 keeps them in the chunk): the noise biomes' zoom, as the generator makes it. */
+    private @Nullable BiomeResolver biomeZoom;
+
+    /** The zoom of this chunk's noise biomes and its neighbours' (26.4's CachedChunkBiomeResolver of createBiomes). */
+    public void setBiomeZoom(final BiomeResolver biomeZoom) {
+        this.biomeZoom = biomeZoom;
+    }
+
+    /** 26.4's: the biome of a block, its y clamped to the chunk. */
+    @Override
+    public Holder<Biome> getBiome(final int x, final int y, final int z) {
+        int clampedY = Math.max(this.getMinY(), Math.min(this.getMaxY(), y));
+        return this.biomeZoom.getBiome(x, clampedY, z);
+    }
+
+    private @Nullable LevelChunkSection[] sectionViews;
+
     /** 26.3's: the section at an index (0 = the lowest). */
     public LevelChunkSection getSection(final int sectionIndex) {
-        return LevelChunkSection.of(this, sectionIndex);
+        return this.getSections()[sectionIndex];
+    }
+
+    /** 26.4's: every section, the lowest first. */
+    public LevelChunkSection[] getSections() {
+        if (this.sectionViews == null) {
+            LevelChunkSection[] views = new LevelChunkSection[sections.length];
+            for (int i = 0; i < views.length; i++) {
+                views[i] = LevelChunkSection.of(this, i);
+            }
+            this.sectionViews = views;
+        }
+        return this.sectionViews;
     }
 
     /** Whether the section holding block y has any block. */

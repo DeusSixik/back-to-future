@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.TemplateFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.TemplateFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -55,7 +55,7 @@ public record TemplateFeature(WeightedList<TemplateFeature.TemplateEntry> templa
       TemplateFeature.TemplateEntry templateEntry = this.templates.getRandomOrThrow(random);
       Rotation rotation = Util.getRandom(templateEntry.rotations(), random);
       StructureTemplateManager structureTemplateManager = level.getLevel().getServer().getStructureTemplateManager();
-      StructureTemplate template = structureTemplateManager.getOrCreate(templateEntry.template());
+      StructureTemplate template = structureTemplateManager.getOrEmpty(templateEntry.template());
       Vec3i offsetX = this.getRotatedOffset(rotation, Direction.Axis.X, template);
       Vec3i offsetZ = this.getRotatedOffset(rotation, Direction.Axis.Z, template);
       BlockPos pos = origin.offset(offsetX).offset(offsetZ);

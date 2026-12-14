@@ -275,9 +275,9 @@ public final class Structures26 implements StructureManager.References {
         StructureStart start;
         synchronized (BUILDING) {
             start = structure.generate(selected.structure(), generator, generator.biomeSource(), climateSampler,
-                state.randomState(), state.getLevelSeed(), sourceChunkPos, 0, height, structure.biomes()::contains);
+                state.randomState(), state.getLevelSeed(), sourceChunkPos, height, structure.biomes()::contains);
         }
-        if (start.isValid()) {
+        if (start != null) {
             made.add(start);
             return true;
         }
@@ -286,16 +286,16 @@ public final class Structures26 implements StructureManager.References {
 
     /**
      * /place structure's start (PlaceCommand.placeStructure): the structure generated in the chunk as
-     * {@link #tryGenerateStructure} does, whatever the biomes there (26.3's {@code b -> true}); invalid when it does not
+     * {@link #tryGenerateStructure} does, whatever the biomes there (26.3's {@code b -> true}); null when it does not
      * fit (a pool without a start, a village's height out of range). Not cached: it is not a start of the world.
      */
-    public StructureStart generateAnywhere(Structure structure, ChunkPos chunkPos) {
+    public @com.futureold.worldgen.annotations.Nullable StructureStart generateAnywhere(Structure structure, ChunkPos chunkPos) {
         Holder<Structure> holder = WorldgenRegistries.registry(Registries.STRUCTURE).get(Identifier.parse(name(structure)))
             .orElseThrow(() -> new IllegalStateException("No structure " + name(structure)));
         synchronized (BUILDING) {
             return structure.generate(holder, generator, generator.biomeSource(),
                 state.randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED), state.randomState(),
-                state.getLevelSeed(), chunkPos, 0, height, b -> true);
+                state.getLevelSeed(), chunkPos, height, b -> true);
         }
     }
 
@@ -322,7 +322,7 @@ public final class Structures26 implements StructureManager.References {
         for (int sourceX = targetX - REFERENCE_RANGE; sourceX <= targetX + REFERENCE_RANGE; sourceX++) {
             for (int sourceZ = targetZ - REFERENCE_RANGE; sourceZ <= targetZ + REFERENCE_RANGE; sourceZ++) {
                 for (StructureStart start : startsIn(sourceX, sourceZ)) {
-                    if (start.isValid() && start.getBoundingBox().intersects(targetBlockX, targetBlockZ, targetBlockX + 15, targetBlockZ + 15)) {
+                    if (start.getBoundingBox().intersects(targetBlockX, targetBlockZ, targetBlockX + 15, targetBlockZ + 15)) {
                         found.add(start);
                     }
                 }

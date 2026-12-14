@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SmallDripleafBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SmallDripleafBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -43,7 +43,7 @@ public class SmallDripleafBlock extends DoublePlantBlock implements SimpleWaterl
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override
@@ -80,9 +80,15 @@ public class SmallDripleafBlock extends DoublePlantBlock implements SimpleWaterl
       builder.add(HALF, WATERLOGGED, FACING);
    }
 
+   private boolean hasOtherHalf(final LevelReader level, final BlockPos pos, final BlockState state) {
+      DoubleBlockHalf half = state.getValue(HALF);
+      BlockState otherState = level.getBlockState(pos.relative(half.getDirectionToOther()));
+      return otherState.is(this) && otherState.getValue(HALF) == half.getOtherHalf();
+   }
+
    @Override
    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {
-      return true;
+      return this.hasOtherHalf(level, pos, state);
    }
 
    @Override

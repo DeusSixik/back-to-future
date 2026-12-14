@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: com.mojang.math.OctahedralGroup (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: com.mojang.math.OctahedralGroup (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.math;
 
 import java.util.Arrays;
@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.FrontAndTop;
-import com.futureold.worldgen.core.Direction.AxisDirection;
 import com.futureold.worldgen.util.StringRepresentable;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.joml.Vector3i;
@@ -77,28 +76,23 @@ public enum OctahedralGroup implements StringRepresentable {
    private final boolean invertY;
    private final boolean invertZ;
    private final SymmetricGroup3 permutation;
-   private static final OctahedralGroup[][] CAYLEY_TABLE = (OctahedralGroup[][])Util.make(
-      () -> {
-         OctahedralGroup[] values = values();
-         OctahedralGroup[][] table = new OctahedralGroup[values.length][values.length];
-         Map<Integer, OctahedralGroup> fingerprints = Arrays.stream(values).collect(Collectors.toMap(OctahedralGroup::trace, o -> (OctahedralGroup)o));
+   private static final OctahedralGroup[][] CAYLEY_TABLE = Util.make(() -> {
+      OctahedralGroup[] values = values();
+      OctahedralGroup[][] table = new OctahedralGroup[values.length][values.length];
+      Map<Integer, OctahedralGroup> fingerprints = Arrays.stream(values).collect(Collectors.toMap(OctahedralGroup::trace, o -> (OctahedralGroup)o));
 
-         for (OctahedralGroup first : values) {
-            for (OctahedralGroup second : values) {
-               SymmetricGroup3 composedPermutation = second.permutation.compose(first.permutation);
-               boolean composedInvertX = first.inverts(com.futureold.worldgen.core.Direction.Axis.X)
-                  ^ second.inverts(first.permutation.permuteAxis(com.futureold.worldgen.core.Direction.Axis.X));
-               boolean composedInvertY = first.inverts(com.futureold.worldgen.core.Direction.Axis.Y)
-                  ^ second.inverts(first.permutation.permuteAxis(com.futureold.worldgen.core.Direction.Axis.Y));
-               boolean composedInvertZ = first.inverts(com.futureold.worldgen.core.Direction.Axis.Z)
-                  ^ second.inverts(first.permutation.permuteAxis(com.futureold.worldgen.core.Direction.Axis.Z));
-               table[first.ordinal()][second.ordinal()] = fingerprints.get(trace(composedInvertX, composedInvertY, composedInvertZ, composedPermutation));
-            }
+      for (OctahedralGroup first : values) {
+         for (OctahedralGroup second : values) {
+            SymmetricGroup3 composedPermutation = second.permutation.compose(first.permutation);
+            boolean composedInvertX = first.inverts(Direction.Axis.X) ^ second.inverts(first.permutation.permuteAxis(Direction.Axis.X));
+            boolean composedInvertY = first.inverts(Direction.Axis.Y) ^ second.inverts(first.permutation.permuteAxis(Direction.Axis.Y));
+            boolean composedInvertZ = first.inverts(Direction.Axis.Z) ^ second.inverts(first.permutation.permuteAxis(Direction.Axis.Z));
+            table[first.ordinal()][second.ordinal()] = fingerprints.get(trace(composedInvertX, composedInvertY, composedInvertZ, composedPermutation));
          }
-
-         return table;
       }
-   );
+
+      return table;
+   });
    private static final OctahedralGroup[] INVERSE_TABLE = Arrays.stream(values())
       .map(f -> Arrays.stream(values()).filter(s -> f.compose(s) == IDENTITY).findAny().get())
       .toArray(OctahedralGroup[]::new);
@@ -133,6 +127,7 @@ public enum OctahedralGroup implements StringRepresentable {
       return this.name;
    }
 
+   @Override
    public String getSerializedName() {
       return this.name;
    }
@@ -140,10 +135,10 @@ public enum OctahedralGroup implements StringRepresentable {
    public Direction rotate(final Direction direction) {
       if (this.rotatedDirections == null) {
          this.rotatedDirections = Util.makeEnumMap(Direction.class, facing -> {
-            com.futureold.worldgen.core.Direction.Axis oldAxis = facing.getAxis();
-            AxisDirection oldDirection = facing.getAxisDirection();
-            com.futureold.worldgen.core.Direction.Axis newAxis = this.permutation.inverse().permuteAxis(oldAxis);
-            AxisDirection newDirection = this.inverts(newAxis) ? oldDirection.opposite() : oldDirection;
+            Direction.Axis oldAxis = facing.getAxis();
+            Direction.AxisDirection oldDirection = facing.getAxisDirection();
+            Direction.Axis newAxis = this.permutation.inverse().permuteAxis(oldAxis);
+            Direction.AxisDirection newDirection = this.inverts(newAxis) ? oldDirection.opposite() : oldDirection;
             return Direction.fromAxisAndDirection(newAxis, newDirection);
          });
       }
@@ -159,12 +154,11 @@ public enum OctahedralGroup implements StringRepresentable {
       return v;
    }
 
-   public boolean inverts(final com.futureold.worldgen.core.Direction.Axis axis) {
+   public boolean inverts(final Direction.Axis axis) {
       return switch (axis) {
          case X -> this.invertX;
          case Y -> this.invertY;
          case Z -> this.invertZ;
-         default -> throw new MatchException(null, null);
       };
    }
 

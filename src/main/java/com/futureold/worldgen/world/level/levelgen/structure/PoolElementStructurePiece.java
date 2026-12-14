@@ -1,7 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure;
 
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import com.futureold.worldgen.core.BlockPos;
@@ -22,7 +22,7 @@ public class PoolElementStructurePiece extends StructurePiece {
    protected BlockPos position;
    private final int groundLevelDelta;
    protected final Rotation rotation;
-   private final List<JigsawJunction> junctions = Lists.newArrayList();
+   private final List<JigsawJunction> junctions = new ArrayList<>();
    private final StructureTemplateManager structureTemplateManager;
    private final LiquidSettings liquidSettings;
 

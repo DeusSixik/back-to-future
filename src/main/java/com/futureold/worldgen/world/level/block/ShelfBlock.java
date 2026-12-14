@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.ShelfBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.ShelfBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import java.util.Map;
@@ -95,7 +95,7 @@ public class ShelfBlock extends BaseEntityBlock implements SelectableSlotContain
 
    @Override
    public boolean isConnectable(final BlockState state) {
-      return state.is(BlockTags.WOODEN_SHELVES) && state.hasProperty(POWERED) && state.getValue(POWERED);
+      return state.is(BlockTags.WOODEN_SHELVES) && state.getValueOrElse(POWERED, false);
    }
 
    @Override
@@ -105,7 +105,7 @@ public class ShelfBlock extends BaseEntityBlock implements SelectableSlotContain
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override

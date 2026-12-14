@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.SamplerContext (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.SamplerContext (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction;
 
 import java.util.Arrays;
@@ -62,13 +62,20 @@ public class SamplerContext {
          input.sampleVolume(this, outputBuffer, volume);
       } else {
          if (cell.buffer == null || !volume.equals(cell.volume)) {
-            if (cell.buffer != null) {
-               cell.buffer.close();
-            }
 
-            cell.volume = volume;
-            cell.buffer = this.acquireBuffer(volume);
-            input.sampleVolume(this, cell.buffer, volume);
+            try {
+
+               if (cell.buffer != null) {
+                  cell.buffer.close();
+               }
+
+               cell.volume = volume;
+               cell.buffer = this.acquireBuffer(volume);
+               input.sampleVolume(this, cell.buffer, volume);
+            } catch (Throwable var10) {
+
+               throw var10;
+            }
          }
 
          outputBuffer.copyFrom(cell.buffer);
@@ -97,6 +104,14 @@ public class SamplerContext {
       cell.valueKey = cacheKey;
       cell.value = value;
       return value;
+   }
+
+   public void clearCaches() {
+      if (this.cacheCells != null) {
+         for (SamplerContext.CacheCell cell : this.cacheCells) {
+            cell.clear();
+         }
+      }
    }
 
    public static class Builder {
@@ -132,5 +147,14 @@ public class SamplerContext {
       private @Nullable ScopedDensityBuffer buffer;
       private long valueKey;
       private float value = Float.NaN;
+
+      public void clear() {
+         if (this.buffer != null) {
+            this.buffer.close();
+            this.buffer = null;
+         }
+
+         this.value = Float.NaN;
+      }
    }
 }

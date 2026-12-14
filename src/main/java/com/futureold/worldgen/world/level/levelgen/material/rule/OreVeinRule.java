@@ -1,10 +1,9 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.material.rule.OreVeinRule (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.material.rule.OreVeinRule (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.material.rule;
 
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
-import com.futureold.worldgen.SharedConstants;
 import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.block.Blocks;
@@ -47,30 +46,24 @@ public record OreVeinRule(
 
    @Override
    public RuleEvaluator compile(final MaterialRuleContext context) {
-      if (SharedConstants.DEBUG_DISABLE_ORE_VEINS) {
-         return (var0, var1, var2x) -> null;
-      }
-
-      BlockState defaultState = SharedConstants.DEBUG_ORE_VEINS ? Blocks.AIR.defaultBlockState() : null;
       MaterialRules.DensityGetter densitySampler = context.getDensitiesInChunk(this.density, true);
       MaterialRules.DensityGetter richnessSampler = context.getDensitiesInChunk(this.richness, true);
       MaterialRules.DensityGetter fillerGapSampler = context.getDensitiesInChunk(this.fillerGap, false);
       PositionalRandomFactory randomFactory = context.getOrCreateRandomFactory(Identifier.withDefaultNamespace("ore"));
-      BlockState fillerBlock = SharedConstants.DEBUG_ORE_VEINS ? Blocks.OAK_BUTTON.defaultBlockState() : this.fillerBlock;
       return (blockX, blockY, blockZ) -> {
          float density = densitySampler.get();
          if (density <= 0.0F) {
-            return defaultState;
+            return null;
          } else {
             RandomSource random = randomFactory.at(blockX, blockY, blockZ);
             if (random.nextFloat() > density) {
-               return defaultState;
+               return null;
             } else {
                float richness = richnessSampler.get();
                if (random.nextFloat() < richness && fillerGapSampler.get() < 0.0F) {
                   return random.nextFloat() < this.rawOreChance ? this.rawOreBlock : this.oreBlock;
                } else {
-                  return fillerBlock;
+                  return this.fillerBlock;
                }
             }
          }

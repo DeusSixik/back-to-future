@@ -1,12 +1,12 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.material.FlowingFluid (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.material.FlowingFluid (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.material;
 
-import com.google.common.collect.Maps;
 import com.futureold.worldgen.fastutil.objects.Object2ByteLinkedOpenHashMap;
 import com.futureold.worldgen.fastutil.shorts.Short2BooleanMap;
 import com.futureold.worldgen.fastutil.shorts.Short2BooleanOpenHashMap;
 import com.futureold.worldgen.fastutil.shorts.Short2ObjectMap;
 import com.futureold.worldgen.fastutil.shorts.Short2ObjectOpenHashMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import com.futureold.worldgen.SharedConstants;
 import com.futureold.worldgen.core.BlockPos;
@@ -28,7 +28,7 @@ import com.futureold.worldgen.world.phys.shapes.Shapes;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
 
 public abstract class FlowingFluid extends Fluid {
-   public static final BooleanProperty FALLING = BlockStateProperties.FALLING;
+   public static final BooleanProperty SOURCE = BlockStateProperties.SOURCE;
    public static final IntegerProperty LEVEL = BlockStateProperties.LEVEL_FLOWING;
    private static final int CACHE_SIZE = 200;
    private static final ThreadLocal<Object2ByteLinkedOpenHashMap<FlowingFluid.BlockStatePairKey>> OCCLUSION_CACHE = ThreadLocal.withInitial(() -> {
@@ -39,11 +39,21 @@ public abstract class FlowingFluid extends Fluid {
       map.defaultReturnValue((byte)127);
       return map;
    });
-   private final Map<FluidState, VoxelShape> shapes = Maps.newIdentityHashMap();
+   private final Map<FluidState, VoxelShape> shapes = new IdentityHashMap<>();
+
+   protected FlowingFluid(final Fluid.Properties properties) {
+      super(properties);
+   }
 
    @Override
    protected void createFluidStateDefinition(final StateDefinition.Builder<Fluid, FluidState> builder) {
-      builder.add(FALLING);
+      builder.add(SOURCE);
+      builder.add(LEVEL);
+   }
+
+   @Override
+   protected FluidState makeDefaultState(final FluidState state) {
+      return state.setValue(SOURCE, true).setValue(LEVEL, 8);
    }
 
    @Override
@@ -81,7 +91,7 @@ public abstract class FlowingFluid extends Fluid {
       }
 
       Vec3 flow = new Vec3(flowX, 0.0, flowZ);
-      if (fluidState.getValue(FALLING)) {
+      if (fluidState.isFalling()) {
          for (Direction direction : Direction.Plane.HORIZONTAL) {
             blockPos.setWithOffset(pos, direction);
             if (this.isSolidFace(level, blockPos, direction) || this.isSolidFace(level, blockPos.above(), direction)) {
@@ -95,13 +105,13 @@ public abstract class FlowingFluid extends Fluid {
    }
 
    private boolean affectsFlow(final FluidState neighbourFluid) {
-      return neighbourFluid.isEmpty() || neighbourFluid.getType().isSame(this);
+      return neighbourFluid.isEmpty() || neighbourFluid.is(this);
    }
 
    protected boolean isSolidFace(final BlockGetter level, final BlockPos pos, final Direction direction) {
       BlockState state = level.getBlockState(pos);
       FluidState fluidState = level.getFluidState(pos);
-      if (fluidState.getType().isSame(this)) {
+      if (fluidState.is(this)) {
          return false;
       } else if (direction == Direction.UP) {
          return true;
@@ -166,16 +176,22 @@ public abstract class FlowingFluid extends Fluid {
       }
    }
 
-   public abstract Fluid getFlowing();
-
-   public FluidState getFlowing(final int amount, final boolean falling) {
-      return this.getFlowing().defaultFluidState().setValue(LEVEL, amount).setValue(FALLING, falling);
+   public FluidState getFlowing(final int amount) {
+      return this.defaultFluidState().setValue(LEVEL, amount).setValue(SOURCE, false);
    }
 
-   public abstract Fluid getSource();
+   public FluidState getSource() {
+      return this.defaultFluidState();
+   }
 
-   public FluidState getSource(final boolean falling) {
-      return this.getSource().defaultFluidState().setValue(FALLING, falling);
+   @Override
+   public boolean isSource(final FluidState fluidState) {
+      return fluidState.getValue(SOURCE);
+   }
+
+   @Override
+   public boolean isFalling(final FluidState fluidState) {
+      return !fluidState.getValue(SOURCE) && fluidState.getAmount() == 8;
    }
 
    protected void spreadTo(final LevelAccessor level, final BlockPos pos, final BlockState state, final Direction direction, final FluidState target) {
@@ -184,13 +200,15 @@ public abstract class FlowingFluid extends Fluid {
       } else {
          if (!state.isAir()) {
             this.beforeDestroyingBlock(level, pos, state);
+            level.destroyBlock(pos, true);
          }
 
          level.setBlockAndUpdate(pos, target.createLegacyBlock());
       }
    }
 
-   protected abstract void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state);
+   protected void beforeDestroyingBlock(final LevelAccessor level, final BlockPos pos, final BlockState state) {
+   }
 
    protected int getSlopeDistance(
       final LevelReader level, final BlockPos pos, final int pass, final Direction from, final BlockState state, final FlowingFluid.SpreadContext context
@@ -202,7 +220,7 @@ public abstract class FlowingFluid extends Fluid {
             BlockPos testPos = pos.relative(direction);
             BlockState testState = context.getBlockState(testPos);
             FluidState testFluidState = testState.getFluidState();
-            if (this.canPassThrough(level, this.getFlowing(), pos, state, direction, testPos, testState, testFluidState)) {
+            if (this.canPassThrough(level, pos, state, direction, testPos, testState, testFluidState)) {
                if (context.isHole(testPos)) {
                   return pass;
                }
@@ -226,13 +244,12 @@ public abstract class FlowingFluid extends Fluid {
       if (!canPassThroughWall(Direction.DOWN, level, topPos, topState, bottomPos, bottomState)) {
          return false;
       } else {
-         return bottomState.getFluidState().getType().isSame(this) ? true : canHoldFluid(level, bottomPos, bottomState, this.getFlowing());
+         return bottomState.getFluidState().is(this) ? true : canHoldFluid(level, bottomPos, bottomState, this.getFlowing(8));
       }
    }
 
    private boolean canPassThrough(
       final BlockGetter level,
-      final Fluid fluid,
       final BlockPos sourcePos,
       final BlockState sourceState,
       final Direction direction,
@@ -241,7 +258,7 @@ public abstract class FlowingFluid extends Fluid {
       final FluidState testFluidState
    ) {
       return this.canMaybePassThrough(level, sourcePos, sourceState, direction, testPos, testState, testFluidState)
-         && canHoldSpecificFluid(level, testPos, testState, fluid);
+         && canHoldSpecificFluid(level, testPos, testState, this.getFlowing(8));
    }
 
    private boolean canMaybePassThrough(
@@ -259,7 +276,7 @@ public abstract class FlowingFluid extends Fluid {
    }
 
    private boolean isSourceBlockOfThisType(final FluidState state) {
-      return state.getType().isSame(this) && state.isSource();
+      return state.is(this) && state.isSource();
    }
 
    protected abstract int getSlopeFindDistance(LevelReader level);
@@ -283,22 +300,22 @@ public abstract class FlowingFluid extends Fluid {
       return block instanceof LiquidBlockContainer ? true : state.is(BlockTags.WASHED_AWAY_BY_FLUIDS);
    }
 
-   private static boolean canHoldFluid(final BlockGetter level, final BlockPos pos, final BlockState state, final Fluid newFluid) {
+   private static boolean canHoldFluid(final BlockGetter level, final BlockPos pos, final BlockState state, final FluidState newFluid) {
       return canHoldAnyFluid(state) && canHoldSpecificFluid(level, pos, state, newFluid);
    }
 
-   private static boolean canHoldSpecificFluid(final BlockGetter level, final BlockPos pos, final BlockState state, final Fluid newFluid) {
+   private static boolean canHoldSpecificFluid(final BlockGetter level, final BlockPos pos, final BlockState state, final FluidState newFluid) {
       return state.getBlock() instanceof LiquidBlockContainer container ? container.canPlaceLiquid(level, pos, state, newFluid) : true;
    }
 
    protected abstract int getDropOff(LevelReader level);
 
    protected static int getLegacyLevel(final FluidState fluidState) {
-      return fluidState.isSource() ? 0 : 8 - Math.min(fluidState.getAmount(), 8) + (fluidState.getValue(FALLING) ? 8 : 0);
+      return fluidState.isSource() ? 0 : 8 - Math.min(fluidState.getAmount(), 8) + (fluidState.isFalling() ? 8 : 0);
    }
 
    private static boolean hasSameAbove(final FluidState fluidState, final BlockGetter level, final BlockPos pos) {
-      return fluidState.getType().isSame(level.getFluidState(pos.above()).getType());
+      return fluidState.is(level.getFluidState(pos.above()).getType());
    }
 
    @Override
@@ -312,7 +329,9 @@ public abstract class FlowingFluid extends Fluid {
    }
 
    @Override
-   public abstract int getAmount(final FluidState fluidState);
+   public int getAmount(final FluidState fluidState) {
+      return fluidState.getValue(LEVEL);
+   }
 
    @Override
    public VoxelShape getShape(final FluidState state, final BlockGetter level, final BlockPos pos) {

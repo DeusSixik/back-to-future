@@ -366,6 +366,30 @@ public final class AmbientSounds26 {
         }
     }
 
+    /**
+     * 26.4's AmbientIceBlockSoundsPlayer (IceBlock.animateTick: ice, brittle ice and frosted ice): 1 time in 10000,
+     * over water (the water block, still or flowing) and under air, with ice (triggers_ambient_ice_block_sounds) in
+     * each of the 8 blocks on the four sides.
+     */
+    public static void ice(World world, int x, int y, int z, Random random) {
+        if (random.nextInt(10000) != 0) {
+            return;
+        }
+        Block below = world.getBlock(x, y - 1, z);
+        if (below != Blocks.water && below != Blocks.flowing_water || !world.isAirBlock(x, y + 1, z)) {
+            return;
+        }
+        int[][] sides = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } };
+        for (int[] d : sides) {
+            for (int i = 1; i <= 8; i++) {
+                if (world.getBlock(x + d[0] * i, y, z + d[1] * i) != Blocks.ice) {
+                    return;
+                }
+            }
+        }
+        world.playSound(x, y, z, FutureOld.MOD_ID + ":block.ice.ambient", 1.0F, 1.0F, false);
+    }
+
     private static boolean terracotta(Block b) {
         return b == Blocks.hardened_clay || b == Blocks.stained_hardened_clay;
     }

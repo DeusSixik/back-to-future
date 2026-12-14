@@ -1,10 +1,13 @@
 package com.futureold.block;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockJukebox;
 import net.minecraft.init.Blocks;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
 import com.futureold.item.ItemModRecord;
@@ -15,6 +18,11 @@ import com.futureold.item.ItemModRecord;
  * random color over itself each second and is heard by sculk then (JUKEBOX_PLAY; allays within 10 dance); when it
  * ends the signal stops (JUKEBOX_STOP_PLAY), the disc stays. Hoppers put a disc into an empty jukebox and take it out. The state lives in
  * the tile (MixinTileEntityJukebox).
+ * <p>
+ * 26.4's playlist: under a single chest, trapped chest or copper chest (jukebox_containers) the jukebox takes the
+ * chest's discs in the order of its slots, round and round (playlist_position): a song over, its disc is swapped with
+ * the next one; with none in the chest the disc plays again; an empty jukebox takes the next; its notes rise a block
+ * higher and its disc pops out over the chest. 26.4's chest screen with its "playing next" slot is not here.
  */
 public final class Jukebox {
 
@@ -34,6 +42,11 @@ public final class Jukebox {
         long futureold$ticks();
 
         void futureold$setTicks(long ticks);
+
+        /** JukeboxBlockEntity.playlistPosition: the chest's slot last taken, or -1. */
+        int futureold$playlistPos();
+
+        void futureold$setPlaylistPos(int pos);
     }
 
     /** JukeboxSong.lengthInTicks of a disc (0 if unknown). */
@@ -63,22 +76,94 @@ public final class Jukebox {
         }
     }
 
-    /** JukeboxSongPlayer.tick (server): the song's end, the note and the vibration each second. */
+    /**
+     * JukeboxSongPlayer.tick (server): the song's end, the note and the vibration each second; JukeboxBlockEntity's
+     * tickWithRecord and tickWithoutRecord (26.4): under a chest, the next disc when none plays.
+     */
     public static void tick(World world, int x, int y, int z, State state, ItemStack disc) {
         long t = state.futureold$ticks();
-        if (t < 0L || world.isRemote) {
+        if (world.isRemote) {
+            return;
+        }
+        if (t < 0L) {
+            if (disc == null ? isInPlaylistMode(world, x, y, z) : shouldLoop(world, x, y, z, disc)) {
+                tryToAdvancePlaylist(world, x, y, z, state, disc, disc != null);
+            }
             return;
         }
         if (disc == null || t >= lengthInTicks(disc) + 20) {
             stop(world, x, y, z, state);
+            // onSongChanged (26.4): the song over, the chest's next disc, or this one again
+            if (shouldLoop(world, x, y, z, disc)) {
+                tryToAdvancePlaylist(world, x, y, z, state, disc, true);
+            }
             return;
         }
         if (t % 20L == 0L) {
             Vibrations.emit(world, x + 0.5D, y + 0.5D, z + 0.5D, PLAY, null);
             com.futureold.entity.EntityAllay.jukebox(world, x, y, z, true);
-            world.playAuxSFX(NOTE, x, y, z, world.rand.nextInt(4));
+            // 4: shouldEmitParticlesHigher (26.4), a block higher over the chest
+            world.playAuxSFX(NOTE, x, y, z, world.rand.nextInt(4) | (shouldLoop(world, x, y, z, disc) ? 4 : 0));
         }
         state.futureold$setTicks(t + 1L);
+    }
+
+    /** JukeboxBlockEntity.shouldLoop (26.4): a disc in, under a chest. */
+    private static boolean shouldLoop(World world, int x, int y, int z, ItemStack disc) {
+        return disc != null && disc.getItem() instanceof ItemRecord && isInPlaylistMode(world, x, y, z);
+    }
+
+    /**
+     * JukeboxBlockEntity.isInPlaylistMode (26.4): right above, a block of jukebox_containers (chest, trapped chest,
+     * copper chests) with an inventory, a chest only single.
+     */
+    public static boolean isInPlaylistMode(World world, int x, int y, int z) {
+        Block above = world.getBlock(x, y + 1, z);
+        if (!(world.getTileEntity(x, y + 1, z) instanceof IInventory)) {
+            return false;
+        }
+        if (above == Blocks.chest || above == Blocks.trapped_chest) {
+            return world.getBlock(x - 1, y + 1, z) != above && world.getBlock(x + 1, y + 1, z) != above
+                && world.getBlock(x, y + 1, z - 1) != above && world.getBlock(x, y + 1, z + 1) != above;
+        }
+        return above instanceof BlockCopperChest && BlockCopperChest.partnerPos(world, x, y + 1, z) == null;
+    }
+
+    /** JukeboxBlockEntity.findNextPlaylistPosition (26.4): the next slot with a disc after start, round, or -1. */
+    private static int findNextPlaylistPosition(IInventory container, int start) {
+        int size = container.getSizeInventory();
+        int startIndex = Math.max(-1, Math.min(start, size));
+        for (int offset = 1; offset <= size; offset++) {
+            int slot = (startIndex + offset) % size;
+            ItemStack stack = container.getStackInSlot(slot);
+            if (stack != null && stack.getItem() instanceof ItemRecord) {
+                return slot;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * JukeboxBlockEntity.tryToAdvancePlaylist (26.4): the chest's next disc swapped with the jukebox's (or none) and
+     * played; with none in the chest, the jukebox's disc again if replayOtherwise.
+     */
+    private static void tryToAdvancePlaylist(World world, int x, int y, int z, State state, ItemStack disc,
+        boolean replayOtherwise) {
+        TileEntity te = world.getTileEntity(x, y + 1, z);
+        if (!(te instanceof IInventory)) {
+            return;
+        }
+        IInventory container = (IInventory) te;
+        int pos = findNextPlaylistPosition(container, state.futureold$playlistPos());
+        state.futureold$setPlaylistPos(pos);
+        if (pos >= 0) {
+            ItemStack record = container.getStackInSlot(pos);
+            container.setInventorySlotContents(pos, disc);
+            container.markDirty();
+            insert(world, x, y, z, record);
+        } else if (replayOtherwise && disc != null) {
+            insert(world, x, y, z, disc);
+        }
     }
 
     public static boolean isPlaying(State state) {

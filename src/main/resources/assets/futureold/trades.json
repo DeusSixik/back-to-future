@@ -1975,7 +1975,7 @@
     {
      "wants": {
       "item": "minecraft:emerald:0",
-      "count": 3
+      "count": 1
      },
      "gives": {
       "item": "minecraft:cake:0",
@@ -2754,7 +2754,9 @@
         "weakness",
         "long_weakness",
         "slow_falling",
-        "long_slow_falling"
+        "long_slow_falling",
+        "freezing",
+        "long_freezing"
        ]
       }
      ],
@@ -7153,6 +7155,20 @@
       "count": 1
      },
      "gives": {
+      "item": "futureold:icicle:0",
+      "count": 2
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_icicle"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 1
+     },
+     "gives": {
       "item": "futureold:cube_42:0",
       "count": 2
      },
@@ -7272,6 +7288,20 @@
      "xp": 1,
      "reputation_discount": 0.05,
      "id": "wandering_trader/emerald_shelf_mushroom"
+    },
+    {
+     "wants": {
+      "item": "minecraft:emerald:0",
+      "count": 2
+     },
+     "gives": {
+      "item": "futureold:ice_crystal:0",
+      "count": 1
+     },
+     "max_uses": 5,
+     "xp": 1,
+     "reputation_discount": 0.05,
+     "id": "wandering_trader/emerald_ice_crystal"
     }
    ]
   },
@@ -7652,7 +7682,7 @@
        "component": "enchantments"
       }
      ],
-     "max_uses": 12,
+     "max_uses": 3,
      "xp": 1,
      "reputation_discount": 0.2,
      "id": "weaponsmith/1/emerald_enchanted_iron_sword"

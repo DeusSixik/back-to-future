@@ -1,0 +1,8 @@
+{
+ "melts_icicle_above": [
+  "futureold:cube_22:10"
+ ],
+ "triggers_ambient_ice_crystal_sounds": [
+  "minecraft:packed_ice:0"
+ ]
+}

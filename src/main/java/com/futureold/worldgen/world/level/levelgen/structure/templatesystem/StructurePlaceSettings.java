@@ -1,7 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.templatesystem;
 
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.util.Mth;
@@ -21,7 +21,7 @@ public class StructurePlaceSettings {
    private LiquidSettings liquidSettings = LiquidSettings.APPLY_WATERLOGGING;
    private @Nullable RandomSource random;
    private int palette;
-   private final List<StructureProcessor> processors = Lists.newArrayList();
+   private final List<StructureProcessor> processors = new ArrayList<>();
    private boolean knownShape;
    private boolean finalizeEntities;
 

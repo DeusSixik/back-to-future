@@ -1,9 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.InSquarePlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.InSquarePlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import java.util.function.Consumer;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.RandomSource;
 
 public class InSquarePlacement implements PlacementModifier {
@@ -19,6 +20,11 @@ public class InSquarePlacement implements PlacementModifier {
       int x = random.nextInt(16) + origin.getX();
       int z = random.nextInt(16) + origin.getZ();
       output.accept(new BlockPos(x, origin.getY(), z));
+   }
+
+   @Override
+   public InclusiveRange<Integer> modifyXzDomain(final InclusiveRange<Integer> inputDomain) {
+      return new InclusiveRange<>(inputDomain.minInclusive(), inputDomain.maxInclusive() + 16 - 1);
    }
 
    @Override

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.templatesystem;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -9,13 +9,8 @@ import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.block.Block;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 
-public class TagMatchTest extends RuleTest {
+public record TagMatchTest(TagKey<Block> tag) implements RuleTest {
    public static final MapCodec<TagMatchTest> CODEC = TagKey.codec(Registries.BLOCK).fieldOf("tag").xmap(TagMatchTest::new, t -> t.tag);
-   private final TagKey<Block> tag;
-
-   public TagMatchTest(final TagKey<Block> tag) {
-      this.tag = tag;
-   }
 
    @Override
    public boolean test(final BlockState blockState, final BlockPos pos, final RandomSource random) {
@@ -23,7 +18,7 @@ public class TagMatchTest extends RuleTest {
    }
 
    @Override
-   protected RuleTestType<?> getType() {
-      return RuleTestType.TAG_TEST;
+   public MapCodec<TagMatchTest> codec() {
+      return CODEC;
    }
 }

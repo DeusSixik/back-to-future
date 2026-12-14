@@ -1,6 +1,9 @@
 package com.futureold.block;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -19,18 +22,22 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
+import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
+import com.futureold.compat.Height;
 import com.futureold.compat.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityFallingSpike;
+import com.futureold.entity.EntityThrownTrident;
 import com.futureold.entity.FallDamage;
 import com.futureold.item.ModItems;
+import com.google.gson.Gson;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -83,6 +90,8 @@ public final class CaveBlocks {
                 return new Vines(spec);
             case "spike":
                 return new Spike(spec);
+            case "icicle":
+                return new Icicle(spec);
             case "bud":
                 return new Bud(spec);
             case "face":
@@ -883,7 +892,7 @@ public final class CaveBlocks {
      * 3 (middle), 4 (base), which follows the spikes around it as in 26.3. Spikes stack on spikes; their shape, which
      * entities stand on, narrows towards the tip.
      */
-    private static final class Spike extends Block implements Supported {
+    private static class Spike extends Block implements Supported {
 
         private final String item;
 
@@ -894,14 +903,18 @@ public final class CaveBlocks {
         static final int DOWN = 8;
 
         @SideOnly(Side.CLIENT)
-        private IIcon[] icons;
+        IIcon[] icons;
         private final String[] textures;
 
         /** Pointed dripstone moves fluids into cauldrons ({@link Drips}); sulfur spikes do not. */
         private final boolean drips;
 
         Spike(Spec.BlockSpec spec) {
-            super(Material.rock);
+            this(spec, Material.rock);
+        }
+
+        Spike(Spec.BlockSpec spec, Material material) {
+            super(material);
             this.item = spec.variants.get(0).item;
             this.textures = Variants.sprites(spec.variants.get(0));
             this.drips = spec.name.equals("pointed_dripstone");
@@ -1008,7 +1021,7 @@ public final class CaveBlocks {
             return super.getSelectedBoundingBoxFromPool(world, x, y, z);
         }
 
-        private boolean isSpike(IBlockAccess world, int x, int y, int z, boolean down) {
+        boolean isSpike(IBlockAccess world, int x, int y, int z, boolean down) {
             return world.getBlock(x, y, z) == this && ((world.getBlockMetadata(x, y, z) & DOWN) != 0) == down;
         }
 
@@ -1035,7 +1048,7 @@ public final class CaveBlocks {
          * 26.3's spawnFallingStalactite: the stalactite from here down falls, block by block; its tip hurts what it
          * lands on, by the length of the stalactite (at least 6) per block fallen.
          */
-        private void fall(World world, int x, int y, int z) {
+        void fall(World world, int x, int y, int z) {
             for (int fy = y; isSpike(world, x, fy, z, true); fy--) {
                 int meta = world.getBlockMetadata(x, fy, z);
                 EntityFallingSpike e = new EntityFallingSpike(world, x, fy, z, this, meta);
@@ -1168,6 +1181,194 @@ public final class CaveBlocks {
     }
 
     /**
+     * 26.4's icicle (IcicleBlock over SpeleothemBlock): a spike of ice ({@link Spike}: its shapes, support, thickness,
+     * fall, landing sound by its sound type - block.icicle.land - and the stalagmite's tip), drawn from its 26.4 models
+     * (BakedModels, keyed). 26.4 keeps attached in the state, set when it is placed at the start of its spike; here it
+     * is the start of its spike as it stands (no block of a spike is ever put above its start). By random ticks: one not
+     * at the start melts where water evaporates (the Nether), at a block light over 4, or over a block of
+     * melts_icicle_above one or two down - a stalactite falls from it down (a tip only with air under it), any other
+     * breaks with its drop; the start of a stalactite under packed ice, where it would not melt, 1 time in 87.9 grows
+     * its free hanging tip (within 4 blocks) down by one, into air only and never merging with a stalagmite. A thrown
+     * trident faster than 0.6 breaks it ({@link CaveBlocks#projectileHit}); pistons pop it. Not here: its drip of snow
+     * dust (26.4's falling_dust particle, which 1.7.10 has not).
+     */
+    private static final class Icicle extends Spike implements BakedModels.Holder, BakedModels.Keyed {
+
+        private static final float GROWTH_PROBABILITY_PER_RANDOM_TICK = 0.011377778F;
+        private static final int MAX_GROWTH_LENGTH = 4;
+        private static final int BREAKS_IF_ABOVE_LIGHT_LEVEL = 4;
+
+        private final String name;
+
+        Icicle(Spec.BlockSpec spec) {
+            super(spec, Material.packedIce);
+            this.name = spec.name;
+            setTickRandomly(true);
+        }
+
+        @Override
+        public String modelName() {
+            return this.name;
+        }
+
+        /** The model of its meta, attached ('/a') at the start of its spike. */
+        @Override
+        public String[] modelKeys(IBlockAccess world, int x, int y, int z) {
+            int meta = world.getBlockMetadata(x, y, z);
+            return new String[] { isStart(world, x, y, z, meta) ? meta + "/a" : String.valueOf(meta) };
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void registerBlockIcons(IIconRegister register) {
+            super.registerBlockIcons(register);
+            BakedModels.registerIcons(register);
+        }
+
+        /** Its particles: the sprite of its thickness (icicle_tip, _tip_merge, _frustum, _middle, _base). */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public IIcon getIcon(int side, int meta) {
+            return this.icons[Math.min(meta & 7, this.icons.length - 1)];
+        }
+
+        @Override
+        public int getRenderType() {
+            return BakedModels.renderType;
+        }
+
+        /** PushReaction.POPPED. */
+        @Override
+        public int getMobilityFlag() {
+            return 1;
+        }
+
+        /** isStalactiteStartPos or isStalagmiteStartPos: no icicle behind its base. */
+        private boolean isStart(IBlockAccess world, int x, int y, int z, int meta) {
+            return world.getBlock(x, (meta & DOWN) != 0 ? y + 1 : y - 1, z) != this;
+        }
+
+        /** A falling tick (Spike's), else IcicleBlock.randomTick. */
+        @Override
+        public void updateTick(World world, int x, int y, int z, Random random) {
+            if (world.isRemote) {
+                return;
+            }
+            int meta = world.getBlockMetadata(x, y, z);
+            boolean down = (meta & DOWN) != 0;
+            if (down && !canStay(world, x, y, z)) {
+                fall(world, x, y, z);
+                return;
+            }
+            if (!isStart(world, x, y, z, meta) && wouldMelt(world, x, y, z)) {
+                int t = meta & 7;
+                if (down && (t != TIP && t != TIP_MERGE || world.isAirBlock(x, y - 1, z))) {
+                    fall(world, x, y, z);
+                } else {
+                    world.func_147480_a(x, y, z, true);
+                }
+            } else if (random.nextFloat() < GROWTH_PROBABILITY_PER_RANDOM_TICK && down) {
+                grow(world, x, y, z);
+            }
+        }
+
+        /** IcicleBlock.wouldMelt. */
+        private static boolean wouldMelt(World world, int x, int y, int z) {
+            List<String> melts = ice().melts_icicle_above;
+            return world.provider.isHellWorld
+                || world.getSavedLightValue(EnumSkyBlock.Block, x, y, z) > BREAKS_IF_ABOVE_LIGHT_LEVEL
+                || ModBlocks.isAny(melts, world, x, y - 1, z)
+                || ModBlocks.isAny(melts, world, x, y - 2, z);
+        }
+
+        /** SpeleothemBlock.isTip without the merged tip: of any speleothem. */
+        private static boolean isTip(World world, int x, int y, int z) {
+            return world.getBlock(x, y, z) instanceof Spike && (world.getBlockMetadata(x, y, z) & 7) == TIP;
+        }
+
+        /**
+         * growStalactiteOrStalagmiteIfPossible from the start of a stalactite (IcicleBlock: under packed ice, where it
+         * would not melt; down only; tips not merged).
+         */
+        private void grow(World world, int x, int y, int z) {
+            if (world.getBlock(x, y + 1, z) != Blocks.packed_ice || wouldMelt(world, x, y, z)) {
+                return;
+            }
+            // findTip: the tip along the stalactite, within its growth length
+            int ty = y;
+            if (!isTip(world, x, y, z)) {
+                boolean found = false;
+                for (int i = 1; i < MAX_GROWTH_LENGTH && !found; i++) {
+                    ty = y - i;
+                    if (isTip(world, x, ty, z)) {
+                        found = true;
+                    } else if (Height.isOutside(world, ty) || !isSpike(world, x, ty, z, true)) {
+                        return;
+                    }
+                }
+                if (!found) {
+                    return;
+                }
+            }
+            // isFreeHangingStalactite: a stalactite's tip, not in water
+            if ((world.getBlockMetadata(x, ty, z) & DOWN) == 0 || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, ty, z)) {
+                return;
+            }
+            // canTipGrow and grow: into air (no fluid); a stalagmite's tip there is never merged with
+            int gy = ty - 1;
+            if (!world.isAirBlock(x, gy, z)) {
+                return;
+            }
+            world.setBlock(x, gy, z, this, DOWN | TIP, 3);
+        }
+    }
+
+    /**
+     * SpeleothemBlock.onProjectileHit of the icicle (the only speleothem the mod breaks so): a thrown trident faster
+     * than 0.6, as its owner may (a player who may build, else mob griefing), breaks it with its drop.
+     */
+    public static void projectileHit(World world, int x, int y, int z, Entity projectile) {
+        if (world.isRemote || !(world.getBlock(x, y, z) instanceof Icicle)
+            || !(projectile instanceof EntityThrownTrident)) {
+            return;
+        }
+        double speed = Math.sqrt(
+            projectile.motionX * projectile.motionX + projectile.motionY * projectile.motionY
+                + projectile.motionZ * projectile.motionZ);
+        if (speed <= 0.6D) {
+            return;
+        }
+        Entity owner = ((EntityThrownTrident) projectile).getOwner();
+        boolean may = owner instanceof EntityPlayer ? ((EntityPlayer) owner).capabilities.allowEdit
+            : owner == null || world.getGameRules()
+                .getGameRuleBooleanValue("mobGriefing");
+        if (may) {
+            world.func_147480_a(x, y, z, true);
+        }
+    }
+
+    /** 26.4's tags the ice blocks read (ice.json): melts_icicle_above, triggers_ambient_ice_crystal_sounds. */
+    static final class Ice {
+
+        List<String> melts_icicle_above = Collections.emptyList();
+        List<String> triggers_ambient_ice_crystal_sounds = Collections.emptyList();
+    }
+
+    private static Ice ice;
+
+    static Ice ice() {
+        if (ice == null) {
+            try (InputStream in = CaveBlocks.class.getResourceAsStream("/assets/futureold/ice.json")) {
+                ice = new Gson().fromJson(new InputStreamReader(in, "UTF-8"), Ice.class);
+            } catch (Exception e) {
+                FutureOld.LOGGER.error("ice.json", e);
+                ice = new Ice();
+            }
+        }
+        return ice;
+    }
+
+    /**
      * 26.3's BuddingAmethystBlock.randomTick: one time in 5, a bud starts on a random face (in air, or in a water
      * source when the Waterlogging mod can hold it), or the bud there pointing away grows a size.
      */
@@ -1209,7 +1410,12 @@ public final class CaveBlocks {
         }
     }
 
-    /** An amethyst bud or cluster growing out of a block: meta is the side it points to; drawn by the client. */
+    /**
+     * An amethyst bud or cluster growing out of a block: meta is the side it points to; drawn by the client. 26.4's ice
+     * crystal (IceCrystalBlock over AbstractCrystalClusterBlock) is one too, of the cluster's shape: it drops itself,
+     * pistons pop it, its item has a sprite of its own, and over packed ice (triggers_ambient_ice_crystal_sounds) it
+     * rings 1 time in 250 of the client's display ticks (AmbientIceCrystalBlockSoundsPlayer).
+     */
     private static final class Bud extends Block implements Supported {
 
         @SideOnly(Side.CLIENT)
@@ -1221,11 +1427,16 @@ public final class CaveBlocks {
 
         private final Variants variants;
         private final boolean cluster;
+        /** The ice crystal. */
+        private final boolean crystal;
+        private final String item;
 
         Bud(Spec.BlockSpec spec) {
             super(Material.glass);
             this.variants = new Variants(spec);
             this.cluster = "cluster".equals(spec.variants.get(0).special);
+            this.crystal = "ice_crystal".equals(spec.variants.get(0).id);
+            this.item = spec.variants.get(0).item;
             this.texture = Variants.sprites(spec.variants.get(0))[0];
             String id = spec.variants.get(0).id;
             this.height = id.startsWith("small") ? 3 : id.startsWith("medium") ? 4 : id.startsWith("large") ? 5 : 7;
@@ -1247,6 +1458,29 @@ public final class CaveBlocks {
         @Override
         public int getRenderType() {
             return budRenderType;
+        }
+
+        /** The ice crystal's item sprite (item/ice_crystal); a bud's item is its block's sprite. */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public String getItemIconName() {
+            return this.item == null ? null : FutureOld.MOD_ID + ":" + this.item;
+        }
+
+        /** AmbientIceCrystalBlockSoundsPlayer.playAmbientIceCrystalSounds. */
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+            if (this.crystal && random.nextInt(250) == 0
+                && ModBlocks.isAny(ice().triggers_ambient_ice_crystal_sounds, world, x, y - 1, z)) {
+                world.playSound(x, y, z, FutureOld.MOD_ID + ":block.ice_crystal.ambient", 1.0F, 1.0F, false);
+            }
+        }
+
+        /** The ice crystal: PushReaction.POPPED. */
+        @Override
+        public int getMobilityFlag() {
+            return this.crystal ? 1 : super.getMobilityFlag();
         }
 
         @Override
@@ -1306,6 +1540,10 @@ public final class CaveBlocks {
         /** 26.3: only silk touch takes a bud; a cluster gives 4 shards to a pickaxe (with fortune), else 2. */
         @Override
         public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
+            if (this.crystal) {
+                // Itself (survives_explosion)
+                return super.getDrops(world, x, y, z, meta, fortune);
+            }
             if (!this.cluster) {
                 return new ArrayList<>();
             }

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.SculkSensorBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.SculkSensorBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.annotations.VisibleForTesting;
@@ -6,6 +6,7 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
+import com.futureold.worldgen.util.valueproviders.IntProvider;
 import com.futureold.worldgen.world.level.BlockGetter;
 import com.futureold.worldgen.world.level.LevelReader;
 import com.futureold.worldgen.world.level.ScheduledTickAccess;
@@ -22,7 +23,7 @@ import com.futureold.worldgen.world.level.material.Fluids;
 import com.futureold.worldgen.world.phys.shapes.CollisionContext;
 import com.futureold.worldgen.world.phys.shapes.VoxelShape;
 
-public class SculkSensorBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+public class SculkSensorBlock extends DropExperienceEntityBlock implements SimpleWaterloggedBlock {
    public static final int ACTIVE_TICKS = 30;
    public static final int COOLDOWN_TICKS = 10;
    public static final EnumProperty<SculkSensorPhase> PHASE = BlockStateProperties.SCULK_SENSOR_PHASE;
@@ -37,14 +38,14 @@ public class SculkSensorBlock extends BaseEntityBlock implements SimpleWaterlogg
       }
    });
 
-   public SculkSensorBlock(final BlockBehaviour.Properties properties) {
-      super(properties);
+   public SculkSensorBlock(final IntProvider xpRange, final BlockBehaviour.Properties properties) {
+      super(xpRange, properties);
       this.registerDefaultState(this.stateDefinition.any().setValue(PHASE, SculkSensorPhase.INACTIVE).setValue(POWER, 0).setValue(WATERLOGGED, false));
    }
 
    @Override
    protected FluidState getFluidState(final BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
    }
 
    @Override

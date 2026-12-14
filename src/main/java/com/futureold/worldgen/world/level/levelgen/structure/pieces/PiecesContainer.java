@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pieces;
 
 import com.google.common.collect.ImmutableMap;
@@ -22,11 +22,11 @@ public record PiecesContainer(List<StructurePiece> pieces) {
       .build();
 
    public PiecesContainer(final List<StructurePiece> pieces) {
-      this.pieces = List.copyOf(pieces);
-   }
+      if (pieces.isEmpty()) {
+         throw new IllegalArgumentException("PiecesContainer requires at least one piece");
+      }
 
-   public boolean isEmpty() {
-      return this.pieces.isEmpty();
+      this.pieces = List.copyOf(pieces);
    }
 
    public boolean isInsidePiece(final BlockPos startPos) {

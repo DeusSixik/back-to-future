@@ -145,7 +145,11 @@ public final class Omens {
         }
         String sound = BAD_OMEN != null && effect.getPotionID() == BAD_OMEN.id ? "bad_omen"
             : RAID_OMEN != null && effect.getPotionID() == RAID_OMEN.id ? "raid_omen"
-                : TRIAL_OMEN != null && effect.getPotionID() == TRIAL_OMEN.id ? "trial_omen" : null;
+                : TRIAL_OMEN != null && effect.getPotionID() == TRIAL_OMEN.id ? "trial_omen"
+                    // 26.4's freezing (withSoundOnAdded: APPLY_EFFECT_FREEZING)
+                    : PotionEffects26.FREEZING != null && effect.getPotionID() == PotionEffects26.FREEZING.id
+                        ? "freezing"
+                        : null;
         if (sound != null) {
             e.worldObj
                 .playSoundEffect(e.posX, e.posY, e.posZ, FutureOld.MOD_ID + ":event.mob_effect." + sound, 1.0F, 1.0F);

@@ -3,6 +3,7 @@ package com.futureold.mixins.early;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockJukebox;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -12,6 +13,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -21,7 +23,7 @@ import com.futureold.item.ItemModRecord;
 /**
  * 26.3's jukebox block (block/Jukebox): a signal of 15 while its song plays (ownSignal), the comparator's the song's
  * (JukeboxSong.comparatorOutput, 1.7.10 counting records by their item ids from record_13's), a disc put in starts
- * its song.
+ * its song; under a chest (26.4's playlist) a disc popped out lands over the chest.
  */
 @Mixin(BlockJukebox.class)
 public abstract class MixinBlockJukebox extends BlockContainer {
@@ -49,6 +51,20 @@ public abstract class MixinBlockJukebox extends BlockContainer {
         if (!world.isRemote && te instanceof Jukebox.State) {
             Jukebox.play(world, x, y, z, (Jukebox.State) te);
         }
+    }
+
+    /**
+     * func_149925_e's disc popped out: JukeboxBlockEntity.popOutTheItem (26.4) in playlist mode, 2.2 over the
+     * jukebox's bottom middle, not at random.
+     */
+    @Redirect(
+        method = "func_149925_e",
+        at = @At(value = "NEW", target = "(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)Lnet/minecraft/entity/item/EntityItem;"))
+    private EntityItem futureold$popOut(World world, double x, double y, double z, ItemStack stack) {
+        int bx = (int) Math.floor(x), by = (int) Math.floor(y), bz = (int) Math.floor(z);
+        return Jukebox.isInPlaylistMode(world, bx, by, bz)
+            ? new EntityItem(world, bx + 0.5D, by + 2.2D, bz + 0.5D, stack)
+            : new EntityItem(world, x, y, z, stack);
     }
 
     @Override

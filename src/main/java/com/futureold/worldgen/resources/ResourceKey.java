@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.resources.ResourceKey (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.resources.ResourceKey (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.resources;
 
 import com.google.common.collect.MapMaker;
@@ -10,6 +10,8 @@ import com.futureold.worldgen.core.Registry;
 import com.futureold.worldgen.core.registries.Registries;
 
 public class ResourceKey<T> {
+   public static final Codec<ResourceKey<? extends Registry<?>>> REGISTRY_CODEC = Identifier.CODEC
+      .xmap(ResourceKey::createRegistryKey, ResourceKey::identifier);
    private static final ConcurrentMap<ResourceKey.InternKey, ResourceKey<?>> VALUES = new MapMaker().weakValues().makeMap();
    private final Identifier registryName;
    private final Identifier identifier;
@@ -18,12 +20,16 @@ public class ResourceKey<T> {
       return Identifier.CODEC.xmap(name -> create(registryName, name), ResourceKey::identifier);
    }
 
-   public static <T> ResourceKey<T> create(final ResourceKey<? extends Registry<T>> registryName, final Identifier location) {
+   public static <T> ResourceKey<T> create(final ResourceKey<? extends Registry<? extends T>> registryName, final Identifier location) {
       return create(registryName.identifier, location);
    }
 
+   public static <T> ResourceKey<Registry<T>> createRegistryKey(final Identifier root, final Identifier identifier) {
+      return create(root, identifier);
+   }
+
    public static <T> ResourceKey<Registry<T>> createRegistryKey(final Identifier identifier) {
-      return create(Registries.ROOT_REGISTRY_NAME, identifier);
+      return createRegistryKey(Registries.ROOT_REGISTRY_NAME, identifier);
    }
 
    private static <T> ResourceKey<T> create(final Identifier registryName, final Identifier identifier) {

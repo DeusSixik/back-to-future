@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.DensityFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.DensityFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -7,13 +7,18 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import java.util.Objects;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.Holder;
+import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.core.registries.Registries;
 import com.futureold.worldgen.core.registries.codec.RegistryCodecs;
 import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.util.Interval;
 import com.futureold.worldgen.util.RandomSource;
+import com.futureold.worldgen.util.VisibleForDebug;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.op.upscale.Upscaler;
 import com.futureold.worldgen.world.level.levelgen.synth.Noise;
 import com.futureold.worldgen.world.level.levelgen.synth.NormalNoise;
 
@@ -27,7 +32,7 @@ public interface DensityFunction {
       };
    }, value -> {
       return switch (value) {
-         case DensityFunctions.HolderHolder(Holder<DensityFunction> function) -> function;
+         case DensityFunctions.HolderHolder holder -> holder.function();
          default -> Holder.direct(value);
       };
    });
@@ -54,6 +59,16 @@ public interface DensityFunction {
    @DensityFunction.Axes int domainAxes();
 
    MapCodec<? extends DensityFunction> codec();
+
+   static String idShortString(final Holder<?> inner) {
+      return inner.unwrapKey().orElseThrow().identifier().toShortString();
+   }
+
+   @VisibleForDebug
+   default String getDebugName() {
+      Identifier key = BuiltInRegistries.DENSITY_FUNCTION_TYPE.getKey(this.codec());
+      return Objects.requireNonNull(key).toShortString();
+   }
 
    default DensityFunction clamp(final float min, final float max) {
       return DensityFunctions.clamp(this, min, max);
@@ -161,5 +176,9 @@ public interface DensityFunction {
 
       @Deprecated
       RandomSource createEndIslandRandom();
+
+      Upscaler.Cache upscalerCache();
+
+      VerticalAnchor.Context verticalAnchors();
    }
 }

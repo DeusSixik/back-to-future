@@ -1,10 +1,11 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.HeightRangePlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.HeightRangePlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.function.Consumer;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.heightproviders.HeightProvider;
@@ -30,7 +31,12 @@ public record HeightRangePlacement(HeightProvider height) implements PlacementMo
 
    @Override
    public void modify(final PlacementContext context, final RandomSource random, final BlockPos origin, final Consumer<BlockPos> output) {
-      output.accept(origin.atY(this.height.sample(random, context)));
+      output.accept(origin.atY(this.height.sample(random, context.verticalAnchorContext())));
+   }
+
+   @Override
+   public InclusiveRange<Integer> modifyXzDomain(final InclusiveRange<Integer> inputDomain) {
+      return inputDomain;
    }
 
    @Override

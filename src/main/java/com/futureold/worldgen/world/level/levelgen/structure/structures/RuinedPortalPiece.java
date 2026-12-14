@@ -1,12 +1,13 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalPiece (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.RuinedPortalPiece (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
+import com.futureold.worldgen.core.HolderGetter;
 import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.tags.BlockTags;
 import com.futureold.worldgen.util.RandomSource;
@@ -83,7 +84,7 @@ public class RuinedPortalPiece extends TemplateStructurePiece {
    ) {
       com.futureold.worldgen.core.HolderGetter<Block> blocks = com.futureold.worldgen.core.registries.BuiltInRegistries.BLOCK; // futureold: no registries
       BlockIgnoreProcessor ignoreProcessor = properties.airPocket ? BlockIgnoreProcessor.STRUCTURE_BLOCK : BlockIgnoreProcessor.STRUCTURE_AND_AIR;
-      List<ProcessorRule> rules = Lists.newArrayList();
+      List<ProcessorRule> rules = new ArrayList<>();
       rules.add(getBlockReplaceRule(Blocks.GOLD_BLOCK, 0.3F, Blocks.AIR));
       rules.add(getLavaProcessorRule(verticalPlacement, properties));
       if (!properties.cold) {

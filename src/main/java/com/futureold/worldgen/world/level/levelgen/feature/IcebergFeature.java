@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.IcebergFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.IcebergFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -223,7 +223,7 @@ public record IcebergFeature(BlockState state) implements Feature {
    }
 
    private double signedDistanceCircle(final int xo, final int zo, final BlockPos origin, final int radius, final RandomSource random) {
-      float off = 10.0F * Mth.clamp(random.nextFloat(), 0.2F, 0.8F) / radius;
+      float off = 10.0F * Math.clamp(random.nextFloat(), 0.2F, 0.8F) / radius;
       return off + Math.pow(xo - origin.getX(), 2.0) + Math.pow(zo - origin.getZ(), 2.0) - Math.pow(radius, 2.0);
    }
 

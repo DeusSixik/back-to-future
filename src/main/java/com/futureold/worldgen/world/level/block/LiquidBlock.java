@@ -1,8 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.LiquidBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.LiquidBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
@@ -36,14 +36,14 @@ public class LiquidBlock extends Block implements BucketPickup {
    protected LiquidBlock(final FlowingFluid fluid, final BlockBehaviour.Properties properties) {
       super(properties);
       this.fluid = fluid;
-      this.stateCache = Lists.newArrayList();
-      this.stateCache.add(fluid.getSource(false));
+      this.stateCache = new ArrayList<>();
+      this.stateCache.add(fluid.getSource());
 
       for (int level = 1; level < 8; level++) {
-         this.stateCache.add(fluid.getFlowing(8 - level, false));
+         this.stateCache.add(fluid.getFlowing(8 - level));
       }
 
-      this.stateCache.add(fluid.getFlowing(8, true));
+      this.stateCache.add(fluid.getFlowing(8));
       this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 0));
    }
 
@@ -65,7 +65,7 @@ public class LiquidBlock extends Block implements BucketPickup {
 
    @Override
    protected boolean skipRendering(final BlockState state, final BlockState neighborState, final Direction direction) {
-      return neighborState.getFluidState().getType().isSame(this.fluid);
+      return neighborState.getFluidState().is(this.fluid);
    }
 
    @Override
@@ -95,8 +95,8 @@ public class LiquidBlock extends Block implements BucketPickup {
       return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
    }
 
-   private static boolean shouldBubbleColumnOccupy(final BlockState state) {
-      return state.getFluidState().is(FluidTags.BUBBLE_COLUMN_CAN_OCCUPY) && state.getFluidState().isSource() && state.getFluidState().isFull();
+   public static boolean shouldBubbleColumnOccupy(final BlockState state) {
+      return state.getFluidState().isSourceOfType(FluidTags.BUBBLE_COLUMN_CAN_OCCUPY);
    }
 
    private void tryScheduleBubbleBlockColumn(final ScheduledTickAccess ticks, final BlockPos pos, final BlockState stateBelow) {

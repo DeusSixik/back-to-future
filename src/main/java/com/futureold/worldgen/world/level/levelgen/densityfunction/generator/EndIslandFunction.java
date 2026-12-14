@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.generator.EndIslandFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.generator.EndIslandFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.generator;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -33,7 +33,7 @@ public record EndIslandFunction() implements DensityFunction {
                float xd = subSectionX - xo * 2;
                float zd = subSectionZ - zo * 2;
                float newDoffs = 100.0F - Mth.sqrt(xd * xd + zd * zd) * islandSize;
-               newDoffs = Mth.clamp(newDoffs, -100.0F, 80.0F);
+               newDoffs = Math.clamp(newDoffs, -100.0F, 80.0F);
                doffs = Math.max(doffs, newDoffs);
             }
          }
@@ -73,11 +73,11 @@ public record EndIslandFunction() implements DensityFunction {
    private record Sampler(SimplexNoise islandNoise) implements DensitySampler {
       @Override
       public void sampleVolume(final SamplerContext context, final DensityBuffer outputBuffer, final DensityVolume volume) {
-         for (int z = 0; z < volume.sizeZ(); z++) {
-            int blockZ = volume.blockZ(z);
+         for (int x = 0; x < volume.sizeX(); x++) {
+            int blockX = volume.blockX(x);
 
-            for (int x = 0; x < volume.sizeX(); x++) {
-               int blockX = volume.blockX(x);
+            for (int z = 0; z < volume.sizeZ(); z++) {
+               int blockZ = volume.blockZ(z);
                float value = this.sampleValue(context, blockX, 0, blockZ);
                int index = volume.indexUnchecked(x, 0, z);
                outputBuffer.setRange(index, volume.sizeY(), value);

@@ -1,9 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.placement.CountOnEveryLayerPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.placement.CountOnEveryLayerPlacement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.placement;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import java.util.function.Consumer;
 import com.futureold.worldgen.core.BlockPos;
+import com.futureold.worldgen.util.InclusiveRange;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.valueproviders.ConstantInt;
 import com.futureold.worldgen.util.valueproviders.IntProvider;
@@ -47,6 +48,11 @@ public record CountOnEveryLayerPlacement(IntProvider count) implements Placement
 
          layer++;
       } while (foundAny);
+   }
+
+   @Override
+   public InclusiveRange<Integer> modifyXzDomain(final InclusiveRange<Integer> inputDomain) {
+      return new InclusiveRange<>(inputDomain.minInclusive(), inputDomain.maxInclusive() + 16 - 1);
    }
 
    @Override

@@ -26,7 +26,8 @@ import com.futureold.entity.Levitation;
  * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too. Climbing as
  * 26.3: up while jumping too (handleRelativeFrictionAndCalculateMovement: horizontalCollision or jumping), and a
  * sneaking player goes on down in scaffolding (handleOnClimbable; block/BlockScaffolding). A wither skeleton takes no
- * Wither.
+ * Wither, immune_to_freezing no freezing (entity/Freezing; its color is left out of the swirls by
+ * MixinEntityLivingBasePotionColor); a hit by an ice ball pushes the way it flew (entity/EntityIceBall).
  */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase {
@@ -46,10 +47,14 @@ public abstract class MixinEntityLivingBase {
         }
     }
 
-    /** WitherSkeleton.canBeAffected: no Wither (entity/VanillaEffects). */
+    /**
+     * WitherSkeleton.canBeAffected: no Wither (entity/VanillaEffects); LivingEntity.canBeAffected: no freezing for
+     * immune_to_freezing (entity/Freezing).
+     */
     @Inject(method = "isPotionApplicable", at = @At("HEAD"), cancellable = true)
     private void futureold$immune(PotionEffect effect, CallbackInfoReturnable<Boolean> cir) {
-        if (com.futureold.entity.VanillaEffects.immune((EntityLivingBase) (Object) this, effect)) {
+        if (com.futureold.entity.VanillaEffects.immune((EntityLivingBase) (Object) this, effect)
+            || com.futureold.entity.Freezing.immuneTo((EntityLivingBase) (Object) this, effect)) {
             cir.setReturnValue(false);
         }
     }
@@ -271,6 +276,12 @@ public abstract class MixinEntityLivingBase {
     private void futureold$knockback(net.minecraft.entity.Entity attacker, float unused, double x, double z,
         CallbackInfo ci) {
         ci.cancel();
+        // Projectile.calculateHorizontalHurtKnockbackDirection: an ice ball's hit, the way it flew
+        double[] way = com.futureold.entity.EntityIceBall.knockbackWay();
+        if (way != null) {
+            x = -way[0];
+            z = -way[1];
+        }
         com.futureold.entity.Armor.knockback((EntityLivingBase) (Object) this, 0.4D, x, z);
     }
 }

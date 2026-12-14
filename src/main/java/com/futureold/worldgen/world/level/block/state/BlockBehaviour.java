@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.state.BlockBehaviour (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.state.BlockBehaviour (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block.state;
 
 import java.util.Arrays;
@@ -24,6 +24,7 @@ import com.futureold.worldgen.world.level.LevelReader;
 import com.futureold.worldgen.world.level.ScheduledTickAccess;
 import com.futureold.worldgen.world.level.block.Block;
 import com.futureold.worldgen.world.level.block.Mirror;
+import com.futureold.worldgen.world.level.block.NoteBlock;
 import com.futureold.worldgen.world.level.block.Rotation;
 import com.futureold.worldgen.world.level.block.SupportType;
 import com.futureold.worldgen.world.level.block.state.properties.NoteBlockInstrument;
@@ -650,7 +651,7 @@ public abstract class BlockBehaviour implements FeatureElement {
 
    public static class Properties {
       private boolean hasCollision = true;
-      private ToIntFunction<BlockState> lightEmission = state -> 0;
+      private ToIntFunction<BlockState> lightEmission = var0 -> 0;
       private float explosionResistance;
       private float destroyTime;
       private boolean requiresCorrectToolForDrops;
@@ -669,13 +670,13 @@ public abstract class BlockBehaviour implements FeatureElement {
       private boolean forceSolidOff;
       private boolean forceSolidOn;
       private boolean spawnTerrainParticles = true;
-      private NoteBlockInstrument instrument = NoteBlockInstrument.HARP;
+      private NoteBlockInstrument instrument = NoteBlock.DEFAULT_INSTRUMENT;
       private boolean replaceable;
       private BlockBehaviour.StatePredicate isRedstoneConductor = BlockBehaviour.BlockStateBase::isCollisionShapeFullBlock;
       private BlockBehaviour.StatePredicate isSuffocating = (state, level, pos) -> state.is(BlockTags.CAUSES_SUFFOCATION)
          && state.isCollisionShapeFullBlock(level, pos);
       private BlockBehaviour.StateArgumentPredicate<AABB> isViewBlocking = (state, level, pos, var4) -> this.isSuffocating.test(state, level, pos);
-      private BlockBehaviour.PostProcess postProcess = (state, level, pos) -> null;
+      private BlockBehaviour.PostProcess postProcess = (var0, var1, var2) -> null;
       private Predicate<BlockState> emissiveRendering = var0 -> false;
       private boolean dynamicShape;
       private BlockBehaviour.@Nullable OffsetFunction offsetFunction;
@@ -760,6 +761,10 @@ public abstract class BlockBehaviour implements FeatureElement {
 
       public BlockBehaviour.Properties fallDistanceReduction(final float fallDistanceReduction) {
          this.fallDistanceReduction = fallDistanceReduction;
+         return this;
+      }
+
+      public BlockBehaviour.Properties noSound() {
          return this;
       }
 
@@ -868,8 +873,8 @@ public abstract class BlockBehaviour implements FeatureElement {
                Block block = state.getBlock();
                long seed = Mth.getSeed(pos.getX(), 0, pos.getZ());
                float maxHorizontalOffset = block.getMaxHorizontalOffset();
-               double x = Mth.clamp(((float)(seed & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
-               double z = Mth.clamp(((float)(seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
+               double x = Math.clamp(((float)(seed & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
+               double z = Math.clamp(((float)(seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
                return new Vec3(x, 0.0, z);
             };
             case XYZ -> (state, pos) -> {
@@ -877,8 +882,8 @@ public abstract class BlockBehaviour implements FeatureElement {
                long seed = Mth.getSeed(pos.getX(), 0, pos.getZ());
                double y = ((float)(seed >> 4 & 15L) / 15.0F - 1.0) * block.getMaxVerticalOffset();
                float maxHorizontalOffset = block.getMaxHorizontalOffset();
-               double x = Mth.clamp(((float)(seed & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
-               double z = Mth.clamp(((float)(seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
+               double x = Math.clamp(((float)(seed & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
+               double z = Math.clamp(((float)(seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
                return new Vec3(x, y, z);
             };
          };

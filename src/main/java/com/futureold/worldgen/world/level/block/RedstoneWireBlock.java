@@ -1,15 +1,12 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.block.RedstoneWireBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.block.RedstoneWireBlock (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.block;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Maps;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Function;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.util.ARGB;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.BlockGetter;
@@ -34,15 +31,15 @@ public class RedstoneWireBlock extends Block {
    public static final EnumProperty<RedstoneSide> SOUTH = BlockStateProperties.SOUTH_REDSTONE;
    public static final EnumProperty<RedstoneSide> WEST = BlockStateProperties.WEST_REDSTONE;
    public static final IntegerProperty POWER = BlockStateProperties.POWER;
-   public static final Map<Direction, EnumProperty<RedstoneSide>> PROPERTY_BY_DIRECTION = ImmutableMap.copyOf(
-      Maps.newEnumMap(Map.of(Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST))
+   public static final Map<Direction, EnumProperty<RedstoneSide>> PROPERTY_BY_DIRECTION = Map.of(
+      Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST
    );
    private static final int[] COLORS = Util.make(new int[16], list -> {
       for (int i = 0; i <= 15; i++) {
          float power = i / 15.0F;
          float red = power * 0.6F + (power > 0.0F ? 0.4F : 0.3F);
-         float green = Mth.clamp(power * power * 0.7F - 0.5F, 0.0F, 1.0F);
-         float blue = Mth.clamp(power * power * 0.6F - 0.7F, 0.0F, 1.0F);
+         float green = Math.clamp(power * power * 0.7F - 0.5F, 0.0F, 1.0F);
+         float blue = Math.clamp(power * power * 0.6F - 0.7F, 0.0F, 1.0F);
          list[i] = ARGB.colorFromFloat(1.0F, red, green, blue);
       }
    });

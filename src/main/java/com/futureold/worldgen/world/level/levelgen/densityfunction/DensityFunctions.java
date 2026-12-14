@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.DensityFunctions (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.DensityFunctions (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -11,9 +11,11 @@ import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.Registry;
 import com.futureold.worldgen.core.Vec3i;
+import com.futureold.worldgen.core.WritableRegistry;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
 import com.futureold.worldgen.util.CubicSpline;
 import com.futureold.worldgen.util.Interval;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.ConstantFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.DistanceToPointFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.generator.EndIslandFunction;
@@ -25,8 +27,8 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.op.BinaryFunc
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.BlendDensityFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.CacheFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.ClampFunction;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.op.DomainWarpFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.FindTopSurfaceFunction;
-import com.futureold.worldgen.world.level.levelgen.densityfunction.op.InterpolatedFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.IntervalSelectFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.LerpFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.PowFunction;
@@ -35,8 +37,10 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.op.RoundFunct
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.SliceFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.SplineFunction;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.op.UnaryFunction;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction;
 import com.futureold.worldgen.world.level.levelgen.synth.BlendedNoise;
 import com.futureold.worldgen.world.level.levelgen.synth.NormalNoise;
+import com.futureold.worldgen.annotations.Nullable;
 
 public final class DensityFunctions {
    public static final float MAX_REASONABLE_NOISE_VALUE = 1000000.0F;
@@ -53,8 +57,8 @@ public final class DensityFunctions {
       });
    private static final ConstantFunction ZERO = new ConstantFunction(0.0F);
 
-   public static MapCodec<? extends DensityFunction> bootstrap(final Registry<MapCodec<? extends DensityFunction>> registry) {
-      MapCodec<? extends DensityFunction> constant = register(registry, "constant", ConstantFunction.CODEC);
+   public static void bootstrap(final WritableRegistry<MapCodec<? extends DensityFunction>> registry) {
+      register(registry, "constant", ConstantFunction.CODEC);
 
       for (SimpleDensityFunction simple : SimpleDensityFunction.values()) {
          register(registry, simple.id(), simple.codec());
@@ -88,17 +92,17 @@ public final class DensityFunctions {
       register(registry, "interval_select", IntervalSelectFunction.CODEC);
       register(registry, "cache", CacheFunction.CODEC);
       register(registry, "blend_density", BlendDensityFunction.CODEC);
-      register(registry, "interpolated", InterpolatedFunction.CODEC);
+      register(registry, "upscale", UpscaleFunction.CODEC);
       register(registry, "slice", SliceFunction.CODEC);
       register(registry, "find_top_surface", FindTopSurfaceFunction.CODEC);
+      register(registry, "domain_warp", DomainWarpFunction.CODEC);
       register(registry, "old_blended_noise", BlendedNoise.CODEC);
-      return constant;
    }
 
-   private static MapCodec<? extends DensityFunction> register(
-      final Registry<MapCodec<? extends DensityFunction>> registry, final String name, final MapCodec<? extends DensityFunction> codec
+   private static void register(
+      final WritableRegistry<MapCodec<? extends DensityFunction>> registry, final String name, final MapCodec<? extends DensityFunction> codec
    ) {
-      return Registry.register(registry, name, codec);
+      Registry.register(registry, name, codec);
    }
 
    private DensityFunctions() {
@@ -156,8 +160,32 @@ public final class DensityFunctions {
       return new UnaryFunction(UnaryFunction.Type.SIGN, input);
    }
 
-   public static DensityFunction interpolated(final DensityFunction function, final int cellSizeXz, final int cellSizeY) {
-      return new InterpolatedFunction(function, cellSizeXz, cellSizeY);
+   public static DensityFunction nearestNeighborUpscale(final DensityFunction input, final int cellSizeXz, final int cellSizeY) {
+      return upscale(input, UpscaleFunction.Mode.NEAREST_NEIGHBOR, cellSizeXz, cellSizeY);
+   }
+
+   public static DensityFunction linearUpscale(final DensityFunction input, final int cellSizeXz, final int cellSizeY) {
+      return upscale(input, UpscaleFunction.Mode.INTERPOLATE_LINEAR, cellSizeXz, cellSizeY);
+   }
+
+   public static DensityFunction cubicUpscale(final DensityFunction input, final int cellSizeXz, final int cellSizeY) {
+      return upscale(input, UpscaleFunction.Mode.INTERPOLATE_CUBIC, cellSizeXz, cellSizeY);
+   }
+
+   public static DensityFunction cubicBSplineUpscale(final DensityFunction input, final int cellSizeXz, final int cellSizeY) {
+      return upscale(input, UpscaleFunction.Mode.B_SPLINE_CUBIC, cellSizeXz, cellSizeY);
+   }
+
+   public static UpscaleFunction upscale(final DensityFunction input, final UpscaleFunction.Mode mode, final int cellSizeXz, final int cellSizeY) {
+      return upscale(input, mode, cellSizeXz, mode, cellSizeY);
+   }
+
+   public static UpscaleFunction upscale(
+      final DensityFunction input, final UpscaleFunction.Mode modeXz, final int cellSizeXz, final UpscaleFunction.Mode modeY, final int cellSizeY
+   ) {
+      UpscaleFunction.Axis xz = new UpscaleFunction.Axis(modeXz, cellSizeXz);
+      UpscaleFunction.Axis y = new UpscaleFunction.Axis(modeY, cellSizeY);
+      return new UpscaleFunction(input, xz, y, xz);
    }
 
    public static DensityFunction cache(final DensityFunction function) {
@@ -276,13 +304,39 @@ public final class DensityFunctions {
    }
 
    public static DensityFunction yClampedGradient(final int fromY, final int toY, final float fromValue, final float toValue) {
-      return gradient(Direction.Axis.Y, TilingMode.CLAMP_TO_EDGE, fromY, toY, fromValue, toValue);
+      return new GradientFunction(
+         Direction.Axis.Y,
+         TilingMode.CLAMP_TO_EDGE,
+         new GradientFunction.Coordinate.Absolute(fromY),
+         new GradientFunction.Coordinate.Absolute(toY),
+         fromValue,
+         toValue
+      );
+   }
+
+   public static DensityFunction yClampedGradient(final VerticalAnchor fromY, final VerticalAnchor toY, final float fromValue, final float toValue) {
+      return new GradientFunction(
+         Direction.Axis.Y,
+         TilingMode.CLAMP_TO_EDGE,
+         new GradientFunction.Coordinate.YAnchor(fromY),
+         new GradientFunction.Coordinate.YAnchor(toY),
+         fromValue,
+         toValue
+      );
    }
 
    public static DensityFunction gradient(
       final Direction.Axis axis, final TilingMode tiling, final int fromCoordinate, final int toCoordinate, final float fromValue, final float toValue
    ) {
-      return new GradientFunction(axis, tiling, fromCoordinate, toCoordinate, fromValue, toValue);
+      return new GradientFunction(
+         axis, tiling, new GradientFunction.Coordinate.Absolute(fromCoordinate), new GradientFunction.Coordinate.Absolute(toCoordinate), fromValue, toValue
+      );
+   }
+
+   public static DensityFunction domainWarp(
+      final DensityFunction input, final DensityFunction offsetX, final DensityFunction offsetY, final DensityFunction offsetZ
+   ) {
+      return new DomainWarpFunction(input, offsetX, offsetY, offsetZ);
    }
 
    public static DensityFunction blendAlpha() {
@@ -359,7 +413,16 @@ public final class DensityFunctions {
       return remap(input.clamp(fromMin, fromMax), fromMin, fromMax, toMin, toMax);
    }
 
-   public record HolderHolder(Holder<DensityFunction> function) implements DensityFunction {
+   public static final class HolderHolder implements DensityFunction {
+      private static final int UNCOMPUTED_DOMAIN_AXES = -1;
+      private final Holder<DensityFunction> function;
+      private @Nullable Interval range;
+      private int domainAxes = -1;
+
+      public HolderHolder(final Holder<DensityFunction> function) {
+         this.function = function;
+      }
+
       @Override
       public DensitySampler compileSampler(final DensityFunction.CompileContext context) {
          return this.function.value().compileSampler(context);
@@ -373,17 +436,49 @@ public final class DensityFunctions {
 
       @Override
       public Interval range() {
-         return this.function.value().range();
+         if (this.range == null) {
+            this.range = this.function.value().range();
+         }
+
+         return this.range;
       }
 
       @Override
       public @DensityFunction.Axes int domainAxes() {
-         return this.function.value().domainAxes();
+         if (this.domainAxes == -1) {
+            this.domainAxes = this.function.value().domainAxes();
+         }
+
+         return this.domainAxes;
       }
 
       @Override
       public MapCodec<DensityFunctions.HolderHolder> codec() {
          throw new UnsupportedOperationException("Calling .codec() on HolderHolder");
+      }
+
+      @Override
+      public String getDebugName() {
+         return DensityFunction.idShortString(this.function);
+      }
+
+      public Holder<DensityFunction> function() {
+         return this.function;
+      }
+
+      @Override
+      public boolean equals(final Object obj) {
+         return obj == this ? true : obj instanceof DensityFunctions.HolderHolder holderHolder && this.function.equals(holderHolder.function);
+      }
+
+      @Override
+      public int hashCode() {
+         return this.function.hashCode();
+      }
+
+      @Override
+      public String toString() {
+         return "HolderHolder[" + this.function + "]";
       }
    }
 }

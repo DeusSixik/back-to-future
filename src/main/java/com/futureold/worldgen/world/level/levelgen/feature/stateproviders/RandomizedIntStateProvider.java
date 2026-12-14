@@ -1,6 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.stateproviders;
 
+import com.futureold.worldgen.logging.LogUtils;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
@@ -16,8 +17,10 @@ import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.block.state.properties.IntegerProperty;
 import com.futureold.worldgen.world.level.block.state.properties.Property;
 import com.futureold.worldgen.annotations.Nullable;
+import com.futureold.worldgen.logging.Logger;
 
 public class RandomizedIntStateProvider implements BlockStateProvider {
+   private static final Logger LOGGER = LogUtils.getLogger();
    public static final MapCodec<RandomizedIntStateProvider> CODEC = RecordCodecBuilder.mapCodec(
       i -> i.group(
             BlockStateProvider.CODEC.fieldOf("source").forGetter(c -> c.source),
@@ -63,6 +66,16 @@ public class RandomizedIntStateProvider implements BlockStateProvider {
          IntegerProperty property = findProperty(unmodifiedState, this.propertyName);
          if (property == null) {
             return unmodifiedState;
+         }
+
+         for (int i = this.values.minInclusive(); i <= this.values.maxInclusive(); i++) {
+            if (property.getInternalIndex(i) == -1) {
+               LOGGER.error(
+                  "Tried to randomize int for property {} that does not support value {} in randomized range {}",
+                  new Object[]{this.propertyName, i, this.values}
+               );
+               return unmodifiedState;
+            }
          }
 
          this.property = property;

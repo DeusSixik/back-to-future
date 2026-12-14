@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.heightproviders.UniformHeight (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.heightproviders.UniformHeight (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.heightproviders;
 
 import com.futureold.worldgen.logging.LogUtils;
@@ -9,7 +9,6 @@ import com.futureold.worldgen.fastutil.longs.LongSet;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
 import com.futureold.worldgen.logging.Logger;
 
 public class UniformHeight extends HeightProvider {
@@ -35,9 +34,9 @@ public class UniformHeight extends HeightProvider {
    }
 
    @Override
-   public int sample(final RandomSource random, final WorldGenerationContext context) {
-      int min = this.minInclusive.resolveY(context);
-      int max = this.maxInclusive.resolveY(context);
+   public int sample(final RandomSource random, final VerticalAnchor.Context anchorContext) {
+      int min = this.minInclusive.resolveY(anchorContext);
+      int max = this.maxInclusive.resolveY(anchorContext);
       if (min > max) {
          if (this.warnedFor.add((long)min << 32 | max)) {
             LOGGER.warn("Empty height range: {}", this);

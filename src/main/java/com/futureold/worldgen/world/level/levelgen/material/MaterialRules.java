@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.material.MaterialRules (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.material.MaterialRules (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.material;
 
 import com.futureold.worldgen.serialization.MapCodec;
@@ -6,6 +6,7 @@ import java.util.List;
 import com.futureold.worldgen.core.HolderGetter;
 import com.futureold.worldgen.core.HolderSet;
 import com.futureold.worldgen.core.Registry;
+import com.futureold.worldgen.core.WritableRegistry;
 import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.resources.ResourceKey;
 import com.futureold.worldgen.world.level.biome.Biome;
@@ -137,16 +138,15 @@ public class MaterialRules {
       return BandlandsRule.INSTANCE;
    }
 
-   public static MapCodec<? extends MaterialRule> bootstrapRules(final Registry<MapCodec<? extends MaterialRule>> registry) {
-      MapCodec<? extends MaterialRule> block = register(registry, "block", BlockRule.CODEC);
+   public static void bootstrapRules(final WritableRegistry<MapCodec<? extends MaterialRule>> registry) {
+      register(registry, "block", BlockRule.CODEC);
       register(registry, "bandlands", BandlandsRule.CODEC);
       register(registry, "sequence", SequenceRule.CODEC);
       register(registry, "condition", ConditionRule.CODEC);
       register(registry, "ore_vein", OreVeinRule.CODEC);
-      return block;
    }
 
-   public static MapCodec<? extends MaterialCondition> bootstrapConditions(final Registry<MapCodec<? extends MaterialCondition>> registry) {
+   public static void bootstrapConditions(final WritableRegistry<MapCodec<? extends MaterialCondition>> registry) {
       register(registry, "biome", BiomeCondition.CODEC);
       register(registry, "noise_threshold", NoiseThresholdCondition.CODEC);
       register(registry, "vertical_gradient", VerticalGradientCondition.CODEC);
@@ -157,11 +157,11 @@ public class MaterialRules {
       register(registry, "not", NotCondition.CODEC);
       register(registry, "hole", HoleCondition.CODEC);
       register(registry, "above_preliminary_surface", AbovePreliminarySurfaceCondition.CODEC);
-      return register(registry, "stone_depth", StoneDepthCondition.CODEC);
+      register(registry, "stone_depth", StoneDepthCondition.CODEC);
    }
 
-   private static <A> MapCodec<? extends A> register(final Registry<MapCodec<? extends A>> registry, final String name, final MapCodec<? extends A> codec) {
-      return Registry.register(registry, name, codec);
+   private static <A> void register(final Registry<MapCodec<? extends A>> registry, final String name, final MapCodec<? extends A> codec) {
+      Registry.register(registry, name, codec);
    }
 
    @FunctionalInterface

@@ -308,6 +308,10 @@ public class BlockCampfire extends Block implements BakedModels.Holder, ITileEnt
             light(world, x, y, z);
             return;
         }
+        if (lit(meta) && e instanceof EntityLivingBase) {
+            // not 26.3: a lit campfire takes the freezing effect off (entity/Freezing)
+            com.futureold.entity.Freezing.touchedFire((EntityLivingBase) e);
+        }
         if (lit(meta) && e instanceof EntityLivingBase && !e.isImmuneToFire()) {
             e.attackEntityFrom(CAMPFIRE, this.soul ? 2.0F : 1.0F);
         }

@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.core.Direction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.core.Direction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.core;
 
 import com.google.common.collect.ImmutableList;
@@ -10,10 +10,8 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-import com.futureold.worldgen.util.ByIdMap;
 import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.StringRepresentable;
@@ -31,7 +29,6 @@ public enum Direction implements Directional, StringRepresentable {
 
    public static final StringRepresentable.EnumCodec<Direction> CODEC = StringRepresentable.fromEnum(Direction::values);
    public static final Codec<Direction> VERTICAL_CODEC = CODEC.validate(Direction::verifyVertical);
-   public static final IntFunction<Direction> BY_ID = ByIdMap.continuous(Direction::get3DDataValue, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
    @Deprecated
    public static final Codec<Direction> LEGACY_ID_CODEC = Codec.BYTE.xmap(Direction::from3DDataValue, d -> (byte)d.get3DDataValue());
    @Deprecated
@@ -252,7 +249,7 @@ public enum Direction implements Directional, StringRepresentable {
 
    public static Direction getApproximateNearest(final float dx, final float dy, final float dz) {
       Direction result = NORTH;
-      float highestDot = Float.MIN_VALUE;
+      float highestDot = Float.NEGATIVE_INFINITY;
 
       for (Direction direction : VALUES) {
          float dot = dx * direction.normal.getX() + dy * direction.normal.getY() + dz * direction.normal.getZ();

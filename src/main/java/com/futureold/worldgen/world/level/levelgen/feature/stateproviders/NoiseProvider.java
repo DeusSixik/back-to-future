@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.stateproviders.NoiseProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.stateproviders.NoiseProvider (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature.stateproviders;
 
 import com.futureold.worldgen.datafixers.Products.P4;
@@ -9,7 +9,6 @@ import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder.Mu;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.util.ExtraCodecs;
-import com.futureold.worldgen.util.Mth;
 import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.world.level.LevelAccessor;
 import com.futureold.worldgen.world.level.block.state.BlockState;
@@ -44,7 +43,7 @@ public class NoiseProvider extends NoiseBasedStateProvider {
    }
 
    protected BlockState getRandomState(final List<BlockState> states, final float noiseValue) {
-      float placementValue = Mth.clamp((1.0F + noiseValue) / 2.0F, 0.0F, 0.9999F);
+      float placementValue = Math.clamp((1.0F + noiseValue) / 2.0F, 0.0F, 0.9999F);
       return states.get((int)(placementValue * states.size()));
    }
 }

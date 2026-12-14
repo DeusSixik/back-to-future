@@ -1,7 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.OceanRuinPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.OceanRuinPieces (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
+import java.util.ArrayList;
 import java.util.List;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.resources.Identifier;
@@ -195,7 +195,7 @@ public class OceanRuinPieces {
    }
 
    private static List<BlockPos> allPositions(final RandomSource random, final BlockPos origin) {
-      List<BlockPos> positions = Lists.newArrayList();
+      List<BlockPos> positions = new ArrayList<>();
       positions.add(origin.offset(-16 + Mth.nextInt(random, 1, 8), 0, 16 + Mth.nextInt(random, 1, 7)));
       positions.add(origin.offset(-16 + Mth.nextInt(random, 1, 8), 0, Mth.nextInt(random, 1, 7)));
       positions.add(origin.offset(-16 + Mth.nextInt(random, 1, 8), 0, -16 + Mth.nextInt(random, 4, 8)));

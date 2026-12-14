@@ -1,8 +1,7 @@
-// Ported from Minecraft 26.3: net.minecraft.world.phys.shapes.SubShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.phys.shapes.SubShape (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.phys.shapes;
 
 import com.futureold.worldgen.core.Direction;
-import com.futureold.worldgen.util.Mth;
 
 public final class SubShape extends DiscreteVoxelShape {
    private final DiscreteVoxelShape parent;
@@ -47,6 +46,6 @@ public final class SubShape extends DiscreteVoxelShape {
    private int clampToShape(final Direction.Axis axis, final int parentResult) {
       int start = axis.choose(this.startX, this.startY, this.startZ);
       int end = axis.choose(this.endX, this.endY, this.endZ);
-      return Mth.clamp(parentResult, start, end) - start;
+      return Math.clamp(parentResult, start, end) - start;
    }
 }

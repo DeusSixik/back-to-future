@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.Aquifer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.Aquifer (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -20,6 +20,7 @@ import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityFuncti
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySampler;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensitySamplerSet;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.DensityVolume;
+import com.futureold.worldgen.world.level.levelgen.densityfunction.DfRewriteRule;
 import com.futureold.worldgen.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 import org.apache.commons.lang3.mutable.MutableDouble;
 import com.futureold.worldgen.annotations.Nullable;
@@ -29,7 +30,7 @@ public interface Aquifer {
       return new Aquifer() {
          @Override
          public @Nullable BlockState computeSubstance(final int blockX, final int blockY, final int blockZ, final double density) {
-            return density > 0.0 ? null : fluidRule.computeFluid(blockX, blockY, blockZ).at(blockY);
+            return density > 0.0 ? NoiseColumn.SOLID : fluidRule.computeFluid(blockX, blockY, blockZ).at(blockY);
          }
 
          @Override
@@ -71,6 +72,17 @@ public interface Aquifer {
       ) {
          return new Aquifer.NoiseBasedAquifer(cachingSamplers, this, positionalRandomFactory, volume, fluidRule);
       }
+
+      public Aquifer.Config rewrite(final DfRewriteRule rule) {
+         return new Aquifer.Config(
+            rule.rewrite(this.barrierNoise),
+            rule.rewrite(this.fluidLevelFloodednessNoise),
+            rule.rewrite(this.fluidLevelSpreadNoise),
+            rule.rewrite(this.lavaNoise),
+            rule.rewrite(this.exclusion),
+            rule.rewrite(this.surfaceLevel)
+         );
+      }
    }
 
    interface FluidPicker {
@@ -79,7 +91,7 @@ public interface Aquifer {
 
    record FluidStatus(int fluidLevel, BlockState fluidType) {
       public BlockState at(final int blockY) {
-         return blockY < this.fluidLevel ? this.fluidType : Blocks.AIR.defaultBlockState();
+         return blockY < this.fluidLevel ? this.fluidType : NoiseColumn.AIR;
       }
    }
 
@@ -182,8 +194,8 @@ public interface Aquifer {
          try (ScopedDensityBuffer buffer = this.surfaceLevel.sampleVolume(volume)) {
             int maxY = Integer.MIN_VALUE;
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-               for (int x = 0; x < volume.sizeX(); x++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+               for (int z = 0; z < volume.sizeZ(); z++) {
                   int surfaceLevel = Mth.floor(buffer.get(volume.indexUnchecked(x, 0, z)));
                   this.surfaceLevelCache.put(ChunkPos.pack(volume.blockX(x), volume.blockZ(z)), surfaceLevel);
                   if (surfaceLevel > maxY) {
@@ -207,7 +219,7 @@ public interface Aquifer {
       public @Nullable BlockState computeSubstance(final int blockX, final int blockY, final int blockZ, final double density) {
          if (density > 0.0) {
             this.shouldScheduleFluidUpdate = false;
-            return null;
+            return NoiseColumn.SOLID;
          }
 
          Aquifer.FluidStatus globalFluid = this.globalFluidPicker.computeFluid(blockX, blockY, blockZ);
@@ -309,7 +321,7 @@ public interface Aquifer {
             double barrier12 = similarity12 * this.calculatePressure(blockX, blockY, blockZ, barrierNoiseValue, closestStatus1, closestStatus2);
             if (density + barrier12 > 0.0) {
                this.shouldScheduleFluidUpdate = false;
-               return null;
+               return NoiseColumn.SOLID;
             }
 
             Aquifer.FluidStatus closestStatus3 = this.getAquiferStatus(closestIndex3);
@@ -320,7 +332,7 @@ public interface Aquifer {
                   * this.calculatePressure(blockX, blockY, blockZ, barrierNoiseValue, closestStatus1, closestStatus3);
                if (density + barrier13 > 0.0) {
                   this.shouldScheduleFluidUpdate = false;
-                  return null;
+                  return NoiseColumn.SOLID;
                }
             }
 
@@ -331,7 +343,7 @@ public interface Aquifer {
                   * this.calculatePressure(blockX, blockY, blockZ, barrierNoiseValue, closestStatus2, closestStatus3);
                if (density + barrier23 > 0.0) {
                   this.shouldScheduleFluidUpdate = false;
-                  return null;
+                  return NoiseColumn.SOLID;
                }
             }
 
@@ -519,7 +531,7 @@ public interface Aquifer {
             int distanceBelowSurface = this.adjustSurfaceLevel(lowestSurfaceLevel) - y;
             int floodednessMaxDepth = 64;
             double floodednessFactor = surfaceAtCenterIsUnderGlobalFluidLevel ? Mth.clampedMap(distanceBelowSurface, 0.0, 64.0, 1.0, 0.0) : 0.0;
-            double floodednessNoiseValue = Mth.clamp(this.fluidLevelFloodednessNoise.sampleValue(x, y, z), -1.0, 1.0);
+            double floodednessNoiseValue = Math.clamp(this.fluidLevelFloodednessNoise.sampleValue(x, y, z), -1.0, 1.0);
             double fullyFloodedThreshold = Mth.map(floodednessFactor, 1.0, 0.0, -0.3, 0.8);
             double partiallyFloodedThreshold = Mth.map(floodednessFactor, 1.0, 0.0, -0.8, 0.4);
             partiallyFloodedness = floodednessNoiseValue - partiallyFloodedThreshold;

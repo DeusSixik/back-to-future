@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.carver.CaveWorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.carver.CaveWorldCarver (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.carver;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -14,7 +14,7 @@ import com.futureold.worldgen.util.valueproviders.IntProvider;
 import com.futureold.worldgen.util.valueproviders.IntProviders;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.world.level.chunk.CarverOutput;
-import com.futureold.worldgen.world.level.levelgen.WorldGenerationContext;
+import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 import com.futureold.worldgen.world.level.levelgen.heightproviders.HeightProvider;
 
 public record CaveWorldCarver(
@@ -52,14 +52,18 @@ public record CaveWorldCarver(
 
    @Override
    public boolean carve(
-      final WorldGenerationContext context, final RandomSource random, final ChunkPos chunkPos, final ChunkPos sourceChunkPos, final CarverOutput output
+      final VerticalAnchor.Context verticalAnchorContext,
+      final RandomSource random,
+      final ChunkPos chunkPos,
+      final ChunkPos sourceChunkPos,
+      final CarverOutput output
    ) {
       int maxDistance = SectionPos.sectionToBlockCoord(this.getRange() * 2 - 1);
       int caveCount = this.count.sample(random);
 
       for (int cave = 0; cave < caveCount; cave++) {
          double x = sourceChunkPos.getBlockX(random.nextInt(16));
-         double y = this.y.sample(random, context);
+         double y = this.y.sample(random, verticalAnchorContext);
          double z = sourceChunkPos.getBlockZ(random.nextInt(16));
          double horizontalRadiusMultiplier = this.horizontalRadiusMultiplier.sample(random);
          double verticalRadiusMultiplier = this.verticalRadiusMultiplier.sample(random);

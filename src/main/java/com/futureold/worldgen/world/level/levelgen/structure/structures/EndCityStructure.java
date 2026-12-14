@@ -1,8 +1,8 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.structures.EndCityStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.structures.EndCityStructure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.structures;
 
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.MapCodec;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import com.futureold.worldgen.core.BlockPos;
@@ -40,7 +40,7 @@ public class EndCityStructure extends Structure {
    private void generatePieces(
       final StructurePiecesBuilder builder, final BlockPos startPos, final Rotation rotation, final Structure.GenerationContext context
    ) {
-      List<StructurePiece> pieces = Lists.newArrayList();
+      List<StructurePiece> pieces = new ArrayList<>();
       EndCityPieces.startHouseTower(com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager.INSTANCE /* futureold: the mod's templates */, startPos, rotation, pieces, context.random());
       pieces.forEach(builder::addPiece);
    }

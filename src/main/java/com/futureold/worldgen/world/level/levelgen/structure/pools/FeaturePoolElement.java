@@ -1,9 +1,10 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pools;
 
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import java.util.Optional;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.FrontAndTop;
@@ -20,18 +21,22 @@ import com.futureold.worldgen.world.level.block.entity.JigsawBlockEntity;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.levelgen.placement.PlacedFeature;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
+import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public class FeaturePoolElement extends StructurePoolElement {
    public static final MapCodec<FeaturePoolElement> CODEC = RecordCodecBuilder.mapCodec(
-      i -> i.group(PlacedFeature.CODEC.fieldOf("feature").forGetter(e -> e.feature), projectionCodec()).apply(i, FeaturePoolElement::new)
+      i -> i.group(PlacedFeature.CODEC.fieldOf("feature").forGetter(e -> e.feature), projectionCodec(), cornerConstraintCodec())
+         .apply(i, FeaturePoolElement::new)
    );
    private final Holder<PlacedFeature> feature;
 
-   protected FeaturePoolElement(final Holder<PlacedFeature> feature, final StructureTemplatePool.Projection projection) {
-      super(projection);
+   protected FeaturePoolElement(
+      final Holder<PlacedFeature> feature, final StructureTemplatePool.Projection projection, final Optional<CornerConstraint> cornerConstraint
+   ) {
+      super(projection, cornerConstraint);
       this.feature = feature;
    }
 

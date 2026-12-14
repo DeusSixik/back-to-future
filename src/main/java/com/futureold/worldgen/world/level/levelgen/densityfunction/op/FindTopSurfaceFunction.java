@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.op.FindTopSurfaceFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.op.FindTopSurfaceFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.op;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -68,11 +68,11 @@ public record FindTopSurfaceFunction(DensityFunction density, DensityFunction up
          this.upperBound.sampleVolume(context, outputBuffer, volume);
          int index = 0;
 
-         for (int z = 0; z < volume.sizeZ(); z++) {
-            int blockZ = volume.blockZ(z);
+         for (int x = 0; x < volume.sizeX(); x++) {
+            int blockX = volume.blockX(x);
 
-            for (int x = 0; x < volume.sizeX(); x++) {
-               int blockX = volume.blockX(x);
+            for (int z = 0; z < volume.sizeZ(); z++) {
+               int blockZ = volume.blockZ(z);
                float upperBound = outputBuffer.get(index);
                outputBuffer.set(index, this.findSurfaceFrom(context, blockX, blockZ, upperBound));
                index++;

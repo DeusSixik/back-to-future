@@ -134,7 +134,8 @@ public class RenderModMonster extends RenderBiped {
      */
     @Override
     protected void rotateCorpse(EntityLivingBase e, float age, float yaw, float partial) {
-        if (e instanceof EntityModZombie && ((EntityModZombie) e).isUnderWaterConverting()
+        if (e instanceof EntityModZombie
+            && (((EntityModZombie) e).isUnderWaterConverting() || ((EntityModZombie) e).isFreezingConverting())
             || e instanceof com.futureold.entity.EntityModPiglin && ((com.futureold.entity.EntityModPiglin) e).isConverting()
             || e instanceof com.futureold.entity.EntityZombieVillager
                 && ((com.futureold.entity.EntityZombieVillager) e).isConverting()) {

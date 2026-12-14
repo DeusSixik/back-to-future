@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.util.ByIdMap (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.util.ByIdMap (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.util;
 
 import com.futureold.worldgen.fastutil.ints.Int2ObjectMap;
@@ -74,7 +74,7 @@ public class ByIdMap {
             yield id -> id >= 0 && id < length ? sortedValues[id] : zeroValue;
          }
          case WRAP -> id -> sortedValues[Mth.positiveModulo(id, length)];
-         case CLAMP -> id -> sortedValues[Mth.clamp(id, 0, length - 1)];
+         case CLAMP -> id -> sortedValues[Math.clamp(id, 0, length - 1)];
       };
    }
 

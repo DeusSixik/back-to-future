@@ -37,7 +37,9 @@ import com.futureold.item.ModItems;
  * attack 3, armor 2, the reinforcements' chance), babies (0.49 by 0.98, half again as fast, 2.5 times the
  * experience, maybe on a chicken), reinforcements on hard, its fire when hitting barehanded while burning, villagers it
  * kills turned into zombie villagers (1.7.10's zombie villagers), drowning into another kind (InWaterTime 600, then
- * DrownedConversionTime 300, shaking), its spawn equipment and attribute bonuses (leaders), picking up items.
+ * DrownedConversionTime 300, shaking), 26.4's freezing into another in powder snow without leather armor on
+ * (FreezingTime 140, then FrostbiteConversionTime 300, shaking: the frostbite, EntityFrostbite; the husk and the
+ * drowned into a zombie), its spawn equipment and attribute bonuses (leaders), picking up items.
  *
  * <p>
  * It stamps on turtle eggs (ZombieAttackTurtleEggGoal) and hunts baby turtles on land. 1.7.10 has no points of
@@ -85,6 +87,11 @@ public abstract class EntityModZombie extends EntityModMonster {
     /** The drowning ConversionTracker: time with the eyes under water, and time left converting (-1: not). */
     private int inWaterTime;
     private int conversionTime = -1;
+    /** The freezing ConversionTracker (26.4): time in powder snow, and time left converting (-1: not). */
+    private int freezingTime;
+    private int freezeConversionTime = -1;
+    /** The bits of CONVERTING: drowning, freezing (DATA_DROWNED_CONVERSION_ID, DATA_FROSTBITE_CONVERSION_ID). */
+    private static final int DROWNING_BIT = 1, FREEZING_BIT = 2;
 
     protected EntityModZombie(World world) {
         super(world);
@@ -236,6 +243,9 @@ public abstract class EntityModZombie extends EntityModMonster {
         if (!this.worldObj.isRemote && convertsInWater()) {
             tickDrowning();
         }
+        if (!this.worldObj.isRemote && convertsWhenFreezing() && !this.isDead) {
+            tickFreezing();
+        }
     }
 
     protected boolean convertsInWater() {
@@ -243,11 +253,21 @@ public abstract class EntityModZombie extends EntityModMonster {
     }
 
     public boolean isUnderWaterConverting() {
-        return this.dataWatcher.getWatchableObjectByte(CONVERTING) != 0;
+        return (this.dataWatcher.getWatchableObjectByte(CONVERTING) & DROWNING_BIT) != 0;
+    }
+
+    /** 26.4's isFreezingConverting. */
+    public boolean isFreezingConverting() {
+        return (this.dataWatcher.getWatchableObjectByte(CONVERTING) & FREEZING_BIT) != 0;
     }
 
     private void setConverting(boolean converting) {
-        this.dataWatcher.updateObject(CONVERTING, (byte) (converting ? 1 : 0));
+        setConvertingBit(DROWNING_BIT, converting);
+    }
+
+    private void setConvertingBit(int bit, boolean converting) {
+        int b = this.dataWatcher.getWatchableObjectByte(CONVERTING);
+        this.dataWatcher.updateObject(CONVERTING, (byte) (converting ? b | bit : b & ~bit));
     }
 
     /** ConversionTracker.tick: 600 ticks with the eyes in water, then 300 converting. */
@@ -289,6 +309,64 @@ public abstract class EntityModZombie extends EntityModMonster {
         Conversion.single(this, to, true);
         handleAttributes(to, Monsters.specialMultiplier(this.worldObj, to.posX, to.posZ), SpawnReason.CONVERSION);
         playConversionSound();
+    }
+
+    /** 26.4's convertsWhenFreezing (not the frostbite, nor the zombie villager). */
+    protected boolean convertsWhenFreezing() {
+        return true;
+    }
+
+    /** Its freezing tracker's affliction: in powder snow (the tick before), no leather armor on. */
+    private boolean isFreezing() {
+        return com.futureold.block.BlockPowderSnow.wasIn(this)
+            && !com.futureold.block.BlockPowderSnow.wearsFreezeImmune(this);
+    }
+
+    /** The freezing ConversionTracker.tick: 140 ticks in powder snow, then 300 converting. */
+    private void tickFreezing() {
+        if (!isEntityAlive()) {
+            return;
+        }
+        if (isFreezing()) {
+            if (isFreezingConverting()) {
+                this.freezeConversionTime--;
+                if (this.freezeConversionTime < 0) {
+                    doFreezingConversion();
+                }
+            } else {
+                this.freezingTime++;
+                if (this.freezingTime >= 140) {
+                    this.freezeConversionTime = 300;
+                    setConvertingBit(FREEZING_BIT, true);
+                }
+            }
+        } else {
+            this.freezingTime = -1;
+            setConvertingBit(FREEZING_BIT, false);
+        }
+    }
+
+    /** The mob it freezes into (convertsToWhenFreezing): a frostbite. */
+    protected EntityLiving createFrozen() {
+        return new EntityFrostbite(this.worldObj);
+    }
+
+    /** Its level event on freezing (getFreezingConversionSound, 1056): the zombie's into a frostbite, played here. */
+    protected void playFreezingConversionSound() {
+        playSoundAt(this, "entity.zombie.converted_to_frostbite", this.rand.nextFloat() * 0.1F + 0.9F);
+    }
+
+    /** A conversion's level event sound at the mob: volume 2, the pitch given (hostile). */
+    static void playSoundAt(Entity e, String sound, float pitch) {
+        e.worldObj.playSoundEffect(e.posX, e.posY, e.posZ, com.futureold.FutureOld.MOD_ID + ":" + sound, 2.0F, pitch);
+    }
+
+    /** As the drowning: ConversionParams.single, then handleAttributes of a conversion and its sound. */
+    private void doFreezingConversion() {
+        EntityLiving to = createFrozen();
+        Conversion.single(this, to, true);
+        handleAttributes(to, Monsters.specialMultiplier(this.worldObj, to.posX, to.posZ), SpawnReason.CONVERSION);
+        playFreezingConversionSound();
     }
 
     // ------------------------------------------------------------------ fighting
@@ -563,8 +641,14 @@ public abstract class EntityModZombie extends EntityModMonster {
         super.writeEntityToNBT(tag);
         tag.setBoolean("IsBaby", isBaby());
         tag.setBoolean("CanBreakDoors", canBreakDoors());
-        tag.setInteger("DrownedConversionTime", isUnderWaterConverting() ? this.conversionTime : -1);
-        tag.setInteger("InWaterTime", isInsideOfMaterial(Material.water) ? this.inWaterTime : -1);
+        if (convertsInWater()) {
+            tag.setInteger("DrownedConversionTime", isUnderWaterConverting() ? this.conversionTime : -1);
+            tag.setInteger("InWaterTime", isInsideOfMaterial(Material.water) ? this.inWaterTime : -1);
+        }
+        if (convertsWhenFreezing()) {
+            tag.setInteger("FrostbiteConversionTime", isFreezingConverting() ? this.freezeConversionTime : -1);
+            tag.setInteger("FreezingTime", isFreezing() ? this.freezingTime : -1);
+        }
     }
 
     @Override
@@ -572,13 +656,25 @@ public abstract class EntityModZombie extends EntityModMonster {
         super.readEntityFromNBT(tag);
         setBaby(tag.getBoolean("IsBaby"));
         setCanBreakDoors(tag.getBoolean("CanBreakDoors"));
-        this.inWaterTime = tag.hasKey("InWaterTime") ? tag.getInteger("InWaterTime") : 0;
-        int time = tag.hasKey("DrownedConversionTime") ? tag.getInteger("DrownedConversionTime") : -1;
-        if (time != -1) {
-            this.conversionTime = time;
-            setConverting(true);
-        } else {
-            setConverting(false);
+        if (convertsInWater()) {
+            this.inWaterTime = tag.hasKey("InWaterTime") ? tag.getInteger("InWaterTime") : 0;
+            int time = tag.hasKey("DrownedConversionTime") ? tag.getInteger("DrownedConversionTime") : -1;
+            if (time != -1) {
+                this.conversionTime = time;
+                setConverting(true);
+            } else {
+                setConverting(false);
+            }
+        }
+        if (convertsWhenFreezing()) {
+            this.freezingTime = tag.hasKey("FreezingTime") ? tag.getInteger("FreezingTime") : 0;
+            int time = tag.hasKey("FrostbiteConversionTime") ? tag.getInteger("FrostbiteConversionTime") : -1;
+            if (time != -1) {
+                this.freezeConversionTime = time;
+                setConvertingBit(FREEZING_BIT, true);
+            } else {
+                setConvertingBit(FREEZING_BIT, false);
+            }
         }
     }
 }

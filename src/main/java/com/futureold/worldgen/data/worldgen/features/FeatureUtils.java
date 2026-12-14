@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.data.worldgen.features.FeatureUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.data.worldgen.features.FeatureUtils (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.data.worldgen.features;
 
 import com.futureold.worldgen.core.registries.Registries;

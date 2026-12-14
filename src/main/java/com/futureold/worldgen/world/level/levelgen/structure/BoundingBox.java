@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.BoundingBox (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.BoundingBox (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure;
 
 import com.futureold.worldgen.guava.MoreObjects;
@@ -14,6 +14,7 @@ import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Direction;
 import com.futureold.worldgen.core.SectionPos;
 import com.futureold.worldgen.core.Vec3i;
+import com.futureold.worldgen.util.DevUtil;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.ChunkPos;
 import com.futureold.worldgen.logging.Logger;
@@ -45,7 +46,7 @@ public class BoundingBox {
       this.maxY = maxY;
       this.maxZ = maxZ;
       if (maxX < minX || maxY < minY || maxZ < minZ) {
-         Util.logAndPauseIfInIde("Invalid bounding box data, inverted bounds for: " + this);
+         DevUtil.logAndPauseIfInIde("Invalid bounding box data, inverted bounds for: " + this);
          this.minX = Math.min(minX, maxX);
          this.minY = Math.min(minY, maxY);
          this.minZ = Math.min(minZ, maxZ);
@@ -237,6 +238,22 @@ public class BoundingBox {
       consumer.accept(pos.set(this.minX, this.minY, this.maxZ));
       consumer.accept(pos.set(this.maxX, this.maxY, this.minZ));
       consumer.accept(pos.set(this.minX, this.maxY, this.minZ));
+      consumer.accept(pos.set(this.maxX, this.minY, this.minZ));
+      consumer.accept(pos.set(this.minX, this.minY, this.minZ));
+   }
+
+   public void forAllTopCorners(final Consumer<BlockPos> consumer) {
+      BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+      consumer.accept(pos.set(this.maxX, this.maxY, this.maxZ));
+      consumer.accept(pos.set(this.minX, this.maxY, this.maxZ));
+      consumer.accept(pos.set(this.maxX, this.maxY, this.minZ));
+      consumer.accept(pos.set(this.minX, this.maxY, this.minZ));
+   }
+
+   public void forAllBottomCorners(final Consumer<BlockPos> consumer) {
+      BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+      consumer.accept(pos.set(this.maxX, this.minY, this.maxZ));
+      consumer.accept(pos.set(this.minX, this.minY, this.maxZ));
       consumer.accept(pos.set(this.maxX, this.minY, this.minZ));
       consumer.accept(pos.set(this.minX, this.minY, this.minZ));
    }

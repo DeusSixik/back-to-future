@@ -1,13 +1,13 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pools;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.datafixers.util.Pair;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.futureold.worldgen.fastutil.objects.ObjectArrayList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import com.futureold.worldgen.core.BlockPos;
@@ -66,7 +66,7 @@ public class StructureTemplatePool {
       final List<Pair<Function<StructureTemplatePool.Projection, ? extends StructurePoolElement>, Integer>> templates,
       final StructureTemplatePool.Projection projection
    ) {
-      this.rawTemplates = Lists.newArrayList();
+      this.rawTemplates = new ArrayList<>();
       this.templates = new ObjectArrayList();
 
       for (Pair<Function<StructureTemplatePool.Projection, ? extends StructurePoolElement>, Integer> templateDef : templates) {

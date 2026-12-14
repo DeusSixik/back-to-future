@@ -1,14 +1,14 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.feature.EndSpikeFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.feature.EndSpikeFeature (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.feature;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
 import com.futureold.worldgen.fastutil.ints.IntArrayList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
@@ -187,7 +187,7 @@ public record EndSpikeFeature(List<EndSpikeFeature.EndSpike> spikes, boolean cry
    private static class SpikeCacheLoader extends CacheLoader<Long, List<EndSpikeFeature.EndSpike>> {
       public List<EndSpikeFeature.EndSpike> load(final Long seed) {
          IntArrayList sizes = Util.toShuffledList(IntStream.range(0, 10), RandomSource.createThreadLocalInstance(seed));
-         List<EndSpikeFeature.EndSpike> result = Lists.newArrayList();
+         List<EndSpikeFeature.EndSpike> result = new ArrayList<>();
 
          for (int i = 0; i < 10; i++) {
             int x = Mth.floor(42.0 * Math.cos(2.0 * (-Math.PI + (Math.PI / 10) * i)));

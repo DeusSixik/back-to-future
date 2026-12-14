@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.densityfunction.generator.NoiseFunction (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.densityfunction.generator;
 
 import com.futureold.worldgen.serialization.Codec;
@@ -83,6 +83,11 @@ public record NoiseFunction(
       return CODEC;
    }
 
+   @Override
+   public String getDebugName() {
+      return "noise(" + DensityFunction.idShortString(this.noise) + ")";
+   }
+
    public record Sampler(Noise noise, double xzScale, double yScale) implements DensitySampler {
       @Override
       public void sampleVolume(final SamplerContext context, final DensityBuffer outputBuffer, final DensityVolume volume) {
@@ -109,11 +114,11 @@ public record NoiseFunction(
                this.shiftZ.sampleVolume(context, shiftZBuffer, volume);
                int index = 0;
 
-               for (int z = 0; z < volume.sizeZ(); z++) {
-                  double baseNoiseZ = volume.blockZ(z) * this.xzScale;
+               for (int x = 0; x < volume.sizeX(); x++) {
+                  double baseNoiseX = volume.blockX(x) * this.xzScale;
 
-                  for (int x = 0; x < volume.sizeX(); x++) {
-                     double baseNoiseX = volume.blockX(x) * this.xzScale;
+                  for (int z = 0; z < volume.sizeZ(); z++) {
+                     double baseNoiseZ = volume.blockZ(z) * this.xzScale;
 
                      for (int y = 0; y < volume.sizeY(); y++) {
                         double noiseX = baseNoiseX + outputBuffer.get(index);
@@ -146,11 +151,11 @@ public record NoiseFunction(
             this.shiftZ.sampleVolume(context, shiftZBuffer, volume);
             int index = 0;
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-               double baseNoiseZ = volume.blockZ(z) * this.xzScale;
+            for (int x = 0; x < volume.sizeX(); x++) {
+               double baseNoiseX = volume.blockX(x) * this.xzScale;
 
-               for (int x = 0; x < volume.sizeX(); x++) {
-                  double baseNoiseX = volume.blockX(x) * this.xzScale;
+               for (int z = 0; z < volume.sizeZ(); z++) {
+                  double baseNoiseZ = volume.blockZ(z) * this.xzScale;
 
                   for (int y = 0; y < volume.sizeY(); y++) {
                      double noiseX = baseNoiseX + outputBuffer.get(index);

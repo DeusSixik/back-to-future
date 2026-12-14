@@ -1,14 +1,14 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure.pools;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.collect.Lists;
 import com.futureold.worldgen.datafixers.util.Either;
 import com.futureold.worldgen.serialization.Codec;
 import com.futureold.worldgen.serialization.DataResult;
 import com.futureold.worldgen.serialization.DynamicOps;
 import com.futureold.worldgen.serialization.MapCodec;
 import com.futureold.worldgen.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +28,7 @@ import com.futureold.worldgen.world.level.block.state.properties.StructureMode;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.levelgen.structure.BoundingBox;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.CornerConstraint;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import com.futureold.worldgen.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -45,7 +46,8 @@ public class SinglePoolElement extends StructurePoolElement {
       SinglePoolElement::encodeTemplate, Identifier.CODEC.map(Either::left)
    );
    public static final MapCodec<SinglePoolElement> CODEC = RecordCodecBuilder.mapCodec(
-      i -> i.group(templateCodec(), processorsCodec(), projectionCodec(), overrideLiquidSettingsCodec()).apply(i, SinglePoolElement::new)
+      i -> i.group(templateCodec(), processorsCodec(), projectionCodec(), overrideLiquidSettingsCodec(), cornerConstraintCodec())
+         .apply(i, SinglePoolElement::new)
    );
    protected final Either<Identifier, StructureTemplate> template;
    protected final Holder<StructureProcessorList> processors;
@@ -72,9 +74,10 @@ public class SinglePoolElement extends StructurePoolElement {
       final Either<Identifier, StructureTemplate> template,
       final Holder<StructureProcessorList> processors,
       final StructureTemplatePool.Projection projection,
-      final Optional<LiquidSettings> overrideLiquidSettings
+      final Optional<LiquidSettings> overrideLiquidSettings,
+      final Optional<CornerConstraint> cornerConstraint
    ) {
-      super(projection);
+      super(projection, cornerConstraint);
       this.template = template;
       this.processors = processors;
       this.overrideLiquidSettings = overrideLiquidSettings;
@@ -87,7 +90,7 @@ public class SinglePoolElement extends StructurePoolElement {
    }
 
    private StructureTemplate getTemplate(final StructureTemplateManager structureTemplateManager) {
-      return (StructureTemplate)this.template.map(structureTemplateManager::getOrCreate, Function.identity());
+      return (StructureTemplate)this.template.map(structureTemplateManager::getOrEmpty, Function.identity());
    }
 
    public List<StructureTemplate.StructureBlockInfo> getDataMarkers(
@@ -97,7 +100,7 @@ public class SinglePoolElement extends StructurePoolElement {
       List<StructureTemplate.StructureBlockInfo> structureBlocks = template.filterBlocks(
          position, new StructurePlaceSettings().setRotation(rotation), Blocks.STRUCTURE_BLOCK, absolute
       );
-      List<StructureTemplate.StructureBlockInfo> dataMarkers = Lists.newArrayList();
+      List<StructureTemplate.StructureBlockInfo> dataMarkers = new ArrayList<>();
 
       for (StructureTemplate.StructureBlockInfo info : structureBlocks) {
          CompoundTag nbt = info.nbt();

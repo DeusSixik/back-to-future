@@ -193,7 +193,7 @@ public final class Place26 {
             LOG.error("/place structure {} at {}, {}, {} failed", key, x, y, z, e);
             throw new CommandException("commands.place.structure.failed");
         }
-        if (!start.isValid()) {
+        if (start == null) {
             throw new CommandException("commands.place.structure.failed");
         }
         BoundingBox box = start.getBoundingBox();

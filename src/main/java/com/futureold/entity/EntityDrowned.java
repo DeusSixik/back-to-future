@@ -59,6 +59,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * no water below. Natural spawning: entity/spawn (IN_WATER); it comes
  * from zombies drowning, reinforcements, spawners and its egg too.</li>
  * </ul>
+ * In 26.4 powder snow turns it into a zombie (the zombie's freezing tracker, EntityModZombie).
  * Its sounds are its own, the water ones in water. It drops rotten flesh (0 to 2, looting adding) and, killed by a
  * player, by 11% (looting 13%, +2% a level) a copper ingot; its trident or fishing rod by 8.5% (looting +1% a level),
  * its nautilus shell always.
@@ -135,6 +136,21 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
 
     @Override
     protected void playConversionSound() {}
+
+    /** 26.4's convertsToWhenFreezing: in powder snow it becomes a zombie (1.7.10's). */
+    @Override
+    protected EntityLiving createFrozen() {
+        return new net.minecraft.entity.monster.EntityZombie(this.worldObj);
+    }
+
+    /** 26.4's getFreezingConversionSound: level event 1058 (volume 2, pitch 0.8 to 1.2). */
+    @Override
+    protected void playFreezingConversionSound() {
+        playSoundAt(
+            this,
+            "entity.drowned.converted_to_zombie",
+            (this.rand.nextFloat() - this.rand.nextFloat()) * 0.2F + 1.0F);
+    }
 
     @Override
     protected EntityModZombie createSameKind() {

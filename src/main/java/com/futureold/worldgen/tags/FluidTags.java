@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.tags.FluidTags (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.tags.FluidTags (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.tags;
 
 import com.futureold.worldgen.core.registries.Registries;
@@ -6,7 +6,9 @@ import com.futureold.worldgen.resources.Identifier;
 import com.futureold.worldgen.world.level.material.Fluid;
 
 public final class FluidTags {
+   @Deprecated
    public static final TagKey<Fluid> WATER = create("water");
+   @Deprecated
    public static final TagKey<Fluid> LAVA = create("lava");
    public static final TagKey<Fluid> SUPPORTS_SUGAR_CANE_ADJACENTLY = create("supports_sugar_cane_adjacently");
    public static final TagKey<Fluid> SUPPORTS_LILY_PAD = create("supports_lily_pad");
@@ -16,6 +18,7 @@ public final class FluidTags {
    public static final TagKey<Fluid> DOLPHIN_TRIES_TO_FIND = create("dolphin_tries_to_find");
    public static final TagKey<Fluid> FROG_TRIES_TO_FIND_LAND_NEAR = create("frog_tries_to_find_land_near");
    public static final TagKey<Fluid> ENTITY_FLOATABLE = create("entity_floatable");
+   public static final TagKey<Fluid> SWIMMABLE = create("swimmable");
 
    private FluidTags() {
    }

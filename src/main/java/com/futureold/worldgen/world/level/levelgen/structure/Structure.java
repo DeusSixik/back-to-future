@@ -1,4 +1,4 @@
-// Ported from Minecraft 26.3: net.minecraft.world.level.levelgen.structure.Structure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
+// Ported from Minecraft 26.4: net.minecraft.world.level.levelgen.structure.Structure (tools/worldgen/port.py). Edits for 1.7.10 are marked "futureold:".
 package com.futureold.worldgen.world.level.levelgen.structure;
 
 import com.futureold.worldgen.datafixers.util.Either;
@@ -13,6 +13,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
+import com.futureold.worldgen.core.HolderGetter;
 import com.futureold.worldgen.core.HolderSet;
 import com.futureold.worldgen.core.QuartPos;
 import com.futureold.worldgen.core.registries.BuiltInRegistries;
@@ -27,9 +28,9 @@ import com.futureold.worldgen.world.level.LevelHeightAccessor;
 import com.futureold.worldgen.world.level.StructureManager;
 import com.futureold.worldgen.world.level.WorldGenLevel;
 import com.futureold.worldgen.world.level.biome.Biome;
-import com.futureold.worldgen.world.level.biome.BiomeResolver;
 import com.futureold.worldgen.world.level.biome.BiomeSource;
 import com.futureold.worldgen.world.level.biome.Climate;
+import com.futureold.worldgen.world.level.biome.NoiseBiomeResolver;
 import com.futureold.worldgen.world.level.block.Rotation;
 import com.futureold.worldgen.world.level.chunk.ChunkGenerator;
 import com.futureold.worldgen.world.level.levelgen.GenerationStep;
@@ -39,6 +40,7 @@ import com.futureold.worldgen.world.level.levelgen.RandomState;
 import com.futureold.worldgen.world.level.levelgen.WorldgenRandom;
 import com.futureold.worldgen.world.level.levelgen.structure.pieces.PiecesContainer;
 import com.futureold.worldgen.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import com.futureold.worldgen.annotations.Nullable;
 
 public abstract class Structure {
    public static final Codec<Structure> DIRECT_CODEC = BuiltInRegistries.STRUCTURE_TYPE.byNameCodec().dispatch(Structure::type, StructureType::codec);
@@ -77,7 +79,7 @@ public abstract class Structure {
       return this.terrainAdaptation() != TerrainAdjustment.NONE ? boundingBox.inflatedBy(12) : boundingBox;
    }
 
-   public StructureStart generate(
+   public @Nullable StructureStart generate(
       final Holder<Structure> selected,
       final ChunkGenerator chunkGenerator,
       final BiomeSource biomeSource,
@@ -85,7 +87,6 @@ public abstract class Structure {
       final RandomState randomState,
       final long seed,
       final ChunkPos sourceChunkPos,
-      final int references,
       final LevelHeightAccessor heightAccessor,
       final Predicate<Holder<Biome>> validBiome
    ) {
@@ -94,14 +95,15 @@ public abstract class Structure {
       Optional<Structure.GenerationStub> generation = this.findValidGenerationPoint(context);
       if (generation.isPresent()) {
          StructurePiecesBuilder builder = generation.get().getPiecesBuilder();
-         StructureStart testStart = new StructureStart(this, sourceChunkPos, references, builder.build());
-         if (testStart.isValid()) {
+         PiecesContainer pieces = builder.build();
+         if (pieces != null) {
+            StructureStart testStart = new StructureStart(this, sourceChunkPos, 0, pieces);
 
             return testStart;
          }
       }
 
-      return StructureStart.INVALID_START;
+      return null;
    }
 
    protected static Optional<Structure.GenerationStub> onTopOfChunkCenter(
@@ -189,7 +191,7 @@ public abstract class Structure {
       ChunkGenerator chunkGenerator,
       BiomeSource biomeSource,
       Climate.Sampler climateSampler,
-      BiomeResolver biomeResolver,
+      NoiseBiomeResolver noiseBiomeResolver,
       RandomState randomState,
       WorldgenRandom random,
       long seed,
@@ -232,7 +234,8 @@ public abstract class Structure {
          BlockPos startPos = stub.position();
          return this.validBiome
             .test(
-               this.biomeResolver.getNoiseBiome(QuartPos.fromBlock(startPos.getX()), QuartPos.fromBlock(startPos.getY()), QuartPos.fromBlock(startPos.getZ()))
+               this.noiseBiomeResolver
+                  .getNoiseBiome(QuartPos.fromBlock(startPos.getX()), QuartPos.fromBlock(startPos.getY()), QuartPos.fromBlock(startPos.getZ()))
             );
       }
 
@@ -241,7 +244,7 @@ public abstract class Structure {
          int quartZ = QuartPos.fromBlock(blockZ);
          int minQuartY = QuartPos.fromBlock(minBlockY);
          int maxQuartY = QuartPos.fromBlock(maxBlockY);
-         BiomeResolver columnResolver = this.biomeSource
+         NoiseBiomeResolver columnResolver = this.biomeSource
             .createResolverForChunk(this.climateSampler, quartX, minQuartY, quartZ, 1, maxQuartY - minQuartY + 1, 1);
 
          for (int quartY = minQuartY; quartY <= maxQuartY; quartY++) {

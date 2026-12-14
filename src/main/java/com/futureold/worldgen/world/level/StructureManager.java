@@ -3,6 +3,7 @@ package com.futureold.worldgen.world.level;
 import java.util.List;
 import java.util.function.Predicate;
 
+import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.SectionPos;
 import com.futureold.worldgen.world.level.levelgen.structure.Structure;
@@ -41,7 +42,7 @@ public class StructureManager {
         return true;
     }
 
-    public StructureStart getStructureAt(final BlockPos blockPos, final Structure structure) {
+    public @Nullable StructureStart getStructureAt(final BlockPos blockPos, final Structure structure) {
         int sectionX = SectionPos.blockToSectionCoord(blockPos.getX());
         int sectionZ = SectionPos.blockToSectionCoord(blockPos.getZ());
 
@@ -51,10 +52,10 @@ public class StructureManager {
             }
         }
 
-        return StructureStart.INVALID_START;
+        return null;
     }
 
-    public StructureStart getStructureWithPieceAt(final int x, final int y, final int z, final Structure structure) {
+    public @Nullable StructureStart getStructureWithPieceAt(final int x, final int y, final int z, final Structure structure) {
         int sectionX = SectionPos.blockToSectionCoord(x);
         int sectionZ = SectionPos.blockToSectionCoord(z);
 
@@ -64,7 +65,7 @@ public class StructureManager {
             }
         }
 
-        return StructureStart.INVALID_START;
+        return null;
     }
 
     public boolean structureHasPieceAt(final BlockPos blockPos, final StructureStart structureStart) {
