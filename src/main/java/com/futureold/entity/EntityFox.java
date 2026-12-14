@@ -499,8 +499,8 @@ public class EntityFox extends EntityModAnimal implements FallDamage {
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
         int variant = variantOf(
-            this.worldObj
-                .getBiomeGenForCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ)));
+            com.futureold.worldgen.platform.Biomes3D.point(this.worldObj, MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ)));
         boolean isBaby = false;
         if (groupData instanceof FoxGroupData) {
             FoxGroupData foxGroupData = (FoxGroupData) groupData;

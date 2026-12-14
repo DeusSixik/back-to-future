@@ -608,7 +608,8 @@ public final class Pois {
         @SubscribeEvent
         public void onPopulated(net.minecraftforge.event.terraingen.PopulateChunkEvent.Post event) {
             World world = event.world;
-            if (world.isRemote) {
+            // a chunk of 26.3 comes whole, found as it is loaded (its populate puts nothing: worldgen/platform)
+            if (world.isRemote || com.futureold.worldgen.platform.Biomes3D.has26(world)) {
                 return;
             }
             for (int dx = 0; dx <= 1; dx++) {

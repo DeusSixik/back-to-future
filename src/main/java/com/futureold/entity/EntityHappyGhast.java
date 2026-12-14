@@ -450,7 +450,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         if (!this.worldObj.canBlockSeeTheSky(x, y, z) || this.worldObj.getPrecipitationHeight(x, z) > y) {
             return false;
         }
-        BiomeGenBase biome = this.worldObj.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = com.futureold.worldgen.platform.Biomes3D.point(this.worldObj, x, y, z);
         return biome.getEnableSnow() || biome.canSpawnLightningBolt();
     }
 

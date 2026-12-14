@@ -416,6 +416,46 @@ public final class Terrain26 implements ChunkGenerator {
         return seed;
     }
 
+    // ---- the column's biome (docs/world-compat.md): one function for the chunk's biome array and the world's chunk
+    // manager, without the chunk ----
+
+    /**
+     * Quart columns asked: (quartX & 0xFFFFFF) << 32 | (quartZ & 0xFFFFFF) << 8 | the biome's 1.7.10 id, and bit 63;
+     * lossy (a pure function of the position), shared by the worker threads and the server's.
+     */
+    private final java.util.concurrent.atomic.AtomicLongArray columnCache = new java.util.concurrent.atomic.AtomicLongArray(1 << 16);
+
+    /**
+     * 26.3's biome of a quart column as the 1.7.10 id of its {@link LegacyBiome}: the noise biome at the column's
+     * preliminary surface (the noise router's preliminary_surface_level, which 26.3's surface rules and aquifers read),
+     * so a cave biome under the surface is not the column's, as the top block's biome was; the Nether's and the End's
+     * sources read no height. A quart's 4×4 columns have one, as 26.3's biomes and 1.7.10's GenLayer.
+     */
+    public int columnBiomeId(int quartX, int quartZ) {
+        long key = (long) (quartX & 0xFFFFFF) << 32 | (long) (quartZ & 0xFFFFFF) << 8;
+        int slot = (quartX * 0x9E3779B1 ^ quartZ * 0x85EBCA6B) >>> 16;
+        long e = columnCache.get(slot);
+        if (e < 0 && (e & 0x7FFFFFFFFFFFFF00L) == key) {
+            return (int) (e & 255);
+        }
+        Holder<Biome> biome;
+        if (dimension == Dimension.OVERWORLD) {
+            int x = QuartPos.toBlock(quartX), z = QuartPos.toBlock(quartZ);
+            float surface = randomState.sampleBlockValueUncached(randomState.materialSystem().preliminarySurfaceFunction(), x, 0, z);
+            biome = noiseBiome(quartX, QuartPos.fromBlock(com.futureold.worldgen.util.Mth.floor(surface)), quartZ);
+        } else {
+            biome = noiseBiome(quartX, QuartPos.fromBlock(getMinY()), quartZ);
+        }
+        int id = Biomes3D.id(biome) & 255;
+        columnCache.set(slot, Long.MIN_VALUE | key | id);
+        return id;
+    }
+
+    /** The 26.3 biome of a block's column ({@link #columnBiomeId}). */
+    public LegacyBiome columnBiome(int x, int z) {
+        return LegacyBiome.byId(columnBiomeId(x >> 2, z >> 2));
+    }
+
     public void applyBiomeDecoration(final WorldGenLevel level, final ChunkAccess chunk) {
         StructureManager structureManager = structures.manager();
         ChunkPos centerPos = chunk.getPos();

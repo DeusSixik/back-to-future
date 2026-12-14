@@ -160,7 +160,8 @@ public final class ExplorerMaps {
         Map<BiomeGenBase, Boolean> byBiome = new HashMap<>();
         for (int row = 0; row < 128; row++) {
             for (int column = 0; column < 128; column++) {
-                BiomeGenBase b = world.getBiomeGenForCoords((startX + column) * scale, (startZ + row) * scale);
+                BiomeGenBase b = com.futureold.worldgen.platform.Biomes3D.column(world, (startX + column) * scale,
+                    (startZ + row) * scale);
                 Boolean w = byBiome.get(b);
                 if (w == null) {
                     w = water.contains(Biomes26.name(b));

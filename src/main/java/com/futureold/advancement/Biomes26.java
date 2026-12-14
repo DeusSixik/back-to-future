@@ -15,8 +15,9 @@ public final class Biomes26 {
 
     private Biomes26() {}
 
+    /** Of a column: a world "Default (26.3)"'s is 26.3's (its chunks' arrays hold vanilla pairs for other mods). */
     public static String name(World world, int x, int z) {
-        return name(world.getBiomeGenForCoords(x, z));
+        return name(com.futureold.worldgen.platform.Biomes3D.column(world, x, z));
     }
 
     /** At a point: a world "Default (26.3)"'s caves are biomes of their own (worldgen/platform/Biomes3D). */

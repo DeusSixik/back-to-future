@@ -157,27 +157,24 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
             columns.put(key(ctx.cx(), ctx.cz()), chunk);
         }
-        if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
-            // the Nether's and the End's biomes are the same at every height (their sources read no depth): the column's
-            int qy = com.futureold.worldgen.core.QuartPos.fromBlock(chunk.getMinY());
-            for (int x = 0; x < 16; x++) {
-                for (int z = 0; z < 16; z++) {
-                    ctx.setBiome(x, z, net.minecraft.world.biome.BiomeGenBase.getBiomeGenArray()[Biomes3D.id(chunk.getNoiseBiome(
-                        com.futureold.worldgen.core.QuartPos.fromBlock((ctx.cx() << 4) + x), qy,
-                        com.futureold.worldgen.core.QuartPos.fromBlock((ctx.cz() << 4) + z))) & 255]);
-                }
-            }
-            return;
-        }
-        // 26.3's biomes by quarts (Biomes3D); a column's is the one at its top block
-        byte[] quarts = Biomes3D.quarts(ctx.cx(), ctx.cz(), chunk::getNoiseBiome);
+        // 26.3's biomes by quarts (Biomes3D: the mod's); the column's in the chunk's array is its vanilla pair, the same
+        // function as the world's chunk manager (WorldChunkManager26, docs/world-compat.md)
+        byte[] quarts = terrain.dimension() == Terrain26.Dimension.OVERWORLD
+            ? Biomes3D.quarts(ctx.cx(), ctx.cz(), chunk::getNoiseBiome)
+            // the Nether's and the End's biomes are the same at every height (their sources read no depth)
+            : Biomes3D.flat(ctx.cx(), ctx.cz(), terrain);
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
-                int y = chunk.getHeight(com.futureold.worldgen.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x, z);
-                ctx.setBiome(x, z, Biomes3D.column(quarts, x, y, z));
+                ctx.setBiome(x, z, vanillaColumn((ctx.cx() << 4) + x, (ctx.cz() << 4) + z));
             }
         }
-        Biomes3D.generated(ctx.cx(), ctx.cz(), quarts);
+        Biomes3D.generated(world, ctx.cx(), ctx.cz(), quarts);
+    }
+
+    /** The vanilla biome of a column in the chunk's array (WorldChunkManager26's). */
+    net.minecraft.world.biome.BiomeGenBase vanillaColumn(int x, int z) {
+        LegacyBiome b = terrain.columnBiome(x, z);
+        return b != null ? b.vanilla : net.minecraft.world.biome.BiomeGenBase.plains;
     }
 
     @Override
@@ -750,7 +747,51 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     /** The features of 26.3 are the decoration stage's. */
     @Override
-    public void populate(IChunkProvider provider, int cx, int cz) {}
+    public void populate(IChunkProvider provider, int cx, int cz) {
+        // 26.3's chunk is whole already (decorated in generateColumn): vanilla's populate as other mods see it, its
+        // events without its content, as ChunkProviderGenerate, ChunkProviderHell and ChunkProviderEnd post them
+        // (docs/world-compat.md); GameRegistry.generateWorld follows (ChunkProviderServer.populate)
+        java.util.Random rand = new java.util.Random(world.getSeed());
+        long a = rand.nextLong() / 2L * 2L + 1L;
+        long b = rand.nextLong() / 2L * 2L + 1L;
+        rand.setSeed((long) cx * a + (long) cz * b ^ world.getSeed());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS
+            .post(new net.minecraftforge.event.terraingen.PopulateChunkEvent.Pre(provider, world, rand, cx, cz, false));
+        boolean village = false;
+        int x = cx << 4, z = cz << 4;
+        if (terrain.dimension() != Terrain26.Dimension.END) {
+            if (terrain.dimension() == Terrain26.Dimension.OVERWORLD) {
+                village = villageIn(cx, cz);
+            }
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS
+                .post(new net.minecraftforge.event.terraingen.DecorateBiomeEvent.Pre(world, rand, x, z));
+            if (terrain.dimension() == Terrain26.Dimension.OVERWORLD) {
+                net.minecraftforge.common.MinecraftForge.ORE_GEN_BUS
+                    .post(new net.minecraftforge.event.terraingen.OreGenEvent.Pre(world, rand, x, z));
+                net.minecraftforge.common.MinecraftForge.ORE_GEN_BUS
+                    .post(new net.minecraftforge.event.terraingen.OreGenEvent.Post(world, rand, x, z));
+            }
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS
+                .post(new net.minecraftforge.event.terraingen.DecorateBiomeEvent.Post(world, rand, x, z));
+        }
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS
+            .post(new net.minecraftforge.event.terraingen.PopulateChunkEvent.Post(provider, world, rand, cx, cz, village));
+    }
+
+    /** MapGenVillage.generateStructuresInChunk's answer: a village of 26.3 reaches the chunk. */
+    private boolean villageIn(int cx, int cz) {
+        if (!world.getWorldInfo().isMapFeaturesEnabled()) {
+            return false;
+        }
+        Structures26 structures = terrain.structures();
+        for (com.futureold.worldgen.world.level.levelgen.structure.StructureStart start : structures.startsReaching(cx, cz)) {
+            String name = structures.name(start.getStructure());
+            if (name != null && name.startsWith("minecraft:village_")) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public boolean saveChunks(boolean all, IProgressUpdate progress) {

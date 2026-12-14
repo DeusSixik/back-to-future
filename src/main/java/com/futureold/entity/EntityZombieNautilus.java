@@ -190,8 +190,8 @@ public class EntityZombieNautilus extends EntityModNautilus {
     /** finalizeSpawn: the warm variant in its biomes, else temperate. */
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData groupData) {
-        int biome = this.worldObj
-            .getBiomeGenForCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ)).biomeID;
+        int biome = com.futureold.worldgen.platform.Biomes3D.point(this.worldObj, MathHelper.floor_double(this.posX),
+            MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ)).biomeID;
         setVariant(data().coral.contains(biome) ? WARM : TEMPERATE);
         return super.onSpawnWithEgg(groupData);
     }

@@ -265,7 +265,7 @@ public final class Villagers {
 
     /** VillagerType.byBiome: vanilla's biomes by their 26.3 names; other mods' by their kind. */
     public static int typeOfBiome(World world, int x, int z) {
-        BiomeGenBase b = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase b = com.futureold.worldgen.platform.Biomes3D.column(world, x, z);
         if (b == null) {
             return Trades.type("plains");
         }

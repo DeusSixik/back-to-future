@@ -44,9 +44,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 /**
- * A biome of 26.3's overworld, Nether or End as a 1.7.10 biome (26.3's biome → 1.7.10's, as {@link LegacyStates} for blocks): the
- * columns of a world "Default (26.3)" are these ({@link ChunkProvider26}), and so is a point in it
- * ({@link Biomes3D}). Read from 26.3's data (worldgen/biome/*.json and the overworld's dimension_type, both sides, no
+ * A biome of 26.3's overworld, Nether or End as a 1.7.10 biome (26.3's biome → 1.7.10's, as {@link LegacyStates} for blocks): a
+ * point of a world "Default (26.3)" is one of these ({@link Biomes3D}), what the player sees and the mod reads; its
+ * chunks' biome arrays and its chunk manager hold their {@link #vanilla} pairs instead, for vanilla and other mods
+ * ({@link VanillaBiomes}, docs/world-compat.md). Registered in 1.7.10's biome array all the same (its ids keep
+ * Biomes3D's quarts and the saved chunks). Read from 26.3's data (worldgen/biome/*.json and the overworld's dimension_type, both sides, no
  * registries): its climate — temperature with 26.3's height and FROZEN adjustment
  * (mixins/early/MixinBiomeGenBaseTemperature), downfall, precipitation — and its look, as 26.3's Biome and the
  * client's BiomeColors give them: grass (the colormap at the base temperature, or the biome's color, then its
@@ -82,8 +84,21 @@ public final class LegacyBiome extends BiomeGenBase {
     private static final List<LegacyBiome> ALL = new ArrayList<>();
     private static final Map<String, LegacyBiome> BY_NAME = new HashMap<>();
 
+    /** The dimension of 26.3 the biome is of (its tag is_overworld, is_nether or is_end). */
+    public enum Dimension {
+        OVERWORLD,
+        NETHER,
+        END
+    }
+
     /** 26.3's name, without the namespace. */
     public final String name26;
+    public final Dimension dimension;
+    /**
+     * The 1.7.10 biome other mods see in its place ({@link VanillaBiomes}): the chunks' biome arrays and the world's
+     * chunk manager hold it.
+     */
+    public BiomeGenBase vanilla;
     private final float temperature26;
     private final float downfall26;
     private final boolean frozen;
@@ -106,9 +121,11 @@ public final class LegacyBiome extends BiomeGenBase {
     public final String[] ambientParticles;
     public final float[] ambientChances;
 
-    private LegacyBiome(int id, String name, JsonObject json, int seaLevel, int dimensionSky, int dimensionFog) {
+    private LegacyBiome(int id, String name, JsonObject json, Dimension dimension, int seaLevel, int dimensionSky,
+        int dimensionFog) {
         super(id);
         this.name26 = name;
+        this.dimension = dimension;
         this.seaLevel = seaLevel;
         setBiomeName(title(name));
         this.temperature26 = json.get("temperature")
@@ -170,13 +187,14 @@ public final class LegacyBiome extends BiomeGenBase {
             defaultFog = color(a.get("minecraft:visual/fog_color"), defaultFog);
         }
         int next = FIRST_ID;
-        next = register("is_overworld", SEA_LEVEL, "overworld", next, false);
-        next = register("is_nether", seaLevel("nether"), "the_nether", next, false);
-        next = register("is_end", seaLevel("end"), "the_end", next, false);
-        next = register("is_overworld", SEA_LEVEL, "overworld", next, true);
-        next = register("is_nether", seaLevel("nether"), "the_nether", next, true);
-        register("is_end", seaLevel("end"), "the_end", next, true);
+        next = register("is_overworld", Dimension.OVERWORLD, SEA_LEVEL, "overworld", next, false);
+        next = register("is_nether", Dimension.NETHER, seaLevel("nether"), "the_nether", next, false);
+        next = register("is_end", Dimension.END, seaLevel("end"), "the_end", next, false);
+        next = register("is_overworld", Dimension.OVERWORLD, SEA_LEVEL, "overworld", next, true);
+        next = register("is_nether", Dimension.NETHER, seaLevel("nether"), "the_nether", next, true);
+        register("is_end", Dimension.END, seaLevel("end"), "the_end", next, true);
         ModConfig.saveIfChanged();
+        VanillaBiomes.assign();
         FutureOld.LOGGER.info("26.3's biomes: {} (ids {})", ALL.size(), FIRST_ID + "…");
     }
 
@@ -192,7 +210,7 @@ public final class LegacyBiome extends BiomeGenBase {
      * The biomes of a tag of 26.3, by name (or, {@code added}, those of {@link #ADDED} in its order), their ids from
      * {@code next} by default; the next id after them.
      */
-    private static int register(String tag, int seaLevel, String dimensionType, int next, boolean added) {
+    private static int register(String tag, Dimension dim, int seaLevel, String dimensionType, int next, boolean added) {
         // The sky and fog a biome does not set are its dimension's (EnvironmentAttributes: else black): the End's
         // sky is black, not the overworld's blue
         int dimensionSky = 0, dimensionFog = 0;
@@ -230,7 +248,7 @@ public final class LegacyBiome extends BiomeGenBase {
                         name));
             }
             JsonElement json = DataPack.read("minecraft", "worldgen/biome/" + name + ".json");
-            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject(), seaLevel, dimensionSky, dimensionFog);
+            LegacyBiome b = new LegacyBiome(id, name, json.getAsJsonObject(), dim, seaLevel, dimensionSky, dimensionFog);
             ALL.add(b);
             BY_NAME.put(name, b);
             b.types();
@@ -240,6 +258,12 @@ public final class LegacyBiome extends BiomeGenBase {
 
     public static List<LegacyBiome> all() {
         return Collections.unmodifiableList(ALL);
+    }
+
+    /** The biome of a 1.7.10 id, or null: what {@link Biomes3D} keeps. */
+    public static LegacyBiome byId(int id) {
+        BiomeGenBase b = BiomeGenBase.getBiomeGenArray()[id & 255];
+        return b instanceof LegacyBiome l ? l : null;
     }
 
     /** The biome of a 26.3 name (with or without "minecraft:"), or null. */

@@ -94,7 +94,7 @@ public final class BiomeFog {
      */
     public static BiomeGenBase biomeAt(BiomeGenBase column, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
-        if (!(column instanceof LegacyBiome) || world == null) {
+        if (world == null) {
             return column;
         }
         BiomeGenBase b = Biomes3D.at(world, x, y, z);

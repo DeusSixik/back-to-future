@@ -3,6 +3,7 @@ package com.futureold.worldgen.platform;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import io.github.extendedheight.api.ExtendedHeight;
@@ -14,8 +15,9 @@ import io.github.extendedheight.api.VoidEffects;
  * The world type with 26.3's generator, as 26.3 names its default preset ("Default"), with the version it is from:
  * "Default (26.3)" (the name is the language files', tools/blocks/generate.py). Its overworld is 26.3's height, −64…319
  * (dimension_type overworld). Made only with ExtendedHeight ({@link #register}); the world creation screen shows it
- * first (mixins/early/client/MixinGuiCreateWorld). Its biomes are 26.3's ({@link LegacyBiome}), at a point too
- * ({@link Biomes3D}).
+ * first (mixins/early/client/MixinGuiCreateWorld). Its biomes are 26.3's ({@link LegacyBiome}) at a point
+ * ({@link Biomes3D}), what the player sees and the mod reads; to other mods its chunks and its chunk manager
+ * ({@link WorldChunkManager26}) give their vanilla pairs ({@link VanillaBiomes}).
  */
 public final class WorldType26 extends WorldType implements IVoidEffectsProvider, IBiomeAtProvider {
 
@@ -36,6 +38,12 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
         ExtendedHeight.register(INSTANCE, MIN_Y, MAX_Y);
     }
 
+    /** 26.3's land as 1.7.10's biomes, the same as the chunks' arrays (docs/world-compat.md). */
+    @Override
+    public WorldChunkManager getChunkManager(World world) {
+        return new WorldChunkManager26(world);
+    }
+
     @Override
     public IChunkProvider getChunkGenerator(World world, String options) {
         return new ChunkProvider26(world);
@@ -53,7 +61,7 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
         return VOID;
     }
 
-    /** 26.3's biome at a point: its quart's, as the chunk keeps them (null until known: the column's). */
+    /** 26.3's biome at a point: its quart's, as the chunk keeps them (null until known: the column's vanilla one). */
     @Override
     public BiomeGenBase getBiome(World world, int x, int y, int z, BiomeGenBase columnBiome) {
         return Biomes3D.at(world, x, y, z);

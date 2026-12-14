@@ -550,7 +550,7 @@ public class EntityRabbit extends EntityModAnimal {
 
     /** getRandomRabbitVariant: white (8 in 10) or white splotched in snow, gold in the desert, else brown or salt. */
     private static int getRandomRabbitVariant(World world, int x, int z) {
-        BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = com.futureold.worldgen.platform.Biomes3D.column(world, x, z);
         int randomVal = world.rand.nextInt(100);
         if (spawnsWhite(biome)) {
             return randomVal < 80 ? WHITE : WHITE_SPLOTCHED;

@@ -274,6 +274,7 @@ public class FutureOld {
             com.futureold.worldgen.platform.LegacyBiome.register();
             com.futureold.worldgen.platform.Locate26.registerStructures();
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
+            com.futureold.worldgen.platform.Biomes3D.Dimensions.register();
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
             MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
         }

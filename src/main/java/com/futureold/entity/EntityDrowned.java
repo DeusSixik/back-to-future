@@ -334,11 +334,12 @@ public class EntityDrowned extends EntityModZombie implements Goals.RangedAttack
         return groupData;
     }
 
-    /** more_frequent_drowned_spawns (is_river): 1.7.10's rivers. */
+    /** more_frequent_drowned_spawns (is_river): the rivers, 26.3's of a world "Default (26.3)" or 1.7.10's. */
     private boolean isRiver() {
-        BiomeGenBase b = this.worldObj
-            .getBiomeGenForCoords(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posZ));
-        return b == BiomeGenBase.river || b == BiomeGenBase.frozenRiver;
+        String b = com.futureold.advancement.Biomes26.name(
+            com.futureold.worldgen.platform.Biomes3D.point(this.worldObj, MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ)));
+        return "river".equals(b) || "frozen_river".equals(b);
     }
 
     /** populateDefaultEquipmentSlots: by 10% a trident (10 in 16) or a fishing rod; no armor. */

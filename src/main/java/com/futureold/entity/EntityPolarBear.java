@@ -208,7 +208,7 @@ public class EntityPolarBear extends EntityModAnimal implements NeutralMob {
         int z = MathHelper.floor_double(this.posZ);
         Block below = this.worldObj.getBlock(x, y - 1, z);
         int meta = this.worldObj.getBlockMetadata(x, y - 1, z);
-        List<String> on = alternateBiome(this.worldObj.getBiomeGenForCoords(x, z)) ? data().spawnable_on_alternate
+        List<String> on = alternateBiome(com.futureold.worldgen.platform.Biomes3D.point(this.worldObj, x, y, z)) ? data().spawnable_on_alternate
             : data().spawnable_on;
         boolean onBlock = false;
         for (String ref : on) {

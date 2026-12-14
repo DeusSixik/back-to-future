@@ -381,15 +381,19 @@ public final class SnowyLeaves {
                     .chunkExists(cx, cz)) {
                     continue;
                 }
-                if (hasCold(world.getChunkFromChunkCoords(cx, cz))) {
+                if (hasCold(world, world.getChunkFromChunkCoords(cx, cz))) {
                     mc.renderGlobal.markBlockRangeForRenderUpdate(cx << 4, minY, cz << 4, (cx << 4) + 15, maxY, (cz << 4) + 15);
                 }
             }
         }
     }
 
-    private static boolean hasCold(Chunk chunk) {
-        byte[] biomes = chunk.getBiomeArray();
+    /** A biome of the chunk is cold: 26.3's of a world "Default (26.3)" (Biomes3D), else its columns'. */
+    private static boolean hasCold(World world, Chunk chunk) {
+        byte[] biomes = Biomes3D.quartsOf(world, chunk.xPosition, chunk.zPosition);
+        if (biomes == null) {
+            biomes = chunk.getBiomeArray();
+        }
         int last = -1;
         for (byte b : biomes) {
             int id = b & 255;

@@ -509,21 +509,28 @@ public final class NaturalSpawner26 {
         return biomeMobs(world, category, x, y, z);
     }
 
-    private static final Map<BiomeGenBase, Map<MobCategory, List<BiomeSpawns26.Entry>>> BIOME_MOBS = new IdentityHashMap<>();
+    private static final Map<BiomeGenBase, Map<BiomeGenBase, Map<MobCategory, List<BiomeSpawns26.Entry>>>> BIOME_MOBS = new IdentityHashMap<>();
 
-    /** The biome's 26.3 mobs and other mods' of its 1.7.10 list; a biome 26.3 has not: its 1.7.10 list. */
+    /**
+     * The biome's 26.3 mobs and other mods' of its 1.7.10 list; a biome 26.3 has not: its 1.7.10 list. In a world
+     * "Default (26.3)" other mods' are also those they put in the column's vanilla biome (the chunk's array:
+     * worldgen/platform/VanillaBiomes), as they would see them there.
+     */
     static List<BiomeSpawns26.Entry> biomeMobs(World world, MobCategory category, int x, int y, int z) {
         BiomeGenBase biome = Height.biome(world, x, y, z);
         if (biome == null) {
             return Collections.emptyList();
         }
+        BiomeGenBase column = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase other = column == null ? biome : column;
         synchronized (BIOME_MOBS) {
-            return BIOME_MOBS.computeIfAbsent(biome, b -> new EnumMap<>(MobCategory.class))
-                .computeIfAbsent(category, c -> biomeMobs(biome, c));
+            return BIOME_MOBS.computeIfAbsent(biome, b -> new IdentityHashMap<>())
+                .computeIfAbsent(other, c -> new EnumMap<>(MobCategory.class))
+                .computeIfAbsent(category, c -> biomeMobs(biome, other, c));
         }
     }
 
-    private static List<BiomeSpawns26.Entry> biomeMobs(BiomeGenBase biome, MobCategory category) {
+    private static List<BiomeSpawns26.Entry> biomeMobs(BiomeGenBase biome, BiomeGenBase column, MobCategory category) {
         BiomeSpawns26.Settings settings = BiomeSpawns26.of(com.futureold.advancement.Biomes26.name(biome));
         EnumCreatureType type = creatureType(category);
         List<?> legacy = type != null ? biome.getSpawnableList(type) : null;
@@ -531,11 +538,23 @@ public final class NaturalSpawner26 {
             return legacy != null ? legacy(legacy, type) : Collections.emptyList();
         }
         List<BiomeSpawns26.Entry> out = new ArrayList<>(settings.mobs(category));
-        if (legacy != null) {
-            for (Object o : legacy) {
+        if (type != null) {
+            java.util.Set<Class<?>> own = new java.util.HashSet<>();
+            for (Object o : legacy != null ? legacy : Collections.emptyList()) {
                 BiomeGenBase.SpawnListEntry e = (BiomeGenBase.SpawnListEntry) o;
                 if (isForeign(e.entityClass)) {
                     out.add(BiomeSpawns26.foreign(e, type));
+                    own.add(e.entityClass);
+                }
+            }
+            List<?> vanilla = column != biome ? column.getSpawnableList(type) : null;
+            if (vanilla != null) {
+                // a mob other mods put in both (by BiomeDictionary type) once
+                for (Object o : vanilla) {
+                    BiomeGenBase.SpawnListEntry e = (BiomeGenBase.SpawnListEntry) o;
+                    if (isForeign(e.entityClass) && !own.contains(e.entityClass)) {
+                        out.add(BiomeSpawns26.foreign(e, type));
+                    }
                 }
             }
         }
