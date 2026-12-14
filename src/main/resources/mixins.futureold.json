@@ -181,6 +181,7 @@
     "early.MixinEntityItem",
     "early.MixinBlockFire",
     "early.MixinBlockSnow",
+    "early.MixinBlockFarmlandSolid",
     "early.MixinBlockMushroom",
     "early.MixinBlockCactus",
     "early.MixinMobSpawnerBaseLogic",
