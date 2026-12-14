@@ -38,6 +38,9 @@ public final class ModConfig {
     /** Free flight: the rush of air past blocks (client/FlightWind), times the players' volume (0: none). */
     public static double elytraWindVolume = 1.0D;
 
+    /** Not 26.3: the mouse wheel zooms a spyglass in and out while looking through it (client/SpyglassClient). */
+    public static boolean spyglassScrollZoom = true;
+
     /**
      * 26.3's Music Frequency (Options.musicFrequency, client/Music26): at most so many minutes between songs — 20
      * default, 10 frequent, 0 constant (5 seconds).
@@ -115,6 +118,11 @@ public final class ModConfig {
             0.0,
             2.0)
             .getDouble(1.0);
+        spyglassScrollZoom = config.getBoolean(
+            "spyglassScrollZoom",
+            "client",
+            true,
+            "Not 26.3: while looking through a spyglass the mouse wheel zooms it in and out (2x to 50x; 26.3's is 10x), with the spyglass's sounds; the hotbar does not scroll then.");
         String frequency = config.getString(
             "musicFrequency",
             "client",

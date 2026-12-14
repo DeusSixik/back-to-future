@@ -1,6 +1,7 @@
 package com.futureold.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.Tessellator;
@@ -9,11 +10,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.FOVUpdateEvent;
+import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import org.lwjgl.opengl.GL11;
 
 import com.futureold.FutureOld;
+import com.futureold.ModConfig;
 import com.futureold.item.ItemSpyglass;
 import com.grihail.modernposes.api.HeldModel;
 
@@ -24,6 +27,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * (AbstractClientPlayer.getFieldOfViewModifier), slows the mouse to the sensitivity without its factor of 8
  * (MouseHandler.turnPlayer, MixinEntityRenderer) and covers the screen with the scope (Hud's spyglass overlay, growing
  * from half to 1.125 of the screen's shorter side). In the hands its spyglass_in_hand model, at the eye while used.
+ * Not 26.3 (ModConfig.spyglassScrollZoom): the mouse wheel zooms from 2x to 50x instead of scrolling the hotbar, the
+ * mouse slowed in step, each step with the spyglass's sound (in: use, out: stop_using), higher the closer it looks;
+ * the zoom stays for the next look.
  */
 public final class SpyglassClient implements HeldModel {
 
@@ -34,8 +40,21 @@ public final class SpyglassClient implements HeldModel {
         FutureOld.MOD_ID,
         "textures/items/spyglass_model.png");
 
+    /** 26.3's zoom: the view narrowed to a tenth. */
+    private static final float DEFAULT_ZOOM = 10.0F;
+    private static final float MIN_ZOOM = 2.0F, MAX_ZOOM = 50.0F;
+    /** A wheel step's factor. */
+    private static final float STEP = 1.25F;
+
+    private static final ResourceLocation ZOOM_IN = new ResourceLocation(FutureOld.MOD_ID, "item.spyglass.use");
+    private static final ResourceLocation ZOOM_OUT = new ResourceLocation(FutureOld.MOD_ID, "item.spyglass.stop_using");
+
+    /** How many times nearer the spyglass looks. */
+    private static float zoom = DEFAULT_ZOOM;
+
     private float scopeScale = 0.5F;
     private long lastFrame;
+    private long lastClick;
 
     /** The own player looks through a spyglass in the first person (Player.isScoping and the camera). */
     public static boolean scoping() {
@@ -47,16 +66,59 @@ public final class SpyglassClient implements HeldModel {
                 .getItem() instanceof ItemSpyglass;
     }
 
-    /** The mouse's factor of 8 (EntityRenderer.updateCameraAndRender); 1 while scoping, unless smooth camera. */
+    private static float zoom() {
+        return ModConfig.spyglassScrollZoom ? zoom : DEFAULT_ZOOM;
+    }
+
+    /**
+     * The mouse's factor of 8 (EntityRenderer.updateCameraAndRender); 1 while scoping at 26.3's zoom, unless smooth
+     * camera; at another zoom in step with it.
+     */
     public static float mouseFactor(float vanilla) {
-        return scoping() && !Minecraft.getMinecraft().gameSettings.smoothCamera ? 1.0F : vanilla;
+        return scoping() && !Minecraft.getMinecraft().gameSettings.smoothCamera
+            ? Math.min(vanilla, DEFAULT_ZOOM / zoom())
+            : vanilla;
     }
 
     @SubscribeEvent
     public void onFov(FOVUpdateEvent event) {
         if (scoping()) {
-            event.newfov = 0.1F;
+            event.newfov = 1.0F / zoom(); // EntityRenderer eases the view toward it
         }
+    }
+
+    /** The wheel while scoping: the zoom, not the hotbar (Minecraft.runTick skips a cancelled event). */
+    @SubscribeEvent
+    public void onMouse(MouseEvent event) {
+        if (event.dwheel == 0 || !ModConfig.spyglassScrollZoom
+            || !scoping()
+            || Minecraft.getMinecraft().currentScreen != null) {
+            return;
+        }
+        event.setCanceled(true);
+        boolean in = event.dwheel > 0;
+        float next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, in ? zoom * STEP : zoom / STEP));
+        if (Math.abs(next - zoom) < 1.0E-3F) {
+            return; // at the end of the range: no step, no sound
+        }
+        zoom = next;
+        long now = System.currentTimeMillis();
+        if (now - this.lastClick < 60L) {
+            return; // a fast spin: not a sound on every step
+        }
+        this.lastClick = now;
+        Minecraft mc = Minecraft.getMinecraft();
+        EntityPlayer p = mc.thePlayer;
+        float t = (float) (Math.log(zoom / MIN_ZOOM) / Math.log(MAX_ZOOM / MIN_ZOOM));
+        mc.getSoundHandler()
+            .playSound(
+                new PositionedSoundRecord(
+                    in ? ZOOM_IN : ZOOM_OUT,
+                    0.6F,
+                    0.75F + 0.5F * t,
+                    (float) p.posX,
+                    (float) p.posY,
+                    (float) p.posZ));
     }
 
     @SubscribeEvent
