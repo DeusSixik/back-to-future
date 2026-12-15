@@ -13,6 +13,8 @@ import com.futureold.worldgen.util.RandomSource;
 import com.futureold.worldgen.util.Util;
 import com.futureold.worldgen.world.level.block.BeehiveBlock;
 import com.futureold.worldgen.world.level.block.Blocks;
+import com.futureold.worldgen.world.level.block.entity.BeehiveBlockEntity;
+import com.futureold.worldgen.world.level.block.entity.BlockEntityTypes;
 
 public class BeehiveDecorator extends TreeDecorator {
    public static final MapCodec<BeehiveDecorator> CODEC = Codec.floatRange(0.0F, 1.0F).fieldOf("probability").xmap(BeehiveDecorator::new, d -> d.probability);
@@ -53,6 +55,13 @@ public class BeehiveDecorator extends TreeDecorator {
                   .findFirst();
                if (!hivePos.isEmpty()) {
                   context.setBlock(hivePos.get(), Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.FACING, WORLDGEN_FACING));
+                  context.level().getBlockEntity(hivePos.get(), BlockEntityTypes.BEEHIVE).ifPresent(beehive -> {
+                     int numBees = 2 + random.nextInt(2);
+
+                     for (int count = 0; count < numBees; count++) {
+                        beehive.storeBee(BeehiveBlockEntity.Occupant.create(random.nextInt(599)));
+                     }
+                  });
                }
             }
          }

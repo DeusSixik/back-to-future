@@ -4,6 +4,7 @@ package com.futureold.worldgen.world.level.block.entity;
 public final class BlockEntityTypes {
 
     public static final BlockEntityType<BrushableBlockEntity> BRUSHABLE_BLOCK = new BlockEntityType<>(BrushableBlockEntity.class);
+    public static final BlockEntityType<BeehiveBlockEntity> BEEHIVE = new BlockEntityType<>(BeehiveBlockEntity.class);
 
     private BlockEntityTypes() {}
 }

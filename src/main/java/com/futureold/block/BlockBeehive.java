@@ -59,6 +59,8 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
 
     public static final int FULL = 4;
     public static final int MAX_HONEY_LEVELS = 5;
+    /** The bee's name in 1.7.10's EntityList. */
+    public static final String BEE = FutureOld.MOD_ID + ".bee";
     /** 1.7.10's facings as steps: south, west, north, east. */
     private static final int[][] STEPS = { { 0, 1 }, { -1, 0 }, { 0, -1 }, { 1, 0 } };
 
@@ -418,7 +420,7 @@ public class BlockBeehive extends BlockContainer implements BakedModels.Holder {
         /** A bee the world puts in (BeehiveDecorator): no data but its kind. */
         public void storeNewBee(int ticksInHive) {
             NBTTagCompound tag = new NBTTagCompound();
-            tag.setString("id", FutureOld.MOD_ID + ".bee");
+            tag.setString("id", BEE);
             this.stored.add(new Occupant(tag, ticksInHive, 600));
         }
 

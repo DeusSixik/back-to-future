@@ -20,6 +20,7 @@ import net.minecraft.world.chunk.Chunk;
 
 import com.futureold.block.BannerPatterns;
 import com.futureold.block.BlockBanner;
+import com.futureold.block.BlockBeehive;
 import com.futureold.block.BlockBrushable;
 import com.futureold.block.BlockDecoratedPot;
 import com.futureold.block.OminousBanner;
@@ -40,7 +41,7 @@ import com.futureold.worldgen.world.level.chunk.ChunkAccess;
  * The tile entities of a chunk of the world "Default (26.3)". Its sections are written directly (ChunkProvider26), so
  * 1.7.10 makes no tile entity for them: every block that has one (a sculk sensor, a shrieker, a chest, a spawner) gets
  * it when the chunk is assembled, before it is in the world, with what 26.3's generation wrote into its block entity
- * ({@link BlockEntity}: the loot table of a container or of suspicious sand, a spawner's mob, a structure template's data).
+ * ({@link BlockEntity}: the loot table of a container or of suspicious sand, a spawner's mob, a nest's bees, a structure template's data).
  * <p>
  * A template's data goes over the tile's own saved tag (the mod's tiles read 26.3's keys: a trial spawner's configs by
  * name, a vault's config, a pot's sherds, a banner's layers and the ominous banner's name as its mark), its items as
@@ -346,6 +347,11 @@ public final class BlockEntities26 {
                 } else if (key.equals("is_waxed") && te instanceof com.futureold.block.TileModSign) {
                     nbt.setBoolean("Waxed", data.getBoolean(key));
                     continue;
+                } else if (key.equals("bees") && value instanceof NBTTagList bees && te instanceof BlockBeehive.Tile) {
+                    // a bee nest's bees (BeehiveDecorator): the mod's bee by 1.7.10's entity name
+                    for (int i = 0; i < bees.tagCount(); i++) {
+                        bees.getCompoundTagAt(i).getCompoundTag("entity_data").setString("id", BlockBeehive.BEE);
+                    }
                 } else if (key.equals("sherds") && value instanceof NBTTagCompound sides) {
                     // a decorated pot's sides: back, left, right, front, each an item
                     NBTTagCompound out = new NBTTagCompound();
