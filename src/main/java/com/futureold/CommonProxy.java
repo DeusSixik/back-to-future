@@ -11,6 +11,19 @@ public class CommonProxy {
 
     public void init() {}
 
+    /** A chunk's waterlogged cells, or one that changed, arrived (the network thread; waterlog/). */
+    public void waterlogChunk(com.futureold.waterlog.MsgChunk message) {}
+
+    public void waterlogCell(com.futureold.waterlog.MsgCell message) {}
+
+    /** The client's waterlogged cells of a chunk column (made if asked); null on the server. */
+    public com.futureold.waterlog.data.ChunkMask waterlogMask(int cx, int cz, boolean create) {
+        return null;
+    }
+
+    /** The client changed a waterlogged cell by itself (before the server's word): drawn anew. */
+    public void waterlogChanged(World world, int x, int y, int z) {}
+
     /** A chunk's biomes by quarts arrived (the network thread; worldgen/platform/Biomes3D). */
     public void biomes3D(int cx, int cz, byte[] quarts) {}
 

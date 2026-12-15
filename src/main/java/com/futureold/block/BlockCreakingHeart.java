@@ -33,7 +33,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityCreaking;
@@ -52,8 +52,6 @@ import cpw.mods.fml.relauncher.SideOnly;
  * pale oak logs. Broken by a player or blown up, its creaking dies; a natural one gives 20 to 24 experience to a
  * player not in creative. The comparator reads how near its creaking is. A full block that conducts power; pistons
  * do not move it (1.7.10 moves no block with a tile).
- * <p>
- * 1.7.10: its resin clumps grow in water only with the Waterlogging mod (26.3's waterlogged clump).
  */
 public class BlockCreakingHeart extends Block implements BakedModels.Holder {
 
@@ -696,9 +694,6 @@ public class BlockCreakingHeart extends Block implements BakedModels.Holder {
             if (b.isAir(world, x, y, z)) {
                 mask = 0;
             } else if (b.getMaterial() == Material.water && world.getBlockMetadata(x, y, z) == 0) {
-                if (!Waterlog.LOADED) {
-                    return false;
-                }
                 mask = 0;
                 water = true;
             } else if (b instanceof BlockGlowLichen && ((BlockGlowLichen) b).parts == clump.parts) {

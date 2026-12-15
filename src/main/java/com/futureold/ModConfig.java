@@ -131,6 +131,7 @@ public final class ModConfig {
             new String[] { "default", "frequent", "constant" });
         musicFrequency = "constant".equals(frequency) ? 0 : "frequent".equals(frequency) ? 10 : 20;
         chunkFadeSteps = Math.max(0, Math.min(40, (int) Math.round(chunkFade.getDouble(0.75) * 20.0)));
+        com.futureold.waterlog.WaterlogConfig.load(config);
         if (config.hasChanged()) {
             config.save();
         }

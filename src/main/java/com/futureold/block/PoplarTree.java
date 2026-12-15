@@ -14,7 +14,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * 26.3's poplars (TreeGrower.POPLAR: red, orange and yellow alike), as TreeFeature places them: dirt under the trunk

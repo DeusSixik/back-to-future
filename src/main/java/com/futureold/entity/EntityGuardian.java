@@ -46,7 +46,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
  * stays still and go in while it swims; its tail beats, its eye follows the viewer or its target, bubbles trail it
  * and its beam (client).
  * <p>
- * Water is 26.3's water (FluidTags.WATER): a waterlogged block too (Waterlogging).
+ * Water is 26.3's water (FluidTags.WATER): a waterlogged block too.
  * <p>
  * Drops (loot_table/entities/guardian): 0 to 2 prismarine shards, one of a cod (2), prismarine crystals (2) or
  * nothing (1), each with looting; killed by a player, 2.5% (looting 3.5% and 1% a level more) a fish of the fishing

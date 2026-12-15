@@ -20,19 +20,18 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Kelp and seagrass, as 26.3: they only live in water, a full one (a source, in which the Waterlogging mod keeps
- * them), on a full top face that is not magma. Kelp: the head (the top block) and the body under it, which turn into
+ * Kelp and seagrass, as 26.3: they only live in water, a full one (a source, which the plant then
+ * holds: waterlog/Waterlog), on a full top face that is not magma. Kelp: the head (the top block) and the body under it, which turn into
  * each other as 26.3's GrowingPlantBlock; the head grows up into water on random ticks (chance 0.14, until its age,
  * kept by a {@link TileAge}, reaches 25); bone meal grows it one block, shears stop it. Seagrass: shears take it;
- * bone meal makes tall seagrass (meta 0 the lower half, 8 the upper). Without the Waterlogging mod there is no water
- * to hold them, so they cannot be set.
+ * bone meal makes tall seagrass (meta 0 the lower half, 8 the upper).
  */
 public class BlockSeaPlant extends Block implements IGrowable, IShearable, ModBlocks.HasVariants, BakedModels.Holder {
 
@@ -45,7 +44,7 @@ public class BlockSeaPlant extends Block implements IGrowable, IShearable, ModBl
     private final boolean tall;
 
     BlockSeaPlant(Spec.BlockSpec spec) {
-        // Not Material.water: vanilla's liquids would take it for water; the Waterlogging mod holds its water
+        // Not Material.water: vanilla's liquids would take it for water; it holds its own (waterlog/Waterlog)
         super(Material.plants);
         this.variants = new Variants(spec);
         this.name = spec.name;
@@ -150,13 +149,13 @@ public class BlockSeaPlant extends Block implements IGrowable, IShearable, ModBl
 
     @Override
     public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-        return Waterlog.LOADED && Water.isSource(world, x, y, z) && onGround(world, x, y, z);
+        return Water.isSource(world, x, y, z) && onGround(world, x, y, z);
     }
 
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         if (!onGround(world, x, y, z) || this.tall && !otherHalf(world, x, y, z)
-            || Waterlog.LOADED && !Waterlog.isWaterlogged(world, x, y, z)) {
+            || !Waterlog.isWaterlogged(world, x, y, z)) {
             world.func_147480_a(x, y, z, false);
             return;
         }

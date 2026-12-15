@@ -19,7 +19,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 
 import cpw.mods.fml.relauncher.Side;

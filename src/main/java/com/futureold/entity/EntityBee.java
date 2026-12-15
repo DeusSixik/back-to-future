@@ -39,7 +39,7 @@ import net.minecraft.world.WorldServer;
 import com.futureold.FutureOld;
 import com.futureold.block.BlockBeehive;
 import com.futureold.block.ModBlocks;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.entity.ai.AiMob;
 import com.futureold.entity.ai.FlyingPathNavigation;
@@ -249,7 +249,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
         if (!ModBlocks.isAnyBlock(data().attractive, world, x, y, z)) {
             return false;
         }
-        return !(Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y, z));
+        return !(Waterlog.isWaterlogged(world, x, y, z));
     }
 
     // ------------------------------------------------------------------ flags

@@ -12,7 +12,7 @@ import net.minecraft.world.WorldProvider;
 import net.minecraft.world.WorldSettings;
 
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * Where a player appears in a world of {@link WorldType26} (first join, and a respawn with no bed): 26.3's

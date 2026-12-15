@@ -37,7 +37,7 @@ import net.minecraft.world.World;
 
 import com.futureold.block.BlockCampfire;
 import com.futureold.block.ModBlocks;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * 26.3's WalkNodeEvaluator.getPathTypeFromState for 1.7.10's blocks and the mod's: what a block is to a path. 26.3
@@ -162,7 +162,7 @@ public final class PathTypes {
         if (!pathfindable(world, x, y, z, b, meta, id)) {
             return PathType.BLOCKED;
         }
-        return b.getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y, z)
+        return b.getMaterial() == Material.water || Waterlog.isWaterlogged(world, x, y, z)
             ? PathType.WATER
             : PathType.OPEN;
     }

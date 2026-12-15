@@ -12,7 +12,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * 26.3's mangrove trees (TreeGrower.MANGROVE: mangrove 15, tall_mangrove 85), grown from a propagule as TreeFeature

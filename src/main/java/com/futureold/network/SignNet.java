@@ -10,9 +10,16 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
 
 import com.futureold.FutureOld;
 import com.futureold.block.TileModSign;
+import com.futureold.waterlog.MsgCell;
+import com.futureold.waterlog.MsgChunk;
+import com.futureold.waterlog.WaterlogState;
+import com.futureold.waterlog.data.ChunkMask;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -70,9 +77,57 @@ public final class SignNet {
         net.registerMessage(Biomes3DHandler.class, Biomes3DMsg.class, 24, Side.CLIENT);
         net.registerMessage(RaidBarHandler.class, RaidBar.class, 25, Side.CLIENT);
         net.registerMessage(SnowyLeavesHandler.class, SnowyLeavesMsg.class, 26, Side.CLIENT);
+        net.registerMessage(WaterlogChunkHandler.class, MsgChunk.class, 27, Side.CLIENT);
+        net.registerMessage(WaterlogCellHandler.class, MsgCell.class, 28, Side.CLIENT);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
+    }
+
+    // ------------------------------------------------------------------ waterlogging (waterlog/): the cells holding a
+    // fluid, a chunk's after the chunk itself, then each change
+
+    /** The chunk was just sent to the player: its waterlogged cells, if any. */
+    public static void sendWaterlogChunk(EntityPlayerMP player, Chunk chunk) {
+        ChunkMask mask = WaterlogState.maskOrNull(chunk);
+        if (mask != null && !mask.isEmpty()) {
+            net.sendTo(new MsgChunk(chunk.xPosition, chunk.zPosition, mask), player);
+        }
+    }
+
+    /** One cell changed: to the players that already have its chunk (the others get it with the chunk). */
+    public static void sendWaterlogCell(World world, int x, int y, int z, int key) {
+        if (!(world instanceof WorldServer)) {
+            return;
+        }
+        MsgCell msg = null;
+        for (Object o : world.playerEntities) {
+            if (o instanceof EntityPlayerMP && ((WorldServer) world).getPlayerManager()
+                .isPlayerWatchingChunk((EntityPlayerMP) o, x >> 4, z >> 4)) {
+                if (msg == null) {
+                    msg = new MsgCell(x, y, z, key);
+                }
+                net.sendTo(msg, (EntityPlayerMP) o);
+            }
+        }
+    }
+
+    public static final class WaterlogChunkHandler implements IMessageHandler<MsgChunk, IMessage> {
+
+        @Override
+        public IMessage onMessage(MsgChunk m, MessageContext ctx) {
+            FutureOld.proxy.waterlogChunk(m);
+            return null;
+        }
+    }
+
+    public static final class WaterlogCellHandler implements IMessageHandler<MsgCell, IMessage> {
+
+        @Override
+        public IMessage onMessage(MsgCell m, MessageContext ctx) {
+            FutureOld.proxy.waterlogCell(m);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ Bedrock's snowy leaves: the phase of the

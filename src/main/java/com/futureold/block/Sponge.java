@@ -11,7 +11,7 @@ import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * 26.3's SpongeBlock for vanilla's sponge (MixinBlockSponge): put down by water, or water coming next to it, it soaks

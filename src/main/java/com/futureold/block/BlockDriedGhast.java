@@ -17,7 +17,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityHappyGhast;
 
@@ -31,9 +31,6 @@ import cpw.mods.fml.relauncher.SideOnly;
  * facing its way; dry, the same tick dries it a step. Dry it sends white smoke and, on soul sand or soul soil, its
  * dryness' sound; in water happy sparks and its rehydrating sound. Its placing sound (in water its own), and the
  * soak's when water is put in it.
- * <p>
- * Water in a block is the Waterlogging mod's (compat/Waterlog): without it a dried ghast never holds water, and so
- * never hydrates.
  */
 public class BlockDriedGhast extends Block implements BakedModels.Holder {
 
@@ -122,7 +119,7 @@ public class BlockDriedGhast extends Block implements BakedModels.Holder {
             1.0F);
     }
 
-    /** placeLiquid: the soak's sound when water is put in one (compat/Waterlog's event). */
+    /** placeLiquid: the soak's sound when water is put in one (WaterlogState.setKey). */
     public static void onFilled(World world, int x, int y, int z) {
         world.playSoundEffect(
             x + 0.5D,

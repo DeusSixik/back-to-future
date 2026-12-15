@@ -21,7 +21,7 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.entity.EntityTags;
 import com.futureold.item.ItemModSpawnEgg;
 import com.futureold.worldgen.platform.LegacyStates;
@@ -340,7 +340,7 @@ public final class MobTypes26 {
             && box.maxZ >= z + 1;
     }
 
-    /** A fluid in the block (its own, or Waterlogging's water). */
+    /** A fluid in the block (its own, or the water it holds). */
     static boolean hasFluid(World world, int x, int y, int z) {
         return world.getBlock(x, y, z)
             .getMaterial()

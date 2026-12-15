@@ -9,6 +9,18 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "early.waterlog.BlockDynamicLiquidInvoker",
+    "early.waterlog.BlockFluidBaseAccessor",
+    "early.waterlog.MixinBlockDynamicLiquid",
+    "early.waterlog.MixinBlockFluidBase",
+    "early.waterlog.MixinBlockFluidClassic",
+    "early.waterlog.MixinBlockLiquid",
+    "early.waterlog.MixinBlockDragonEgg",
+    "early.waterlog.MixinChunk",
+    "early.waterlog.MixinEntity",
+    "early.waterlog.MixinItemBucket",
+    "early.waterlog.MixinItemGlassBottle",
+    "early.waterlog.MixinWorld",
     "early.MixinItem",
     "early.MixinBiomeGenBaseTemperature",
     "early.AccessorChunkProviderGenerate",
@@ -201,6 +213,11 @@
     "early.MixinSlotMerchantResultAdvancements"
   ],
   "client": [
+    "early.client.waterlog.MixinActiveRenderInfo",
+    "early.client.waterlog.MixinRenderBlocks",
+    "early.client.waterlog.MixinWorldRenderer",
+    "early.client.waterlog.MixinBeddiumWaterlog",
+    "early.client.angelica.MixinCeleritasWaterlog",
     "early.client.MixinBlockFurnaceSounds",
     "early.client.MixinBlockPumpkinSubBlocks",
     "early.client.MixinBlockDesertSounds",

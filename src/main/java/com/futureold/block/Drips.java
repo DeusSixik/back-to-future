@@ -11,7 +11,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;

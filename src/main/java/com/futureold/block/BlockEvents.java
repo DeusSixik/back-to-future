@@ -23,7 +23,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -101,15 +101,14 @@ public final class BlockEvents {
      * around it, 128 tries each a random walk of up to 8 steps that stops at a full block; a try lands where seagrass
      * can live (a source on a solid top that is not magma), or 1 time in 10 makes tall seagrass of seagrass already
      * there. A plant that takes bone meal itself is left to it (grass under water does not: 26.3 wants air above it).
-     * 1.7.10 has no warm ocean, so no corals. Seagrass needs the Waterlogging mod.
+     * 1.7.10 has no warm ocean, so no corals.
      */
     @SubscribeEvent
     public void onBoneMeal(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
         ItemStack held = player.getCurrentEquippedItem();
         World world = event.world;
-        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || !Waterlog.LOADED
-            || held == null
+        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || held == null
             || held.getItem() != Items.dye
             || held.getItemDamage() != 15) {
             return;

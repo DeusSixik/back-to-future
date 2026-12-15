@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Random;
 
 import net.minecraft.block.BlockBed;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -123,7 +124,7 @@ public class BlockModBed extends BlockBed implements BakedModels.Holder {
         if (!player.canPlayerEdit(x, y, z, side, stack) || !player.canPlayerEdit(hx, y, hz, side, stack)) {
             return false;
         }
-        if (!world.isAirBlock(x, y, z) || !world.isAirBlock(hx, y, hz)
+        if (!isFree(world, x, y, z) || !isFree(world, hx, y, hz)
             || !World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)
             || !World.doesBlockHaveSolidTopSurface(world, hx, y - 1, hz)) {
             return false;
@@ -142,6 +143,12 @@ public class BlockModBed extends BlockBed implements BakedModels.Holder {
             bed.stepSound.getPitch() * 0.8F);
         stack.stackSize--;
         return true;
+    }
+
+    /** Air, or water (a bed's halves hold it). */
+    private static boolean isFree(World world, int x, int y, int z) {
+        return world.isAirBlock(x, y, z) || world.getBlock(x, y, z)
+            .getMaterial() == Material.water;
     }
 
     /** A bed of one color (the red one is vanilla's item, MixinItemBed). */

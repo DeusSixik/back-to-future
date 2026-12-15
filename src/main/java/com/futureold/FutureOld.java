@@ -15,7 +15,6 @@ import com.futureold.block.Drips;
 import com.futureold.block.ModBlocks;
 import com.futureold.block.TileAge;
 import com.futureold.block.WaterEvents;
-import com.futureold.compat.Waterlog;
 import com.futureold.entity.EntityArmorStand;
 import com.futureold.entity.EntityFallingSpike;
 import com.futureold.entity.EntityModBoat;
@@ -39,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,)")
+    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,);after:waterlogging@[1.1.1,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -112,6 +111,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockDecoratedPot.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBrittleIce.Steps());
         com.futureold.network.SignNet.register();
+        com.futureold.waterlog.Waterlog.preInit();
         com.futureold.advancement.AdvancementEvents.register();
         EntityFallingSpike.register(this);
         com.futureold.entity.EntityBee.register(this);
@@ -419,7 +419,7 @@ public class FutureOld {
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.WolfArmor.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.PotionEffects26.Hurt());
         cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new Guis());
-        Waterlog.register();
+        com.futureold.waterlog.WaterlogEvents.registerDispensing();
         com.futureold.compat.Poses.register();
         com.futureold.compat.Nei.register();
         com.futureold.compat.MobsInfo.register();

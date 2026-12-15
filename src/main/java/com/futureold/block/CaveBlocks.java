@@ -30,7 +30,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityFallingSpike;
@@ -1311,7 +1311,7 @@ public final class CaveBlocks {
                 }
             }
             // isFreeHangingStalactite: a stalactite's tip, not in water
-            if ((world.getBlockMetadata(x, ty, z) & DOWN) == 0 || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, ty, z)) {
+            if ((world.getBlockMetadata(x, ty, z) & DOWN) == 0 || Waterlog.isWaterlogged(world, x, ty, z)) {
                 return;
             }
             // canTipGrow and grow: into air (no fluid); a stalagmite's tip there is never merged with
@@ -1370,7 +1370,7 @@ public final class CaveBlocks {
 
     /**
      * 26.3's BuddingAmethystBlock.randomTick: one time in 5, a bud starts on a random face (in air, or in a water
-     * source when the Waterlogging mod can hold it), or the bud there pointing away grows a size.
+     * source, which it then holds), or the bud there pointing away grows a size.
      */
     static void growBud(World world, int x, int y, int z, Random random) {
         if (random.nextInt(5) != 0) {
@@ -1389,16 +1389,13 @@ public final class CaveBlocks {
         if (b.isAir(world, bx, by, bz)) {
             next = ModBlocks.get(sizes[0]);
         } else if (b == Blocks.water && meta == 0) {
-            if (!Waterlog.LOADED) {
-                return;
-            }
             next = ModBlocks.get(sizes[0]);
             water = true;
         } else if (meta == face) {
             for (int i = 0; i < 3; i++) {
                 if (b == ModBlocks.get(sizes[i])) {
                     next = ModBlocks.get(sizes[i + 1]);
-                    water = Waterlog.LOADED && Waterlog.isWaterlogged(world, bx, by, bz);
+                    water = Waterlog.isWaterlogged(world, bx, by, bz);
                 }
             }
         }

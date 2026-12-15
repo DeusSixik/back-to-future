@@ -315,7 +315,7 @@ public class MoveControl {
             int y, int z, boolean canPathThroughWater, boolean canPathThroughLava) {
             Block block = world.getBlock(x, y, z);
             boolean fluidHere = block.getMaterial()
-                .isLiquid() || com.futureold.compat.Waterlog.isWaterlogged(world, x, y, z);
+                .isLiquid() || com.futureold.waterlog.Waterlog.isWaterlogged(world, x, y, z);
             if (block.getMaterial() == net.minecraft.block.material.Material.air) {
                 return true;
             }
@@ -332,7 +332,7 @@ public class MoveControl {
             if (fluidHere) {
                 boolean lava = block.getMaterial() == net.minecraft.block.material.Material.lava;
                 boolean water = !lava && (block.getMaterial() == net.minecraft.block.material.Material.water
-                    || com.futureold.compat.Waterlog.isWaterlogged(world, x, y, z));
+                    || com.futureold.waterlog.Waterlog.isWaterlogged(world, x, y, z));
                 if (water || lava) {
                     if (!preciseBlockCollisions || collidedWithShapeMovingFrom(
                         start,

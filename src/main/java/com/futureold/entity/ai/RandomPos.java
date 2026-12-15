@@ -12,7 +12,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * 26.3's RandomPos and its users (HoverRandomPos, AirAndWaterRandomPos, AirRandomPos, DefaultRandomPos,
@@ -413,7 +413,7 @@ public final class RandomPos {
     /** Water there (a waterlogged block too). */
     public static boolean isWater(World world, int x, int y, int z) {
         return world.getBlock(x, y, z)
-            .getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y, z);
+            .getMaterial() == Material.water || Waterlog.isWaterlogged(world, x, y, z);
     }
 
     private static boolean hasMalus(AiMob owner, int[] pos) {

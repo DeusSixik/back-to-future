@@ -18,7 +18,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 import com.futureold.block.Vibrations;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.entity.BucketMob;
 import com.futureold.entity.EntityCod;
 import com.futureold.entity.EntityPufferfish;

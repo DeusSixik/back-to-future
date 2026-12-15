@@ -325,7 +325,7 @@ public final class WaterEvents {
         event.setResult(Event.Result.ALLOW);
     }
 
-    /** Kelp and seagrass keep their water: a bucket takes none of it (before the Waterlogging mod's handler). */
+    /** Kelp and seagrass keep their water: a bucket takes none of it (before waterlogging's handler, waterlog/WaterlogEvents). */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onFillBucket(FillBucketEvent event) {
         MovingObjectPosition hit = event.target;

@@ -33,7 +33,7 @@ public final class Spec {
         public Integer opacity;
         /** Drawn from its baked 26.3 model (models.json). */
         public boolean model;
-        /** Holds water in 26.3: registered with the Waterlogging mod when it is there. */
+        /** Holds water in 26.3: takes a fluid into its cell (waterlog/Waterloggables). */
         public boolean water;
         /** Fire spread: encouragement, flammability. */
         public int[] fire;

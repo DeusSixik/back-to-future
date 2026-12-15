@@ -11,7 +11,7 @@ import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.World;
 
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 /**
  * What 26.3's TreeFeature and its placers share, for the trees the mod grows (MangroveTree, CherryTree): where a tree
@@ -77,7 +77,7 @@ abstract class ModTree {
     /** A block of the tree, keeping the water of the place if it holds water. */
     void set(Pos p, Block block, int meta, boolean water) {
         this.world.setBlock(p.x, p.y, p.z, block, meta, 3);
-        if (water && Waterlog.LOADED && !Waterlog.isWaterlogged(this.world, p.x, p.y, p.z)) {
+        if (water && !Waterlog.isWaterlogged(this.world, p.x, p.y, p.z)) {
             Waterlog.setWaterlogged(this.world, p.x, p.y, p.z);
         }
     }

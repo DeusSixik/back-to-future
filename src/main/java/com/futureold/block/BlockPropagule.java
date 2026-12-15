@@ -22,7 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * The mangrove propagule, as 26.3's MangrovePropaguleBlock. Standing (meta 8 | stage) on what supports it, in water
- * too (the Waterlogging mod keeps the water): on a random tick one time in 7 (no light needed) or with bone meal (45%)
+ * too (waterlogged): on a random tick one time in 7 (no light needed) or with bone meal (45%)
  * it goes to stage 1, then grows the mangrove tree ({@link MangroveTree}). Hanging (meta: age 0-4) under mangrove
  * leaves, where their bone meal or the tree puts it: it ages on random ticks and with bone meal, and drops itself only
  * grown, as a standing one always does. A thin column, moved off the middle as 26.3's OffsetType.XZ.

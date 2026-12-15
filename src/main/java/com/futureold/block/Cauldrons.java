@@ -17,7 +17,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -121,7 +121,7 @@ public class Cauldrons {
     /** CauldronInteractions.isUnderWater: water (or a waterlogged block) above. */
     public static boolean underWater(World world, int x, int y, int z) {
         return world.getBlock(x, y + 1, z)
-            .getMaterial() == Material.water || Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y + 1, z);
+            .getMaterial() == Material.water || Waterlog.isWaterlogged(world, x, y + 1, z);
     }
 
     /**

@@ -21,7 +21,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 import com.futureold.entity.EntityModBoat;
 import com.futureold.worldgen.world.level.levelgen.XoroshiroRandomSource;

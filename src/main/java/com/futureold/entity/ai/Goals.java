@@ -75,7 +75,7 @@ public final class Goals {
                 .blocksMovement()
                 || b.getMaterial()
                     .isLiquid()
-                || com.futureold.compat.Waterlog.isWaterlogged(level, x, y, z)) {
+                || com.futureold.waterlog.Waterlog.isWaterlogged(level, x, y, z)) {
                 return y + 1;
             }
         }
@@ -578,7 +578,7 @@ public final class Goals {
                     .blocksMovement()
                     || b.getMaterial()
                         .isLiquid()
-                    || com.futureold.compat.Waterlog.isWaterlogged(level, x, y, z)) {
+                    || com.futureold.waterlog.Waterlog.isWaterlogged(level, x, y, z)) {
                     return y + 1;
                 }
             }

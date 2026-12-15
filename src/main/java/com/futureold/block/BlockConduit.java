@@ -32,7 +32,7 @@ import net.minecraft.world.World;
 
 import com.futureold.FutureOld;
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 import com.futureold.entity.ConduitPower;
 import com.google.gson.Gson;
@@ -41,14 +41,11 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 26.3's conduit (ConduitBlock, ConduitBlockEntity): a 6-pixel cube that holds water (the Waterlogging mod's). Its
+ * 26.3's conduit (ConduitBlock, ConduitBlockEntity): a 6-pixel cube that holds water (waterlog/Waterlog). Its
  * {@link Tile} looks every 2 seconds at the water about it and its frame of prismarine and sea lanterns; active, it
  * gives conduit power ({@link ConduitPower}) to players in water or rain about it, and with the whole frame (42
  * blocks) it hunts the monsters in water near it. Drawn by the client's block entity renderer
  * (client/ConduitRender), its block's sprite only giving the particles.
- * <p>
- * Without the Waterlogging mod no block holds water: the conduit itself is then taken for water, as 26.3 places it
- * holding water.
  */
 public class BlockConduit extends Block implements ITileEntityProvider {
 
@@ -235,8 +232,7 @@ public class BlockConduit extends Block implements ITileEntityProvider {
             for (int ox = -1; ox <= 1; ox++) {
                 for (int oy = -1; oy <= 1; oy++) {
                     for (int oz = -1; oz <= 1; oz++) {
-                        boolean self = ox == 0 && oy == 0 && oz == 0;
-                        if (!(self && !Waterlog.LOADED) && !Water.has(w, x + ox, y + oy, z + oz)) {
+                        if (!Water.has(w, x + ox, y + oy, z + oz)) {
                             return false;
                         }
                     }

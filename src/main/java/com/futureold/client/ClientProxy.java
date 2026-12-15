@@ -493,6 +493,28 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void waterlogChunk(com.futureold.waterlog.MsgChunk message) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> com.futureold.waterlog.client.WaterlogClient.applyChunk(message));
+    }
+
+    @Override
+    public void waterlogCell(com.futureold.waterlog.MsgCell message) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> com.futureold.waterlog.client.WaterlogClient.applyCell(message));
+    }
+
+    @Override
+    public com.futureold.waterlog.data.ChunkMask waterlogMask(int cx, int cz, boolean create) {
+        return com.futureold.waterlog.client.ClientIndex.get(cx, cz, create);
+    }
+
+    @Override
+    public void waterlogChanged(World world, int x, int y, int z) {
+        com.futureold.waterlog.client.WaterlogClient.refresh(world, x, y, z);
+    }
+
+    @Override
     public void biomes3D(int cx, int cz, byte[] quarts) {
         Minecraft mc = Minecraft.getMinecraft();
         mc.func_152344_a(() -> com.futureold.worldgen.platform.Biomes3D.received(mc.theWorld, cx, cz, quarts));
@@ -518,6 +540,7 @@ public class ClientProxy extends CommonProxy {
                     .getItem(),
                 spear);
         }
+        MinecraftForge.EVENT_BUS.register(new com.futureold.waterlog.client.WaterlogClient());
         MinecraftForge.EVENT_BUS.register(new CompassNeedles.Sprites());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBarrier.Overlay());
         cpw.mods.fml.common.FMLCommonHandler.instance()

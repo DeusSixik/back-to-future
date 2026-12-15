@@ -34,8 +34,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * wants an opaque block) and water drips not through it (impermeable: MixinBlockLiquid); seen from inside, it does not
  * cover the view (getViewBlockingState skips the invisible). A creative player holding it sees a marker where each
  * barrier is (ClientLevel.getMarkerParticleTarget: client/BlockMarkers). Its item is epic and in no tab (26.3's
- * operators' tab, which 1.7.10 has not). Water in it is the Waterlogging mod's: any player's bucket fills and empties it
- * (26.3: a creative player's only; the mod's event does not say whose bucket).
+ * operators' tab, which 1.7.10 has not). Only a creative player's bucket fills and empties it
+ * (waterlog/WaterlogEvents).
  */
 public class BlockBarrier extends BlockCube {
 

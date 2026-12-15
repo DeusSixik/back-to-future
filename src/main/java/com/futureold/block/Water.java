@@ -5,9 +5,9 @@ import net.minecraft.block.material.Material;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 
-/** Water as 26.3 sees it: a water block, or a block holding water (the Waterlogging mod). */
+/** Water as 26.3 sees it: a water block, or a block holding water (waterlog/Waterlog). */
 public final class Water {
 
     private Water() {}

@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.worldgen.tags.FluidTags;
 import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
@@ -34,7 +34,7 @@ import io.github.extendedheight.api.gen.SectionWriter;
  * if a section comes alone, the same chunk: it is a function of the seed and position).
  * <p>
  * A 26.3 block holding water (seagrass, kelp, a block with waterlogged=true: its fluid state is water) holds it in
- * 1.7.10 through Waterlogging ({@link Waterlog}): the positions are kept while the sections are written and the water is
+ * 1.7.10 beside the block ({@link Waterlog}): the positions are kept while the sections are written and the water is
  * put into the chunk when the library has assembled it ({@link #onChunkAssembled}). A block that is not in the mod
  * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
  * <p>
@@ -220,7 +220,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                     wake[wakes++] = i;
                     continue;
                 }
-                if (Waterlog.LOADED && l != WATER && !s.getFluidState().isEmpty() && s.getFluidState().is(FluidTags.WATER)) {
+                if (l != WATER && !s.getFluidState().isEmpty() && s.getFluidState().is(FluidTags.WATER)) {
                     if (l == LegacyStates.AIR) {
                         l = WATER;
                     } else if (Waterlog.canHold(l.block, l.meta)) {

@@ -19,7 +19,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.futureold.FutureOld;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Spec;
 
 import cpw.mods.fml.relauncher.Side;
@@ -27,7 +27,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Sea pickles, as 26.3's SeaPickleBlock: 1 to 4 in a block (meta: count - 1); in water they shine (light 6, 9, 12,
- * 15), out of it they are dead and dark (meta | 4, kept up to date from the water the Waterlogging mod holds). Using
+ * 15), out of it they are dead and dark (meta | 4, kept up to date from the water in its cell, waterlog/Waterlog). Using
  * one on them adds one; bone meal on living ones on a coral block makes four of them and spreads more over the coral
  * blocks around. They stand on anything with a top face and drop as many as they are.
  */

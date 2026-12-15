@@ -15,12 +15,18 @@ import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
 import com.futureold.compat.Height;
+import com.futureold.waterlog.BlockHooks;
+import com.futureold.waterlog.Spreader;
+import com.futureold.waterlog.Waterlog;
+import com.futureold.waterlog.WaterlogState;
 
 /**
  * 26.3's pistons on 1.7.10's (MixinBlockPistonBase): what they move is found as PistonStructureResolver finds it, up
  * to 12 blocks, slime and honey dragging the movable blocks stuck to them along (but not each other), and moved as
  * PistonBaseBlock.moveBlocks moves it, each block a vanilla moving piston block (BlockPistonMoving) on its way. A
- * sticky piston pulls back all that sticks to what it holds. Directions are 1.7.10's sides (0 down ... 5 east).
+ * sticky piston pulls back all that sticks to what it holds. A waterlogged piston keeps its water and waterlogged
+ * blocks take theirs along (as with the MoreWaterlogging mod; 26.3 dries them); the arm and what is moved into water
+ * stay dry. Directions are 1.7.10's sides (0 down ... 5 east).
  */
 public final class Pistons {
 
@@ -341,11 +347,18 @@ public final class Pistons {
         Map<Pos, Block> leftBehind = new LinkedHashMap<>();
         Block[] blocks = new Block[r.toPush.size()];
         int[] metas = new int[r.toPush.size()];
+        int[] fluids = new int[r.toPush.size()];
         for (int i = 0; i < r.toPush.size(); i++) {
             Pos p = r.toPush.get(i);
             blocks[i] = block(world, p);
             metas[i] = world.getBlockMetadata(p.x, p.y, p.z);
             leftBehind.put(p, blocks[i]);
+            // Taken out first: nothing of it is left where the block was. Server only: it tells the clients of both
+            // cells before this block event
+            fluids[i] = world.isRemote ? -1 : WaterlogState.key(world, p.x, p.y, p.z);
+            if (fluids[i] >= 0) {
+                BlockHooks.change(world, p.x, p.y, p.z, -1, Waterlog.FLAG_SYNC);
+            }
         }
         int pushDir = extending ? dir : dir ^ 1;
         List<Block> destroyed = new ArrayList<>();
@@ -369,6 +382,10 @@ public final class Pistons {
                 to.y,
                 to.z,
                 BlockPistonMoving.getTileEntity(blocks[i], metas[i], dir, extending, false));
+            if (fluids[i] >= 0) {
+                BlockHooks.change(world, to.x, to.y, to.z, fluids[i], Waterlog.FLAG_SYNC);
+                Spreader.schedule(world, to.x, to.y, to.z);
+            }
             // 26.3 places moving blocks with shape updates: observers see them at once (1.7.10's flag 4 tells none)
             if (!world.isRemote) {
                 BlockObserver.changed(world, to.x, to.y, to.z);

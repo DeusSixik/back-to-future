@@ -19,7 +19,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * 26.3's heavy core (HeavyCoreBlock): an 8 pixel cube on the floor in the middle of its place (Block.column(8, 0, 8)),
  * strength 10, its own sound type, drawn from its model; mobs never path through it (isPathfindable false); its item
- * is epic (Items.HEAVY_CORE). It holds water through the Waterlogging mod (compat/Waterlog). It comes only from
+ * is epic (Items.HEAVY_CORE). It holds water (waterlog/Waterlog). It comes only from
  * ominous vaults (the trial chambers of the world "Default (26.3)"); the note block's snare over it
  * is 1.7.10's instrument of its material.
  */

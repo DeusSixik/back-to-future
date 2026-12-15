@@ -28,7 +28,7 @@ import net.minecraft.world.World;
 import com.futureold.block.BlockCampfire;
 import com.futureold.block.OminousBanner;
 import com.futureold.block.Vault;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.content.Refs;
 import com.futureold.entity.EntityBoatSeat;
 import com.futureold.entity.EntityCat;
@@ -475,7 +475,7 @@ public final class Predicates {
 
     /**
      * BlockPredicate: the block's 26.3 name and its state (item/DebugStates by its meta), and what the world keeps
-     * of the state elsewhere: waterlogged (Waterlogging), a vault's ominous (its tile).
+     * of the state elsewhere: waterlogged (waterlog/Waterlog), a vault's ominous (its tile).
      */
     public static boolean block(JsonObject p, World w, int x, int y, int z) {
         if (p == null) {

@@ -16,7 +16,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 import com.futureold.compat.Height;
-import com.futureold.compat.Waterlog;
+import com.futureold.waterlog.Waterlog;
 import com.futureold.worldgen.annotations.Nullable;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
@@ -46,7 +46,7 @@ import com.futureold.worldgen.world.ticks.LevelTickAccess;
  * <p>
  * The commit, in the order the blocks were first written: each that differs from the world's goes in with setBlock
  * flag 2 (to the clients; the world makes its tile entity and relights it, also a block lit by its meta), water in a
- * block that holds it with Waterlogging. Then the neighbours of those written with flag 1 (26.3's UPDATE_NEIGHBORS)
+ * block that holds it (waterlog/Waterlog). Then the neighbours of those written with flag 1 (26.3's UPDATE_NEIGHBORS)
  * or told by the code (a template's updateNeighborsAt) are told, all at once: the order of a column is not the
  * placement's, and a torch told before its wall is in would drop. The ticks asked for are scheduled; a still fluid that
  * can flow flows (26.3's LiquidBlock.onPlace ticks every fluid placed; 1.7.10's still water would wait for a
@@ -164,7 +164,7 @@ public final class LiveLevel26 implements WorldGenLevel {
         return out;
     }
 
-    /** The 26.3 state of a block of the world: the table's, waterlogged if Waterlogging holds water there. */
+    /** The 26.3 state of a block of the world: the table's, waterlogged if it holds water there. */
     private BlockState stateOf(net.minecraft.block.Block block, int meta, int x, int y, int z) {
         BlockState state = LegacyStates.state(block, meta);
         if (state == null) {
@@ -173,7 +173,7 @@ public final class LiveLevel26 implements WorldGenLevel {
                 : m == net.minecraft.block.material.Material.lava ? Blocks.LAVA.defaultBlockState()
                 : m.isReplaceable() ? Blocks.AIR.defaultBlockState() : Blocks.STONE.defaultBlockState();
         }
-        if (Waterlog.LOADED && state.hasProperty(BlockStateProperties.WATERLOGGED) && Waterlog.isWaterlogged(world, x, y, z)) {
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED) && Waterlog.isWaterlogged(world, x, y, z)) {
             state = state.setValue(BlockStateProperties.WATERLOGGED, true);
         }
         return state;
@@ -351,7 +351,7 @@ public final class LiveLevel26 implements WorldGenLevel {
             if (world.getBlock(x, y, z) != l.block || world.getBlockMetadata(x, y, z) != l.meta) {
                 world.setBlock(x, y, z, l.block, l.meta, 2);
             }
-            if (Waterlog.LOADED && Waterlog.isWaterlogged(world, x, y, z) != holdsWater
+            if (Waterlog.isWaterlogged(world, x, y, z) != holdsWater
                 && (!holdsWater || Waterlog.canWaterlog(world, x, y, z))) {
                 Waterlog.setWaterlogged(world, x, y, z, holdsWater);
             }

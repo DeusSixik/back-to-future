@@ -204,7 +204,7 @@ public final class NaturalSpawner26 {
         for (int y = Math.max(chunk.getTopFilledSegment() + 15, bottom); y >= bottom; y--) {
             Block b = world.getBlock(x, y, z);
             Material m = b.getMaterial();
-            if ((m.blocksMovement() || m.isLiquid() || com.futureold.compat.Waterlog.isWaterlogged(world, x, y, z))
+            if ((m.blocksMovement() || m.isLiquid() || com.futureold.waterlog.Waterlog.isWaterlogged(world, x, y, z))
                 && (leaves || m != Material.leaves)) {
                 return y + 1;
             }

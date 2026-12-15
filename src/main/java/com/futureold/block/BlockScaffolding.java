@@ -32,7 +32,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * 26.3's ScaffoldingBlock. meta: its distance from a support (0-7) | 8 bottom (BlockStateProperties.BOTTOM); it holds
- * water through the Waterlogging mod (compat/Waterlog). Each change next to it looks again a tick later: the distance
+ * water (waterlog/Waterlog). Each change next to it looks again a tick later: the distance
  * is 0 on a sturdy top, else the one below's or a side's + 1; at 7 it breaks (dropping itself), or falls if it was
  * already at 7. It is solid (its top and four posts) only for what stands on it and does not sneak (the descending of
  * 26.3's CollisionContext); a bottom one away from its support also has its floor for what is in it. One climbs it as a
