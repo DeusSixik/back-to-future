@@ -13,9 +13,9 @@
 		"logoFile": "pack.png",
 		"screenshots": [],
 		"parent": "",
-		"requiredMods": ["unimixins", "modernposes"],
+		"requiredMods": ["unimixins", "modernposes@[1.3.3,)"],
 		"dependencies": ["unimixins", "modernposes"],
 		"dependants": [],
-		"useDependencyInformation": true
+		"useDependencyInformation": false
 	}]
 }

@@ -38,7 +38,8 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,);after:waterlogging@[1.1.1,);after:spectatormode@[1.2.4,)")
+    // what FML checks; mcmod.info's lists are only text (useDependencyInformation there would turn this line off)
+    dependencies = "required-after:unimixins;required-after:modernposes@[1.3.3,);after:extendedheight@[1.1.0,);after:waterlogging@[1.1.1,);after:spectatormode@[1.2.4,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
