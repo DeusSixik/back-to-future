@@ -465,7 +465,7 @@ public final class Raid {
         for (UUID heroUUID : this.heroesOfTheVillage) {
             for (EntityPlayer hero : (List<EntityPlayer>) world.playerEntities) {
                 if (!hero.getUniqueID()
-                    .equals(heroUUID)) {
+                    .equals(heroUUID) || com.futureold.spectator.Spectators.is(hero)) {
                     continue;
                 }
                 if (HeroOfTheVillage.HERO != null) {

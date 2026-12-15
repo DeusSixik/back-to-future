@@ -471,7 +471,7 @@ public class TrialSpawner extends TileEntity {
     }
 
     /**
-     * PlayerDetector.NO_CREATIVE_PLAYERS: players (not in creative) whose block is closer than the range to its own,
+     * PlayerDetector.NO_CREATIVE_PLAYERS: players (not creative, no spectators) whose block is nearer than the range,
      * with their eyes in sight of its middle if asked.
      */
     private List<UUID> detect(boolean lineOfSight) {
@@ -479,7 +479,7 @@ public class TrialSpawner extends TileEntity {
         double r2 = (double) this.requiredPlayerRange * this.requiredPlayerRange;
         for (Object o : this.worldObj.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
-            if (p.capabilities.isCreativeMode) {
+            if (com.futureold.spectator.Spectators.creativeOrSpectator(p)) {
                 continue;
             }
             int dx = MathHelper.floor_double(p.posX) - this.xCoord;
@@ -751,14 +751,16 @@ public class TrialSpawner extends TileEntity {
         return out;
     }
 
-    /** calculatePositionToSpawnSpawner: over one of its mobs or players (not in creative) in range, at random. */
+    /** calculatePositionToSpawnSpawner: over one of its mobs or players (as detect) in range, at random. */
     private double[] positionToSpawnSpawner() {
         double cx = this.xCoord + 0.5D, cy = this.yCoord + 0.5D, cz = this.zCoord + 0.5D;
         double r2 = (double) this.requiredPlayerRange * this.requiredPlayerRange;
         List<Entity> players = new ArrayList<>();
         for (UUID id : this.detectedPlayers) {
             EntityPlayer p = this.worldObj.func_152378_a(id);
-            if (p != null && !p.capabilities.isCreativeMode && p.isEntityAlive() && p.getDistanceSq(cx, cy, cz) <= r2) {
+            if (p != null && !com.futureold.spectator.Spectators.creativeOrSpectator(p)
+                && p.isEntityAlive()
+                && p.getDistanceSq(cx, cy, cz) <= r2) {
                 players.add(p);
             }
         }

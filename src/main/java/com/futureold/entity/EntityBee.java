@@ -363,7 +363,7 @@ public class EntityBee extends EntityAnimal implements AiMob {
             stopBeingAngry();
         }
         EntityLivingBase angry = angerTarget();
-        if (angry instanceof EntityPlayer && (((EntityPlayer) angry).capabilities.isCreativeMode
+        if (angry instanceof EntityPlayer && (com.futureold.spectator.Spectators.creativeOrSpectator((EntityPlayer) angry)
             || this.worldObj.difficultySetting == EnumDifficulty.PEACEFUL)) {
             stopBeingAngry();
         }

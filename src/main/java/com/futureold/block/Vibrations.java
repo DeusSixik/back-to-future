@@ -53,7 +53,7 @@ public final class Vibrations {
 
     /** An event at a place, made by an entity (or none), heard by the sensors (server). */
     public static void emit(World world, double x, double y, double z, int frequency, Entity source) {
-        if (world.isRemote || frequency <= 0) {
+        if (world.isRemote || frequency <= 0 || com.futureold.spectator.Spectators.is(source)) {
             return;
         }
         if (source != null && frequency <= 2 && (source.isSneaking() || onDampener(source))) {

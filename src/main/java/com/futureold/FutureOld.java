@@ -38,7 +38,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
     name = Tags.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,);after:waterlogging@[1.1.1,)")
+    dependencies = "after:extendedheight@[1.1.0,);required-after:modernposes@[1.3.3,);after:waterlogging@[1.1.1,);after:spectatormode@[1.2.4,)")
 public class FutureOld {
 
     public static final String MOD_ID = Tags.MOD_ID;
@@ -53,6 +53,12 @@ public class FutureOld {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ModConfig.load(event.getSuggestedConfigurationFile());
+        // before the mod's other handlers: what a spectator does is cancelled first
+        com.futureold.spectator.SpectatorEvents spectators = new com.futureold.spectator.SpectatorEvents();
+        MinecraftForge.EVENT_BUS.register(spectators);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(spectators);
         CreativeOrder.init();
         ModBlocks.TAB = CreativeOrder.modTab();
         ModBlocks.register();
@@ -380,12 +386,14 @@ public class FutureOld {
         proxy.init();
     }
 
-    /** The server's commands: 26.3's /advancement, /locate and /place. */
+    /** The server's commands: 26.3's /advancement, /locate, /place and /gamemode with spectator; /spectator. */
     @Mod.EventHandler
     public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
         event.registerServerCommand(new com.futureold.advancement.AdvancementCommand());
         event.registerServerCommand(new com.futureold.command.LocateCommand());
         event.registerServerCommand(new com.futureold.command.PlaceCommand());
+        event.registerServerCommand(new com.futureold.command.GameModeCommand());
+        event.registerServerCommand(new com.futureold.command.SpectatorCommand());
     }
 
     /** The server stopped: the players' advancements saved and forgotten (another world has its own). */

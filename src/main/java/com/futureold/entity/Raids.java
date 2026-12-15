@@ -172,7 +172,8 @@ public final class Raids extends WorldSavedData {
      */
     public Raid createOrExtendRaid(EntityPlayerMP player, int x, int y, int z) {
         World world = player.worldObj;
-        if (!raidsEnabled(world) || world.provider.dimensionId == -1) {
+        if (!raidsEnabled(world) || world.provider.dimensionId == -1
+            || com.futureold.spectator.Spectators.is(player)) {
             return null;
         }
         List<Pois.Poi> places = Pois.inRange(world, x, y, z, 64, t -> true, Pois.Occupancy.IS_OCCUPIED);

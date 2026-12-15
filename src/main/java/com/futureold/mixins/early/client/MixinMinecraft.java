@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.item.ItemSpear;
 import com.futureold.network.SignNet;
+import com.futureold.spectator.Spectators;
 
 /**
  * A spear in the main hand jabs with the attack key, whatever is aimed at, once its stab is over (26.3's
@@ -32,6 +33,22 @@ public abstract class MixinMinecraft {
     private ItemStack futureold$spear() {
         ItemStack held = this.thePlayer == null ? null : this.thePlayer.getHeldItem();
         return held != null && held.getItem() instanceof ItemSpear ? held : null;
+    }
+
+    /** A spectator neither hits, uses nor picks, whichever key or button it is (26.3's isSpectator checks). */
+    @Inject(
+        method = { "func_147116_af", "func_147121_ag", "func_147112_ai" },
+        at = @At("HEAD"),
+        cancellable = true)
+    private void futureold$spectatorTouchesNothing(CallbackInfo ci) {
+        if (futureold$spectator()) {
+            ci.cancel();
+        }
+    }
+
+    @Unique
+    private boolean futureold$spectator() {
+        return this.thePlayer != null && Spectators.is(this.thePlayer);
     }
 
     @Inject(method = "func_147116_af", at = @At("HEAD"), cancellable = true)
@@ -57,7 +74,7 @@ public abstract class MixinMinecraft {
 
     @Inject(method = "func_147115_a", at = @At("HEAD"), cancellable = true)
     private void futureold$noDigging(boolean leftClick, CallbackInfo ci) {
-        if (futureold$spear() != null) {
+        if (futureold$spear() != null || futureold$spectator()) {
             ci.cancel();
         }
     }

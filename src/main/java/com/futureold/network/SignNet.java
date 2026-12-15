@@ -16,6 +16,8 @@ import net.minecraft.world.chunk.Chunk;
 
 import com.futureold.FutureOld;
 import com.futureold.block.TileModSign;
+import com.futureold.spectator.GameModeChoice;
+import com.futureold.spectator.Spectators;
 import com.futureold.waterlog.MsgCell;
 import com.futureold.waterlog.MsgChunk;
 import com.futureold.waterlog.WaterlogState;
@@ -79,6 +81,8 @@ public final class SignNet {
         net.registerMessage(SnowyLeavesHandler.class, SnowyLeavesMsg.class, 26, Side.CLIENT);
         net.registerMessage(WaterlogChunkHandler.class, MsgChunk.class, 27, Side.CLIENT);
         net.registerMessage(WaterlogCellHandler.class, MsgCell.class, 28, Side.CLIENT);
+        net.registerMessage(SpectatorHandler.class, SpectatorMsg.class, 29, Side.CLIENT);
+        net.registerMessage(SwitchModeHandler.class, SwitchMode.class, 30, Side.SERVER);
         FMLCommonHandler.instance()
             .bus()
             .register(new SignNet.Ticks());
@@ -126,6 +130,91 @@ public final class SignNet {
         @Override
         public IMessage onMessage(MsgCell m, MessageContext ctx) {
             FutureOld.proxy.waterlogCell(m);
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------------ spectator mode (spectator/)
+
+    /** Whether the player is a spectator, and its game type (server). */
+    public static void sendSpectator(EntityPlayerMP player, boolean spectator, int gameType) {
+        if (player.playerNetServerHandler != null) {
+            net.sendTo(new SpectatorMsg(spectator, gameType), player);
+        }
+    }
+
+    /** The own player picked a game mode with F3 + F4 or F3 + N (client). */
+    public static void switchMode(GameModeChoice mode) {
+        net.sendToServer(new SwitchMode(mode.ordinal()));
+    }
+
+    public static final class SpectatorMsg implements IMessage {
+
+        public boolean spectator;
+        public int gameType;
+
+        public SpectatorMsg() {}
+
+        SpectatorMsg(boolean spectator, int gameType) {
+            this.spectator = spectator;
+            this.gameType = gameType;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.spectator = buf.readBoolean();
+            this.gameType = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeBoolean(this.spectator);
+            buf.writeByte(this.gameType);
+        }
+    }
+
+    public static final class SpectatorHandler implements IMessageHandler<SpectatorMsg, IMessage> {
+
+        @Override
+        public IMessage onMessage(SpectatorMsg m, MessageContext ctx) {
+            boolean changed = Spectators.clientSpectator != m.spectator;
+            Spectators.clientGameType = m.gameType;
+            Spectators.clientSpectator = m.spectator;
+            // a respawn rewrites the client's game type: set anew while spectating
+            if (changed || m.spectator) {
+                Spectators.clientApplyGameType = true;
+            }
+            return null;
+        }
+    }
+
+    public static final class SwitchMode implements IMessage {
+
+        public int mode;
+
+        public SwitchMode() {}
+
+        SwitchMode(int mode) {
+            this.mode = mode;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.mode = buf.readByte();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeByte(this.mode);
+        }
+    }
+
+    public static final class SwitchModeHandler implements IMessageHandler<SwitchMode, IMessage> {
+
+        @Override
+        public IMessage onMessage(SwitchMode m, MessageContext ctx) {
+            EntityPlayerMP player = ctx.getServerHandler().playerEntity;
+            SERVER.add(() -> Spectators.switchMode(player, m.mode));
             return null;
         }
     }

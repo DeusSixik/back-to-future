@@ -129,7 +129,13 @@ public final class NaturalSpawner26 {
     private static void tick(WorldServer world) {
         List<EntityPlayer> players = new ArrayList<>();
         for (Object o : world.playerEntities) {
-            players.add((EntityPlayer) o);
+            // playerIsCloseEnoughForSpawning: no spectators
+            if (!com.futureold.spectator.Spectators.is((EntityPlayer) o)) {
+                players.add((EntityPlayer) o);
+            }
+        }
+        if (players.isEmpty()) {
+            return;
         }
         // DistanceManager's natural spawn chunks: within 8 of a player
         Set<Long> near = new HashSet<>();

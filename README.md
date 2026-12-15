@@ -15,7 +15,7 @@ This mod brings Minecraft 26.4 to 1.7.10: its blocks, items, mobs, world generat
 - **Blocks and items.** Over 900 blocks and 300 items with their recipes: copper, sculk, netherite, shulker boxes, bundles, elytra, the trident, the mace, spears.
 - **Mobs.** Over 50 new ones, from bees and foxes to the warden, the breeze and the happy ghast. Villagers, farm animals and the ender dragon are updated too.
 - **World.** The Overworld, the Nether and the End of 26.4 with their biomes, caves and structures.
-- **Mechanics.** Raids, villager professions, trial chambers, archaeology, armor trims, waterlogging, new enchantments, potions and advancements.
+- **Mechanics.** Raids, villager professions, trial chambers, archaeology, armor trims, waterlogging, spectator mode, new enchantments, potions and advancements.
 - **Look and sound.** Textures, sounds and music of 26.4, for the old blocks and mobs as well. No resource pack needed.
 
 ## Not only Java Edition

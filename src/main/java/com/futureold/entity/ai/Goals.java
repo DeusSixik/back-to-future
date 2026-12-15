@@ -86,7 +86,8 @@ public final class Goals {
     public static boolean test(MobAi ai, EntityLivingBase target, boolean combat, double range,
         boolean checkLineOfSight, boolean testInvisible, Predicate<EntityLivingBase> selector) {
         EntityCreature mob = ai.mob;
-        if (mob == target || !target.isEntityAlive()) {
+        // canBeSeenByAnyone: alive, not a spectator
+        if (mob == target || !target.isEntityAlive() || com.futureold.spectator.Spectators.is(target)) {
             return false;
         }
         if (selector != null && !selector.test(target)) {
@@ -1684,7 +1685,7 @@ public final class Goals {
                 e -> !(e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isCreativeMode));
         }
 
-        /** With its own selector (EntitySelector.NO_SPECTATORS: any, 1.7.10 having no spectators). */
+        /** With its own selector (EntitySelector.NO_SPECTATORS: any, the world's search finding no spectators). */
         public AvoidEntity(MobAi ai, Class<? extends EntityLivingBase> avoidClass, float maxDist,
             double walkSpeedModifier, double sprintSpeedModifier, Predicate<EntityLivingBase> selector) {
             this.ai = ai;

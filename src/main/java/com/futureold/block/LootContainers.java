@@ -22,7 +22,7 @@ import com.futureold.mixins.early.AccessorInventoryLargeChest;
  * location_check and an exploration map are made there). Used is: opened by a player (who gets
  * player_generates_container_loot: {@link #opened}, EntityPlayerMP's GUIs, MixinEntityPlayerMPLoot), or any read or
  * change of its slots (a hopper, a comparator, a copper golem, breaking it: getStackInSlot and the rest, with no
- * player). 1.7.10 has no spectators, so no one opens it without unpacking it.
+ * player). A spectator opens no container (spectator/), so no one opens it without unpacking it.
  * <p>
  * The containers: vanilla's chest, trapped chest, dispenser, dropper and hopper (MixinTileEntityLoot), chest and
  * hopper minecarts (MixinEntityMinecartContainerLoot), the mod's barrel, copper chests and shulker box

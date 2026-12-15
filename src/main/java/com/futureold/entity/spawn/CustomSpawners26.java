@@ -142,6 +142,9 @@ public final class CustomSpawners26 {
         MobTypes26.Type type = MobTypes26.get("phantom");
         for (EntityPlayer player : players(world)) {
             int px = MathHelper.floor_double(player.posX), py = MathHelper.floor_double(player.posY), pz = MathHelper.floor_double(player.posZ);
+            if (com.futureold.spectator.Spectators.is(player)) {
+                continue;
+            }
             if (skyLight && (py < Dimensions.seaLevel(world) || !world.canBlockSeeTheSky(px, py, pz))) {
                 continue;
             }
@@ -192,6 +195,9 @@ public final class CustomSpawners26 {
             return;
         }
         EntityPlayer player = players.get(random.nextInt(players.size()));
+        if (com.futureold.spectator.Spectators.is(player)) {
+            return;
+        }
         int px = MathHelper.floor_double(player.posX), py = MathHelper.floor_double(player.posY), pz = MathHelper.floor_double(player.posZ);
         if (isCloseToVillage(world, px, py, pz)) {
             return;
@@ -274,7 +280,9 @@ public final class CustomSpawners26 {
         Random random = world.rand;
         for (EntityPlayer player : players(world)) {
             int px = MathHelper.floor_double(player.posX), py = MathHelper.floor_double(player.posY), pz = MathHelper.floor_double(player.posZ);
-            if (com.futureold.entity.Raids.isVillage(world, px, py, pz) && !BiomeSpawns26.biomeTag(world, px, py, pz, "without_zombie_sieges")) {
+            if (!com.futureold.spectator.Spectators.is(player)
+                && com.futureold.entity.Raids.isVillage(world, px, py, pz)
+                && !BiomeSpawns26.biomeTag(world, px, py, pz, "without_zombie_sieges")) {
                 for (int i = 0; i < 10; i++) {
                     float angle = random.nextFloat() * (float) (Math.PI * 2);
                     s.spawnX = px + MathHelper.floor_float(MathHelper.cos(angle) * 32.0F);

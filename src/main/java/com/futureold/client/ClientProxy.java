@@ -541,6 +541,11 @@ public class ClientProxy extends CommonProxy {
                 spear);
         }
         MinecraftForge.EVENT_BUS.register(new com.futureold.waterlog.client.WaterlogClient());
+        com.futureold.spectator.client.SpectatorClient spectator = new com.futureold.spectator.client.SpectatorClient();
+        MinecraftForge.EVENT_BUS.register(spectator);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(spectator);
         MinecraftForge.EVENT_BUS.register(new CompassNeedles.Sprites());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBarrier.Overlay());
         cpw.mods.fml.common.FMLCommonHandler.instance()

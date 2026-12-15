@@ -114,7 +114,7 @@ public abstract class Sensor<E extends EntityCreature> {
 
     /**
      * PlayerSensor: the players within the follow range, nearest first; of them the nearest it can target, and those
-     * (and the nearest) it can attack. 1.7.10 has no spectators.
+     * (and the nearest) it can attack; no spectators.
      */
     public static class Players<E extends EntityCreature> extends Sensor<E> {
 
@@ -133,7 +133,8 @@ public abstract class Sensor<E extends EntityCreature> {
             List<EntityPlayer> players = new ArrayList<>();
             for (Object o : level.playerEntities) {
                 EntityPlayer p = (EntityPlayer) o;
-                if (body.getDistanceSqToEntity(p) < followRange * followRange) {
+                if (body.getDistanceSqToEntity(p) < followRange * followRange
+                    && !com.futureold.spectator.Spectators.is(p)) {
                     players.add(p);
                 }
             }

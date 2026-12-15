@@ -86,7 +86,8 @@ public class EntityElderGuardian extends EntityGuardian {
                 EntityPlayerMP player = (EntityPlayerMP) o;
                 PotionEffect has = player.getActivePotionEffect(Potion.digSlowdown);
                 if (player.theItemInWorldManager.getGameType()
-                    .isSurvivalOrAdventure() && !isOnSameTeam(player)
+                    .isSurvivalOrAdventure() && !com.futureold.spectator.Spectators.is(player)
+                    && !isOnSameTeam(player)
                     && getDistanceSq(player.posX, player.posY, player.posZ) < EFFECT_RADIUS * EFFECT_RADIUS
                     && (has == null || has.getAmplifier() < EFFECT_AMPLIFIER
                         || has.getDuration() <= EFFECT_DISPLAY_LIMIT - 1)) {

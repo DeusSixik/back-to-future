@@ -173,7 +173,8 @@ public final class Omens {
                 return;
             }
             EntityPlayer p = event.player;
-            if (!(p instanceof EntityPlayerMP) || p.worldObj.difficultySetting == EnumDifficulty.PEACEFUL) {
+            if (!(p instanceof EntityPlayerMP) || p.worldObj.difficultySetting == EnumDifficulty.PEACEFUL
+                || com.futureold.spectator.Spectators.is(p)) {
                 return;
             }
             PotionEffect bad = p.getActivePotionEffect(BAD_OMEN);

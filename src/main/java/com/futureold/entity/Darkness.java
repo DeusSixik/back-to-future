@@ -64,7 +64,7 @@ public final class Darkness extends Potion {
             return;
         }
         for (EntityPlayer p : (List<EntityPlayer>) world.playerEntities) {
-            if (!(p instanceof EntityPlayerMP) || p.capabilities.isCreativeMode
+            if (!(p instanceof EntityPlayerMP) || com.futureold.spectator.Spectators.creativeOrSpectator(p)
                 || source instanceof net.minecraft.entity.EntityLivingBase
                     && ((net.minecraft.entity.EntityLivingBase) source).isOnSameTeam(p)
                 || p.getDistanceSq(x, y, z) >= radius * radius) {

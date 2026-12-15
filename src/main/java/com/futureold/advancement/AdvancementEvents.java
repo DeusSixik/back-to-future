@@ -548,7 +548,8 @@ public final class AdvancementEvents {
     public static List<EntityPlayerMP> playersNear(World w, double x, double y, double z, double r) {
         List<EntityPlayerMP> out = new ArrayList<>();
         for (Object o : w.playerEntities) {
-            if (o instanceof EntityPlayerMP && ((EntityPlayerMP) o).getDistanceSq(x, y, z) <= r * r) {
+            if (o instanceof EntityPlayerMP && ((EntityPlayerMP) o).getDistanceSq(x, y, z) <= r * r
+                && !com.futureold.spectator.Spectators.is((EntityPlayerMP) o)) {
                 out.add((EntityPlayerMP) o);
             }
         }

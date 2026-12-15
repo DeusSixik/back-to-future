@@ -95,14 +95,14 @@ public interface NeutralMob {
             stopBeingAngry();
         }
         EntityLivingBase angry = EntityReference.get(persistentAngerTarget, mob.worldObj);
-        if (angry instanceof EntityPlayer && (((EntityPlayer) angry).capabilities.isCreativeMode
+        if (angry instanceof EntityPlayer && (com.futureold.spectator.Spectators.creativeOrSpectator((EntityPlayer) angry)
             || mob.worldObj.difficultySetting == EnumDifficulty.PEACEFUL)) {
             stopBeingAngry();
         }
     }
 
     static boolean isValidPlayerTarget(EntityLivingBase target) {
-        return target instanceof EntityPlayer && !((EntityPlayer) target).capabilities.isCreativeMode
+        return target instanceof EntityPlayer && !com.futureold.spectator.Spectators.creativeOrSpectator((EntityPlayer) target)
             && target.worldObj.difficultySetting != EnumDifficulty.PEACEFUL;
     }
 

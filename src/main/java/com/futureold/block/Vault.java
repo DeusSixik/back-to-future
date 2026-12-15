@@ -197,6 +197,9 @@ public class Vault extends TileEntity {
         Set<UUID> now = new LinkedHashSet<>();
         for (Object o : this.worldObj.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
+            if (com.futureold.spectator.Spectators.is(p)) {
+                continue;
+            }
             int dx = MathHelper.floor_double(p.posX) - this.xCoord;
             int dy = MathHelper.floor_double(p.boundingBox.minY) - this.yCoord;
             int dz = MathHelper.floor_double(p.posZ) - this.zCoord;

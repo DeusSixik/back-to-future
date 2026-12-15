@@ -491,7 +491,7 @@ public class EntityHappyGhast extends EntityModAnimal implements BrainMob, SeatV
         double maxY = b.maxY + (b.maxY - b.minY) / 2.0D;
         for (Object o : this.worldObj.playerEntities) {
             Entity root = rootVehicle((EntityPlayer) o);
-            if (root instanceof EntityHappyGhast) {
+            if (root instanceof EntityHappyGhast || com.futureold.spectator.Spectators.is((EntityPlayer) o)) {
                 continue;
             }
             double y = root.boundingBox.minY;

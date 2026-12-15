@@ -64,7 +64,8 @@ public final class WardenSpawnTracker implements IExtendedEntityProperties {
         }
         List<EntityPlayer> players = new ArrayList<>();
         for (EntityPlayer p : (List<EntityPlayer>) world.playerEntities) {
-            if (p.isEntityAlive() && p.getDistanceSq(cx, cy, cz) < 256.0D) {
+            if (p.isEntityAlive() && !com.futureold.spectator.Spectators.is(p)
+                && p.getDistanceSq(cx, cy, cz) < 256.0D) {
                 players.add(p);
             }
         }
