@@ -16,6 +16,7 @@ options.chunkFade.tooltip=Длительность проявления чанк
 options.futureold.snowyLeaves=Снежная листва
 options.futureold.snowyLeaves.tooltip=Пока идёт снег, листва холодных биомов под открытым небом белеет, а после снова зеленеет (как в Bedrock Edition; только при детальной графике).
 generator.default_26_3=По умолчанию (26.4)
+generator.normal_26_3=По умолчанию (26.4, 0-255)
 futureold.container.more=item.container.more_items
 futureold.bundle.empty=Пустой
 futureold.bundle.empty.description=Вмещает стопку разных предметов

@@ -14,7 +14,6 @@ import net.minecraft.world.World;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.futureold.compat.Height;
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
 import com.futureold.worldgen.core.SectionPos;
@@ -236,7 +235,7 @@ public final class Place26 {
         if (integrity < 1.0F) {
             placeSettings.clearProcessors().addProcessor(new BlockRotProcessor(integrity)).setRandom(createRandom(seed));
         }
-        LiveLevel26 level = new LiveLevel26(world, Height.LOADED ? Locate26.terrain(world) : null, y);
+        LiveLevel26 level = new LiveLevel26(world, Locate26.terrain(world), y);
         boolean placed;
         try {
             placed = template.placeInWorld(level, pos, pos, placeSettings, createRandom(seed), 2 | (strict ? 816 : 0));
@@ -292,10 +291,10 @@ public final class Place26 {
 
     /** The world's 26.3 generator, or the mod's error: feature, jigsaw and structure are its. */
     private static Terrain26 generator(World world) {
-        Terrain26 terrain = Height.LOADED ? Locate26.terrain(world) : null;
+        Terrain26 terrain = Locate26.terrain(world);
         if (terrain == null) {
             throw new CommandException("futureold.commands.place.no_generator",
-                new ChatComponentTranslation("generator." + WorldType26.NAME));
+                new ChatComponentTranslation("generator." + (WorldTypes26.full != null ? WorldTypes26.FULL_NAME : WorldTypes26.LOW_NAME)));
         }
         return terrain;
     }

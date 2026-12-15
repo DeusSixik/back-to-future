@@ -1,3 +1,11 @@
+> ## ⚠️ INSTALL [EXTENDED HEIGHT](https://www.curseforge.com/minecraft/mc-mods/back-to-future)! ⚠️
+>
+> 🙏 **Please install it to get the full experience.** With it, the 26.4 world has its real height, from -64 to 319. Without it, the world is squeezed into 0 to 255.
+>
+> **But be warned: most other mods will NOT work correctly at negative Y coordinates.** They were made for 1.7.10, where the world ends at Y 0. For example, their ores don't generate below it.
+
+***
+
 # Back to Future
 
 This mod brings Minecraft 26.4 to 1.7.10: its blocks, items, mobs, world generation and mechanics.
@@ -42,11 +50,11 @@ You need Minecraft 1.7.10 with Forge 10.13.4.1614. Install the mod on both the c
 | --- | --- | --- |
 | [UniMixins](https://github.com/LegacyModdingMC/UniMixins) | Yes | Lets the mod change the game's code |
 | [Modern Poses](https://github.com/Grihail/Modern-Poses) Last | Yes | Swimming, crawling, off hand, modern combat |
-| [ExtendedHeight](https://github.com/Grihail/extended-height) Last | No | 26.4 world generation |
+| [ExtendedHeight](https://github.com/Grihail/extended-height) Last | No | 26.4 world generation at its full height (-64 to 319); without it the world is 0 to 255 |
 | NotEnoughItems (GTNH) | No | Recipes, villager trades, mob drops |
 | Angelica | No | Better performance and shaders |
 
-To get the new world, create one with the **Default (26.4)** world type. Other world types keep the 1.7.10 terrain.
+A new world of the **Default** type gets the 26.4 terrain; with ExtendedHeight, choose **Default (26.4)**. Other world types and the worlds you already have keep the 1.7.10 terrain.
 
 Back up your world before adding the mod to it.
 

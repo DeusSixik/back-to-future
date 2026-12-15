@@ -14,7 +14,7 @@ import net.minecraft.world.WorldType;
 
 import org.lwjgl.input.Mouse;
 
-import com.futureold.worldgen.platform.WorldType26;
+import com.futureold.worldgen.platform.WorldTypes26;
 
 /**
  * The drop-down list of world types under the world type button of the world creation screen, in place of 1.7.10's
@@ -117,13 +117,13 @@ public final class WorldTypeMenu {
     /** The types to list: 26.3's first, then every other one 1.7.10 would cycle through, by id. */
     static int[] order() {
         List<Integer> list = new ArrayList<>();
-        int first = WorldType26.INSTANCE != null ? WorldType26.INSTANCE.getWorldTypeID() : -1;
+        int first = WorldTypes26.first() != null ? WorldTypes26.first().getWorldTypeID() : -1;
         if (first >= 0) {
             list.add(first);
         }
         for (int id = 0; id < WorldType.worldTypes.length; id++) {
             WorldType type = WorldType.worldTypes[id];
-            if (id != first && type != null && type.getCanBeCreated()) {
+            if (id != first && type != null && type.getCanBeCreated() && WorldTypes26.listed(type)) {
                 list.add(id);
             }
         }

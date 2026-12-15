@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.futureold.client.WorldTypeMenu;
-import com.futureold.worldgen.platform.WorldType26;
+import com.futureold.worldgen.platform.WorldTypes26;
 
 /**
- * The world type with 26.3's generator ({@link WorldType26}) chosen when the screen opens, and the world type button
+ * The world type with 26.3's generator ({@link WorldTypes26}) chosen when the screen opens, and the world type button
  * opens a drop-down list of the types ({@link WorldTypeMenu}) in place of cycling them. Only injections: the button,
  * its Forge {@code ActionPerformedEvent} and the rest of the screen stay 1.7.10's for other mods; while the list is
  * open it takes the clicks and is drawn after the screen.
@@ -46,8 +46,8 @@ public abstract class MixinGuiCreateWorld extends GuiScreen {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void futureold$firstType(GuiScreen parent, CallbackInfo ci) {
-        if (WorldType26.INSTANCE != null) {
-            field_146331_K = WorldType26.INSTANCE.getWorldTypeID();
+        if (WorldTypes26.first() != null) {
+            field_146331_K = WorldTypes26.first().getWorldTypeID();
         }
     }
 

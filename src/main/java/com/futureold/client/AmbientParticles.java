@@ -32,10 +32,7 @@ public final class AmbientParticles {
     public void onTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
         if (event.phase != TickEvent.Phase.END || mc.isGamePaused() || mc.theWorld == null || mc.thePlayer == null
-            || !Height.LOADED
-            || !com.futureold.worldgen.platform.WorldType26.NAME.equals(mc.theWorld.getWorldInfo()
-                .getTerrainType()
-                .getWorldTypeName())) {
+            || !com.futureold.worldgen.platform.WorldTypes26.is26(mc.theWorld)) {
             return;
         }
         int x = MathHelper.floor_double(mc.thePlayer.posX), y = MathHelper.floor_double(mc.thePlayer.posY),

@@ -83,6 +83,8 @@ public final class Terrain26 implements ChunkGenerator {
 
     private final long seed;
     private final Dimension dimension;
+    /** The overworld of a world of 0…255 ({@link LowWorld}). */
+    private final boolean low;
     /** The dimension type's min_y and height: a chunk's (26.3's proto chunk is the level's height). */
     private final int levelMinY, levelHeight;
     private final NoiseGeneratorSettings settings;
@@ -103,22 +105,28 @@ public final class Terrain26 implements ChunkGenerator {
     }
 
     public Terrain26(long seed, Dimension dimension) {
+        this(seed, dimension, false);
+    }
+
+    /** low: the overworld of a world of 0…255 ({@link LowWorld}); the Nether and the End are 0…255 anyway. */
+    public Terrain26(long seed, Dimension dimension, boolean low) {
         this.seed = seed;
         this.dimension = dimension;
+        this.low = low && dimension == Dimension.OVERWORLD;
         com.google.gson.JsonObject level = presetDimension(dimension);
         com.google.gson.JsonObject generator = level.getAsJsonObject("generator");
         com.google.gson.JsonObject type = DataPack.read("minecraft", "dimension_type/"
             + com.futureold.worldgen.resources.Identifier.parse(level.get("type").getAsString()).getPath() + ".json").getAsJsonObject();
-        this.levelMinY = type.get("min_y").getAsInt();
-        this.levelHeight = type.get("height").getAsInt();
+        this.levelMinY = this.low ? LowWorld.MIN_Y : type.get("min_y").getAsInt();
+        this.levelHeight = this.low ? LowWorld.HEIGHT : type.get("height").getAsInt();
         this.settings = WorldgenRegistries.registry(Registries.NOISE_SETTINGS).getValueOrThrow(
             com.futureold.worldgen.resources.ResourceKey.create(Registries.NOISE_SETTINGS,
-                com.futureold.worldgen.resources.Identifier.parse(generator.get("settings").getAsString())));
+                com.futureold.worldgen.resources.Identifier.parse(this.low ? LowWorld.SETTINGS : generator.get("settings").getAsString())));
         this.randomState = RandomState.createForGenerator(WorldgenRegistries.registry(Registries.NOISE), seed, this,
             LevelHeightAccessor.create(levelMinY, levelHeight));
         this.biomeSource = BiomeSource.CODEC.decodeJson(generator.get("biome_source"))
             .getOrThrow(m -> new IllegalStateException("Bad biome source: " + m));
-        this.globalFluidPicker = createFluidPicker(settings);
+        this.globalFluidPicker = createFluidPicker(settings, this.low);
         this.uncachedBiomeResolver = biomeSource.createUncachedResolver(randomState);
         this.possibleBiomes = biomeSource.possibleBiomes();
         this.featuresPerStep = com.google.common.base.Suppliers.memoize(
@@ -181,17 +189,35 @@ public final class Terrain26 implements ChunkGenerator {
         return settings.seaLevel();
     }
 
-    // NoiseBasedChunkGenerator.createFluidPicker
-    private static Aquifer.FluidPicker createFluidPicker(final NoiseGeneratorSettings settings) {
-        Aquifer.FluidStatus lavaStatus = new Aquifer.FluidStatus(-54, Blocks.LAVA.defaultBlockState());
+    @Override
+    public boolean isLow() {
+        return low;
+    }
+
+    // NoiseBasedChunkGenerator.createFluidPicker (the lava's level -54, in the low world its place there)
+    private static Aquifer.FluidPicker createFluidPicker(final NoiseGeneratorSettings settings, final boolean low) {
+        final int lavaLevel = low ? LowWorld.LAVA_LEVEL : -54;
+        Aquifer.FluidStatus lavaStatus = new Aquifer.FluidStatus(lavaLevel, Blocks.LAVA.defaultBlockState());
         int seaLevel = settings.seaLevel();
         Aquifer.FluidStatus seaStatus = new Aquifer.FluidStatus(seaLevel, settings.defaultFluid());
         Aquifer.FluidStatus emptyStatus = new Aquifer.FluidStatus(DimensionType.MIN_Y * 2, Blocks.AIR.defaultBlockState());
-        return (x, y, z) -> {
+        Aquifer.FluidPicker picker = (x, y, z) -> {
             if (SharedConstants.DEBUG_DISABLE_FLUID_GENERATION) {
                 return emptyStatus;
             } else {
-                return y < Math.min(-54, seaLevel) ? lavaStatus : seaStatus;
+                return y < Math.min(lavaLevel, seaLevel) ? lavaStatus : seaStatus;
+            }
+        };
+        return !low ? picker : new Aquifer.FluidPicker() {
+
+            @Override
+            public int lavaAquifers() {
+                return LowWorld.LAVA_AQUIFERS;
+            }
+
+            @Override
+            public Aquifer.FluidStatus computeFluid(int x, int y, int z) {
+                return picker.computeFluid(x, y, z);
             }
         };
     }
@@ -272,6 +298,8 @@ public final class Terrain26 implements ChunkGenerator {
         int minY = Math.max(verticalAnchorContext.minY(), heightAccessor.getMinY()) + 1;
         int maxY = Math.min(verticalAnchorContext.maxY(), heightAccessor.getMaxY()) - protectedBlocksOnTop;
         CarvingMask mask = new CarvingMask(minY, maxY);
+        // the carvers' own heights are picked in 26.4's (LowWorld)
+        VerticalAnchor.Context placing = VerticalAnchor.Context.placing(this, heightAccessor);
 
         for (int dx = -8; dx <= 8; dx++) {
             for (int dz = -8; dz <= 8; dz++) {
@@ -283,7 +311,7 @@ public final class Terrain26 implements ChunkGenerator {
                     WorldCarver carver = carverHolder.value();
                     random.setLargeFeatureSeed(randomState.seed() + index, sourcePos.x(), sourcePos.z());
                     if (carver.isStartChunk(random)) {
-                        carver.carve(verticalAnchorContext, random, chunk.getPos(), sourcePos, mask);
+                        carver.carve(low ? placing : verticalAnchorContext, random, chunk.getPos(), sourcePos, mask);
                     }
 
                     index++;
@@ -304,7 +332,7 @@ public final class Terrain26 implements ChunkGenerator {
         if (b == null) {
             int quartX = QuartPos.fromBlock(sourcePos.getMinBlockX());
             int quartZ = QuartPos.fromBlock(sourcePos.getMinBlockZ());
-            b = biomeResolver.getNoiseBiome(quartX, 0, quartZ).value();
+            b = biomeResolver.getNoiseBiome(quartX, QuartPos.fromBlock(low ? LowWorld.y(0) : 0), quartZ).value();
             if (carverBiomes.size() > 65536) {
                 carverBiomes.clear();
             }

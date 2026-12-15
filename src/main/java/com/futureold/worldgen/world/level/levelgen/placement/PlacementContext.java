@@ -11,7 +11,7 @@ import com.futureold.worldgen.world.level.levelgen.VerticalAnchor;
 
 public record PlacementContext(VerticalAnchor.Context verticalAnchorContext, WorldGenLevel level, ChunkGenerator generator, Optional<PlacedFeature> topFeature) {
    public PlacementContext(final WorldGenLevel level, final ChunkGenerator generator, final Optional<PlacedFeature> topFeature) {
-      this(VerticalAnchor.Context.from(generator, level), level, generator, topFeature);
+      this(VerticalAnchor.Context.placing(generator, level) /* futureold: LowWorld */, level, generator, topFeature);
    }
 
    public int getHeight(final Heightmap.Types type, final int x, final int z) {

@@ -17,25 +17,20 @@ import com.futureold.worldgen.world.level.block.Blocks;
 import com.futureold.worldgen.world.level.block.state.BlockState;
 import com.futureold.worldgen.world.level.chunk.ChunkAccess;
 
-import io.github.extendedheight.api.ExtendedHeight;
-import io.github.extendedheight.api.gen.ColumnContext;
-import io.github.extendedheight.api.gen.IParallelTerrain;
-import io.github.extendedheight.api.gen.ParallelTerrain;
-import io.github.extendedheight.api.gen.SectionContext;
-import io.github.extendedheight.api.gen.SectionWriter;
-
 /**
- * The chunk generator of the world type "Default (26.3)" ({@link WorldType26}): 26.3's chunk ({@link Terrain26}) in
- * ExtendedHeight's worker threads (its fast API, {@link IParallelTerrain}), written into 1.7.10's sections as the mod's
- * blocks ({@link LegacyStates}). Loaded only with ExtendedHeight.
+ * The chunk generator of the worlds of 26.4 ({@link WorldTypes26}): 26.4's chunk ({@link Terrain26}) written into
+ * 1.7.10's sections as the mod's blocks ({@link LegacyStates}). This class needs no other mod: it makes the chunks in its
+ * own worker threads ({@link ChunkWorkers}) and lights them itself ({@link FirstLight}): a world of 0…255
+ * ({@link NormalType26}), its Nether and End. A world of 26.4's height and its dimensions are ExtendedHeight's to make
+ * and light ({@link ParallelChunkProvider26}).
  * <p>
- * 26.3 makes a chunk whole (its noise is sampled for the column); the library asks for a column and then its sections,
- * in one thread: the column's chunk is kept from {@link #generateColumn} until its last section is written (made again
- * if a section comes alone, the same chunk: it is a function of the seed and position).
+ * 26.4 makes a chunk whole (its noise is sampled for the column); the sections are asked for one by one, in one thread:
+ * the column's chunk is kept from {@link #column} until its last section is written (made again if a section comes
+ * alone, the same chunk: it is a function of the seed and position).
  * <p>
  * A 26.3 block holding water (seagrass, kelp, a block with waterlogged=true: its fluid state is water) holds it in
  * 1.7.10 beside the block ({@link Waterlog}): the positions are kept while the sections are written and the water is
- * put into the chunk when the library has assembled it ({@link #onChunkAssembled}). A block that is not in the mod
+ * put into the chunk when it is assembled ({@link #assembled}). A block that is not in the mod
  * (air in 1.7.10) leaves its water; one that cannot hold water stays dry.
  * <p>
  * The fluids 26.3 marks for post processing (an aquifer's or a carver's water with room to flow, a fluid a feature
@@ -45,15 +40,15 @@ import io.github.extendedheight.api.gen.SectionWriter;
  * 1.7.10 a flowing one turns still on its tick, a block change every one of them sent to the clients, whose light it
  * then rechecks (hundreds a chunk: a flight over new land froze the client).
  */
-public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
+public class ChunkProvider26 implements IChunkProvider {
 
     static {
         // as 26.3's Bootstrap: the registries (with Fluids and Blocks) before anything naming a block
         com.futureold.worldgen.core.registries.BuiltInRegistries.bootstrap();
     }
 
-    private final World world;
-    private final Terrain26 terrain;
+    protected final World world;
+    protected final Terrain26 terrain;
     private final Decorations26 decorations;
     private final Map<Long, ChunkAccess> columns = new ConcurrentHashMap<>();
     /** Per column, per section y: the waterlogged positions written (x | z << 4 | y << 8, local), until assembled. */
@@ -62,7 +57,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     /*
      * What generation leaves to do when a chunk is in the world: the fluids to tick (toWake), the blocks to light
      * (toLight), the mobs to put in (entities). The worker threads write it per column (made*), and it becomes the
-     * chunk's only when the library assembles the column into the chunk (onChunkAssembled): a column is made again for
+     * chunk's only when the column is assembled into the chunk (assembled): a column is made again for
      * a chunk already saved too (aheadOf hands the worker threads the chunks not loaded, saved ones among them), whose
      * mobs then went into the world again on its load. What is left of it when a chunk is saved goes with the chunk
      * (Wake: its tags futureold:ToWake, ToLight, Entities26) and is done after it is loaded.
@@ -91,35 +86,51 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
      */
     private final java.util.Set<Long> toSpawn = ConcurrentHashMap.newKeySet();
 
-    public ChunkProvider26(World world) {
-        this(world, Terrain26.Dimension.OVERWORLD);
-    }
+    /** Per column: 26.4's biomes by quarts (Biomes3D), until assembled. */
+    private final Map<Long, byte[]> madeBiomes = new ConcurrentHashMap<>();
+    /** The chunks made in other threads ahead of being asked for; null where ExtendedHeight does it. */
+    private final ChunkWorkers workers;
 
     /**
-     * The generator of a dimension of 26.3 (the Nether and the End of a world "Default (26.3)" too:
-     * mixins/early/MixinWorldProviderGenerator26). Their heights are 1.7.10's there, 0…255 as 26.3's.
+     * The generator of a dimension of 26.4 (low: the overworld in 0…255, {@link LowWorld}). The Nether's and the End's
+     * heights are 1.7.10's, 0…255 as 26.4's.
      */
-    public ChunkProvider26(World world, Terrain26.Dimension dimension) {
+    public ChunkProvider26(World world, Terrain26.Dimension dimension, boolean low) {
         this.world = world;
-        this.terrain = new Terrain26(world.getSeed(), dimension);
+        this.terrain = new Terrain26(world.getSeed(), dimension, low);
         this.decorations = new Decorations26(terrain);
+        this.workers = lightsItself() ? new ChunkWorkers(world, this) : null;
     }
 
     /**
-     * The generator of the Nether or the End of a world "Default (26.3)", or null in another world (its own 1.7.10's).
+     * The generator of the Nether or the End of a world of 26.4 (mixins/early/MixinWorldProviderGenerator26), or null in
+     * another world (its own 1.7.10's).
      */
     public static IChunkProvider forDimension(World world) {
-        if (!com.futureold.compat.Height.LOADED || WorldType26.INSTANCE == null
-            || world.getWorldInfo().getTerrainType() != WorldType26.INSTANCE) {
+        if (!WorldTypes26.is26(world)) {
             return null;
         }
-        if (world.provider instanceof net.minecraft.world.WorldProviderHell) {
-            return new ChunkProvider26(world, Terrain26.Dimension.NETHER);
+        Terrain26.Dimension dimension = world.provider instanceof net.minecraft.world.WorldProviderHell ? Terrain26.Dimension.NETHER
+            : world.provider instanceof net.minecraft.world.WorldProviderEnd ? Terrain26.Dimension.END : null;
+        if (dimension == null) {
+            return null;
         }
-        if (world.provider instanceof net.minecraft.world.WorldProviderEnd) {
-            return new ChunkProvider26(world, Terrain26.Dimension.END);
-        }
-        return null;
+        return WorldTypes26.isLow(world) ? new ChunkProvider26(world, dimension, false) : WorldType26.generator(world, dimension);
+    }
+
+    /**
+     * The generator of 26.4 of a server's world, or null. Chunks are asked for through the world's own provider, which
+     * holds it.
+     */
+    public static ChunkProvider26 of(World world) {
+        return world != null && !world.isRemote && world instanceof net.minecraft.world.WorldServer server
+            && server.theChunkProviderServer != null
+            && server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 p ? p : null;
+    }
+
+    /** The chunks are made and lit here ({@link ChunkWorkers}, {@link FirstLight}), not by ExtendedHeight. */
+    boolean lightsItself() {
+        return true;
     }
 
     /** The world's chunks after FEATURES (its spawn is found in them, Spawn26). */
@@ -131,44 +142,44 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return (long) cx << 32 | cz & 0xFFFFFFFFL;
     }
 
-    // ---- IParallelTerrain (worker threads) ----
+    // ---- making a column (any thread) ----
 
-    @Override
-    public void generateColumn(ColumnContext ctx) {
-        boolean server = "Server thread".equals(Thread.currentThread().getName());
+    /** A block of a section written (local coordinates). */
+    interface SectionOut {
+
+        void set(int x, int y, int z, net.minecraft.block.Block block, int meta);
+    }
+
+    static boolean onServerThread() {
+        return "Server thread".equals(Thread.currentThread().getName());
+    }
+
+    /** The column's chunk of 26.4 made: what of it is not blocks is kept; its sections come next ({@link #section}). */
+    ChunkAccess column(int cx, int cz) {
+        long k = key(cx, cz);
         long t0 = System.nanoTime();
-        aheadOf(ctx.cx(), ctx.cz());
-        ChunkAccess chunk = decorations.finished(ctx.cx(), ctx.cz());
-        if (server) {
+        ChunkAccess chunk = decorations.finished(cx, cz);
+        if (onServerThread()) {
             timed(System.nanoTime() - t0);
         }
         Map<Integer, BlockEntities26.Gen> gens = BlockEntities26.of(chunk);
         if (gens != null) {
-            blockEntities.put(key(ctx.cx(), ctx.cz()), gens);
+            blockEntities.put(k, gens);
         }
         java.util.List<com.futureold.worldgen.nbt.CompoundTag> mobs = Entities26.of(chunk);
         if (mobs != null) {
-            madeEntities.put(key(ctx.cx(), ctx.cz()), mobs);
+            madeEntities.put(k, mobs);
         }
-        int top = chunk.getHighestFilledSectionIndex();
-        if (top < 0) {
-            ctx.setSectionRange(1, 0);
-        } else {
-            ctx.setSectionRange(chunk.getSectionYFromSectionIndex(0), chunk.getSectionYFromSectionIndex(top));
-            columns.put(key(ctx.cx(), ctx.cz()), chunk);
+        if (chunk.getHighestFilledSectionIndex() >= 0) {
+            columns.put(k, chunk);
         }
         // 26.3's biomes by quarts (Biomes3D: the mod's); the column's in the chunk's array is its vanilla pair, the same
         // function as the world's chunk manager (WorldChunkManager26, docs/world-compat.md)
-        byte[] quarts = terrain.dimension() == Terrain26.Dimension.OVERWORLD
-            ? Biomes3D.quarts(ctx.cx(), ctx.cz(), chunk::getNoiseBiome)
+        madeBiomes.put(k, terrain.dimension() == Terrain26.Dimension.OVERWORLD
+            ? Biomes3D.quarts(cx, cz, chunk::getNoiseBiome)
             // the Nether's and the End's biomes are the same at every height (their sources read no depth)
-            : Biomes3D.flat(ctx.cx(), ctx.cz(), terrain);
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                ctx.setBiome(x, z, vanillaColumn((ctx.cx() << 4) + x, (ctx.cz() << 4) + z));
-            }
-        }
-        Biomes3D.generated(world, ctx.cx(), ctx.cz(), quarts);
+            : Biomes3D.flat(cx, cz, terrain));
+        return chunk;
     }
 
     /** The vanilla biome of a column in the chunk's array (WorldChunkManager26's). */
@@ -177,14 +188,14 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         return b != null ? b.vanilla : net.minecraft.world.biome.BiomeGenBase.plains;
     }
 
-    @Override
-    public void generateSection(SectionContext ctx) {
-        long key = key(ctx.cx(), ctx.cz());
+    /** The blocks of section sy of a column made ({@link #column}). */
+    void section(int cx, int cz, int sy, SectionOut w) {
+        long key = key(cx, cz);
         ChunkAccess chunk = columns.get(key);
         if (chunk == null) {
-            chunk = decorations.finished(ctx.cx(), ctx.cz());
+            chunk = decorations.finished(cx, cz);
         }
-        int index = chunk.getSectionIndexFromSectionY(ctx.sy());
+        int index = chunk.getSectionIndexFromSectionY(sy);
         if (index == chunk.getHighestFilledSectionIndex()) {
             columns.remove(key);
         }
@@ -195,8 +206,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         if (section == null) {
             return;
         }
-        SectionWriter w = ctx.writer();
-        java.util.BitSet postProcess = postProcessing(chunk, ctx.cx(), ctx.cz(), ctx.sy());
+        java.util.BitSet postProcess = postProcessing(chunk, cx, cz, sy);
         int[] wake = null;
         int wakes = 0;
         int[] water = null;
@@ -248,22 +258,22 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                         } else if (tileCount == tile.length) {
                             tile = java.util.Arrays.copyOf(tile, tileCount * 2);
                         }
-                        tile[tileCount++] = BlockEntities26.key(i & 15, ctx.sy() << 4 | i >> 8, i >> 4 & 15);
+                        tile[tileCount++] = BlockEntities26.key(i & 15, sy << 4 | i >> 8, i >> 4 & 15);
                     }
                 }
             }
         }
         if (water != null) {
-            waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(water, waters));
+            waterlogged.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(water, waters));
         }
         if (tile != null) {
-            tiles.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(tile, tileCount));
+            tiles.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(tile, tileCount));
         }
         if (wake != null) {
-            madeWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(wake, wakes));
+            madeWake.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(wake, wakes));
         }
         if (light != null) {
-            madeLight.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(ctx.sy(), java.util.Arrays.copyOf(light, lights));
+            madeLight.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(sy, java.util.Arrays.copyOf(light, lights));
         }
     }
 
@@ -294,11 +304,10 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onLoad(net.minecraftforge.event.world.ChunkEvent.Load event) {
             World world = event.world;
-            if (world.isRemote || !(world instanceof net.minecraft.world.WorldServer)
-                || !(((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26)) {
+            ChunkProvider26 provider = of(world);
+            if (provider == null) {
                 return;
             }
-            ChunkProvider26 provider = (ChunkProvider26) ((net.minecraft.world.WorldServer) world).theChunkProviderServer.currentChunkProvider;
             Chunk chunk = event.getChunk();
             // the containers' exploration maps (their stacks' tag until then)
             BlockEntities26.explore((net.minecraft.world.WorldServer) world, chunk);
@@ -309,7 +318,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
                     Entities26.spawn(world, chunk, mobs);
                 }
             }
-            if (!provider.toLight.isEmpty()) {
+            if (!provider.toLight.isEmpty() && !provider.lightsItself()) {
                 for (int dz = -1; dz <= 1; dz++) {
                     for (int dx = -1; dx <= 1; dx++) {
                         tryLight(provider, (net.minecraft.world.WorldServer) world, chunk.xPosition + dx, chunk.zPosition + dz);
@@ -378,7 +387,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             if (sections == null) {
                 return;
             }
-            EmitterLight light = new EmitterLight(world);
+            LightSpread light = new LightSpread(world, net.minecraft.world.EnumSkyBlock.Block);
             int x0 = cx << 4, z0 = cz << 4;
             for (Map.Entry<Integer, int[]> e : sections.entrySet()) {
                 int y0 = e.getKey() << 4;
@@ -398,7 +407,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onDataSave(net.minecraftforge.event.world.ChunkDataEvent.Save event) {
-            ChunkProvider26 provider = provider(event.world);
+            ChunkProvider26 provider = of(event.world);
             if (provider == null) {
                 return;
             }
@@ -443,19 +452,14 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
         /** Before ChunkEvent.Load (onLoad does what of it can be done then). */
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onDataLoad(net.minecraftforge.event.world.ChunkDataEvent.Load event) {
-            ChunkProvider26 provider = provider(event.world);
+            ChunkProvider26 provider = of(event.world);
             if (provider == null) {
                 return;
             }
             Chunk chunk = event.getChunk();
             long k = key(chunk.xPosition, chunk.zPosition);
             // a column the worker threads made again for this saved chunk (aheadOf) is not its
-            provider.madeWake.remove(k);
-            provider.madeLight.remove(k);
-            provider.madeEntities.remove(k);
-            provider.blockEntities.remove(k);
-            provider.tiles.remove(k);
-            provider.waterlogged.remove(k);
+            provider.forget(chunk.xPosition, chunk.zPosition);
             net.minecraft.nbt.NBTTagCompound level = event.getData().getCompoundTag("Level");
             load(level, TO_WAKE, provider.toWake, k);
             load(level, TO_LIGHT, provider.toLight, k);
@@ -496,9 +500,20 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
             }
         }
 
-        private static ChunkProvider26 provider(World world) {
-            return world != null && !world.isRemote && world instanceof net.minecraft.world.WorldServer server
-                && server.theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 p ? p : null;
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onUnload(net.minecraftforge.event.world.ChunkEvent.Unload event) {
+            ChunkProvider26 provider = of(event.world);
+            if (provider != null) {
+                provider.firstLight.forget(event.getChunk());
+            }
+        }
+
+        @cpw.mods.fml.common.eventhandler.SubscribeEvent
+        public void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload event) {
+            ChunkProvider26 provider = of(event.world);
+            if (provider != null && provider.workers != null) {
+                provider.workers.close();
+            }
         }
 
         private static void tryWake(ChunkProvider26 provider, net.minecraft.world.WorldServer world, int cx, int cz) {
@@ -529,125 +544,17 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     }
 
     /**
-     * Block light from the given blocks, by World.computeLightValue's rule (as ExtendedHeight's batched first light):
-     * a block's own light by its meta, a neighbour gets it less its opacity (at least 1; an opaque block giving light
-     * lets it through as 1; an opaque one stops it). Only raised, only in loaded chunks: the result World.updateLightByType
-     * would give, without its need for the chunks 17 blocks around.
-     */
-    static final class EmitterLight {
-
-        private final World world;
-        private final int minY, maxY;
-        private int[] queue = new int[3 * 1024];
-        private int head, tail;
-        private final Map<Long, Chunk> chunks = new java.util.HashMap<>();
-
-        EmitterLight(World world) {
-            this.world = world;
-            this.minY = com.futureold.compat.Height.minY(world);
-            this.maxY = com.futureold.compat.Height.maxY(world);
-        }
-
-        private Chunk chunk(int x, int z) {
-            long k = key(x >> 4, z >> 4);
-            Chunk c = chunks.get(k);
-            if (c == null && !chunks.containsKey(k)) {
-                c = world.getChunkProvider().chunkExists(x >> 4, z >> 4) ? world.getChunkFromChunkCoords(x >> 4, z >> 4) : null;
-                chunks.put(k, c);
-            }
-            return c;
-        }
-
-        private void push(int x, int y, int z) {
-            if (tail + 3 > queue.length) {
-                queue = java.util.Arrays.copyOf(queue, queue.length * 2);
-            }
-            queue[tail++] = x;
-            queue[tail++] = y;
-            queue[tail++] = z;
-        }
-
-        void seed(int x, int y, int z) {
-            Chunk c = chunk(x, z);
-            if (c == null || y < minY || y > maxY) {
-                return;
-            }
-            int emission = c.getBlock(x & 15, y, z & 15).getLightValue(world, x, y, z);
-            int current = c.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15);
-            if (emission > current) {
-                c.setLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15, emission);
-            }
-            if (Math.max(emission, current) > 1) {
-                push(x, y, z);
-            }
-        }
-
-        private static final int[] DX = { 1, -1, 0, 0, 0, 0 }, DY = { 0, 0, 1, -1, 0, 0 }, DZ = { 0, 0, 0, 0, 1, -1 };
-
-        void spread() {
-            while (head < tail) {
-                int x = queue[head++], y = queue[head++], z = queue[head++];
-                int v = chunk(x, z).getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, x & 15, y, z & 15);
-                if (v <= 1) {
-                    continue;
-                }
-                for (int d = 0; d < 6; d++) {
-                    int nx = x + DX[d], ny = y + DY[d], nz = z + DZ[d];
-                    if (ny < minY || ny > maxY) {
-                        continue;
-                    }
-                    Chunk nc = chunk(nx, nz);
-                    if (nc == null) {
-                        continue;
-                    }
-                    int cur = nc.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, nx & 15, ny, nz & 15);
-                    if (cur >= v - 1) {
-                        continue;
-                    }
-                    net.minecraft.block.Block b = nc.getBlock(nx & 15, ny, nz & 15);
-                    int emission = b.getLightValue(world, nx, ny, nz);
-                    int opacity = b.getLightOpacity(world, nx, ny, nz);
-                    if (opacity >= 15 && emission > 0) {
-                        opacity = 1;
-                    }
-                    opacity = Math.max(1, opacity);
-                    if (opacity >= 15) {
-                        continue;
-                    }
-                    int value = Math.max(v - opacity, emission);
-                    if (value > cur) {
-                        nc.setLightValue(net.minecraft.world.EnumSkyBlock.Block, nx & 15, ny, nz & 15, value);
-                        push(nx, ny, nz);
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * 26.3's light engine lights every block: a cave open to the side below y 63 gets sky light. 1.7.10's first light
-     * of a column stops below 63 at the first opaque block, which left such caves and ravine walls dark (and the client
-     * then relit them with a whole BFS per check: freezes).
-     */
-    @Override
-    public boolean lightsWholeColumn() {
-        return true;
-    }
-
-    /**
      * The tile entities of the blocks that have one ({@link BlockEntities26}) and the water of the 26.3 blocks that
      * hold it (server thread, the chunk not in the world yet); the column's chunk is done for the decorations
      * ({@link Decorations26#placed}).
      */
-    @Override
-    public void onChunkAssembled(World world, Chunk chunk) {
+    void assembled(Chunk chunk) {
         decorations.placed(chunk.xPosition, chunk.zPosition);
-        if (terrain.dimension() != Terrain26.Dimension.OVERWORLD) {
-            // 0…255 there: ExtendedHeight's light is 1.7.10's, whose Nether lights its lava and glowstone by the
-            // chunk's relight checks (ChunkProviderHell)
-            chunk.resetRelightChecks();
-        }
         long k = key(chunk.xPosition, chunk.zPosition);
+        byte[] quarts = madeBiomes.remove(k);
+        if (quarts != null) {
+            Biomes3D.generated(world, chunk.xPosition, chunk.zPosition, quarts);
+        }
         // what is left to do when it is in the world becomes the chunk's now (Wake)
         Map<Integer, int[]> wake = madeWake.remove(k);
         if (wake != null) {
@@ -683,32 +590,87 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
 
     // ---- IChunkProvider (main thread) ----
 
-    /** How far around a chunk asked for now the worker threads are given the chunks not loaded yet. */
-    private static final int AHEAD = 6;
+    /** What a column made leaves until it is assembled, dropped: a chunk saved is loaded in its place, or no one asked for it. */
+    void forget(int cx, int cz) {
+        long k = key(cx, cz);
+        columns.remove(k);
+        madeWake.remove(k);
+        madeLight.remove(k);
+        madeEntities.remove(k);
+        madeBiomes.remove(k);
+        blockEntities.remove(k);
+        tiles.remove(k);
+        waterlogged.remove(k);
+    }
 
-    /**
-     * ExtendedHeight's server asks for a chunk past this provider (ParallelTerrain.provideChunk in its own mixin): a
-     * chunk not ready in its pool is computed on the server thread, one by one (a player joining asks for all in view
-     * at once). So when this column is made on the server thread, the chunks around it not loaded yet are handed to the
-     * worker threads first: while the server thread makes this one, they make the next.
-     */
-    private void aheadOf(int cx, int cz) {
-        if (!"Server thread".equals(Thread.currentThread().getName())) {
-            return;
-        }
-        IChunkProvider loaded = world.getChunkProvider();
-        for (int dx = -AHEAD; dx <= AHEAD; dx++) {
-            for (int dz = -AHEAD; dz <= AHEAD; dz++) {
-                if ((dx != 0 || dz != 0) && !loaded.chunkExists(cx + dx, cz + dz)) {
-                    ParallelTerrain.prefetch(world, this, cx + dx, cz + dz);
+    /** A column's sections (any thread), 0…15. */
+    net.minecraft.world.chunk.storage.ExtendedBlockStorage[] make(int cx, int cz, boolean sky) {
+        ChunkAccess chunk = column(cx, cz);
+        net.minecraft.world.chunk.storage.ExtendedBlockStorage[] out = new net.minecraft.world.chunk.storage.ExtendedBlockStorage[16];
+        int top = chunk.getHighestFilledSectionIndex();
+        // every section up to the top one: 1.7.10 makes a missing one anew when its light is set, and the column's with it
+        for (int sy = 0; top >= 0 && sy <= Math.min(15, chunk.getSectionYFromSectionIndex(top)); sy++) {
+            net.minecraft.world.chunk.storage.ExtendedBlockStorage section = new net.minecraft.world.chunk.storage.ExtendedBlockStorage(sy << 4, sky);
+            section(cx, cz, sy, (x, y, z, block, meta) -> {
+                section.func_150818_a(x, y, z, block);
+                if (meta != 0) {
+                    section.setExtBlockMetadata(x, y, z, meta);
                 }
-            }
+            });
+            out[sy] = section;
         }
+        return out;
     }
 
     @Override
     public Chunk provideChunk(int cx, int cz) {
-        return ParallelTerrain.provideChunk(world, this, cx, cz);
+        Chunk chunk = new Chunk(world, cx, cz);
+        chunk.setStorageArrays(workers.take(cx, cz));
+        // the array's biomes as any reader gets them of a chunk without them: the chunk manager's (WorldChunkManager26,
+        // the Nether's and the End's own), and no id written by hand (mods widen the array)
+        net.minecraft.world.biome.WorldChunkManager biomes = world.getWorldChunkManager();
+        for (int z = 0; z < 16; z++) {
+            for (int x = 0; x < 16; x++) {
+                chunk.getBiomeGenForWorldCoords(x, z, biomes);
+            }
+        }
+        chunk.generateSkylightMap();
+        assembled(chunk);
+        return chunk;
+    }
+
+    ChunkWorkers workers() {
+        return workers;
+    }
+
+    /**
+     * A new chunk a player waits for (ChunkProviderServer.loadChunk with a callback, mixins/early/
+     * MixinChunkProviderServerAsync26): true when it comes later, made in the worker threads.
+     */
+    public static boolean defer(World world, int cx, int cz, Runnable callback) {
+        ChunkProvider26 provider = of(world);
+        return provider != null && provider.workers != null && provider.workers.defer(cx, cz, callback);
+    }
+
+    /** The player no longer waits for it (mixins/early/MixinChunkIOExecutor26). */
+    public static void drop(World world, int cx, int cz, Runnable callback) {
+        ChunkProvider26 provider = of(world);
+        if (provider != null && provider.workers != null) {
+            provider.workers.drop(cx, cz, callback);
+        }
+    }
+
+    /** The first light of a chunk made here (mixins/early/MixinChunkFirstLight26); false: 1.7.10's. */
+    public static boolean firstLight(World world, Chunk chunk) {
+        ChunkProvider26 provider = of(world);
+        return provider != null && provider.lightsItself() && provider.firstLight.light(chunk);
+    }
+
+    private final FirstLight firstLight = new FirstLight(this);
+
+    /** The blocks of a chunk whose light is by their meta, taken to be lit (section y → x | z << 4 | y << 8), or null. */
+    Map<Integer, int[]> takeLights(int cx, int cz) {
+        return toLight.remove(key(cx, cz));
     }
 
     // ---- timing in the log: the server thread's time in this generator against the time gone by ----
@@ -822,7 +784,7 @@ public final class ChunkProvider26 implements IChunkProvider, IParallelTerrain {
     @SuppressWarnings("rawtypes")
     public List getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
         List<net.minecraft.world.biome.BiomeGenBase.SpawnListEntry> override = spawnOverride(type, x, y, z);
-        return override != null ? override : ExtendedHeight.getBiome(world, x, y, z).getSpawnableList(type);
+        return override != null ? override : com.futureold.compat.Height.biome(world, x, y, z).getSpawnableList(type);
     }
 
     /**

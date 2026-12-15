@@ -124,7 +124,7 @@ public final class LocateCommand extends CommandBase {
 
     private static void locateBiome(ICommandSender sender, Arg arg) {
         World world = sender.getEntityWorld();
-        boolean is26 = Height.LOADED && com.futureold.worldgen.platform.Locate26.is26(world);
+        boolean is26 = com.futureold.worldgen.platform.Locate26.is26(world);
         Set<String> names = members(arg, "minecraft:worldgen/biome", LocateData.get().biome_tags, biomeIds(world, is26));
         int[] pos = position(sender);
         long t0 = System.nanoTime();
@@ -399,7 +399,7 @@ public final class LocateCommand extends CommandBase {
                 break;
             case "biome": {
                 World world = sender.getEntityWorld();
-                elements = biomeIds(world, Height.LOADED && com.futureold.worldgen.platform.Locate26.is26(world));
+                elements = biomeIds(world, com.futureold.worldgen.platform.Locate26.is26(world));
                 tags = data.biome_tags.keySet();
                 break;
             }

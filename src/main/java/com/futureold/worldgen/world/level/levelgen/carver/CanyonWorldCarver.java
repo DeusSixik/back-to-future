@@ -40,7 +40,7 @@ public record CanyonWorldCarver(float probability, HeightProvider y, FloatProvid
    ) {
       int maxDistance = (this.getRange() * 2 - 1) * 16;
       double x = sourceChunkPos.getBlockX(random.nextInt(16));
-      int y = this.y.sample(random, verticalAnchorContext);
+      int y = verticalAnchorContext.y(this.y.sample(random, verticalAnchorContext)); // futureold: LowWorld
       double z = sourceChunkPos.getBlockZ(random.nextInt(16));
       float horizontalRotation = random.nextFloat() * (float) (Math.PI * 2);
       float verticalRotation = this.verticalRotation.sample(random);

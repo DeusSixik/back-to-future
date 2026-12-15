@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8.5-GTNH",
   "package": "com.futureold.mixins",
+  "plugin": "com.futureold.compat.MixinPlugin",
   "refmap": "mixins.futureold.refmap.json",
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
@@ -9,6 +10,16 @@
     "defaultRequire": 1
   },
   "mixins": [
+    "early.pointbiome.MixinPlantFlowerBiomeAt",
+    "early.pointbiome.MixinSlimeBiomeAt",
+    "early.pointbiome.MixinSnowmanBiomeAt",
+    "early.pointbiome.MixinWorldBiomeAt",
+    "early.pointbiome.MixinWorldProviderBiomeAt",
+    "early.pointbiome.MixinWorldServerBiomeAt",
+    "early.MixinChunkFirstLight26",
+    "early.MixinChunkProviderServerAsync26",
+    "early.MixinChunkIOExecutor26",
+    "early.MixinMinecraftServerWorldType",
     "early.waterlog.BlockDynamicLiquidInvoker",
     "early.waterlog.BlockFluidBaseAccessor",
     "early.waterlog.MixinBlockDynamicLiquid",
@@ -213,6 +224,12 @@
     "early.MixinSlotMerchantResultAdvancements"
   ],
   "client": [
+    "early.client.MixinChunkMissingNeighbourGaps",
+    "early.client.MixinWorldMissingChunkLight",
+    "early.client.pointbiome.MixinBiomeColorsAt",
+    "early.client.pointbiome.MixinF3BiomeAt",
+    "early.client.pointbiome.MixinRainBiomeAt",
+    "early.client.pointbiome.MixinSkyBlendBiomeAt",
     "early.client.waterlog.MixinActiveRenderInfo",
     "early.client.waterlog.MixinRenderBlocks",
     "early.client.waterlog.MixinWorldRenderer",

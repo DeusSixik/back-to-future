@@ -31,7 +31,7 @@ public record HeightRangePlacement(HeightProvider height) implements PlacementMo
 
    @Override
    public void modify(final PlacementContext context, final RandomSource random, final BlockPos origin, final Consumer<BlockPos> output) {
-      output.accept(origin.atY(this.height.sample(random, context.verticalAnchorContext())));
+      output.accept(origin.atY(context.verticalAnchorContext().y(this.height.sample(random, context.verticalAnchorContext()))) /* futureold: LowWorld */);
    }
 
    @Override

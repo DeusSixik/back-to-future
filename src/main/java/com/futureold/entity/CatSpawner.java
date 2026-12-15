@@ -116,8 +116,8 @@ public final class CatSpawner {
         if (world.isRemote) {
             return false;
         }
-        if (world instanceof WorldServer server
-            && server.theChunkProviderServer.currentChunkProvider instanceof com.futureold.worldgen.platform.ChunkProvider26 p) {
+        com.futureold.worldgen.platform.ChunkProvider26 p = com.futureold.worldgen.platform.ChunkProvider26.of(world);
+        if (p != null) {
             return p.inStructure("minecraft:swamp_hut", x, y, z);
         }
         List<?> spawns = world.getChunkProvider()

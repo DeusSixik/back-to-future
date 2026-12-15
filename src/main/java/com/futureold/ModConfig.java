@@ -40,6 +40,8 @@ public final class ModConfig {
 
     /** Not 26.3: the mouse wheel zooms a spyglass in and out while looking through it (client/SpyglassClient). */
     public static boolean spyglassScrollZoom = true;
+    /** Without ExtendedHeight a new world of the type "Default" is 26.4's (worldgen/platform/WorldTypes26). */
+    public static boolean newDefaultWorld = true;
 
     /**
      * 26.3's Music Frequency (Options.musicFrequency, client/Music26): at most so many minutes between songs — 20
@@ -123,6 +125,11 @@ public final class ModConfig {
             "client",
             true,
             "Not 26.3: while looking through a spyglass the mouse wheel zooms it in and out (2x to 50x; 26.3's is 10x), with the spyglass's sounds; the hotbar does not scroll then.");
+        newDefaultWorld = config.getBoolean(
+            "newDefaultWorld",
+            "worldgen",
+            true,
+            "Without ExtendedHeight: new worlds of the type Default (a dedicated server's level-type=default too) are Minecraft 26.4's in 1.7.10's height (0 to 255). Worlds made before keep their generator. false: Default is 1.7.10's, and 26.4's is a type of its own (level-type=normal_26_3).");
         String frequency = config.getString(
             "musicFrequency",
             "client",

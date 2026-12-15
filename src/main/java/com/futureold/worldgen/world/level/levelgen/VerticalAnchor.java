@@ -63,7 +63,22 @@ public record VerticalAnchor(VerticalAnchor.Type type, int offset) {
       return this.offset + " " + this.type.getSerializedName();
    }
 
-   public record Context(int minY, int height, int seaLevel) {
+   public record Context(int minY, int height, int seaLevel, boolean low) {
+      // futureold: low - 26.4's heights, laid into a world of 0…255 (platform/LowWorld)
+      public Context(final int minY, final int height, final int seaLevel) {
+         this(minY, height, seaLevel, false);
+      }
+
+      /** futureold: the context a height is picked in (a feature's, a carver's, a structure's): lay it by {@link #y}. */
+      public static VerticalAnchor.Context placing(final ChunkGenerator generator, final LevelHeightAccessor heightAccessor) {
+         return generator.isLow() ? com.futureold.worldgen.platform.LowWorld.anchors(generator.getSeaLevel()) : from(generator, heightAccessor);
+      }
+
+      /** futureold: the height picked, in the world. */
+      public int y(final int picked) {
+         return this.low ? com.futureold.worldgen.platform.LowWorld.y(picked) : picked;
+      }
+
       public static VerticalAnchor.Context from(final LevelAccessor level) {
          return level instanceof WorldGenLevel worldGenLevel
             ? from(worldGenLevel.getLevel().getChunkSource().getGenerator(), level)

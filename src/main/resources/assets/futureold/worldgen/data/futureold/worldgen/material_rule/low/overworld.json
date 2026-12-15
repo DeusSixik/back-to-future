@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:sequence",
+ "sequence": [
+  "minecraft:bedrock_floor",
+  "futureold:low/overworld/copper_ore_vein",
+  "futureold:low/overworld/iron_ore_vein",
+  {
+   "type": "minecraft:condition",
+   "if_true": {
+    "type": "minecraft:above_preliminary_surface"
+   },
+   "then_run": "minecraft:overworld/surface"
+  },
+  "futureold:low/overworld/underground",
+  {
+   "type": "minecraft:block",
+   "result_state": "minecraft:stone"
+  }
+ ]
+}

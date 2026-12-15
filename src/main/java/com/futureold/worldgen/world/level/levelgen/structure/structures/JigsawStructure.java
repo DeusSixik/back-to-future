@@ -146,9 +146,14 @@ public final class JigsawStructure extends Structure {
    @Override
    public Optional<Structure.GenerationStub> findGenerationPoint(final Structure.GenerationContext context) {
       ChunkPos chunkPos = context.chunkPos();
-      int height = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
+      // futureold: under the ground (no heightmap) the start is laid into a world of 0…255 (platform/LowWorld)
+      VerticalAnchor.Context anchors = this.projectStartToHeightmap.isEmpty()
+         ? VerticalAnchor.Context.placing(context.chunkGenerator(), context.heightAccessor())
+         : VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor());
+      int picked = this.startHeight.sample(context.random(), anchors);
+      int height = com.futureold.worldgen.platform.LowWorld.structureStart(anchors, picked);
       BlockPos startPos = new BlockPos(chunkPos.getMinBlockX(), height, chunkPos.getMinBlockZ());
-      return JigsawPlacement.addPieces(
+      return com.futureold.worldgen.platform.LowWorld.biomeAtDepth(anchors, picked, JigsawPlacement.addPieces(
          context,
          this.startPool,
          this.startJigsawName,
@@ -158,9 +163,9 @@ public final class JigsawStructure extends Structure {
          this.projectStartToHeightmap,
          this.maxDistanceFromCenter,
          PoolAliasLookup.create(this.poolAliases, startPos, context.seed()),
-         this.dimensionPadding,
+         com.futureold.worldgen.platform.LowWorld.padding(anchors, this.dimensionPadding),
          this.liquidSettings
-      );
+      )); // futureold: LowWorld
    }
 
    @Override

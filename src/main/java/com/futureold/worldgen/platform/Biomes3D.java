@@ -86,11 +86,7 @@ public final class Biomes3D {
     }
 
     private static boolean isType26(World world) {
-        // WorldType26 is ExtendedHeight's: not loaded without it
-        return com.futureold.compat.Height.LOADED && WorldType26.INSTANCE != null && world != null
-            && world.provider != null
-            && world.getWorldInfo()
-                .getTerrainType() == WorldType26.INSTANCE;
+        return world != null && world.provider != null && WorldTypes26.is26(world);
     }
 
     private static int index(int x, int y, int z) {
@@ -230,7 +226,7 @@ public final class Biomes3D {
         Holder<Biome> get(int quartX, int quartY, int quartZ);
     }
 
-    /** The generator made a chunk (a worker thread): kept until it is saved unloaded. */
+    /** The generator made a chunk (it is assembled): kept until it is saved unloaded. */
     static void generated(World world, int cx, int cz, byte[] q) {
         server(world).put(key(cx, cz), q);
         lastServer = null;

@@ -269,15 +269,18 @@ public class FutureOld {
             .register(rest);
         if (com.futureold.compat.Height.LOADED) {
             MinecraftForge.EVENT_BUS.register(new com.futureold.compat.HeightEvents());
-            // the world type with 26.3's generator: its height needs ExtendedHeight
-            com.futureold.worldgen.platform.WorldType26.register();
-            com.futureold.worldgen.platform.LegacyBiome.register();
-            com.futureold.worldgen.platform.Locate26.registerStructures();
-            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
             com.futureold.worldgen.platform.Biomes3D.Dimensions.register();
-            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
-            MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
         }
+        // the world types with 26.4's generator: of its height with ExtendedHeight, of 1.7.10's without
+        com.futureold.worldgen.platform.WorldTypes26.register();
+        com.futureold.worldgen.platform.LegacyBiome.register();
+        com.futureold.worldgen.platform.Locate26.registerStructures();
+        MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Biomes3D.Events());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.Spawn26());
+        MinecraftForge.EVENT_BUS.register(new com.futureold.worldgen.platform.ChunkProvider26.Wake());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new com.futureold.worldgen.platform.ChunkWorkers.Ticks());
         com.futureold.entity.EntityZombieVillager.register(this);
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.EntityZombieVillager.Events());
         MinecraftForge.EVENT_BUS.register(new com.futureold.entity.IronGolems.Events());

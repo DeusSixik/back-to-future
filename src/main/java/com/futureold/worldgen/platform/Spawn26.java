@@ -1,6 +1,5 @@
 package com.futureold.worldgen.platform;
 
-import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.futureold.worldgen.core.BlockPos;
@@ -15,7 +14,7 @@ import com.futureold.worldgen.world.level.levelgen.Heightmap;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * A new world of {@link WorldType26} gets its spawn as in 26.3 (MinecraftServer.setInitialSpawn), not by 1.7.10's search
+ * A new world of 26.4 ({@link WorldTypes26}) gets its spawn as in 26.3 (MinecraftServer.setInitialSpawn), not by 1.7.10's search
  * for grass (up to 1000 tries at random places, each generating chunks: long, and with no grass yet it never finds): in
  * the chunks after FEATURES ({@link Decorations26}, the world's own), so a tree's leaves can be the spawn as in 26.3.
  * Where a player appears around it is {@link PlayerSpawn26}'s.
@@ -32,18 +31,12 @@ public final class Spawn26 {
 
     @SubscribeEvent
     public void onCreateSpawn(WorldEvent.CreateSpawnPosition event) {
-        if (WorldType26.INSTANCE == null || event.world.provider.dimensionId != 0
-            || event.world.getWorldInfo().getTerrainType() != WorldType26.INSTANCE) {
+        if (event.world.provider.dimensionId != 0 || !WorldTypes26.is26(event.world)) {
             return;
         }
-        Decorations26 decorations = null;
-        if (event.world instanceof WorldServer
-            && ((WorldServer) event.world).theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26) {
-            decorations = ((ChunkProvider26) ((WorldServer) event.world).theChunkProviderServer.currentChunkProvider).decorations();
-        }
-        if (decorations == null) {
-            decorations = new Decorations26(new Terrain26(event.world.getSeed()));
-        }
+        ChunkProvider26 provider = ChunkProvider26.of(event.world);
+        Decorations26 decorations = provider != null ? provider.decorations()
+            : new Decorations26(new Terrain26(event.world.getSeed(), Terrain26.Dimension.OVERWORLD, WorldTypes26.isLow(event.world)));
         BlockPos spawn = initialSpawn(decorations);
         event.world.getWorldInfo().setSpawnPosition(spawn.getX(), spawn.getY(), spawn.getZ());
         event.setCanceled(true);

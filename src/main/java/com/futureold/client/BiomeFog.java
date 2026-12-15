@@ -30,13 +30,10 @@ public final class BiomeFog {
 
     /** The fog's color now (World.getFogColor), or null for 1.7.10's. */
     public static Vec3 fogColor(World world, float partial) {
-        if (!Height.LOADED) {
-            return null;
-        }
         boolean nether = false;
         if (!Biomes3D.is26(world)) {
             nether = world != null && world.provider instanceof net.minecraft.world.WorldProviderHell
-                && com.futureold.worldgen.platform.WorldType26.NAME.equals(world.getWorldInfo().getTerrainType().getWorldTypeName());
+                && com.futureold.worldgen.platform.WorldTypes26.is26(world);
             if (!nether) {
                 return null;
             }

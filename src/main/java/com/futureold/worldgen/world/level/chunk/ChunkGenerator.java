@@ -16,6 +16,11 @@ public interface ChunkGenerator {
 
     int getSeaLevel();
 
+    /** Not 26.4's: its overworld in a world of 0…255 (platform/LowWorld). */
+    default boolean isLow() {
+        return false;
+    }
+
     /** 26.3's: the generation settings of a biome (its own; 26.3's generationSettingsGetter is Biome::getGenerationSettings). */
     default BiomeGenerationSettings getBiomeGenerationSettings(final Holder<Biome> biome) {
         return biome.value().getGenerationSettings();

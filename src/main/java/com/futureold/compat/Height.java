@@ -75,7 +75,7 @@ public final class Height {
 
     /** The biome at a point (ExtendedHeight's IBiomeAtProvider: a world "Default (26.3)"'s caves), else the column's. */
     public static net.minecraft.world.biome.BiomeGenBase biome(World world, int x, int y, int z) {
-        return LOADED ? Api.biome(world, x, y, z) : world.getBiomeGenForCoords(x, z);
+        return LOADED ? Api.biome(world, x, y, z) : com.futureold.worldgen.platform.Biomes3D.point(world, x, y, z);
     }
 
     /** The calls themselves; loaded only with the mod. */

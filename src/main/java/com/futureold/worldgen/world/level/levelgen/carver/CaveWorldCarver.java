@@ -63,7 +63,7 @@ public record CaveWorldCarver(
 
       for (int cave = 0; cave < caveCount; cave++) {
          double x = sourceChunkPos.getBlockX(random.nextInt(16));
-         double y = this.y.sample(random, verticalAnchorContext);
+         double y = verticalAnchorContext.y(this.y.sample(random, verticalAnchorContext)); // futureold: LowWorld
          double z = sourceChunkPos.getBlockZ(random.nextInt(16));
          double horizontalRadiusMultiplier = this.horizontalRadiusMultiplier.sample(random);
          double verticalRadiusMultiplier = this.verticalRadiusMultiplier.sample(random);

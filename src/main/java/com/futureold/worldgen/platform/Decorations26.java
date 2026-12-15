@@ -31,13 +31,26 @@ public final class Decorations26 {
 
     private static final class Column {
 
-        final ChunkAccess chunk;
+        /** The bare terrain: made by the first thread that comes to it, once; the others wait for it. */
+        final java.util.concurrent.FutureTask<ChunkAccess> made;
         volatile boolean decorated;
         /** Its faces on blocks without support taken away ({@link #settle}). */
         volatile boolean settled;
+        /** Its terrain threw: the next one to ask makes it again. */
+        volatile boolean failed;
 
-        Column(ChunkAccess chunk) {
-            this.chunk = chunk;
+        Column(java.util.concurrent.Callable<ChunkAccess> terrain) {
+            this.made = new java.util.concurrent.FutureTask<>(terrain);
+        }
+
+        ChunkAccess chunk() {
+            made.run();
+            try {
+                return com.google.common.util.concurrent.Uninterruptibles.getUninterruptibly(made);
+            } catch (java.util.concurrent.ExecutionException e) {
+                failed = true;
+                throw new IllegalStateException("26.4's terrain failed", e.getCause());
+            }
         }
     }
 
@@ -51,6 +64,15 @@ public final class Decorations26 {
 
     /** The chunk after FEATURES: its own and its neighbours' features in it. */
     public ChunkAccess finished(int cx, int cz) {
+        // the terrains its neighbours' features need: those no thread has begun are made here, then the others' are
+        // waited for (threads making chunks next to each other share the work)
+        for (int dz = -2; dz <= 2; dz++) {
+            for (int dx = -2; dx <= 2; dx++) {
+                if (Math.abs(dx) < 2 && Math.abs(dz) < 2 || needed(cx, cz, dx, dz)) {
+                    column(cx + dx, cz + dz).made.run();
+                }
+            }
+        }
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
                 decorate(cx + dx, cz + dz);
@@ -60,7 +82,7 @@ public final class Decorations26 {
         if (!c.settled) {
             settle(cx, cz, c);
         }
-        return c.chunk;
+        return c.chunk();
     }
 
     /**
@@ -104,7 +126,7 @@ public final class Decorations26 {
         ChunkAccess[] around = new ChunkAccess[9];
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
-                around[dx + 1 + (dz + 1) * 3] = dx == 0 && dz == 0 ? c.chunk : column(cx + dx, cz + dz).chunk;
+                around[dx + 1 + (dz + 1) * 3] = dx == 0 && dz == 0 ? c.chunk() : column(cx + dx, cz + dz).chunk();
             }
         }
         synchronized (decorating) {
@@ -112,7 +134,7 @@ public final class Decorations26 {
                 return;
             }
             WorldGenRegion26 region = new WorldGenRegion26(terrain, around);
-            ChunkAccess chunk = c.chunk;
+            ChunkAccess chunk = c.chunk();
             com.futureold.worldgen.core.BlockPos.MutableBlockPos pos = new com.futureold.worldgen.core.BlockPos.MutableBlockPos();
             com.futureold.worldgen.core.BlockPos.MutableBlockPos neighbour = new com.futureold.worldgen.core.BlockPos.MutableBlockPos();
             for (int si = chunk.getSectionsCount() - 1; si >= 0; si--) {
@@ -162,26 +184,38 @@ public final class Decorations26 {
         ChunkAccess[] around = new ChunkAccess[9];
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
-                around[dx + 1 + (dz + 1) * 3] = column(cx + dx, cz + dz).chunk;
+                around[dx + 1 + (dz + 1) * 3] = column(cx + dx, cz + dz).chunk();
             }
         }
         return new WorldGenRegion26(terrain, around);
+    }
+
+    /** A chunk two away is needed only by a neighbour between them not decorated yet. */
+    private boolean needed(int cx, int cz, int dx, int dz) {
+        for (int nz = Math.max(-1, dz - 1); nz <= Math.min(1, dz + 1); nz++) {
+            for (int nx = Math.max(-1, dx - 1); nx <= Math.min(1, dx + 1); nx++) {
+                long k = key(cx + nx, cz + nz);
+                if (placed.contains(k)) {
+                    continue;
+                }
+                Column c;
+                synchronized (columns) {
+                    c = columns.get(k);
+                }
+                if (c == null || !c.decorated) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private Column column(int cx, int cz) {
         long k = key(cx, cz);
         synchronized (columns) {
             Column c = columns.get(k);
-            if (c != null) {
-                return c;
-            }
-        }
-        // made outside the lock: two threads may make the same one, the first kept wins
-        ChunkAccess chunk = terrain.buildTerrain(cx, cz);
-        synchronized (columns) {
-            Column c = columns.get(k);
-            if (c == null) {
-                c = new Column(chunk);
+            if (c == null || c.failed) {
+                c = new Column(() -> terrain.buildTerrain(cx, cz));
                 columns.put(k, c);
                 if (columns.size() > CAPACITY) {
                     trim();
@@ -225,14 +259,14 @@ public final class Decorations26 {
         ChunkAccess[] around = new ChunkAccess[9];
         for (int dz = -1; dz <= 1; dz++) {
             for (int dx = -1; dx <= 1; dx++) {
-                around[dx + 1 + (dz + 1) * 3] = dx == 0 && dz == 0 ? c.chunk : column(cx + dx, cz + dz).chunk;
+                around[dx + 1 + (dz + 1) * 3] = dx == 0 && dz == 0 ? c.chunk() : column(cx + dx, cz + dz).chunk();
             }
         }
         synchronized (decorating) {
             if (c.decorated) {
                 return;
             }
-            terrain.applyBiomeDecoration(new WorldGenRegion26(terrain, around), c.chunk);
+            terrain.applyBiomeDecoration(new WorldGenRegion26(terrain, around), c.chunk());
             c.decorated = true;
         }
     }

@@ -14,28 +14,43 @@ import io.github.extendedheight.api.VoidEffects;
 /**
  * The world type with 26.3's generator, as 26.3 names its default preset ("Default"), with the version it is from:
  * "Default (26.3)" (the name is the language files', tools/blocks/generate.py). Its overworld is 26.3's height, −64…319
- * (dimension_type overworld). Made only with ExtendedHeight ({@link #register}); the world creation screen shows it
+ * (dimension_type overworld). Made only with ExtendedHeight ({@link WorldTypes26}; without it {@link NormalType26}); the world creation screen shows it
  * first (mixins/early/client/MixinGuiCreateWorld). Its biomes are 26.3's ({@link LegacyBiome}) at a point
  * ({@link Biomes3D}), what the player sees and the mod reads; to other mods its chunks and its chunk manager
  * ({@link WorldChunkManager26}) give their vanilla pairs ({@link VanillaBiomes}).
  */
 public final class WorldType26 extends WorldType implements IVoidEffectsProvider, IBiomeAtProvider {
 
-    /** The level-type (server.properties); generate.py's WORLDGEN_TYPE. */
-    public static final String NAME = "default_26_3";
     /** 26.3's overworld: min_y and height of dimension_type/overworld.json. */
     public static final int MIN_Y = -64, MAX_Y = 319;
 
-    public static WorldType26 INSTANCE;
-
     private WorldType26() {
-        super(NAME);
+        super(WorldTypes26.FULL_NAME);
     }
 
     /** Pre-init, with ExtendedHeight loaded. */
-    public static void register() {
-        INSTANCE = new WorldType26();
-        ExtendedHeight.register(INSTANCE, MIN_Y, MAX_Y);
+    static WorldType register() {
+        WorldType26 type = new WorldType26();
+        ExtendedHeight.register(type, MIN_Y, MAX_Y);
+        return type;
+    }
+
+    /** The type of 0…255 with ExtendedHeight: 26.4's biomes at a point by its IBiomeAtProvider too. */
+    static WorldType low() {
+        return new Low();
+    }
+
+    private static final class Low extends NormalType26 implements IBiomeAtProvider {
+
+        @Override
+        public BiomeGenBase getBiome(World world, int x, int y, int z, BiomeGenBase columnBiome) {
+            return Biomes3D.at(world, x, y, z);
+        }
+    }
+
+    /** The generator of the Nether or the End of a world of this type (ChunkProvider26.forDimension). */
+    static IChunkProvider generator(World world, Terrain26.Dimension dimension) {
+        return new ParallelChunkProvider26(world, dimension);
     }
 
     /** 26.3's land as 1.7.10's biomes, the same as the chunks' arrays (docs/world-compat.md). */
@@ -46,7 +61,7 @@ public final class WorldType26 extends WorldType implements IVoidEffectsProvider
 
     @Override
     public IChunkProvider getChunkGenerator(World world, String options) {
-        return new ChunkProvider26(world);
+        return generator(world, Terrain26.Dimension.OVERWORLD);
     }
 
     /**

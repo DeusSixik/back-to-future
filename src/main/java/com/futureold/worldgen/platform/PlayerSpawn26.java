@@ -34,10 +34,10 @@ public final class PlayerSpawn26 {
 
     private PlayerSpawn26() {}
 
-    /** The spawn point of a player in this world, or null when it is not a world of {@link WorldType26}. */
+    /** The spawn point of a player in this world, or null when it is not a world of 26.4 ({@link WorldTypes26}). */
     public static ChunkCoordinates find(WorldProvider provider) {
         World level = provider.worldObj;
-        if (!Height.LOADED || WorldType26.INSTANCE == null || provider.dimensionId != 0 || level.getWorldInfo().getTerrainType() != WorldType26.INSTANCE) {
+        if (provider.dimensionId != 0 || !WorldTypes26.is26(level)) {
             return null;
         }
         ChunkCoordinates spawnSuggestion = level.getSpawnPoint();

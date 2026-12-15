@@ -3,7 +3,6 @@ package com.futureold.worldgen.platform;
 import java.util.Set;
 
 import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
 
 import com.futureold.worldgen.core.BlockPos;
 import com.futureold.worldgen.core.Holder;
@@ -18,8 +17,7 @@ import com.futureold.worldgen.world.level.material.FluidState;
 
 /**
  * /locate in a world "Default (26.3)" (command/LocateCommand): its biomes are 26.3's biome source's (its 1.7.10 columns
- * and points are the same, LegacyBiome and Biomes3D), found as ServerLevel.findClosestBiome3d (BiomeSource.findClosestBiome3d over the level's height). Only
- * with ExtendedHeight (the generator's classes need it).
+ * and points are the same, LegacyBiome and Biomes3D), found as ServerLevel.findClosestBiome3d (BiomeSource.findClosestBiome3d over the level's height).
  */
 public final class Locate26 {
 
@@ -27,16 +25,12 @@ public final class Locate26 {
 
     /** The generator of 26.3 of the world, or null (another world type, or the client). */
     public static Terrain26 terrain(World world) {
-        if (WorldType26.INSTANCE == null || world.getWorldInfo().getTerrainType() != WorldType26.INSTANCE
-            || !(world instanceof WorldServer)
-            || !(((WorldServer) world).theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26)) {
-            return null;
-        }
-        return ((ChunkProvider26) ((WorldServer) world).theChunkProviderServer.currentChunkProvider).decorations().terrain();
+        ChunkProvider26 provider = ChunkProvider26.of(world);
+        return provider == null ? null : provider.decorations().terrain();
     }
 
     /**
-     * The ported structures of 26.3 to the mod's commands and advancements (pre-init, with ExtendedHeight): /locate
+     * The ported structures of 26.3 to the mod's commands and advancements (pre-init): /locate
      * structure (command/StructureLocators: Structures26.findNearestMapStructure, the rings and the random spread at
      * once) and a structure at a block (advancement/Structures: StructureManager.getStructureWithPieceAt).
      */

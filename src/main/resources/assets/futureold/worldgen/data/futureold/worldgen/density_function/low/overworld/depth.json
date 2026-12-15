@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:add",
+ "left": {
+  "type": "minecraft:add",
+  "left": {
+   "type": "minecraft:add",
+   "left": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": 0,
+    "from_value": 1.5,
+    "to_coordinate": 5,
+    "to_value": 1.4609375
+   },
+   "right": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": 5,
+    "from_value": 0.0,
+    "to_coordinate": 32,
+    "to_value": -0.7109375
+   }
+  },
+  "right": {
+   "type": "minecraft:gradient",
+   "axis": "y",
+   "from_coordinate": 32,
+   "from_value": 0.0,
+   "to_coordinate": 320,
+   "to_value": -2.25
+  }
+ },
+ "right": "minecraft:overworld/offset"
+}

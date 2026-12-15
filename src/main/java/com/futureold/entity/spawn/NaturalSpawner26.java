@@ -80,8 +80,7 @@ public final class NaturalSpawner26 {
     }
 
     static ChunkProvider26 provider26(World world) {
-        return world instanceof WorldServer
-            && ((WorldServer) world).theChunkProviderServer.currentChunkProvider instanceof ChunkProvider26 p ? p : null;
+        return ChunkProvider26.of(world);
     }
 
     /** 1.7.10's creature type of a category, or null (axolotls and the like are 26.3's). */

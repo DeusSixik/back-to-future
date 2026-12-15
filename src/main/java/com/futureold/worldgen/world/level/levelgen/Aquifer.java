@@ -86,6 +86,11 @@ public interface Aquifer {
    }
 
    interface FluidPicker {
+      // futureold: the height at and under which an aquifer can be lava (platform/LowWorld has its own)
+      default int lavaAquifers() {
+         return -10;
+      }
+
       Aquifer.FluidStatus computeFluid(final int blockX, final int blockY, final int blockZ);
    }
 
@@ -566,7 +571,7 @@ public interface Aquifer {
 
       private BlockState computeFluidType(final int x, final int y, final int z, final Aquifer.FluidStatus globalFluid, final int fluidSurfaceLevel) {
          BlockState fluidType = globalFluid.fluidType;
-         if (fluidSurfaceLevel <= -10 && fluidSurfaceLevel != DimensionType.WAY_BELOW_MIN_Y && globalFluid.fluidType != Blocks.LAVA.defaultBlockState()) {
+         if (fluidSurfaceLevel <= this.globalFluidPicker.lavaAquifers() /* futureold */ && fluidSurfaceLevel != DimensionType.WAY_BELOW_MIN_Y && globalFluid.fluidType != Blocks.LAVA.defaultBlockState()) {
             int fluidTypeCellWidth = 64;
             int fluidTypeCellHeight = 40;
             int fluidTypeCellX = Math.floorDiv(x, 64);
