@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -20,7 +21,8 @@ import com.futureold.entity.Elytra;
 import com.futureold.entity.Levitation;
 
 /**
- * Air runs out under milk as under water: only the air check of onEntityUpdate (not the water overlay or fog).
+ * Air runs out under milk as under water: only the air check of onEntityUpdate (not the water overlay or fog); it
+ * comes back by 4 a tick, as 26.3.
  * Levitation (entity/Levitation) in the air: the travel's gravity becomes its lift, and it keeps the fall distance at
  * 0 (LivingEntity.aiStep and travelInAir; where the client has no chunk under it, 1.7.10's fall is kept); a mob's
  * levitation, put on, changed or taken off, goes to the clients that see it, whose travel moves it too. Climbing as
@@ -211,10 +213,39 @@ public abstract class MixinEntityLivingBase {
             value = "INVOKE",
             target = "Lnet/minecraft/entity/EntityLivingBase;isInsideOfMaterial(Lnet/minecraft/block/material/Material;)Z"))
     private boolean futureold$underMilk(EntityLivingBase self, Material material) {
-        if (material == Material.water && com.futureold.entity.EntityModBoat.eyesInDryBoat(self)) {
+        if (material != Material.water) {
+            return self.isInsideOfMaterial(material);
+        }
+        if (com.futureold.entity.EntityModBoat.eyesInDryBoat(self)
+            || !self.isInsideOfMaterial(material) && !BlockMilk.eyesIn(self)
+            || com.futureold.block.WaterEvents.breathes(self)) {
             return false;
         }
-        return self.isInsideOfMaterial(material) || material == Material.water && BlockMilk.eyesIn(self);
+        // LivingEntity.baseTick: who cannot drown (water breathing, creative) gets its air back under water too, but
+        // by the breath of the nautilus alone (MobEffectUtil.shouldEffectsRefillAirsupply)
+        if (self.getAir() < 300) {
+            boolean breathing = self.isPotionActive(net.minecraft.potion.Potion.waterBreathing);
+            boolean safe = breathing || self.canBreatheUnderwater()
+                || self instanceof net.minecraft.entity.player.EntityPlayer
+                    && ((net.minecraft.entity.player.EntityPlayer) self).capabilities.disableDamage;
+            if (safe && (breathing || com.futureold.entity.ConduitPower.has(self)
+                || !com.futureold.entity.BreathOfTheNautilus.has(self))) {
+                self.setAir(Math.min(self.getAir() + 4, 300));
+            }
+        }
+        return true;
+    }
+
+    /**
+     * LivingEntity.increaseAirSupply: out of the water (and in a bubble column) the air comes back by 4 a tick, not at
+     * once. A mob with more air than 300 (the dolphin) keeps it.
+     */
+    @ModifyArg(
+        method = "onEntityUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;setAir(I)V", ordinal = 2))
+    private int futureold$airBack(int full) {
+        int air = ((EntityLivingBase) (Object) this).getAir();
+        return Math.max(air, Math.min(air + 4, full));
     }
 
     /** 26.3's armor for mobs (entity/Armor); players' is Forge's ApplyArmor (MixinArmorProperties). */

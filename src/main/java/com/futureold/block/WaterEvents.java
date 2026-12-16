@@ -190,8 +190,11 @@ public final class WaterEvents {
         return e instanceof EntityThrownTrident && ((EntityThrownTrident) e).isInGround();
     }
 
-    /** Whether the eyes of a living thing are in a bubble column: its air does not run out there. */
-    private static boolean breathes(EntityLivingBase e) {
+    /**
+     * Whether the eyes of a living thing are in a bubble column: its air comes back there as out of the water
+     * (MixinEntityLivingBase).
+     */
+    public static boolean breathes(EntityLivingBase e) {
         int x = MathHelper.floor_double(e.posX);
         int y = MathHelper.floor_double(e.posY + e.getEyeHeight());
         int z = MathHelper.floor_double(e.posZ);
@@ -216,10 +219,6 @@ public final class WaterEvents {
             }
             // Players move on their client
             push(e, !(e instanceof EntityPlayer));
-            // The tick takes 1 air away next: in a column it grows by 4 a tick, as 26.3
-            if (e instanceof EntityLivingBase && breathes((EntityLivingBase) e)) {
-                e.setAir(Math.min(300, e.getAir() + 5));
-            }
         }
         for (Entity e : falling) {
             setConcrete((EntityFallingBlock) e);

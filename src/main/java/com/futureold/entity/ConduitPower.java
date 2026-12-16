@@ -16,8 +16,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  * (block/BlockConduit) gives it to players in water or rain about it. Where 26.3 reads it (MobEffectUtil):
  * <ul>
  * <li>water breathing (hasWaterBreathing): under water the air does not run out, and fills up again by 4 a tick
- * (shouldEffectsRefillAirsupply, LivingEntity.increaseAirSupply) — MixinEntityLivingBase.decreaseAirSupply. 1.7.10
- * does not ask for air with its own water breathing on, so with both the air stays as it is;</li>
+ * (shouldEffectsRefillAirsupply, LivingEntity.increaseAirSupply) — MixinEntityLivingBase.decreaseAirSupply. With
+ * water breathing too it fills up the same (MixinEntityLivingBase.onEntityUpdate);</li>
  * <li>haste (hasDigSpeed, getDigSpeedAmplification): the greater level of haste and conduit power speeds digging up
  * (Player.getDestroySpeed: {@link BreakSpeed}) and the swing (getModifiedSwingDuration:
  * MixinEntityLivingBase.getArmSwingAnimationEnd);</li>

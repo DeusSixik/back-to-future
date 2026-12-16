@@ -2,9 +2,7 @@ package com.futureold.client;
 
 import java.util.Random;
 
-import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.entity.player.EntityPlayer;
@@ -145,29 +143,6 @@ public final class FrostRender {
         t.addVertexWithUV(x + 9, y, 0.0D, 1.0D, 0.0D);
         t.addVertexWithUV(x, y, 0.0D, 0.0D, 0.0D);
         t.draw();
-    }
-
-    /** The air bubbles under milk: Forge draws them only in water (GuiIngameForge.renderAir), so here the same. */
-    @SubscribeEvent
-    public void onAirPost(RenderGameOverlayEvent.Post event) {
-        Minecraft mc = Minecraft.getMinecraft();
-        if (event.type != RenderGameOverlayEvent.ElementType.AIR || mc.thePlayer.isInsideOfMaterial(Material.water)
-            || !BlockMilk.eyesIn(mc.thePlayer)) {
-            return;
-        }
-        int left = event.resolution.getScaledWidth() / 2 + 91;
-        int top = event.resolution.getScaledHeight() - GuiIngameForge.right_height;
-        int air = mc.thePlayer.getAir();
-        int full = MathHelper.ceiling_double_int((air - 2) * 10.0D / 300.0D);
-        int partial = MathHelper.ceiling_double_int(air * 10.0D / 300.0D) - full;
-        mc.getTextureManager()
-            .bindTexture(Gui.icons);
-        GL11.glEnable(GL11.GL_BLEND);
-        for (int i = 0; i < full + partial; i++) {
-            mc.ingameGUI.drawTexturedModalRect(left - i * 8 - 9, top, i < full ? 16 : 25, 18, 9, 9);
-        }
-        GL11.glDisable(GL11.GL_BLEND);
-        GuiIngameForge.right_height += 10;
     }
 
     /** 26.3's fog in powder snow: color (0.623, 0.734, 0.785); in milk white. */

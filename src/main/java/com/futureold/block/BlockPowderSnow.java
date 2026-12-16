@@ -220,7 +220,7 @@ public class BlockPowderSnow extends Block {
     }
 
     /**
-     * 26.4's canFreeze: not immune_to_freezing (entity/Freezing.immune; nor a skeleton, which turns into a stray:
+     * 26.4's canFreeze: not a spectator, not immune_to_freezing (entity/Freezing.immune; nor a skeleton, which turns into a stray:
      * Skeleton.canFreeze), not on fire, no piece of freeze_immune_wearables (leather armor) on.
      */
     static boolean canFreeze(EntityLivingBase e) {
@@ -230,7 +230,8 @@ public class BlockPowderSnow extends Block {
                 && ((com.futureold.entity.EntitySulfurCube) e).hasBodyItem()) {
             return false;
         }
-        if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.disableDamage) {
+        // LivingEntity.canFreeze: not a spectator; in creative one freezes too (the frost on the screen), unhurt
+        if (com.futureold.spectator.Spectators.is(e)) {
             return false;
         }
         return !wearsFreezeImmune(e);
