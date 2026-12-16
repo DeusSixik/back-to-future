@@ -3,6 +3,7 @@ package com.futureold.item;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -62,6 +63,53 @@ public class ItemModRecord extends ItemRecord {
     /** A song by its name (26.4's JukeboxSongs: 1.7.10's discs too), or null. */
     public static Song song(String name) {
         return songs().get(name);
+    }
+
+    /** The songs' lengths of other mods' discs, in seconds, by their names, damage and tag. */
+    private static final Map<String, Float> OTHER_LENGTHS = new HashMap<>();
+    /** Of another mod's disc whose sound file is not found: about 26.4's discs' mean. */
+    private static final float UNKNOWN_LENGTH = 180.0F;
+
+    /**
+     * JukeboxSong.lengthInSeconds of a disc: 26.4's (discs.json), another mod's by its sound's file (1.7.10's discs
+     * tell no length, and a jukebox under a chest takes the next disc by it).
+     */
+    public static float length(ItemStack stack) {
+        ItemRecord disc = (ItemRecord) stack.getItem();
+        Song song = song(disc.recordName);
+        if (song != null) {
+            return song.length;
+        }
+        String key = disc.recordName + '/' + stack.getItemDamage() + '/' + stack.getTagCompound();
+        Float length = OTHER_LENGTHS.get(key);
+        if (length == null) {
+            ResourceLocation sound = sound(stack, disc);
+            length = sound == null ? 0.0F : OggLength.ofSound(sound);
+            if (length <= 0.0F) {
+                FutureOld.LOGGER.warn("No length of the music disc {} ({}): {} s taken", key, sound, UNKNOWN_LENGTH);
+                length = UNKNOWN_LENGTH;
+            }
+            OTHER_LENGTHS.put(key, length);
+        }
+        return length;
+    }
+
+    /**
+     * Another mod's disc's sound: GTNHLib's MusicRecordMetadataProvider.getMusicRecordResource(ItemStack), of an item
+     * that is several discs by its damage or tag (by name: GTNHLib is not needed), else Forge's getRecordResource.
+     */
+    private static ResourceLocation sound(ItemStack stack, ItemRecord disc) {
+        try {
+            Object sound = disc.getClass()
+                .getMethod("getMusicRecordResource", ItemStack.class)
+                .invoke(disc, stack);
+            if (sound instanceof ResourceLocation) {
+                return (ResourceLocation) sound;
+            }
+        } catch (ReflectiveOperationException | LinkageError e) {
+            // a plain disc
+        }
+        return disc.getRecordResource("records." + disc.recordName);
     }
 
     /** JukeboxSong.comparatorOutput. */

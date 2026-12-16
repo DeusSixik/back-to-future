@@ -60,8 +60,8 @@ public abstract class MixinBlockJukebox extends BlockContainer {
     @Redirect(
         method = "func_149925_e",
         at = @At(value = "NEW", target = "(Lnet/minecraft/world/World;DDDLnet/minecraft/item/ItemStack;)Lnet/minecraft/entity/item/EntityItem;"))
-    private EntityItem futureold$popOut(World world, double x, double y, double z, ItemStack stack) {
-        int bx = (int) Math.floor(x), by = (int) Math.floor(y), bz = (int) Math.floor(z);
+    private EntityItem futureold$popOut(World world, double x, double y, double z, ItemStack stack, World w, int bx,
+        int by, int bz) {
         return Jukebox.isInPlaylistMode(world, bx, by, bz)
             ? new EntityItem(world, bx + 0.5D, by + 2.2D, bz + 0.5D, stack)
             : new EntityItem(world, x, y, z, stack);

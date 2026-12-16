@@ -2396,6 +2396,7 @@ item.record.tears.desc=Эймос Родди — Tears
 item.record.lava_chicken.desc=Hyper Potions — Lava Chicken
 item.record.bounce.desc=fingerspit — Bounce
 item.record.flurry.desc=Hyper Potions — Flurry
+record.playingNext=Играет далее
 futureold.disc_fragment_5.desc=Пластинка — 5
 death.attack.spear=%1$s был проткнут %2$s
 death.attack.spear.item=%1$s был проткнут %2$s с помощью %3$s

@@ -93,6 +93,7 @@
     "early.MixinEntityArrow",
     "early.MixinItemBow",
     "early.MixinBlockJukebox",
+    "early.MixinContainerChest",
     "early.MixinEntityWolf",
     "early.MixinEntityChicken",
     "early.MixinEntityPig",

@@ -11,6 +11,11 @@ public class CommonProxy {
 
     public void init() {}
 
+    /** The file of a sound the client plays (a sound event's), or null; null on a dedicated server. */
+    public java.io.InputStream soundFile(net.minecraft.util.ResourceLocation event) throws java.io.IOException {
+        return null;
+    }
+
     /** A chunk's waterlogged cells, or one that changed, arrived (the network thread; waterlog/). */
     public void waterlogChunk(com.futureold.waterlog.MsgChunk message) {}
 

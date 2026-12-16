@@ -527,6 +527,19 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public java.io.InputStream soundFile(net.minecraft.util.ResourceLocation event) throws java.io.IOException {
+        Minecraft mc = Minecraft.getMinecraft();
+        net.minecraft.client.audio.SoundEventAccessorComposite sound = mc.getSoundHandler()
+            .getSound(event);
+        return sound == null ? null
+            : mc.getResourceManager()
+                .getResource(
+                    sound.func_148720_g()
+                        .getSoundPoolEntryLocation())
+                .getInputStream();
+    }
+
+    @Override
     public void init() {
         BlockRenderers.register();
         com.futureold.client.advancement.ClientAdvancementEvents.register();
@@ -547,6 +560,7 @@ public class ClientProxy extends CommonProxy {
             .bus()
             .register(spectator);
         MinecraftForge.EVENT_BUS.register(new CompassNeedles.Sprites());
+        MinecraftForge.EVENT_BUS.register(new JukeboxTooltip());
         MinecraftForge.EVENT_BUS.register(new com.futureold.block.BlockBarrier.Overlay());
         cpw.mods.fml.common.FMLCommonHandler.instance()
             .bus()

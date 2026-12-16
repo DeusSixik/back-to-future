@@ -2396,6 +2396,7 @@ item.record.tears.desc=Amos Roddy - Tears
 item.record.lava_chicken.desc=Hyper Potions - Lava Chicken
 item.record.bounce.desc=fingerspit - Bounce
 item.record.flurry.desc=Hyper Potions - Flurry
+record.playingNext=Playing Next
 futureold.disc_fragment_5.desc=Music Disc - 5
 death.attack.spear=%1$s was speared by %2$s
 death.attack.spear.item=%1$s was speared by %2$s using %3$s
